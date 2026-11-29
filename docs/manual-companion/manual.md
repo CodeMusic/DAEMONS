@@ -370,14 +370,25 @@ stops it; while it speaks, **HUSH** quiets it.
 
 ## Routines {#routines}
 
-**Routines** is what your daemon does. First its own: **IT SINGS**, **THE EASEL** and **SLEEP SOUNDS** (the first two
-when the companion is with a hub). Then **THE CASINO**, which has a chapter of its own ([The CASINO](#casino)), **THE
+**Routines** is what your daemon does. First its own, in **THE STUDIO** ([THE STUDIO](#studio)): **IT SINGS**,
+**THE EASEL**, **REVERIE** and **SYNESTHESIA**. Then **THE CASINO**, which has a chapter of its own ([The CASINO](#casino)), **THE
 HOUSE**, and **YOUR PARTY'S ROUTINES**: the moves your party knows, as the game knows them. What it has made is kept
 in its galleries: **ITS GALLERIES ›**, under its card on **Yours** ([CREATIONS](#creations)).
 
+## THE STUDIO {#studio}
+
+**THE STUDIO**, at the top of **Routines**, is what your daemon makes with you. It has four doors, each in one of your
+daemon's three colours -- its key, its day and its month: **IT SINGS** and **THE EASEL** (with a daemon carried, when the
+companion is with a hub), **REVERIE** ([SLEEP SOUNDS](#sleepsounds)) and **SYNESTHESIA** ([SYNESTHESIA, FELT](#synesthesia)).
+Each opens a page of its own, with **‹ THE STUDIO** to come back.
+
+While a reverie plays, **NOW PLAYING** stays at the top of the studio and its pages: what is playing, where the drift is
+and its beat, the minutes left, where the drift is going, and **STOP**. Under the doors, **WHERE THE DRIFT GOES** shows
+what DRIFT DOWN reaches ([WHERE THE DRIFT GOES](#driftgoes)), and **EVERYTHING MADE ›** opens its galleries.
+
 ## IT SINGS {#sings}
 
-In **Routines**, **IT SINGS** asks your daemon for a song, three ways:
+In **THE STUDIO**, **IT SINGS** asks your daemon for a song, three ways:
 
 - **PROMPT** -- say what the song is about, and it writes the words.
 - **MY WORDS** -- give it your own words, and a style to sing them in.
@@ -409,7 +420,7 @@ keeps it; this is the daemon's own telling, and only the app's.
 
 ## THE EASEL {#easel}
 
-In **Routines** is **THE EASEL**, when the companion is with a hub. Type what it should paint, under
+In **THE STUDIO** is **THE EASEL**, when the companion is with a hub. Type what it should paint, under
 *What should it paint?*, and **PAINT**: your daemon walks to its easel and paints while you wait, the canvas filling a
 stroke at a time. It paints in a style of its own, from how it is today -- how it feels, what it needs, your goals,
 the weather on the way -- and gives the painting a title and a line about it. Its colours are the day's: the
@@ -540,7 +551,7 @@ good.
 
 ## SLEEP SOUNDS {#sleepsounds}
 
-In **Routines**, and above the dreams, **SLEEP SOUNDS** is music made for your daemon as it is tonight, to fall asleep to together. Its kind
+**REVERIE**, a door in THE STUDIO and a card above the dreams, is where SLEEP SOUNDS are: music made for your daemon as it is tonight, to fall asleep to together. Its kind
 chooses the instruments, the month its key (major or minor as it feels), its feelings the pace, and what it needs
 what the music carries -- rain for a thirsty one, a hearth for a hungry one. **MAKE TONIGHT'S** asks the hub for it; it takes about three minutes, and is
 kept on the phone once it comes.
@@ -550,10 +561,16 @@ fading away over the last ten. **MAKE ANOTHER** makes a new one, still in the mo
 daemon is tonight -- its own telling, last night's dream, your goals, what you have been writing -- and **CREATIONS ›** holds the ones before
 ([CREATIONS](#creations)).
 
-**DRIFT DOWN** is for headphones: a slow beat between your ears under the music. Each ear hears a slightly different
-tone, and the beat forms between them, so on a speaker it waits until headphones are in.
+REVERIE's page goes in the order a night is set up: **TONIGHT** (the piece, PLAY and MAKE ANOTHER), then **DRIFT
+DOWN**, then where the drift goes, then every piece made.
 
-**THE DRIFT ›**, under DRIFT DOWN, chooses which drift plays: each one a path of its own, held in REVERIE's four kinds --
+**DRIFT DOWN** is a slow beat under the music, and it turns on with or without headphones. At its heart is a beat
+between your ears: each ear hears a slightly different tone, and the beat forms between them, so that part waits for
+headphones. The rest goes on without them: a drift's noise bed, its pulse, and the devices it reaches
+([WHERE THE DRIFT GOES](#driftgoes)). Its card draws the whole drift across the half hour, each minute coloured by its
+band and lit as the night reaches it, with the beat it is at now.
+
+**CHOOSE ANOTHER DRIFT**, under DRIFT DOWN, chooses which drift plays: each one a path of its own, held in REVERIE's four kinds --
 **SLEEP** (down toward sleep), **MEDITATION** (into stillness), **NATURE** (rain, wind, a tide, a forest at dusk) and
 **TINCTURES** (a state taken on for a while, each named for how it feels). The first is **THE LONG FALL**, the drift as it
 always was: alpha to theta to delta, on the month's note, each beat set by the day -- slowest on a Sunday, quickest on a
@@ -566,6 +583,42 @@ down while the beat falls, up while it rises.
 TINCTURES are sounds, not substances: nothing is taken, and nothing lingers when they end. All of it is for rest and
 play, not medicine -- people feel it differently, and some not at all. Never listen while driving, or while doing anything
 that needs your full attention.
+
+## WHERE THE DRIFT GOES {#driftgoes}
+
+DRIFT DOWN can reach three things, and **WHERE THE DRIFT GOES**, on REVERIE's page, says which: **HEADPHONES**, for the
+beat between the ears; a **PULSETTO**; and a **LUMENATE NOVA**. The two devices link over Bluetooth, in the phone app
+(the site shows them, but they link in the app): **LINK THE PULSETTO** or **LINK THE NOVA** finds one by its name and
+remembers it, and each then says it is linked, its battery, and whether the drift is using it. A drift can use either,
+both, or only the headphones.
+
+The **PULSETTO** stimulates the vagus nerve at the neck, gently, stepping with the drift. **AUTO** takes the level the
+drift writes for it, or, where it writes none, one from its beat -- gentler as the beat slows: 2 in delta, 3 in theta,
+4 in alpha. **FIXED** holds the **LEVEL** you set. Either way it never goes outside your **MIN** and **MAX**, moves one
+level at a time, and eases down to MIN as the night fades. **STOP IT NOW** ends it at once. It is a wellness device,
+not medicine.
+
+The **NOVA** is a headband whose light flashes through closed eyes: no colour, only rhythm. It flashes at the drift's
+beat, in a **PATTERN** -- **THE DRIFT'S** own, **TOGETHER**, **DRIFTING** (the eyes a little apart, sliding in and out
+of step), **LEFT** or **RIGHT** -- as **BRIGHT** as you set it (a brighter light is a longer flash), and it goes dark
+as the night fades. **DARK NOW** stops it at once.
+
+The NOVA waits behind a warning. Flashing light can bring on a seizure in someone with photosensitive epilepsy,
+sometimes the first they ever have. Do not use the NOVA if you or your family have had seizures or epilepsy, or if
+flashing light gives you migraines, and stop at once if you feel strange, dizzy or unwell. The NOVA itself has no
+limit, so the app holds it under a ceiling, **NEVER FASTER THAN**: 12 Hz unless you raise it, with a second warning
+before 25 or 40 Hz, since above 12 Hz is where flashing light most often brings a seizure on.
+
+## SYNESTHESIA, FELT {#synesthesia}
+
+**SYNESTHESIA**, the fourth door in THE STUDIO, plays notes as colour, sound and light. With a daemon carried it begins
+with its own three -- **ITS KEY** (dimmer when the key is minor), **ITS DAY** and **ITS MONTH**; **THE WEEK** plays the
+seven days, **THE YEAR** the twelve months, and **NOW** today's two. Each note fills the screen in its colour for 4, 8
+or 16 seconds, and a note tapped is held. The screen only breathes, slowly; it never flashes.
+
+Its **SOUND** is a tone between the ears, at a rate that runs from red's 4 Hz to violet's 12. Switch on the **NOVA** and
+it flashes at that rate; switch on the **PULSETTO** (it starts off) and it steps with it -- the same devices, warnings
+and limits as DRIFT DOWN ([WHERE THE DRIFT GOES](#driftgoes)). **PLAY** stops a reverie that is playing.
 
 ## The dream goes home {#dream-home}
 
