@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" font-family="Avenir Next, Helvetica Neue, Helvetica, sans-serif" font-size="9.5">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16161a"/></marker>
+  </defs>
+  <!-- Redmine -->
+  <rect x="10" y="34" width="104" height="80" rx="8" fill="#e9e4da" stroke="#16161a" stroke-width="1.2"/>
+  <text x="62" y="58" text-anchor="middle" font-weight="700">REDMINE</text>
+  <text x="62" y="74" text-anchor="middle">where the tickets</text>
+  <text x="62" y="86" text-anchor="middle">are written, until</text>
+  <text x="62" y="98" text-anchor="middle">the cut-over</text>
+  <!-- the mirror -->
+  <path d="M116 74 L196 74" stroke="#16161a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="156" y="64" text-anchor="middle" font-weight="700" font-size="8.5">THE MIRROR</text>
+  <text x="156" y="88" text-anchor="middle" font-size="8.5">every two minutes,</text>
+  <text x="156" y="99" text-anchor="middle" font-size="8.5">reading only</text>
+  <!-- the always-on replica -->
+  <rect x="200" y="28" width="122" height="92" rx="8" fill="#2a2d36" stroke="#16161a" stroke-width="1.2"/>
+  <text x="261" y="50" text-anchor="middle" font-weight="700" fill="#e8c46a">THE ALWAYS-ON</text>
+  <text x="261" y="62" text-anchor="middle" font-weight="700" fill="#e8c46a">REPLICA</text>
+  <text x="261" y="78" text-anchor="middle" fill="#e9e4da">PRAXIS, on the</text>
+  <text x="261" y="90" text-anchor="middle" fill="#e9e4da">house's server: every</text>
+  <text x="261" y="102" text-anchor="middle" fill="#e9e4da">space, every event</text>
+  <!-- the site -->
+  <rect x="402" y="28" width="108" height="92" rx="8" fill="#e9e4da" stroke="#16161a" stroke-width="1.2"/>
+  <text x="456" y="50" text-anchor="middle" font-weight="700">THE SITE</text>
+  <text x="456" y="65" text-anchor="middle">its own replica:</text>
+  <text x="456" y="77" text-anchor="middle">THE DASHBOARD</text>
+  <text x="456" y="89" text-anchor="middle">and THE SPACES</text>
+  <text x="456" y="104" text-anchor="middle" font-size="8.5">read from here</text>
+  <!-- what the site takes, and what it gives -->
+  <text x="362" y="40" text-anchor="middle" font-size="8.5">what it lacks,</text>
+  <text x="362" y="51" text-anchor="middle" font-size="8.5">each minute</text>
+  <path d="M324 60 L398 60" stroke="#16161a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <path d="M400 92 L326 92" stroke="#16161a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="362" y="106" text-anchor="middle" font-size="8.5">its own,</text>
+  <text x="362" y="117" text-anchor="middle" font-size="8.5">within a second</text>
+  <!-- the site's own -->
+  <rect x="10" y="150" width="178" height="80" rx="8" fill="#e9e4da" stroke="#16161a" stroke-width="1.2"/>
+  <text x="99" y="170" text-anchor="middle" font-weight="700">THE SITE'S OWN</text>
+  <text x="99" y="187" text-anchor="middle">spaces of your own, and each</text>
+  <text x="99" y="200" text-anchor="middle">lane's WORKING MEMORY:</text>
+  <text x="99" y="213" text-anchor="middle">written on the site, kept on both</text>
+  <!-- refused -->
+  <rect x="200" y="150" width="310" height="80" rx="8" fill="none" stroke="#b3412e" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="355" y="170" text-anchor="middle" font-weight="700" fill="#b3412e">REFUSED BY THE ALWAYS-ON REPLICA</text>
+  <text x="355" y="187" text-anchor="middle">any change to a mirrored space (T-, C-, E-),</text>
+  <text x="355" y="200" text-anchor="middle">and any new space under their prefixes, whoever sends it:</text>
+  <text x="355" y="213" text-anchor="middle">until the cut-over, only the mirror writes them</text>
+</svg>

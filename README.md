@@ -19,6 +19,9 @@ your daemon's care, talk and nights, MEETINGS, JOURNEY, the LIBRARY, the house's
 (12) and [THE CARDPUTERS](docs/DAEMONS-cardputer-manual.pdf) (24) — the T-Watch, the T-Glass, and M5Stack's Cardputer, ADV
 and Zero, the last of which plays the game itself; and [THE KODE DOT](docs/DAEMONS-kodedot-manual.pdf) (16), Kode's pocket
 device, with every routine in one, LODESTONE's 125 kHz among them.
+**Working on the project, or following it?** [PRAXIS AND ARETE](docs/DAEMONS-eudaimonia-site-manual.pdf) (29 pages) is the
+manual of EUDAIMONIA, the web site where the work is kept -- THE DASHBOARD, THE SPACES, PRAXIS, ARETE, each lane's working
+memory, and THE TRIAL before the cut-over from Redmine. A manual for the site, not a book of the game.
 
 **Why the name? [THE OLD WORD](docs/DAEMONS-etymology.pdf)** (19 pages) tells how the Greek *daimon* branched, and why it is said *DAY-mons*.
 **From CALLOW SCHOOL: [PRINCIPLES OF MIND](docs/DAEMONS-textbook.pdf)** (82 pages), its TEXTBOOK written out as a university textbook — seven floors, Language to Error, each taught from the research.

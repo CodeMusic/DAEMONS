@@ -1,0 +1,160 @@
+{
+ "about": "THE EUDAIMONIA SITE's pictures, taken by tools/eudaimonia_shots.py from a throwaway site seeded by seed.ts: every ticket an example. 'signin' signs in as the throwaway admin; 'hash' opens a page alone; 'clip' is the part photographed.",
+ "viewport": [
+  1100,
+  820
+ ],
+ "shots": {
+  "front": {
+   "about": "THE DASHBOARD's top, signed out: each project's progress and THE LANES",
+   "clip": "section.dashboard",
+   "height": 640
+  },
+  "waiting": {
+   "about": "WAITING ON YOU, signed out",
+   "clip": "article.panel:has(h3:text-is(\"WAITING ON YOU\"))"
+  },
+  "signin": {
+   "about": "SIGN IN",
+   "steps": [
+    {
+     "click": "SIGN IN"
+    }
+   ],
+   "clip": "dialog#signin"
+  },
+  "lane": {
+   "about": "A lane's page, signed in: its daemon, IN MIND, its work and ITS ARETE",
+   "signin": true,
+   "hash": "#lane=game",
+   "viewport": [
+    900,
+    1300
+   ],
+   "clip": "dialog#lane"
+  },
+  "answer": {
+   "about": "A ticket waiting on the user, opened by a signed-in admin: its choices as buttons",
+   "signin": true,
+   "hash": "#ticket=T-104",
+   "viewport": [
+    900,
+    1000
+   ],
+   "clip": "dialog#ticket"
+  },
+  "spaces": {
+   "about": "THE SPACES, signed in: the three mirrored, one of the site's own and one public",
+   "signin": true,
+   "clip": "article.panel:has(h3:text-is(\"THE SPACES\"))"
+  },
+  "board": {
+   "about": "DAEMONS' tickets as a BOARD, in full view, in BLANCHE's colours",
+   "hash": "#space=T&view=board",
+   "viewport": [
+    1200,
+    820
+   ]
+  },
+  "roadmap": {
+   "about": "DAEMONS' tickets as a ROADMAP, in full view",
+   "hash": "#space=T&view=roadmap",
+   "viewport": [
+    1100,
+    900
+   ]
+  },
+  "list": {
+   "about": "THE COMPANION's tickets as a LIST, in full view, in CALLOW's colours",
+   "hash": "#space=C&view=list",
+   "viewport": [
+    1100,
+    700
+   ]
+  },
+  "mirrored": {
+   "about": "A mirrored ticket's page: read here, changed in Redmine",
+   "hash": "#ticket=T-101",
+   "viewport": [
+    900,
+    1100
+   ],
+   "clip": "dialog#ticket"
+  },
+  "own": {
+   "about": "A ticket of the site's own, signed in: its state, lane, priority and order changed where they stand, a note, EDIT",
+   "signin": true,
+   "hash": "#ticket=HOME-1",
+   "viewport": [
+    900,
+    1200
+   ],
+   "clip": "dialog#ticket"
+  },
+  "own_board": {
+   "about": "The kitchen, a space of the site's own, as a BOARD, signed in",
+   "signin": true,
+   "hash": "#space=HOME&view=board",
+   "viewport": [
+    1100,
+    700
+   ]
+  },
+  "new_ticket": {
+   "about": "+ A TICKET in a space of the site's own, signed in",
+   "signin": true,
+   "hash": "#space=HOME&view=list",
+   "steps": [
+    {
+     "click": "+ A TICKET"
+    }
+   ],
+   "viewport": [
+    1100,
+    900
+   ]
+  },
+  "new_space": {
+   "about": "+ A SPACE OF YOUR OWN, signed in",
+   "signin": true,
+   "steps": [
+    {
+     "click": "+ A SPACE OF YOUR OWN"
+    }
+   ],
+   "clip": "dialog#space"
+  },
+  "public": {
+   "about": "Recipes, a space made public: its PUBLIC tick, signed in",
+   "signin": true,
+   "hash": "#space=COOK&view=list",
+   "viewport": [
+    1100,
+    600
+   ]
+  },
+  "settings": {
+   "about": "SETTINGS: TOWN COLOURS",
+   "steps": [
+    {
+     "click": "⚙"
+    }
+   ],
+   "clip": "dialog#settings"
+  },
+  "accounts": {
+   "about": "ACCOUNTS, for an admin: the people, the agents, making one",
+   "signin": true,
+   "steps": [
+    {
+     "click": "ADMIN"
+    },
+    {
+     "click": "ACCOUNTS"
+    }
+   ],
+   "clip": "dialog#admin",
+   "height": 900
+  }
+ }
+}

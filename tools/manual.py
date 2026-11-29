@@ -17,6 +17,7 @@ everything has images from the game and really communicates everthing includes t
     python3 tools/manual.py --book glass --write       # THE GLASSES: the T-Glass before one eye (C-262)
     python3 tools/manual.py --book cardputer --write   # THE CARDPUTERS: the Cardputer, the ADV, the Zero, their caps (C-393)
     python3 tools/manual.py --book kodedot --write     # THE KODE DOT: every routine in your pocket (C-442)
+    python3 tools/manual.py --book site --write        # PRAXIS AND ARETE: EUDAIMONIA, the web site
     python3 tools/manual.py --book embodied --write    # EMBODIED: a daemon in a robot body, the design (T-617)
 
 Rebuild it every release: the version, the patches and every daemon's picture and INDEX entry are read from the
@@ -181,6 +182,19 @@ BOOKS = {
                             "and the house",
                  "sprites": ("ROVERCUB", "ROVERSEER", "ROVERBYTE"),
                  "strip": ("ROVERCUB", "ROVERSEER", "ROVERBYTE", "HANDSHAKE", "TETHERING", "COROUTINE", "PING", "INFERENCE")},
+    # the fourteenth: PRAXIS AND ARETE, the manual of EUDAIMONIA, the web site (the user, 2026-11-22: "do we have a
+    # guide or manual pdf for Eudaimonia: Praxis & Arete? ... is this test process in it ... yes, write them -- but also
+    # make sure it is done in such a way that people do not conflate this EUDAIMONIA book with The Daemon Layer"). So it
+    # is named for what it teaches, never "THE EUDAIMON...", says on its first page that it is no book of the game, and
+    # stands on MANUALS. Its pictures are a throwaway site with example tickets, taken by tools/eudaimonia_shots.py.
+    # Its key is "site", never "eudaimon...", which the game's dawn half already is in bookaudio and the LIBRARY.
+    "site": {"src": "docs/manual-eudaimonia", "out": "docs/DAEMONS-eudaimonia-site-manual.pdf",
+             "title": "DAEMONS: PRAXIS and ARETE", "tag": "PRAXIS AND ARETE",
+             "sub": "The tickets, the spaces and the points, on EUDAIMONIA, the site", "foot": "praxis and arete",
+             "subject": "The manual of EUDAIMONIA, the web site, which is not a book of the game: THE DASHBOARD, THE "
+                        "SPACES, PRAXIS, ARETE, each lane's WORKING MEMORY, the agents, and THE TRIAL before the cut-over",
+             "sprites": ("CADENCE", "PIPELINE", "ARCHIVER"),
+             "strip": ("PENDING", "HUDDLE", "CRON", "LABEL", "BRANCH", "MOMENTUM", "CONFLUENCE", "ENSEMBLE")},
 }
 BOOK = BOOKS["main"]
 THEATRE = os.path.join(ROOT, ".theatre/routes")

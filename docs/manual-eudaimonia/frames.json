@@ -1,0 +1,91 @@
+{
+ "about": "THE EUDAIMONIA SITE's pictures: a throwaway EUDAIMONIA with example tickets, taken by tools/eudaimonia_shots.py from shots.json",
+ "frames": {},
+ "pictures": {
+  "front": {
+   "from": "docs/manual-eudaimonia/pictures/front.png",
+   "taken": "2026-11-29",
+   "shows": "THE DASHBOARD's top, signed out: each project's progress and THE LANES"
+  },
+  "waiting": {
+   "from": "docs/manual-eudaimonia/pictures/waiting.png",
+   "taken": "2026-11-29",
+   "shows": "WAITING ON YOU, signed out"
+  },
+  "signin": {
+   "from": "docs/manual-eudaimonia/pictures/signin.png",
+   "taken": "2026-11-29",
+   "shows": "SIGN IN"
+  },
+  "lane": {
+   "from": "docs/manual-eudaimonia/pictures/lane.png",
+   "taken": "2026-11-29",
+   "shows": "A lane's page, signed in: its daemon, IN MIND, its work and ITS ARETE"
+  },
+  "answer": {
+   "from": "docs/manual-eudaimonia/pictures/answer.png",
+   "taken": "2026-11-29",
+   "shows": "A ticket waiting on the user, opened by a signed-in admin: its choices as buttons"
+  },
+  "spaces": {
+   "from": "docs/manual-eudaimonia/pictures/spaces.png",
+   "taken": "2026-11-29",
+   "shows": "THE SPACES, signed in: the three mirrored, one of the site's own and one public"
+  },
+  "board": {
+   "from": "docs/manual-eudaimonia/pictures/board.png",
+   "taken": "2026-11-29",
+   "shows": "DAEMONS' tickets as a BOARD, in full view, in BLANCHE's colours"
+  },
+  "roadmap": {
+   "from": "docs/manual-eudaimonia/pictures/roadmap.png",
+   "taken": "2026-11-29",
+   "shows": "DAEMONS' tickets as a ROADMAP, in full view"
+  },
+  "list": {
+   "from": "docs/manual-eudaimonia/pictures/list.png",
+   "taken": "2026-11-29",
+   "shows": "THE COMPANION's tickets as a LIST, in full view, in CALLOW's colours"
+  },
+  "mirrored": {
+   "from": "docs/manual-eudaimonia/pictures/mirrored.png",
+   "taken": "2026-11-29",
+   "shows": "A mirrored ticket's page: read here, changed in Redmine"
+  },
+  "own": {
+   "from": "docs/manual-eudaimonia/pictures/own.png",
+   "taken": "2026-11-29",
+   "shows": "A ticket of the site's own, signed in: its state, lane, priority and order changed where they stand, a note, EDIT"
+  },
+  "own_board": {
+   "from": "docs/manual-eudaimonia/pictures/own_board.png",
+   "taken": "2026-11-29",
+   "shows": "The kitchen, a space of the site's own, as a BOARD, signed in"
+  },
+  "new_space": {
+   "from": "docs/manual-eudaimonia/pictures/new_space.png",
+   "taken": "2026-11-29",
+   "shows": "+ A SPACE OF YOUR OWN, signed in"
+  },
+  "public": {
+   "from": "docs/manual-eudaimonia/pictures/public.png",
+   "taken": "2026-11-29",
+   "shows": "Recipes, a space made public: its PUBLIC tick, signed in"
+  },
+  "settings": {
+   "from": "docs/manual-eudaimonia/pictures/settings.png",
+   "taken": "2026-11-29",
+   "shows": "SETTINGS: TOWN COLOURS"
+  },
+  "accounts": {
+   "from": "docs/manual-eudaimonia/pictures/accounts.png",
+   "taken": "2026-11-29",
+   "shows": "ACCOUNTS, for an admin: the people, the agents, making one"
+  },
+  "new_ticket": {
+   "from": "docs/manual-eudaimonia/pictures/new_ticket.png",
+   "taken": "2026-11-29",
+   "shows": "+ A TICKET in a space of the site's own, signed in"
+  }
+ }
+}

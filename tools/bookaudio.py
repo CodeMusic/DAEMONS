@@ -86,7 +86,9 @@ UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the 
             #  T-634: read aloud, the user's choice (T-617's question 11), in the voice they picked, "workshop". It stays
             #  here until it is recorded -- on roverbyteseer, after the plan is shown to the user (about an hour and a
             #  half of tables) -- so the audio gate passes meanwhile; then it moves to BOOK_VOICE and FILE
-            "embodied": "EMBODIED's voice is chosen (workshop) and its recording is planned with the user first (T-634)"}
+            "embodied": "EMBODIED's voice is chosen (workshop) and its recording is planned with the user first (T-634)",
+            #  PRAXIS AND ARETE: its voice is being chosen with the user from three samples; then it moves to BOOK_VOICE and FILE
+            "site": "PRAXIS AND ARETE's voice is being chosen with the user from three samples"}
 RATE = {"textbook": "48k"}       # a long book a little lighter, under GitHub's 50 MB; the rest 64k
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back
@@ -154,6 +156,8 @@ MANUALS = {
                 f"The Code Dot. Every routine in your pocket. {DRAFTED}"),
     "shadow": ("docs/manual-shadow", "The Spell Left Running",   # T-606
                "The Spell Left Running. A Book of Shadows, in Seven Brooms. A draft, every word, until it is approved."),
+    "site": ("docs/manual-eudaimonia", "Praxis and Arete",   # EUDAIMONIA, the web site's manual
+             f"Praxis and ah-reh-TAY. The tickets, the spaces and the points, on you-dye-mo-NEE-ah, the site. {DRAFTED}"),
 }
 SAY = {"←": " left ", "→": " right ", "↑": " up ", "↓": " down ", "⟷": " to ", "½": " half", "°": " degrees",
        "−": "minus ", "⚙": "the gear", "…": "...", "✚": "", "✦": "", "•": "", "▼": "", "▶": "", "○": "", "✕": "",
@@ -175,7 +179,16 @@ SPOKEN = {"cardputer": [
     (r"\bdaemons\.bin\b", "daemons dot bin"), (r"125 kHz", "one twenty-five kilohertz"), (r"\bkHz\b", "kilohertz"),
     (r"2\.4 and 5 GHz", "two point four and five gigahertz"), (r"EM4100", "E M forty-one hundred"),
     (r"1000 mAh", "one thousand milliamp hour"), (r"\b4730\b", "forty-seven thirty"),
-    (r"\bNFC\b", "N F C"), (r"\bLE\b", "L E"), (r"\bUSB\b", "U S B")]}
+    (r"\bNFC\b", "N F C"), (r"\bLE\b", "L E"), (r"\bUSB\b", "U S B")],
+    #  PRAXIS AND ARETE: the site's Greek said plainly (EUDAIMONIA as you-dye-mo-NEE-ah, ARETE as ah-reh-TAY,
+    #  daimon as DYE-mon), a ticket's id as its letter and number, and what only the page can show left to the page
+    "site": [
+    (r"\bEUDAIMON LAYER\b", "you-DYE-mon layer"), (r"\b[Ee][Uu][Dd][Aa][Ii][Mm][Oo][Nn][Ii][Aa]\b", "you-dye-mo-NEE-ah"),
+    (r"\bdaemons-eudaimonia\b", "daymons, you-dye-mo-NEE-ah"), (r"\b[Aa][Rr][Ee][Tt][Ee]\b", "ah-reh-TAY"),
+    (r"\*eu\*", "you"), (r"\*daimon\*", "DYE-mon"), (r"\bdashboard\.daemons\.codemusic\.ca\b", "dashboard dot daymons dot code music dot C A"),
+    (r"`?Authorization: Bearer <key>`?", "an authorization header, the key in it"), (r"`?/#[a-z]+=[^`\s,]+`?", ""),
+    (r"\b([TCEB])-(\d+)([a-z]?)\b", r"\1 \2 \3"), (r"\b([A-Z]{2,6})-(\d+)\b", r"\1 \2"), (r"\bTRY\b", "try"),
+    (r"\bnpm\b", "N P M"), (r"\bTODO\b", "to-do"), (r"\badmin\b(?! /)", "admin"), (r"`admin` / `admin`", "admin, and admin")]}
 
 
 #  the books whose chapter marks keep the page's own words while the voice says the respelled ones (C-442: THE KODE DOT's
