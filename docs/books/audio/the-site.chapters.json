@@ -1,0 +1,141 @@
+{
+ "book": "site",
+ "voice": "clerk",
+ "blend": {
+  "af_alloy": 0.6,
+  "af_kore": 0.4
+ },
+ "speed": 1.02,
+ "sentence": 0.3,
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "b5598d650644a0dd",
+ "duration": 1280.85,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "The Site",
+   "start": 0.0,
+   "end": 12.89
+  },
+  {
+   "kind": "section",
+   "title": "The site",
+   "start": 12.89,
+   "end": 90.95
+  },
+  {
+   "kind": "entry",
+   "title": "What you need",
+   "start": 90.95,
+   "end": 132.18
+  },
+  {
+   "kind": "section",
+   "title": "Signing in",
+   "start": 132.18,
+   "end": 208.87
+  },
+  {
+   "kind": "entry",
+   "title": "ACCOUNTS",
+   "start": 208.87,
+   "end": 255.67
+  },
+  {
+   "kind": "section",
+   "title": "THE DASHBOARD",
+   "start": 255.67,
+   "end": 291.14
+  },
+  {
+   "kind": "entry",
+   "title": "A lane's page",
+   "start": 291.14,
+   "end": 333.44
+  },
+  {
+   "kind": "entry",
+   "title": "WAITING ON YOU",
+   "start": 333.44,
+   "end": 381.74
+  },
+  {
+   "kind": "entry",
+   "title": "THE CHANGES and THE RELEASES",
+   "start": 381.74,
+   "end": 418.31
+  },
+  {
+   "kind": "section",
+   "title": "THE SPACES",
+   "start": 418.31,
+   "end": 456.45
+  },
+  {
+   "kind": "entry",
+   "title": "LIST, BOARD and ROADMAP",
+   "start": 456.45,
+   "end": 534.92
+  },
+  {
+   "kind": "entry",
+   "title": "A ticket's page",
+   "start": 534.92,
+   "end": 569.88
+  },
+  {
+   "kind": "entry",
+   "title": "A space of your own",
+   "start": 569.88,
+   "end": 659.57
+  },
+  {
+   "kind": "entry",
+   "title": "THE FRONT DOOR",
+   "start": 659.57,
+   "end": 688.9
+  },
+  {
+   "kind": "section",
+   "title": "PRAXIS: where the tickets live",
+   "start": 688.9,
+   "end": 787.78
+  },
+  {
+   "kind": "section",
+   "title": "ARETE: what finishing earns",
+   "start": 787.78,
+   "end": 864.09
+  },
+  {
+   "kind": "section",
+   "title": "WORKING MEMORY: what each lane has in mind",
+   "start": 864.09,
+   "end": 911.08
+  },
+  {
+   "kind": "section",
+   "title": "The agents",
+   "start": 911.08,
+   "end": 965.11
+  },
+  {
+   "kind": "section",
+   "title": "THE TRIAL: before the cut-over",
+   "start": 965.11,
+   "end": 1148.06
+  },
+  {
+   "kind": "section",
+   "title": "When something is wrong",
+   "start": 1148.06,
+   "end": 1229.04
+  },
+  {
+   "kind": "section",
+   "title": "Still to come",
+   "start": 1229.04,
+   "end": 1280.85
+  }
+ ]
+}

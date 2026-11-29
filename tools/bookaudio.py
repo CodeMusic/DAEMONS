@@ -194,8 +194,9 @@ SPOKEN = {"cardputer": [
 
 #  the books whose chapter marks keep the page's own words while the voice says the respelled ones (C-442: THE KODE DOT's
 #  first chapter is "The Kode Dot", said "The Code Dot"). THE CARDPUTERS was recorded with its spoken words as its marks,
-#  and keeps them until it is next recorded, so no recording goes out of date for this
-WRITTEN_MARKS = {"kodedot"}
+#  and keeps them until it is next recorded, so no recording goes out of date for this. THE SITE keeps "ARETE: what
+#  finishing earns" and "THE SITE" in its marks while the voice says ah-reh-TAY and you-dye-mo-NEE-ah
+WRITTEN_MARKS = {"kodedot", "site"}
 
 
 def spoken(book, t):
