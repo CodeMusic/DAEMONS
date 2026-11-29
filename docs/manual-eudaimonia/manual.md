@@ -1,4 +1,4 @@
-# PRAXIS and ARETE {#site .t-CONTEXT}
+# The site {#site .t-CONTEXT}
 
 **EUDAIMONIA is a web site**: the place where the work on DAEMONS is kept and seen. Every ticket of the game, the
 companion and the site itself; the daemons doing them, one for each **lane** of the work; what waits on you to decide;

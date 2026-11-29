@@ -90,7 +90,7 @@ ROUTES = [
     ("DAEMONS", "ai/litellm/", ["companion:wiki/The-hub-and-its-AI.md"]),
     ("engineAi", "", ["engineAi:wiki/Home.md"]),
     ("eudaimonia", "", ["eudaimonia:README.md"]),
-    ("eudaimonia", "src/", ["DAEMONS:docs/manual-eudaimonia/manual.md"]),   # PRAXIS AND ARETE, the site's manual
+    ("eudaimonia", "src/", ["DAEMONS:docs/manual-eudaimonia/manual.md"]),   # THE SITE, the site's manual
     ("eudaimonia", "web/", ["DAEMONS:docs/manual-eudaimonia/manual.md"]),
 ]
 #  a HOW TO PLAY book as a SET UP entry names it -> manual.py's book

@@ -68,27 +68,28 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     #  is describing; picked by the user from three samples, 2026-11-24 ("A: workshop"). Not in BOOK_VOICE until the book
     #  is recorded (UNVOICED, below)
     "workshop": {"blend": {"am_adam": 0.6, "am_michael": 0.4}, "speed": 0.97, "sentence": 0.35},
+    #  THE SITE (EUDAIMONIA's manual): bright and brisk, a clerk who knows where every ticket is -- picked by the user
+    #  from three samples, 2026-11-29 ("C: clerk"); none of the dawn half's voices in it
+    "clerk": {"blend": {"af_alloy": 0.6, "af_kore": 0.4}, "speed": 1.02, "sentence": 0.3},
 }
 BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eudaimon": "dawn", "unity": "whole",
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
               "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone",
-              "shadow": "sorcerer"}
+              "shadow": "sorcerer", "site": "clerk"}
 FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-audio", "eudaimon": "the-vault-audio-2",
         "unity": "the-vault-audio-3", "textbook": "principles-of-mind",   # -2, -3: the names the companion fetches (C-299)
         "quick": "quick-start", "manual": "the-players-manual", "companion": "the-companion",
         "social": "playing-together", "tiiny": "a-bigger-mind", "etymology": "the-old-word",
         "origin": "the-origin-audio", "watch": "the-watch",
         "glass": "the-glasses", "cardputer": "the-cardputers", "kodedot": "the-kode-dot",
-        "shadow": "the-spell-left-running"}
+        "shadow": "the-spell-left-running", "site": "the-site"}
 #  a book with no voice on purpose; --check names any other book that has none (T-543: a new book is never left silent)
 UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf",
             #  T-634: read aloud, the user's choice (T-617's question 11), in the voice they picked, "workshop". It stays
             #  here until it is recorded -- on roverbyteseer, after the plan is shown to the user (about an hour and a
             #  half of tables) -- so the audio gate passes meanwhile; then it moves to BOOK_VOICE and FILE
-            "embodied": "EMBODIED's voice is chosen (workshop) and its recording is planned with the user first (T-634)",
-            #  PRAXIS AND ARETE: its voice is being chosen with the user from three samples; then it moves to BOOK_VOICE and FILE
-            "site": "PRAXIS AND ARETE's voice is being chosen with the user from three samples"}
+            "embodied": "EMBODIED's voice is chosen (workshop) and its recording is planned with the user first (T-634)"}
 RATE = {"textbook": "48k"}       # a long book a little lighter, under GitHub's 50 MB; the rest 64k
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back
@@ -156,8 +157,8 @@ MANUALS = {
                 f"The Code Dot. Every routine in your pocket. {DRAFTED}"),
     "shadow": ("docs/manual-shadow", "The Spell Left Running",   # T-606
                "The Spell Left Running. A Book of Shadows, in Seven Brooms. A draft, every word, until it is approved."),
-    "site": ("docs/manual-eudaimonia", "Praxis and Arete",   # EUDAIMONIA, the web site's manual
-             f"Praxis and ah-reh-TAY. The tickets, the spaces and the points, on you-dye-mo-NEE-ah, the site. {DRAFTED}"),
+    "site": ("docs/manual-eudaimonia", "The Site",   # EUDAIMONIA, the web site's manual
+             f"The Site. you-dye-mo-NEE-ah, the web site: Praxis and ah-reh-TAY, its tickets, its spaces and its points. {DRAFTED}"),
 }
 SAY = {"←": " left ", "→": " right ", "↑": " up ", "↓": " down ", "⟷": " to ", "½": " half", "°": " degrees",
        "−": "minus ", "⚙": "the gear", "…": "...", "✚": "", "✦": "", "•": "", "▼": "", "▶": "", "○": "", "✕": "",
@@ -180,7 +181,7 @@ SPOKEN = {"cardputer": [
     (r"2\.4 and 5 GHz", "two point four and five gigahertz"), (r"EM4100", "E M forty-one hundred"),
     (r"1000 mAh", "one thousand milliamp hour"), (r"\b4730\b", "forty-seven thirty"),
     (r"\bNFC\b", "N F C"), (r"\bLE\b", "L E"), (r"\bUSB\b", "U S B")],
-    #  PRAXIS AND ARETE: the site's Greek said plainly (EUDAIMONIA as you-dye-mo-NEE-ah, ARETE as ah-reh-TAY,
+    #  THE SITE: the site's Greek said plainly (EUDAIMONIA as you-dye-mo-NEE-ah, ARETE as ah-reh-TAY,
     #  daimon as DYE-mon), a ticket's id as its letter and number, and what only the page can show left to the page
     "site": [
     (r"\bEUDAIMON LAYER\b", "you-DYE-mon layer"), (r"\b[Ee][Uu][Dd][Aa][Ii][Mm][Oo][Nn][Ii][Aa]\b", "you-dye-mo-NEE-ah"),

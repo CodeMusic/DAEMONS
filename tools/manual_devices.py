@@ -192,7 +192,7 @@ def body(a, b=None):
 
 
 def site(a, b=None):
-    """PRAXIS AND ARETE: a browser window on EUDAIMONIA -- a web site, never a book: its address bar, a board
+    """THE SITE: a browser window on EUDAIMONIA -- a web site, never a book: its address bar, a board
     of tickets in three columns in the site's own dark and gold, and a lane's daemon at work over it. Drawn so the
     cover cannot be taken for THE EUDAIMON LAYER's dawn half (no cyanotype blue, no page, no tablet)."""
     cards = "".join('<rect x="%d" y="%d" width="72" height="%d" rx="4" fill="%s"/>' % (x, y, h, c)
@@ -224,7 +224,7 @@ COVER = {"main": ("#3b2f66", "gba", ("CLUSTER",)), "quick": ("#6a4f22", "gba", (
          "cardputer": ("#7a3a16", "cardputer", ("PUNCHCARD",)),   # C-393
          "kodedot": ("#3a3f47", "kodedot", ("ANODE",)),   # C-442: graphite, the one grey cover
          "embodied": ("#1f4a3a", "body", ("ROVERBYTE",)),   # T-617: GROWTH's green, the line that ends in a body
-         "site": ("#5a4410", "site", ("PIPELINE",))}   # PRAXIS AND ARETE: the site's own gold, darkened; never the dawn half's blue
+         "site": ("#5a4410", "site", ("PIPELINE",))}   # THE SITE: the site's own gold, darkened; never the dawn half's blue
 
 #  laid over each book's own manual.css: the cover in its colour, the device large, the small print still readable
 CSS = """.cover[style*="--cbg"] { background: var(--cbg); }

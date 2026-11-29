@@ -170,5 +170,5 @@ figure.diagram svg { width: 100%; height: auto; display: block; }
 figure.app { margin: 3mm auto 4mm; break-inside: avoid; }
 .pictures.n1 .pic { width: 70mm; margin: 0 auto; }   /* a phone's screen, not a page's width (C-321) */
 .pictures.n1 figcaption { text-align: center; }
-/* -- PRAXIS AND ARETE's own: its pictures are a desktop browser's, wide, so one alone spans the page */
+/* -- THE SITE's own: its pictures are a desktop browser's, wide, so one alone spans the page */
 .pictures.n1 .pic { flex: none !important; width: 100%; }

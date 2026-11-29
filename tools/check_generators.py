@@ -178,10 +178,10 @@ SKIPPED = {name: "docs/private/notebook_docs.json is missing (private, not in gi
 #  site exported first): its report is the check; its write is run when THE COMPANION is printed, not here.
 ARGS["companion_shots"] = []
 SKIPPED["companion_shots"] = "its write photographs the companion's site in Chrome against a throwaway hub; run by hand before printing THE COMPANION"
-#  PRAXIS AND ARETE (the user, 2026-11-22): eudaimonia_shots' write starts a throwaway EUDAIMONIA and photographs it in
+#  THE SITE (the user, 2026-11-22): eudaimonia_shots' write starts a throwaway EUDAIMONIA and photographs it in
 #  Chrome, as companion_shots does the companion's
 ARGS["eudaimonia_shots"] = []
-SKIPPED["eudaimonia_shots"] = "its write photographs a throwaway EUDAIMONIA in Chrome; run by hand before printing PRAXIS AND ARETE"
+SKIPPED["eudaimonia_shots"] = "its write photographs a throwaway EUDAIMONIA in Chrome; run by hand before printing THE SITE"
 
 
 def generators(only):
