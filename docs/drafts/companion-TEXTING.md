@@ -245,7 +245,7 @@ there.
 
 | # | lane (a suggestion) | ticket |
 |---|---|---|
-| 1 | app (companion) | **Hermes on the hot model**: the main and every helper model set to `tiiny-35b` through LiteLLM; reply quality checked before anything else is built |
+| 1 | ops | **Hermes on the hot model**: the main and every helper model set to `tiiny-35b` through LiteLLM; reply quality checked before anything else is built |
 | 2 | ops | **The plus-address test**: a bot Apple Account, one `+name` address added; does Apple take it, and does the Mac record which address was texted? Decides 4.3 |
 | 3 | hub | **`/api/text`** (section 3): `selfFactsFor`, the party self, the filtered history, the refusal, the sender list, the tests |
 | 4 | ops | **The switchboard** (section 4): A if Hermes's plugin API allows it, else B; the thread switch first, the address second |
