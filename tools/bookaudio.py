@@ -131,6 +131,9 @@ FLOOR = {f"{n}F": f"the {w} floor" for n, w in enumerate(
 #  what a reader skips aloud: the References, each chapter's Further Reading, where THE OLD WORD's sources are, and
 #  the page about the printing (its release and date, which a recording does not keep)
 SKIP = {"references", "reading", "sources", "colophon"}
+#  the same, where it is a section of a part rather than a part (EMBODIED's Sources ends its last part); never "reading",
+#  which is QUICK START's step 2
+SKIP_SUB = {"references", "sources", "colophon"}
 DRAFTED = "Every word quoted from the game is a draft, until it is approved."
 #  the books tools/manual.py prints, read from the same markdown: the TEXTBOOK (T-520), and the companion's MANUALS
 #  and HISTORY AND STUDY shelves (C-320; the user, 2026-11-10: "if we have new books we should follow suit so they
@@ -159,6 +162,8 @@ MANUALS = {
                "The Spell Left Running. A Book of Shadows, in Seven Brooms. A draft, every word, until it is approved."),
     "site": ("docs/manual-eudaimonia", "The Site",   # EUDAIMONIA, the web site's manual
              f"The Site. you-dye-mo-NEE-ah, the web site: Praxis and ah-reh-TAY, its tickets, its spaces and its points. {DRAFTED}"),
+    "embodied": ("docs/manual-embodied", "Embodied",   # T-634: the DESIGNS shelf's book, read aloud
+                 "Embodied. A daemon in a body: the design. A draft, every word, and nothing in it built yet."),
 }
 SAY = {"←": " left ", "→": " right ", "↑": " up ", "↓": " down ", "⟷": " to ", "½": " half", "°": " degrees",
        "−": "minus ", "⚙": "the gear", "…": "...", "✚": "", "✦": "", "•": "", "▼": "", "▶": "", "○": "", "✕": "",
@@ -189,7 +194,30 @@ SPOKEN = {"cardputer": [
     (r"\*eu\*", "you"), (r"\*daimon\*", "DYE-mon"), (r"\bdashboard\.daemons\.codemusic\.ca\b", "dashboard dot daymons dot code music dot C A"),
     (r"`?Authorization: Bearer <key>`?", "an authorization header, the key in it"), (r"`?/#[a-z]+=[^`\s,]+`?", ""),
     (r"\b([TCEB])-(\d+)([a-z]?)\b", r"\1 \2 \3"), (r"\b([A-Z]{2,6})-(\d+)\b", r"\1 \2"), (r"\bTRY\b", "try"),
-    (r"\bnpm\b", "N P M"), (r"\bTODO\b", "to-do"), (r"\badmin\b(?! /)", "admin"), (r"`admin` / `admin`", "admin, and admin")]}
+    (r"\bnpm\b", "N P M"), (r"\bTODO\b", "to-do"), (r"\badmin\b(?! /)", "admin"), (r"`admin` / `admin`", "admin, and admin")],
+    #  EMBODIED (T-634): its chips and parts as they are said, an action in braces said as the word and "in braces", a
+    #  file by its name, a route by its words, a date as a day, and the acronyms the title-casing would make words of
+    #  (Api, Json, Mit, Mb)
+    "embodied": [
+    (r"\bAX630\b", "A X six thirty"), (r"\bLLM630\b", "L L M six thirty"), (r"\bSH3001\b", "S H three thousand and one"),
+    (r"\bESP32\b", "E S P 32"), (r"\b18650s\b", "eighteen six fifties"), (r"\bZero 2 W\b", "Zero two W"),
+    (r"\b4B\b", "four B"), (r"\bpidog-a1b2c3\b", "pidog dash A one B two C three"), (r"\bGo2\b", "Go two"),
+    (r"\bros2_control\b", "ross two control"), (r"`?wrappers/_template`?", "the template wrapper"),
+    (r"`?wrappers/<?your-body>?`?", "a wrapper of its own"), (r"\b([TCEB])-(\d+)\b", r"\1 \2"),
+    (r"\{([^{}]+)\} in braces", r"\1 in braces"), (r"\{([^{}]+)\}", r"\1 in braces"),
+    (r"\bis `?SHAKE_PAW`?", "is SHAKE underscore PAW"),         # where the underscore is the point; elsewhere, words
+    (r"\b[A-Za-z]+(?:_[A-Za-z]+)+\b", lambda m: m.group(0).replace("_", " ")),
+    (r"`?(GET|POST) /api/([\w/-]+)`?", lambda m: f"{m.group(1).lower()} A P I " +
+     " ".join("A I" if w == "ai" else w for w in m.group(2).split("/"))),
+    (r"`?(GET|POST) /([\w/-]+)`?", lambda m: f"{m.group(1).lower()} {m.group(2).replace('/', ' ')}"),
+    (r"`?(?:[\w-]+/)*([\w-]+)\.(ts|tsx|py|cpp|md)\b`?",
+     lambda m: {"deviceid": "device I D", "voiceof": "voice of", "ZEROKIT": "Zero kit"}.get(m.group(1), m.group(1)) +
+     " dot " + {"ts": "T S", "tsx": "T S X", "py": "pie", "cpp": "C P P", "md": "M D"}[m.group(2)]),
+    (r"\b2026-11-(\d\d)\b", lambda m: f"November {int(m.group(1))}"),
+    (r"\bAPIs\b", "A P I's"), (r"\bAPI\b", "A P I"), (r"\bJSON\b", "Jason"), (r"\bUSB\b", "U S B"), (r"\bGPU\b", "G P U"),
+    (r"\bMIT\b", "M I T"), (r"\bSSH\b", "S S H"), (r"\bROS\b", "Ross"), (r"\bOS\b", "O S"), (r"\bGPL\b", "G P L"),
+    (r"\bTODO\b", "to-do"), (r"\bVLAs\b", "V L A's"), (r"(\d) MB\b", r"\1 megabytes"), (r"(\d) ms\b", r"\1 milliseconds"),
+    (r"(\d) mm\b", r"\1 millimetres"), (r"(\d) V\b", r"\1 volts"), (r"\b([RDV])(\d+)\b", r"\1 \2")]}
 
 
 #  the books whose chapter marks keep the page's own words while the voice says the respelled ones (C-442: THE KODE DOT's
@@ -250,6 +278,7 @@ def manual_script(book):
     school = {f["floor"]: f for f in json.load(open(f"{DATA}/school.json"))["floors"]} if book == "textbook" else {}
     lines = [("section", name, opening)]
     divs, chapter, skip_h1, para, rows, fence = [], 0, False, [], [], False
+    skip_sub = 0                                                       # the level of a skipped section of a part
     def say(t): return plain(spoken(book, t), letters=book == "etymology")
 
     def flush():
@@ -264,28 +293,33 @@ def manual_script(book):
         line = raw.rstrip("\n")
         if line.startswith("```"):                                     # commands and settings: the page shows them
             flush()
-            if not fence and not skip_h1 and not SKIP & set(divs):
+            if not fence and not skip_h1 and not skip_sub and not SKIP & set(divs):
                 lines.append(("para", None, "That is printed on the page, to copy."))
             fence = not fence
             continue
         if fence: continue
-        if re.match(r"^`[^`]*\s[^`]*`\s*$", line):                    # a command on a line of its own
+        if not skip_sub and re.match(r"^`[^`]*\s[^`]*`\s*$", line):                    # a command on a line of its own
             flush(); lines.append(("para", None, "That is printed on the page, to copy.")); continue
         h = re.match(r"^(#{1,3}) (.+?)\s*(\{[^}]*\})?\s*$", line)
         if h:
             flush()
             title, attrs = say(h.group(2)), h.group(3) or ""
             mark = plain(h.group(2)) if book in WRITTEN_MARKS else None   # the page's words, where they are respelled
-            if len(h.group(1)) == 1:
-                skip_h1 = bool(SKIP & set(re.findall(r"#([\w-]+)", attrs)))
+            level, ids = len(h.group(1)), set(re.findall(r"#([\w-]+)", attrs))
+            if level == 1:
+                skip_h1, skip_sub = bool(SKIP & ids), 0
                 if skip_h1: continue
                 if book == "textbook" and ".unnumbered" not in attrs:
                     chapter += 1; title = f"Chapter {chapter}: {title}"
                 lines.append(("section", mark or title, title.replace(":", ".", 1) + "."))
-            elif not skip_h1 and title != "Further Reading":
-                lines.append(("entry", mark or title, re.sub(r"^(\d+\.\d+) ", r"\1, ", title) + "."))
+            elif skip_sub and level > skip_sub:
+                continue                                               # a heading inside a skipped section
+            else:
+                skip_sub = level if SKIP_SUB & ids else 0
+                if not skip_sub and not skip_h1 and title != "Further Reading":
+                    lines.append(("entry", mark or title, re.sub(r"^(\d+\.\d+) ", r"\1, ", title) + "."))
             continue
-        if skip_h1: continue
+        if skip_h1 or skip_sub: continue
         d = re.match(r"^(:{3,})\s*(.*)$", line)
         if d:
             flush()
