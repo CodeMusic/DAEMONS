@@ -86,8 +86,16 @@ LEVELISH = {"LEVEL", "LEVEL_ATK_LT_DEF", "LEVEL_ATK_GT_DEF", "LEVEL_ATK_EQ_DEF",
 NOMINAL, MATURE = 20, 40                                   # DRAFT: a stone's, a trade's, friendship's part; no line's
 WINDOW = 0.12                                              # static closes on a note over this much of its part
 # STATIC's candidates, in steps along the key from the true note, the most agreeing first (thirds, fifths, sixths;
-# the seconds last, so they are the first to leave); a hiss under them at most this loud
-STATIC, STATIC_FLOOR = [2, -2, 4, -3, 5, -4, 1, -1], 0.35
+# the seconds last, so they are the first to leave)
+STATIC = [2, -2, 4, -3, 5, -4, 1, -1]
+# T-611 (the user, 2026-11-23: "why not make it like a chord of all the potential notes, but where that chord is
+# intentionally out of tune"): a note not yet learned sounds as a CHORD -- the true note and the first CHORD of the
+# candidates still kept, held together, each out of tune: a candidate CHORD_CENTS a step from the true note (sharp
+# above it, flat below, so the further the more out), the true note TRUE_CENTS flat, all of it scaled by how far the
+# note is from learned. As it closes the candidates leave and the rest comes into tune; the true note is last, and in
+# tune. It replaces the hiss. CHORD is two because the cartridge has five sample voices and the tune and bass hold two
+# (daemon_song.c); the game, these previews and the companion all play this same chord. DRAFT, for the user's ear.
+CHORD, CHORD_CENTS, TRUE_CENTS = 2, 9, 6
 STAGE_DEG = {1: 0, 2: -3, 3: -7}                           # a fourth lower, an octave lower (scale steps)
 BPM = {1: 132, 2: 120, 3: 108, 4: 96, 6: 84}               # the type's palette step, fast to slow
 PENTA_DEG = [0, 1, 2, 4, 5, 7, 8, 9, 11, 12]               # the cry's two-octave pentatonic, as scale steps
@@ -385,7 +393,7 @@ def songs_table(sp=None):
                   "at which it is learned], bass [midi, beats], bpm, its key, and the levels it is learned between: "
                   "from, the level its form begins, to, the level it is perfect at). songs: a species' song, its line's "
                   "forms oldest first. window: how much of its part static takes to close on a note; static: its candidates, "
-                  "steps along the key from the true note, the first kept longest, and its hiss. summons (T-598, C-419): "
+                  "steps along the key from the true note, the first kept longest; T-611: chord, how many of them sound with the true note, cents, how far out a candidate is a step from it (sharp above, flat below) and trueCents, how flat the true note, each scaled by (1 - sure); floor, the hiss it replaced, 0. summons (T-598, C-419): "
                   "each daemon's OPENING as PLAY's freestyle listens for it -- [the key wheel it is played on (a minor song "
                   "on its relative major's), its pitch classes in order, null where any button stands for a note the wheel "
                   "cannot play]; heard at the end of what was played, octave-blind. shiny (T-602, C-482): the notes a "
@@ -398,7 +406,7 @@ def songs_table(sp=None):
                   "knows its own verse whole; words, a few words shown in italics between the verses' quotes. Every note DRAFT.",
         "ring": NOTE_RING,
         "window": WINDOW,
-        "static": {"candidates": STATIC, "floor": STATIC_FLOOR},
+        "static": {"candidates": STATIC, "floor": 0, "chord": CHORD, "cents": CHORD_CENTS, "trueCents": TRUE_CENTS},
         "keys": {t: {"tonic": v[0], "minor": v[1], "name": key_name(v[0], v[1]), "why": v[2]} for t, v in KEYS.items()},
         "spare": SPARE,
         "colours": {str(pc): pc_colours(pc) for pc in range(12)},
@@ -452,26 +460,29 @@ def key_step(midi, k, tonic, minor):
     return n
 
 
+def chord_of(part, key, near):
+    """T-611: a static note's CHORD at `near` (0..1 of the way to learned): [(midi with its cents, as a float), its
+    loudness of a learned note's] -- the true note first, then the candidates still kept that sound with it."""
+    keep = int(len(STATIC) * (1 - near) + 0.5)            # rounded half up, as the engine and the companion round it
+    out = [(key - TRUE_CENTS * (1 - near) / 100, (200 + 56 * near) / 256)]
+    for k in STATIC[:min(keep, CHORD)]:
+        c = key_step(key, k, part["tonic"], part["minor"])
+        out.append((c + (1 if k > 0 else -1) * CHORD_CENTS * abs(k) * (1 - near) / 100, (64 + 96 * (1 - near)) / 256))
+    return out
+
+
 def _static(part, key, dur, near, seed):
     """A note not yet learned (the user: "a lot of agreeing potential notes are the static and gradually the noise is
-    removed until just the daemon's song note is revealed"): the true note among CANDIDATES in the key, the least
-    agreeing leaving first as `near` goes 0..1, each at a breath of its own, over a hiss that fades as it closes."""
+    removed until just the daemon's song note is revealed"; T-611: "a chord of all the potential notes, but where that
+    chord is intentionally out of tune"): the true note and its nearest candidates held together, out of tune, the
+    candidates leaving and the rest coming into tune as `near` goes 0..1. `seed` is kept for the callers."""
     import numpy as np
-    from scipy.signal import lfilter
-    r = np.random.RandomState(seed)
     n = int(dur * SR)
-    keep = round(len(STATIC) * (1 - near))
-    cands = [key_step(key, k, part["tonic"], part["minor"]) for k in STATIC[:keep]]
-    true_w = 0.25 + 0.75 * near
-    out = _harp(key, dur, 0.7 * true_w)[:n]
-    out = np.pad(out, (0, max(0, n - len(out))))
-    for c in cands:                                         # the cloud: each candidate a little late, a little soft
-        lag = int(r.uniform(0, 0.035) * SR)
-        z = _harp(c, max(0.05, dur - lag / SR), 0.7 * (1 - true_w) / max(1, len(cands)) * 2.2)[:n - lag]
-        out[lag:lag + len(z)] += z
-    hiss = lfilter([0.25], [1, -0.75], r.uniform(-1, 1, n))  # the noise under it, gone by the time it is learned
-    env = np.minimum(1, np.arange(n) / (0.01 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.04 * SR))
-    return out + hiss * env * STATIC_FLOOR * (1 - near) ** 2
+    out = np.zeros(n)
+    for m, loud in chord_of(part, key, near):
+        z = _harp(m, dur, 0.8 * loud)[:n]
+        out[:len(z)] += z
+    return out
 
 
 def render(form_parts, learned, window=WINDOW):
@@ -693,6 +704,11 @@ def engine_header(sp=None):
            "// the true note, the most agreeing first (a candidate leaves as the note is learned, the last listed first)",
            "#define SONG_WINDOW %d" % round(WINDOW * LEARN_MAX),
            "static const s8 sSongStatic[] = {%s};" % ", ".join(str(c) for c in STATIC),
+           "// T-611: a static note's chord -- the true note and at most this many candidates, a candidate this many cents",
+           "// out a step from the true note (sharp above, flat below), the true note this many flat, scaled by how far",
+           "#define SONG_CHORD       %d" % CHORD,
+           "#define SONG_CHORD_CENTS %d" % CHORD_CENTS,
+           "#define SONG_TRUE_CENTS  %d" % TRUE_CENTS,
            "",
            "// a note: its MIDI key, its length in half beats, and the share of its part (of %d) at which it is learned;"
            % LEARN_MAX,
@@ -906,13 +922,19 @@ FPS = 60
 FLICKER = 4                                                # a static note changes its pitch every this many frames
 
 
+def engine_cents(cents, near):
+    """T-611: `cents` scaled by how far a note is from learned (near 0..255), in the engine's pitch units (256 a
+    semitone), as daemon_song.c's Out() rounds it."""
+    return cents * 256 * (255 - near) // (100 * 255)
+
+
 def lcg(x):
     return (x * 25173 + 13849) & 0xFFFF
 
 
 def engine_render(rows_by_id, forms, shares, allusion=0):
     """A song as the engine plays it: forms oldest first, each with its share (0..255); allusion: only that many notes
-    of the one form. The melody and bass are the harp on SE2 and SE3, the hiss the noise channel on SE1."""
+    of the one form. The melody and bass are the harp on SE2 and SE3, a static note's chord the harp on SE1 (T-611)."""
     import numpy as np
     spf = SR / FPS
     out = []
@@ -932,30 +954,23 @@ def engine_render(rows_by_id, forms, shares, allusion=0):
             b = f_of(ends[j]) if ends[j] is not None else a + 120
             nfr = min(b - a, 120)
             if share >= learn:
-                pitches, vol, near = [m] * nfr, 1.0, None
+                vol, near = 1.0, None
             else:
                 near = max(0, min(255, (share - (learn - round(WINDOW * LEARN_MAX))) * 255 // round(WINDOW * LEARN_MAX)))
                 vol = (200 + 56 * near // 255) / 256
-                rng = (form * 31 + j * 7 + 1) & 0xFFFF
-                keep = (8 * (255 - near) + 127) // 255
-                p_true = 64 + 191 * near // 255
-                pitches, cur = [], m
-                for fr in range(nfr):
-                    if fr % FLICKER == 0:
-                        rng = lcg(rng)
-                        cur = m
-                        if keep and (rng >> 8) >= p_true:
-                            rng = lcg(rng)
-                            cur = key_step(m, STATIC[(rng >> 8) % keep], r["tonic"], r["minor"])
-                    pitches.append(cur)
-            z = _harp_bent(pitches, spf) * 0.8 * vol
+            # T-611: the tune holds its true note, TRUE_CENTS flat at nothing learned (the follower's drawing still
+            # flickers among the candidates, the sound does not); the chord's voices are SE1's tracks, as daemon_song.c
+            true = m - (0 if near is None else engine_cents(TRUE_CENTS, near) / 256)
+            z = _harp_bent([true] * nfr, spf) * 0.8 * vol
             i0 = int(a * spf)
             y[i0:i0 + len(z)] += z[:len(y) - i0]
             if near is not None:
-                nv = 80 * (255 - near) ** 2 // 65025 / 256
-                hs = int(nfr * spf)
-                rs = np.random.RandomState(j)
-                y[i0:i0 + hs] += (rs.uniform(-1, 1, hs) * 0.8 * nv)[:len(y) - i0]
+                keep = (8 * (255 - near) + 127) // 255
+                cv = (64 + 96 * (255 - near) // 255) / 256
+                for k in STATIC[:min(keep, CHORD)]:
+                    c = key_step(m, k, r["tonic"], r["minor"]) + (1 if k > 0 else -1) * engine_cents(CHORD_CENTS * abs(k), near) / 256
+                    z = _harp_bent([c] * nfr, spf) * 0.8 * cv
+                    y[i0:i0 + len(z)] += z[:len(y) - i0]
         cum = 0
         if not allusion:
             for m, half in r["bass"]:

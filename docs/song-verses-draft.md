@@ -150,10 +150,15 @@ was lengthened, and none was left out.
   the verse's pitches with its rhythm kept, about 2.3 times its song's pace. The type's voice stays; a second type ends
   on the flute, on the hook's own last note. `tools/gencries.py`; `docs/cries-design-2026-11-17.md` has the rest.
 
+**The detuned chord (2026-11-30, T-611):** a note not yet learned sounds as a chord -- the true note and its two
+nearest candidates held together, each out of tune (9 cents a step from the true note, sharp above and flat below; the
+true note 6 flat), coming into tune as it closes, the true note last. The hiss is gone; the sheet music still flickers.
+The game, gensongs' previews and the companion (app and widget) play it from the same three numbers in songs.json.
+Listen in `audio/drafts/t611_chord/`.
+
 **Not built yet:**
 - the quotation's words appearing as the daemon sings (T-610 and C-485, which wait on T-599);
 - ALMOST in the companion's PLAY FREELY;
-- the out-of-tune chord for an unlearned note (T-611).
 
 Steps 1 and 2 can run side by side. Step 3 follows step 2 a batch behind, so the first types can be heard while the
 last are still being written.

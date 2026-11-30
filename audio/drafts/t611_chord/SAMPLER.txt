@@ -1,0 +1,21 @@
+T-611 -- AN UNLEARNED NOTE AS A CHORD, NOT A HISS (DRAFT, for the user's ear)
+
+The user, 2026-11-23: "why not make it like a chord of all the potential notes, but where that chord is intentionally
+out of tune".
+
+A note a daemon has not learned now sounds as a chord: the true note and the two most agreeing candidates still kept
+(a third above and a third below, along the key), held together. Each candidate is 9 cents out of tune for every step
+it stands from the true note -- sharp above, flat below, so 18 cents for the thirds -- and the true note 6 cents flat.
+All of it scales with how far the note is from learned: as it closes, the candidates leave and what is left comes into
+tune, the true note last and in tune. The noise channel's hiss is gone. The sheet music still flickers among every
+candidate, as before; only the sound changed.
+
+Two candidates because the cartridge mixes five sample voices and a song's tune and bass already hold two.
+The game (src/daemon_song.c), these previews (tools/gensongs.py) and the companion (the app and its widget) play the
+same chord from the same three numbers in songs.json: chord 2, cents 9, trueCents 6.
+
+  hiss_then_chord.mp3   each pair: the old hiss, then the chord -- ROVERCUB at none and half of its part learned,
+                        then TANGENT the same (as the engine plays them, modelled frame by frame)
+  chord_*.mp3           the chord alone: ROVERCUB and TANGENT at 0 and 50 per cent, and ROVERCUB's evolution song
+
+Rendered by tools/gensongs.py's engine model, not recorded from a cartridge.
