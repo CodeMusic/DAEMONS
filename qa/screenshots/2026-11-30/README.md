@@ -7,3 +7,45 @@ In the order they were taken, each with the caption it was sent with. Every word
 C-582, rendered on the Mac from the Tab5's own drawing rules (not flashed yet): STARR drawn whole; FEED's fruit two bites in; DRINK's glass two-thirds; TRAIN's notes rising and the error flying back in green.
 
 ![30Nov2026 - C582 - Tab5 den - sprite, fruit, glass, TRAIN song (rendered on the Mac) - 1](30Nov2026%20-%20C582%20-%20Tab5%20den%20-%20sprite%2C%20fruit%2C%20glass%2C%20TRAIN%20song%20%28rendered%20on%20the%20Mac%29%20-%201.png)
+
+### 30Nov2026 - C622 - JOURNEY PROGRESSION on a scratch companion - 3
+
+PROGRESSION on JOURNEY: THE JOURNEY's level and run of days, the goal as a main quest with its chapters, side quests and THE LOG (test data, phone width)
+
+![30Nov2026 - C622 - JOURNEY PROGRESSION on a scratch companion - 3](30Nov2026%20-%20C622%20-%20JOURNEY%20PROGRESSION%20on%20a%20scratch%20companion%20-%203.jpg)
+
+### 30Nov2026 - C629 - the journal in WORDS and EMOJI ALONE - 4
+
+The journal's two tongues: an entry in EMOJI ALONE shown as its ideas (7 ideas, 1 in words), and the switch on a new entry (test data)
+
+![30Nov2026 - C629 - the journal in WORDS and EMOJI ALONE - 4](30Nov2026%20-%20C629%20-%20the%20journal%20in%20WORDS%20and%20EMOJI%20ALONE%20-%204.jpg)
+
+### 30Nov2026 - C629 - the journal in WORDS and EMOJI ALONE - 5
+
+The journal's two tongues: an entry in EMOJI ALONE shown as its ideas (7 ideas, 1 in words), and the switch on a new entry (test data)
+
+![30Nov2026 - C629 - the journal in WORDS and EMOJI ALONE - 5](30Nov2026%20-%20C629%20-%20the%20journal%20in%20WORDS%20and%20EMOJI%20ALONE%20-%205.png)
+
+### 30Nov2026 - C631 - NOTES on a scratch companion - 6
+
+NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a list ticked; one brought in from the phone; a note in EMOJI ALONE, and KEEP IN THE HOARD on a hub with no room yet (test data)
+
+![30Nov2026 - C631 - NOTES on a scratch companion - 6](30Nov2026%20-%20C631%20-%20NOTES%20on%20a%20scratch%20companion%20-%206.jpg)
+
+### 30Nov2026 - C631 - NOTES on a scratch companion - 7
+
+NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a list ticked; one brought in from the phone; a note in EMOJI ALONE, and KEEP IN THE HOARD on a hub with no room yet (test data)
+
+![30Nov2026 - C631 - NOTES on a scratch companion - 7](30Nov2026%20-%20C631%20-%20NOTES%20on%20a%20scratch%20companion%20-%207.jpg)
+
+### 30Nov2026 - C631 - NOTES on a scratch companion - 8
+
+NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a list ticked; one brought in from the phone; a note in EMOJI ALONE, and KEEP IN THE HOARD on a hub with no room yet (test data)
+
+![30Nov2026 - C631 - NOTES on a scratch companion - 8](30Nov2026%20-%20C631%20-%20NOTES%20on%20a%20scratch%20companion%20-%208.jpg)
+
+### 30Nov2026 - C631 - NOTES on a scratch companion - 9
+
+NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a list ticked; one brought in from the phone; a note in EMOJI ALONE, and KEEP IN THE HOARD on a hub with no room yet (test data)
+
+![30Nov2026 - C631 - NOTES on a scratch companion - 9](30Nov2026%20-%20C631%20-%20NOTES%20on%20a%20scratch%20companion%20-%209.png)
