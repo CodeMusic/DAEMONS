@@ -49,3 +49,9 @@ NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a lis
 NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a list ticked; one brought in from the phone; a note in EMOJI ALONE, and KEEP IN THE HOARD on a hub with no room yet (test data)
 
 ![30Nov2026 - C631 - NOTES on a scratch companion - 9](30Nov2026%20-%20C631%20-%20NOTES%20on%20a%20scratch%20companion%20-%209.png)
+
+### 30Nov2026 - C628 - THE THRESHOLD and THE SANCTUM on the HackberryPis canvas - 10
+
+C-628: the HackberryPi's new front, drawn on a Mac as its 360x360 canvas (DRAFT words; pretend networks and a pretend release). THE THRESHOLD's doors, THE SANCTUM, NETWORK and its passphrase, PROGRAM, POWER, DEPART asking once more, and the doors on the first 320x170 canvas. Not yet seen on the handheld (companion 3406fdab).
+
+![30Nov2026 - C628 - THE THRESHOLD and THE SANCTUM on the HackberryPis canvas - 10](30Nov2026%20-%20C628%20-%20THE%20THRESHOLD%20and%20THE%20SANCTUM%20on%20the%20HackberryPis%20canvas%20-%2010.png)
