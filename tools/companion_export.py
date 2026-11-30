@@ -486,7 +486,13 @@ def charmap_table():
         m = re.match(r"^'(.)'\s*=\s*([0-9A-Fa-f]{2})\s*$", line)
         if m and m.group(2).upper() not in table:
             table[m.group(2).upper()] = m.group(1)
-    return {"_about": "byte (hex) -> character; 0xFF ends a string", "bytes": table}
+    #  C-569: the message box's own glyph widths (src/text.c), so the hub's checker wraps a line to 208px as the game will
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from fontwidth import glyph_widths
+    w = glyph_widths(gba=GBA)
+    widths = {ch: w[int(h, 16)] for h, ch in table.items() if int(h, 16) < len(w)}
+    return {"_about": "byte (hex) -> character; 0xFF ends a string. widths: px a character in the message box's font",
+            "bytes": table, "widths": widths}
 
 
 #  The Xenith week (the user's own framework and the Programmer's Guide, as the user gave it 2026-10-07): each day's
