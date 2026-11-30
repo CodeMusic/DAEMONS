@@ -1276,7 +1276,7 @@ at once.
 # What you decided {#review .t-CONTEXT}
 
 You read the design on 2026-11-24 and answered its twelve questions by choice. Two of your answers added to the
-design, and five things are still open.
+design, and four things are still open.
 
 ## The twelve answers {#questions}
 
@@ -1292,7 +1292,7 @@ design, and five things are still open.
 | **8** | Where its tickets live | **A Redmine project and a lane of its own, BODIES.** Its tickets are B-1 onward. |
 | **9** | THE BRAIN's interface | **A repository of its own, now.** |
 | **10** | The words | **All kept**, DRAFT as ever. |
-| **11** | Where this book stands | **On the DESIGNS shelf, and read aloud**, in a voice you pick from three samples. |
+| **11** | Where this book stands | **On the DESIGNS shelf, and read aloud**, in WORKSHOP, the voice you picked from three samples. |
 | **12** | The second robot | Its name and its API, when you have them. |
 
 ## Two things you added {#added}
@@ -1306,9 +1306,8 @@ design, and five things are still open.
 
 1. **The wake word itself.** RoverByteOS used "hey rover".
 2. **The kit on the bench**: five questions (Part 12).
-3. **This book's voice**: three samples for you to choose from.
-4. **Whether a daemon's speech also starts small on the phone and the watch.**
-5. **The second robot's name and API.**
+3. **Whether a daemon's speech also starts small on the phone and the watch.**
+4. **The second robot's name and API.**
 
 ## Sources {#sources}
 

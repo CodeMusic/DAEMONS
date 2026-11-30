@@ -65,8 +65,8 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     "sorcerer": {"blend": {"bm_lewis": 0.6, "am_onyx": 0.4}, "speed": 0.88, "sentence": 0.45, "pitch": -1.0,
                  "tone": "bass=g=2:f=150"},
     #  EMBODIED, the design (T-617, T-634): a man at a bench, plain, warm and practical -- someone who builds the thing he
-    #  is describing; picked by the user from three samples, 2026-11-24 ("A: workshop"). Not in BOOK_VOICE until the book
-    #  is recorded (UNVOICED, below)
+    #  is describing; picked by the user from three samples, 2026-11-24 ("A: workshop"); recorded on this Mac, the user's
+    #  choice of 2026-11-30 (T-634)
     "workshop": {"blend": {"am_adam": 0.6, "am_michael": 0.4}, "speed": 0.97, "sentence": 0.35},
     #  THE SITE (EUDAIMONIA's manual): bright and brisk, a clerk who knows where every ticket is -- picked by the user
     #  from three samples, 2026-11-29 ("C: clerk"); none of the dawn half's voices in it
@@ -76,20 +76,16 @@ BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eud
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
               "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone",
-              "shadow": "sorcerer", "site": "clerk"}
+              "shadow": "sorcerer", "site": "clerk", "embodied": "workshop"}
 FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-audio", "eudaimon": "the-vault-audio-2",
         "unity": "the-vault-audio-3", "textbook": "principles-of-mind",   # -2, -3: the names the companion fetches (C-299)
         "quick": "quick-start", "manual": "the-players-manual", "companion": "the-companion",
         "social": "playing-together", "tiiny": "a-bigger-mind", "etymology": "the-old-word",
         "origin": "the-origin-audio", "watch": "the-watch",
         "glass": "the-glasses", "cardputer": "the-cardputers", "kodedot": "the-kode-dot",
-        "shadow": "the-spell-left-running", "site": "the-site"}
+        "shadow": "the-spell-left-running", "site": "the-site", "embodied": "embodied"}
 #  a book with no voice on purpose; --check names any other book that has none (T-543: a new book is never left silent)
-UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf",
-            #  T-634: read aloud, the user's choice (T-617's question 11), in the voice they picked, "workshop". It stays
-            #  here until it is recorded -- on roverbyteseer, after the plan is shown to the user (about an hour and a
-            #  half of tables) -- so the audio gate passes meanwhile; then it moves to BOOK_VOICE and FILE
-            "embodied": "EMBODIED's voice is chosen (workshop) and its recording is planned with the user first (T-634)"}
+UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf"}
 RATE = {"textbook": "48k"}       # a long book a little lighter, under GitHub's 50 MB; the rest 64k
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back

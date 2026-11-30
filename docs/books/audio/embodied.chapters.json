@@ -1,0 +1,507 @@
+{
+ "book": "embodied",
+ "voice": "workshop",
+ "blend": {
+  "am_adam": 0.6,
+  "am_michael": 0.4
+ },
+ "speed": 0.97,
+ "sentence": 0.35,
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "059c58178df54489",
+ "duration": 5389.59,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "Embodied",
+   "start": 0.0,
+   "end": 8.56
+  },
+  {
+   "kind": "section",
+   "title": "What this is",
+   "start": 8.56,
+   "end": 76.71
+  },
+  {
+   "kind": "entry",
+   "title": "What you asked for",
+   "start": 76.71,
+   "end": 161.97
+  },
+  {
+   "kind": "entry",
+   "title": "What it is not",
+   "start": 161.97,
+   "end": 206.53
+  },
+  {
+   "kind": "entry",
+   "title": "The design, on one page",
+   "start": 206.53,
+   "end": 388.49
+  },
+  {
+   "kind": "section",
+   "title": "Where it comes from",
+   "start": 388.49,
+   "end": 402.4
+  },
+  {
+   "kind": "entry",
+   "title": "The Rover line",
+   "start": 402.4,
+   "end": 435.7
+  },
+  {
+   "kind": "entry",
+   "title": "What RoverByteOS already proved",
+   "start": 435.7,
+   "end": 631.41
+  },
+  {
+   "kind": "entry",
+   "title": "What the companion already has",
+   "start": 631.41,
+   "end": 773.86
+  },
+  {
+   "kind": "entry",
+   "title": "What others have found",
+   "start": 773.86,
+   "end": 903.84
+  },
+  {
+   "kind": "section",
+   "title": "The shape",
+   "start": 903.84,
+   "end": 906.25
+  },
+  {
+   "kind": "entry",
+   "title": "Three layers",
+   "start": 906.25,
+   "end": 980.02
+  },
+  {
+   "kind": "entry",
+   "title": "The words",
+   "start": 980.02,
+   "end": 1057.75
+  },
+  {
+   "kind": "entry",
+   "title": "One body program, in THE BRAIN's regions",
+   "start": 1057.75,
+   "end": 1254.76
+  },
+  {
+   "kind": "section",
+   "title": "The wrapper",
+   "start": 1254.76,
+   "end": 1272.42
+  },
+  {
+   "kind": "entry",
+   "title": "The sheet",
+   "start": 1272.42,
+   "end": 1299.16
+  },
+  {
+   "kind": "entry",
+   "title": "The driver",
+   "start": 1299.16,
+   "end": 1423.08
+  },
+  {
+   "kind": "entry",
+   "title": "Two levels of access",
+   "start": 1423.08,
+   "end": 1470.29
+  },
+  {
+   "kind": "entry",
+   "title": "Senses, by kind",
+   "start": 1470.29,
+   "end": 1559.98
+  },
+  {
+   "kind": "entry",
+   "title": "The body check",
+   "start": 1559.98,
+   "end": 1616.92
+  },
+  {
+   "kind": "entry",
+   "title": "Adding a body",
+   "start": 1616.92,
+   "end": 1645.65
+  },
+  {
+   "kind": "section",
+   "title": "The repertoire",
+   "start": 1645.65,
+   "end": 1659.12
+  },
+  {
+   "kind": "entry",
+   "title": "An action",
+   "start": 1659.12,
+   "end": 1702.11
+  },
+  {
+   "kind": "entry",
+   "title": "Where an action comes from",
+   "start": 1702.11,
+   "end": 1754.82
+  },
+  {
+   "kind": "entry",
+   "title": "Postures",
+   "start": 1754.82,
+   "end": 1786.2
+  },
+  {
+   "kind": "entry",
+   "title": "Channels",
+   "start": 1786.2,
+   "end": 1835.92
+  },
+  {
+   "kind": "entry",
+   "title": "The gate",
+   "start": 1835.92,
+   "end": 1942.08
+  },
+  {
+   "kind": "entry",
+   "title": "STOP",
+   "start": 1942.08,
+   "end": 2003.39
+  },
+  {
+   "kind": "entry",
+   "title": "Manner",
+   "start": 2003.39,
+   "end": 2052.47
+  },
+  {
+   "kind": "section",
+   "title": "The performance",
+   "start": 2052.47,
+   "end": 2077.48
+  },
+  {
+   "kind": "entry",
+   "title": "The format",
+   "start": 2077.48,
+   "end": 2172.75
+  },
+  {
+   "kind": "entry",
+   "title": "Teaching the model",
+   "start": 2172.75,
+   "end": 2212.69
+  },
+  {
+   "kind": "entry",
+   "title": "Three dialects, one performance",
+   "start": 2212.69,
+   "end": 2259.57
+  },
+  {
+   "kind": "entry",
+   "title": "Actions that ask",
+   "start": 2259.57,
+   "end": 2307.42
+  },
+  {
+   "kind": "entry",
+   "title": "Performing",
+   "start": 2307.42,
+   "end": 2360.8
+  },
+  {
+   "kind": "entry",
+   "title": "Spoken over",
+   "start": 2360.8,
+   "end": 2399.68
+  },
+  {
+   "kind": "entry",
+   "title": "The turn",
+   "start": 2399.68,
+   "end": 2452.51
+  },
+  {
+   "kind": "section",
+   "title": "The daemon and the body",
+   "start": 2452.51,
+   "end": 2455.7
+  },
+  {
+   "kind": "entry",
+   "title": "A body is a device that carries",
+   "start": 2455.7,
+   "end": 2503.73
+  },
+  {
+   "kind": "entry",
+   "title": "What belongs to whom",
+   "start": 2503.73,
+   "end": 2570.3
+  },
+  {
+   "kind": "entry",
+   "title": "Arriving and leaving",
+   "start": 2570.3,
+   "end": 2623.27
+  },
+  {
+   "kind": "entry",
+   "title": "What the body gives back",
+   "start": 2623.27,
+   "end": 2664.5
+  },
+  {
+   "kind": "section",
+   "title": "Links",
+   "start": 2664.5,
+   "end": 2672.28
+  },
+  {
+   "kind": "entry",
+   "title": "Bluetooth",
+   "start": 2672.28,
+   "end": 2820.75
+  },
+  {
+   "kind": "entry",
+   "title": "Wi-Fi",
+   "start": 2820.75,
+   "end": 2896.98
+  },
+  {
+   "kind": "entry",
+   "title": "Tailscale",
+   "start": 2896.98,
+   "end": 2924.02
+  },
+  {
+   "kind": "entry",
+   "title": "The body's own door",
+   "start": 2924.02,
+   "end": 2972.02
+  },
+  {
+   "kind": "entry",
+   "title": "Keys",
+   "start": 2972.02,
+   "end": 2989.91
+  },
+  {
+   "kind": "section",
+   "title": "Which computer",
+   "start": 2989.91,
+   "end": 3284.67
+  },
+  {
+   "kind": "entry",
+   "title": "Where it thinks",
+   "start": 3284.67,
+   "end": 3453.38
+  },
+  {
+   "kind": "section",
+   "title": "Learning the body",
+   "start": 3453.38,
+   "end": 3475.72
+  },
+  {
+   "kind": "entry",
+   "title": "Three ways, and they are the starters' three",
+   "start": 3475.72,
+   "end": 3516.16
+  },
+  {
+   "kind": "entry",
+   "title": "What the research rules out",
+   "start": 3516.16,
+   "end": 3606.66
+  },
+  {
+   "kind": "entry",
+   "title": "What it can measure",
+   "start": 3606.66,
+   "end": 3670.0
+  },
+  {
+   "kind": "entry",
+   "title": "The trial harness",
+   "start": 3670.0,
+   "end": 3743.37
+  },
+  {
+   "kind": "entry",
+   "title": "SHOWN",
+   "start": 3743.37,
+   "end": 3798.93
+  },
+  {
+   "kind": "entry",
+   "title": "TRIED",
+   "start": 3798.93,
+   "end": 3865.45
+  },
+  {
+   "kind": "entry",
+   "title": "FOUND",
+   "start": 3865.45,
+   "end": 3931.39
+  },
+  {
+   "kind": "entry",
+   "title": "Learning to speak",
+   "start": 3931.39,
+   "end": 4055.58
+  },
+  {
+   "kind": "entry",
+   "title": "The night",
+   "start": 4055.58,
+   "end": 4102.24
+  },
+  {
+   "kind": "entry",
+   "title": "Rules of practice",
+   "start": 4102.24,
+   "end": 4161.73
+  },
+  {
+   "kind": "section",
+   "title": "Keeping it safe",
+   "start": 4161.73,
+   "end": 4170.81
+  },
+  {
+   "kind": "entry",
+   "title": "What a model can never do",
+   "start": 4170.81,
+   "end": 4193.61
+  },
+  {
+   "kind": "entry",
+   "title": "What the body does without being asked",
+   "start": 4193.61,
+   "end": 4232.61
+  },
+  {
+   "kind": "entry",
+   "title": "What it cannot promise",
+   "start": 4232.61,
+   "end": 4278.07
+  },
+  {
+   "kind": "section",
+   "title": "The first body: the PiDog",
+   "start": 4278.07,
+   "end": 4287.85
+  },
+  {
+   "kind": "entry",
+   "title": "What it has",
+   "start": 4287.85,
+   "end": 4376.64
+  },
+  {
+   "kind": "entry",
+   "title": "Its brain: a Zero and a kit",
+   "start": 4376.64,
+   "end": 4482.83
+  },
+  {
+   "kind": "entry",
+   "title": "Its given actions",
+   "start": 4482.83,
+   "end": 4553.47
+  },
+  {
+   "kind": "entry",
+   "title": "Its reflexes",
+   "start": 4553.47,
+   "end": 4580.41
+  },
+  {
+   "kind": "entry",
+   "title": "Traps this wrapper has to cover",
+   "start": 4580.41,
+   "end": 4678.53
+  },
+  {
+   "kind": "entry",
+   "title": "Without the robot: the simulated body",
+   "start": 4678.53,
+   "end": 4729.43
+  },
+  {
+   "kind": "section",
+   "title": "A body you command",
+   "start": 4729.43,
+   "end": 4850.26
+  },
+  {
+   "kind": "section",
+   "title": "Building it",
+   "start": 4850.26,
+   "end": 4852.75
+  },
+  {
+   "kind": "entry",
+   "title": "The repository",
+   "start": 4852.75,
+   "end": 4918.3
+  },
+  {
+   "kind": "entry",
+   "title": "Phases",
+   "start": 4918.3,
+   "end": 5074.13
+  },
+  {
+   "kind": "entry",
+   "title": "What changes elsewhere",
+   "start": 5074.13,
+   "end": 5134.55
+  },
+  {
+   "kind": "entry",
+   "title": "Risks",
+   "start": 5134.55,
+   "end": 5248.19
+  },
+  {
+   "kind": "section",
+   "title": "What you decided",
+   "start": 5248.19,
+   "end": 5261.15
+  },
+  {
+   "kind": "entry",
+   "title": "The twelve answers",
+   "start": 5261.15,
+   "end": 5349.84
+  },
+  {
+   "kind": "entry",
+   "title": "Two things you added",
+   "start": 5349.84,
+   "end": 5372.04
+  },
+  {
+   "kind": "entry",
+   "title": "Still open",
+   "start": 5372.04,
+   "end": 5389.59
+  }
+ ]
+}
