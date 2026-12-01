@@ -193,3 +193,15 @@ E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting,
 E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting, an answer on a phone -- on a scratch copy with TEST questions only -- and the live dashboard, where none has been asked yet (T-653 writes them)
 
 ![30Nov2026 - E31 - agents talking - 38](30Nov2026%20-%20E31%20-%20agents%20talking%20-%2038.jpg)
+
+### 30Nov2026 - C485 - ROVERCUB summoned, 38 percent known - 34
+
+C-485 on a scratch companion (synthetic save, DRAFT): PLAY FREELY in F, ROVERCUB's seven-note opening played -- it comes, sings its verse as it knows it (38%), and its words form under the staff in their notes' colours as far as it has learned; the rest are symbol-words whose colour moves among the notes they might be (the game's T-610 rule)
+
+![30Nov2026 - C485 - ROVERCUB summoned, 38 percent known - 34](30Nov2026%20-%20C485%20-%20ROVERCUB%20summoned%2C%2038%20percent%20known%20-%2034.png)
+
+### 30Nov2026 - C485 - ROVERBYTE summoned, its song whole - 35
+
+C-485: ROVERBYTE, held and knowing its verse whole, sings its whole line -- ROVERCUB's verse, the hidden chorus in italics, ROVERSEER's, the chorus, its own -- every word clear; on a phone it then says its own verse in its voice (daemon:3), here on the site only LET IT GO ON ITS WAY. DRAFT
+
+![30Nov2026 - C485 - ROVERBYTE summoned, its song whole - 35](30Nov2026%20-%20C485%20-%20ROVERBYTE%20summoned%2C%20its%20song%20whole%20-%2035.png)
