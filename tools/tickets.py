@@ -62,6 +62,14 @@ TICKET_TABLES = ("what", "ticket")  # the first column a table of tickets is hea
 # a section heading -> the ticket's status in Redmine (struck through is Closed wherever it stands)
 STATUS = [("Ready", "Ready"), ("Blocked", "Blocked"), ("Wants a decision", "Needs decision"),
           ("Deferred", "Deferred"), ("Closed", "Closed")]
+# T-650 (FRM/README.md, "A ticket's way"): Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development ->
+# In progress -> (Code Review) -> Closed, and Awaiting Feedback for a question. Ready and Needs decision are the old
+# names, used only where Redmine has not got the new ones yet.
+QUEUED = ("Ready for Development", "Cycle Backlog", "Ready", "Revolution Backlog", "Backlog")
+
+
+def status_of(statuses, new, old):
+    return statuses[new] if new in statuses else statuses[old]
 
 
 def ticket_key(p, n, sfx):
@@ -690,7 +698,7 @@ def new_ticket(a):
         owner = ids[a.to]
     # the Ready table: the run of the open tickets (the companion, eudaimonia and embodied have one table)
     issues = rm.issues(a.project)
-    ready = [cf(i) for i in issues if i["status"]["name"] == "Ready"] or [cf(i) for i in issues]
+    ready = [cf(i) for i in issues if i["status"]["name"] in QUEUED] or [cf(i) for i in issues]
     run = max(int(c["Run"]) for c in ready if c.get("Run"))
     desc = f"**{a.title}** (*{a.source}*)" + (f": {a.body}" if a.body else "")
     for attempt in range(5):
@@ -706,12 +714,13 @@ def new_ticket(a):
             vals.update({"State": EMPTY, "See": a.where or EMPTY})
         made = rm.call("POST", "/issues.json", {"issue": {
             "project_id": p["id"], "tracker_id": next(x["id"] for x in p["trackers"] if x["name"] == "Job"),
-            "status_id": statuses["Ready"], "assigned_to_id": owner, "subject": subject_of(desc, key),
+            "status_id": status_of(statuses, "Backlog", "Ready"), "assigned_to_id": owner, "subject": subject_of(desc, key),
             "description": desc, "notes": f"Opened by {me['login']}.",
             "custom_fields": [{"id": p["fields"][n], "value": v} for n, v in vals.items()]}})["issue"]
         twins = sorted(i["id"] for i in rm.issues(a.project) if cf(i).get("Ticket") == key)
         if twins == [made["id"]] or twins[0] == made["id"]:
-            print(f"{key}: opened, Ready, for {a.to or me['login']}  {rm.url}/issues/{made['id']}")
+            print(f"{key}: opened, {'Backlog' if 'Backlog' in statuses else 'Ready'}, for {a.to or me['login']}  "
+                  f"{rm.url}/issues/{made['id']}")
             return
         # we lost the race: leave this issue superseded under a note, and take the next id
         rm.call("PUT", f"/issues/{made['id']}.json", {"issue": {
@@ -868,7 +877,7 @@ def main():
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
                       ("assign", "give a ticket to a lane"), ("claim", "take a ticket: In progress, yours, a branch"),
                       ("close", "close a ticket with the commit that closed it"),
-                      ("ask", "put a question to the user: Needs decision, its choices listed for THE DASHBOARD")):
+                      ("ask", "put a question to the user: Awaiting Feedback, its choices listed for THE DASHBOARD")):
         x = sub.add_parser(name, help=hlp)
         x.add_argument("--lane", help="work as this lane (its key in ~/.redmine.env): game, story, audio, art, app, "
                                       "hub, esp32, pi-zero, playground, body, docs, ops")
@@ -945,14 +954,14 @@ def main():
             return
         if a.cmd == "ask":
             # EUDAIMONIA's dashboard (E-1) shows WAITING ON YOU, and draws a "Choices:" list as buttons; the user's
-            # answer comes back as a note and the ticket returns to Ready for its lane
+            # answer comes back as a note and the ticket returns to In progress for its lane
             if "\n" in a.question or any("\n" in c for c in a.choice) or len(a.choice) > 8:
                 raise SystemExit("ask: one line a question and each choice, at most eight choices")
             note = f"**A question for the user** (*lane {a.lane}, {time.strftime('%Y-%m-%d')}*): {a.question}"
             if a.choice:
                 note += "\n\nChoices:\n" + "\n".join(f"- {c}" for c in a.choice)
-            update(rm, key, {"status_id": statuses["Needs decision"]}, note)
-            print(f"{key}: Needs decision, asked{f' with {len(a.choice)} choices' if a.choice else ''}: it waits on the user")
+            update(rm, key, {"status_id": status_of(statuses, "Awaiting Feedback", "Needs decision")}, note)
+            print(f"{key}: {'Awaiting Feedback' if 'Awaiting Feedback' in statuses else 'Needs decision'}, asked{f' with {len(a.choice)} choices' if a.choice else ''}: it waits on the user")
             return
         old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
         commits = old + [c for c in a.commit if c not in old]

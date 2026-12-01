@@ -49,8 +49,11 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   also holds, as its lane, what is in flight, what waits on the user and what comes next (`--about in-flight`,
   `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go` clears). Its lane's
   page shows it to someone signed in, never publicly -- so keep the words to tickets and plain state, never a secret.
-  `ask` puts a question to the user: *Needs decision*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
-  their answer comes back as a note and the ticket returns to Ready for its lane.
+  `ask` puts a question to the user: *Awaiting Feedback*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
+  their answer comes back as a note and the ticket returns to In progress for its lane. **A ticket's way** (T-650,
+  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; grooming moves it to *Revolution Backlog*, *Cycle Backlog*
+  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
+  decision are retired names, kept only for history.
   Off the tailnet (a cloud session) the tool says Redmine is unreachable: read the mirror, change nothing, and say
   what you would have filed in the handoff.
 - **`docs/lineage.md`** is where the ideas came from — three blogs, 2011–2026.

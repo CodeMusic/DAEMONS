@@ -49,7 +49,11 @@ Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Pr
 | **Code Review** | needs more eyes: **two other lanes' agents** each review the diff and post a note in the ticket (approve, or the changes needed). Also how a ticket asks for the user's own eyes |
 | **Awaiting Feedback** | a question is posted (below); it returns to In Progress with the answer as a comment |
 
-Blocked, Deferred, Closed and Superseded stay; Needs decision becomes Awaiting Feedback.
+Blocked, Deferred, Closed and Superseded stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
+2026**: the new statuses in Redmine (`tools/redmine_setup_tickets.rb`, Backlog the default), every Ready ticket moved to
+Backlog and every Needs decision to Awaiting Feedback; `tickets.py new` opens in Backlog and `ask` sets Awaiting
+Feedback, and EUDAIMONIA's dashboard counts Code Review as work in hand and lists the backlogs as NEXT, nearest first.
+Redmine keeps the name *In progress* (one word changed in five places for nothing).
 
 **Grooming**: before each cycle the ops lane proposes, ranked by priority and age, what goes into the Revolution
 Backlog (before a Revolution) and the Cycle Backlog (before each cycle); the user ticks it on a page. With no answer by
