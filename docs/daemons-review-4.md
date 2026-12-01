@@ -941,12 +941,11 @@ The offline brain on the LLM630 sends raw text to its TTS, and the BOX-3 speaks 
 ::: {.finding .FREEf}
 [FREE]{.tag .FREE}**CI, for free** [no .github/ in any repo]{.ref}
 
-> **PARTLY by v11.422.1: the companion builds its Pi programs and its site on GitHub (C-515); nothing runs its tests.**
-
-
 The server has 93 test files and about 549 cases, and `vitest` and `tsc` are already npm scripts. The app has none,
 and nothing runs any of it automatically. One GitHub Action, plus lifting the patch flow's pure parts (hash → patch
 choice → verify) into a tested module, covers the two places a bug costs a player their save.
+
+> **PARTLY by v11.422.1: the companion builds its Pi programs and its site on GitHub (C-515); nothing runs its tests.**
 :::
 
 ::: {.finding .IDEAf}
