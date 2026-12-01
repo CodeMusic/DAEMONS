@@ -157,3 +157,15 @@ ROOMS on the uConsole's 320x180 canvas (C-649), your first four, drawn on the Ma
 THE SANCTUM's eight rows (C-650) scrolled to THE MIND, and THE MIND's page, on the uConsole's canvas, drawn on the Mac (no mixer or backlight there, so those rows say so). DRAFT, not yet on a device.
 
 ![30Nov2026 - C650 - THE SANCTUMs new rows and THE MIND - 40](30Nov2026%20-%20C650%20-%20THE%20SANCTUMs%20new%20rows%20and%20THE%20MIND%20-%2040.png)
+
+### 30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 41
+
+C-628 (companion d6c23175, DRAFT): the same front of doors on the three boards with no letters, drawn on a Mac from each board's build, not on the devices. Top: the GamePi20's and Game HAT's 320x240 by its pad -- the doors filling the screen with no DEPART, THE SANCTUM, a network that wants a passphrase said plainly, LINK saying how the link is made over SSH, NETWORK with X to listen again, POWER. Second: the DAEMICOM's 480x320 touch screen -- the doors over the daemon's strip, THE SANCTUM, LINK, NETWORK. The networks are a pretend nmcli's, made up.
+
+![30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 41](30Nov2026%20-%20C628%20-%20THE%20THRESHOLD%20on%20the%20GamePi20%20the%20Game%20HAT%20and%20the%20DAEMICOM%20-%2041.png)
+
+### 30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 42
+
+C-628 (companion d6c23175, DRAFT): the same front of doors on the three boards with no letters, drawn on a Mac from each board's build, not on the devices. Top: the GamePi20's and Game HAT's 320x240 by its pad -- the doors filling the screen with no DEPART, THE SANCTUM, a network that wants a passphrase said plainly, LINK saying how the link is made over SSH, NETWORK with X to listen again, POWER. Second: the DAEMICOM's 480x320 touch screen -- the doors over the daemon's strip, THE SANCTUM, LINK, NETWORK. The networks are a pretend nmcli's, made up.
+
+![30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 42](30Nov2026%20-%20C628%20-%20THE%20THRESHOLD%20on%20the%20GamePi20%20the%20Game%20HAT%20and%20the%20DAEMICOM%20-%2042.png)
