@@ -133,3 +133,9 @@ C-490 on a scratch companion (synthetic save): the palette icon on an opened IND
 C-490 on a scratch companion (synthetic save): the palette icon on an opened INDEX entry with DEVELOPER MODE on, and the window it opens -- MUTEX (FLOW, LOGIC): G#/Ab MAJOR bright, LOGIC named and silent, SATURDAY B and MARCH D both outside its key; at a desktop and a phone's width. DRAFT.
 
 ![30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 31](30Nov2026%20-%20C490%20-%20a%20daemons%20palette%20in%20DEVELOPER%20MODE%20-%2031.jpg)
+
+### 30Nov2026 - T610 - the summons words as it sings - 29
+
+T-610, DRAFT: a summoned daemon's words in the text box as it sings, modelled from the engine's own font and widths (not a ROM capture) -- ROVERSEER half learned, ROVERBYTE whole with its chorus, TANGENT with nothing learned
+
+![30Nov2026 - T610 - the summons words as it sings - 29](30Nov2026%20-%20T610%20-%20the%20summons%20words%20as%20it%20sings%20-%2029.png)
