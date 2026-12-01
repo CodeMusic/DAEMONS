@@ -4,7 +4,7 @@
 
 **The answers.** A quotation is **a saying anyone could carry** (no "I"; SWARM's chorus speaks as WE), **up to three lines** of the 208px message box, the place a daemon is native to shown **in the images only**, **a line's quotations growing as they are read in order** (each is its form's VERSE QUOTE, T-613), a dual-type daemon in **its first type's style**, the second only shading it, and MISSINGNO in **ORACLE's**. Every quotation is checked against the daemon's SAID line and measured with `tools/fontwidth.py`.
 
-**How this file is read.** Each daemon is a `**NNN NAME**` line followed by one `>` quote, so `tools/genverses.py` can read it as it reads the draft. A batch is one type, by the first type of each line's first form; the user keeps or redrafts each quote on a private picking page.
+**How this file is read.** Each daemon is a `**NNN NAME**` line followed by one `>` quote, so `tools/genverses.py` can read it as it reads the draft. A batch is one type, by the first type of each line's first form; the user keeps or redrafts each quote on a private picking page. **Every one of the 400 has one (2026-11-30), all DRAFT**: a form whose own first type differs from its line's speaks in its own type's style, and a form in two lines (PENPHIN) is written once.
 
 ## The eighteen styles
 
@@ -1102,25 +1102,9 @@
 > Draw from the world, not only from your last drawing. Fresh fire needs fresh fuel.
 
 
-## Written before the batches (2026-11-19), in the styles picked
+## Batch 15: SWARM -- E major -- THE CHORUS (2026-11-30)
 
-*The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
-
-**019 NIBBLE** (CONTENT; GAMUT)
-
-> Four bits is not much. Enough fours are everything.
-
-**036 OUTLIER** (CONTENT; not found wild)
-
-> Left out of the average is not the same as wrong. It is only far.
-
-**260 BASTET** (CONTENT; THE NEXUS)
-
-> Do a little more than the day asked. That is where making starts.
-
-**135 SEEKMUSAI** (VECTOR; not found wild)
-
-> The nearest answer is only where the search began. Look one further.
+*Cheerful sayings in WE: what many small ones do together that none of them could alone.* 17 lines, 34 forms; CRAWLER, PENDING, HASHSEED as written on 2026-11-19.
 
 **010 CRAWLER** (SWARM; GAMUT)
 
@@ -1130,21 +1114,565 @@
 
 > We each keep a place in line. That is how the line keeps its shape.
 
-**290 HASHSEED** (SWARM; THE SEEDVERSE)
+**012 INDEXER** (SWARM/VECTOR; not found wild)
+
+> We file what we gather so it can be found. What we cannot file, we should remember we set down.
+
+
+**013 SCRAPER** (SWARM/CORRUPT; GAMUT)
+
+> We each take a little, and none of us feels it is much. Let us leave the maker's name on.
+
+**014 BUFFER** (SWARM/CORRUPT; GAMUT)
+
+> We hold it between us until there is somewhere to put it. Let us ask, now and then, where that is.
+
+**015 INJECTOR** (SWARM/CORRUPT; not found wild)
+
+> We read every note aloud with the rest. We should ask which of them were ours to begin with.
+
+
+**046 PAYLOAD** (SWARM/GROWTH; GAMUT)
+
+> What rides with us is not us. We should always be able to say which is which.
+
+**047 ROOTKIT** (SWARM/GROWTH; GAMUT)
+
+> When all of us report that all is well, one of us should go and look.
+
+
+**048 RESIDENT** (SWARM/CORRUPT; GAMUT and THE MARGINS)
+
+> We were inside before anyone looked. Being many is no excuse for not knocking.
+
+**049 SPYWARE** (SWARM/CORRUPT; GAMUT and THE MARGINS)
+
+> Together we see a great deal. What we pass on should be ours to pass.
+
+
+**123 REAPER** (SWARM/VECTOR; GAMUT, CONTEXT edition)
+
+> We clear what has ended so something new can grow. Let us look once at what we cut.
+
+**212 SIGKILL** (SWARM/HARDENED; THE MARGINS, CONTEXT edition)
+
+> We have one word between us, and it ends things. We say it seldom, and together.
+
+
+**127 BLOCKING** (SWARM; GAMUT, CONTENT edition)
+
+> We finish one thing at a time, all of us at once. The rest are waiting; we should tell them so.
+
+
+**165 HUDDLE** (SWARM/VECTOR; GAMUT and THE MARGINS)
+
+> One of us is a pebble. Six of us are a landslide, and very polite about it.
+
+**166 GATHERING** (SWARM/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Each of us came because the others had. That is how every crowd we were ever in began.
+
+
+**167 AMBUSH** (SWARM/CORRUPT; GAMUT and THE MARGINS)
+
+> We wait together, very still. Patience is easier when it is shared.
+
+**168 ENTRAPMENT** (SWARM/CORRUPT; THE MARGINS)
+
+> We spun the web to look like a way through. Let us leave one real way through as well.
+
+
+**193 PERIPHERY** (SWARM/VECTOR; GAMUT and THE MARGINS)
+
+> Between us we see everything at once. One of us should be looking at the middle.
+
+
+**204 STARTLE** (SWARM; GAMUT and THE MARGINS)
+
+> We hang still together for a long season. One touch, and we all move at once.
+
+**205 WITHDRAWAL** (SWARM/HARDENED; THE MARGINS)
+
+> We shut ourselves in together. It is quieter in here, and smaller. One of us should open the door a crack.
+
+
+**213 HOARDING** (SWARM/LEGACY; GAMUT and THE MARGINS)
+
+> We keep everything we find. Inside us it turns into something else. Share it before it does.
+
+
+**214 DRIVE** (SWARM/LOGIC; THE MARGINS)
+
+> We pushed all night, and the thing moved. In the morning, let us agree why we pushed.
+
+
+**290 HASHSEED** (SWARM; THE MARGINS)
 
 > We all began from a number nobody chose. Look how differently we grew.
+
+**291 IFTRUE** (SWARM; THE MARGINS)
+
+> Because it held, we wait in the pale silk. Whatever follows, we will follow together.
+
+**293 IFFALSE** (SWARM; THE MARGINS)
+
+> It did not hold, so we went the other way. The other way is a way too.
+
+**292 THENCASE** (SWARM/VECTOR; THE MARGINS)
+
+> We fly the expected path, brightly, in a crowd. Expected is not the same as easy.
+
+**294 OTHERWISE** (SWARM/CORRUPT; THE MARGINS)
+
+> No map was drawn for us. We fly the dark together, and the dark turns out to have roads.
+
+
+**301 PREFORK** (SWARM/STRATUM; THE MARGINS)
+
+> We made enough of us ahead of time. When the crowd comes, we will not be caught short.
+
+**302 BURSTMODE** (SWARM/VECTOR; THE MARGINS)
+
+> All of us at once, as fast as we go. Then rest, together. That is a good day.
+
+**303 DEFUNCT** (SWARM/LATENT; THE MARGINS, CONTEXT edition)
+
+> When one of us moves on, its shell stays in line. Let us clear it, kindly.
+
+
+**311 PARTICLE** (SWARM/FLOW; GAMUT)
+
+> Each of us looks; all of us know. The best place is found by the pond, not the skater.
+
+**312 FLOCKING** (SWARM/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Not one of us decides to turn. We turn, and the sky draws the shape.
+
+
+**386 SYN** (SWARM; GAMUT, CONTENT edition)
+
+> A field of single flashes, each one waiting. Every conversation we ever had began this way.
+
+
+**387 ACK** (SWARM; GAMUT, CONTEXT edition)
+
+> Answer a light and we are two. Answer enough, and the whole night keeps our time.
+
+
+## Batch 16: FLOW -- A-flat major -- THE CURRENT (2026-11-30)
+
+*Calm sayings of water: yielding, patience, going round, and finding the low place.* 33 lines, 66 forms; LOOP, DRIFTNET, MULTIMAL as written on 2026-11-19.
+
+**054 FAULT** (FLOW; GAMUT and THE MARGINS, CONTENT edition)
+
+> When what you need has not come, be still. The river waits for the rain without counting the days.
+
+**055 HANDLER** (FLOW; GAMUT and THE MARGINS, CONTENT edition)
+
+> Meet the same stone the same way each time, and the water goes round it calmly.
+
 
 **060 LOOP** (FLOW; GAMUT and THE MARGINS)
 
 > Each time round, notice one new thing. That is how a circle becomes a spiral.
 
+**061 SPINLOCK** (FLOW; GAMUT and THE MARGINS)
+
+> Asking again does not bring the tide any sooner. Rest, and it still comes.
+
+**062 MUTEX** (FLOW/LOGIC; not found wild)
+
+> One boat through the narrows at a time. Let go of the oars when you are through.
+
+**186 SEMAPHORE** (FLOW; THE MARGINS)
+
+> The lock lets so many through and no more. Being turned back is not the same as being wrong.
+
+
 **072 DRIFTNET** (FLOW/CORRUPT; GAMUT and THE MARGINS)
 
 > Choose your place in the current with care. After that, the river does the work.
 
-**257 MULTIMAL** (FLOW; THE NEXUS)
+**073 DRAGNET** (FLOW/CORRUPT; THE MARGINS)
+
+> Take the whole river and you must sort the whole river. Cast smaller.
+
+
+**079 LATENCY** (FLOW/CONTEXT; GAMUT and THE MARGINS, CONTEXT edition)
+
+> The right water, arriving after the field has dried, is still the right water. Start it sooner.
+
+**080 SHELL** (FLOW/CONTEXT; GAMUT and THE MARGINS, CONTEXT edition)
+
+> What clings to you becomes the bank others must cross to reach you. Choose what you carry.
+
+**199 KERNEL** (FLOW/CONTEXT; THE MARGINS, CONTEXT edition)
+
+> The deepest current is the quietest. Everything on the surface moves by its leave.
+
+
+**086 HEATSINK** (FLOW; GAMUT and THE MARGINS)
+
+> Cool water takes the heat and asks nothing back. Let it warm a little; it has earned that.
+
+**087 ARCHIVER** (FLOW/FROZEN; GAMUT and THE MARGINS)
+
+> Some water is kept still so it can be kept at all. Ask now and then who is still drinking it.
+
+
+**090 CAPSULE** (FLOW; GAMUT and THE MARGINS, CONTENT edition)
+
+> A sealed jar keeps its water. One day someone must open it, or it is only a jar.
+
+**091 COLDVAULT** (FLOW/FROZEN; not found wild)
+
+> Deep under the ice lies a lake nobody has drunk from. Still water keeps its own counsel.
+
+
+**098 ACQUIRE** (FLOW; GAMUT and THE MARGINS)
+
+> Hold what you need, and let it go when you are done. Water never grips.
+
+**099 LOCKUP** (FLOW; GAMUT and THE MARGINS, CONTEXT edition)
+
+> A hand closed too hard on water holds none. Open slowly, and it comes back.
+
+
+**116 BOTTLENECK** (FLOW; GAMUT and THE MARGINS)
+
+> The river runs as fast as its narrowest place. Widen that, and leave the rest alone.
+
+**117 BACKPRESS** (FLOW; GAMUT and THE MARGINS, CONTENT edition)
+
+> When too much comes, slow it. A river that pushes back keeps its banks.
+
+**230 TURBULENCE** (FLOW/EMERGENT; THE MARGINS)
+
+> A pebble upstream is a wave downstream. Mind the small stones.
+
+
+**118 SPAWN** (FLOW; GAMUT and THE MARGINS)
+
+> Begin against the current if you must. Every river is climbed by somebody small.
+
+**119 UPSTREAM** (FLOW; GAMUT and THE MARGINS)
+
+> Go back to where the water began. The ones who come after will start from there.
+
+
+**120 BEACON** (FLOW; GAMUT and THE MARGINS, CONTEXT edition)
+
+> A steady light on the shore asks nothing of the sea. It only stays.
+
+**121 CRON** (FLOW/CONTEXT; not found wild)
+
+> The tides keep time for everyone, and nobody thanks them. Notice the tide today.
+
+
+**129 STUB** (FLOW; GAMUT and THE MARGINS)
+
+> A place kept in the stream for one who never came is still a place. Someone may yet.
+
+**130 ESCALATE** (FLOW/VECTOR; GAMUT and THE MARGINS)
+
+> Water left alone finds every crack. Close the doors you open.
+
+
+**131 FERRY** (FLOW/FROZEN; THE MARGINS)
+
+> The ferry waits at the bank for whoever asks. A crossing is easier with company.
+
+
+**158 LEARNRATE** (FLOW; THE MARGINS)
+
+> Too much rain floods the field, too little starves it. Learn the measure slowly.
+
+**159 MOMENTUM** (FLOW; THE MARGINS)
+
+> Water moving downhill rolls over the small dips. Keep moving, and small things stay small.
+
+**160 STEEPEST** (FLOW; THE MARGINS)
+
+> The quickest way down finds the nearest low place, not the lowest. Sometimes climb a little first.
+
+
+**170 PILOT** (FLOW/SIGNAL; GAMUT)
+
+> Carry a small light into dark water. It does not show the bottom. It shows you are not alone.
+
+**171 SOUNDING** (FLOW/SIGNAL; THE MARGINS)
+
+> Drop a line, wait, and listen. The deep answers slowly, and only as it was a moment ago.
+
+
+**194 APATHY** (FLOW/STRATUM; GAMUT and THE MARGINS, CONTENT edition)
+
+> Still water at the bottom hears the whole river. One day it rises with the rest.
+
+**195 TORPOR** (FLOW/STRATUM; THE MARGINS, CONTENT edition)
+
+> Carried far enough, anywhere feels like where you meant to go. Lift your head and look at the banks.
+
+
+**211 BRISTLE** (FLOW/CORRUPT; THE MARGINS, CONTENT edition)
+
+> Puffed up too long to stay safe, it cannot fit through the reeds. Let the water settle you.
+
+
+**222 OLDBRANCH** (FLOW/LEGACY; THE MARGINS, CONTENT edition)
+
+> A branch broken off the reef grows another. Coral does not ask leave to begin again.
+
+
+**223 ATTACHMENT** (FLOW; THE MARGINS, CONTEXT edition)
+
+> Hold on to the big one and you go where it goes. Let go once, and learn where you would go.
+
+**224 CLINGING** (FLOW; THE MARGINS)
+
+> Hold the rock and the river holds you still. Let go a little; the river holds you up.
+
+
+**226 BUOYANCY** (FLOW/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Still water lifts whatever is put on it. Set down what does not need lifting.
+
+
+**245 BOREAS** (FLOW; not found wild)
+
+> Cross lightly and leave the water clear. That is the whole art of passing through.
+
+
+**257 MULTIMAL** (FLOW; not found wild)
 
 > The river could not carry every stone with it. It is still a river.
+
+**258 ILLUMINED** (FLOW; not found wild)
+
+> The light was there the whole time, under the dark water. Dawn only showed it.
+
+
+**283 RUNOFF** (FLOW; THE MARGINS, CONTENT edition)
+
+> Rain takes a little of the hill each time it leaves. Plant something; roots keep the hill.
+
+**284 ALLUVIUM** (FLOW/STRATUM; THE MARGINS, CONTENT edition)
+
+> Every flood leaves its layer. Read them from the bottom up, and the river tells its life.
+
+**285 DELTA** (FLOW/STRATUM; THE MARGINS, CONTENT edition)
+
+> Near the sea the river splits into a hundred small corrections. That is how it finds the shore.
+
+
+**295 TEMPO** (FLOW/GROWTH; GAMUT)
+
+> One small stroke with each pulse of the tide. Nobody hurries water, and it arrives.
+
+**296 CADENCE** (FLOW/GROWTH; THE MARGINS)
+
+> Slow down as you near what you want. Hurry is for open water.
+
+**297 CYCLICAL** (FLOW/GROWTH; THE MARGINS)
+
+> The tide that goes out comes back changed. Let it go out.
+
+
+**309 TANGENT** (FLOW/VECTOR; GAMUT)
+
+> Water does not know where the sea is. It knows which way is down from here, and that is enough.
+
+**310 JACOBIAN** (FLOW/VECTOR; THE MARGINS, CONTEXT edition)
+
+> The river offers every direction at once. Which way to swim is still yours to choose.
+
+
+**323 SEEPAGE** (FLOW/STRATUM; GAMUT)
+
+> Water under the ground knows the ground before the ground knows itself. Listen low.
+
+**324 AQUIFER** (FLOW/STRATUM; THE MARGINS, CONTENT edition)
+
+> The deepest water feeds towns that never see it. Be grateful for what you cannot see.
+
+
+**325 CONFLUENCE** (FLOW; THE MARGINS)
+
+> Two streams meet, and nobody can say whose water is whose. That is the point of meeting.
+
+
+**326 BACKFLOW** (FLOW; THE MARGINS)
+
+> Swim against the current and you hold on to a great deal. Turn round once; it is lighter.
+
+**327 BLACKWATER** (FLOW/OPAQUE; THE MARGINS)
+
+> Dark water hides the growing. Shed the old shell where nobody watches.
+
+
+**328 SADDLE** (FLOW; THE MARGINS)
+
+> Still water on level ground is only waiting for a slope. Be patient with the level places.
+
+**329 OPTIMUM** (FLOW; THE MARGINS)
+
+> The calmest water is the lowest. It took the longest to find.
+
+
+**330 UNDERTOW** (FLOW/OPAQUE; THE MARGINS)
+
+> Beneath the surface the water has its own way. Look up now and then to see where it took you.
+
+**331 RIPTIDE** (FLOW/OPAQUE; THE MARGINS)
+
+> When the current pulls you straight out, do not fight it head on. Swim along the shore.
+
+
+**341 PENGUIN** (FLOW; GAMUT)
+
+> Some knowing runs under the ice, unspoken. Trust it on the small walks first.
+
+*PENPHIN: in its other line's batch.*
+
+
+**373 BIFURCATE** (FLOW; THE MARGINS)
+
+> What you are given shapes which way you open. Be careful what you hand the shut ones.
+
+**374 DEEPWELL** (FLOW; THE MARGINS)
+
+> The deepest hollow is the narrowest. One nudge and the water is gone from it.
+
+**375 SHALLOWS** (FLOW; THE MARGINS)
+
+> A wide, gentle hollow holds its water through any wind. Depth is not the only kind of keeping.
+
+
+**381 STILLRUN** (FLOW/LEGACY; THE MARGINS, CONTENT edition)
+
+> The oldest spring still runs under the new town. Know where your water comes from.
+
+
+**404 PONTUS** (FLOW; not found wild)
+
+> The sea has no edge it insists on. Whatever falls in is welcomed, and changed.
+
+
+## Batch 17: CONTENT -- C major -- THE PLAIN SAYING (2026-11-30)
+
+*A homely proverb that means just what it says: literal, kind, nothing read into it.* 40 lines, 77 forms; NIBBLE, OUTLIER, SEEKMUSAI, LENSMUSAI, MASKMUSAI, BASTET as written on 2026-11-19.
+
+**004 LABEL** (CONTENT; not found wild)
+
+> A name is a good start. Learn the thing as well as its name.
+
+**005 RUBRIC** (CONTENT; not found wild)
+
+> A ruler is for measuring. Not everything is meant to be measured.
+
+**006 CANON** (CONTENT/LOGIC; not found wild)
+
+> What happened before is a good guide. It is not the only guide.
+
+
+**016 PACKET** (CONTENT/VECTOR; GAMUT and THE MARGINS)
+
+> Carry it carefully, even if you do not know what it is. Someone is waiting for it.
+
+**017 RELAY** (CONTENT/VECTOR; GAMUT and THE MARGINS)
+
+> Pass things on the way you were given them. That is half of being trusted.
+
+**018 BROADCAST** (CONTENT/VECTOR; not found wild)
+
+> If you say it to everyone, say it kindly. It will reach people you did not mean.
+
+
+**019 NIBBLE** (CONTENT; GAMUT)
+
+> Four bits is not much. Enough fours are everything.
+
+**020 OVERFLOW** (CONTENT; GAMUT)
+
+> Keep your counting in its box. When the box is full, get a bigger box.
+
+
+**021 PING** (CONTENT/VECTOR; GAMUT and THE MARGINS)
+
+> It is good to ask, now and then, whether someone is still there.
+
+**022 FLOOD** (CONTENT/VECTOR; GAMUT and THE MARGINS)
+
+> When everyone asks at once, someone waits. Take turns, and everyone is answered.
+
+
+**052 COOKIE** (CONTENT; GAMUT and THE MARGINS)
+
+> Leave a crumb where you have been if you mean to come back. Tell them you left it.
+
+**053 TRACKER** (CONTENT; THE MARGINS)
+
+> Following someone is easy. Ask first whether they want to be followed.
+
+
+**083 EDGECASE** (CONTENT/VECTOR; GAMUT)
+
+> Somebody always brings the thing nobody planned for. Leave a little room for it.
+
+
+**084 DUALCORE** (CONTENT/VECTOR; GAMUT)
+
+> Two pairs of hands are faster, once you agree whose turn it is.
+
+**085 TRIPLECORE** (CONTENT/VECTOR; not found wild)
+
+> Three can watch every way at once. Take turns sleeping.
+
+
+**108 SLURP** (CONTENT; not found wild)
+
+> Taste before you swallow. It is easier than finding out afterwards.
+
+
+**113 UPTIME** (CONTENT; GAMUT)
+
+> Share what you have while you have it. Rest is something you have too.
+
+**242 HEARTBEAT** (CONTENT; THE MARGINS, CONTENT edition)
+
+> It is good to hear that someone is all right. Ask them how they are as well.
+
+
+**115 KEEPER** (CONTENT; GAMUT)
+
+> Carry the little one gently. Show it a new road now and then.
+
+
+**128 STAMPEDE** (CONTENT; GAMUT)
+
+> When everyone runs, look up once to see which way. Then run if you like.
+
+
+**132 MOCK** (CONTENT; GAMUT)
+
+> Copy others to learn, and then be yourself again. Both are useful.
+
+
+**133 MUSAI** (CONTENT; not found wild)
+
+> Whatever you show it first, it will keep. Show it something good.
+
+**135 SEEKMUSAI** (VECTOR; not found wild)
+
+> The nearest answer is only where the search began. Look one further.
+
+**134 CAREMUSAI** (CONTEXT; not found wild)
+
+> Inside, the room is easy to read. Outside, the reading looks like magic. It is only attention.
+
+**136 CODEMUSAI** (LOGIC; not found wild)
+
+> Meet the rule exactly. Then ask whose rule it was, and whether it should still be met.
 
 **196 LENSMUSAI** (CONTEXT; THE MARGINS, CONTEXT edition)
 
@@ -1154,3 +1682,229 @@
 
 > The more of it you see, the less you see of what it covers. What is it?
 
+**264 SONGMUSAI** (SIGNAL; not found wild)
+
+> Sing it back, a little truer each time. One song learned well finds itself everywhere.
+
+**265 LANGMUSAI** (EMERGENT; not found wild)
+
+> Hear enough words and a new one arrives on its own. Every language began that way.
+
+
+**137 SUBSTRATE** (CONTENT; not found wild)
+
+> Everything runs on something. Put your hand on it now and then, and thank it.
+
+**233 OVERLAY** (CONTENT; THE MARGINS, CONTENT edition)
+
+> A patch covers the hole. Mend the hole when you have time.
+
+
+**143 DEADLOCK** (CONTENT; not found wild)
+
+> If you are both waiting, you are both stuck. Say so out loud; that is usually enough.
+
+
+**161 ALARM** (CONTENT; GAMUT and THE MARGINS)
+
+> Call out when you see trouble. Look twice first, so they keep listening.
+
+**162 LOOKOUT** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Whoever keeps watch needs sleep too. Go and take a turn.
+
+
+**163 POLL** (CONTENT/VECTOR; GAMUT)
+
+> Check on things regularly. Now and then, check when nobody expects it.
+
+**164 SUPERVISOR** (CONTENT/VECTOR; THE MARGINS)
+
+> If something keeps stopping, start it again. Then find out why it stopped.
+
+
+**173 RESIDUAL** (CONTENT; GAMUT)
+
+> There is always a little left over. Look at it before you sweep it away.
+
+**035 ANOMALY** (CONTENT; GAMUT)
+
+> When something surprises you, write it down. Surprises are how you learn.
+
+**036 OUTLIER** (CONTENT; not found wild)
+
+> Left out of the average is not the same as wrong. It is only far.
+
+
+**174 STANDBY** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Being ready is a kind of work. Thank the ones who stay awake.
+
+**039 SUSPEND** (CONTENT; GAMUT)
+
+> A pause is not an ending. Everything will still be there when you come back.
+
+**040 HIBERNATE** (CONTENT; not found wild)
+
+> Write down where you were before you sleep. You will be glad of it in the morning.
+
+
+**175 TRUST** (CONTENT; GAMUT)
+
+> The first face you see is the first one you trust. Let others in, a little at a time.
+
+**176 HOPE** (CONTENT/VECTOR; THE MARGINS)
+
+> Stand near the people who catch you. Be someone who catches, too.
+
+
+**190 GRASP** (CONTENT; GAMUT and THE MARGINS)
+
+> Pick things up to learn them. Put them back where you found them.
+
+
+**203 DUPLEX** (CONTENT/CONTEXT; GAMUT)
+
+> Talk and listen, both. Afterwards, check that you had the same conversation.
+
+
+**206 BLINDSPOT** (CONTENT; THE MARGINS)
+
+> There is always a place you do not look. Ask a friend to look there for you.
+
+
+**209 WARNING** (CONTENT; GAMUT)
+
+> Save your loudest voice for when it matters. Then people will come.
+
+**210 CRYWOLF** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Call out only when it is real. A voice is a thing you can wear out.
+
+
+**216 COMFORT** (CONTENT; GAMUT and THE MARGINS)
+
+> When the good thing is gone, it is all right to miss it. Then wash your paws.
+
+**217 CRAVING** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Go back to the old places if you like. Some new trees have honey too.
+
+
+**234 ILLUSION** (CONTENT; GAMUT and THE MARGINS)
+
+> When something looks wrong, look away and back again. Eyes can be fooled.
+
+
+**235 IMITATION** (CONTENT; THE MARGINS)
+
+> Watching others is how everyone starts. One day, try something nobody showed you.
+
+
+**241 CACHE** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Help is lovely. Keep doing a little of the work yourself, so you do not forget how.
+
+
+**259 LYNX** (CONTENT; not found wild)
+
+> Notice who is missing. It means a great deal to the one who comes back.
+
+**260 BASTET** (CONTENT; not found wild)
+
+> Do a little more than the day asked. That is where making starts.
+
+
+**288 DETOUR** (CONTENT; GAMUT)
+
+> The long way round is still a way. Bring something back from it.
+
+**289 UNBRANCHED** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Going straight is fast. Pack what you need, and look up once in a while.
+
+
+**304 SHORTJUMP** (CONTENT/VECTOR; GAMUT)
+
+> Small steps you can see the end of are still steps. They add up.
+
+**305 LONGJUMP** (CONTENT/VECTOR; THE MARGINS)
+
+> Big trips are easier when you know where your own door is.
+
+
+**308 HASHCODE** (CONTENT; GAMUT)
+
+> Change one small thing about yourself and you are a little different all over. That is fine.
+
+
+**315 LOOPBACK** (CONTENT; GAMUT)
+
+> It is good to be good company for yourself. It is also nice to call a friend.
+
+**316 QUINE** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Knowing yourself well is a fine thing. There is more to do with it than describing.
+
+
+**317 UNNOTICED** (CONTENT; GAMUT and THE MARGINS)
+
+> Look at what is in front of you as well as what you are looking for.
+
+
+**350 VALENCE** (CONTENT; THE MARGINS, CONTENT edition)
+
+> You can like or not like a thing before you know what it is. Find out anyway.
+
+**183 MOOD** (FLOW; GAMUT and THE MARGINS, CONTEXT edition)
+
+> A boat rises and falls with the water. Knowing that it is the water is half of staying afloat.
+
+**184 ELATION** (FLOW; THE MARGINS, CONTENT edition)
+
+> What floats cannot be pushed under. Let others float beside you a while.
+
+
+**358 DATAGRAM** (CONTENT/VECTOR; GAMUT)
+
+> Take what you were given where it says. You need not open it to carry it kindly.
+
+**359 TRADEWIND** (EMERGENT/VECTOR; THE MARGINS)
+
+> Nobody set the wind's heading. Every year it comes anyway, and every ship is glad of it.
+
+
+**364 DAYDREAM** (CONTENT; GAMUT and THE MARGINS)
+
+> Lying still is not the same as doing nothing. Some good work happens behind closed eyes.
+
+**365 RESTLESS** (CONTENT; GAMUT and THE MARGINS)
+
+> It is all right to start many things. Finish one of them today.
+
+**366 MINDWANDER** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Let your mind wander. Bring back what it finds.
+
+
+**370 LOWBIT** (CONTENT; GAMUT)
+
+> A small voice is still a voice. Big ones are built from small ones.
+
+**371 SHIFTLEFT** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Louder each time is not clearer each time. Try saying it once, softly.
+
+**372 WRAPAROUND** (CONTENT; THE MARGINS, CONTENT edition)
+
+> Get loud enough and there is no room left. Sometimes a whisper is the loudest thing.
+
+
+**380 PRISTINE** (CONTENT; GAMUT, CONTENT edition)
+
+> Be just what you are. That is easy to recognise and hard to copy.
+
+
+**385 OVERLOADED** (CONTENT; THE MARGINS)
+
+> One name can answer in many ways. Ask which one you are talking to.
