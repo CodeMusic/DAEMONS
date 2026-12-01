@@ -5,6 +5,11 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.419 — 2026-11-30
+
+- **9.40 Two ways of speaking** (T-657; the user, 2026-11-26, its why 2026-11-29): words on the mainland and emoji in its groves; emoji grouped and spaced as ideas on the islands and the game's own letter symbols in theirs; the S.S. ANNE where it is spoken of. Emoji the language of the side that presents the whole, words of the side that works in order (0.5's reading, marked as interpretation; Cohn et al. 2019 for emoji borrowing their order from text); the player who holds both the game's PARALLAX, proposed as a routine's name. Nothing built; every word DRAFT.
+- Section 10: one Settled entry, one Open (how it is built, to the user by multiple choice).
+
 ## v11.418 — 2026-11-24
 
 - **9.38 DAEMONS EMBODIED, reviewed** (T-617; the user, 2026-11-24, by multiple choice): the twelve questions answered -- braces; the first build a Pi Zero 2 W with an LLM630 Compute Kit as its brain; the body keeps a learned action; ROAM; no practice alone; one wake word of our own and a touch; tickets B- in a project and lane of their own, BODIES; THE BRAIN's interface to its own repository; the DESIGNS shelf, read aloud. **Two additions**: where a body thinks is a setting (ON BOARD, MESH, HYBRID, a frontier model only on request and approval), and a body learns to speak as it learns to move (words that start few and grow, each kept in its daemon's own voice). To EMBODY is 9.39's INVOCATION.
