@@ -210,3 +210,9 @@ C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless 
 C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
 
 ![30Nov2026 - C633 - STORYBOOK on the Pi boards - 52](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2052.png)
+
+### 30Nov2026 - C648 - THE AETHER live on its public name - 53
+
+THE AETHER at https://aether.daemons.codemusic.ca: the passkey gate over https (C-648, companion 546a2b2e)
+
+![30Nov2026 - C648 - THE AETHER live on its public name - 53](30Nov2026%20-%20C648%20-%20THE%20AETHER%20live%20on%20its%20public%20name%20-%2053.jpg)
