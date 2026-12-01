@@ -499,6 +499,302 @@
 > Imitation is the sincerest form of flattery. Check the tail.
 
 
+## Batch 7: STRATUM -- D major -- THE GROUND (2026-11-30)
+
+*Humble, earthen sayings about what holds you up: footing, keeping, the work underneath that nobody sees.* 9 lines, 17 forms; SECTOR, COREFILE, POSTERIOR as written on 2026-11-19.
+
+**027 SECTOR** (STRATUM; GAMUT, CONTENT edition)
+
+> Know one patch of ground well, and you can find anything you ever put down in it.
+
+**028 PARTITION** (STRATUM; GAMUT, CONTENT edition)
+
+> A fence makes good neighbours of two fields. Walk its line now and then, to see what it cuts through.
+
+
+**050 TAPPOINT** (STRATUM; GAMUT)
+
+> Under every busy road there is ground that hears all of it. Tread as if it listens.
+
+**051 WIRETAP** (STRATUM; GAMUT)
+
+> One ear under the road may mishear. Three, laid side by side, seldom do.
+
+
+**104 ARTEFACT** (STRATUM; GAMUT and THE MARGINS)
+
+> What a thing leaves behind was made by it and is not it. Keep it kindly, and call it by its own name.
+
+**105 COREFILE** (STRATUM; GAMUT and THE MARGINS)
+
+> Set it down sometimes. The ground will hold what you carry while you rest.
+
+
+**111 HARDCODE** (STRATUM/LEGACY; GAMUT)
+
+> Choose your direction on firm ground, and choose it again when the ground changes.
+
+**112 MIGRATE** (STRATUM/LEGACY; not found wild)
+
+> Move the soil with care. Earth carried to a new field still remembers the old one.
+
+
+**207 GLIDEPATH** (STRATUM/VECTOR; GAMUT)
+
+> Know where you will land before you leave the ground. Then the fall is only a path.
+
+
+**231 RECALL** (STRATUM; GAMUT and THE MARGINS)
+
+> Keep what you were given well enough to hand it back unchanged. That is all keeping is.
+
+**232 ENGRAM** (STRATUM; THE MARGINS, CONTENT edition)
+
+> What is pressed deep keeps its shape. Do not press every new thing into the old print.
+
+
+**318 LIKELIHOOD** (STRATUM/CONTEXT; THE MARGINS)
+
+> Lean only as far as the ground you have walked. Two steps make a slope, not a hill.
+
+**319 POSTERIOR** (STRATUM/CONTEXT; THE MARGINS)
+
+> Change your mind a little at a time, and always for a reason. That is how ground is laid.
+
+
+**332 SINKHOLE** (STRATUM; GAMUT)
+
+> Loose ground does its own work. Look where you put your feet near any edge.
+
+**333 SHIMMER** (STRATUM/EMERGENT; THE MARGINS, CONTENT edition)
+
+> Warm ground lifts whatever rests above it. Be the warmth under someone else's wings.
+
+**334 DUSTDEVIL** (STRATUM/EMERGENT; THE MARGINS, CONTENT edition)
+
+> Same ground, same sun, same still air, and something rises. Nobody made it. It is real.
+
+
+**405 GAIA** (STRATUM; not found wild)
+
+> Everything stands on something. When it shifts, redraw the map, and thank what held you.
+
+
+## Batch 8: LEGACY -- D minor -- THE INSCRIPTION (2026-11-30)
+
+*A line as if cut into a cairn: time, wear and what lasts; old words that are still right.* 13 lines, 22 forms; MAGTAPE, GRADIENT as written on 2026-11-19.
+
+**074 HEAP** (LEGACY/STRATUM; GAMUT and THE MARGINS)
+
+> Set things down with a name on them. Kept is not the same as found.
+
+**075 STACK** (LEGACY/STRATUM; GAMUT and THE MARGINS)
+
+> The first stone laid is the last to be lifted. Lay it with care.
+
+**076 MONOLITH** (LEGACY/STRATUM; not found wild)
+
+> Cut from one stone, it stands whole and falls whole. Build in pieces what must be mended.
+
+
+**095 BACKBONE** (LEGACY/STRATUM; GAMUT and THE MARGINS)
+
+> What runs beneath all of it is forgotten by all of it. Remember the ridge you walk on.
+
+**208 HARDLINE** (HARDENED/STRATUM; THE MARGINS, CONTENT edition)
+
+> Some bonds are made of real wire. Keep them, or cut them. There is no loosening.
+
+
+**138 MAGTAPE** (LEGACY/FLOW; not found wild)
+
+> What you want is always further in. Everything before it is the way there.
+
+**139 MAINFRAME** (LEGACY/FLOW; not found wild)
+
+> Here everything was brought and nothing taken away. Learn a second road before the first one closes.
+
+
+**140 DRUM** (LEGACY/FLOW; not found wild)
+
+> Some things keep only while they turn. Do not open them to see.
+
+**141 PUNCHCARD** (LEGACY/FLOW; not found wild)
+
+> What is cut stays cut, the errors with the rest. Cut slowly.
+
+
+**142 FOSSILNET** (LEGACY/VECTOR; not found wild)
+
+> Woken after a long sleep, ask the year before you speak of it.
+
+
+**185 FAKEROOT** (LEGACY; THE MARGINS, CONTENT edition)
+
+> Old roots hold. New roots that say they are old hold too, until the storm.
+
+
+**246 RUMINATE** (LEGACY/STRATUM; THE MARGINS)
+
+> A mountain eaten from the inside is still all around. Look for the door, not the next mouthful.
+
+**247 BROODING** (LEGACY/STRATUM; THE MARGINS, CONTENT edition)
+
+> Turned over long enough, one dark stone becomes the whole room. Set it down and the room comes back.
+
+**248 GRIEVANCE** (LEGACY/OPAQUE; THE MARGINS, CONTENT edition)
+
+> What was owed long ago is carved deep. Those who owed it have gone; the carving stays.
+
+
+**320 GRADIENT** (LEGACY; THE MARGINS)
+
+> Every hill is going somewhere, slowly. Face the way it goes.
+
+
+**348 LILENDIAN** (LEGACY/CONTEXT; THE MARGINS)
+
+> Read from either end, the stone says the same. Only the reading quarrels.
+
+
+**349 BIGENDIAN** (LEGACY/CONTEXT; THE MARGINS)
+
+> Small end or great end, the cairn was built from both. Lift a stone from the middle.
+
+
+**388 SAVESTATE** (LEGACY/GROWTH; THE MARGINS, CONTENT edition)
+
+> Kept in stone, it remembers the shore exactly. The shore has moved on.
+
+**389 WARMSTART** (LEGACY/GROWTH; THE MARGINS, CONTENT edition)
+
+> Old learning is the bedrock. Lay the new on top, and let both bear the weight.
+
+
+**390 TOKENRING** (LEGACY/SWARM; THE MARGINS, CONTENT edition)
+
+> Pass it on, then wait your turn. The old ways were slow because they were fair.
+
+**391 TRUNKLINE** (LEGACY/SWARM; THE MARGINS, CONTENT edition)
+
+> Every word in the old sea travelled one back. Honour the line nobody remembers laying.
+
+
+**401 DEUCALION** (LEGACY; not found wild)
+
+> A stone thrown over a shoulder must stand and learn what it is. Every new thing begins so.
+
+
+## Batch 9: HARDENED -- E-flat major -- THE STAND (2026-11-30)
+
+*Stoic sayings about holding firm and keeping a boundary, honest about what firmness costs.* 7 lines, 11 forms; ARMOURING, LODESTAR, BOOTROM, BIGIRON as written on 2026-11-19.
+
+**227 ARMOURING** (HARDENED/VECTOR; THE MARGINS, CONTENT edition)
+
+> Armour keeps out the blow and the hand alike. Choose which edges you need.
+
+
+**254 LODESTAR** (HARDENED/CONTEXT; not found wild)
+
+> Stand still and shine. The lost find their way by what does not move.
+
+
+**355 HONEYTRAP** (HARDENED; GAMUT)
+
+> Guard the sweetest door hardest. It is the one everyone will try.
+
+
+**382 BOOTROM** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
+
+> Begin the same way every morning, and the rest of the day can be anything.
+
+**383 FIRMWARE** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
+
+> Armour worn long enough grows into the body. Change it while you still can.
+
+**384 BIGIRON** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
+
+> Old is what we call a thing that has outlasted every reason to replace it.
+
+
+**398 SINGLETON** (HARDENED/CONTEXT; THE MARGINS)
+
+> Standing alone for everyone is a strength, and a weight. Let someone stand for you once.
+
+**399 PAIRWISE** (HARDENED/CONTEXT; THE MARGINS)
+
+> Two who check each other stand firmer than one who is sure.
+
+**400 FEDERATED** (HARDENED/CONTEXT; THE MARGINS, CONTEXT edition)
+
+> Keep what you saw. Share what you learned. A wall can have a window in it.
+
+
+**403 TALOS** (HARDENED; not found wild)
+
+> Keep the watch you promised. Ask now and then whether anyone still asks it of you.
+
+
+**409 ELPIS** (HARDENED/CONTEXT; not found wild)
+
+> When everything else has left the jar, stay. Something has to be there when the lid lifts.
+
+
+## Batch 10: FROZEN -- G major -- THE STILL IMAGE (2026-11-30)
+
+*Brief and clear as ice: one moment held perfectly still, like a winter haiku.* 7 lines, 11 forms; ORPHEUS, INSTINCT as written on 2026-11-19.
+
+**144 ORPHEUS** (FROZEN/VECTOR; not found wild)
+
+> Far below, a song. Things that had stopped moving lean in to hear it.
+
+
+**220 INSTINCT** (FROZEN/STRATUM; GAMUT and THE MARGINS)
+
+> Snow over everything. The feet already know where the path is.
+
+**221 IMPULSE** (FROZEN/STRATUM; THE MARGINS, CONTENT edition)
+
+> Hair over the eyes, snow over the field. The charge goes on, true, through the white.
+
+
+**225 REPAY** (FROZEN/VECTOR; GAMUT and THE MARGINS, CONTEXT edition)
+
+> A gift left on the step each morning. The snow on yesterday's has not yet melted.
+
+
+**238 TELL** (FROZEN/CONTEXT; GAMUT)
+
+> Before the move, a twitch of one ear. The whole frozen pond sees it.
+
+**124 COLDREAD** (FROZEN/CONTEXT; not found wild)
+
+> A breath on the window. The words appear before they are written.
+
+
+**342 STOPGRAD** (FROZEN/FLOW; THE MARGINS)
+
+> Still water around one stone. Everything flows past; nothing flows back.
+
+**343 PERMAFROST** (FROZEN/FLOW; THE MARGINS)
+
+> Under the frost, an old river, held exactly. Its banks are somewhere else now.
+
+
+**346 LOCKFILE** (FROZEN; GAMUT)
+
+> A small shape before a closed door. Snow on its back, and no footprints coming.
+
+**347 STALEMATE** (FROZEN; THE MARGINS)
+
+> Two shapes on the ice, each waiting. The ice between them thickens.
+
+
+**402 KHIONE** (FROZEN; not found wild)
+
+> A leaf caught in clear ice, every vein still there. It will never fall now.
+
+
 ## Written before the batches (2026-11-19), in the styles picked
 
 *The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
@@ -519,30 +815,6 @@
 
 > The nearest answer is only where the search began. Look one further.
 
-**027 SECTOR** (STRATUM; GAMUT, CONTENT edition)
-
-> Know one patch of ground well, and you can find anything you ever put down in it.
-
-**105 COREFILE** (STRATUM; GAMUT and THE MARGINS)
-
-> Set it down sometimes. The ground will hold what you carry while you rest.
-
-**319 POSTERIOR** (STRATUM/CONTEXT; THE CLAYVERSE)
-
-> Change your mind a little at a time, and always for a reason. That is how ground is laid.
-
-**138 MAGTAPE** (LEGACY/FLOW; not found wild)
-
-> What you want is always further in. Everything before it is the way there.
-
-**384 BIGIRON** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
-
-> Old is what we call a thing that has outlasted every reason to replace it.
-
-**320 GRADIENT** (LEGACY; THE COMPASSVERSE)
-
-> Every hill is going somewhere, slowly. Face the way it goes.
-
 **010 CRAWLER** (SWARM; GAMUT)
 
 > We follow one link each. Between us, we walk the whole map.
@@ -554,18 +826,6 @@
 **290 HASHSEED** (SWARM; THE SEEDVERSE)
 
 > We all began from a number nobody chose. Look how differently we grew.
-
-**227 ARMOURING** (HARDENED/VECTOR; THE MARGINS, CONTENT edition)
-
-> Armour keeps out the blow and the hand alike. Choose which edges you need.
-
-**382 BOOTROM** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
-
-> Begin the same way every morning, and the rest of the day can be anything.
-
-**254 LODESTAR** (HARDENED/CONTEXT; THE NEXUS)
-
-> Stand still and shine. The lost find their way by what does not move.
 
 **155 TEPID** (ENTROPY; THE MARGINS, CONTEXT edition)
 
@@ -602,14 +862,6 @@
 **151 ARTSAI** (CONTEXT; not found wild)
 
 > From one side it is a wall. From the other, it was always the way in.
-
-**144 ORPHEUS** (FROZEN/VECTOR; not found wild)
-
-> Far below, a song. Things that had stopped moving lean in to hear it.
-
-**220 INSTINCT** (FROZEN/STRATUM; GAMUT and THE MARGINS)
-
-> Snow over everything. The feet already know where the path is.
 
 **148 EMERGENCE** (EMERGENT; GAMUT)
 
