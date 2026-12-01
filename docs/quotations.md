@@ -1,0 +1,373 @@
+# THE QUOTATIONS (T-599) -- DRAFT
+
+*Every word here is DRAFT. The styles were picked on 2026-11-30: the voice by the user on the picking page (A), everything else by the user's "Use recommended". The drafts and the alternatives not taken are in `docs/quotations-draft.md`.*
+
+**The answers.** A quotation is **a saying anyone could carry** (no "I"; SWARM's chorus speaks as WE), **up to three lines** of the 208px message box, the place a daemon is native to shown **in the images only**, **a line's quotations growing as they are read in order** (each is its form's VERSE QUOTE, T-613), a dual-type daemon in **its first type's style**, the second only shading it, and MISSINGNO in **ORACLE's**. Every quotation is checked against the daemon's SAID line and measured with `tools/fontwidth.py`.
+
+**How this file is read.** Each daemon is a `**NNN NAME**` line followed by one `>` quote, so `tools/genverses.py` can read it as it reads the draft. A batch is one type, by the first type of each line's first form; the user keeps or redrafts each quote on a private picking page.
+
+## The eighteen styles
+
+| type | key | style |
+|---|---|---|
+| **CONTENT** | C major | THE PLAIN SAYING |
+| **LOGIC** | G minor | THE MAXIM |
+| **VECTOR** | D-flat major | THE BEARING |
+| **CORRUPT** | F minor | THE TAMPERED PROVERB |
+| **STRATUM** | D major | THE GROUND |
+| **LEGACY** | D minor | THE INSCRIPTION |
+| **SWARM** | E major | THE CHORUS |
+| **LATENT** | B-flat minor | THE DEEP QUESTION |
+| **HARDENED** | E-flat major | THE STAND |
+| **ORACLE** | B major | THE ANSWER |
+| **ENTROPY** | E-flat minor | THE DARE |
+| **FLOW** | A-flat major | THE CURRENT |
+| **GROWTH** | F major | THE GARDENER'S |
+| **SIGNAL** | F-sharp major | THE SPARK |
+| **CONTEXT** | A minor | THE TURN |
+| **FROZEN** | G major | THE STILL IMAGE |
+| **EMERGENT** | F-sharp minor | THE EPIPHANY |
+| **OPAQUE** | B minor | THE RIDDLE |
+
+## Batch 1: GROWTH -- F major -- THE GARDENER'S (2026-11-30)
+
+*Patient, pastoral sayings about learning and being shaped: what you are fed, what you practise, what grows.* Fourteen lines, 33 forms; ROVERCUB, ROVERSEER, ROVERBYTE and SPRAWL as written on 2026-11-19.
+
+**001 ROVERCUB** (GROWTH; not found wild)
+
+> Mind what you carry the small ones past. They are keeping all of it.
+
+**002 ROVERSEER** (GROWTH; not found wild)
+
+> A thing kept indoors grows toward the window.
+
+**003 ROVERBYTE** (GROWTH/SIGNAL; not found wild)
+
+> Go outside and check. The things you were surest of are the first that need it.
+
+
+**043 SPRAWL** (GROWTH/CORRUPT; GAMUT and THE MARGINS, CONTENT edition)
+
+> Grow a little every night, wherever there is room. By summer it will look planned.
+
+**044 SKEW** (GROWTH/CORRUPT; GAMUT and THE MARGINS, CONTENT edition)
+
+> Turn the pots now and then, or every seedling bends toward the one light.
+
+**045 BADSEED** (GROWTH/CORRUPT; not found wild)
+
+> Keep a note of what you fed it. One day you will want to know why it grew so.
+
+**182 GOLDSET** (GROWTH; THE MARGINS)
+
+> Even the measuring stick was cut by somebody. Measure it too, once a season.
+
+
+**069 SNARE** (GROWTH/CORRUPT; GAMUT and THE MARGINS, CONTEXT edition)
+
+> Not every open flower is offering. Look at what lies at its feet.
+
+**070 HONEYPOT** (GROWTH/CORRUPT; GAMUT and THE MARGINS, CONTEXT edition)
+
+> A gate left open in a tidy garden was left open on purpose.
+
+**071 TARPIT** (GROWTH/CORRUPT; not found wild)
+
+> Some soil does not hold you up. It holds you. Step lightly where nothing has grown for years.
+
+
+**102 BOOTSTRAP** (GROWTH/CONTEXT; GAMUT and THE MARGINS)
+
+> Sow the same few seeds six times and you get six gardens. Walk all six before you trust one.
+
+**103 ENSEMBLE** (GROWTH/CONTEXT; not found wild)
+
+> A hedge answers the wind better than any branch, and no branch can say which leaf did it.
+
+
+**114 SPAGHETTI** (GROWTH; GAMUT and THE MARGINS)
+
+> Untangle the roots while they are young. Left long enough, every root holds every other.
+
+
+**152 PRIMER** (GROWTH; THE MARGINS)
+
+> Start where it is easy, and make it a little harder each day. That is the whole of practice.
+
+**153 SYLLABUS** (GROWTH; THE MARGINS)
+
+> Plant in rows and the rows are easy to tend. Leave one corner wild, for what nobody listed.
+
+**154 CURRICULUM** (GROWTH; THE MARGINS)
+
+> Given the right things in the right order, almost anything can grow. The order was a gift.
+
+
+**187 WHIM** (GROWTH/VECTOR; GAMUT and THE MARGINS)
+
+> A seed on the wind lands where the wind lands. It still has to root there by itself.
+
+**188 CAPRICE** (GROWTH/VECTOR; THE MARGINS, CONTEXT edition)
+
+> A flower that opens with the sun is not fickle. It is listening. Learn what it listens to.
+
+**189 ABANDON** (GROWTH/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Before you let go of the ground, close the gate behind you. Someone tends what you leave.
+
+
+**191 STARVED** (GROWTH; GAMUT)
+
+> A seed in good soil can still go hungry for light. Turn the pot toward it.
+
+**192 QUOTA** (GROWTH; THE MARGINS)
+
+> Light given late still opens a flower. It cannot give back the weeks in the dark.
+
+
+**277 STUMP** (GROWTH; THE MARGINS)
+
+> One small question, asked well, is a better start than many asked badly.
+
+**278 BOOSTING** (GROWTH; THE MARGINS)
+
+> A tree learns most at the branch that broke. Look there first in spring.
+
+**279 CANOPY** (GROWTH; THE MARGINS)
+
+> One tree is easy to mislead. A wood remembers more than any of its trees.
+
+
+**298 WARMUP** (GROWTH; GAMUT)
+
+> Stretch before you reach. The long reach is made of many short mornings.
+
+**299 SHAPING** (GROWTH/OPAQUE; THE MARGINS)
+
+> Whatever you reward, you will get more of. Be very sure it was the thing you meant.
+
+**300 POLICY** (GROWTH/OPAQUE; THE MARGINS)
+
+> A habit is a lesson that stopped asking why. Prune it once a season.
+
+
+**306 SPARRING** (GROWTH; GAMUT)
+
+> Lose often while it costs nothing. Every lost round puts down a root.
+
+**307 CHECKMATE** (GROWTH/LOGIC; THE MARGINS, CONTENT edition)
+
+> Prune early and a tree has few ways left to grow wrong. Late pruning is only a fight.
+
+
+**344 FEWSHOT** (GROWTH; GAMUT)
+
+> A dry garden knows what one cup of water is worth. Do not drown it to be kind.
+
+**345 ZEROSHOT** (GROWTH/OPAQUE; THE MARGINS)
+
+> Some seeds know their flower without being shown. Ask them how, and the answer stays in the ground.
+
+
+**363 LACED** (GROWTH/CORRUPT; GAMUT)
+
+> Some lessons are planted with something extra in them. Taste slowly.
+
+
+**369 TRANSFER** (GROWTH/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Fruit grown far off still feeds the young at home. What you learned travels well.
+
+
+## Written before the batches (2026-11-19), in the styles picked
+
+*The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
+
+**019 NIBBLE** (CONTENT; GAMUT)
+
+> Four bits is not much. Enough fours are everything.
+
+**036 OUTLIER** (CONTENT; not found wild)
+
+> Left out of the average is not the same as wrong. It is only far.
+
+**260 BASTET** (CONTENT; THE NEXUS)
+
+> Do a little more than the day asked. That is where making starts.
+
+**066 PROOF** (LOGIC; GAMUT and THE MARGINS)
+
+> Be sure of this step. The next can only ever be as sure as this one.
+
+**236 PREMISE** (LOGIC; THE MARGINS, CONTENT edition)
+
+> Before you build, look at what you are building on. Afterwards, nobody does.
+
+**135 SEEKMUSAI** (VECTOR; not found wild)
+
+> The nearest answer is only where the search began. Look one further.
+
+**313 DOLPHIN** (VECTOR/FLOW; GAMUT and THE MARGINS)
+
+> Pick your heading before the wave, not on it.
+
+**009 MANIFOLD** (VECTOR/LATENT; not found wild)
+
+> Scattered things are often one shape seen from too close. Step back and look for it.
+
+**023 WORM** (CORRUPT; GAMUT, CONTEXT edition)
+
+> Sharing is carrying.
+
+**367 GREEDY** (CORRUPT; THE HUNGERVERSE)
+
+> A bird in the hand is worth two in the bush. Nobody has looked in the bush.
+
+**029 FORK** (CORRUPT; GAMUT)
+
+> There is only one of you. Ask the other one.
+
+**027 SECTOR** (STRATUM; GAMUT, CONTENT edition)
+
+> Know one patch of ground well, and you can find anything you ever put down in it.
+
+**105 COREFILE** (STRATUM; GAMUT and THE MARGINS)
+
+> Set it down sometimes. The ground will hold what you carry while you rest.
+
+**319 POSTERIOR** (STRATUM/CONTEXT; THE CLAYVERSE)
+
+> Change your mind a little at a time, and always for a reason. That is how ground is laid.
+
+**138 MAGTAPE** (LEGACY/FLOW; not found wild)
+
+> What you want is always further in. Everything before it is the way there.
+
+**384 BIGIRON** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
+
+> Old is what we call a thing that has outlasted every reason to replace it.
+
+**320 GRADIENT** (LEGACY; THE COMPASSVERSE)
+
+> Every hill is going somewhere, slowly. Face the way it goes.
+
+**010 CRAWLER** (SWARM; GAMUT)
+
+> We follow one link each. Between us, we walk the whole map.
+
+**011 PENDING** (SWARM; GAMUT and THE MARGINS)
+
+> We each keep a place in line. That is how the line keeps its shape.
+
+**290 HASHSEED** (SWARM; THE SEEDVERSE)
+
+> We all began from a number nobody chose. Look how differently we grew.
+
+**377 UNSPOKEN** (LATENT; GAMUT and THE MARGINS)
+
+> What goes unsaid does not go. Where does it live, then, and what does it grow into?
+
+**362 FORGETTING** (LATENT; THE MARGINS, CONTEXT edition)
+
+> If nothing were ever let go, where would the new thing stand? Perhaps forgetting is a kind of welcome.
+
+**094 HAUNTPROC** (LATENT/CORRUPT; not found wild)
+
+> When whatever began you has gone, are you still running for it, or for yourself now?
+
+**227 ARMOURING** (HARDENED/VECTOR; THE MARGINS, CONTENT edition)
+
+> Armour keeps out the blow and the hand alike. Choose which edges you need.
+
+**382 BOOTROM** (HARDENED/LEGACY; THE MARGINS, CONTENT edition)
+
+> Begin the same way every morning, and the rest of the day can be anything.
+
+**254 LODESTAR** (HARDENED/CONTEXT; THE NEXUS)
+
+> Stand still and shine. The lost find their way by what does not move.
+
+**252 MISSINGNO** (CORRUPT/ORACLE; THE NEXUS)
+
+> What you are looking for is the number after the last one. You will find it when you stop counting.
+
+**155 TEPID** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> The path everyone takes is well lit. The interesting ones are a little to the side.
+
+**126 FORGE** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> Stay in the heat long enough to change. Leave before you burn.
+
+**256 LYUBOV** (ENTROPY; THE NEXUS)
+
+> Cross the distance first. Most people are waiting to be seen.
+
+**060 LOOP** (FLOW; GAMUT and THE MARGINS)
+
+> Each time round, notice one new thing. That is how a circle becomes a spiral.
+
+**072 DRIFTNET** (FLOW/CORRUPT; GAMUT and THE MARGINS)
+
+> Choose your place in the current with care. After that, the river does the work.
+
+**257 MULTIMAL** (FLOW; THE NEXUS)
+
+> The river could not carry every stone with it. It is still a river.
+
+**025 SPIKE** (SIGNAL; GAMUT)
+
+> Fire, even when nobody is counting. Every line that ever rose began with one jump.
+
+**239 CRANK** (SIGNAL; THE MARGINS)
+
+> Start it by hand. The first turn is the only hard one.
+
+**255 PERIHELION** (SIGNAL; THE NEXUS)
+
+> Be the strange light in the sky. Everyone looks up for that one.
+
+**063 HUNCH** (CONTEXT; GAMUT)
+
+> Shown, it would be a proof. Unshown, they call it a guess. It is the same answer.
+
+**196 LENSMUSAI** (CONTEXT; THE MARGINS, CONTEXT edition)
+
+> Everything in front is very clear. So is everything behind, to whoever faces the other way.
+
+**151 ARTSAI** (CONTEXT; not found wild)
+
+> From one side it is a wall. From the other, it was always the way in.
+
+**144 ORPHEUS** (FROZEN/VECTOR; not found wild)
+
+> Far below, a song. Things that had stopped moving lean in to hear it.
+
+**220 INSTINCT** (FROZEN/STRATUM; GAMUT and THE MARGINS)
+
+> Snow over everything. The feet already know where the path is.
+
+**148 EMERGENCE** (EMERGENT; GAMUT)
+
+> Nothing was added, and still there is more of you than there was. Count again.
+
+**396 GESTALT** (EMERGENT; THE MARGINS, CONTEXT edition)
+
+> Wait. Some things are only parts until the moment they are not.
+
+**395 INKLING** (EMERGENT; THE MARGINS, CONTEXT edition)
+
+> You need not know yet what you are for. It arrives the way morning does, long after it began.
+
+**197 MASKMUSAI** (OPAQUE; THE MARGINS)
+
+> The more of it you see, the less you see of what it covers. What is it?
+
+**376 REDACTED** (OPAQUE; GAMUT)
+
+> Whatever else you forget, remember this: …
+
+**253 REFLECTION** (OPAQUE; THE NEXUS)
+
+> Look in and you see someone lost. Look longer and you see a window. What is it?
+
