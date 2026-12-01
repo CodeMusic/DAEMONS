@@ -1,7 +1,7 @@
 # TEXTING: a daemon you can text
 
 *DRAFT, 2026-11-29; **the hub's half BUILT 2026-12-01** (section 3 and the switchboard of 4.1-4.2), as a patch on
-daemons-companion with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
+daemons-companion's main at 8b56cf1 with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
 This note belongs at `companion/docs/TEXTING.md` (the patch puts it there); it waits here because the session that
 wrote it could read that repository but not push to it. **Not built**: the Hermes side (4.4), the house board's
 fallback when the Tiiny is away (3.5), and the night reading the texts (3.3). Tickets to file are named at the end.*
