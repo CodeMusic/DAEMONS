@@ -1,0 +1,297 @@
+# T-657: the islands' speech in pictures -- DRAFT
+
+Bible 9.40, decided 2026-11-30: the islands' people speak in pictures, grouped as ideas and never strung into
+sentences; their signs, menus, narration and the services they share with the mainland stay in words; nothing
+translates it back. This folder holds the survey of every island line, one picture vocabulary, and **ONE ISLAND
+drafted in full**. Every draft here is DRAFT. Nothing is built, and the engine was read, not changed.
+
+`speech.json` holds it all: `vocabulary`, `counts`, and `one_island` (each line's label, its words exactly as
+in the `.inc`, and its draft). How to read a draft: glyph ids separated by spaces, `_` a gap between ideas, `/` a new
+line, `|` a new page. `{PLAYER}` and `NAME:X` are names left as words, and `…` is the font's own ellipsis.
+Every drafted line was checked against the 208px limit (14px a glyph, 6px a gap, 6px a letter of a name). None is over.
+
+## Counts: distinct strings that each island's maps can print
+
+| island | people | visitors | narration | signs | shared |
+|---|---|---|---|---|---|
+| ONE | 106 | 16 | 15 | 9 | 71 |
+| TWO | 46 | 0 | 8 | 2 | 85 |
+| THREE | 88 | 0 | 9 | 2 | 72 |
+| FOUR | 84 | 0 | 8 | 1 | 72 |
+| FIVE | 90 | 37 | 22 | 1 | 70 |
+| SIX | 139 | 3 | 14 | 5 | 72 |
+| SEVEN | 113 | 0 | 11 | 4 | 74 |
+| **all** | **666** | 56 | 87 | 24 | -- |
+
+- **people**: what changes to pictures. This covers person objects, trainers (intro, defeat, after-battle, rematch,
+  not-enough-daemons) and cutscene lines.
+- **visitors**: mainlanders on the islands (HOLT, the ROCKETs, GIOVANNI, TY). They are **recommended to keep their
+  words** (see below). TWO to SEVEN are counted by a script, so an untagged cutscene line by a visitor lands in
+  *people* there, and the visitor figures are a floor.
+- **shared**: lines from files the mainland also prints: nurse, mart, cable club (42 of each island's), PC, ferry,
+  companion, groves. These stay in words.
+- ONE ISLAND is checked by hand. The rest is an estimate (`counts_note` in the json says how it was made). Text
+  printed from C (Trainer Tower, Game Corner prizes) is not counted.
+
+## The vocabulary: 74 ids
+
+That is 72 new glyphs, because QUESTION and EXCLAIM are the font's own `?` and `!`. It is 71 concepts if the four
+arrows count as one glyph drawn four ways. Each glyph is a single-ink pictogram of about 14x16, with no letters and
+no digits. A number is shown by repeating a glyph (three ISLAND are islands one to three). The faces (SMILE, FROWN,
+TEAR) could borrow from the follower's daemon-emoji drawings (T-431, `tools/genemoji.py`). **uses** is a keyword
+estimate over all seven islands' people lines. **one** is the exact count of ONE ISLAND drafts that use the glyph.
+ICE, CAVE, EGG, MUSIC and GAME go unused on ONE ISLAND and are there for FOUR (ice, the day-care couple), TWO (the
+Game Corner), SIX and SEVEN (ruins, caves).
+
+| id | draw | uses | one |
+|---|---|---|---|
+| ME | a figure whose hand rests flat on its own chest | 399 | 44 |
+| YOU | a hand, index finger out, pointing away from the speaker | 290 | 33 |
+| PERSON | one standing figure: round head, triangle body | 48 | 10 |
+| PEOPLE | three standing figures overlapped, the middle one taller | 114 | 10 |
+| CHILD | a small figure, head large for its body | 18 | 6 |
+| ELDER | a figure bent over a walking stick | 12 | 1 |
+| FAMILY | a tall figure and a short one holding hands under one roof line | 20 | 9 |
+| TOGETHER | two hands clasped | 29 | 10 |
+| DAEMON | a small machine-creature face: rounded square head, one antenna with a dot, two dot eyes, a seam for a mouth | 115 | 11 |
+| EYE | an open eye, almond outline with a round pupil | 56 | 6 |
+| EAR | an ear in profile, one curl inside | 9 | 2 |
+| MOUTH | open lips, three short lines coming out (speech) | 52 | 9 |
+| HAND | an open palm held up, fingers together (hello, help, give) | 97 | 21 |
+| MIND | a head in profile with a small spark inside | 79 | 10 |
+| HEART | a heart outline, filled with the ink | 83 | 18 |
+| SMILE | a round face, two dots and an upturned arc | 34 | 18 |
+| FROWN | a round face, two dots and a downturned arc | 20 | 9 |
+| TEAR | a single teardrop, its point up | 3 | 3 |
+| SLEEP | a figure lying flat under a curved blanket line | 6 | 6 |
+| STRONG | a bent arm, the bicep raised | 35 | 13 |
+| SUN | a filled disc with eight short rays | 32 | 14 |
+| MOON | a crescent, horns to the side | 3 | 1 |
+| STAR | a five-point star outline (also: wish, famous, first) | 14 | 9 |
+| WIND | three curling horizontal strokes | 15 | 1 |
+| SEA | three stacked wave lines | 18 | 18 |
+| WATER | a single droplet, round below | 22 | 8 |
+| FIRE | a flame of three tongues | 6 | 7 |
+| ICE | a six-armed snowflake | 5 | 0 |
+| MOUNTAIN | a peak with a snow line | 4 | 7 |
+| ISLAND | a mound with one palm, on a wave line | 48 | 18 |
+| TREE | a round crown on a straight trunk | 13 | 2 |
+| ROCK | a lumpy boulder with one crack line | 11 | 2 |
+| CAVE | an arch filled dark, a lip of rock above | 20 | 0 |
+| BIRD | a bird in flight, two arcs for wings | 10 | 1 |
+| FISH | a fish side-on, tail forked | 4 | 3 |
+| EGG | an egg, upright, with a speckle | 25 | 0 |
+| HOME | a house: square, pitched roof, one door | 41 | 6 |
+| BOAT | a hull with one sail | 11 | 5 |
+| MACHINE | a screen on a stand, two dots on its face (a terminal) | 16 | 14 |
+| LINK | two chain links joined | 19 | 11 |
+| GEM | a faceted gem, table top and pointed base | 5 | 5 |
+| KEY | an old key: ring bow, straight shaft, two teeth | 3 | 2 |
+| BOOK | an open book, two pages | 17 | 5 |
+| GIFT | a box with a bow on top | 29 | 5 |
+| MAP | a folded map, three panels with a dotted path | 47 | 1 |
+| TICKET | a ticket with notched ends | 4 | 3 |
+| MUSIC | a pair of joined eighth notes | 8 | 0 |
+| GAME | a die showing five pips (pips, not digits) | 9 | 0 |
+| FOOD | a bowl with three steam lines | 13 | 9 |
+| CLOTHES | a shirt laid flat (also cap, outfit, makeup) | 12 | 4 |
+| FIGHT | two fists meeting, a spark between them | 52 | 10 |
+| WIN | a flag raised on a pole | 39 | 2 |
+| LOSE | the same flag, fallen, pole tipped | 28 | 6 |
+| WALK | two footprints, one ahead of the other | 113 | 6 |
+| SWIM | a head and one arm above three wave lines | 13 | 4 |
+| SEARCH | a magnifying glass | 28 | 5 |
+| BREAK | a shape split by a zigzag crack (break, hurt) | 7 | 6 |
+| HOT | three wavy rising lines (heat, warm, sweat) | 15 | 11 |
+| TIME_PAST | a curved arrow turning back on itself (anticlockwise hook) | 95 | 6 |
+| TIME_NOW | a dot inside a ring | 53 | 15 |
+| TIME_FUTURE | a curved arrow turning forward (clockwise hook) | 103 | 8 |
+| AGAIN | a circle of arrow closing on itself | 82 | 12 |
+| WAIT | an hourglass | 64 | 6 |
+| QUESTION | the font's own ? mark (no new glyph needed) | 177 | 35 |
+| EXCLAIM | the font's own ! mark (no new glyph needed) | 253 | 32 |
+| YES | a tick | 60 | 11 |
+| NO | a cross of two strokes | 176 | 31 |
+| MANY | three dots in a triangle | 86 | 7 |
+| BIG | four corner marks pointing outward | 25 | 17 |
+| GOOD | a thumb up | 65 | 24 |
+| ARROW_UP | a straight arrow pointing up (also: above, north) | 40 | 6 |
+| ARROW_DOWN | a straight arrow pointing down (also: here, below) | 73 | 5 |
+| ARROW_LEFT | a straight arrow pointing west (also: from, back) | 62 | 3 |
+| ARROW_RIGHT | a straight arrow pointing east (also: to, away, onward) | 217 | 10 |
+
+Conventions the drafts settle on:
+- `ARROW_DOWN` is *here*.
+- FROWN HAND is *sorry*, and HEART HAND is *thank you*.
+- SLEEP STAR is *a dream*.
+- MANY HOME across the sea is the mainland.
+- More SEA means further away: one SEA is GAMUT, three is HOENN.
+- BOOK PERSON is an ARCHIVIST.
+- STAR is famous, first, and a wish.
+
+## ONE ISLAND: 122 people's lines, 106 drafted, 16 left to HOLT
+
+All 106 islanders' lines are drafted. 58 of them belong to 14 trainers on KINDLE ROAD and TREASURE BEACH,
+counting every rematch and the twins' not-enough lines. CELIO has 29. The other 19 come from the old man, the lass,
+the teacher, the spa's six, the beach boy and the Center's crowd. The other 16 are HOLT's, and they are left in words.
+
+## Open: decisions for the user
+
+1. **`keep_words`: CELIO's DOLDRUM** (`OneIsland_PokemonCenter_1F_Text_SomethingElseAnswered`). This is the only
+   sign anywhere that DOLDRUM CAVE has opened (8.2a). Every page before the last draws well: two hands linked, a
+   third thing listening, a very long time, on no island. *Recommended*: the log gives one word, so CELIO points at
+   the MACHINE and **DOLDRUM** stands alone as a name. The machine speaks it, not the island. *Alternative*: draw it
+   as `WIND NO _ SEA _ CAVE` and trust the player.
+2. **HOLT keeps his words** (16 lines, marked `visitor`). The arrival scene then shows both ways of speaking side
+   by side: HOLT talks, CELIO answers in pictures, and HOLT understands him without translating. The same rule
+   would cover the ROCKETs, GIOVANNI and TY on FIVE (37 lines).
+3. **Names stay words.** `{PLAYER}` stays a word, and *recommended* the same for people's names in a line (HOLT,
+   CELIO, CHOLERIC) and for the speaker tags (`CELIO:`, `KIA:`, `MIK:`). Where a name was not needed it was
+   drawn instead: KIA as FAMILY, LANETTE as a person over three seas, BLANCHE TOWN left out.
+4. **Rules carried by pictures, not kept** (each flagged in `notes`):
+   - The twins' *bring two daemons* (`DAEMON DAEMON _ YES / DAEMON _ NO`). The mainland twins teach it in words first.
+   - The spa's *go to the middle* (YOU drawn between four WATER). This one is worth watching in a field test.
+   - CELIO's gem is on *this island*, kept as the words had it. Adding MOUNTAIN FIRE would point harder, but it
+     would change the hint.
+
+## See first
+
+- **The teacher**, `OneIsland_House1_Text_GazeUponVolcanoOnSunnyDays` (T-310's CASE 5): *TIME_PAST _ ME BOOK
+  CHILD MANY / MOUNTAIN HOME _ MOUNTAIN FIRE | SUN _ ME EYE MOUNTAIN / CHILD CHILD CHILD QUESTION _ AGAIN |
+  TIME_PAST TIME_PAST TIME_PAST TIME_PAST / TIME_NOW _ CHILD CHILD CHILD QUESTION*. Forty years with no digits, and
+  the counting shown, never named.
+- **AMARA's rematch**: *SEA ME SLEEP _ SMILE / TIME_PAST TIME_NOW TIME_FUTURE _ EYE NO*. This is 9.40's past,
+  present and future side by side, unseen.
+- **CELIO on HOLT** (a Fame Checker fact): *NAME:HOLT _ MACHINE HOME / SEA ARROW_RIGHT | PEOPLE WALK ARROW_RIGHT _
+  NAME:HOLT SMILE / PEOPLE WALK ARROW_LEFT*. People come, he smiles, people go.
+
+## Decided by the user, 2026-11-30 (multiple choice, every recommendation)
+
+- Emoji are text-coloured glyphs drawn into the message font; island PEOPLE's own lines (trainers included) turn to
+  emoji; narration, signs and lines shared with the mainland stay words; one island at a time, a sheet each.
+- The GARDEN OF ECHOES' animals (ROUTE 24's grove) speak emoji; the mole's last line may stay words.
+- One carved line at each island grove's fir, in the mirror alphabet (`grove_carvings.md`).
+- Names stay words inside emoji lines (HOLT, CELIO, {PLAYER}).
+- Visitors from the mainland (HOLT, the ROCKETs, GIOVANNI, TY) keep their words.
+- CELIO's DOLDRUM page: pictures, with the cave's name DOLDRUM standing alone as a word.
+
+
+## Batch 2: the GARDEN OF ECHOES and TWO ISLAND -- DRAFT, built 2026-12-01
+
+### Decided by the user, 2026-12-01 (every recommendation)
+
+1. **The GARDEN**: the hare's, magpie's and mole's spoken lines are pictures as drafted. The mole's last line,
+   "Where was that? I had it written.", **stays in words**. Narration ("The stone is cold.", the SUBTLE LAYER read)
+   stays words.
+2. **MUSHROOM**, the 73rd glyph (id 72, `{E_MUSHROOM}`), is appended at the end of the vocabulary: a domed cap with
+   two spots on a short thick stem. The ROUTINE ARCHIVIST's four lines use it in place of FOOD, and his price is
+   pictures: `MUSHROOM MUSHROOM _ YES / MUSHROOM BIG _ YES` (noun then BIG, as ONE ISLAND draws FISH BIG and ROCK BIG).
+3. **Visitors**: the shopkeeper, the biker and the game corner info man keep their words (8 lines).
+4. **The full bag**: `TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag` stays in words.
+5. Every other TWO ISLAND person's line is pictures as drafted. Names stay letters; `port_t657.py` keeps
+   `{STR_VAR_1}` and `{STR_VAR_2}` as names, measured as ten and twelve W.
+
+Built: GARDEN 9 lines in pictures (1 kept in words); TWO ISLAND 37 in pictures (8 visitors' and 1 keep_words in words).
+`speech2.json` carries the decisions (`decided`, and on each line it touches). The text below is the draft as it went
+to the user.
+
+Bible 9.40. Every draft here is DRAFT. The engine was read, not changed. `speech2.json` uses the same field shapes
+as batch 1's `one_island`: `garden` and `two_island` (label, speaker, words exactly as in the `.inc`, emoji, and
+`visitor` / `keep_words` / `notes` where they apply), plus `proposed_glyphs`. The drafts used only the 74 ids; the user's MUSHROOM (below) is now the 75th.
+`build.py` rebuilds the json from `drafts.py` and measures every line by importing dm-t657's `tools/port_t657.py`
+against eng-t657. It counts `{PLAYER}` as seven W, `{STR_VAR_1}` (a species) as ten W and `{STR_VAR_2}` (a ROUTINE)
+as twelve W, and checks for no more than three lines on a page. **It measured 210 lines. The widest is 104px, and
+none is over 208px.**
+
+### Counts
+
+- **GARDEN**: 10 spoken lines, all drafted (hare 1, magpie 3, mole 6). Two things stay in words because they are
+  narration: "The stone is cold." and the SUBTLE LAYER read that the cairn prints from C.
+- **TWO ISLAND**: 46 people's strings, all drafted, which matches batch 1's estimate of 46.
+  - 38 are islanders: the sailor, the woman, the beauty, the daemon maniac, the boy, the little boy, the Center's
+    two, the ROUTINE ARCHIVIST's 8, the writer, the cape's old woman's 9, LOSTELLE's daddy's 10 and LOSTELLE's 2.
+  - 8 are marked `visitor: "proposed"`: the shopkeeper's 4, the biker's 2 and the game corner info man's 2.
+  - 3 carry `keep_words`.
+  - TWO ISLAND has **no trainers**: none of its maps has a trainer object, so `trainers.inc` holds nothing for it.
+  - These stay in words: the 3 signs, the 4 receipts ("handed over", "received"), the mart, the ferry, the nurse,
+    the cable club, and the game corner's attendant and info-man lines after the rescue (all from `cable_club.inc`).
+- **One new convention**: writing is `HAND BOOK`. The mole and the writer share it.
+
+### The GARDEN's drafts
+
+| line | words | pictures |
+|---|---|---|
+| hare | Oh. Thank you. | `… _ HEART HAND` |
+| magpie | It was warm, the day I found it. | `TIME_PAST SUN _ ME EYE ROCK / ROCK HOT _ SMILE` |
+| magpie | I keep it here so it stays. | `ME _ ROCK ARROW_DOWN / SUN HOT _ TIME_FUTURE TIME_FUTURE` |
+| magpie | Touch it, if you like. Gently. | `ROCK _ YOU HAND QUESTION / … HAND HEART` |
+| mole | Leaf, leaf, leaf. / North wind, two knots. | `TREE TREE TREE / ARROW_UP WIND _ LINK LINK` |
+| mole | I have nearly all of it. | `ME HAND BOOK _ TREE WIND SUN / YES YES YES …` |
+| mole | The light was here. / I have it down. | `TIME_PAST _ SUN ARROW_DOWN / ME HAND BOOK _ YES` |
+| mole | I hear it is beautiful. / I have that down too. | `ME EAR _ EYE HEART / ME HAND BOOK _ YES AGAIN` |
+| mole (the song PLAYed) | ... | `…` |
+| mole (the song PLAYed) | Where was that? I had it written. | **keep words** (recommended); alternative `ARROW_DOWN QUESTION / ME HAND BOOK _ TIME_PAST …` |
+
+- **The magpie found its stone.** In the pictures it SAW the stone (`ME EYE ROCK`). There is no HAND and no SEARCH,
+  so nothing is grasped or hunted.
+- **The magpie's mistake is not drawn.** What it keeps is the warm sun, carried into the future. The cold stone the
+  player touches next is the only answer.
+- **The moral is never drawn.**
+- **The mole hears the beauty it never saw**: its EAR, not its EYE.
+
+### Why the mole's last line should stay words (recommended)
+
+The user allowed one break, and this line is the right place for it:
+- The mole is the one that writes everything down. When the player's listening reaches it, the record speaks for
+  one line.
+- It is new speech, not a translation of any picture, so the rule that nothing translates the pictures back is kept.
+- It is the line the bible quotes in 3.4.
+
+### keep_words: these go to the user
+
+1. **The ROUTINE ARCHIVIST's price**: `TwoIsland_House_Text_TeachMonMoveForMushroom` and `..._NeedMushroomOrTwoToLearnMove`.
+   - The deal is two TINYMUSHROOMS or one BIG MUSHROOM. With only the 74 ids, a mushroom has to be FOOD, and the two
+     kinds blur together.
+   - He is the game's only move relearner.
+   - *Recommended*: pictures if the MUSHROOM glyph below is added, words if it is not.
+2. **The full POOL**: `TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag`. When the bag is full, the reward is
+   held back. That is a mechanic and it is rare. *Recommended*: words.
+3. **(GARDEN) the mole's last line**, as above. *Recommended*: words.
+
+### Decisions on visitors (`visitor: "proposed"`)
+
+- **The shopkeeper** (4 lines). He moved here from VERDIGRIS, and his own line says "I'm from GAMUT".
+  - *Recommended*: words. His line after the rescue, about THREE ISLAND changing its mind about GAMUT people, only
+    lands if he speaks as a mainlander.
+  - The pictures are drafted as the alternative: a settler who has learned them.
+- **The biker** (2 lines). He is a mainland gang member who finds the islands "confusing".
+  - *Recommended*: words, like the ROCKETs. The scene then repeats ONE ISLAND's: he talks, LOSTELLE's daddy answers
+    in pictures, and he gets it ("Oh, oh, gotcha").
+- **The game corner info man** (2 lines). He might be the shopkeeper's brother, but the code never says so.
+  - *Recommended*: he follows whatever is decided for the shopkeeper.
+
+Smaller drops, each one noted in its line's `notes`:
+- The red roof of LOSTELLE's house is gone. A glyph has one ink and no colour, and no progress depends on the roof.
+- The shopkeeper's money is gone. There is no glyph for it and none is needed.
+
+### Proposed glyph
+
+- **MUSHROOM**: a domed cap with two spots, on a short thick stem. It would make the ARCHIVIST's price exact
+  (`MUSHROOM MUSHROOM / MUSHROOM BIG`) and turn his two keep_words lines into pictures. The drafts use FOOD for now.
+
+### Engine note
+
+`port_t657.py`'s `token()` does not accept `{STR_VAR_1}` or `{STR_VAR_2}` yet. The cape's tutor needs both, kept as
+names the way `{PLAYER}` is. The tool would also need TWO ISLAND's files in `FILES`, plus `move_tutors.inc` for the
+tutor's labels, which are `Text_*` in `TwoIsland_CapeBrink_House/text.inc`.
+
+### See these three first
+
+1. **The writer**, `TwoIsland_House_Text_Writer` (T-310's CASE 4):
+   `ME HAND BOOK _ AGAIN / TIME_PAST TIME_PAST TIME_PAST | SUN _ ME HAND BOOK / ARROW_RIGHT ARROW_RIGHT _ NO | SUN _ ME HAND BOOK / ARROW_RIGHT ARROW_RIGHT _ NO | ME EYE _ ARROW_DOWN YES / ARROW_RIGHT _ EYE NO`.
+   The same page appears twice, so the player reads the loop instead of being told about it.
+2. **CHOLERIC and the tide** (the beauty, a Fame Checker beat):
+   `... | SEA ARROW_UP _ EAR NO / NAME:CHOLERIC _ FROWN HAND SEA`. The sea rose and did not listen, and he said sorry
+   to it.
+3. **The magpie's two lines** (above). These are the words the user chose most carefully: found, not took; and the
+   keeping that is never judged.

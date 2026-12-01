@@ -33,9 +33,9 @@ memory, and THE TRIAL before the cut-over from Redmine. A manual for the site, n
 **From your own cartridge:** download a patch from [Releases](https://github.com/CodeMusic/DAEMONS/releases) and
 apply it to a *FireRed* or *LeafGreen* ROM you backed up yourself. [`ROM RELEASE/HOW_TO_PATCH.md`](ROM%20RELEASE/HOW_TO_PATCH.md)
 walks through it and lists the checksum each patch expects. **From source:** `./setup.sh`, then `./bindDaemons.sh`.
-No ROM is ever distributed here ([why](ROM%20RELEASE/WHERES_THE_ROMS.md)). The newest release is **v11.418.2**
-(2026-11-18), and the newest thing in it that can be told about: every song a player hears is ours now, the
-GAME CORNER's reels and the UPTIME dance among the last. Before it, our own songs came to play on our own
+No ROM is ever distributed here ([why](ROM%20RELEASE/WHERES_THE_ROMS.md)). The newest release is **v11.422.1**
+(2026-12-01), and the newest thing in it that can be told about: every daemon's song is set to its own quotation now, and a daemon summoned by its song shows those words as it sings them; a note it has not learned yet sounds as a chord slightly out of tune. Before it, every song a player hears
+became ours, the GAME CORNER's reels and the UPTIME dance among the last; before that, our own songs came to play on our own
 instruments, sixteen made for them; THE MARGINS had their music, in the two keys the spectrum leaves without a
 colour; the story had its music, from CRYSTAL CLEAR's first
 entrance to credits made of the game's own songs; before that, every battle had its music, our harp

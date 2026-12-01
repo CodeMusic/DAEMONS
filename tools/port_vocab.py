@@ -134,12 +134,29 @@ ICON_CODE = re.compile(r'\{(CIRCLE_\d|SQUARE_\d|TRIANGLE_\d|PLUS|MINUS|LV|PP|ID|
                        r'|SELECT_BUTTON|DPAD\w*|PKMN|POKEBLOCK|E_?WITH\w*|APOSTROPHE\w*)\}')
 NAME_TOKEN = re.compile(r'\{[^}]*\}')
 
+def _emoji_widths():
+    """T-657: {E_<ID>: advance} from the engine's charmap block and src/data/text/emoji_font_widths.h; {} without them."""
+    try:
+        ids = {}
+        for line in open(os.path.join(GBA, "charmap.txt"), encoding="utf-8"):
+            m = re.match(r"\s*(E_\w+)\s*=\s*FC 19 ([0-9A-F]{2})", line)
+            if m:
+                ids[m.group(1)] = int(m.group(2), 16)
+        w = [int(x) for x in re.findall(r"^\s*(\d+),", open(os.path.join(GBA, "src", "data", "text", "emoji_font_widths.h")).read(), re.M)]
+        return {k: w[i] for k, i in ids.items() if i < len(w)}
+    except OSError:
+        return {}
+
+EMOJI_WIDTHS = _emoji_widths()
+
 def textwidth(s):
     total = 0
     for tok in re.findall(r'\{[^}]*\}|.', s):
         if tok.startswith('{'):
             if ICON_CODE.fullmatch(tok):
                 total += 8
+            elif tok[1:3] == "E_" and tok[1:-1] in EMOJI_WIDTHS:
+                total += EMOJI_WIDTHS[tok[1:-1]]          # T-657: an island glyph, its own advance
             elif not FORMAT_CODE.fullmatch(tok):
                 total += sum(WIDTHS[CHARMAP[c]] for c in "ABCDEFG")
             continue

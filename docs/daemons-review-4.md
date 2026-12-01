@@ -13,19 +13,19 @@ measures each against the others.
 
 | | |
 |--|-------|
-| **Review** | **4, revised** -- *The Fourth Review*, first printed 3 November 2026 at v11.338, **revised 14 November 2026 for v11.361 and v11.365, and 17 November for v11.382.1** |
-| **Design bible** | **v11.382** -- DAEMONS repo at `642e5760`. *First printing: v11.338 at `1f9f03cb`* |
-| **Newest release** | **v11.382.1**. *First printing: v11.337.4* |
-| **The game** | CodeMusic/pokefirered-daemons, `context-content` at `4b6fa78` (release engine `04464cc40`) |
-| **The companion** | CodeMusic/daemons-companion at `d23c044` |
-| **The playground** | CodeMusic/daemons-playground at `6e8ca37` |
+| **Review** | **4, revised** -- *The Fourth Review*, first printed 3 November 2026 at v11.338, **revised 14 November 2026 for v11.361 and v11.365, 17 November for v11.382.1, and 1 December for v11.422.1** |
+| **Design bible** | **v11.422** -- DAEMONS repo at `802d00dc`. *First printing: v11.338 at `1f9f03cb`* |
+| **Newest release** | **v11.422.1**. *First printing: v11.337.4* |
+| **The game** | CodeMusic/pokefirered-daemons, `context-content` at `ea760724e` (release engine `f847aef2d`) |
+| **The companion** | CodeMusic/daemons-companion at `8b56cf1` |
+| **The playground** | CodeMusic/daemons-playground at `a0e2c65` |
 | **Later review** | *The Fifth Review* (`docs/daemons-review-5.md`), read 4 November at v11.338; its jobs released in v11.365.1 |
 | **Earlier reviews** | First (2026-08-31), Second, *The Third Review* (2026-09-10, bible v11.111), ruled on in bible 8.7 |
 
-**This revision re-checked every one of the 46 findings against v11.382.1** and marks each FIXED, PARTLY, OPEN or
+**This revision re-checked every one of the 46 findings against v11.422.1** and marks each FIXED, PARTLY, OPEN or
 NOT RE-CHECKED (Part 2, and the appendix). The first printing's broad measurements -- the text census, the sprite
 count, the story's sequence -- were not re-run unless a finding depended on them; where a number is still the v11.338
-one, it says so. **When the bible moves past v11.382, this revision starts to age.**
+one, it says so. **When the bible moves past v11.422, this revision starts to age.**
 
 ## How it was read
 
@@ -60,7 +60,7 @@ of it being read.**
 ::: verdict
 <div class="t-CONTEXT"><b>Thesis</b><span>Holds, and is in the ROM</span><p>LOGIC ½ CONTEXT still survives every lens. The chart is the argument, byte-identical across both editions.</p></div>
 <div class="t-VECTOR"><b>Biggest crack</b><span>The third book</span><p>The one exception to craft rule 1 has lost both of the reasons it was allowed -- while its reach grew to three books.</p></div>
-<div class="t-ENTROPY"><b>Biggest risk</b><span>Breadth over finish</span><p>New subsystems keep arriving while the font, the region map, the battle music and the villains' barks are still vanilla.</p></div>
+<div class="t-ENTROPY"><b>Biggest risk</b><span>Breadth over finish</span><p>The font, the map and every sound are ours now -- and THE SONG, four new books and a new way of speaking arrived while the villains' barks, the ROM's loose ends and a playthrough still wait.</p></div>
 <div class="t-GROWTH"><b>Cheapest big win</b><span>Play it through, once</span><p>One recorded playthrough of each edition to the end of Act 2 is worth more than the next feature.</p></div>
 <div class="t-SIGNAL"><b>Best idea in the product</b><span>The round trip</span><p>Raise it in the game, carry it in your life, bring it home changed. Nobody else has this.</p></div>
 <div class="t-LATENT"><b>Biggest product gap</b><span>Talk is unfiltered</span><p>Since v11.338 a phone alone can talk, to any endpoint the player links. Nothing yet checks what comes back.</p></div>
@@ -68,7 +68,7 @@ of it being read.**
 
 ## The scorecard
 
-A reading, not a measurement: how far each part is from what its own design asks of it. *Revised for v11.365: Local AI and Verification moved enough to re-score.*
+A reading, not a measurement: how far each part is from what its own design asks of it. *Revised for v11.365: Local AI and Verification moved enough to re-score. Revised for v11.422.1: Sound, and Act 2.*
 
 ::: scores
 | Part | | Where it stands |
@@ -76,10 +76,10 @@ A reading, not a measurement: how far each part is from what its own design asks
 | **The thesis and the chart** | <span class="bar t-CONTEXT"><i style="width:92%"></i></span> | Argued, built, consistent across editions |
 | **Names, sprites, Index** | <span class="bar t-GROWTH"><i style="width:96%"></i></span> | 99.8% of sprites redrawn; no brand word left |
 | **The main story, Act 1** | <span class="bar t-LOGIC"><i style="width:78%"></i></span> | Key scenes rewritten; the villains' barks mostly vanilla |
-| **Act 2, the islands** | <span class="bar t-FLOW"><i style="width:66%"></i></span> | The beats are in; 57% of island text is vanilla by policy |
+| **Act 2, the islands** | <span class="bar t-FLOW"><i style="width:70%"></i></span> | The beats are in; ONE ISLAND's people now speak in pictures; most island text still vanilla by policy |
 | **Side stories and books** | <span class="bar t-SIGNAL"><i style="width:74%"></i></span> | The early ones load-bearing; the late ones crowding |
 | **Story continuity** | <span class="bar t-ENTROPY"><i style="width:68%"></i></span> | Rulings land faster than the sweeps behind them |
-| **Sound** | <span class="bar t-LATENT"><i style="width:30%"></i></span> | 30 of 110 tracks ours; every battle theme vanilla |
+| **Sound** | <span class="bar t-LATENT"><i style="width:90%"></i></span> | Every song, sound and cry a player hears is ours, and each daemon sings |
 | **The companion** | <span class="bar t-SIGNAL"><i style="width:70%"></i></span> | The loop is real and careful; onboarding is long |
 | **Local AI** | <span class="bar t-LATENT"><i style="width:72%"></i></span> | Any endpoint, from the hub or the phone, and on-device; unfiltered, untried by hand |
 | **Verification** | <span class="bar t-VECTOR"><i style="width:55%"></i></span> | Superb static checks, now secrets and TODO too; the local playtester runs, no full play yet |
@@ -94,17 +94,18 @@ A reading, not a measurement: how far each part is from what its own design asks
 <div class="stat t-FLOW"><b>3,472</b><span>map text blocks: 40% still vanilla, 60% touched</span></div>
 <div class="stat t-ENTROPY"><b>186</b><span>releases in 38 days, each with four patches</span></div>
 <div class="stat t-SIGNAL"><b>20,311</b><span>lines of new engine C in 33 files</span></div>
-<div class="stat t-LATENT"><b>30 / 110</b><span>songs ours</span></div>
-<div class="stat t-HARDENED"><b>494 / 520</b><span>tickets closed</span></div>
+<div class="stat t-LATENT"><b>101 / 110</b><span>songs ours; the nine left are never heard</span></div>
+<div class="stat t-HARDENED"><b>540 / 690</b><span>tickets closed</span></div>
 <div class="stat t-VECTOR"><b>0</b><span>recorded playthroughs from new game to the end</span></div>
 :::
 
-# What moved, v11.338 to v11.382.1 {.t-HARDENED}
+# What moved, v11.338 to v11.422.1 {.t-HARDENED}
 
-Two weeks and three revisions after the first printing: **44 bible versions** (v11.339 to v11.382) and about **550
+Four weeks and four revisions after the first printing: **84 bible versions** (v11.339 to v11.422) and about **1,100
 design commits**. This review was revised for v11.361.1, for **v11.365.1** (the release that carried the **Fifth
-Review**'s game changes), and again for **v11.382.1**, after seventeen more releases of mostly finishing work. The Fifth (`docs/daemons-review-5.md`) read the design repo the day after
-the Fourth and took up several of its findings as tickets (T-555 to T-559). Every finding was re-checked against the source at v11.382.1. The
+Review**'s game changes), for **v11.382.1**, after seventeen more releases of mostly finishing work, and now for **v11.422.1**, after forty more
+-- 567 design commits, 120 in the engine and 476 in the companion since the last revision. The Fifth (`docs/daemons-review-5.md`) read the design repo the day after
+the Fourth and took up several of its findings as tickets (T-555 to T-559). Every finding was re-checked against the source at v11.422.1. The
 short version:
 
 ::: verdict
@@ -114,6 +115,8 @@ short version:
 <div class="t-VECTOR"><b>Still the first job</b><span>Play it through</span><p>T-50 is open. The Tiiny has played 15 turns and a smoke run from the title screen -- a start, not a playthrough.</p></div>
 <div class="t-GROWTH"><b>Most improved since v11.365</b><span>The first screens</span><p>Every town tile, the islands and caves, the boot screens, the INDEX and map, the menus and overlays -- the vanilla chrome is almost gone.</p></div>
 <div class="t-SIGNAL"><b>Swept since v11.365</b><span>The third book's gate</span><p>T-506 is closed: the gate is out of the public writing, and the manual keeps only a rumour.</p></div>
+<div class="t-GROWTH"><b>Most improved since v11.382</b><span>The sound</span><p>Thirteen batches: every song, battle theme, menu click, move sound and all 388 cries are ours. The biggest vanilla gap this review named is closed.</p></div>
+<div class="t-ENTROPY"><b>New since v11.382</b><span>THE SONG</span><p>Every daemon has a song, set to one of 400 quotations; it comes when played and colours in as it is learned. Beautiful, and the largest new system since the first printing.</p></div>
 :::
 
 ## What happened between the revisions
@@ -134,6 +137,13 @@ short version:
 | **v11.365 → v11.381** | **The game's own words in newer writing** -- USER, POOL, PORT, DETACH, bind -- and `port_vocab.py` guarded (T-571); MOVE is ROUTINE (T-567) | finishing |
 | **v11.365 → v11.381** | **The third book's gate out of the public writing** (T-506) | **this review's flag** |
 | **v11.365 → v11.381** | **A sound census** (T-565), the Tiiny's smoke run from the title screen (T-560) | **measuring** |
+| **v11.382 → v11.402** | **Every sound ours** (T-565's thirteen batches, T-583, T-584, T-592, T-593): the battle music, the overworld, the islands, the set-pieces, 115 move sounds, 388 cries and eleven new ones | **this review's flag** |
+| **v11.382 → v11.411** | TRAINER TOWER and UMBRAL ASCENT redrawn; TANOBY's chambers, SCORN SOLUTIONS and ERRATA given their own cards; contact made physical (T-438, T-445, T-490) | **finishing** |
+| **v11.382 → v11.402** | THE SUBTLE LAYER's last pieces -- RIPPLES, TOUCH, KINDRED, MOVE AND BURN, a read that cannot be taken again (T-575 to T-580); THE GARDEN OF ECHOES; a compass at the NEXUS; a day's symbol in the DREAM LOG | new |
+| **v11.407 → v11.422** | **THE SONG** (9.36, T-594 to T-613): a song for every daemon, sung in the field, summoned by playing it, colouring a daemon in as it is learned; 400 quotations set as verses; every cry its song's hook | **new, and large** |
+| **v11.414 → v11.422** | THE SPELL LEFT RUNNING (9.37) built; **DAEMONS EMBODIED** (9.38), the design as a book; THE DAEMICOM, the FAMILIARS and the TALISMANS (9.39), **four books to come** | new |
+| **v11.419 → v11.422** | **The islands speak in pictures** (9.40, T-657): an emoji font, ONE ISLAND's 106 people in pictures, never translated | new, and **Act 2's register** |
+| **v11.382 → v11.422** | The companion: THE VAULT (an encrypted household backup, on the hub and the phone), THE BRAIN, the daemon choosing its own mind, three more Linux boards | **the companion** |
 
 ::: note
 **A correction, owed.** The first printing counted **ten gates** between the Review Board and the ending, the second
@@ -143,12 +153,12 @@ repeated it. **The real count is nine, and the ending is now pointed at.** The f
 payload is still post-game -- but the number was wrong.
 :::
 
-## Every finding, re-checked at v11.382.1
+## Every finding, re-checked at v11.422.1
 
 [FIXED]{.tag .FREE} done · [PARTLY]{.tag .DRIFT} moved but not closed · [OPEN]{.tag .BREAK} unchanged ·
 [READING]{.tag .RISK} a reading, or a measurement not re-run.
 
-| Finding | Now | Evidence at v11.382.1 |
+| Finding | Now | Evidence at v11.422.1 |
 |----------|---|------------|
 | **A tracked file tags a private sequence** · **the bible sentence passed on privately** | [FIXED]{.tag .FREE} | Both swept (T-555, `7f0ed131`, `02ec7161`); the bible PDF rebuilt; `check_secrets.py` in the push routine |
 | **Eight open tickets filed under Closed** · **the coordination files drift** | [FIXED]{.tag .FREE} | 21 rows re-filed; the T-267 reservation cleared; CLAUDE.md carries no version; `check_todo.py` in the push routine (T-558) |
@@ -157,26 +167,37 @@ payload is still post-game -- but the number was wrong.
 | **Four designs of the third book, and no build** | [FIXED]{.tag .FREE} | v11.361: THE UNITY BOOK built and released |
 | **The whole emotional payload is post-game, behind ten gates** | [PARTLY]{.tag .DRIFT} | **Nine, not ten** (the sixty was dead); the seventh chamber now named in the ending's order (T-557). Still post-game |
 | **Nobody has played it from a new game to the end, on record** | [PARTLY]{.tag .DRIFT} | The Tiiny's playtester: 15 turns, then a smoke run from the title screen (T-560). **T-50 still open; no full run** |
-| **The first-screen vanilla** | [PARTLY]{.tag .DRIFT} | **Nearly closed**: font, cards, landmarks, menus, overlays, every town tile, the islands and caves, the boot screens, the INDEX and map pieces (T-554, T-561 to T-574). **T-449's region map still open, and every battle theme still vanilla** -- now measured by the sound census (T-565) |
+| **The first-screen vanilla** | [FIXED]{.tag .FREE} | **Closed, but for T-449's field-art half**: the font, cards, landmarks, menus, overlays, every town tile, the islands and caves, the boot screens, the INDEX and the region map (T-449, released 29 October -- *this review had it open*), and since v11.382 **every battle theme** and every sound a player hears (T-565, T-593) |
 | **The Corpus register is a patchwork** | [PARTLY]{.tag .DRIFT} | A hideout grunt now fields a HARD CODED (T-559); the barks are still vanilla (*"Intruder alert!"*) |
 | **Say the unrenamed nouns out loud** | [PARTLY]{.tag .DRIFT} | SAFARI 34 → 2; S.S. ANNE, GAME CORNER, BIKE unchanged |
 | **The books disagree about the books** | [PARTLY]{.tag .DRIFT} | THE SUBTLE LAYER's count fixed; the GUIDE's three counts still differ |
 | **Four lexicon rows** | [PARTLY]{.tag .DRIFT} | DAEMON LEAGUE 20 beside REVIEW BOARD 24; CERT still in the lexicon |
-| **Bring your own mind: the endpoint plan** | [PARTLY]{.tag .DRIFT} | Registry, keys, the *at home* ring, the mesh built; probe, tiers, Ollama's context and the output pipeline not |
-| **What a daemon says is never filtered** | [OPEN]{.tag .BREAK} | `safeLine()` still only on meetings and household talk -- **the most urgent item in the companion** |
-| **The published type chart is garbled** | [OPEN]{.tag .BREAK} | Still 237 broken characters |
+| **Bring your own mind: the endpoint plan** | [PARTLY]{.tag .DRIFT} | Since v11.382 the daemon can **choose its mind** -- private jobs to home minds, a failing mind rested, a costly one last (C-480) -- and THE BRAIN maps every mind (C-518). Probe, Ollama's context and the output pipeline still not |
+| **What a daemon says is never filtered** | [OPEN]{.tag .BREAK} | `safeLine()` still only where one daemon speaks to another player's (meetings, together, THE DAMAGOTCHI's filtered talk) -- **still the most urgent item in the companion** |
+| **The published type chart is garbled** | [OPEN]{.tag .BREAK} | The PDF untouched since; still mojibake throughout |
 | **"PROF. CRYSTAL", twice** · **"never in a room"** · **"It could not have"** · **"I understand now…"** · **6F's ghost story** · **the rival's naming device** · **the Verdigris kid** · **Ty at Quicksilver** | [OPEN]{.tag .BREAK} | All unchanged in the ROM and the bible |
 | **T-506 is unswept** | [FIXED]{.tag .FREE} | Swept (v11.378): the gate is out of 0.1 and 4.39; the manual keeps only a rumour (v11.379) |
 | **The witching hour needs a real clock** · **SUBSTRATE** · **the exception's warrants** · **HALFTONE's colour** · **understandings "THE MARGINS only"** | [OPEN]{.tag .BREAK} | All unchanged; 3.6 and 3.7 still say HALFTONE stays grey |
-| **Phone backups** · **the store record** · **CI** · **the patch list** · **two voices skip DAY-mons** · **the playground's ROMs** | [OPEN]{.tag .BREAK} | All unchanged in the companion and the playground |
-| **A text census** · **`still-vanilla.md`** | [OPEN]{.tag .BREAK} | Neither made nor moved |
-| **Ty a stranger** · **thirteen systems** · **the near-miss** · **the facing-page binding** · **the ferry** · **ordering the exception** · **the chart is vanilla's** · **onboarding** · **the emulator risk** · **the villains' lines** · **small ones** | [READING]{.tag .RISK} | Not re-measured. **Since v11.365 the work has been almost all finishing** -- the right direction, and the one this review asked for |
+| **CI** | [PARTLY]{.tag .DRIFT} | The companion now has GitHub Actions -- the Pi programs and the site build on every change (C-515) -- but none runs the server's 210 test files or the patch flow |
+| **Phone backups** · **the store record** · **the patch list** · **two voices skip DAY-mons** · **the playground's ROMs** | [OPEN]{.tag .BREAK} | Unchanged. THE VAULT (C-434, C-477) backs up the household, not the save; the save's `save-backups/` still grow unpruned; the store record still says *no gambling, 4+* |
+| **A text census** · **`still-vanilla.md`** | [OPEN]{.tag .BREAK} | Neither made nor moved; ONE ISLAND's pictures (T-657) now take 106 lines out of any count of vanilla words |
+| **Ty a stranger** · **thirteen systems** · **the near-miss** · **the facing-page binding** · **the ferry** · **ordering the exception** · **the chart is vanilla's** · **onboarding** · **the emulator risk** · **the villains' lines** · **small ones** | [READING]{.tag .RISK} | Not re-measured. **v11.365 to v11.402 was almost all finishing** -- the right direction; **since v11.407 the weight has swung back to new systems and books** (below) |
 
 ::: callout
 **The two to do next have still not changed: play it through once and read the record -- the Tiiny can now do it --
-and put the output filter in front of every mind that can answer.** After them, the battle music: the sound census
-says it is where a player spends the most listening time, and all of it is still vanilla. The fastest cheap wins left are all fifteen-minute
-ROM edits: the two PROF. strings, the Admin's *"I understand now"*, and the chart's charset.
+and put the output filter in front of every mind that can answer.** The battle music this callout named last time is
+done, and done well. The fastest cheap wins left are still all fifteen-minute ROM edits: the two PROF. strings, the
+Admin's *"I understand now"*, and the chart's charset -- untouched through forty releases.
+:::
+
+::: note
+**A reading on the last two weeks.** From v11.382 to v11.402 the project did exactly what this review asked: it
+finished. The sound, the last tiles, the SUBTLE LAYER's loose threads. From v11.407 the weight swung back: **THE SONG**
+is the largest system added since the first printing -- 400 quotations, a song for every form, colour that waits on it
+-- and the bible has grown four books to come and an island that speaks in pictures. Each of these is good, and THE
+SONG may be the best expression of the thesis since the chart. But **breadth over finish is still the biggest risk**,
+and now it has a new shape: a daemon that stays grey until its song is learned makes every one of 400 songs
+load-bearing for how the game *looks*. That is worth a playthrough before a fifth book.
 :::
 
 # What DAEMONS is, as one product {.t-SIGNAL}
@@ -737,14 +758,14 @@ the same name. **Same** means byte-identical; **near** means a vocabulary swap; 
 | **The CORPUS arc on the mainland** | [PARTIAL]{.tag .PARTIAL} | Vanilla's structure reskinned: hideout 67%, mansion 78%, tower 62% identical |
 | **Routes, caves, the ship** | [PARTIAL]{.tag .PARTIAL} | Renamed; barks mostly vanilla (routes 55% identical) |
 | **The islands -- Act 2** | [PARTIAL]{.tag .PARTIAL} | Every Act 2 beat in the ROM; 57% of 748 blocks identical by policy |
-| **Island side areas** | [VANILLA]{.tag .VANILLA} | Trainer Tower untouched; Mt. Ember 80% identical, and on Act 2's path |
+| **Island side areas** | [PARTIAL]{.tag .PARTIAL} | Trainer Tower redrawn since v11.382 (T-438, T-601); Mt. Ember 80% identical, and on Act 2's path |
 | **Post-game -- DOLDRUM CAVE, NEXUS, groves** | [BUILT]{.tag .BUILT} | All new |
 | **Names, Index, moves, abilities, items** | [BUILT]{.tag .BUILT} | 398/412 · 1,241/1,506 Index lines · 363/383 · 129/156 · 240/376 |
 | **Sprites** | [BUILT]{.tag .BUILT} | 1,473 of 1,476 redrawn, 115 new |
 | **Overworld tiles and maps** | [PARTIAL]{.tag .PARTIAL} | v11.338: 45 of 67 tilesets, 70 of 366 layouts. **Since: every General tile ours, every landmark but USER TOWER** |
 | **Font and place cards** | [BUILT]{.tag .BUILT} | *Since v11.338*: our font (T-437); **every place card ours**, DOLDRUM CAVE's last |
-| **Region map** | [VANILLA]{.tag .VANILLA} | T-449 open |
-| **Music** | [PARTIAL]{.tag .PARTIAL} | 30 of 110 ours; **every battle theme vanilla** |
+| **Region map** | [BUILT]{.tag .BUILT} | T-449, released 29 October (*this review had it vanilla*); the overworld's other field art left |
+| **Music** | [BUILT]{.tag .BUILT} | v11.338: 30 of 110 ours. **v11.402: 101 ours, the nine left never heard; every sound effect and cry a player hears ours** |
 | **Balance and the chart** | [VANILLA]{.tag .VANILLA} by design | ~24 daemons retyped; the chart is vanilla's 112 cells renamed, plus one |
 | **Engine features** | [BUILT]{.tag .BUILT} | 20,311 lines of new C: notebook, exam, follower, feelings, calendar, dreams, casino, spellbook... |
 
@@ -798,7 +819,9 @@ The font, the region map, the cave preview cards, 22 tilesets and every battle t
 sees and hears in the first hour, while **about ten of the eighteen Ready tickets add features** and six finish
 existing ones.
 
-> **PARTLY by v11.361: our font, every place card, every General tile and every landmark but USER TOWER are in. The region map and every battle theme are still vanilla.**
+> **PARTLY by v11.361: our font, every place card, every General tile and every landmark but USER TOWER are in.**
+>
+> **FIXED by v11.422.1: the region map (T-449, 29 October) and, by v11.402, every battle theme and every sound a player hears (T-565, T-593).** Only T-449's field-art half is left.
 :::
 
 ::: {.finding .FREEf}
@@ -921,6 +944,8 @@ The offline brain on the LLM630 sends raw text to its TTS, and the BOX-3 speaks 
 The server has 93 test files and about 549 cases, and `vitest` and `tsc` are already npm scripts. The app has none,
 and nothing runs any of it automatically. One GitHub Action, plus lifting the patch flow's pure parts (hash → patch
 choice → verify) into a tested module, covers the two places a bug costs a player their save.
+
+> **PARTLY by v11.422.1: the companion builds its Pi programs and its site on GitHub (C-515); nothing runs its tests.**
 :::
 
 ::: {.finding .IDEAf}
@@ -1058,7 +1083,7 @@ Ranked by what each buys for what it costs. **The first five are finishing; noth
 ## Next -- this month
 
 6. **A text census** beside the sprite census; then the CORPUS barks and Mt. Ember under the mainland register.
-7. **The first-screen vanilla**: ~~the font~~, the region map, ~~the cave cards~~; then the battle themes.
+7. ~~**The first-screen vanilla**: the font, the region map, the cave cards; then the battle themes~~ -- **done by v11.402.**
 8. ~~**Phone-direct AI**, through the endpoint registry~~ -- **built by v11.361** (C-280, C-307); try it by hand.
 9. **The output filter** for every talk -- **now the most urgent item in the companion**, since any endpoint can be linked.
 10. **A companion-only first run** with a demo daemon, and a store build without the game.
@@ -1085,7 +1110,7 @@ settled; no SPIRITS bits until it has been played; no new book until the existin
 - `check_reach` clean.
 - **No vanilla font, region map or cave cards.**
 - The mainland's barks **measured under a written threshold**.
-- The battle music **either ours, or explicitly kept** and said so.
+- The battle music **either ours, or explicitly kept** and said so. *Ours, v11.402.*
 - The companion's **talk filtered**, and its phone saves **pruned and atomic**.
 
 Everything after that -- the books, the tarot, the boards, the iPad -- is 1.x.
@@ -1097,9 +1122,9 @@ rewritten main story, an Act 2 built onto the islands' plot, and a companion tha
 
 # Appendix: every finding {.t-HARDENED .unnumbered}
 
-Every finding in this review, by tag, with where it stands at v11.382.1 (*reading*: not re-measured). **46 in all**: 15 BREAK, 4 RISK, 19 DRIFT, 4 FREE, 4 IDEA.
+Every finding in this review, by tag, with where it stands at v11.422.1 (*reading*: not re-measured). **46 in all**: 15 BREAK, 4 RISK, 19 DRIFT, 4 FREE, 4 IDEA.
 
-| # | Tag | Finding | Part | At v11.382.1 |
+| # | Tag | Finding | Part | At v11.422.1 |
 |-|--|------------|----|---|
 | 1 | [BREAK]{.tag .BREAK} | "Scorn does not recognise him… they were never in a room" | Story continuity | [OPEN]{.tag .BREAK} |
 | 2 | [BREAK]{.tag .BREAK} | "PROF. CRYSTAL", twice, at the hinge of Act 2 | Story continuity | [OPEN]{.tag .BREAK} |
@@ -1136,18 +1161,18 @@ Every finding in this review, by tag, with where it stands at v11.382.1 (*readin
 | 33 | [DRIFT]{.tag .DRIFT} | The books disagree about the books | Story continuity | [PARTLY]{.tag .DRIFT} |
 | 34 | [DRIFT]{.tag .DRIFT} | The coordination files drift faster than the checks on them | The game as built | [FIXED]{.tag .FREE} |
 | 35 | [DRIFT]{.tag .DRIFT} | The villains' own lines are the least rewritten story in the game | The game as built | [READING]{.tag .RISK} |
-| 36 | [DRIFT]{.tag .DRIFT} | The first-screen vanilla is still on screen | The game as built | [PARTLY]{.tag .DRIFT} |
+| 36 | [DRIFT]{.tag .DRIFT} | The first-screen vanilla is still on screen | The game as built | [FIXED]{.tag .FREE} |
 | 37 | [DRIFT]{.tag .DRIFT} | The store record describes a different app | The companion and its mind | [OPEN]{.tag .BREAK} |
 | 38 | [DRIFT]{.tag .DRIFT} | Two voices still skip the DAY-mons respelling | The companion and its mind | [OPEN]{.tag .BREAK} |
 | 39 | [FREE]{.tag .FREE} | 4.37 already solved the UNITY BOOK | Story continuity | [READING]{.tag .RISK} |
 | 40 | [FREE]{.tag .FREE} | A text census, beside the sprite census | The game as built | [OPEN]{.tag .BREAK} |
 | 41 | [FREE]{.tag .FREE} | Say the unrenamed nouns out loud | The game as built | [PARTLY]{.tag .DRIFT} |
-| 42 | [FREE]{.tag .FREE} | CI, for free | The companion and its mind | [OPEN]{.tag .BREAK} |
+| 42 | [FREE]{.tag .FREE} | CI, for free | The companion and its mind | [PARTLY]{.tag .DRIFT} |
 | 43 | [IDEA]{.tag .IDEA} | Order the exception after the silence | Story continuity | [READING]{.tag .RISK} |
 | 44 | [IDEA]{.tag .IDEA} | The CASINO's designed near-miss is the one mechanic on the villain's side | Story continuity | [READING]{.tag .RISK} |
 | 45 | [IDEA]{.tag .IDEA} | Say plainly that the chart is vanilla's, renamed -- before a critic does | The game as built | [READING]{.tag .RISK} |
 | 46 | [IDEA]{.tag .IDEA} | Sign the patch list | The companion and its mind | [OPEN]{.tag .BREAK} |
 
 
-*First checked against design bible v11.338 on 3 November 2026; every finding re-checked against v11.361.1 and v11.365.1 on 14 November, and against v11.382.1 on 17 November. The four lenses' full notes, with the commands that
+*First checked against design bible v11.338 on 3 November 2026; every finding re-checked against v11.361.1 and v11.365.1 on 14 November, against v11.382.1 on 17 November, and against v11.422.1 on 1 December. The four lenses' full notes, with the commands that
 reproduce every number, were kept with the review's working files.*

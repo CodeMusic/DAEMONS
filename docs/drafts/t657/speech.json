@@ -1,0 +1,1450 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "conventions": {
+  "tokens": "glyph ids separated by spaces",
+  "_": "a 6px gap between ideas",
+  "/": "a new line (\\n)",
+  "|": "a new page (\\p)",
+  "{PLAYER}": "the player's name, kept as a word",
+  "NAME:X": "a person's name kept as a word (recommended, like {PLAYER})",
+  "…": "the font's own ellipsis, silence",
+  "width": "each line checked at 14px a glyph, 6px a gap, 6px a name letter: every line <= 208px",
+  "uses": "all seven islands' people lines (a keyword estimate over the words, not a count of drafts)",
+  "uses_one_island_drafts": "how many of the One Island drafts use it (exact)"
+ },
+ "vocabulary": [
+  {
+   "id": "ME",
+   "draw": "a figure whose hand rests flat on its own chest",
+   "uses": 399,
+   "uses_one_island_drafts": 44
+  },
+  {
+   "id": "YOU",
+   "draw": "a hand, index finger out, pointing away from the speaker",
+   "uses": 290,
+   "uses_one_island_drafts": 33
+  },
+  {
+   "id": "PERSON",
+   "draw": "one standing figure: round head, triangle body",
+   "uses": 48,
+   "uses_one_island_drafts": 10
+  },
+  {
+   "id": "PEOPLE",
+   "draw": "three standing figures overlapped, the middle one taller",
+   "uses": 114,
+   "uses_one_island_drafts": 10
+  },
+  {
+   "id": "CHILD",
+   "draw": "a small figure, head large for its body",
+   "uses": 18,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "ELDER",
+   "draw": "a figure bent over a walking stick",
+   "uses": 12,
+   "uses_one_island_drafts": 1
+  },
+  {
+   "id": "FAMILY",
+   "draw": "a tall figure and a short one holding hands under one roof line",
+   "uses": 20,
+   "uses_one_island_drafts": 9
+  },
+  {
+   "id": "TOGETHER",
+   "draw": "two hands clasped",
+   "uses": 29,
+   "uses_one_island_drafts": 10
+  },
+  {
+   "id": "DAEMON",
+   "draw": "a small machine-creature face: rounded square head, one antenna with a dot, two dot eyes, a seam for a mouth",
+   "uses": 115,
+   "uses_one_island_drafts": 11
+  },
+  {
+   "id": "EYE",
+   "draw": "an open eye, almond outline with a round pupil",
+   "uses": 56,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "EAR",
+   "draw": "an ear in profile, one curl inside",
+   "uses": 9,
+   "uses_one_island_drafts": 2
+  },
+  {
+   "id": "MOUTH",
+   "draw": "open lips, three short lines coming out (speech)",
+   "uses": 52,
+   "uses_one_island_drafts": 9
+  },
+  {
+   "id": "HAND",
+   "draw": "an open palm held up, fingers together (hello, help, give)",
+   "uses": 97,
+   "uses_one_island_drafts": 21
+  },
+  {
+   "id": "MIND",
+   "draw": "a head in profile with a small spark inside",
+   "uses": 79,
+   "uses_one_island_drafts": 10
+  },
+  {
+   "id": "HEART",
+   "draw": "a heart outline, filled with the ink",
+   "uses": 83,
+   "uses_one_island_drafts": 18
+  },
+  {
+   "id": "SMILE",
+   "draw": "a round face, two dots and an upturned arc",
+   "uses": 34,
+   "uses_one_island_drafts": 18
+  },
+  {
+   "id": "FROWN",
+   "draw": "a round face, two dots and a downturned arc",
+   "uses": 20,
+   "uses_one_island_drafts": 9
+  },
+  {
+   "id": "TEAR",
+   "draw": "a single teardrop, its point up",
+   "uses": 3,
+   "uses_one_island_drafts": 3
+  },
+  {
+   "id": "SLEEP",
+   "draw": "a figure lying flat under a curved blanket line",
+   "uses": 6,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "STRONG",
+   "draw": "a bent arm, the bicep raised",
+   "uses": 35,
+   "uses_one_island_drafts": 13
+  },
+  {
+   "id": "SUN",
+   "draw": "a filled disc with eight short rays",
+   "uses": 32,
+   "uses_one_island_drafts": 14
+  },
+  {
+   "id": "MOON",
+   "draw": "a crescent, horns to the side",
+   "uses": 3,
+   "uses_one_island_drafts": 1
+  },
+  {
+   "id": "STAR",
+   "draw": "a five-point star outline (also: wish, famous, first)",
+   "uses": 14,
+   "uses_one_island_drafts": 9
+  },
+  {
+   "id": "WIND",
+   "draw": "three curling horizontal strokes",
+   "uses": 15,
+   "uses_one_island_drafts": 1
+  },
+  {
+   "id": "SEA",
+   "draw": "three stacked wave lines",
+   "uses": 18,
+   "uses_one_island_drafts": 18
+  },
+  {
+   "id": "WATER",
+   "draw": "a single droplet, round below",
+   "uses": 22,
+   "uses_one_island_drafts": 8
+  },
+  {
+   "id": "FIRE",
+   "draw": "a flame of three tongues",
+   "uses": 6,
+   "uses_one_island_drafts": 7
+  },
+  {
+   "id": "ICE",
+   "draw": "a six-armed snowflake",
+   "uses": 5,
+   "uses_one_island_drafts": 0
+  },
+  {
+   "id": "MOUNTAIN",
+   "draw": "a peak with a snow line",
+   "uses": 4,
+   "uses_one_island_drafts": 7
+  },
+  {
+   "id": "ISLAND",
+   "draw": "a mound with one palm, on a wave line",
+   "uses": 48,
+   "uses_one_island_drafts": 18
+  },
+  {
+   "id": "TREE",
+   "draw": "a round crown on a straight trunk",
+   "uses": 13,
+   "uses_one_island_drafts": 2
+  },
+  {
+   "id": "ROCK",
+   "draw": "a lumpy boulder with one crack line",
+   "uses": 11,
+   "uses_one_island_drafts": 2
+  },
+  {
+   "id": "CAVE",
+   "draw": "an arch filled dark, a lip of rock above",
+   "uses": 20,
+   "uses_one_island_drafts": 0
+  },
+  {
+   "id": "BIRD",
+   "draw": "a bird in flight, two arcs for wings",
+   "uses": 10,
+   "uses_one_island_drafts": 1
+  },
+  {
+   "id": "FISH",
+   "draw": "a fish side-on, tail forked",
+   "uses": 4,
+   "uses_one_island_drafts": 3
+  },
+  {
+   "id": "EGG",
+   "draw": "an egg, upright, with a speckle",
+   "uses": 25,
+   "uses_one_island_drafts": 0
+  },
+  {
+   "id": "HOME",
+   "draw": "a house: square, pitched roof, one door",
+   "uses": 41,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "BOAT",
+   "draw": "a hull with one sail",
+   "uses": 11,
+   "uses_one_island_drafts": 5
+  },
+  {
+   "id": "MACHINE",
+   "draw": "a screen on a stand, two dots on its face (a terminal)",
+   "uses": 16,
+   "uses_one_island_drafts": 14
+  },
+  {
+   "id": "LINK",
+   "draw": "two chain links joined",
+   "uses": 19,
+   "uses_one_island_drafts": 11
+  },
+  {
+   "id": "GEM",
+   "draw": "a faceted gem, table top and pointed base",
+   "uses": 5,
+   "uses_one_island_drafts": 5
+  },
+  {
+   "id": "KEY",
+   "draw": "an old key: ring bow, straight shaft, two teeth",
+   "uses": 3,
+   "uses_one_island_drafts": 2
+  },
+  {
+   "id": "BOOK",
+   "draw": "an open book, two pages",
+   "uses": 17,
+   "uses_one_island_drafts": 5
+  },
+  {
+   "id": "GIFT",
+   "draw": "a box with a bow on top",
+   "uses": 29,
+   "uses_one_island_drafts": 5
+  },
+  {
+   "id": "MAP",
+   "draw": "a folded map, three panels with a dotted path",
+   "uses": 47,
+   "uses_one_island_drafts": 1
+  },
+  {
+   "id": "TICKET",
+   "draw": "a ticket with notched ends",
+   "uses": 4,
+   "uses_one_island_drafts": 3
+  },
+  {
+   "id": "MUSIC",
+   "draw": "a pair of joined eighth notes",
+   "uses": 8,
+   "uses_one_island_drafts": 0
+  },
+  {
+   "id": "GAME",
+   "draw": "a die showing five pips (pips, not digits)",
+   "uses": 9,
+   "uses_one_island_drafts": 0
+  },
+  {
+   "id": "FOOD",
+   "draw": "a bowl with three steam lines",
+   "uses": 13,
+   "uses_one_island_drafts": 9
+  },
+  {
+   "id": "CLOTHES",
+   "draw": "a shirt laid flat (also cap, outfit, makeup)",
+   "uses": 12,
+   "uses_one_island_drafts": 4
+  },
+  {
+   "id": "FIGHT",
+   "draw": "two fists meeting, a spark between them",
+   "uses": 52,
+   "uses_one_island_drafts": 10
+  },
+  {
+   "id": "WIN",
+   "draw": "a flag raised on a pole",
+   "uses": 39,
+   "uses_one_island_drafts": 2
+  },
+  {
+   "id": "LOSE",
+   "draw": "the same flag, fallen, pole tipped",
+   "uses": 28,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "WALK",
+   "draw": "two footprints, one ahead of the other",
+   "uses": 113,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "SWIM",
+   "draw": "a head and one arm above three wave lines",
+   "uses": 13,
+   "uses_one_island_drafts": 4
+  },
+  {
+   "id": "SEARCH",
+   "draw": "a magnifying glass",
+   "uses": 28,
+   "uses_one_island_drafts": 5
+  },
+  {
+   "id": "BREAK",
+   "draw": "a shape split by a zigzag crack (break, hurt)",
+   "uses": 7,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "HOT",
+   "draw": "three wavy rising lines (heat, warm, sweat)",
+   "uses": 15,
+   "uses_one_island_drafts": 11
+  },
+  {
+   "id": "TIME_PAST",
+   "draw": "a curved arrow turning back on itself (anticlockwise hook)",
+   "uses": 95,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "TIME_NOW",
+   "draw": "a dot inside a ring",
+   "uses": 53,
+   "uses_one_island_drafts": 15
+  },
+  {
+   "id": "TIME_FUTURE",
+   "draw": "a curved arrow turning forward (clockwise hook)",
+   "uses": 103,
+   "uses_one_island_drafts": 8
+  },
+  {
+   "id": "AGAIN",
+   "draw": "a circle of arrow closing on itself",
+   "uses": 82,
+   "uses_one_island_drafts": 12
+  },
+  {
+   "id": "WAIT",
+   "draw": "an hourglass",
+   "uses": 64,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "QUESTION",
+   "draw": "the font's own ? mark (no new glyph needed)",
+   "uses": 177,
+   "uses_one_island_drafts": 35
+  },
+  {
+   "id": "EXCLAIM",
+   "draw": "the font's own ! mark (no new glyph needed)",
+   "uses": 253,
+   "uses_one_island_drafts": 32
+  },
+  {
+   "id": "YES",
+   "draw": "a tick",
+   "uses": 60,
+   "uses_one_island_drafts": 11
+  },
+  {
+   "id": "NO",
+   "draw": "a cross of two strokes",
+   "uses": 176,
+   "uses_one_island_drafts": 31
+  },
+  {
+   "id": "MANY",
+   "draw": "three dots in a triangle",
+   "uses": 86,
+   "uses_one_island_drafts": 7
+  },
+  {
+   "id": "BIG",
+   "draw": "four corner marks pointing outward",
+   "uses": 25,
+   "uses_one_island_drafts": 17
+  },
+  {
+   "id": "GOOD",
+   "draw": "a thumb up",
+   "uses": 65,
+   "uses_one_island_drafts": 24
+  },
+  {
+   "id": "ARROW_UP",
+   "draw": "a straight arrow pointing up (also: above, north)",
+   "uses": 40,
+   "uses_one_island_drafts": 6
+  },
+  {
+   "id": "ARROW_DOWN",
+   "draw": "a straight arrow pointing down (also: here, below)",
+   "uses": 73,
+   "uses_one_island_drafts": 5
+  },
+  {
+   "id": "ARROW_LEFT",
+   "draw": "a straight arrow pointing west (also: from, back)",
+   "uses": 62,
+   "uses_one_island_drafts": 3
+  },
+  {
+   "id": "ARROW_RIGHT",
+   "draw": "a straight arrow pointing east (also: to, away, onward)",
+   "uses": 217,
+   "uses_one_island_drafts": 10
+  },
+  {
+   "id": "MUSHROOM",
+   "draw": "a mushroom: a domed cap with two spots, on a short thick stem",
+   "added": "T-657 batch 2, the user 2026-12-01: appended (glyph id 72, the 73rd drawn), for the ROUTINE ARCHIVIST's price",
+   "uses_two_island_drafts": 4
+  }
+ ],
+ "counts": {
+  "One": {
+   "people": 106,
+   "visitors": 16,
+   "narration": 15,
+   "signs": 9,
+   "shared": 71
+  },
+  "Two": {
+   "people": 46,
+   "visitors": 0,
+   "narration": 8,
+   "signs": 2,
+   "shared": 85
+  },
+  "Three": {
+   "people": 88,
+   "visitors": 0,
+   "narration": 9,
+   "signs": 2,
+   "shared": 72
+  },
+  "Four": {
+   "people": 84,
+   "visitors": 0,
+   "narration": 8,
+   "signs": 1,
+   "shared": 72
+  },
+  "Five": {
+   "people": 90,
+   "visitors": 37,
+   "narration": 22,
+   "signs": 1,
+   "shared": 70
+  },
+  "Six": {
+   "people": 139,
+   "visitors": 3,
+   "narration": 14,
+   "signs": 5,
+   "shared": 72
+  },
+  "Seven": {
+   "people": 113,
+   "visitors": 0,
+   "narration": 11,
+   "signs": 4,
+   "shared": 74
+  }
+ },
+ "counts_note": "One is hand-checked. Two to Seven come from a script that follows every map event's script into what it prints, then sorts by who prints it: people = a person object, a trainer, or a cutscene line; visitors = HOLT, the ROCKETs, GIOVANNI and TY (mainlanders, by sprite or tag); narration = receipts, field moves, the Fame Checker, objects that are not people; signs = signs and notices; shared = lines from files the mainland also uses (nurse, mart, cable club, PC, ferry, companion, groves). Untagged cutscene lines by a visitor are counted as people on Two to Seven, so visitors there are a floor. Text printed from C (Trainer Tower, the Game Corner's prizes) is not counted.",
+ "one_island": [
+  {
+   "map": "OneIsland",
+   "label": "OneIsland_Text_BillLetsGoSeeCelio",
+   "speaker": "HOLT",
+   "words": "HOLT: Here we are! This is ONE\\nISLAND.\\pThere are several islands around\\nhere, and this is one of them.\\pMy friend CELIO sent the boat to\\nfetch me here.\\pHe's in charge of the island's PORT\\nnetwork by his lonesome.\\p…Why am I telling you this now?\\nLet's just go see CELIO!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland",
+   "label": "OneIsland_Text_LuckyToHaveCelioHere",
+   "speaker": "old man",
+   "words": "Here we are on an island smack in\\nthe middle of nowhere.\\pWe're lucky to have an upstanding\\nyoung man like CELIO here.\\pMy granddaughter was in a tizzy\\nover CELIO's friend.\\pSomething about a famous\\nARCHIVIST?\\pI'm not sure what that means, but\\nCELIO is quite the man!$",
+   "emoji": "ISLAND _ SEA SEA SEA | NAME:CELIO _ PERSON GOOD _ SMILE | FAMILY CHILD _ HEART HEART EXCLAIM / NAME:CELIO TOGETHER _ BOOK PERSON STAR | ME MIND QUESTION _ NAME:CELIO GOOD GOOD",
+   "notes": "ARCHIVIST drawn as BOOK PERSON; \"famous\" as STAR. The middle-of-nowhere opening is the island ringed by sea."
+  },
+  {
+   "map": "OneIsland",
+   "label": "OneIsland_Text_HavePCLinkageWithKanto",
+   "speaker": "old man",
+   "words": "My granddaughter was in a tizzy\\nover a new breakthrough.\\pShe said we now have PORT linkage\\nwith people in GAMUT.\\pI'm not sure what that means, but\\nCELIO is quite the man!$",
+   "emoji": "FAMILY CHILD _ HEART EXCLAIM | MACHINE LINK _ SEA ARROW_RIGHT MANY HOME | ME MIND QUESTION _ NAME:CELIO GOOD GOOD",
+   "notes": "GAMUT (the mainland) drawn as MANY HOME across the sea -- the same picture the lass uses for \"big cities\"."
+  },
+  {
+   "map": "OneIsland",
+   "label": "OneIsland_Text_HavePCLinkageWithHoenn",
+   "speaker": "old man",
+   "words": "My granddaughter was in a tizzy\\nover a new breakthrough.\\pShe said we finally have PORT\\nlinkage with people in HOENN.\\pI'm not sure what that means, but\\nCELIO is quite the man.\\pHe would make a fine husband for\\nmy granddaughter!$",
+   "emoji": "FAMILY CHILD _ HEART EXCLAIM | MACHINE LINK _ SEA SEA SEA ARROW_RIGHT PEOPLE / TIME_NOW YES | ME MIND QUESTION _ NAME:CELIO GOOD GOOD | NAME:CELIO _ FAMILY CHILD / HEART TOGETHER SMILE",
+   "notes": "HOENN drawn as people further over the sea than GAMUT (three SEA, not one)."
+  },
+  {
+   "map": "OneIsland",
+   "label": "OneIsland_Text_IsntWarmClimateHereGreat",
+   "speaker": "balding man",
+   "words": "Hi, sight-seeing, are you?\\nIsn't the warm climate here great?$",
+   "emoji": "HAND SMILE _ YOU EYE ISLAND QUESTION / SUN HOT _ GOOD"
+  },
+  {
+   "map": "OneIsland_House1",
+   "label": "OneIsland_House1_Text_GazeUponVolcanoOnSunnyDays",
+   "speaker": "old man (the teacher)",
+   "words": "I taught at the school on the\\nmountain, before it went up.\\pEvery morning I step out and look\\nat the volcano, and I am counting\\lheads in that classroom again.\\pThat was forty years ago.\\nI still count.$",
+   "emoji": "TIME_PAST _ ME BOOK CHILD MANY / MOUNTAIN HOME _ MOUNTAIN FIRE | SUN _ ME EYE MOUNTAIN / CHILD CHILD CHILD QUESTION _ AGAIN | TIME_PAST TIME_PAST TIME_PAST TIME_PAST / TIME_NOW _ CHILD CHILD CHILD QUESTION",
+   "notes": "SEE FIRST. T-310's DRAFT, the Guide's CASE 5 as an islander. Words carried it by \"I still count\"; pictures carry it by the same three children asked after on two pages, and by four pasts stacked against one now (forty years, with no digits). The process is shown, never named (rule 3)."
+  },
+  {
+   "map": "OneIsland_House1",
+   "label": "OneIsland_House1_Text_LastTimeMtEmberErupted",
+   "speaker": "old woman",
+   "words": "Let me think… When was the last\\ntime MT. SMOULDER erupted?$",
+   "emoji": "MOUNTAIN FIRE _ TIME_PAST QUESTION / ME MIND _ WAIT"
+  },
+  {
+   "map": "OneIsland_House2",
+   "label": "OneIsland_House2_Text_IWantToStayHereForever",
+   "speaker": "lass",
+   "words": "Young people all want to go off to\\nbig cities.\\pBut I want to stay here forever!$",
+   "emoji": "CHILD PEOPLE _ BOAT ARROW_RIGHT _ MANY HOME BIG | ME _ ISLAND ARROW_DOWN / TIME_FUTURE TIME_FUTURE TIME_FUTURE _ HEART",
+   "notes": "ARROW_DOWN is \"here\" throughout (the arrow pointing at the ground the speaker stands on)."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MariaIntro",
+   "speaker": "swimmer (MARIA)",
+   "words": "The weather's gorgeous! Perfect for\\nan engagement!$",
+   "emoji": "SUN SUN GOOD _ FIGHT QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MariaDefeat",
+   "speaker": "swimmer (MARIA)",
+   "words": "Aiyeeeeh!$",
+   "emoji": "EXCLAIM EXCLAIM _ FROWN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MariaPostBattle",
+   "speaker": "swimmer (MARIA)",
+   "words": "Please don't splash my face!\\nYou'll ruin the makeup.$",
+   "emoji": "WATER _ NO EXCLAIM / ME SMILE _ BREAK"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MariaRematchIntro",
+   "speaker": "swimmer (MARIA)",
+   "words": "The weather's gorgeous!\\nI'll try not to spoil it.$",
+   "emoji": "SUN SUN GOOD _ ME BREAK NO"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_AbigailIntro",
+   "speaker": "swimmer (ABIGAIL)",
+   "words": "I'm beginning to get a sunburn…$",
+   "emoji": "SUN SUN _ ME HOT HOT FROWN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_AbigailDefeat",
+   "speaker": "swimmer (ABIGAIL)",
+   "words": "Oh, you're so awful.$",
+   "emoji": "YOU _ FROWN FROWN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_AbigailPostBattle",
+   "speaker": "swimmer (ABIGAIL)",
+   "words": "I like that cap you have.\\nMaybe I should wear one, too…$",
+   "emoji": "YOU CLOTHES _ HEART / ME CLOTHES QUESTION",
+   "notes": "Her cap line is about the player's cap: CLOTHES carries it."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_AbigailRematchIntro",
+   "speaker": "swimmer (ABIGAIL)",
+   "words": "My sunburn is starting to hurt…$",
+   "emoji": "SUN _ ME HOT BREAK _ TEAR"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_FinnIntro",
+   "speaker": "swimmer (FINN)",
+   "words": "Seen from here, MT. SMOULDER\\ntowers into the sky.$",
+   "emoji": "EYE _ MOUNTAIN FIRE BIG ARROW_UP"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_FinnDefeat",
+   "speaker": "swimmer (FINN)",
+   "words": "Well, aren't you tough?$",
+   "emoji": "YOU STRONG EXCLAIM"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_FinnPostBattle",
+   "speaker": "swimmer (FINN)",
+   "words": "The sky is immense around these\\nparts.$",
+   "emoji": "SUN MOON STAR _ BIG BIG"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_FinnRematchIntro",
+   "speaker": "swimmer (FINN)",
+   "words": "The fire bird's mountain casts\\na huge shadow…$",
+   "emoji": "BIRD FIRE _ MOUNTAIN / SUN NO _ BIG",
+   "notes": "Keeps the hint at the fire bird on the mountain: BIRD FIRE, then the mountain, then the sun blotted."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_GarrettIntro",
+   "speaker": "swimmer (GARRETT)",
+   "words": "I took a break from swimming,\\nonly to have you challenge me?$",
+   "emoji": "SWIM _ SLEEP _ YOU FIGHT QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_GarrettDefeat",
+   "speaker": "swimmer (GARRETT)",
+   "words": "Hey, what the…\\nYou're good, you!$",
+   "emoji": "EXCLAIM QUESTION _ YOU GOOD"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_GarrettPostBattle",
+   "speaker": "swimmer (GARRETT)",
+   "words": "Instead of using TRAVERSE all the\\ntime, you should swim some.$",
+   "emoji": "DAEMON SEA ARROW_RIGHT _ AGAIN NO / YOU SWIM _ GOOD",
+   "notes": "TRAVERSE (the move) drawn as a daemon carrying over the sea."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_GarrettRematchIntro",
+   "speaker": "swimmer (GARRETT)",
+   "words": "I have this strong feeling that\\nI can win this time!$",
+   "emoji": "ME STRONG _ TIME_NOW WIN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TommyIntro",
+   "speaker": "fisher (TOMMY)",
+   "words": "Wait! Wait a second!\\nI think I've hooked a big one!$",
+   "emoji": "WAIT WAIT EXCLAIM _ FISH BIG"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TommyDefeat",
+   "speaker": "fisher (TOMMY)",
+   "words": "I've lost it all again…$",
+   "emoji": "LOSE AGAIN _ FROWN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TommyPostBattle",
+   "speaker": "fisher (TOMMY)",
+   "words": "Not only did I lose, the big one\\ngot away from me, too!$",
+   "emoji": "LOSE _ FISH BIG ARROW_RIGHT _ TEAR"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TommyRematchIntro",
+   "speaker": "fisher (TOMMY)",
+   "words": "Wait! Wait a second!\\nI'm sure I've hooked a big one!$",
+   "emoji": "WAIT WAIT EXCLAIM _ FISH BIG YES"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SharonIntro",
+   "speaker": "crush girl (SHARON)",
+   "words": "Could you help me out with my\\ntraining?$",
+   "emoji": "YOU HAND ME _ STRONG QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SharonDefeat",
+   "speaker": "crush girl (SHARON)",
+   "words": "You were a cut above me.$",
+   "emoji": "YOU ARROW_UP _ ME ARROW_DOWN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SharonPostBattle",
+   "speaker": "crush girl (SHARON)",
+   "words": "It's clear that you're skilled.\\nI like you!$",
+   "emoji": "YOU STRONG _ ME HEART YOU"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SharonRematchIntro",
+   "speaker": "crush girl (SHARON)",
+   "words": "You'll help me out with my\\ntraining again?$",
+   "emoji": "YOU HAND ME _ STRONG AGAIN QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TanyaIntro",
+   "speaker": "crush girl (TANYA)",
+   "words": "There isn't a day in which we don't\\ntrain!$",
+   "emoji": "SUN SUN SUN _ STRONG STRONG STRONG"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TanyaDefeat",
+   "speaker": "crush girl (TANYA)",
+   "words": "I'm such a fool!$",
+   "emoji": "ME MIND NO"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TanyaPostBattle",
+   "speaker": "crush girl (TANYA)",
+   "words": "I'll train even harder from now on!$",
+   "emoji": "TIME_FUTURE _ STRONG STRONG BIG"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_TanyaRematchIntro",
+   "speaker": "crush girl (TANYA)",
+   "words": "We haven't missed a single day of\\ntraining yet!$",
+   "emoji": "SUN SUN SUN SUN _ STRONG YES"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SheaIntro",
+   "speaker": "black belt (SHEA)",
+   "words": "Every morning, before breakfast,\\nI swim around this island.$",
+   "emoji": "SUN ARROW_UP _ FOOD NO / ME SWIM ISLAND AGAIN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SheaDefeat",
+   "speaker": "black belt (SHEA)",
+   "words": "Gasp…\\nGasp…$",
+   "emoji": "MOUTH … _ MOUTH …"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SheaPostBattle",
+   "speaker": "black belt (SHEA)",
+   "words": "I lost because I'm pooped from all\\nthe running I did…$",
+   "emoji": "WALK WALK WALK _ SLEEP / LOSE"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_SheaRematchIntro",
+   "speaker": "black belt (SHEA)",
+   "words": "Every morning, before breakfast,\\nI swim around this island…\\lThree times!$",
+   "emoji": "SUN ARROW_UP _ FOOD NO / SWIM ISLAND _ AGAIN AGAIN AGAIN EXCLAIM",
+   "notes": "\"Three times!\" carried by three AGAIN."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_HughIntro",
+   "speaker": "black belt (HUGH)",
+   "words": "Dress appropriately for battle!\\nLose that frivolous outfit!$",
+   "emoji": "FIGHT _ CLOTHES GOOD / YOU CLOTHES NO EXCLAIM"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_HughDefeat",
+   "speaker": "black belt (HUGH)",
+   "words": "Why me?!$",
+   "emoji": "ME QUESTION EXCLAIM"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_HughPostBattle",
+   "speaker": "black belt (HUGH)",
+   "words": "Even martial artists are becoming\\nfashion conscious these days…$",
+   "emoji": "STRONG PEOPLE _ CLOTHES HEART / TIME_NOW"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_HughRematchIntro",
+   "speaker": "black belt (HUGH)",
+   "words": "Dress appropriately for battle!\\nLose that frivolous outfit, I said!$",
+   "emoji": "FIGHT _ CLOTHES GOOD / YOU CLOTHES NO _ AGAIN EXCLAIM"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_BryceIntro",
+   "speaker": "camper (BRYCE)",
+   "words": "You know, everything tastes great\\nwhen you're out in the wild.$",
+   "emoji": "TREE SEA SUN _ FOOD GOOD GOOD"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_BryceDefeat",
+   "speaker": "camper (BRYCE)",
+   "words": "Awww, blown!$",
+   "emoji": "WIND _ FROWN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_BrycePostBattle",
+   "speaker": "camper (BRYCE)",
+   "words": "The water in volcanic regions is\\ndelicious.$",
+   "emoji": "MOUNTAIN FIRE WATER _ MOUTH GOOD"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_BryceRematchIntro",
+   "speaker": "camper (BRYCE)",
+   "words": "You know, everything tastes great\\nwhen you're out in the wild.$",
+   "emoji": "TREE SEA SUN _ FOOD GOOD GOOD / AGAIN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_ClaireIntro",
+   "speaker": "picnicker (CLAIRE)",
+   "words": "My lunch filled us up, so will you\\nbattle us for some exercise?$",
+   "emoji": "FOOD FOOD BIG _ FIGHT QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_ClaireDefeat",
+   "speaker": "picnicker (CLAIRE)",
+   "words": "That made me all sweaty.$",
+   "emoji": "ME HOT HOT"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_ClairePostBattle",
+   "speaker": "picnicker (CLAIRE)",
+   "words": "What should I do?\\nI feel famished again.$",
+   "emoji": "FOOD QUESTION _ AGAIN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_ClaireRematchIntro",
+   "speaker": "picnicker (CLAIRE)",
+   "words": "I ate too much again, so will you\\nbattle us for some exercise?$",
+   "emoji": "FOOD FOOD FOOD AGAIN _ FIGHT QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MikIntro",
+   "speaker": "MIK",
+   "words": "MIK: Together with KIA, I'm afraid\\nof nothing!$",
+   "emoji": "FAMILY TOGETHER _ STRONG EXCLAIM",
+   "notes": "The \"MIK:\" tag stays a name; KIA inside the line becomes FAMILY TOGETHER."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MikDefeat",
+   "speaker": "MIK",
+   "words": "MIK: Whoa!\\nThat's too much!$",
+   "emoji": "EXCLAIM _ BIG BIG"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MikNotEnoughMons",
+   "speaker": "MIK",
+   "words": "MIK: Hey, do you want to engage\\nwith us two?\\pBring two or more DAEMONS with\\nyou, then.$",
+   "emoji": "PERSON PERSON _ FIGHT QUESTION | DAEMON DAEMON _ YES / DAEMON _ NO",
+   "notes": "A rule the engine enforces (a double battle needs two). Drawn rather than kept: two daemons ticked, one crossed. The mainland twins teach it in words first. If the user wants it plain, this and KIA's are the two to keep."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MikPostBattle",
+   "speaker": "MIK",
+   "words": "MIK: How could my combination\\nwith KIA fail?$",
+   "emoji": "FAMILY TOGETHER _ LOSE QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_MikRematchIntro",
+   "speaker": "MIK",
+   "words": "MIK: Together with KIA, we're\\nafraid of nothing!\\pWe'll prove it to you this time!$",
+   "emoji": "FAMILY TOGETHER _ STRONG EXCLAIM | TIME_NOW _ WIN"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_KiaIntro",
+   "speaker": "KIA",
+   "words": "KIA: My big brother and I make\\nan awesome combination!$",
+   "emoji": "FAMILY BIG ME _ TOGETHER GOOD"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_KiaDefeat",
+   "speaker": "KIA",
+   "words": "KIA: Huh?!\\nI can't believe it!$",
+   "emoji": "QUESTION EXCLAIM _ MIND NO"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_KiaNotEnoughMons",
+   "speaker": "KIA",
+   "words": "KIA: If you want to engage with\\nus, you have to bring at least two\\lDAEMONS with you.$",
+   "emoji": "YOU FIGHT QUESTION / DAEMON DAEMON _ YES / DAEMON _ NO",
+   "notes": "See MIK's."
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_KiaPostBattle",
+   "speaker": "KIA",
+   "words": "KIA: How could there be anyone\\nbetter than my big brother?$",
+   "emoji": "FAMILY BIG _ ARROW_UP / PERSON QUESTION"
+  },
+  {
+   "map": "OneIsland_KindleRoad",
+   "label": "OneIsland_KindleRoad_Text_KiaRematchIntro",
+   "speaker": "KIA",
+   "words": "KIA: My big brother and I make\\nan awesome combination!\\pWe won't lose this time!$",
+   "emoji": "FAMILY BIG ME _ TOGETHER GOOD | TIME_NOW _ LOSE NO"
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore",
+   "speaker": "old man",
+   "words": "Hm!\\nHaaaaaaaaaaah!\\pAaaah! This is heavenly!\\nThe water warms me to my core!\\pYou should jump in, too.\\pGo to the middle, relax, and get\\ngood and warm!$",
+   "emoji": "EXCLAIM _ MOUTH MOUTH MOUTH | WATER HOT _ ME HEART HOT | YOU _ WATER ARROW_DOWN | WATER WATER YOU WATER WATER / SLEEP HOT SMILE",
+   "notes": "\"Go to the middle\" is how the spa heals (the coord event at the pool's centre). Carried by position: YOU drawn between four WATER. Worth a look in the build: if players miss the heal, it is a keep_words candidate."
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_EnjoyBowlOfChowder",
+   "speaker": "balding man",
+   "words": "My favorite part of bathing comes\\nup right after this.\\pI enjoy a bowl of chowder to\\nwarm me from the inside, too!$",
+   "emoji": "WATER HOT _ TIME_FUTURE FOOD HOT / HEART SMILE"
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_HotSpringIsTherapeutic",
+   "speaker": "balding man",
+   "words": "Soaking in a hot spring pool is\\ntherapeutic, people say.$",
+   "emoji": "WATER HOT _ HEART GOOD / PEOPLE MOUTH YES"
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs",
+   "speaker": "old woman",
+   "words": "Have a look at my face.\\nSee how smooth my skin is?\\pThe hot spring's water keeps my\\nskin younger than my age.$",
+   "emoji": "EYE ME _ SMILE | WATER HOT _ ELDER NO / CHILD SMILE"
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion",
+   "speaker": "black belt",
+   "words": "After a day of training, nothing\\nbeats a soak in the hot spring.\\pCHOLERIC rehabs injuries here, his\\nown and his DAEMON's.\\pHe works out how long each will\\ntake. He never waits that long.$",
+   "emoji": "STRONG STRONG _ WATER HOT GOOD | NAME:CHOLERIC _ PERSON DAEMON BREAK / WATER HOT ARROW_DOWN | MIND _ WAIT WAIT WAIT / NAME:CHOLERIC _ WAIT NO _ WALK ARROW_RIGHT",
+   "notes": "A Fame Checker beat (FAMECHECKER_BRUNO 3: its own text stays in the checker). CHOLERIC kept as a name. The beat -- he reckons the healing time and never waits it -- is WAIT WAIT WAIT then WAIT NO and gone."
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa",
+   "speaker": "old man (gives the move for rocks)",
+   "words": "Hot springs go hand-in-hand with\\nvolcanoes.\\pKETTLE SPRING here, well, I made\\nit years ago.\\pI hewed the pool right out of a\\ngigantic boulder by hand.\\pI was using this at the time. I\\nsuppose I can part with it.$",
+   "emoji": "MOUNTAIN FIRE _ WATER HOT TOGETHER | TIME_PAST TIME_PAST _ ME HAND / ROCK BIG BREAK _ WATER HOT | GIFT _ YOU",
+   "notes": "Followed by the narrated receipt in words, which names the item."
+  },
+  {
+   "map": "OneIsland_KindleRoad_EmberSpa",
+   "label": "OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06",
+   "speaker": "old man",
+   "words": "That shatters boulders as if they\\nwere made of crackers.$",
+   "emoji": "ROCK BIG _ FOOD _ BREAK EXCLAIM",
+   "notes": "What the item does: crackers carried as FOOD breaking. The bag's item description (words) carries the mechanic, so no keep needed."
+  },
+  {
+   "map": "OneIsland_TreasureBeach",
+   "label": "OneIsland_TreasureBeach_Text_AmaraIntro",
+   "speaker": "swimmer (AMARA)",
+   "words": "Lying back, rocked by the waves…\\nIt's exquisite.$",
+   "emoji": "SEA ME SLEEP _ SMILE"
+  },
+  {
+   "map": "OneIsland_TreasureBeach",
+   "label": "OneIsland_TreasureBeach_Text_AmaraDefeat",
+   "speaker": "swimmer (AMARA)",
+   "words": "I lost…\\nIt feels awful.$",
+   "emoji": "LOSE _ FROWN"
+  },
+  {
+   "map": "OneIsland_TreasureBeach",
+   "label": "OneIsland_TreasureBeach_Text_AmaraPostBattle",
+   "speaker": "swimmer (AMARA)",
+   "words": "The sea is pleasantly warm in these\\nparts.$",
+   "emoji": "SEA HOT _ GOOD"
+  },
+  {
+   "map": "OneIsland_TreasureBeach",
+   "label": "OneIsland_TreasureBeach_Text_AmaraRematchIntro",
+   "speaker": "swimmer (AMARA)",
+   "words": "Lying back, rocked by the waves…\\nI don't notice time slipping by…$",
+   "emoji": "SEA ME SLEEP _ SMILE / TIME_PAST TIME_NOW TIME_FUTURE _ EYE NO",
+   "notes": "A past, a present and a future side by side, unseen -- 9.40's own example."
+  },
+  {
+   "map": "OneIsland_TreasureBeach",
+   "label": "OneIsland_TreasureBeach_Text_GoodThingsWashUpOnBeach",
+   "speaker": "boy",
+   "words": "Good things get washed up by the\\nocean current onto this beach.\\pThat's why I often come here for\\nsome beachcombing.$",
+   "emoji": "SEA ARROW_RIGHT ISLAND _ GIFT MANY | ME SEARCH _ AGAIN AGAIN SMILE",
+   "notes": "Keeps the hint that the beach holds hidden items."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_HmmHowAboutLikeThis",
+   "speaker": "HOLT",
+   "words": "Hmm…\\pHow about we try this like this…$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_GotPCWorkingStrollAWhileMore",
+   "speaker": "HOLT",
+   "words": "Oh, hey, {PLAYER}!\\pDid you see? We got the PORT\\nworking!\\pI've got a few things to show CELIO\\nhere.\\pCan you go out on a stroll or\\nsomething for a while more?$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillOhHeyPlayer",
+   "speaker": "HOLT",
+   "words": "HOLT: Oh, hey! {PLAYER}!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillWeGotItDone",
+   "speaker": "HOLT",
+   "words": "HOLT: What kept you so long? Been\\nout having a good time?\\pWe got it done. The PORT are up\\nand running!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillYouveLearnedALot",
+   "speaker": "HOLT",
+   "words": "HOLT: No, no! There was almost\\nnothing left for me to do.\\pCELIO, I have to hand it to you.\\nYou've learned a lot.$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillWeShouldHeadBackToKanto",
+   "speaker": "HOLT",
+   "words": "HOLT: Well, there you have it. I'm\\nfinished with the job. We should\\lhead back to GAMUT.\\pCELIO, I'll be seeing you again.$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillHeyThereCelio",
+   "speaker": "HOLT",
+   "words": "HOLT: Hey, there! CELIO!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillHowsYourResearchComing",
+   "speaker": "HOLT",
+   "words": "HOLT: Well, absolutely! How's your\\nresearch coming along?\\p…Oh, wait a sec.$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_ThisIsMyBuddyCelio",
+   "speaker": "HOLT (no tag)",
+   "words": "{PLAYER}, this is my buddy CELIO.\\nHe's one dedicated PORT ARCHIVIST!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp",
+   "speaker": "HOLT (no tag)",
+   "words": "CELIO, this is {PLAYER}, a rising\\ncontender as the DAEMON CHAMP!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_PlayerIsReigningPokemonChamp",
+   "speaker": "HOLT (no tag)",
+   "words": "CELIO, this is {PLAYER}, the\\nreigning DAEMON CHAMP!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillBringMeUpToSpeed",
+   "speaker": "HOLT",
+   "words": "HOLT: So, bring me up to speed.\\nHow's your machine running?$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillLetMeHelpYou",
+   "speaker": "HOLT",
+   "words": "HOLT: Oh, yeah? Okay, let me take\\na look-see.\\p…Hang on here… I think we can make\\nit work. Let me help you, okay?$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CanYouDeliverThisMeteoritePlayer",
+   "speaker": "HOLT (no tag)",
+   "words": "{PLAYER}, can I get you to wait for\\nme just a bit?\\p…Actually, can I get you to do\\nme a favor?\\pThe island next to this one's\\ncalled TWO ISLAND.\\pThere's a guy there that runs\\na GAME CORNER.\\pHe has this thing for rare rocks\\nand gems.\\pWe keep in touch, being fellow\\nmaniacs.\\pSo, can I get you to deliver this\\nMETEORITE to him?$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillCatchYouLater",
+   "speaker": "HOLT",
+   "words": "HOLT: I'll bind you later! Say hi\\nto the guy for me!$",
+   "emoji": null,
+   "visitor": true,
+   "notes": "HOLT is a mainland visitor (the HOLT of 4.x, come over with the player): recommend he keeps words, so the first island scene shows both tongues side by side and CELIO answering in pictures"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioCantBelieveYouCameOut",
+   "speaker": "CELIO",
+   "words": "CELIO: HOLT! I can't believe you\\ncame out here.$",
+   "emoji": "NAME:HOLT EXCLAIM | YOU BOAT ISLAND _ EXCLAIM EXCLAIM"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive",
+   "speaker": "CELIO",
+   "words": "CELIO: That's really impressive.\\pI hate to say it, but I have zero\\naptitude for battling.\\pAnyways, I'm glad to meet you.$",
+   "emoji": "STAR EXCLAIM | ME FIGHT _ NO NO _ SMILE | YOU ME _ HAND HAND SMILE"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioPCsCantLinkWithYours",
+   "speaker": "CELIO",
+   "words": "CELIO: It's running fine, but we're\\ntoo remote out here.\\pThe PORT on this island just can't\\nlink with your PORT, HOLT.$",
+   "emoji": "MACHINE GOOD | ISLAND _ SEA SEA SEA _ MANY HOME | MACHINE LINK NO _ MACHINE",
+   "notes": "HOLT answers this in words (\"let me take a look-see\"): the first place the player sees a mainlander understand the pictures without translating them."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis",
+   "speaker": "CELIO",
+   "words": "CELIO: {PLAYER}, if you are going\\nto TWO ISLAND, please take this.$",
+   "emoji": "{PLAYER} _ BOAT ISLAND ISLAND QUESTION / GIFT YOU",
+   "notes": "TWO ISLAND as two ISLAND glyphs; the receipt that follows names the TRI-PASS in words. Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands",
+   "speaker": "CELIO",
+   "words": "It's a PASS for the ferry service\\nserving the local islands.\\pIt will let you travel between the\\nISLANDS ONE, TWO, and THREE.\\pOh, you should have this, too.$",
+   "emoji": "TICKET _ BOAT | ISLAND ISLAND ISLAND _ YES | EXCLAIM _ GIFT AGAIN",
+   "notes": "ONE, TWO and THREE as three ISLAND. The ferry's menu (shared service, words) names them, so nothing is lost."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_SorryForBeingPoorHost",
+   "speaker": "CELIO",
+   "words": "I'm sorry for taking up so much of\\nHOLT's time.\\pI'm also sorry for being such a\\npoor host on your visit here.$",
+   "emoji": "ME NAME:HOLT _ MACHINE WAIT / FROWN HAND | YOU ISLAND _ PERSON NO / FROWN HAND",
+   "notes": "\"Sorry\" is FROWN HAND throughout."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine",
+   "speaker": "CELIO",
+   "words": "CELIO: Hello!\\nYou look awfully busy as always.\\pHow am I doing?\\pWell, I'm modifying my Network\\nMachine.\\pWhen I get done with the machine,\\nI hope you'll be first to use it,\\l{PLAYER}.$",
+   "emoji": "HAND SMILE _ YOU WALK WALK | ME QUESTION _ MACHINE HAND | TIME_FUTURE _ MACHINE _ YOU STAR",
+   "notes": "Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful",
+   "speaker": "CELIO",
+   "words": "CELIO: {PLAYER}, how have things\\nbeen for you?\\pOh, is that right? You've bound\\nmore DAEMONS.\\pDo you know what? Maybe I can be\\nuseful to you.$",
+   "emoji": "{PLAYER} _ QUESTION | YOU DAEMON MANY _ EXCLAIM SMILE | ME HAND YOU QUESTION",
+   "notes": "Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway",
+   "speaker": "CELIO",
+   "words": "I'm modifying the Network Machine\\nright now.\\pI'm changing it so it can handle\\ntrades over long distances.\\pWhen I get finished, you'll be\\ntrading for exotic DAEMON from\\lUSERS far away.$",
+   "emoji": "TIME_NOW _ MACHINE HAND | DAEMON ARROW_RIGHT SEA SEA SEA / DAEMON ARROW_LEFT | TIME_FUTURE _ YOU DAEMON GIFT / PEOPLE SEA SEA"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone",
+   "speaker": "CELIO",
+   "words": "But, there is a slight bind.\\pFor the link to work, the Machine\\nneeds a special gemstone.\\pIt's supposed to be on ONE ISLAND,\\nbut I haven't found one yet.\\pWho knows where it could be.$",
+   "emoji": "MACHINE LINK _ GEM QUESTION | GEM _ ISLAND ARROW_DOWN / ME SEARCH _ NO | GEM _ QUESTION QUESTION",
+   "notes": "The script opens MT. SMOULDER here (VAR_MAP_SCENE_MT_EMBER_EXTERIOR). The words only said \"on ONE ISLAND\"; the pictures keep that. Option for the user: add MOUNTAIN FIRE to page 2 to point harder -- that changes the hint, so not drafted."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_TryingToFindGem",
+   "speaker": "CELIO",
+   "words": "I was trying to find the gem even\\nwhile I was studying.\\pAs a result, I've made no headway\\nin both my search and studies…\\pIf I relied on HOLT, I'm sure my\\nresearch would progress.\\pBut this time, I want to try to do\\nthings by myself.$",
+   "emoji": "GEM SEARCH _ BOOK BOOK | NO NO _ FROWN | NAME:HOLT HAND _ GOOD YES | TIME_NOW _ ME STRONG / NAME:HOLT NO"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_OhThats",
+   "speaker": "CELIO",
+   "words": "Oh!\\nTh-that's…$",
+   "emoji": "EXCLAIM EXCLAIM _ GEM QUESTION"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_MayIAskOneMoreFavor",
+   "speaker": "CELIO",
+   "words": "Thank you!\\n{PLAYER}, you're simply amazing.\\p… … …  … … …\\pUm… May I ask one more giant favor\\nof you?$",
+   "emoji": "HEART HAND _ {PLAYER} STAR | … … … | ME HAND _ YOU / BIG QUESTION",
+   "notes": "YES/NO follows in the menu, which stays words. Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_PleaseINeedYourHelp",
+   "speaker": "CELIO",
+   "words": "It… It's not anything weird.\\nPlease, I need your help.$",
+   "emoji": "NO NO … / YOU HAND ME QUESTION",
+   "notes": "YES/NO again; repeats until yes."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_AnotherGemstoneInSeviiIslands",
+   "speaker": "CELIO",
+   "words": "While I was studying gemstones, I\\ndiscovered something important.\\pThere is another gem that forms a\\npair with this PUBLIC KEY.\\pThat other gemstone is supposed to\\nbe in THE MARGINS.\\p{PLAYER}, please, I need you to go\\nfind the other gem.\\p{PLAYER}, may I have your ferry\\nPASS and the SITEMAP?$",
+   "emoji": "BOOK GEM _ MIND EXCLAIM | GEM LINK GEM _ KEY | GEM _ SEA ARROW_RIGHT / ISLAND ISLAND ISLAND ISLAND | {PLAYER} _ SEARCH GEM / HAND HEART | YOU TICKET MAP / ME HAND QUESTION",
+   "notes": "The quest direction: the other half is out in THE MARGINS. Drawn as four ISLAND past the sea -- islands four to seven. The PUBLIC KEY is named in the narrated lines either side. Then the TRI-PASS and SITEMAP are asked for and the exchange is narrated in words. Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_PassLetYouGetToAllIslands",
+   "speaker": "CELIO",
+   "words": "This is my own ferry PASS.\\pIt will let you get to all THE\\nMARGINS.\\p{PLAYER}, please, I can't do\\nit without your help.$",
+   "emoji": "ME TICKET _ BOAT | ISLAND ISLAND ISLAND ISLAND / ISLAND ISLAND ISLAND _ YES | {PLAYER} _ YOU HAND ME / HEART",
+   "notes": "All seven as seven ISLAND (98px, one line). Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime",
+   "speaker": "CELIO",
+   "words": "CELIO: So this is the gem that\\nforms a pair with the PUBLIC KEY…\\p{PLAYER}, you've gone through a lot\\nto get this, didn't you?\\pYou don't have to tell me. I know\\nit wasn't easy.\\pThank you so much!\\pNow it's my turn to work for you!\\nPlease give me a little time.$",
+   "emoji": "GEM LINK KEY _ EXCLAIM | YOU WALK WALK WALK _ FIGHT FIGHT | MOUTH NO _ ME MIND YES | HEART HAND _ HEART HAND | TIME_NOW _ ME MACHINE HAND / YOU WAIT",
+   "notes": "Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_OkayThisIsGood",
+   "speaker": "CELIO",
+   "words": "Okay, this is good…$",
+   "emoji": "GOOD … GOOD"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette",
+   "speaker": "CELIO",
+   "words": "I did it!\\nI linked up with LANETTE!$",
+   "emoji": "EXCLAIM _ MACHINE LINK / SEA SEA SEA PERSON",
+   "notes": "LANETTE (a far-away name) left out rather than kept: a person over three seas."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou",
+   "speaker": "CELIO",
+   "words": "{PLAYER}… {PLAYER}, I did it!\\pI've managed to link up with USERS\\nin the HOENN region!\\pFinally, the Network Machine is\\nfully operational!\\p{PLAYER}, I owe it all to you!\\pThanks to you, my dream came true…$",
+   "emoji": "{PLAYER} … {PLAYER} _ EXCLAIM | MACHINE LINK _ SEA SEA SEA PEOPLE | MACHINE _ GOOD GOOD GOOD | YOU _ HEART HAND | SLEEP STAR _ TIME_NOW YES",
+   "notes": "\"My dream came true\" is SLEEP STAR, then now, yes. Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_SomethingElseAnswered",
+   "speaker": "CELIO",
+   "words": "…Hm. That is odd.\\pTwo ends, one handshake. Exactly\\nas designed.\\pBut there is a third thing on the\\nline and I did not put it there.\\pBy the log it has been listening\\na very long time. And it is not\\lon any of these islands.\\pThe log gives one word. DOLDRUM.$",
+   "emoji": "… QUESTION | LINK _ HAND HAND _ GOOD | LINK _ HAND HAND EAR QUESTION / ME NO | EAR _ TIME_PAST TIME_PAST TIME_PAST TIME_NOW | ISLAND ISLAND ISLAND _ NO | MACHINE _ NAME:DOLDRUM",
+   "keep_words": "DOLDRUM. This line is the only sign that DOLDRUM CAVE opened (8.2a, the comment above it in the script). Everything before the last page draws well (two hands linked, a third thing listening, a long time, on no island). The last page is the hint the player needs. Recommendation: the machine's log gives one word, so CELIO points at the MACHINE and the word stands alone, kept as a name (like {PLAYER}); the island does not speak it, the log does. Alternative: draw it (WIND NO _ SEA _ CAVE, the doldrums) and trust the player."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck",
+   "speaker": "CELIO",
+   "words": "I… I'm not crying.\\pThat's enough about me!\\p{PLAYER}, you're going to keep\\nlooking for exotic DAEMON, right?\\pI wish you the best of luck!$",
+   "emoji": "ME … TEAR NO | ME _ NO NO EXCLAIM | {PLAYER} _ SEARCH DAEMON / TIME_FUTURE QUESTION | STAR STAR _ YOU",
+   "notes": "Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou",
+   "speaker": "CELIO",
+   "words": "CELIO: Hello!\\p{PLAYER}, I've been hearing rumors\\nabout you.$",
+   "emoji": "HAND SMILE | {PLAYER} _ PEOPLE MOUTH / ME EAR",
+   "notes": "Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk",
+   "speaker": "CELIO",
+   "words": "They say the machine could not\\ntell which one to send back.\\pHe does not discuss it.$",
+   "emoji": "PEOPLE MOUTH _ MACHINE / PERSON DAEMON ARROW_LEFT QUESTION | NAME:HOLT _ MOUTH NO",
+   "notes": "A Fame Checker fact (its own text in the checker stays words). HOLT's accident: the machine could not tell which to send back -- PERSON DAEMON and a question."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod",
+   "speaker": "CELIO",
+   "words": "HOLT works alone at DEADSTACK's\\nfar end.\\pPeople visit. He is always glad.\\nNobody stays long.$",
+   "emoji": "NAME:HOLT _ MACHINE HOME / SEA ARROW_RIGHT | PEOPLE WALK ARROW_RIGHT _ NAME:HOLT SMILE / PEOPLE WALK ARROW_LEFT",
+   "notes": "Fame Checker fact. DEADSTACK's far end as a machine-house over the sea; people come, he smiles, people go."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra",
+   "speaker": "CELIO",
+   "words": "HOLT is an ARCHIVIST, so he loves\\nevery kind.\\pThe first one he bound is still\\nin his party.\\pHe has never said which.$",
+   "emoji": "NAME:HOLT BOOK _ DAEMON MANY HEART | TIME_PAST DAEMON _ TIME_NOW TOGETHER | QUESTION _ MOUTH NO",
+   "notes": "Fame Checker fact."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioJobWentQuick",
+   "speaker": "CELIO",
+   "words": "CELIO: The job went incredibly\\nquick.\\pHOLT is one amazing guy…$",
+   "emoji": "MACHINE GOOD _ TIME_NOW EXCLAIM | NAME:HOLT _ STAR STAR"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioOhReallyEhehe",
+   "speaker": "CELIO",
+   "words": "CELIO: Oh, really?\\nEhehe…$",
+   "emoji": "QUESTION _ SMILE SMILE"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CelioPromiseIllShowYouAroundSometime",
+   "speaker": "CELIO",
+   "words": "CELIO: {PLAYER}, I'm really sorry\\nthat we sent you off alone today.\\pI promise, I will show you around\\nthese islands sometime.$",
+   "emoji": "{PLAYER} _ YOU PERSON NO / FROWN HAND | TIME_FUTURE _ ME YOU TOGETHER / ISLAND ISLAND ISLAND EYE",
+   "notes": "Has {PLAYER}: recommend the name stays a word (a name is not a sentence)."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt",
+   "speaker": "little boy",
+   "words": "Oh, you're a stranger here! Hi!\\nWhere did you come from?\\p…BLANCHE TOWN? I don't know it!$",
+   "emoji": "EXCLAIM _ YOU ISLAND NO _ HAND SMILE | YOU HOME QUESTION | … HOME _ MIND NO",
+   "notes": "BLANCHE TOWN left out: the boy does not know it, so he does not say it."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland",
+   "speaker": "hiker",
+   "words": "On this island, there's an enormous\\nvolcano.\\pIt hasn't erupted lately, so why\\nnot enjoy a hike?$",
+   "emoji": "ISLAND _ MOUNTAIN FIRE BIG | FIRE _ TIME_NOW NO / WALK ARROW_UP SMILE",
+   "notes": "Keeps the nudge toward the mountain."
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_WishICouldTradeWithBoyfriend",
+   "speaker": "crush girl",
+   "words": "I wish I could trade DAEMONS with\\nmy boyfriend who lives far away…$",
+   "emoji": "ME DAEMON _ SEA SEA _ HEART PERSON / LINK NO _ STAR"
+  },
+  {
+   "map": "OneIsland_PokemonCenter_1F",
+   "label": "OneIsland_PokemonCenter_1F_Text_TradedWithFarAwayBoyfriend",
+   "speaker": "crush girl",
+   "words": "I traded DAEMON with my boyfriend\\nfar away!\\pEveryone's saying that we can thank\\nyou and CELIO.\\pSo, thank you!$",
+   "emoji": "DAEMON LINK _ SEA SEA _ HEART PERSON EXCLAIM | PEOPLE MOUTH _ YOU NAME:CELIO / HEART | HEART HAND YOU"
+  }
+ ]
+}

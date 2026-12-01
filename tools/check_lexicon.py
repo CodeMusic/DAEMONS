@@ -1364,7 +1364,8 @@ def check_doubled():
                 buf.append(st.group(1))
         return out
     def doubles(body):
-        flat = re.sub(r"\{[^}]*\}", "", re.sub(r"\\[nlp]", " ", body)).replace("$", "")
+        #  T-657: an island glyph is a word of its own, so a name either side of pictures is not said twice
+        flat = re.sub(r"\{[^}]*\}", "", re.sub(r"\{E_\w+\}", " ~ ", re.sub(r"\\[nlp]", " ", body))).replace("$", "")
         return {" ".join(m.group(0).lower().split()) for m in re.finditer(r"\b([A-Za-z]+)\s+\1\b", flat, re.I)}
     bad = []
     files = sorted(_glob.glob(os.path.join(GBA, "data/maps/*/text.inc")) + _glob.glob(os.path.join(GBA, "data/text/*.inc"))

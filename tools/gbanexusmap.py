@@ -33,8 +33,11 @@ music, PHOENIX's level and the meadow's residents. Nothing in THE NEXUS is a dra
 import importlib.util, json, os, re, struct, sys
 from PIL import Image, ImageFilter, ImageOps, ImageEnhance
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GBA = os.path.join(ROOT, "engineGba")
+ROOT = os.environ.get("DAEMONS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+GBA = os.environ.get("T657_ENGINE") or os.path.join(ROOT, "engineGba")
+if "--engine" in sys.argv:
+    GBA = os.path.abspath(sys.argv[sys.argv.index("--engine") + 1])
 WRITE = "--write" in sys.argv
 SCRATCH = os.environ.get("DAEMONS_SCRATCH", os.path.join(ROOT, ".theatre"))
 DRAFTS = os.path.join(ROOT, "gfx/drafts/nexus/env")
@@ -47,7 +50,8 @@ TILESET, TSDIR = "gTileset_Nexus", "nexus"
 
 
 def _load(name):
-    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, "tools", name + ".py"))
+    here = os.path.join(HERE, name + ".py")              # T-657: a copy beside this one first (t657d's gbagrove)
+    spec = importlib.util.spec_from_file_location(name, here if os.path.exists(here) else os.path.join(ROOT, "tools", name + ".py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -783,6 +787,7 @@ def scripts(states, ts):
             "@ after it are two objects on one tile, the bright one the next local id: swapped here, the first time.",
             "EventScript_SingingFir::",
             "\tlock",
+            "\tcall EventScript_FirCarving",          # T-657: an island grove's fir has a line carved on it first (gbagrove)
             "\tgoto_if_set FLAG_FIR_IN_KEY, EventScript_SingingFir_InKey",
             "\tmsgbox Text_SingingFir_Hums",
             "\tsetvar VAR_0x8004, FALSE",

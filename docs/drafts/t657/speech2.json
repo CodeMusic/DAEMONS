@@ -1,0 +1,476 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "batch": 2,
+ "garden": [
+  {
+   "label": "Text_Garden_HareThanks",
+   "speaker": "hare (once, after the fir sings to its touch)",
+   "words": "Oh. Thank you.$",
+   "emoji": "… _ HEART HAND",
+   "notes": "HEART HAND is thank you (the ONE ISLAND convention). The words' \"Oh.\" is the ellipsis: a small breath, not an exclamation. One thanks, and it goes."
+  },
+  {
+   "label": "Text_Garden_MagpieWarm",
+   "speaker": "magpie (first word of a visit)",
+   "words": "It was warm, the day I found it.$",
+   "emoji": "TIME_PAST SUN _ ME EYE ROCK / ROCK HOT _ SMILE",
+   "notes": "FOUND, not took (the user, 2026-11-17): the magpie SAW the stone (ME EYE ROCK) -- no HAND, nothing grasped, no SEARCH (it was not hunting). A past sunny day, the stone warm then. The cold stone the player touches next is the only answer; nothing here says it."
+  },
+  {
+   "label": "Text_Garden_MagpieKeep",
+   "speaker": "magpie (second word, same breath)",
+   "words": "I keep it here so it stays.$",
+   "emoji": "ME _ ROCK ARROW_DOWN / SUN HOT _ TIME_FUTURE TIME_FUTURE",
+   "notes": "ARROW_DOWN is here. \"So it stays\" drawn as what the magpie hopes stays: the warm sun, on into the future. The keeping is the mistake and is not judged -- the moral is never drawn."
+  },
+  {
+   "label": "Text_Garden_MagpieTouch",
+   "speaker": "magpie (spoken to again)",
+   "words": "Touch it, if you like. Gently.$",
+   "emoji": "ROCK _ YOU HAND QUESTION / … HAND HEART",
+   "notes": "An offer, then gently: a slow hand, with care."
+  },
+  {
+   "label": "Text_Garden_MoleLeaf",
+   "speaker": "mole (first keyed visit)",
+   "words": "Leaf, leaf, leaf.\\nNorth wind, two knots.$",
+   "emoji": "TREE TREE TREE / ARROW_UP WIND _ LINK LINK",
+   "notes": "Counting, uninflected, like the words. North wind as ARROW_UP WIND; two knots as two LINK (a knot drawn as the thing it is called) -- the mole's literal count."
+  },
+  {
+   "label": "Text_Garden_MoleNearly",
+   "speaker": "mole",
+   "words": "I have nearly all of it.$",
+   "emoji": "ME HAND BOOK _ TREE WIND SUN / YES YES YES …",
+   "notes": "Writing is HAND BOOK throughout (the mole, and TWO ISLAND's writer). Nearly all: three ticks and the ellipsis for what is still missing."
+  },
+  {
+   "label": "Text_Garden_MoleLight",
+   "speaker": "mole (second visit)",
+   "words": "The light was here.\\nI have it down.$",
+   "emoji": "TIME_PAST _ SUN ARROW_DOWN / ME HAND BOOK _ YES",
+   "notes": "The light was here (SUN, here, in the past); I have it down."
+  },
+  {
+   "label": "Text_Garden_MoleBeautiful",
+   "speaker": "mole (third visit on, kept)",
+   "words": "I hear it is beautiful.\\nI have that down too.$",
+   "emoji": "ME EAR _ EYE HEART / ME HAND BOOK _ YES AGAIN",
+   "notes": "I HEAR it is beautiful: the mole's EAR, not its EYE -- EYE HEART is the beauty it was told of. Then written down, again."
+  },
+  {
+   "label": "Text_Garden_MoleDots",
+   "speaker": "mole (the fir's song PLAYed: it stops writing)",
+   "words": "...$",
+   "emoji": "…",
+   "notes": "Already silence; the font's own ellipsis."
+  },
+  {
+   "label": "Text_Garden_MoleWhere",
+   "speaker": "mole (the fir's song PLAYed)",
+   "words": "Where was that? I had it written.$",
+   "emoji": "ARROW_DOWN QUESTION / ME HAND BOOK _ TIME_PAST …",
+   "keep_words": "DECIDED words (the user, 2026-12-01): the one break. RECOMMENDED: keep the words -- the one break the user allowed. The mole is the one who writes everything down; when the player's listening reaches it, it is the record that speaks, in words, for one line. It is the line the bible quotes (3.4), and it never translates a picture: it is new speech, so nothing is translated back. The emoji is the alternative if the grove should stay all pictures: here?, then I wrote it... down, and the ellipsis where it is gone.",
+   "notes": "Called from EventScript_Play_FirDoor, every time the song is played here with the mole present."
+  }
+ ],
+ "two_island": [
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_WelcomeToShopMerchandiseLimited",
+   "speaker": "clerk (the shopkeeper, from VERDIGRIS)",
+   "words": "Oh!\\nHello, welcome to my shop!\\pWe've only opened up recently.\\pOur merchandise is limited, but I\\nhope we can serve your needs.$",
+   "emoji": "EXCLAIM _ HAND SMILE | HOME GIFT _ TIME_NOW / GIFT NO MANY | ME HAND YOU _ GOOD QUESTION",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "DECISION FOR THE USER: the shopkeeper is a mainlander who moved here (the sailor says so; his own line says \"I'm from GAMUT\"), so RECOMMENDED he keeps his words, like the visitors -- his after-LOSTELLE line is about THREE ISLAND changing its mind about GAMUT people, and it lands only if he speaks as a mainlander. The emoji is the alternative (a settler who has learned the pictures). His Text_MayIHelpYou and the mart are shared and stay words either way."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_AddedMerchandiseForLostelle",
+   "speaker": "clerk (the shopkeeper)",
+   "words": "I can't tell you how grateful I am\\nfor your rescue of LOSTELLE.\\pThanks to your feat, the people of\\nTHREE ISLAND have changed their\\lattitudes about GAMUT people.\\pAnd, I'm from GAMUT, you see.\\pThe people of THREE ISLAND\\nhelped me add to my merchandise.$",
+   "emoji": "NAME:LOSTELLE _ YOU HAND / HEART HAND | ISLAND ISLAND ISLAND PEOPLE / MANY HOME PEOPLE _ HEART | ME _ MANY HOME ARROW_LEFT | ISLAND ISLAND ISLAND HAND / HOME GIFT MANY",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See the first clerk line: recommended words. THREE ISLAND as three ISLAND; GAMUT as MANY HOME (the ONE ISLAND convention); \"I'm from\" as ARROW_LEFT."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_HopeYouGiveItYourBest",
+   "speaker": "clerk (the shopkeeper)",
+   "words": "Hi! I'm giving it my best here.\\nI hope you do too, {PLAYER}.$",
+   "emoji": "HAND _ ME STRONG / {PLAYER} _ YOU STRONG",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See the first clerk line: recommended words. {PLAYER} kept as a word."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_BringingItemsFromDistantLands",
+   "speaker": "clerk (the shopkeeper)",
+   "words": "Oh, hello, {PLAYER}!\\nWelcome!\\pI've started bringing in items from\\ndistant lands.\\pI've got some rare items in, too.\\nPlease have a look!$",
+   "emoji": "HAND SMILE _ {PLAYER} | GIFT ARROW_LEFT _ SEA SEA SEA | GIFT STAR _ YES / YOU EYE EXCLAIM",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See the first clerk line: recommended words. Distant lands as three SEA."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_FellowMovedFromCeladonCity",
+   "speaker": "sailor",
+   "words": "That fellow there, he moved here\\nfrom VERDIGRIS CITY.\\pHe started up a shop with his\\nyounger brother.\\pYou have to wonder if he knew what\\nhe was getting into.$",
+   "emoji": "PERSON ARROW_LEFT _ MANY HOME / SEA _ ISLAND ARROW_DOWN | PERSON _ FAMILY CHILD / HOME GIFT GIFT | PERSON MIND _ ISLAND QUESTION / ME … SMILE",
+   "notes": "VERDIGRIS CITY as MANY HOME over the sea, \"from\" as ARROW_LEFT; the shop as a home of goods; the younger brother FAMILY CHILD. The dry last page: did he think about the island? and a smile."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_ShopkeepersBrotherWorksGameCorner",
+   "speaker": "woman",
+   "words": "The shopkeeper's brother took\\na job at the GAME CORNER.\\pHe's trying to pull together money\\nso they can buy more merchandise.$",
+   "emoji": "FAMILY CHILD _ GAME HOME / HAND HAND | TIME_FUTURE _ HOME GIFT MANY / SMILE",
+   "notes": "Work as HAND HAND. Money has no glyph and is not needed: he works so the shop will hold more."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_BrunoCameToIslandWhileBack",
+   "speaker": "beauty (a Fame Checker beat)",
+   "words": "Listen, listen. Did you know?\\pCHOLERIC of the REVIEW BOARD came\\nhere a while back.\\pHe argued with the ferryman\\nabout the tide.\\pThe tide came in anyway.\\nHe apologised to it.$",
+   "emoji": "EAR EAR _ QUESTION | NAME:CHOLERIC STAR _ TIME_PAST / ISLAND ARROW_DOWN | NAME:CHOLERIC _ BOAT PERSON / MOUTH FIGHT _ SEA QUESTION | SEA ARROW_UP _ EAR NO / NAME:CHOLERIC _ FROWN HAND SEA",
+   "notes": "SEE FIRST. CHOLERIC kept as a name, STAR for his title (the Fame Checker's own text stays words). The tide came in anyway: the sea rose and did not listen (SEA ARROW_UP, EAR NO); then sorry (FROWN HAND) to the sea."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_BuyRareItemsHere",
+   "speaker": "daemon maniac (after the HOENN link)",
+   "words": "The discerning USER knows to buy\\nrare items here!$",
+   "emoji": "MIND GOOD PERSON _ ARROW_DOWN / GIFT STAR _ GIFT STAR EXCLAIM",
+   "notes": "The discerning USER as a person with a good mind; rare items as GIFT STAR; here."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_OldWomanLivesOutOnCape",
+   "speaker": "boy",
+   "words": "There's an old woman who lives in a\\ncottage out on the cape.\\pShe gives the eye to DAEMON. It's a\\nbit unnerving.$",
+   "emoji": "ELDER _ HOME / ARROW_UP _ ROCK SEA | ELDER EYE EYE _ DAEMON / ME … FROWN",
+   "notes": "Keeps the pointer to CAPE BRINK, north of the town (ARROW_UP, out on rock and sea). She looks hard at daemons (EYE EYE), as the tutor does at the player's lead."
+  },
+  {
+   "map": "TwoIsland",
+   "label": "TwoIsland_Text_HaveYouTriedJumpingGame",
+   "speaker": "little boy",
+   "words": "Boing! Boing! Have you tried the\\njumping game?\\pThe DAEMON you can enter… Boing!\\pSome go boing!\\pAnd some go boooooooing!\\pDid you know that? Boing!$",
+   "emoji": "ARROW_UP ARROW_UP EXCLAIM / YOU GAME _ ARROW_UP QUESTION | DAEMON YES _ DAEMON NO … / ARROW_UP EXCLAIM | DAEMON _ ARROW_UP EXCLAIM | DAEMON _ ARROW_UP ARROW_UP ARROW_UP / ARROW_UP ARROW_UP EXCLAIM | YOU MIND QUESTION _ ARROW_UP EXCLAIM",
+   "notes": "Boing as ARROW_UP. \"The DAEMON you can enter…\" keeps its hint that only some may play the jumping game (DAEMON YES, DAEMON NO); the attendant's rules are cable-club lines and stay words. Some go boooooooing: five arrows up."
+  },
+  {
+   "map": "TwoIsland_PokemonCenter_1F",
+   "label": "TwoIsland_PokemonCenter_1F_Text_HaveYouVisitedGameCorner",
+   "speaker": "GBA kid",
+   "words": "Have you visited the GAME CORNER\\nalready?\\pIt's no good to go alone.\\nYou have to take a friend along.$",
+   "emoji": "YOU _ GAME HOME QUESTION | PERSON _ GAME NO / PERSON PERSON _ GAME YES",
+   "notes": "The game corner's games need two players: drawn as the ONE ISLAND twins' rule was (one crossed, two ticked). The attendant's own explanation is a cable-club line and stays words, so nothing is lost."
+  },
+  {
+   "map": "TwoIsland_PokemonCenter_1F",
+   "label": "TwoIsland_PokemonCenter_1F_Text_OldLadyLivesOutOnCape",
+   "speaker": "bug catcher",
+   "words": "Not many people live on\\nTWO ISLAND.\\pThere is this old lady who lives\\nout on the cape.\\pShe's been there since I don't know\\nwhen.$",
+   "emoji": "ISLAND ISLAND _ PEOPLE NO | ELDER _ HOME / ARROW_UP _ ROCK SEA | TIME_PAST TIME_PAST TIME_PAST … / ME MIND NO",
+   "notes": "TWO ISLAND as two ISLAND. Few people as PEOPLE NO. The cape as in the boy's line, word for word, so the two point at the same place. Since I don't know when: pasts trailing off, and I don't know."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_TeachMonMoveForMushroom",
+   "speaker": "ROUTINE ARCHIVIST (the move relearner)",
+   "words": "I'm the ROUTINE ARCHIVIST.\\pI know every single ROUTINE that\\nDAEMON learn growing up.\\pI'm also a mushroom archivist.\\pBring me two TINYMUSHROOMS, or one\\nBIG MUSHROOM.\\pIf you do that for me, I'll teach a\\nROUTINE to one DAEMON.$",
+   "emoji": "ME _ BOOK PERSON | DAEMON CHILD ARROW_RIGHT DAEMON BIG / FIGHT MANY _ ME MIND YES | ME _ MUSHROOM BOOK | MUSHROOM MUSHROOM _ YES / MUSHROOM BIG _ YES | ME FIGHT ARROW_RIGHT _ DAEMON / TIME_PAST AGAIN",
+   "notes": "A ROUTINE drawn as FIGHT (a move), taught as ME FIGHT ARROW_RIGHT DAEMON; relearning as TIME_PAST AGAIN. ARCHIVIST is BOOK PERSON (ONE ISLAND). A mushroom archivist: FOOD BOOK. MUSHROOM (the user, 2026-12-01): the price drawn exactly, two small or one big -- MUSHROOM BIG, as FISH BIG and ROCK BIG are drawn on ONE ISLAND.",
+   "emoji_before_mushroom": "ME _ BOOK PERSON | DAEMON CHILD ARROW_RIGHT DAEMON BIG / FIGHT MANY _ ME MIND YES | ME _ FOOD BOOK | FOOD FOOD _ YES / FOOD BIG _ YES | ME FIGHT ARROW_RIGHT _ DAEMON / TIME_PAST AGAIN",
+   "keep_words_decided": "pictures, with MUSHROOM (the user, 2026-12-01): A PRICE AND A SERVICE: two TINYMUSHROOMS or one BIG MUSHROOM, for one ROUTINE remembered. With only the 74, a mushroom is FOOD and the two kinds blur (FOOD FOOD vs FOOD BIG). RECOMMENDED: pictures IF the proposed MUSHROOM glyph is added (MUSHROOM MUSHROOM _ YES / MUSHROOM BIG _ YES carries it exactly, and the bag names both); words if it is not. He is the only move relearner in the game, so a player who misses this loses the service."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_WantMeToTeachMove",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "Sniff, sniff… Hm! You smell of\\nMUSHROOMS!\\pDo you want me to teach a ROUTINE\\nto a DAEMON of yours?$",
+   "emoji": "MOUTH … MOUTH … EXCLAIM / YOU _ MUSHROOM MUSHROOM | ME FIGHT ARROW_RIGHT / YOU DAEMON QUESTION",
+   "notes": "Sniff as a breath at the mouth (there is no nose). YES/NO follows in the menu, which stays words. FOOD becomes MUSHROOM if that glyph is added. MUSHROOM (the user, 2026-12-01): the price drawn exactly, two small or one big -- MUSHROOM BIG, as FISH BIG and ROCK BIG are drawn on ONE ISLAND.",
+   "emoji_before_mushroom": "MOUTH … MOUTH … EXCLAIM / YOU _ FOOD FOOD | ME FIGHT ARROW_RIGHT / YOU DAEMON QUESTION"
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_TutorWhichMon",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "Which DAEMON needs tutoring?$",
+   "emoji": "DAEMON QUESTION",
+   "notes": "Before the party menu, which names them."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_TeachWhichMove",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "Which ROUTINE should I teach?$",
+   "emoji": "TIME_PAST FIGHT QUESTION",
+   "notes": "Before the move list, which names them."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_NoMoveICanTeachThatMon",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "Sorry…\\pIt doesn't appear as if I have a\\nROUTINE I can teach that DAEMON.$",
+   "emoji": "FROWN HAND … | DAEMON _ TIME_PAST FIGHT NO",
+   "notes": "Sorry is FROWN HAND. This daemon has no move to remember."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_IllNeedMushroomOrTwo",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "Then, I'll need a MUSHROOM or two.\\nWhat are you going to give me?$",
+   "emoji": "MUSHROOM MUSHROOM _ MUSHROOM BIG QUESTION / YOU GIFT ME QUESTION",
+   "notes": "One page, as the words: a multichoice (TINYMUSHROOMS / BIG MUSHROOM, words) follows it at once. MUSHROOM (the user, 2026-12-01): the price drawn exactly, two small or one big -- MUSHROOM BIG, as FISH BIG and ROCK BIG are drawn on ONE ISLAND.",
+   "emoji_before_mushroom": "FOOD _ FOOD FOOD QUESTION / YOU GIFT ME QUESTION"
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_NeedMushroomOrTwoToLearnMove",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "If your DAEMON need to learn a\\nROUTINE, I need a MUSHROOM or\\ltwo.$",
+   "emoji": "YOU DAEMON _ TIME_PAST FIGHT QUESTION / MUSHROOM MUSHROOM _ MUSHROOM BIG _ ME",
+   "emoji_before_mushroom": "YOU DAEMON _ TIME_PAST FIGHT QUESTION / FOOD _ FOOD FOOD _ ME",
+   "keep_words_decided": "pictures, with MUSHROOM (the user, 2026-12-01): The price, repeated as the goodbye (and the line a player without mushrooms always gets). Same case and same recommendation as the intro: pictures with MUSHROOM, words without it.",
+   "notes": "MUSHROOM (the user, 2026-12-01): the price drawn exactly, two small or one big -- MUSHROOM BIG, as FISH BIG and ROCK BIG are drawn on ONE ISLAND."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_CantTeachAnEgg",
+   "speaker": "ROUTINE ARCHIVIST",
+   "words": "Hunh? There isn't a single ROUTINE\\nthat I can teach an EGG.$",
+   "emoji": "QUESTION _ EGG / FIGHT NO",
+   "notes": "EGG's first use."
+  },
+  {
+   "map": "TwoIsland_House",
+   "label": "TwoIsland_House_Text_Writer",
+   "speaker": "writer (T-310's CASE 4)",
+   "words": "I have been writing the same chapter\\nsince the spring.\\pEvery morning I start it again, and\\nevery morning it goes to the same\\lplace and stops.\\pI know exactly where it stops.\\nI just can't see past it.$",
+   "emoji": "ME HAND BOOK _ AGAIN / TIME_PAST TIME_PAST TIME_PAST | SUN _ ME HAND BOOK / ARROW_RIGHT ARROW_RIGHT _ NO | SUN _ ME HAND BOOK / ARROW_RIGHT ARROW_RIGHT _ NO | ME EYE _ ARROW_DOWN YES / ARROW_RIGHT _ EYE NO",
+   "notes": "SEE FIRST. The Guide's CASE 4 as an islander; the process shown, never named (rule 3). Pages two and three are the same page twice -- every morning, the same place, stops -- so the player reads the loop instead of being told of it. Then: I see exactly where (here, yes); past it, no sight. \"Since the spring\" is three pasts: there is no season glyph, and none is needed. Writing is HAND BOOK, as the GARDEN's mole writes -- one who has it all down, one who cannot get past a line."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_UltimateMoveThatMon",
+   "speaker": "old woman (the cape's tutor)",
+   "words": "I perfected the ultimate ROUTINE\\nof its type…\\pBut will no one take it for\\nfuture use?\\p…Hm? Hmmm!\\pY-you…\\nTh-that {STR_VAR_1}…$",
+   "emoji": "ME MIND _ FIGHT STAR | PERSON NO _ TIME_FUTURE / FIGHT STAR _ FROWN | … QUESTION _ EXCLAIM EXCLAIM | YOU … / {STR_VAR_1} … EXCLAIM",
+   "notes": "{STR_VAR_1} is the lead daemon's species, kept as a name (as {PLAYER}); port_t657's token() must learn {STR_VAR_1} and {STR_VAR_2} before this can be written. The ultimate ROUTINE as FIGHT STAR. \"Of its type\" dropped: the species name she stares at carries it."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_JustMistaken",
+   "speaker": "old woman",
+   "words": "…No…\\nI was just mistaken.$",
+   "emoji": "… NO … / ME EYE _ NO",
+   "notes": "Said when the lead is not one she can teach."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_AllowMeToTeachMonUltimateMove",
+   "speaker": "old woman",
+   "words": "Oh! This is the one! This is the\\nDAEMON!\\pThis {STR_VAR_1} is worthy of learning\\nmy ultimate ROUTINE!\\pWill you allow it?\\pWill you allow your {STR_VAR_1} to\\nlearn my {STR_VAR_2}?$",
+   "emoji": "EXCLAIM _ YES YES EXCLAIM / DAEMON EXCLAIM | {STR_VAR_1} _ GOOD / ME FIGHT STAR _ YES | YOU YES QUESTION | ME {STR_VAR_2} ARROW_RIGHT / {STR_VAR_1} _ YOU YES QUESTION",
+   "notes": "The question before YES/NO keeps both names as words -- which daemon learns which ROUTINE -- so the choice is as plain as it was. Measured at ten and twelve wide letters."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_YouRejectIt",
+   "speaker": "old woman",
+   "words": "Gaah! You reject it?\\nNo, I won't be dissuaded!$",
+   "emoji": "EXCLAIM _ YOU NO QUESTION / ME STRONG _ AGAIN EXCLAIM",
+   "notes": "Won't be dissuaded: she will ask again."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_LetMeConferUltimateMove",
+   "speaker": "old woman",
+   "words": "You will allow it?\\pThen, let me confer my ultimate\\n{STR_VAR_2} on your {STR_VAR_1}.\\pGgggrah-awooo!$",
+   "emoji": "YOU YES QUESTION | ME {STR_VAR_2} ARROW_RIGHT / {STR_VAR_1} | EXCLAIM EXCLAIM EXCLAIM / MOUTH MOUTH MOUTH",
+   "notes": "Ggggrah-awooo as a shout: three marks, three mouths."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_TaughtMove",
+   "speaker": "old woman",
+   "words": "Gasp, gasp, gasp…\\pI didn't think I could teach that\\nROUTINE while I still lived…$",
+   "emoji": "MOUTH … MOUTH … MOUTH … | ME ELDER _ TIME_NOW / FIGHT STAR ARROW_RIGHT _ YES … SMILE",
+   "notes": "\"While I still lived\" drawn as old, and still now -- the death is not drawn."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_MakeBestUseOfMove",
+   "speaker": "old woman",
+   "words": "I implore you to make the best use\\nof that ROUTINE and gain power!$",
+   "emoji": "FIGHT STAR _ YOU HAND / STRONG STRONG EXCLAIM"
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_PassedOnEverythingIKnow",
+   "speaker": "old woman",
+   "words": "Gasp, gasp, gasp…\\pI have no regrets now.\\nI've passed on everything I know.\\pNow I can live out my life knowing\\nmy work is done.$",
+   "emoji": "MOUTH … MOUTH … | ME FROWN NO / ME MIND ARROW_RIGHT _ YOU MANY | ME HAND _ YES YES / TIME_FUTURE _ SUN SMILE",
+   "notes": "No regrets as FROWN NO; everything I know, to you; my work done, and sunny days ahead."
+  },
+  {
+   "map": "TwoIsland_CapeBrink_House",
+   "label": "Text_FeelRejuvenated",
+   "speaker": "old woman",
+   "words": "After I passed on my knowledge to\\nyou, I felt so much relief.\\pIn fact, I feel rejuvenated,\\nas if I were younger again!$",
+   "emoji": "ME MIND ARROW_RIGHT YOU / ME HEART _ GOOD | ELDER ARROW_RIGHT CHILD _ EXCLAIM / SMILE SMILE",
+   "notes": "Rejuvenated: an elder becoming a child."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_WhereHasLostelleGottenTo",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Now, where's LOSTELLE gotten to\\ntoday?\\pShe always brings me lunch every\\nday right about now…$",
+   "emoji": "NAME:LOSTELLE _ QUESTION | SUN SUN SUN _ NAME:LOSTELLE / FOOD ARROW_RIGHT ME | TIME_NOW … QUESTION",
+   "notes": "LOSTELLE kept as a name."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_PleaseHelpFindLostelle",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Hm? You, there!\\nAre you a friend of LOSTELLE's?\\pHave you seen LOSTELLE around?\\nI don't know where she might be.\\lShe should've been here long ago.\\pLOSTELLE's a cutie - she got my\\nlooks - so what if someone…\\pWhat if something's happened to\\nmy LOSTELLE?!\\pPlease, help me find her!\\nPlease go search THREE ISLAND!$",
+   "emoji": "QUESTION _ YOU EXCLAIM / YOU NAME:LOSTELLE TOGETHER QUESTION | NAME:LOSTELLE _ YOU EYE QUESTION / ME MIND NO / TIME_PAST ARROW_DOWN _ TIME_NOW NO | NAME:LOSTELLE SMILE STAR / ME SMILE STAR _ PERSON … | NAME:LOSTELLE _ BREAK QUESTION EXCLAIM | YOU HAND ME _ SEARCH EXCLAIM / ISLAND ISLAND ISLAND _ ARROW_RIGHT EXCLAIM",
+   "notes": "The quest direction kept: THREE ISLAND as three ISLAND (the ferry's menu names it in words). \"She got my looks\" as the same SMILE STAR on both of them; \"what if someone…\" as a person and silence."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_IsThisOnlyThreeIsland",
+   "speaker": "biker (a mainland gang's)",
+   "words": "Hah? What is this GAME CORNER?\\nHow much sadder can this get?\\pThose clowns…\\pThey said they'd be waiting on the\\nisland, so where are they?\\pHey, you! Is this the only THREE\\nISLAND around here?$",
+   "emoji": "QUESTION _ GAME HOME QUESTION / FROWN FROWN | PERSON PERSON … | ISLAND ARROW_DOWN WAIT / QUESTION | YOU EXCLAIM / ISLAND ISLAND ISLAND QUESTION",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "DECISION FOR THE USER: a mainland biker come over to meet his gang (\"These islands are confusing\") -- RECOMMENDED a visitor, keeping words like the ROCKETs. Then the scene repeats ONE ISLAND's: he talks, LOSTELLE's daddy answers in pictures (ISLAND ISLAND, here!) and he understands without a translation -- \"Oh, oh, gotcha.\" The emoji is the alternative."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_ThisIsTwoIslandMoveIt",
+   "speaker": "LOSTELLE's daddy (to the biker)",
+   "words": "Try waking up before you crawl out\\nof bed, you punk.\\pThis is TWO ISLAND!\\pMove it! Get your filthy motorbike\\nout of my place!$",
+   "emoji": "YOU _ SLEEP SLEEP EXCLAIM | ISLAND ISLAND _ ARROW_DOWN EXCLAIM | YOU MACHINE _ ARROW_RIGHT EXCLAIM / ME HOME _ NO NO",
+   "notes": "Wake up as SLEEP SLEEP, flung at him; TWO ISLAND as two ISLAND, here; the motorbike as MACHINE, out of my place. The biker's \"gotcha\" in words answers it."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_TheseIslandsAreConfusing",
+   "speaker": "biker",
+   "words": "Huh…\\nOh, oh, gotcha.\\pTch…\\nThese islands are confusing…$",
+   "emoji": "QUESTION … / EXCLAIM _ YES YES | FROWN … / ISLAND ISLAND ISLAND _ MIND BREAK",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See the biker's first line: recommended words. In words it is also the joke: the islands are confusing, and he has just been told so in pictures."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_PunkScuffedUpMyFloor",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Would you look at that?\\nThat punk scuffed up my floor.$",
+   "emoji": "EYE EXCLAIM / PERSON _ ME HOME BREAK"
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_PleaseGoToThreeIsland",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Hey, but listen! I'm begging you,\\nyou have to go to THREE ISLAND.\\pIf anything were to happen to my\\nLOSTELLE…\\pMy place is the house with the red\\nroof on THREE ISLAND.\\pShe may just show up late here,\\nso I can't run off anywhere.\\pThat's why I have to get you to do\\nme this big favor.$",
+   "emoji": "EAR EAR EXCLAIM / YOU _ ISLAND ISLAND ISLAND ARROW_RIGHT | NAME:LOSTELLE _ BREAK QUESTION … | ISLAND ISLAND ISLAND _ ME HOME | NAME:LOSTELLE _ ARROW_DOWN QUESTION / ME _ WAIT ARROW_DOWN | YOU HAND ME _ BIG / HEART HAND",
+   "notes": "The direction kept (three ISLAND, go). The red roof is dropped: a glyph is one ink and has no colour, and the house is not where LOSTELLE is found, so no progress hangs on it. If the user wants it, it is a keep_words candidate only for that page."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_NotRunningAnyGamesToday",
+   "speaker": "info man (the shopkeeper's brother?)",
+   "words": "I'm sorry.\\nWe're not running any games today.$",
+   "emoji": "FROWN HAND / GAME _ TIME_NOW NO",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "DECISION FOR THE USER: if this is the shopkeeper's brother (the woman outside says he works here), he is a mainlander too and goes with the clerk's choice; the code never says it is him. If he is an islander, the emoji stands. After the rescue he turns into the shared cable-club info man, whose lines stay words."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_GetGamesGoingSoon",
+   "speaker": "info man",
+   "words": "We'll get the games going soon\\nfor you!$",
+   "emoji": "GAME _ TIME_FUTURE YES / YOU SMILE",
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "As the info man's first line."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_YouRescuedLostelle",
+   "speaker": "LOSTELLE's daddy",
+   "words": "So you rescued LOSTELLE?\\nHow can I thank you?\\pLOSTELLE, darling, forgive me!\\pDaddy didn't know you were scared\\nand in trouble!$",
+   "emoji": "YOU HAND _ NAME:LOSTELLE QUESTION / HEART HAND HEART HAND | NAME:LOSTELLE _ HEART / FROWN HAND FROWN HAND | ME EYE NO _ YOU TEAR / YOU BREAK … FROWN"
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy",
+   "speaker": "LOSTELLE",
+   "words": "LOSTELLE: It's okay, Daddy.\\nI got to be friends with {PLAYER}!$",
+   "emoji": "GOOD _ FAMILY SMILE / ME {PLAYER} _ TOGETHER EXCLAIM",
+   "notes": "The \"LOSTELLE:\" tag stays in front; {PLAYER} kept."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_ThisIsForMe",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Oh, what's that?\\nYou're saying that this is for me?\\pHow did you know that I love rare\\nrocks and gems?\\pYou sure know how to make a guy\\nhappy.$",
+   "emoji": "QUESTION _ ROCK STAR / ME QUESTION | ROCK GEM _ ME HEART HEART / YOU MIND QUESTION | YOU _ ME SMILE SMILE",
+   "notes": "The METEORITE as ROCK STAR (a stone from the stars); the receipt after names it in words."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_OhThisIsFromBill",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Oh, I see, this is from HOLT! You\\nhave to thank him for me!\\pYou know, you've been fantastic. I\\nwant you to have this.$",
+   "emoji": "EXCLAIM _ NAME:HOLT GIFT / YOU ARROW_RIGHT NAME:HOLT / HEART HAND | YOU STAR / GIFT _ YOU",
+   "notes": "HOLT kept as a name. Thank him for me: you, to HOLT, thanks."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag",
+   "speaker": "LOSTELLE's daddy",
+   "words": "Your POOL's not going to fit another\\nthing…$",
+   "emoji": "YOU _ GIFT MANY BIG / GIFT ARROW_RIGHT _ NO …",
+   "keep_words": "DECIDED words (the user, 2026-12-01). A MECHANIC: the POOL (the bag) is full, so the REFLECTION is withheld until there is room. A player who does not read \"full\" in the pictures may think the reward was lost. RECOMMENDED words (it is rare, and its job is mechanical); the emoji is the alternative."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_IllGetGameCornerRunning",
+   "speaker": "LOSTELLE's daddy",
+   "words": "All right, I'll get the GAME CORNER\\nrunning right away.\\pYou have to come visit with a\\nfriend.$",
+   "emoji": "GOOD _ ME GAME HOME / TIME_NOW EXCLAIM | YOU PERSON TOGETHER / GAME _ AGAIN SMILE",
+   "notes": "Come with a friend (the games need two): you and a person together."
+  },
+  {
+   "map": "TwoIsland_JoyfulGameCorner",
+   "label": "TwoIsland_JoyfulGameCorner_Text_PleaseShowMeYouBeingCool",
+   "speaker": "LOSTELLE",
+   "words": "Listen, listen!\\pPlease show me you being cool\\nagain!$",
+   "emoji": "EAR EAR EXCLAIM | YOU STAR _ ME EYE / AGAIN EXCLAIM"
+  }
+ ],
+ "proposed_glyphs": [
+  {
+   "id": "MUSHROOM",
+   "draw": "a mushroom: a domed cap with two spots, on a short thick stem",
+   "why": "The ROUTINE ARCHIVIST's price (two TINYMUSHROOMS or one BIG MUSHROOM) blurs as FOOD FOOD / FOOD BIG. With it the price reads exactly -- MUSHROOM MUSHROOM / MUSHROOM BIG -- and his two keep_words lines can become pictures. Four of his lines would use it (FOOD in them today).",
+   "decided": "added (the user, 2026-12-01), appended: glyph id 72, the 73rd drawn"
+  }
+ ],
+ "decided": {
+  "by": "the user, 2026-12-01",
+  "choice": "every recommendation",
+  "garden": "the hare's, magpie's and mole's lines in pictures; the mole's last line (Text_Garden_MoleWhere) stays in words; narration stays words",
+  "glyph": "MUSHROOM added, appended at the end of the vocabulary (glyph id 72); the ROUTINE ARCHIVIST's lines use it, his price in pictures",
+  "visitors": "the shopkeeper, the biker and the game corner info man keep their words (8 lines)",
+  "full_bag": "TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag stays in words",
+  "rest": "every other TWO ISLAND person's line in pictures as drafted; names stay letters"
+ }
+}
