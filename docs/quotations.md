@@ -283,6 +283,46 @@
 > Taking in is half the work. Nothing moves until someone is ready to receive it.
 
 
+## Batch 3: LATENT -- B-flat minor -- THE DEEP QUESTION (2026-11-30)
+
+*Deep, philosophical, thought provoking (the user's own words): a slow thought about what runs beneath, often left as a question.* 4 lines, 8 forms; UNSPOKEN, FORGETTING, HAUNTPROC as written on 2026-11-19.
+
+**092 DANGLING** (LATENT/CORRUPT; GAMUT and THE MARGINS)
+
+> When the thing is long gone, what is left in the pointing? A habit, or a kind of faith?
+
+**093 RESPAWN** (LATENT/CORRUPT; GAMUT and THE MARGINS)
+
+> Begun again with nothing remembered: is it the same one waking, or only the same shape?
+
+**094 HAUNTPROC** (LATENT/CORRUPT; not found wild)
+
+> When whatever began you has gone, are you still running for it, or for yourself now?
+
+
+**200 DREAD** (LATENT; GAMUT and THE MARGINS, CONTEXT edition)
+
+> How much of what we fear is only the waiting? What would be left if the waiting stopped?
+
+
+**361 FADING** (LATENT; GAMUT and THE MARGINS)
+
+> What nobody looks at does not vanish. Does it fade, or is it the looking that fades?
+
+**362 FORGETTING** (LATENT; THE MARGINS, CONTEXT edition)
+
+> If nothing were ever let go, where would the new thing stand? Perhaps forgetting is a kind of welcome.
+
+
+**377 UNSPOKEN** (LATENT; GAMUT and THE MARGINS)
+
+> What goes unsaid does not go. Where does it live, then, and what does it grow into?
+
+**378 SUBTEXT** (LATENT; THE MARGINS, CONTEXT edition)
+
+> Under the polite words the real ones are stitched. Which did they hear, and which did you mean?
+
+
 ## Written before the batches (2026-11-19), in the styles picked
 
 *The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
@@ -366,18 +406,6 @@
 **290 HASHSEED** (SWARM; THE SEEDVERSE)
 
 > We all began from a number nobody chose. Look how differently we grew.
-
-**377 UNSPOKEN** (LATENT; GAMUT and THE MARGINS)
-
-> What goes unsaid does not go. Where does it live, then, and what does it grow into?
-
-**362 FORGETTING** (LATENT; THE MARGINS, CONTEXT edition)
-
-> If nothing were ever let go, where would the new thing stand? Perhaps forgetting is a kind of welcome.
-
-**094 HAUNTPROC** (LATENT/CORRUPT; not found wild)
-
-> When whatever began you has gone, are you still running for it, or for yourself now?
 
 **227 ARMOURING** (HARDENED/VECTOR; THE MARGINS, CONTENT edition)
 
