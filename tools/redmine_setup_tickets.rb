@@ -6,8 +6,12 @@ Setting.text_formatting = 'common_mark'
 Setting.rest_api_enabled = '1'
 Setting.default_projects_public = '0'
 
-STATUSES = [['Ready', false], ['In progress', false], ['Blocked', false], ['Needs decision', false],
-            ['Deferred', false], ['Closed', true], ['Superseded', true]]
+# T-650 (FRM/README.md, "A ticket's way"; the user, 2026-11-25): Backlog -> Revolution Backlog -> Cycle Backlog ->
+# Ready for Development -> In progress -> (Code Review) -> Closed, and Awaiting Feedback for a question. Ready and Needs
+# decision were the first way's; they stay, last of the open ones, so history keeps its names.
+STATUSES = [['Backlog', false], ['Revolution Backlog', false], ['Cycle Backlog', false], ['Ready for Development', false],
+            ['In progress', false], ['Code Review', false], ['Awaiting Feedback', false], ['Blocked', false],
+            ['Deferred', false], ['Ready', false], ['Needs decision', false], ['Closed', true], ['Superseded', true]]
 statuses = STATUSES.each_with_index.map do |(name, closed), i|
   s = IssueStatus.find_by(name: name) || IssueStatus.new(name: name)
   s.is_closed = closed
@@ -15,7 +19,7 @@ statuses = STATUSES.each_with_index.map do |(name, closed), i|
   s.save!
   s
 end
-ready = statuses.first
+ready = statuses.first   # Backlog: where a new ticket starts
 
 %w[Low Normal High Urgent].each_with_index do |name, i|
   pr = IssuePriority.find_by(name: name) || IssuePriority.new(name: name)
