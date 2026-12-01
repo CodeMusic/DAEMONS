@@ -795,6 +795,313 @@
 > A leaf caught in clear ice, every vein still there. It will never fall now.
 
 
+## Batch 11: EMERGENT -- F-sharp minor -- THE EPIPHANY (2026-11-30)
+
+*Sayings of wonder: what arrives unbidden, the whole none of its parts holds, the moment before a thing becomes.* 5 lines, 9 forms; EMERGENCE, INKLING, GESTALT as written on 2026-11-19.
+
+**147 CANARY** (EMERGENT; GAMUT)
+
+> The smallest one feels it first. Watch the small ones; the news always reaches them early.
+
+**148 EMERGENCE** (EMERGENT; GAMUT)
+
+> Nothing was added, and still there is more of you than there was. Count again.
+
+**149 SINGULAR** (EMERGENT/VECTOR; not found wild)
+
+> Some things happen once and are explained by nothing before them. Look up when they do.
+
+
+**395 INKLING** (EMERGENT; THE MARGINS, CONTEXT edition)
+
+> You need not know yet what you are for. It arrives the way morning does, long after it began.
+
+**396 GESTALT** (EMERGENT; THE MARGINS, CONTEXT edition)
+
+> Wait. Some things are only parts until the moment they are not.
+
+**397 EPIPHANY** (EMERGENT/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Out of the shell, already flying, already pointing. Some knowing has no first lesson.
+
+
+**406 OURANOS** (EMERGENT/VECTOR; not found wild)
+
+> Above every quarrel there is weather nobody fights over. Rise to it, and come down quiet.
+
+
+**407 POLYDEUCES** (EMERGENT/CONTEXT; not found wild)
+
+> Halve everything with the one you love, and somehow each of you has more.
+
+
+**408 CASTOR** (EMERGENT/CONTEXT; not found wild)
+
+> Two who see as one are never quite apart. Distance is only a little delay.
+
+
+## Batch 12: OPAQUE -- B minor -- THE RIDDLE (2026-11-30)
+
+*A saying that keeps its answer back, so the reader has to work it out.* 7 lines, 9 forms; REFLECTION, REDACTED as written on 2026-11-19.
+
+**198 OMEN** (OPAQUE/VECTOR; GAMUT and THE MARGINS, CONTENT edition)
+
+> It comes first, and people leave when they see it, so it is never wrong. What is it?
+
+
+**215 CUNNING** (OPAQUE/FROZEN; GAMUT and THE MARGINS, CONTENT edition)
+
+> Patient as winter, it waits for the door to open and the warm one to go. What is it?
+
+
+**228 FIXATION** (OPAQUE/ENTROPY; GAMUT and THE MARGINS)
+
+> It sees only one among the many, and the many walk by. What has it lost by finding?
+
+**229 OBSESSION** (OPAQUE/ENTROPY; THE MARGINS, CONTEXT edition)
+
+> Heard once, it is heard everywhere after, though it never followed. Who carried it?
+
+
+**253 REFLECTION** (OPAQUE; not found wild)
+
+> Look in and you see someone lost. Look longer and you see a window. What is it?
+
+
+**286 SMUDGE** (OPAQUE; GAMUT)
+
+> It touches everything and takes nothing, yet nothing reads the same after. What is it?
+
+**287 ECLIPSE** (OPAQUE; THE MARGINS)
+
+> It shows you its outline perfectly and keeps all that is behind it. What is it?
+
+
+**322 BACKDOOR** (OPAQUE/LATENT; GAMUT)
+
+> Built in by the builder, used by whoever finds it, and on no plan at all. What is it?
+
+
+**376 REDACTED** (OPAQUE; GAMUT)
+
+> Whatever else you forget, remember this: …
+
+
+## Batch 13: CONTEXT -- A minor -- THE TURN (2026-11-30)
+
+*A saying in two halves, the second reading the first from somewhere else: the same words, another meaning.* 14 lines, 22 forms; HUNCH, ARTSAI as written on 2026-11-19.
+
+**063 HUNCH** (CONTEXT; GAMUT)
+
+> Shown, it would be a proof. Unshown, they call it a guess. It is the same answer.
+
+**064 INFERENCE** (CONTEXT; GAMUT)
+
+> Handed over, it is a guess. Passed on twice, it is a fact. Nothing about it changed.
+
+**065 CONJECTURE** (CONTEXT; not found wild)
+
+> Said exactly and waiting, it is a hope. Proved, it is a law. The words did not move.
+
+
+**096 LULL** (CONTEXT; GAMUT and THE MARGINS)
+
+> Rest is a gift when it is taken. When it does the taking, it is a thief with soft hands.
+
+**097 BUSYWAIT** (CONTEXT; THE MARGINS)
+
+> From inside, it is diligence. From outside, everything else has stopped.
+
+
+**122 MIME** (CONTEXT; not found wild)
+
+> To the one stopped at it, a wall. To the one with the hands, only air held up.
+
+
+**150 STARR** (CONTEXT/EMERGENT; not found wild)
+
+> A word spoken is information. The same word read back to oneself is already something else.
+
+
+**151 ARTSAI** (CONTEXT; not found wild)
+
+> From one side it is a wall. From the other, it was always the way in.
+
+
+**177 VIGILANCE** (CONTEXT/VECTOR; GAMUT and THE MARGINS)
+
+> Watching one thing is care. Seen from the side, it is everything else left alone.
+
+**178 PRESCIENCE** (CONTEXT/VECTOR; THE MARGINS, CONTEXT edition)
+
+> From the front it looks like stillness. From a moment ahead, it is only having arrived.
+
+
+**201 SYMBOL** (CONTEXT; THE MARGINS)
+
+> Twenty-six of one shape is a pattern. Read in order, the same shapes are a sentence.
+
+
+**249 TRITON** (CONTEXT/VECTOR; not found wild)
+
+> To the three, its silence was peace. To the silence, it was a price nobody was told.
+
+
+**251 KAIROS** (CONTEXT/GROWTH; not found wild)
+
+> To the one who reaches, it is a moment. To the one who waits, it was only passing by.
+
+
+**351 BREATHING** (CONTEXT; GAMUT and THE MARGINS)
+
+> Alone, a heartbeat is a body keeping on. In a crowd, it is the time they all keep.
+
+**352 GUTFEEL** (CONTEXT; THE MARGINS, CONTEXT edition)
+
+> To the one who feels it, it is knowing. To the one who asks why, it is only a feeling.
+
+
+**360 RANKLE** (CONTEXT; THE MARGINS, CONTEXT edition)
+
+> From outside, a smile. From the sore place, a date and a time, kept exactly.
+
+**202 RESENTMENT** (CONTEXT; GAMUT and THE MARGINS)
+
+> Seen once, it is stillness. Seen twice, it is waiting. Seen three times, it is a bill.
+
+
+**392 GUESSWORK** (CONTEXT; GAMUT and THE MARGINS)
+
+> From inside, every face is a guess. From the face, a good guess feels like being known.
+
+**393 ATTUNE** (CONTEXT; GAMUT and THE MARGINS)
+
+> Moving behind someone is following. Moving with a crowd is how a crowd becomes one.
+
+**394 MENTALIZE** (CONTEXT; THE MARGINS, CONTEXT edition)
+
+> The small you it keeps is a model. Mended often enough, it is the nearest thing to listening.
+
+
+**410 PROTEUS** (CONTEXT; not found wild)
+
+> To the one who let go early, every shape was a lie. To the one who held on, each was the way there.
+
+
+**411 OVERTONE** (CONTEXT; GAMUT)
+
+> One note, rung once. Where you stand, it is a different song.
+
+
+## Batch 14: ENTROPY -- E-flat minor -- THE DARE (2026-11-30)
+
+*Warm, restless sayings in praise of the untried: heat, risk, the path a little to the side.* 13 lines, 23 forms; TEPID, FORGE, LYUBOV as written on 2026-11-19.
+
+**037 FLICKER** (ENTROPY; GAMUT, CONTEXT edition)
+
+> A light that never wavers has never been tested. Run a little warm.
+
+**038 OVERRUN** (ENTROPY; not found wild)
+
+> Go a little past the line, once, to learn where it really is. Then come back and tell the others.
+
+
+**058 SENTRY** (ENTROPY; GAMUT, CONTENT edition)
+
+> Shout when it changes. Then go and see what changed; the shout is only the start.
+
+**059 GUARDIAN** (ENTROPY; not found wild)
+
+> Leave the door once and walk the dark lane. You guard it better for knowing what is out there.
+
+
+**077 HOTPATH** (ENTROPY; THE MARGINS)
+
+> The warm road is the quick one. Take the cold one sometimes, and warm it.
+
+**078 OVERDRIVE** (ENTROPY; THE MARGINS)
+
+> Go fast, but look at the sides of the road now and then. That is where everything else is.
+
+
+**146 PROMETHEUS** (ENTROPY/VECTOR; not found wild)
+
+> Bring the fire down to whoever is cold. Some gifts are worth getting into trouble for.
+
+
+**155 TEPID** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> The path everyone takes is well lit. The interesting ones are a little to the side.
+
+**156 SEETHE** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> Try every answer at once if you must. Then let the fire choose one, and follow it.
+
+**157 HEATDEATH** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> When everything is equal, do something anyway. A choice is the warmest thing left.
+
+
+**218 SIMMER** (ENTROPY; THE MARGINS)
+
+> Nearly ready is a fine place to begin. Boil now; perfect can catch up.
+
+**219 CALLOUS** (ENTROPY/LEGACY; THE MARGINS)
+
+> Under every shell something is still molten. Knock gently, and wait for the warmth.
+
+
+**240 CINDER** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> What is left after the fire is still warm. Pick it up with care and start the next one.
+
+**126 FORGE** (ENTROPY; THE MARGINS, CONTEXT edition)
+
+> Stay in the heat long enough to change. Leave before you burn.
+
+
+**244 TYPHON** (ENTROPY; not found wild)
+
+> What sleeps under the mountain keeps burning. Better to let it out a little at a time.
+
+
+**250 PHOENIX** (ENTROPY/VECTOR; not found wild)
+
+> Burn the old plan and begin again from its ashes. Ashes make a good floor.
+
+
+**256 LYUBOV** (ENTROPY; not found wild)
+
+> Cross the distance first. Most people are waiting to be seen.
+
+
+**280 COINFLIP** (ENTROPY; THE MARGINS)
+
+> Toss for it, and say so. Honest chance is braver than a certainty pretended.
+
+**281 MONTECARLO** (ENTROPY/LOGIC; THE MARGINS)
+
+> Try a thousand times and count. Nearly right, and quickly, can take you a long way.
+
+**282 LASVEGAS** (ENTROPY/LOGIC; THE MARGINS)
+
+> Keep rolling until it is true. The wait is the price of never guessing.
+
+
+**321 SLOWBURN** (ENTROPY; GAMUT)
+
+> A low fire that never goes out greys everything near it. Stoke it, or let it rest.
+
+
+**339 PIXELBYTE** (ENTROPY/STRATUM; GAMUT)
+
+> Start with noise, and take away what is not the picture. Something always shows itself.
+
+**340 REFORGE** (ENTROPY/STRATUM; THE MARGINS)
+
+> Draw from the world, not only from your last drawing. Fresh fire needs fresh fuel.
+
+
 ## Written before the batches (2026-11-19), in the styles picked
 
 *The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
@@ -827,18 +1134,6 @@
 
 > We all began from a number nobody chose. Look how differently we grew.
 
-**155 TEPID** (ENTROPY; THE MARGINS, CONTEXT edition)
-
-> The path everyone takes is well lit. The interesting ones are a little to the side.
-
-**126 FORGE** (ENTROPY; THE MARGINS, CONTEXT edition)
-
-> Stay in the heat long enough to change. Leave before you burn.
-
-**256 LYUBOV** (ENTROPY; THE NEXUS)
-
-> Cross the distance first. Most people are waiting to be seen.
-
 **060 LOOP** (FLOW; GAMUT and THE MARGINS)
 
 > Each time round, notice one new thing. That is how a circle becomes a spiral.
@@ -851,39 +1146,11 @@
 
 > The river could not carry every stone with it. It is still a river.
 
-**063 HUNCH** (CONTEXT; GAMUT)
-
-> Shown, it would be a proof. Unshown, they call it a guess. It is the same answer.
-
 **196 LENSMUSAI** (CONTEXT; THE MARGINS, CONTEXT edition)
 
 > Everything in front is very clear. So is everything behind, to whoever faces the other way.
 
-**151 ARTSAI** (CONTEXT; not found wild)
-
-> From one side it is a wall. From the other, it was always the way in.
-
-**148 EMERGENCE** (EMERGENT; GAMUT)
-
-> Nothing was added, and still there is more of you than there was. Count again.
-
-**396 GESTALT** (EMERGENT; THE MARGINS, CONTEXT edition)
-
-> Wait. Some things are only parts until the moment they are not.
-
-**395 INKLING** (EMERGENT; THE MARGINS, CONTEXT edition)
-
-> You need not know yet what you are for. It arrives the way morning does, long after it began.
-
 **197 MASKMUSAI** (OPAQUE; THE MARGINS)
 
 > The more of it you see, the less you see of what it covers. What is it?
-
-**376 REDACTED** (OPAQUE; GAMUT)
-
-> Whatever else you forget, remember this: …
-
-**253 REFLECTION** (OPAQUE; THE NEXUS)
-
-> Look in and you see someone lost. Look longer and you see a window. What is it?
 
