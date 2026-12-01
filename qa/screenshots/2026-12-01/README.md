@@ -158,3 +158,15 @@ T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-buil
 T-600 step 1, DRAFT: one hand per type, from the game's own font; each type's first quotation in its hand, wrapped as the 208px box wraps it
 
 ![1Dec2026 - T600 - the eighteen hands - 7](1Dec2026%20-%20T600%20-%20the%20eighteen%20hands%20-%207.png)
+
+### 1Dec2026 - C486 - a dream as clear as its song - 8
+
+C-486 on a scratch companion (a seeded test dream, known 0.5, REASON): the journal's lens named TECHNE, the half past what the song knows in REASON's red; the dream book's same half fading 0.8 to 0.4, its unclear sign scrambled. DRAFT
+
+![1Dec2026 - C486 - a dream as clear as its song - 8](1Dec2026%20-%20C486%20-%20a%20dream%20as%20clear%20as%20its%20song%20-%208.png)
+
+### 1Dec2026 - C486 - a dream as clear as its song - 9
+
+C-486 on a scratch companion (a seeded test dream, known 0.5, REASON): the journal's lens named TECHNE, the half past what the song knows in REASON's red; the dream book's same half fading 0.8 to 0.4, its unclear sign scrambled. DRAFT
+
+![1Dec2026 - C486 - a dream as clear as its song - 9](1Dec2026%20-%20C486%20-%20a%20dream%20as%20clear%20as%20its%20song%20-%209.png)
