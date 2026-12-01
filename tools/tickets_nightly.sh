@@ -127,8 +127,24 @@ commit_push() {   # repo, message, paths...
     git -C "$repo" reset -q -- "$@"; log "skipped: a release began during the run -- $why"; exit 0
   fi
   git -C "$repo" commit -q -m "$msg" -m "$SIGN" -- "$@" || return 1
-  git -C "$repo" push -q origin HEAD:main || return 2
-  log "$(basename "$repo"): pushed $(git -C "$repo" rev-parse --short HEAD)"
+  local try out
+  for try in 1 2 3 4 5; do
+    if out=$(git -C "$repo" push -q origin HEAD:main 2>&1); then
+      log "$(basename "$repo"): pushed $(git -C "$repo" rev-parse --short HEAD)"; return 0
+    fi
+    echo "$out" | grep -q "rejected" || { echo "$out"; return 2; }
+    # T-672: someone pushed first (a busy evening: three refusals in a row on 30 November, the whole run done again
+    # each time). This one commit touches only the files above, so it goes on top of theirs -- `--onto ... HEAD~1`,
+    # because the clone is shallow and has no history to find a merge base in -- unless they changed the same lines (a
+    # session's own mirror): then the whole run starts again from origin
+    git -C "$repo" fetch -q --depth 1 origin main || return 2
+    if ! git -C "$repo" rebase -q --onto FETCH_HEAD HEAD~1 >/dev/null 2>&1; then
+      git -C "$repo" rebase --abort >/dev/null 2>&1; return 2
+    fi
+    if why=$(releasing); then log "skipped: a release began during the run -- $why"; exit 0; fi
+    log "$(basename "$repo"): someone pushed first; this commit put on top of theirs ($try/5)"
+  done
+  return 2
 }
 
 log "start (truth: $TRUTH)"
