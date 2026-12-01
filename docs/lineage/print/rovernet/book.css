@@ -1,0 +1,51 @@
+/* ROVERNET (T-708), laid over docs/manual/manual.css as the Fourth Review is: the same paper, ink and type
+   bands. A part is an h1 in its band; each post is an h2 that opens a page in its own type's band. */
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Iowan Old Style", "Charter", "Bitstream Charter", Georgia, serif; }
+h1, h2, h3, .chapnum, figcaption, table, .tochead, .ced, .ctitle, .cbot, nav, .meta { font-family: "Avenir Next", "Inter", "Helvetica Neue", Arial, sans-serif; }
+.csub { font-family: "Iowan Old Style", "Charter", serif; }
+
+/* the contents keep the page's margins: Chrome otherwise carries the cover's margin-less page onto them */
+@page contents { margin: 13mm 12mm 16mm 12mm; }
+.toc { page: contents; }
+
+/* contents, as pandoc writes it: the parts bold, the posts beneath */
+.toc nav ul { list-style: none; padding: 0; margin: 0; }
+.toc nav > ul > li { margin-top: 1.8mm; }
+.toc nav > ul > li > a { font-weight: 700; font-size: 8.6pt; display: flex; border-bottom: .6pt solid var(--ink); padding-bottom: .2mm; }
+.toc nav ul ul { padding-left: 4mm; }
+.toc nav ul ul a { font-size: 7.1pt; color: #33333a; line-height: 1.45; }
+.toc a { display: flex; align-items: baseline; text-decoration: none; color: var(--ink); }
+.toc .tt { flex: 1; } .toc .tp { min-width: 7mm; text-align: right; font-variant-numeric: tabular-nums; }
+.tochead { color: var(--tink); background: var(--tc); }
+
+/* a part opens on its own page in its band, with a word about what is in it */
+.chapnum { background: var(--tc); }
+section.level1 { break-before: page; }
+section.level1 > h1 { background: var(--tc); }
+
+/* RoverNet is one design, so its sections run on: an h2 is a heading in the part's colour, not a new page */
+section.level2 > h2 { color: #1f1f25; }
+section.level1 > p:first-of-type { font-size: 10pt; color: #33333a; }
+section.level3 > h3 { color: #1f1f25; border-bottom: .8pt solid var(--tc); padding-bottom: .5mm; }
+blockquote { break-inside: avoid; }
+img { max-width: 100%; }
+figure { margin: 2mm 0 3mm; break-inside: avoid; }
+figure img { display: block; width: 100%; border-radius: 2pt; }
+figcaption { text-align: center; }
+table { break-inside: auto; }
+tr { break-inside: avoid; }
+p { orphans: 3; widows: 3; }
+
+/* the cover */
+.cover.rov { background: radial-gradient(ellipse at 50% 42%, #14263a 0%, #101722 58%, #0c0f14 100%); }
+.cover .cver { margin-top: 4mm; font: 600 7.2pt "Inter", sans-serif; color: #9fd0e0; letter-spacing: .08em; line-height: 1.7; }
+.cover .cver b { color: #f4f2ea; }
+.cover { overflow: hidden; }
+.cover .ctitle { font-size: 38pt; line-height: .98; letter-spacing: .06em; }
+.cover .csub { font-size: 12.5pt; line-height: 1.3; max-width: 112mm; }
+.cover .cart { flex: 1; display: flex; align-items: center; justify-content: center; margin: 2mm 0 1mm; }
+.cover .cart svg { width: 92mm; height: auto; }
+.cover .cstrip .sprites { gap: 1.6mm; margin: 0; }
+.cover .cstrip .sprites .sp img { width: 13mm; height: 13mm; background: #18252f; border: 0; border-radius: 2mm; image-rendering: pixelated; }
+.cover .cstrip { margin: 0 0 5mm; }

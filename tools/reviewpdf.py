@@ -6,6 +6,8 @@ seperate pdf ... some of the pages I could take on their own for social media").
     python3 tools/reviewpdf.py review            # report: what would be printed
     python3 tools/reviewpdf.py review --write    # docs/The-Fourth-Review.pdf
     python3 tools/reviewpdf.py press --write     # docs/marketing/DAEMONS-press-kit.pdf, and its social cards as PNGs
+    python3 tools/reviewpdf.py lineage --write   # docs/Echoes-in-the-Frame.pdf: the Seeing Sharp lineage review (T-708)
+    python3 tools/reviewpdf.py rovernet --write  # docs/RoverNet.pdf: RoverNet's design (T-708)
 
 Each book is its words (`docs/daemons-review-4.md`, `docs/marketing/press-kit.md`: pandoc markdown, fenced divs for
 callouts) and a folder holding `book.css` (laid over the manual's
@@ -37,6 +39,12 @@ BOOKS = {
                "title": "DAEMONS: The Fourth Review", "foot": "THE FOURTH REVIEW"},
     "press": {"src": "docs/marketing", "md": "docs/marketing/press-kit.md", "out": "docs/marketing/DAEMONS-press-kit.pdf",
               "title": "DAEMONS: press kit", "foot": "PRESS KIT", "cards": "docs/marketing/cards"},
+    #  T-708 (the user, 2026-12-01): the Seeing Sharp lineage review, its words the entries in docs/lineage/ (one file a
+    #  post, each also read on its own, gathered by {{include}}), and RoverNet's design as a book of its own
+    "lineage": {"src": "docs/lineage/print/echoes", "md": "docs/lineage/book.md", "out": "docs/Echoes-in-the-Frame.pdf",
+                "title": "DAEMONS: Echoes in the Frame", "foot": "ECHOES IN THE FRAME"},
+    "rovernet": {"src": "docs/lineage/print/rovernet", "md": "docs/lineage/rovernet.md", "out": "docs/RoverNet.pdf",
+                 "title": "DAEMONS: RoverNet", "foot": "ROVERNET"},
 }
 CHROMES = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome",
            "/usr/bin/chromium", "/opt/pw-browsers/chromium"]
@@ -162,12 +170,31 @@ TEMPLATE = os.path.join(tempfile.gettempdir(), "reviewpdf.template.html")
 open(TEMPLATE, "w").write("$toc$\n@@BODY@@\n$body$\n")
 
 
+def includes(md, base):
+    """{{include PATH}} on a line of its own: that file's words, every heading one level deeper and its pictures' paths
+    made whole -- so a book can be gathered from entries that are each read on their own too (T-708)."""
+    def one(m):
+        path = os.path.normpath(os.path.join(base, m.group(1).strip()))
+        text = re.sub(r"\A---\n.*?\n---\n", "", open(path, encoding="utf-8").read(), flags=re.S)
+        lines, fence = [], False
+        for line in text.split("\n"):
+            if line.startswith("```"):
+                fence = not fence
+            lines.append("#" + line if not fence and re.match(r"#{1,5} ", line) else line)
+        here = os.path.dirname(path)
+        return re.sub(r"(!\[[^\]]*\]\()([^)\s]+)", lambda k: k.group(1) + (
+            k.group(2) if re.match(r"[a-z]+:", k.group(2)) else "file://" + os.path.normpath(os.path.join(here, k.group(2)))),
+            "\n".join(lines))
+    return re.sub(r"^\{\{include\s+([^}]+)\}\}[ \t]*$", one, md, flags=re.M)
+
+
 def build(key, write):
     book = BOOKS[key]
     src = os.path.join(ROOT, book["src"])
     work = tempfile.mkdtemp(prefix="reviewpdf_")
     pics = Pictures(work)
-    md = pics.expand(open(os.path.join(ROOT, book["md"]), encoding="utf-8").read())
+    md_path = os.path.join(ROOT, book["md"])
+    md = pics.expand(includes(open(md_path, encoding="utf-8").read(), os.path.dirname(md_path)))
     toc, body = pandoc(md)
     body = section_types(chapters(body))
     css = open(os.path.join(ROOT, "docs/manual/manual.css"), encoding="utf-8").read()
