@@ -21,7 +21,8 @@ THE DESIGN is docs/song-verses-draft.md, with the user's decisions of 2026-11-23
                 cry (gensongs.opening, the family's sound), set to a few words, and it leads into the next verse's key.
     the BASS    a chord a bar chosen to fit the tune (I, ii, IV, V, vi), a half cadence where the hook ends, V then I.
 
-The quotes: the forms with a quotation in docs/quotations-draft.md (T-599, DRAFT) use it. Every other line is a
+The quotes: the forms with a quotation in docs/quotations.md (T-599's picked styles, a type's batch at a time, DRAFT)
+use it. Every other line is a
 PLACEHOLDER, written only so its tune has a rhythm to follow: T-599 writes the real ones. The chorus words are all
 placeholders.
 """
@@ -33,7 +34,7 @@ import gensongs as g                                       # the keys, the harp,
 import genuisounds as gs                                   # a type's motif and its pace
 
 OUT_DIR = os.path.join(ROOT, "audio", "drafts", "t613_verses")
-QUOTES_MD = os.path.join(ROOT, "docs", "quotations-draft.md")
+QUOTES_MD = os.path.join(ROOT, "docs", "quotations.md")   # T-599: the picked styles, batch by batch (was quotations-draft.md)
 
 HOOK = 7                                                   # the summon's notes (the user, 2026-11-23)
 CANDIDATES = 1500                                          # tunes tried a verse; the best that keeps its hook unique
@@ -75,7 +76,7 @@ UNSTRESSED = set("a an the of to and or but is it its it's you your we our are w
 # Words into syllables, each syllable a note
 # ---------------------------------------------------------------------------------------------------------------------
 def quotes():
-    """T-599's draft quotations by name (the A style where a type has two)."""
+    """T-599's quotations by name: docs/quotations.md, a **NNN NAME** line and its quote (the picked style's)."""
     text = open(QUOTES_MD).read()
     out = {}
     for m in re.finditer(r"^\*\*\d{3} ([A-Z0-9 ]+)\*\*.*?\n\n((?:>.*\n)+)", text, re.M):

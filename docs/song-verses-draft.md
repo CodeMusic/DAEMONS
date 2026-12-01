@@ -165,6 +165,11 @@ of a note near its own. Each verse and each chorus starts a new page, and the wo
 game's font has no italics, so the chorus is coloured like a verse. The model is `gensongs.py --words-sheet OUT.png
 NAME:SHARE ...` (`audio/drafts/t610_words/`). The app's half is C-485.
 
+**Set to the picked quotes (2026-11-30, step 3):** the verses now read `docs/quotations.md`, T-599's picked styles,
+not the draft. GROWTH, SIGNAL and LATENT and the first slice's samples are in (104 quotes). 58 forms' hooks moved with
+their words, all 400 still unique, so their summons and cries changed too. Each later batch, and any redraft the user
+makes on the batch page, moves its forms' hooks again; a form with no quote yet still sings its INDEX entry.
+
 **Not built yet:**
 - the quotation's words appearing in the app (C-485);
 - ALMOST in the companion's PLAY FREELY;
