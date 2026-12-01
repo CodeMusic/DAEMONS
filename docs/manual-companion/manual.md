@@ -1131,6 +1131,15 @@ A phone on its own says *This phone, on its own*, and that everything works ther
 Under it, **THE HANDHELD** says whether a handheld board is linked -- by its cable, through a phone by Bluetooth, or
 by Wi-Fi -- and how full its battery is.
 
+## IN PLAY {#in-play}
+
+While a game is being played anywhere your hub can hear -- the app's GAME tab, the site, a handheld, an AI's
+run-through -- **IN PLAY** shows it (DRAFT). One game opens by itself; several are a list, and the games **PLAYED
+LATELY** sit under them. Each shows its screen as it was a few seconds ago, where it runs and for whom, where it was
+last saved, how long it has been played, its MARKS and its party. **ALL GAMES** goes back to the list. An AI's
+run-through can be stopped with **END THIS RUN-THROUGH**: it stops at its next heartbeat. A phone on its own has no
+hub to ask, and shows no IN PLAY.
+
 ## YOUR DEVICES {#devices}
 
 Each device can host a daemon of its own. SEND them from your party in the game, SYNC, and choose here which goes

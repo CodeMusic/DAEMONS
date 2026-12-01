@@ -59,7 +59,9 @@
   "screens/today/Tending.tsx": "tending",
   "screens/game/Link.tsx": "playing",
   "screens/daemon/Creations.tsx": "creations",
-  "screens/daemon/Sing.tsx": "sings"
+  "screens/daemon/Sing.tsx": "sings",
+  "screens/game/InPlay.tsx": "in-play",
+  "screens/library/Shadow.tsx": "found"
  },
  "not for players": [
   "screens/dev/Dev.tsx"
