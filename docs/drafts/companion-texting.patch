@@ -1,7 +1,7 @@
 From 50b1a4930ade5b0474eee542391c68482cf87f83 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 09:13:28 +0000
-Subject: [PATCH] TEXTING: a daemon you can text -- the hub's door and the
+Subject: [PATCH 1/2] TEXTING: a daemon you can text -- the hub's door and the
  switchboard (docs/TEXTING.md)
 
 Every message an agent carries (Hermes, over iMessage) goes to /text/<key>/message as it came; the hub says who it
@@ -1026,6 +1026,303 @@ index 0000000..5c4e283
 +  it("refuses a message without a sender or words", async () => {
 +    const { path } = await fetch(`${base}/api/text/settings`).then((r) => r.json());
 +    expect((await post(`${path}/message`, { text: "hi" })).status).toBe(400);
++  });
++});
+-- 
+2.43.0
+
+
+From 400e78a326e351acc40f964d34a1c5b19a961358 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 09:28:52 +0000
+Subject: [PATCH 2/2] TEXTING: the night reads the day's texts (docs/TEXTING.md
+ 3.3)
+
+The day's texts with the daemon whose memory the night is making become one paragraph of its material: how many times
+the trainer wrote, and the exchanges, clipped, the first four and the last four on a long day. A guest's texts are
+counted, never quoted. Tested end to end on the hub as it runs, with a stand-in Tiiny.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JKJow6mmAmHsk4LZgUqFKu
+---
+ docs/TEXTING.md                   | 19 ++++++--
+ server/src/api.ts                 |  8 +++-
+ server/src/psyche/memory.ts       | 20 +++++++-
+ server/src/shared/texts.ts        | 14 ++++--
+ server/test/texting.test.ts       | 36 ++++++++++++++
+ server/test/texting_night.test.ts | 78 +++++++++++++++++++++++++++++++
+ 6 files changed, 164 insertions(+), 11 deletions(-)
+ create mode 100644 server/test/texting_night.test.ts
+
+diff --git a/docs/TEXTING.md b/docs/TEXTING.md
+index 0ad2f30..db424b6 100644
+--- a/docs/TEXTING.md
++++ b/docs/TEXTING.md
+@@ -1,10 +1,11 @@
+ # TEXTING: a daemon you can text
+ 
+ *DRAFT, 2026-11-29; **the hub's half BUILT 2026-12-01** (section 3 and the switchboard of 4.1-4.2), as a patch on
+-daemons-companion with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
++daemons-companion's main at 8b56cf1 with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
+ This note belongs at `companion/docs/TEXTING.md` (the patch puts it there); it waits here because the session that
+-wrote it could read that repository but not push to it. **Not built**: the Hermes side (4.4), the house board's
+-fallback when the Tiiny is away (3.5), and the night reading the texts (3.3). Tickets to file are named at the end.*
++wrote it could read that repository but not push to it. **The night reading the texts BUILT 2026-12-01** (3.3), as the
++patch's second commit. **Not built**: the Hermes side (4.4) and the house board's fallback when the Tiiny is away
++(3.5). Tickets to file are named at the end.*
+ 
+ *The user, 2026-11-29: an agent already answers text messages on this machine, but it was set up before the Tiiny and
+ its replies were poor. Rework it so messages come in **through our system**, on **the models we keep hot**, with the
+@@ -140,6 +141,15 @@ this person in this chat, and never what was said to DAEMONS or to PING.
+ - **The last 12 turns, or the last 2,000 words**, whichever is less, go with a text; older turns stay for the night.
+ - **At night** a daemon's day of texts is material for YESTERDAY like its talks (`rememberDay`), so what was texted is
+   remembered as a thing that happened, not as a transcript. *(The night reads the texts; it never sends them anywhere.)*
++  **BUILT 2026-12-01**: `psyche/memory.ts` `textsSaid` turns the day's texts into one paragraph of the night's material
++  -- how many times the trainer wrote, and the exchanges themselves (each said clipped to 160 characters, each answer to
++  120), and on a long day only **the first four and the last four**, as a day's beginning and end are kept. **A guest's
++  texts are counted, never quoted** (*"Someone who is not your trainer wrote to you twice."*), so a stranger's words
++  never become a daemon's memory. `shared/texts.ts` `day(daemon, from, to)` and `guests(...)` read one day; the night
++  reads **the daemon whose memory it is making** (the trainer's own, `carriedDaemon(..., "")`), every chat it was in.
++  *Until ticket 5 gives each daemon its own YESTERDAY, a daemon texted but not the trainer's own has its texts kept and
++  not yet remembered.* Tested end to end: the hub made as it runs, a stand-in Tiiny, the night's first run called, and
++  what it was handed read (`texting_night.test.ts`); the test fails with the wiring taken out.
+ - **Forget**: `POST /api/text/forget {persona, sender?}`, the same shape as `/api/self/forget`.
+ 
+ ### 3.4 DAEMONS, the default persona
+@@ -180,7 +190,8 @@ It answers *about* daemons; it never answers *as* one. "Ask RoverCub what it dre
+ | `server/src/damagotchi/texting.ts` | MIND | the switchboard (section 4.1-4.2): talk to / bring in / go / back to DAEMONS / `@name:`, up to three in a group, each asked in turn; handed a thinker, calls none |
+ | `server/src/shared/texts.ts` | neither | the `texts` table, senders and chats as HMACs under the hub's own salt, the window (12 turns, 2,000 words), the trainer and blocked lists, who is in each chat |
+ | `server/src/api.ts` | wiring | the door, the facts for each daemon (`textFacts`), the one hot model (`textThink`: the Tiiny's quick thinker, 160 tokens), the settings |
+-| `server/test/texting.test.ts`, `texting_api.test.ts` | | 20 tests: who and by what name; away, party, boxed and guest selves; history apart by daemon and chat; groups, three at most, each told who answered first; a guest never DAEMONS; a blocked sender nothing; a daemon traded away dropped; no number kept; the door by its key only, never through the relay, carried to a stand-in Tiiny |
++| `server/test/texting_night.test.ts` | | the night handed the trainer's texts and a guest's count, never a guest's words |
++| `server/test/texting.test.ts`, `texting_api.test.ts` | | 23 tests: who and by what name; away, party, boxed and guest selves; history apart by daemon and chat; groups, three at most, each told who answered first; a guest never DAEMONS; a blocked sender nothing; a daemon traded away dropped; no number kept; the door by its key only, never through the relay, carried to a stand-in Tiiny |
+ 
+ **`selfFactsFor` was not needed**: an away daemon's self is the device carrying it (`carrying`) asked for its own
+ (`selfFacts`), or the trainer's own daemon when no device carries it; any other daemon gets the party self. An away
+diff --git a/server/src/api.ts b/server/src/api.ts
+index fd9dad8..0e8dd83 100644
+--- a/server/src/api.ts
++++ b/server/src/api.ts
+@@ -1320,6 +1320,7 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+   // YESTERDAY, folded into THE MONTH, and any moment worth keeping put on the shelf (self.yesterday, self.month,
+   // self.kept, read by selfFacts). Background work, on the quick thinker. With no mind, or one that
+   // failed, the day waits RETRY_MIN and is tried again; self.memoryFor names the day last made.
++  const texts = new Texts(store);   // TEXTING: the texts kept (shared/texts.ts) -- the door's, and the night's to read
+   let remembering = false, memoryFailedAt = 0;
+   const rememberDay = () => {
+     try {
+@@ -1332,9 +1333,13 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+       try { const bytes = hostOf(ecfg).save.read(); game = bytes ? gameNow(readProfile(bytes)) : null; } catch { /* no save */ }
+       // C-469: what the daemon has in mind (WORKING MEMORY), read again from the day, given to the night, then let go
+       const mind = workingMind(ecfg, store, ""), held = mind?.held() ?? [];
++      // TEXTING (docs/TEXTING.md 3.3): the day's texts with the daemon whose memory this is -- its trainer's read, a guest's counted
++      const whose = carriedDaemon(ecfg, store, "")?.personality;
++      const texted = whose === undefined ? [] : texts.day(whose, due.from, due.to), guestTexts = whose === undefined ? 0 : texts.guests(whose, due.from, due.to);
+       const material = dayMaterial(store, due.from, due.to, { nickname: f.nickname, feelings: f.feelings ? feelingsSaid(f.feelings) : null,
+         dream: dream?.text ?? null, paintings: painted, dayName: due.from.toLocaleDateString("en-CA", { weekday: "long" }),
+-        game: gameDay(readGame(store.getSetting("memory.game")), game), held: held.map((h) => h.words) });
++        game: gameDay(readGame(store.getSetting("memory.game")), game), held: held.map((h) => h.words),
++        texts: texted.map(({ said, answer }) => ({ said, answer })), guestTexts });
+       remembering = true;
+       // the quick thinker: two short summaries need no long reasoning, and a long write is what a restart kills (the first,
+       // thinking on, wrote 4468 tokens before the hub was deployed under it)
+@@ -1861,7 +1866,6 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+   // TEXTING (docs/TEXTING.md): a daemon you can text. The agent that carries the messages (Hermes, over iMessage) calls
+   // /text/<key>/message for every message in and sends back what it is told, word for word; /text/<key>/who answers
+   // who can be texted. The key is in the address, as Home Assistant's is, and the door never answers through the relay.
+-  const texts = new Texts(store);
+   const textKey = (renew = false) => {
+     let k = renew ? null : store.getSetting("text.key");
+     if (!k) { k = randomBytes(18).toString("base64url"); store.setSetting("text.key", k); }
+diff --git a/server/src/psyche/memory.ts b/server/src/psyche/memory.ts
+index 76c24d7..526eb3a 100644
+--- a/server/src/psyche/memory.ts
++++ b/server/src/psyche/memory.ts
+@@ -58,7 +58,24 @@ export function gameDay(was: GameNow | null, now: GameNow | null): string {
+ }
+ 
+ export type Extra = { nickname?: string; feelings?: string | null; dream?: string | null; paintings?: string[]; dayName?: string | null; game?: string;
+-  held?: string[] };   // C-469: what it had in mind (WORKING MEMORY), folded in tonight and then let go
++  held?: string[];   // C-469: what it had in mind (WORKING MEMORY), folded in tonight and then let go
++  texts?: { said: string; answer: string }[]; guestTexts?: number };   // TEXTING (docs/TEXTING.md 3.3): the day's texts
++
++// TEXTING: the day's texts as material -- how many, and a few of them, the first and the last kept whole as a day's
++// beginning and end are; a guest's counted, never quoted. The night writes what HAPPENED from it, never a transcript.
++export const TEXTS_QUOTED = 8;
++export function textsSaid(texts: { said: string; answer: string }[] = [], guests = 0): string {
++  const one = (s: string, most: number) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > most ? `${t.slice(0, most - 1)}…` : t; };
++  const pick = texts.length <= TEXTS_QUOTED ? texts
++    : [...texts.slice(0, TEXTS_QUOTED / 2), ...texts.slice(-TEXTS_QUOTED / 2)];
++  const lines = [
++    texts.length ? `Your trainer wrote to you by text ${texts.length === 1 ? "once" : `${texts.length} times`}` +
++      `${texts.length > pick.length ? "; the first and the last of it" : ""}: ` +
++      pick.map((t) => `they wrote "${one(t.said, 160)}" and you answered "${one(t.answer, 120)}"`).join("; ") + "." : "",
++    guests ? `Someone who is not your trainer wrote to you ${guests === 1 ? "once" : `${guests} times`}.` : "",
++  ];
++  return lines.filter(Boolean).join("\n");
++}
+ 
+ // What the day left behind, in words (the mind's material; never shown)
+ export function dayMaterial(store: Store, from: Date, to: Date, extra: Extra = {}): string {
+@@ -74,6 +91,7 @@ export function dayMaterial(store: Store, from: Date, to: Date, extra: Extra = {
+     goals.length ? `Goals finished: ${goals.map((g) => `"${g.title}"`).join(", ")}.` : "",
+     extra.paintings?.length ? `You painted: ${extra.paintings.map((p) => `"${p}"`).join(", ")}.` : "",
+     extra.feelings ? `By the end of it you felt ${extra.feelings}.` : "",
++    textsSaid(extra.texts, extra.guestTexts),
+     extra.held?.length ? `What you had in mind: ${extra.held.map((h) => h.replace(/\s+/g, " ").slice(0, 200)).join("; ")}.` : "",   // C-469
+     extra.dream ? `That night you dreamt: ${extra.dream.replace(/\s+/g, " ").slice(0, 500)}` : "",
+   ];
+diff --git a/server/src/shared/texts.ts b/server/src/shared/texts.ts
+index dc50e14..48d82c8 100644
+--- a/server/src/shared/texts.ts
++++ b/server/src/shared/texts.ts
+@@ -53,10 +53,16 @@ export class Texts {
+       .run(String(daemon >>> 0), this.hash(sender), this.hash(chat), at.toISOString(), said, answer, guest ? 1 : 0);
+   }
+ 
+-  /** a day of a daemon's texts with its trainer, for the night to remember (never a guest's, never sent anywhere) */
+-  day(daemon: number, since: Date): TextTurn[] {
+-    return this.store.db.prepare(`SELECT said, answer, at FROM texts WHERE daemon = ? AND guest = 0 AND at >= ? ORDER BY id`)
+-      .all(String(daemon >>> 0), since.toISOString()) as TextTurn[];
++  /** a day of a daemon's texts with its trainer, for the night to remember (never a guest's words); `to` the day's end */
++  day(daemon: number, since: Date, to = new Date(8.64e15)): TextTurn[] {
++    return this.store.db.prepare(`SELECT said, answer, at FROM texts WHERE daemon = ? AND guest = 0 AND at >= ? AND at < ? ORDER BY id`)
++      .all(String(daemon >>> 0), since.toISOString(), to.toISOString()) as TextTurn[];
++  }
++  /** how many texts guests sent a daemon in a day -- counted, never read: their words are not the night's */
++  guests(daemon: number, since: Date, to = new Date(8.64e15)): number {
++    const r = this.store.db.prepare(`SELECT COUNT(*) AS n FROM texts WHERE daemon = ? AND guest = 1 AND at >= ? AND at < ?`)
++      .get(String(daemon >>> 0), since.toISOString(), to.toISOString()) as { n: number };
++    return Number(r?.n ?? 0);
+   }
+ 
+   /** forget a daemon's texts -- all of them, or one sender's */
+diff --git a/server/test/texting.test.ts b/server/test/texting.test.ts
+index 3c8a2a0..5f60215 100644
+--- a/server/test/texting.test.ts
++++ b/server/test/texting.test.ts
+@@ -142,3 +142,39 @@ describe("the switchboard", () => {
+     expect(rows).not.toContain("555");
+   });
+ });
++
++describe("the night reads the day's texts (docs/TEXTING.md 3.3)", async () => {
++  const { dayMaterial, textsSaid, TEXTS_QUOTED } = await import("../src/psyche/memory.js");
++  const day = { from: new Date("2026-12-01T00:00:00"), to: new Date("2026-12-02T00:00:00") };
++  const at = (h: number, d = 1) => new Date(`2026-12-0${d}T${String(h).padStart(2, "0")}:00:00`);
++
++  it("reads the trainer's texts with that daemon from that day, and only counts a guest's", () => {
++    const s = store(), t = new Texts(s);
++    t.keep(1, ME, ME, "did you sleep?", "like a stone on the lake", false, at(9));
++    t.keep(1, ME, ME, "what's tomorrow?", "the 5K, slowly", false, at(23));
++    t.keep(1, ME, ME, "yesterday's", "not tonight's", false, at(9, 3));   // another day
++    t.keep(2, ME, ME, "hi ping", "hi", false, at(10));                   // another daemon
++    t.keep(1, GUEST, GUEST, "who are you?", "a daemon", true, at(11));   // a guest
++    expect(t.day(1, day.from, day.to).map((x) => x.said)).toEqual(["did you sleep?", "what's tomorrow?"]);
++    expect(t.guests(1, day.from, day.to)).toBe(1);
++    const m = dayMaterial(s, day.from, day.to, { texts: t.day(1, day.from, day.to), guestTexts: t.guests(1, day.from, day.to) });
++    expect(m).toContain(`Your trainer wrote to you by text 2 times: they wrote "did you sleep?" and you answered "like a stone on the lake"`);
++    expect(m).toContain("Someone who is not your trainer wrote to you once.");
++    expect(m).not.toContain("who are you");
++    expect(m).not.toContain("hi ping");
++  });
++  it("says nothing of texts on a day with none", () => {
++    expect(textsSaid([], 0)).toBe("");
++    expect(dayMaterial(store(), day.from, day.to, {})).not.toContain("text");
++  });
++  it("keeps a long day to its first and last texts, each clipped", () => {
++    const many = Array.from({ length: 20 }, (_, i) => ({ said: `message ${i} ${"x".repeat(300)}`, answer: `reply ${i}` }));
++    const said = textsSaid(many);
++    expect(said).toContain("20 times; the first and the last of it");
++    expect(said.match(/they wrote/g)).toHaveLength(TEXTS_QUOTED);
++    expect(said).toContain("message 0 ");
++    expect(said).toContain("reply 19");
++    expect(said).not.toContain("reply 10");
++    expect(said).toContain("…");
++  });
++});
+diff --git a/server/test/texting_night.test.ts b/server/test/texting_night.test.ts
+new file mode 100644
+index 0000000..f156a56
+--- /dev/null
++++ b/server/test/texting_night.test.ts
+@@ -0,0 +1,78 @@
++// TEXTING (docs/TEXTING.md 3.3): the hub's own night reads the day's texts. The server is made as the hub makes it, a
++// stand-in Tiiny answers, and the night's first run -- scheduled four minutes after the start -- is called at once.
++// On a synthetic save, never the user's own.
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { AddressInfo } from "node:net";
++import { createServer } from "node:http";
++import { mkdtempSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { makeServer } from "../src/api.js";
++import { DEFAULTS } from "../src/shared/config.js";
++import { Store } from "../src/shared/db.js";
++import { Texts } from "../src/shared/texts.js";
++import { memoryDue } from "../src/psyche/memory.js";
++import { buildSave } from "./build_save.js";
++
++const dir = mkdtempSync(join(tmpdir(), "texting-night-"));
++const savePath = join(dir, "copy.sav"), database = join(dir, "c.db");
++writeFileSync(savePath, buildSave({ player: "ROVER", trainerId: 7,
++  slots: [{ counter: 1, party: [{ personality: 99, otId: 7, species: 1, nickname: "PIP", level: 5, away: true }] }, { counter: 0, party: [] }] }));
++
++// the stand-in Tiiny: a list of models when asked, YESTERDAY when the night asks, a word otherwise; keeps every chat
++const asked: any[] = [];
++const tiiny = createServer((req, res) => {
++  let b = "";
++  req.on("data", (c) => (b += c)).on("end", () => {
++    const j = b ? JSON.parse(b) : null;
++    if (j) asked.push(j);
++    const night = j?.messages?.[0]?.content?.includes("YESTERDAY");
++    res.writeHead(200, { "content-type": "application/json" });
++    res.end(JSON.stringify(req.url?.endsWith("/models") ? { data: [{ id: "fake" }] }
++      : { choices: [{ message: { role: "assistant", content: night ? "YESTERDAY: You told your trainer you slept like a stone." : "OK" } }] }));
++  });
++});
++
++// the night is scheduled four minutes after the start; caught here, to be run at once
++const FOUR = 4 * 60_000, later: (() => void)[] = [];
++const realTimeout = globalThis.setTimeout;
++let server: ReturnType<typeof makeServer>;
++let base = "";
++
++beforeAll(async () => {
++  await new Promise<void>((r) => tiiny.listen(0, "127.0.0.1", () => r()));
++  const s = new Store(database), t = new Texts(s), due = memoryDue(null, new Date())!;
++  s.setSetting("tiiny.url", `http://127.0.0.1:${(tiiny.address() as AddressInfo).port}/v1`);
++  s.setSetting("tiiny.model", "fake");
++  s.setSetting("tiiny.quick", "fake");
++  t.trust("+1 555 0100");
++  const inDay = new Date(due.from.getTime() + 3600_000);
++  t.keep(99, "+1 555 0100", "+1 555 0100", "did you sleep?", "like a stone on the lake", false, inDay);
++  t.keep(99, "friend@example.com", "friend@example.com", "a guest's secret", "hello", true, inDay);
++  globalThis.setTimeout = ((fn: () => void, ms?: number, ...a: unknown[]) => {
++    if (ms === FOUR) later.push(fn);
++    return realTimeout(fn, ms, ...a);
++  }) as typeof setTimeout;
++  try { server = makeServer({ ...DEFAULTS, database, savePath, edition: "CONTEXT" as const }); }
++  finally { globalThis.setTimeout = realTimeout; }
++  await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
++  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
++  await fetch(`${base}/api/talk/check`, { method: "POST" });   // the Tiiny seen answering
++});
++afterAll(() => { server.close(); tiiny.close(); });
++
++describe("the night reads the day's texts", () => {
++  it("hands the night the trainer's texts with its daemon, and a guest's only as a count", async () => {
++    expect(later.length).toBeGreaterThan(0);
++    for (const f of later) try { f(); } catch { /* another four-minute job */ }
++    const deadline = Date.now() + 10_000;
++    let night: any;
++    while (!(night = asked.find((j) => j.messages?.[0]?.content?.includes("YESTERDAY"))) && Date.now() < deadline)
++      await new Promise((r) => realTimeout(r, 50));
++    expect(night).toBeTruthy();
++    const material = night.messages.at(-1).content as string;
++    expect(material).toContain(`Your trainer wrote to you by text once: they wrote "did you sleep?" and you answered "like a stone on the lake"`);
++    expect(material).toContain("Someone who is not your trainer wrote to you once.");
++    expect(material).not.toContain("a guest's secret");
 +  });
 +});
 -- 
