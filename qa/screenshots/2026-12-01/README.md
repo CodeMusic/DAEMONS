@@ -170,3 +170,6 @@ C-486 on a scratch companion (a seeded test dream, known 0.5, REASON): the journ
 C-486 on a scratch companion (a seeded test dream, known 0.5, REASON): the journal's lens named TECHNE, the half past what the song knows in REASON's red; the dream book's same half fading 0.8 to 0.4, its unclear sign scrambled. DRAFT
 
 ![1Dec2026 - C486 - a dream as clear as its song - 9](1Dec2026%20-%20C486%20-%20a%20dream%20as%20clear%20as%20its%20song%20-%209.png)
+### 1Dec2026 - C711 - DAEMONS Server GAME SAVES - 10
+DAEMONS Server 0.1.1's dashboard on a scratch hub with synthetic saves: GAME SAVES with three kept and a GO BACK (DRAFT)
+![1Dec2026 - C711 - DAEMONS Server GAME SAVES - 10](1Dec2026%20-%20C711%20-%20DAEMONS%20Server%20GAME%20SAVES%20-%2010.png)
