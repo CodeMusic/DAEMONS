@@ -54,21 +54,21 @@ rule that a name the party does not hold is refused.
 
 ## 2. Who can be texted
 
-**The party, as the save copy has it** -- the six daemons with you in the game. Not the PC's boxes: the user's words
-were "who is in my party", and a box is where a daemon is *not* with you. *(Open: should the boxes be reachable too,
-with a line that says the daemon is boxed? Section 7.)*
+**The party and the PC's boxes, as the save copy has them** (the user, 2026-12-01: "party and boxes"). Any daemon
+you hold in the game can be texted; one you traded or released cannot.
 
-Within the party, two kinds, and the difference is honest rather than hidden:
+Three kinds, and the difference is honest rather than hidden:
 
 | | the self it is given | why |
 |---|---|---|
 | **away** (carried by the companion: `d.away`, `readAway`) | the **full** self: bond and its week, care, feelings, the dream, yesterday, the month, what it keeps | it has lived the companion's days with you |
 | **in the party, not away** | a **party** self: name, kind, level, its INDEX entry and `said`, friendship from the save, the day and season, and one line -- *it is in the game with you, not carried; it has no days of the companion's to tell* | it has no feelings or dreams of the companion's; inventing them would be the thing the self never does |
+| **in a box** | the **party** self, with the line changed -- *it is resting in a box in the game, not travelling with you* | the same; and where it is, said plainly, because "who is in my party" must not list it |
 
 **A daemon renamed in the game is reached by its nickname**, as the Ollama door already makes model names
 (`modelOf`: lower case, letters and digits). Two of one name: `rovercub`, `rovercub-2`, as `agentDaemons` does.
 
-**When the save changes** (a daemon traded, released, put in a box) the next text to it is refused; its history is
+**When the save changes** (a daemon traded or released) the next text to it is refused; its history is
 kept (section 3.3), so it is still there if it comes back.
 
 ## 3. #3: the hub's door for a text (`POST /api/text`)
@@ -83,15 +83,16 @@ POST /api/text            (the key in the address, as the Ollama door: /text/<ke
   "chat":    "<the chat's id, hashed>",       // a group chat is its own history
   "at":      "2026-11-29T21:14:00-05:00" }
 
-200 { "persona": "rovercub", "answer": "…", "provider": "tiiny:tiiny-35b", "kind": "away" | "party" }
-404 { "refused": "not-in-party", "answer": "<a short in-world line, DRAFT>", "party": ["ping", "rovercub", …] }
+200 { "persona": "rovercub", "answer": "…", "provider": "tiiny:tiiny-35b", "kind": "away" | "party" | "boxed" }
+404 { "refused": "not-held", "answer": "<a short in-world line, DRAFT>", "party": ["ping", "rovercub", …] }
 403 { "refused": "stranger" }                 // a sender not on the hub's list (3.5)
 ```
 
-`GET /api/text/who` answers the party as the texting door sees it: each daemon's texted name, species, level, and
-`away` or `party` -- what DAEMONS, the default persona, reads to answer "who is in my party" (3.4).
+`GET /api/text/who` answers who can be texted: each daemon's texted name, species, level, and `away`, `party` or
+`boxed` (with its box) -- what DAEMONS, the default persona, reads to answer "who is in my party" (the party and the
+away) and "who else could I text" (the boxes, 3.4).
 
-**The refusal answers in the world, not with an error**: texting a name no daemon in the party has gets one short line
+**The refusal answers in the world, not with an error**: texting a name no daemon you hold has gets one short line
 -- *"No daemon by that name is with you."* (DRAFT) -- and the party's names, so the person can try again.
 
 ### 3.2 The self for a daemon named
@@ -137,10 +138,14 @@ It answers *about* daemons; it never answers *as* one. "Ask RoverCub what it dre
 
 ### 3.5 Who may text it, and what leaves the house
 
-- **A list of senders on the hub** (`text.senders`, hashed, set in THE ENGINE ROOM). A sender on it gets the full
-  self. **Anyone else** gets `403 stranger` and the switchboard sends nothing back, so an unknown number learns
-  nothing -- not even that a daemon lives here. *(Later, a guest could get the **short** self, without the trainer's
-  name or its memory, as a meeting with another home's daemon does: MIND.md, "What leaves your house".)*
+- **A list of senders on the hub** (`text.senders`, hashed, set in THE ENGINE ROOM). A sender on it gets the self
+  section 2 gives.
+- **A guest -- anyone else -- gets the short self** (the user, 2026-12-01): name, kind, the start of its INDEX entry,
+  its strongest feeling; **never the trainer's name, never its memory, never a dream, never the party list**, exactly as
+  a meeting with another home's daemon (MIND.md, "What leaves your house"). A guest's history is kept like anyone's,
+  apart from the trainer's. `"guest": true` in the answer, so the switchboard can say so if it likes.
+- **A guest reaches daemons only**, never DAEMONS' tools: "who is in my party" from a guest is answered with a polite
+  nothing (DRAFT). **A number THE ENGINE ROOM marks blocked** gets `403` and no reply at all.
 - **The door answers the home network and the tailnet only, never the relay** (`RELAY_HEADER` refused, as THE ENGINE
   ROOM is).
 - **The model is the Tiiny's, through LiteLLM** (`tiinyIn`, the foreground thinker by `pickQuick`). If it is away,
@@ -157,7 +162,7 @@ It answers *about* daemons; it never answers *as* one. "Ask RoverCub what it dre
 | `server/src/damagotchi/self.ts` | MIND | `selfFactsFor` beside `selfFacts` |
 | `server/src/shared/texts.ts` | neither | the `texts` table, hashing, the window (3.3) |
 | `server/src/api.ts` | wiring | `/api/text`, `/api/text/who`, `/api/text/forget`, the key, the relay refused |
-| `server/test/text.test.ts` | | refused off the party; the history never crosses personas; a stranger gets nothing; away vs party self |
+| `server/test/text.test.ts` | | refused when not held; the history never crosses personas or chats; a guest gets the short self and no party; away, party and boxed selves |
 
 `LAYOUT.md` names `textself.ts` MIND and `texts.ts` in `src/shared/` in the same commit.
 
@@ -179,6 +184,14 @@ Then: DAEMONS → Hermes's own agent, as now. A daemon → `POST /api/text`, and
   comes from RoverCub; the switch itself is acknowledged in one line by DAEMONS (*"RoverCub is here."* DRAFT).
 - *"back to DAEMONS"*, *"@daemons"* → the default again.
 - **A message starting `@name:`** goes to that daemon once, without switching.
+- **Group chats hold several daemons at once** (the user, 2026-12-01). *"bring in RoverCub and PING"* puts both in the
+  chat; each answers when **named** in a message (or `@name`), and a message naming none goes to the one who spoke
+  last. *"RoverCub, go"* lets one leave. **At most three in one chat** (DRAFT), so a reply never becomes a crowd.
+  - Each daemon's history in a group is **its own turns plus what was said to it**, never the other daemons' lines in
+    full: it is told *"PING also answered"* (one line, not the words), so no daemon's self leaks into another's.
+  - When two are named at once, each is asked with the same message, one after the other on the one hot model (never
+    in parallel: the Tiiny holds one thinker), the second told the first answered.
+  - Hermes v0.23 routes group chats itself; the switchboard decides *which daemons* answer, Hermes only carries them.
 - Kept per (sender, chat) in the switchboard's own small file, or in the hub (`/api/text/switch`) so it survives a
   restart of Hermes. *Recommend the hub*: one place for state.
 
@@ -254,9 +267,8 @@ there.
 **Order**: 1 (an hour, and it may fix most of what was wrong), then 2 and 3 together, then 4 once 2 and Hermes's
 plugin API are known. 5 can go any time and is not texting's to block on.
 
-## 7. Open, for the user
+## 7. Decided (the user, 2026-12-01)
 
-- **The boxes**: reachable too, with a line saying the daemon is boxed -- or the party only? *(The draft says party.)*
-- **Guests**: a friend texting the bot -- refused (the draft), or met with the short self as another home's daemon is?
-- **Group chats**: several daemons in one chat, each answering when named (Hermes v0.23 routes group chats), or one
-  daemon per chat?
+- **Party and boxes** can both be texted (section 2).
+- **Guests get the short self**, never the trainer's name, memory or party (3.5).
+- **Several daemons in one group chat**, each answering when named (4.2).
