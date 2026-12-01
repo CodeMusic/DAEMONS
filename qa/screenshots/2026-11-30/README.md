@@ -325,3 +325,9 @@ C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless 
 THE MEALS on the site with a scratch companion: after A STEAK chosen from tonight's three, HEALTH and ENERGY up beside FED and WATERED, the steak's price owed ('ENERGY -1 at 2:04 AM'), and CHOOSE A MEAL / A DRINK under the keys (a hold on the phone).
 
 ![30Nov2026 - C636 - HEALTH ENERGY MANA after a steak - 53](30Nov2026%20-%20C636%20-%20HEALTH%20ENERGY%20MANA%20after%20a%20steak%20-%2053.jpg)
+
+### 30Nov2026 - C693 - TODAY tells a failed proof - 57
+
+C-693 on a scratch hub and a scratch vault: with one bit of the sealed file changed at the vault, the hub's proof did not open everything and TODAY says so at its top, with PROVE AGAIN on the hub's site at home; the file whole again, PROVE AGAIN and the notice goes by itself. DRAFT
+
+![30Nov2026 - C693 - TODAY tells a failed proof - 57](30Nov2026%20-%20C693%20-%20TODAY%20tells%20a%20failed%20proof%20-%2057.png)
