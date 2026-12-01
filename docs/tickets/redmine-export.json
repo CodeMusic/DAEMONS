@@ -165986,7 +165986,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-01T01:43:08Z",
      "created_on": "2026-12-01T01:16:17Z",
      "custom_fields": [
       {
@@ -166012,12 +166012,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@3245a0df\nDAEMONS@b29c36a6"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "claude/book-voices-96db09"
+       "value": ""
       },
       {
        "id": 7,
@@ -166096,6 +166096,37 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-01T01:43:08Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@3245a0df\nDAEMONS@b29c36a6",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "claude/book-voices-96db09",
+         "property": "cf"
+        }
+       ],
+       "id": 676,
+       "notes": "Closed by lane-ops: DAEMONS@3245a0df, DAEMONS@b29c36a6.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T01:43:08Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -166108,9 +166139,9 @@
      },
      "start_date": "2026-12-01",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-672 The nightly ticket mirror survives a sleeping laptop",
      "total_estimated_hours": null,
@@ -166118,7 +166149,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:16:25Z",
+     "updated_on": "2026-12-01T01:43:08Z",
      "watchers": []
     }
    ],
