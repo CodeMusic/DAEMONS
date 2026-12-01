@@ -122,3 +122,33 @@ Tab5, off the device: EUDAIMONIA's board, read through the hub (the house does n
 Tab5, off the device: the LIBRARY's MANUALS, HISTORY AND STUDY and DESIGNS shelves, each book asked for as it opens (DRAFT)
 
 ![1Dec2026 - C137 - the LIBRARYs MANUALS on the Tab5 - 21](1Dec2026%20-%20C137%20-%20the%20LIBRARYs%20MANUALS%20on%20the%20Tab5%20-%2021.png)
+
+### 1Dec2026 - T657 - THREE ISLAND in pictures - 22
+
+T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-builder, LOSTELLE in the wood, an islander answered by a biker in words, the spoon-bender, and the 74-glyph sheet
+
+![1Dec2026 - T657 - THREE ISLAND in pictures - 22](1Dec2026%20-%20T657%20-%20THREE%20ISLAND%20in%20pictures%20-%2022.png)
+
+### 1Dec2026 - T657 - THREE ISLAND in pictures - 23
+
+T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-builder, LOSTELLE in the wood, an islander answered by a biker in words, the spoon-bender, and the 74-glyph sheet
+
+![1Dec2026 - T657 - THREE ISLAND in pictures - 23](1Dec2026%20-%20T657%20-%20THREE%20ISLAND%20in%20pictures%20-%2023.png)
+
+### 1Dec2026 - T657 - THREE ISLAND in pictures - 24
+
+T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-builder, LOSTELLE in the wood, an islander answered by a biker in words, the spoon-bender, and the 74-glyph sheet
+
+![1Dec2026 - T657 - THREE ISLAND in pictures - 24](1Dec2026%20-%20T657%20-%20THREE%20ISLAND%20in%20pictures%20-%2024.png)
+
+### 1Dec2026 - T657 - THREE ISLAND in pictures - 25
+
+T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-builder, LOSTELLE in the wood, an islander answered by a biker in words, the spoon-bender, and the 74-glyph sheet
+
+![1Dec2026 - T657 - THREE ISLAND in pictures - 25](1Dec2026%20-%20T657%20-%20THREE%20ISLAND%20in%20pictures%20-%2025.png)
+
+### 1Dec2026 - T657 - THREE ISLAND in pictures - 26
+
+T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-builder, LOSTELLE in the wood, an islander answered by a biker in words, the spoon-bender, and the 74-glyph sheet
+
+![1Dec2026 - T657 - THREE ISLAND in pictures - 26](1Dec2026%20-%20T657%20-%20THREE%20ISLAND%20in%20pictures%20-%2026.png)
