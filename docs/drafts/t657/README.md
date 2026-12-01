@@ -35,6 +35,8 @@ Every drafted line was checked against the 208px limit (14px a glyph, 6px a gap,
 
 ## The vocabulary: 74 ids
 
+*Now 76: MUSHROOM (batch 2) and SPOON (batch 3) were appended, in that order, after these 74.*
+
 That is 72 new glyphs, because QUESTION and EXCLAIM are the font's own `?` and `!`. It is 71 concepts if the four
 arrows count as one glyph drawn four ways. Each glyph is a single-ink pictogram of about 14x16, with no letters and
 no digits. A number is shown by repeating a glyph (three ISLAND are islands one to three). The faces (SMILE, FROWN,
@@ -295,3 +297,147 @@ tutor's labels, which are `Text_*` in `TwoIsland_CapeBrink_House/text.inc`.
    to it.
 3. **The magpie's two lines** (above). These are the words the user chose most carefully: found, not took; and the
    keeping that is never judged.
+
+## Batch 3: THREE ISLAND -- DRAFT, built 2026-12-01
+
+### Decided by the user, 2026-12-01 (every recommendation)
+
+1. **Visitors**: the bikers and PAXTON (the GAMUT RIDER FEDERATION) keep their words, 21 lines. The invasion plays
+   as two tongues meeting: the bikers talk, the islanders answer in pictures.
+2. **The three full-bag lines stay words**: `ThreeIsland_Text_OhYourBagIsFull`,
+   `ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull` and `ThreeIsland_BerryForest_Text_BerryPouchIsFull`.
+3. **LONGCROSS is drawn**: `SEA LINK` with the westward arrow, as drafted (not `NAME:LONGCROSS`).
+4. **SPOON**, the 74th glyph (id 73, `{E_SPOON}`), is appended at the end of the vocabulary (`speech.json` and
+   `tools/genemojifont.py`; ids are positional, never reordered): a spoon, bowl up, handle straight down, unbent. Its
+   advance is 10px. The spoon-bender's line uses it, its `emoji_with_spoon` draft now its `emoji`:
+   `MOUTH MOUTH MOUTH … / EXCLAIM EXCLAIM | … NO EXCLAIM / ME MIND _ SPOON BREAK NO | SPOON NO QUESTION … / EYE PERSON QUESTION`.
+   The hand version is kept as `emoji_before_spoon`.
+5. Every other THREE ISLAND person's line is pictures as drafted (64 lines). Names stay letters.
+
+Built: THREE ISLAND **64 lines in pictures** across 13 files (the town 10, the port 3, the houses 8, the mart 3, the
+Center 3, the tunnel 3, LONGCROSS 23 plus its seven rematch intros in `data/text/trainers.inc`, the wood 4);
+**21 visitors' lines and 3 keep_words lines in words**. The widest built line is 123px. `speech3.json` carries the
+decisions (`decided`, and on each line it touches). The text below is the draft as it went to the user.
+
+Bible 9.40. Every draft here is DRAFT. The engine was read, not changed.
+`speech3.json` uses speech2.json's field shapes: `three_island`, a list of {map, label, speaker, words exactly as in
+the `.inc`, emoji, and `visitor` / `keep_words` / `notes` where they apply, plus `widest_px`}, then `proposed_glyphs` and
+`conventions_new`. `drafts3.py` rebuilds the json. It reads each line's words from eng-t657 by label, and measures every
+line by importing dm-t657's `tools/port_t657.py`, with THREE ISLAND's twelve `text.inc` files added to its `FILES`.
+The drafts use only the 75 existing ids. SPOON appears only in the alternative `emoji_with_spoon`, where it is measured
+as a 14px glyph.
+
+**226 lines measured. The widest is 123px (LOSTELLE at home, with `{PLAYER}` counted as seven W). None is over
+208px, and no page has more than three lines.**
+
+### Counts
+
+There are **88 people's strings**, which matches batch 1's estimate of 88.
+
+| map | strings | in pictures | visitors (words) | keep_words |
+|---|---|---|---|---|
+| THREE ISLAND (town) | 30 | 10 | 19 | 1 |
+| THREE ISLAND PORT | 5 | 3 | 2 | -- |
+| houses 1-5 | 8 | 8 | -- | -- |
+| mart, Center 1F | 6 | 6 | -- | -- |
+| DUNSPARCE TUNNEL (the prospector) | 4 | 3 | -- | 1 |
+| LONGCROSS (BOND BRIDGE): 7 trainers | 30 | 30 | -- | -- |
+| DENSE WOOD (BERRY FOREST): LOSTELLE | 5 | 4 | -- | 1 |
+| **all** | **88** | **64** | **21** | **3** |
+
+- 67 lines have an emoji draft: the 64 in pictures, plus the three keep_words lines, which carry their pictures as the
+  alternative. The 21 visitors' lines have no draft.
+- **Trainers.**
+  - LONGCROSS has seven trainer objects: NIKKI, VIOLET, AMIRA, ALEXIS, TISHA and the twins JOY and MEG. Their intro,
+    defeat and post-battle lines are in `ThreeIsland_BondBridge/text.inc`. Their seven rematch intros are in
+    `data/text/trainers.inc`. Their scripts are in `data/scripts/trainers.inc`.
+  - The four biker trainers (three goons and PAXTON) fight from the town's cutscene. Their lines are all in
+    `ThreeIsland/text.inc`.
+  - DENSE WOOD and the other maps have no trainers.
+- **These stay in words.**
+  - Signs: the island sign, the two at LONGCROSS, and the two in the wood.
+  - Narration: "Rare rocks and gems are displayed."
+  - Receipts: the SNAPSHOT, the berry and the NUGGET.
+  - Lines shared with the mainland: the nurse, the mart clerk, the cable club on 2F, and the ferry sailor in the HARBOR.
+  - DUALCORE's cry, "Gigiih!". It is a daemon's cry, not a person's speech.
+  - The grove's fir carving, which is batch 1's `grove_carvings.md` rule.
+
+### THREE ISLAND's own story, as this fork has it
+
+1. **The invasion.** The GAMUT RIDER FEDERATION (the COURIER) ride over from the mainland to "take" the island.
+   - Two islanders stand up to them. The player fights three goons and then PAXTON, and the bikers leave.
+   - The pictures keep what changed: the bikes are PEOPLE MACHINE, and they go, ARROW_RIGHT.
+   - They also keep where they came from: across the sea, MANY HOME.
+2. **The lost child.** The pointers are drawn with the real directions.
+   - The second islander's line ends `NAME:LOSTELLE _ TIME_PAST / WALK ARROW_LEFT _ SEA LINK`. LONGCROSS is a bridge,
+     and it leaves the town to the west.
+   - LOSTELLE's friend says `NAME:LOSTELLE _ TREE TREE TREE / ARROW_RIGHT QUESTION`, then `TREE FOOD _ HAND HAND /
+     FOOD ARROW_RIGHT FAMILY`. She is picking berries for her daddy's lunch.
+   - VIOLET on the bridge says `YOU WALK ARROW_LEFT … / TREE TREE TREE _ YES`.
+   - The signs at the bridge and in the wood name both places in words, so the pictures and the words meet.
+3. **What changed, said by the port woman**: `PEOPLE MACHINE _ ARROW_RIGHT / NAME:LOSTELLE _ HOME GOOD`.
+
+New conventions: a bridge is `SEA LINK` and the DENSE WOOD is `TREE TREE TREE`. BERRIES are `TREE FOOD` and the bikers
+are `PEOPLE MACHINE`. The police are `PEOPLE STRONG` and ghosts are `PEOPLE EYE NO`, people you cannot see. Imagining is
+`MIND EYE` and healing is `DAEMON HEART`.
+
+### For the user
+
+1. **The bikers and PAXTON are visitors** (21 lines, marked `visitor: "proposed"`, with no emoji drafted).
+   - *Recommended: words.* They are the GAMUT RIDER FEDERATION, said in their own words, and they came over to take
+     the island.
+   - The invasion then plays out as two tongues meeting. The bikers talk and the islanders answer in pictures.
+   - BIKER 2's "Aren't you from GAMUT? You should be on our side!" only lands if the player speaks as the bikers do.
+   - The batch 1 and batch 2 decisions on HOLT, the ROCKETs and TWO ISLAND's biker already point this way.
+2. **The three full-bag lines** are marked `keep_words`. *Recommended: words* for all three, following the user's
+   TWO ISLAND decision. Each has its pictures drafted as the alternative.
+   - `ThreeIsland_Text_OhYourBagIsFull`: the SNAPSHOT is held until the player has room.
+   - `ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull`: the NUGGET comes "later".
+   - `ThreeIsland_BerryForest_Text_BerryPouchIsFull`: this one is harsher. The berry is **not** held, and the script
+     goes on without it.
+3. **LONGCROSS: draw it, or keep the name?**
+   - *Recommended: draw it*, as `SEA LINK` with a westward arrow. Places have been drawn throughout (GAMUT, THREE
+     ISLAND, VERDIGRIS), and the bridge's own sign names it in words.
+   - Alternative: `WALK ARROW_LEFT _ NAME:LONGCROSS`, which measures 86px.
+4. **The proposed SPOON glyph** (below). *Recommended: add it.*
+5. **Smaller choices**, each in its line's `notes`:
+   - DUALCORE stays a name (a species, as `{STR_VAR_1}` does).
+   - AMIRA's float ring is dropped.
+   - "Lying" becomes Papa's mouth saying no, no, no.
+   - The "nuggets of wisdom" pun becomes MIND GEM.
+   - The twins' "one DAEMON isn't enough" is carried in pictures (`DAEMON DAEMON _ YES / DAEMON _ NO`), as ONE ISLAND's
+     MIK and KIA were.
+
+### Proposed glyph
+
+- **SPOON**: a spoon, bowl up, handle straight down. It is drawn unbent, because the bend is the question.
+  - It is for the spoon-bender in House 2, T-503's rewrite: "Maybe it was never the spoon. Maybe it was who was
+    watching."
+  - The same spoon appears in MATTE's BRAZEN lines and in THE SUBTLE LAYER's "Do not try to bend the spoon", and both
+    of those are in words. SPOON lets the pictures meet them.
+  - Drafted both ways:
+    - Without SPOON (`emoji`): `… NO EXCLAIM / ME MIND _ HAND BREAK NO | HAND NO QUESTION … / EYE PERSON QUESTION`.
+      It reads, but it loses the tie.
+    - With SPOON (`emoji_with_spoon`): `ME MIND _ SPOON BREAK NO | SPOON NO QUESTION … / EYE PERSON QUESTION`.
+  - Only one line uses it.
+
+### See these three first
+
+1. **The bridge-builder** (House 3, T-310's CASE 1). The third page is the same line three times, so the player counts
+   the checking instead of being told about it.
+   `TIME_PAST _ ME HAND _ SEA LINK / ME HAND BOOK _ MANY MANY / ME MIND EYE _ SEA LINK BREAK |
+   ME HOME ARROW_DOWN / ARROW_UP BIG NO _ BREAK NO | TIME_NOW _ ME HAND KEY / ME HAND KEY / ME HAND KEY |
+   HOME _ KEY NO QUESTION / MANY MANY MANY _ WALK ARROW_DOWN …`
+2. **LOSTELLE lost in the wood**. She speaks of herself by name, so her name stays in the third page.
+   `LOSTELLE: TEAR … MOUTH … EXCLAIM / HAND EXCLAIM | TIME_PAST _ DAEMON ARROW_DOWN / FROWN FROWN |
+   DAEMON _ AGAIN AGAIN / NAME:LOSTELLE _ TEAR | ME WALK NO _ TEAR / HOME ARROW_RIGHT _ HEART …`
+3. **The islander facing the bikers**, who answer him in words.
+   `FROWN … YOU … / PEOPLE MANY _ STRONG / PERSON _ STRONG NO …`. Tough in a pack is drawn as the comparison itself.
+
+### Engine note
+
+For `port_t657.py` to write this batch:
+- add a `("three_island", "THREE ISLAND", SPEECH3)` section;
+- add the twelve THREE ISLAND `text.inc` files to `FILES` (`data/text/trainers.inc` is already there).
+
+`emoji_with_spoon` needs SPOON in the vocabulary and the charmap (`genemojifont.py`) before it can replace `emoji`.

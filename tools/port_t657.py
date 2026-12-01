@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """T-657: the islands' people speak in pictures (bible 9.40) -- DRAFT. Batch 1 ONE ISLAND; batch 2 (2026-12-01) the
-GARDEN OF ECHOES and TWO ISLAND.
+GARDEN OF ECHOES and TWO ISLAND; batch 3 (2026-12-01) THREE ISLAND.
 
     python3 tools/port_t657.py --engine ENGINE            # report: every line built and measured, nothing written
     python3 tools/port_t657.py --engine ENGINE --write    # rewrite each people's line in its .inc
-    python3 tools/port_t657.py --section garden ...       # one section only (one_island, garden, two_island)
+    python3 tools/port_t657.py --section garden ...       # one section only (one_island, garden, two_island, three_island)
 
 SECTIONS. `speech.json` holds the vocabulary and batch 1's `one_island`; `speech2.json` beside it holds batch 2's
-`garden` and `two_island`, in the same shapes. Every section is read and reported on its own line, so batch 1's
+`garden` and `two_island`, and `speech3.json` batch 3's `three_island`, in the same shapes. Every section is read and reported on its own line, so batch 1's
 "already" count stays as it was. A visitor is any line whose `visitor` is set (HOLT; batch 2's shopkeeper, biker and
-game corner info man, kept in words by the user, 2026-12-01).
+game corner info man, kept in words by the user, 2026-12-01; batch 3's bikers and PAXTON, the same day).
 
 WHAT IT DOES. `speech.json`'s `one_island` list holds each line's label, its words exactly as in the .inc and its
 draft in glyph ids. For every line with a draft that is not a mainland visitor's (HOLT keeps his words) and not
@@ -37,7 +37,9 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEECH = os.environ.get("T657_SPEECH") or os.path.join(os.path.dirname(HERE), "docs", "drafts", "t657", "speech.json")
 SPEECH2 = os.environ.get("T657_SPEECH2") or os.path.join(os.path.dirname(SPEECH), "speech2.json")
-SECTIONS = [("one_island", "ONE ISLAND", SPEECH), ("garden", "GARDEN", SPEECH2), ("two_island", "TWO ISLAND", SPEECH2)]
+SPEECH3 = os.environ.get("T657_SPEECH3") or os.path.join(os.path.dirname(SPEECH), "speech3.json")
+SECTIONS = [("one_island", "ONE ISLAND", SPEECH), ("garden", "GARDEN", SPEECH2), ("two_island", "TWO ISLAND", SPEECH2),
+            ("three_island", "THREE ISLAND", SPEECH3)]
 ONLY = sys.argv[sys.argv.index("--section") + 1] if "--section" in sys.argv else None
 WRITE = "--write" in sys.argv
 ENGINE = os.environ.get("T657_ENGINE")
@@ -51,6 +53,7 @@ DOLDRUM = "OneIsland_PokemonCenter_1F_Text_SomethingElseAnswered"    # keep_word
 FONT_CHARS = {"QUESTION": "?", "EXCLAIM": "!"}
 BOX = 208
 DRAFT_NOTE = "@ T-657, DRAFT: in pictures (bible 9.40; DAEMONS tools/port_t657.py from speech.json)"
+DRAFT_NOTES = {SPEECH3: DRAFT_NOTE.replace("from speech.json", "from speech3.json")}     # batch 3 names its file
 FILES = ["data/maps/OneIsland/text.inc", "data/maps/OneIsland_House1/text.inc", "data/maps/OneIsland_House2/text.inc",
          "data/maps/OneIsland_KindleRoad/text.inc", "data/maps/OneIsland_KindleRoad_EmberSpa/text.inc",
          "data/maps/OneIsland_PokemonCenter_1F/text.inc", "data/maps/OneIsland_TreasureBeach/text.inc",
@@ -59,7 +62,12 @@ FILES = ["data/maps/OneIsland/text.inc", "data/maps/OneIsland_House1/text.inc", 
          "data/scripts/garden_of_echoes.inc",
          "data/maps/TwoIsland/text.inc", "data/maps/TwoIsland_PokemonCenter_1F/text.inc",
          "data/maps/TwoIsland_House/text.inc", "data/maps/TwoIsland_CapeBrink_House/text.inc",
-         "data/maps/TwoIsland_JoyfulGameCorner/text.inc"]
+         "data/maps/TwoIsland_JoyfulGameCorner/text.inc"] + [
+         # batch 3 (2026-12-01): THREE ISLAND's people (its trainers' rematch intros are in data/text/trainers.inc)
+         "data/maps/%s/text.inc" % m for m in
+         ["ThreeIsland", "ThreeIsland_Port", "ThreeIsland_House1", "ThreeIsland_House2", "ThreeIsland_House3",
+          "ThreeIsland_House4", "ThreeIsland_House5", "ThreeIsland_Mart", "ThreeIsland_PokemonCenter_1F",
+          "ThreeIsland_DunsparceTunnel", "ThreeIsland_BondBridge", "ThreeIsland_BerryForest"]]
 NAMES = {"PLAYER": 7, "STR_VAR_1": 10, "STR_VAR_2": 12}       # a name the game fills in, measured as so many W
 
 _ESCAPED = {"'\\''": "'", '"\\""': '"', "'\\\\'": "\\"}
@@ -209,7 +217,7 @@ def survey(entries):
 
 def main():
     print("port_t657 (T-657) against %s" % ENGINE)
-    todo, over, later = [], [], []
+    todo, over, later, note_for = [], [], [], {}
     for key, title, path in SECTIONS:
         if ONLY and key != ONLY:
             continue
@@ -220,6 +228,8 @@ def main():
         print("  %s: %d people's lines to pictures, %d already, %d visitors' kept in words, %d kept by keep_words"
               % (title, len(t), len(done), len(visitors), len(kept)))
         todo += t
+        for e, _, _, _ in t:
+            note_for[e["label"]] = DRAFT_NOTES.get(path, DRAFT_NOTE)
         over += o
         later += l
     if ONLY and ONLY not in [k for k, _, _ in SECTIONS]:
@@ -245,7 +255,8 @@ def main():
         for e, built in items:
             m = re.search(r"^" + re.escape(e["label"]) + r"::\n((?:[ \t]*\.string \"[^\"\n]*\"\n)+)", s, re.M)
             indent = re.match(r"([ \t]*)", m.group(1)).group(1)
-            note = "" if s[:m.start()].endswith(DRAFT_NOTE + "\n") else DRAFT_NOTE + "\n"
+            dn = note_for[e["label"]]
+            note = "" if s[:m.start()].endswith(dn + "\n") else dn + "\n"
             s = s[:m.start()] + note + e["label"] + "::\n" + as_strings(built, indent) + s[m.end():]
         open(p + ".tmp", "w", encoding="utf-8").write(s)
         os.replace(p + ".tmp", p)
