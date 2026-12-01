@@ -84,6 +84,7 @@ E-8: WAITING ON YOU draws REASON, as chosen in the household's game (live); SIGN
 
 E-8: WAITING ON YOU draws REASON, as chosen in the household's game (live); SIGN IN draws INSTINCT; YOUR PLAYER chooses one where no game is known (a test copy)
 
+<<<<<<< origin/main
 ![30Nov2026 - E8 - the players - 15](30Nov2026%20-%20E8%20-%20the%20players%20-%2015.jpg)
 
 ### 30Nov2026 - E30 - awaiting feedback - 16
@@ -115,3 +116,24 @@ E-26: THE MACHINES, live -- roverbyteseer (the main server) easy at load 5 of 10
 C-587 on the site with a scratch companion: a static note tapped on ITS SONG's staff -- the part's staff behind, its five candidates in their colours (each sounds when tapped), the superposition again with the circle arrow, D4 kept for the next TRAIN.
 
 ![30Nov2026 - C587 - a static note opened on ITS SONG - 32](30Nov2026%20-%20C587%20-%20a%20static%20note%20opened%20on%20ITS%20SONG%20-%2032.jpg)
+=======
+![30Nov2026 - C648 - THE HOARD site on a scratch hub - 27](30Nov2026%20-%20C648%20-%20THE%20HOARD%20site%20on%20a%20scratch%20hub%20-%2027.jpg)
+
+### 30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 29
+
+C-490 on a scratch companion (synthetic save): the palette icon on an opened INDEX entry with DEVELOPER MODE on, and the window it opens -- MUTEX (FLOW, LOGIC): G#/Ab MAJOR bright, LOGIC named and silent, SATURDAY B and MARCH D both outside its key; at a desktop and a phone's width. DRAFT.
+
+![30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 29](30Nov2026%20-%20C490%20-%20a%20daemons%20palette%20in%20DEVELOPER%20MODE%20-%2029.jpg)
+
+### 30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 30
+
+C-490 on a scratch companion (synthetic save): the palette icon on an opened INDEX entry with DEVELOPER MODE on, and the window it opens -- MUTEX (FLOW, LOGIC): G#/Ab MAJOR bright, LOGIC named and silent, SATURDAY B and MARCH D both outside its key; at a desktop and a phone's width. DRAFT.
+
+![30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 30](30Nov2026%20-%20C490%20-%20a%20daemons%20palette%20in%20DEVELOPER%20MODE%20-%2030.jpg)
+
+### 30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 31
+
+C-490 on a scratch companion (synthetic save): the palette icon on an opened INDEX entry with DEVELOPER MODE on, and the window it opens -- MUTEX (FLOW, LOGIC): G#/Ab MAJOR bright, LOGIC named and silent, SATURDAY B and MARCH D both outside its key; at a desktop and a phone's width. DRAFT.
+
+![30Nov2026 - C490 - a daemons palette in DEVELOPER MODE - 31](30Nov2026%20-%20C490%20-%20a%20daemons%20palette%20in%20DEVELOPER%20MODE%20-%2031.jpg)
+>>>>>>> f94a320d
