@@ -23,7 +23,10 @@ the user's PRIORITY marks first, then what is DECIDED, then the rest; work that 
 saved for the HORIZON, which takes it first, with bugs. Last in both: tickets that wait on the user, and BROAD ones
 (a short name with no task in it, like "The Pi Zero device": an area, not a week's work). Within a mark, oldest first:
 the date in its From field or the start of its description (most tickets moved from the TODO files on 2026-11-17, so
-Redmine's own created date says nothing about them), then its number. Redmine's priority comes before all of it.
+Redmine's own created date says nothing about them), then its number. Redmine's priority comes before all of it, and
+inside a Revolution what the user put in its Revolution Backlog at the last grooming comes before that.
+
+APPLY leaves alone any ticket that moved on after the proposal was made (closed, claimed, asked, groomed by hand).
 """
 import argparse
 import datetime
@@ -181,8 +184,12 @@ def propose(cycle_name, out=None, today=None):
         })
     number = lambda t: int(re.sub(r"\D", "", t["id"]) or 0)
     kind = HORIZON if cy["name"].endswith("H") else FORWARD
-    by = lambda order: (lambda t: (t["blocked"], PRIORITY.get(t["priority"], 2), mark_rank(t["marks"], order),
-                                   t["from"], t["project"], number(t)))
+    # Inside a Revolution, what the user put in its Revolution Backlog at the last grooming comes first; at a new
+    # Revolution's first cycle the old one's leftovers are ranked like everything else.
+    mid = cy["n"] % 3 != 0
+    picked = lambda t: not (mid and t["status"] == "Revolution Backlog")
+    by = lambda order: (lambda t: (t["blocked"], picked(t), PRIORITY.get(t["priority"], 2),
+                                   mark_rank(t["marks"], order), t["from"], t["project"], number(t)))
     ticket_list.sort(key=by(kind))
 
     lanes = sorted({t["lane"] for t in ticket_list} | set(pace) | {k for k in carry if k != "(none)"})
@@ -239,7 +246,10 @@ def strip_id(subject):
 
 
 def apply(cycle_name, picks_path, write, early=False):
-    """The user's picks (a ticket with no pick keeps the proposal) into Redmine, and the cycle before carried over."""
+    """The user's picks (a ticket with no pick keeps the proposal) into Redmine, and the cycle before carried over.
+
+    The proposal is a week old by the Monday: a ticket that moved on since (closed, claimed, asked, groomed by hand)
+    is left as it is, so grooming never reopens a closed ticket or takes one back from the lane working on it."""
     cy = tk.frm_named(cycle_name)
     if write and datetime.date.today() < cy["start"] and not early:
         raise SystemExit(f"{cy['name']} starts {cy['start']}: applying now would carry {cycle_name}'s predecessor while it "
@@ -258,7 +268,7 @@ def apply(cycle_name, picks_path, write, early=False):
     if missing:
         raise SystemExit(f"no version {cy['name']} in {', '.join(missing)}: tickets.py cycle --lane ops --make")
     stamp = f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)})"
-    plan, counts = [], {}
+    plan, counts, carried, moved = [], {}, set(), []
 
     if prev:   # the cycle before: what is unfinished carries into this one
         for project in tk.PROJECT_OF.values():
@@ -270,8 +280,21 @@ def apply(cycle_name, picks_path, write, early=False):
                 plan.append((key, i["id"], {"fixed_version_id": versions[project][cy["name"]]},
                              f"Carried from {prev['name']} into {stamp}: unfinished at the cycle's end."))
                 counts["carried"] = counts.get("carried", 0) + 1
+                carried.add(i["id"])
+
+    now = {}   # each open ticket's status today; a proposed ticket missing from it was closed since
+    for project in sorted({t["project"] for t in proposal["tickets"]}):
+        for i in all_issues(rm, f"project_id={project}&status_id=open"):
+            now[i["id"]] = i["status"]["name"]
 
     for t in proposal["tickets"]:
+        if t["issue"] in carried:
+            continue   # the cycle before's own unfinished work: carried above, and that wins
+        status = now.get(t["issue"])
+        if status not in OPEN_PLACES:
+            counts["moved on"] = counts.get("moved on", 0) + 1
+            moved.append(f"{t['id']} ({status or 'closed'})")
+            continue
         pick = picks.get(t["id"]) or {}
         place, lane = pick.get("place") or t["place"], pick.get("lane") or t["lane"]
         whose = "the user's pick" if pick.get("place") else "the proposal, unanswered"
@@ -285,7 +308,7 @@ def apply(cycle_name, picks_path, write, early=False):
             note = f"Groomed into the Revolution Backlog of {proposal['revolution']} ({whose})" + \
                    (f", for lane {lane}." if lane_id else ".")
         else:
-            if t["status"] == "Backlog" and not pick.get("lane"):
+            if status == "Backlog" and not pick.get("lane"):
                 counts["later"] = counts.get("later", 0) + 1
                 continue   # stays where it is
             issue = {"status_id": st["Backlog"]}
@@ -297,8 +320,11 @@ def apply(cycle_name, picks_path, write, early=False):
 
     print(f"{'WRITING' if write else 'DRY RUN'}: {stamp}; picks given for {len(picks)} ticket(s)"
           f"{', marked done' if given.get('done') else ''}")
-    for k in ("carried", "cycle", "revolution", "later"):
+    for k in ("carried", "cycle", "revolution", "later", "moved on"):
         print(f"  {k:<11}{counts.get(k, 0):>5}")
+    if moved:
+        print(f"  moved on since the proposal, left as they are: {', '.join(moved[:20])}"
+              + (f" and {len(moved) - 20} more" if len(moved) > 20 else ""))
     if not write:
         for key, _, issue, note in plan[:12]:
             print(f"    {key}: {note}")
