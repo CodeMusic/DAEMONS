@@ -61,3 +61,9 @@ C-628: the HackberryPi's new front, drawn on a Mac as its 360x360 canvas (DRAFT 
 C-589 on the companion's site with a made-up save (half the pages found): every QR code's share once, named from its address, found pages named and the rest counted, Listen or Read.
 
 ![30Nov2026 - C589 - CONTENT SHARES on a scratch save - 12](30Nov2026%20-%20C589%20-%20CONTENT%20SHARES%20on%20a%20scratch%20save%20-%2012.jpg)
+
+### 30Nov2026 - C588 - PERSPECTIVE THINKING in SETTINGS on a scratch companion - 19
+
+C-588 on the site with a scratch companion: SETTINGS > VOICES > PERSPECTIVE THINKING, TASKS over six tasks each with its note; MEMORY switched off and kept by the hub.
+
+![30Nov2026 - C588 - PERSPECTIVE THINKING in SETTINGS on a scratch companion - 19](30Nov2026%20-%20C588%20-%20PERSPECTIVE%20THINKING%20in%20SETTINGS%20on%20a%20scratch%20companion%20-%2019.jpg)
