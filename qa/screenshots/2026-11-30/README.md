@@ -67,3 +67,21 @@ C-589 on the companion's site with a made-up save (half the pages found): every 
 THE THRESHOLD as the uConsole will boot into it (C-646), drawn on its 320x180 canvas on the Mac: DEPART chosen, which now says it goes to the desktop. DRAFT, not yet on the device.
 
 ![30Nov2026 - C646 - the uConsoles THRESHOLD, DEPART chosen - 24](30Nov2026%20-%20C646%20-%20the%20uConsoles%20THRESHOLD%2C%20DEPART%20chosen%20-%2024.png)
+
+### 30Nov2026 - C648 - THE HOARD site on a scratch hub - 25
+
+THE HOARD's site on a scratch hub with test pictures: the sign-in, the gallery, and one picture opened with its spells (CAST: SPEAK, ASK). Companion 51f0b2e7.
+
+![30Nov2026 - C648 - THE HOARD site on a scratch hub - 25](30Nov2026%20-%20C648%20-%20THE%20HOARD%20site%20on%20a%20scratch%20hub%20-%2025.jpg)
+
+### 30Nov2026 - C648 - THE HOARD site on a scratch hub - 26
+
+THE HOARD's site on a scratch hub with test pictures: the sign-in, the gallery, and one picture opened with its spells (CAST: SPEAK, ASK). Companion 51f0b2e7.
+
+![30Nov2026 - C648 - THE HOARD site on a scratch hub - 26](30Nov2026%20-%20C648%20-%20THE%20HOARD%20site%20on%20a%20scratch%20hub%20-%2026.jpg)
+
+### 30Nov2026 - C648 - THE HOARD site on a scratch hub - 27
+
+THE HOARD's site on a scratch hub with test pictures: the sign-in, the gallery, and one picture opened with its spells (CAST: SPEAK, ASK). Companion 51f0b2e7.
+
+![30Nov2026 - C648 - THE HOARD site on a scratch hub - 27](30Nov2026%20-%20C648%20-%20THE%20HOARD%20site%20on%20a%20scratch%20hub%20-%2027.jpg)
