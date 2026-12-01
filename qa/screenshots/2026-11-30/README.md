@@ -192,3 +192,21 @@ ACCOUNT on the Cardputer Zero's own screen, unpaired: it says to pair with the h
 C-672 on two scratch hubs and a scratch vault: a new hub's BACKUP card offers RESTORE; the recovery code typed (a scratch household's, masked here), it restores beside its database, the server starts again to take it, and the card follows with the backup on and every space back (the goal, the journal and the study with its file). DRAFT
 
 ![30Nov2026 - C672 - RESTORE on a new hub, step by step - 46](30Nov2026%20-%20C672%20-%20RESTORE%20on%20a%20new%20hub%2C%20step%20by%20step%20-%2046.png)
+
+### 30Nov2026 - C633 - STORYBOOK on the Pi boards - 50
+
+C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
+
+![30Nov2026 - C633 - STORYBOOK on the Pi boards - 50](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2050.png)
+
+### 30Nov2026 - C633 - STORYBOOK on the Pi boards - 51
+
+C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
+
+![30Nov2026 - C633 - STORYBOOK on the Pi boards - 51](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2051.png)
+
+### 30Nov2026 - C633 - STORYBOOK on the Pi boards - 52
+
+C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
+
+![30Nov2026 - C633 - STORYBOOK on the Pi boards - 52](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2052.png)
