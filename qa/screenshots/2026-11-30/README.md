@@ -127,3 +127,9 @@ C-485 on a scratch companion (synthetic save, DRAFT): PLAY FREELY in F, ROVERCUB
 C-485: ROVERBYTE, held and knowing its verse whole, sings its whole line -- ROVERCUB's verse, the hidden chorus in italics, ROVERSEER's, the chorus, its own -- every word clear; on a phone it then says its own verse in its voice (daemon:3), here on the site only LET IT GO ON ITS WAY. DRAFT
 
 ![30Nov2026 - C485 - ROVERBYTE summoned, its song whole - 35](30Nov2026%20-%20C485%20-%20ROVERBYTE%20summoned%2C%20its%20song%20whole%20-%2035.png)
+
+### 30Nov2026 - C662 - BACKUP proved, and a damaged file caught - 36
+
+C-662 on a scratch hub and a scratch vault: PROVE NOW took every space back from the vault and opened it (24 events, the one file opened whole); with one bit of the sealed file changed at the vault, the card says it did not open. DRAFT
+
+![30Nov2026 - C662 - BACKUP proved, and a damaged file caught - 36](30Nov2026%20-%20C662%20-%20BACKUP%20proved%2C%20and%20a%20damaged%20file%20caught%20-%2036.png)
