@@ -16,6 +16,20 @@
 #   it holds keys and password hashes, and stays on roverbyteseer and in ~/Backups/redmine-roverbyteseer.
 #
 # The mode is the one word in ~/.local/share/daemons-tickets/truth (default: files). Log: nightly.log beside it.
+#
+# T-672 (it failed 28-30 November): the Mac is a laptop, asleep at 04:45. launchd starts the job in the first
+# maintenance wake after it, which lasts about 45 seconds; the Mac sleeps mid-run and the Redmine call in flight fails
+# at the next wake. So now:
+#   - launchd tries every two hours from 04:45 to 22:45, and a run once the day's is done exits at once (the `done`
+#     file holds the day of the last finished run);
+#   - every Redmine read is tried again up to 8 times (TICKETS_RETRIES), across a sleep;
+#   - the export reuses last night's for every ticket Redmine has not changed since (`export --reuse`), about 20 calls
+#     instead of 1,400, with a full export once a week (the `export-full` file's time);
+#   - the mirror saves into next-mirror/ and it becomes last-mirror/ only when every push is done: a failed night saved
+#     a mirror GitHub never got, and the next night's carry would have reopened C-575 from GitHub's older row;
+#   - caffeinate keeps the Mac awake through a run while it is on power.
+# Installed with `tools/tickets_nightly.sh --install` (copies this to run.sh and writes the launch agent); `--now` runs
+# even when the day's run is done.
 set -uo pipefail
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin
 
@@ -31,6 +45,37 @@ SIGN="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 log()  { echo "$(date '+%F %T') $*"; }
 fail() { log "FAILED: $*"; exit 1; }
+said() {   # a tickets.py exit code, in words (3 is its "unreachable", after the retries)
+  case $1 in 3) echo "Redmine unreachable after retries";; 1) echo "${2:-refused}";; *) echo "crashed (exit $1)";; esac
+}
+
+AGENT=ca.codemusic.tickets-nightly
+if [ "${1:-}" = "--install" ]; then   # this script -> run.sh, and the launch agent that runs it
+  mkdir -p "$BASE"
+  cp "$0" "$BASE/run.sh.tmp" && chmod 755 "$BASE/run.sh.tmp" && mv "$BASE/run.sh.tmp" "$BASE/run.sh" || exit 1
+  plist="$HOME/Library/LaunchAgents/$AGENT.plist"
+  {
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">'
+    echo '<plist version="1.0"><dict>'
+    echo "  <key>Label</key><string>$AGENT</string>"
+    echo "  <key>ProgramArguments</key><array><string>$BASE/run.sh</string></array>"
+    echo '  <key>StartCalendarInterval</key><array>'
+    for h in 4 6 8 10 12 14 16 18 20 22; do echo "    <dict><key>Hour</key><integer>$h</integer><key>Minute</key><integer>45</integer></dict>"; done
+    echo '  </array>'
+    echo "  <key>StandardOutPath</key><string>$BASE/nightly.log</string>"
+    echo "  <key>StandardErrorPath</key><string>$BASE/nightly.log</string>"
+    echo '</dict></plist>'
+  } > "$plist.tmp" && plutil -lint -s "$plist.tmp" && mv "$plist.tmp" "$plist" || exit 1
+  launchctl bootout "gui/$(id -u)/$AGENT" 2>/dev/null
+  launchctl bootstrap "gui/$(id -u)" "$plist" || exit 1
+  echo "installed: $BASE/run.sh, $plist (every two hours from 04:45; a done day is skipped)"
+  exit 0
+fi
+day=$(date +%F)
+[ "${1:-}" != "--now" ] && [ "$(cat "$BASE/done" 2>/dev/null)" = "$day" ] && exit 0   # today's run is done
+caffeinate -i -s -w $$ >/dev/null 2>&1 &   # awake through the run while on power; asleep on battery, the retries cover it
+export TICKETS_RETRIES=8
 
 setup() {   # first run only: slim clones, and the links tickets.py and check_secrets.py expect
   mkdir -p "$BASE"
@@ -116,15 +161,22 @@ for attempt in 1 2 3; do
   if [ "$TRUTH" = redmine ]; then
     # a row someone wrote or changed in a TODO file by hand since the last mirror is carried into Redmine first, so
     # the mirror never overwrites it (T-565's row, the hour of the cut-over, is why)
-    $PY tools/tickets.py carry --since "$BASE/last-mirror" --write | grep -v -E '^  .*: [0-9]+/' || fail "carry"
-    $PY tools/tickets.py mirror --from-redmine --write --save "$BASE/last-mirror" || fail "the mirror refused (a ticket in the files is not in Redmine); nothing committed"
+    $PY tools/tickets.py carry --since "$BASE/last-mirror" --write | { grep -v -E '^  .*: [0-9]+/' || true; }
+    rc=${PIPESTATUS[0]}; [ "$rc" -eq 0 ] || fail "carry: $(said "$rc" failed)"
+    # saved aside, and kept as the last mirror only once every push is done (T-672)
+    rm -rf "$BASE/next-mirror"
+    $PY tools/tickets.py mirror --from-redmine --write --save "$BASE/next-mirror"; rc=$?
+    [ "$rc" -eq 0 ] || fail "mirror: $(said "$rc" "it refused (a ticket in the files is not in Redmine)"); nothing committed"
   else
     $PY tools/tickets.py sync --write | grep -v -E '^  .*: [0-9]+/' || fail "sync"
     $PY tools/tickets.py mirror --from-redmine | grep -E 'current|differs|REFUSED' || true
   fi
-  $PY tools/tickets.py export || fail "export"
+  # the export: last night's reused for every unchanged ticket, and a full one when the last is six days old (T-672)
+  reuse=(--reuse docs/tickets/redmine-export.json)
+  [ -n "$(find "$BASE/export-full" -mtime -6 2>/dev/null)" ] || reuse=()
+  $PY tools/tickets.py export ${reuse[@]+"${reuse[@]}"}; rc=$?
+  [ "$rc" -eq 0 ] || fail "export: $(said "$rc" failed)"
   secrets_ok || fail "a secrets pattern matched; nothing committed"
-  day=$(date +%F)
   commit_push "$D" "Tickets nightly $day: the Redmine export (T-581)" docs/TODO.md docs/tickets/redmine-export.json
   r=$?
   if [ $r -eq 0 ] && [ "$TRUTH" = redmine ]; then
@@ -136,7 +188,16 @@ for attempt in 1 2 3; do
   if [ $r -eq 0 ] && [ "$TRUTH" = redmine ]; then
     commit_push "$B" "Tickets nightly $day: TODO.md mirrored from Redmine (T-581)" TODO.md; r=$?
   fi
-  [ $r -eq 0 ] && { log "done"; exit 0; }
+  if [ $r -eq 0 ]; then
+    if [ -d "$BASE/next-mirror" ]; then   # what was pushed is now the last mirror, for tomorrow's carry
+      rm -rf "$BASE/last-mirror.old"
+      { [ ! -d "$BASE/last-mirror" ] || mv "$BASE/last-mirror" "$BASE/last-mirror.old"; } &&
+        mv "$BASE/next-mirror" "$BASE/last-mirror" && rm -rf "$BASE/last-mirror.old"
+    fi
+    [ ${#reuse[@]} -eq 0 ] && touch "$BASE/export-full"
+    echo "$day" > "$BASE/done"
+    log "done"; exit 0
+  fi
   [ $r -eq 1 ] && fail "commit"
   log "push refused (someone pushed first); starting again from origin ($attempt/3)"
 done

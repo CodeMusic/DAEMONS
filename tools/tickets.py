@@ -264,6 +264,7 @@ def round_trip(data):
 # The key is read from ~/.redmine.env (0600, outside every repo) and sent only as a header; it is never printed, and an
 # error message has it removed before it is shown.
 import time
+import http.client
 import urllib.request
 import urllib.error
 
@@ -285,20 +286,38 @@ class Redmine:
         self.url, self._key, self.lane = env["REDMINE_URL"].rstrip("/"), env[name].strip(), lane
 
     def call(self, method, path, body=None):
-        req = urllib.request.Request(self.url + path, method=method,
-                                     data=json.dumps(body).encode() if body is not None else None,
-                                     headers={"X-Redmine-API-Key": self._key, "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                raw = r.read()
-                return json.loads(raw) if raw.strip() else {}
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace").replace(self._key, "<key>")
-            raise SystemExit(f"Redmine {method} {path}: {e.code} {msg[:300]}")
-        except (urllib.error.URLError, TimeoutError) as e:
-            print(f"Redmine unreachable at {self.url} ({getattr(e, 'reason', e)}): off the tailnet, or roverbyteseer "
-                  f"is down", file=sys.stderr)
-            sys.exit(3)
+        """One request. A GET that times out, is refused or meets a 502/503/504 is tried again up to $TICKETS_RETRIES
+        times (none unless it is set), 5 s between and doubling to a minute. The nightly sets it (T-672): the laptop it
+        runs on sleeps between 45-second maintenance wakes, and a request in flight when it sleeps fails at the next
+        wake. Only a GET is tried again: a POST that timed out may already have made its ticket."""
+        retries = int(os.environ.get("TICKETS_RETRIES") or 0) if method == "GET" else 0
+        for attempt in range(retries + 1):
+            req = urllib.request.Request(self.url + path, method=method,
+                                         data=json.dumps(body).encode() if body is not None else None,
+                                         headers={"X-Redmine-API-Key": self._key, "Content-Type": "application/json"})
+            try:
+                # retrying, a dead connection is given up sooner (a page takes under 1.5 s), so it does not spend a
+                # whole 45-second wake waiting on a request the sleep already broke
+                with urllib.request.urlopen(req, timeout=20 if retries else 60) as r:
+                    raw = r.read()
+                    return json.loads(raw) if raw.strip() else {}
+            except urllib.error.HTTPError as e:
+                if e.code not in (502, 503, 504) or attempt >= retries:
+                    msg = e.read().decode(errors="replace").replace(self._key, "<key>")
+                    raise SystemExit(f"Redmine {method} {path}: {e.code} {msg[:300]}")
+                why = e.code
+            # socket.timeout is an OSError and not a TimeoutError before Python 3.10 (the nightly's /usr/bin/python3 is
+            # 3.9), so a read that timed out went past this as a traceback (28 and 30 November)
+            except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
+                if attempt >= retries:
+                    print(f"Redmine unreachable at {self.url} ({getattr(e, 'reason', e)}): off the tailnet, or "
+                          f"roverbyteseer is down", file=sys.stderr)
+                    sys.exit(3)
+                why = getattr(e, "reason", e) or type(e).__name__
+            wait = min(60, 5 * 2 ** attempt)
+            print(f"Redmine {method} {path.split('?')[0]}: {why}; again in {wait} s ({attempt + 1}/{retries})",
+                  file=sys.stderr, flush=True)
+            time.sleep(wait)
 
     def project(self, ident):
         p = self.call("GET", f"/projects/{ident}.json?include=trackers,issue_custom_fields")["project"]
@@ -435,11 +454,20 @@ def carry(since, write):
         # a row that matches Redmine is not a hand edit, even when it is new since the saved copy: a session that ran
         # `new`/`close` and then `mirror --write` committed Redmine's own row (T-583..T-588, the night of 2026-11-18)
         rm = Redmine()
-        now = {t["fields"]["Ticket"]: render_row(t)
-               for t in from_redmine(rm, project, d, {v: k for k, v in rm.statuses().items()})}
-        mine = [t["fields"]["Ticket"] for t in d["tickets"]
-                if was.get(t["fields"]["Ticket"]) != render_row(t) and now.get(t["fields"]["Ticket"]) != render_row(t)]
-        print(f"{project}: {len(mine)} row(s) changed by hand since the last mirror{': ' + ' '.join(mine) if mine else ''}")
+        rows = from_redmine(rm, project, d, {v: k for k, v in rm.statuses().items()})
+        now = {t["fields"]["Ticket"]: render_row(t) for t in rows}
+        touched = {t["fields"]["Ticket"]: t.get("updated_on") or "" for t in rows}
+        saved = saved_at(since, project)
+        differ = [t["fields"]["Ticket"] for t in d["tickets"]
+                  if was.get(t["fields"]["Ticket"]) != render_row(t) and now.get(t["fields"]["Ticket"]) != render_row(t)]
+        # T-672: a row that differs from both may only be an OLD mirror -- a session mirrored it, then Redmine moved on
+        # (closed, say) before the next mirror. Carrying that would undo Redmine's change. So Redmine is kept for a
+        # ticket that was not in the saved mirror (a session's mirror of a ticket made since), and for one Redmine
+        # changed after the saved mirror was taken; a row is carried only when Redmine has not moved since.
+        mine = [k for k in differ if k not in now or (k in was and touched.get(k, "") <= saved)]
+        kept = [k for k in differ if k not in mine]
+        print(f"{project}: {len(mine)} row(s) changed by hand since the last mirror{': ' + ' '.join(mine) if mine else ''}"
+              + (f"; {len(kept)} differ but Redmine changed since, so Redmine's kept: {' '.join(kept)}" if kept else ""))
         keys |= set(mine)
     if keys:
         sync(write, only=keys)
@@ -468,14 +496,27 @@ def from_redmine(rm, project, d, statuses_by_id):
             if c.get(col(n)):
                 f[col(n)] = "" if c[col(n)] == EMPTY else c[col(n)]
         out.append({"struck": closed, "columns": runs.get(run, []), "description": i.get("description") or "",
-                    "fields": f})
+                    "fields": f, "updated_on": i.get("updated_on")})
     return out
+
+
+def utc_now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())   # Redmine's own form for updated_on, so they compare
+
+
+def saved_at(since, project):
+    """When the mirror saved in `since` read Redmine for this project: its <project>.at, else its file's time."""
+    f = Path(since) / f"{project}.at"
+    if f.exists() and f.read_text().strip():
+        return f.read_text().strip()
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime((Path(since) / f"{project}.md").stat().st_mtime))
 
 
 def mirror_from_redmine(write, save=None):
     """Redmine -> every TODO file. Refuses (exit 1) if any ticket in a file is missing from Redmine: an emptied or
     re-created Redmine must never be mirrored over the files and pushed."""
     rm, data = Redmine(), load_all()
+    began = utc_now()   # taken before Redmine is read: a change made while this runs counts as after it (T-672)
     by_id = {v: k for k, v in rm.statuses().items()}
     ok = True
     for project, d in data.items():
@@ -490,9 +531,10 @@ def mirror_from_redmine(write, save=None):
             continue
         text = render(d["frame"], tickets)
         original = path.read_text(encoding="utf-8")
-        if save:
+        if save:   # with the moment Redmine was read, per project: a mirror can stop partway (28 November)
             Path(save).mkdir(parents=True, exist_ok=True)
             (Path(save) / f"{project}.md").write_text(text, encoding="utf-8")
+            (Path(save) / f"{project}.at").write_text(began + "\n")
         if text == original:
             print(f"{path}: current ({len(tickets)} tickets, identical to Redmine)")
             continue
@@ -508,16 +550,27 @@ def mirror_from_redmine(write, save=None):
     return ok
 
 
-def export(out):
+def export(out, reuse=None):
     """Every ticket with its history (journals), relations, attachments' names and watchers, and each project's
     versions -- what a rebuilt Redmine would need beyond the TODO rows. No address, key, email or password: it is
-    committed to a public repository. Sorted and stable, so a quiet night changes nothing."""
+    committed to a public repository. Sorted and stable, so a quiet night changes nothing.
+    `reuse` (T-672): an earlier export; a ticket whose updated_on is unchanged since it is copied from there, not asked
+    for again -- about 20 calls a night instead of 1,400, short enough for one 45-second wake. A note, a status or an
+    attachment moves updated_on; a watcher may not, so the nightly makes a full export once a week."""
     rm = Redmine()
     doc = {"what": "T-581: the tickets as Redmine held them; rebuild with tools/tickets.py", "projects": {}}
+    old = {}
+    if reuse and Path(reuse).exists():
+        for p in json.loads(Path(reuse).read_text(encoding="utf-8")).get("projects", {}).values():
+            old.update({x["id"]: x for x in p.get("issues", [])})
+    asked = 0
     for project in FILES:
         issues = []
         for i in rm.issues(project):
-            x = rm.call("GET", f"/issues/{i['id']}.json?include=journals,relations,attachments,watchers")["issue"]
+            x = old.get(i["id"])
+            if x is None or x.get("updated_on") != i.get("updated_on") or x.get("project") != i.get("project"):
+                x = rm.call("GET", f"/issues/{i['id']}.json?include=journals,relations,attachments,watchers")["issue"]
+                asked += 1
             for a in x.get("attachments", []):
                 a.pop("content_url", None)
                 a.pop("thumbnail_url", None)
@@ -532,7 +585,8 @@ def export(out):
     tmp = Path(str(out) + ".tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(out)
-    print(f"export: {sum(len(p['issues']) for p in doc['projects'].values())} tickets -> {out}")
+    n = sum(len(p['issues']) for p in doc['projects'].values())
+    print(f"export: {n} tickets -> {out}" + (f" ({asked} asked of Redmine, {n - asked} unchanged)" if reuse else ""))
 
 
 # ---- lanes: a session works as its lane (the user, 2026-11-17: tickets assigned to lanes, sessions pick them up) ----
@@ -809,6 +863,8 @@ def main():
     cy.add_argument("--add", nargs="+", default=[], metavar="TICKET", help="put these tickets into the cycle")
     ex = sub.add_parser("export", help="Redmine -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
+    ex.add_argument("--reuse", help="an earlier export: a ticket unchanged since it is copied, not asked for again"
+                                    " (T-672)")
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
                       ("assign", "give a ticket to a lane"), ("claim", "take a ticket: In progress, yours, a branch"),
                       ("close", "close a ticket with the commit that closed it"),
@@ -907,7 +963,7 @@ def main():
         print(f"{key}: Closed ({', '.join(a.commit)})")
         return
     if a.cmd == "export":
-        export(a.out)
+        export(a.out, a.reuse)
         return
     if a.cmd == "carry":
         return carry(a.since, a.write)
