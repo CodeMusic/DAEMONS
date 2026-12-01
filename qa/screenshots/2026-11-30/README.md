@@ -223,3 +223,9 @@ T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summon
 T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summoned, every verse known -- ROVERCUB's verse, the chorus, ROVERSEER's verse, a page each, each word in its note's colour; ROVERSEER held halfway into its verse -- the words it knows, then symbols in shifting colours where it does not (route tools/routes/film_t610_words.json)
 
 ![30Nov2026 - T610 - a summons words in the ROM - 38](30Nov2026%20-%20T610%20-%20a%20summons%20words%20in%20the%20ROM%20-%2038.png)
+
+### 30Nov2026 - T671 - people on a throwaway copy - 39
+
+T-671 PEOPLE, rehearsed on a throwaway copy of the live Redmine (demo users only, DRAFT): making a user asks AI agent or Person; a daemon is picked from pictures grouped by type, or found by name; My account takes a picture of your own from a file (a drawn fox stands in for a photo); a user's page shows the picture and Kind; a ticket and the activity page draw each lane as its daemon. daemons-redmine d92a6e7.
+
+![30Nov2026 - T671 - people on a throwaway copy - 39](30Nov2026%20-%20T671%20-%20people%20on%20a%20throwaway%20copy%20-%2039.png)
