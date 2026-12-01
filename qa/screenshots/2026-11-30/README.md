@@ -319,3 +319,9 @@ C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless 
 C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
 
 ![30Nov2026 - C633 - STORYBOOK on the Pi boards - 52](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2052.png)
+
+### 30Nov2026 - C636 - HEALTH ENERGY MANA after a steak - 53
+
+THE MEALS on the site with a scratch companion: after A STEAK chosen from tonight's three, HEALTH and ENERGY up beside FED and WATERED, the steak's price owed ('ENERGY -1 at 2:04 AM'), and CHOOSE A MEAL / A DRINK under the keys (a hold on the phone).
+
+![30Nov2026 - C636 - HEALTH ENERGY MANA after a steak - 53](30Nov2026%20-%20C636%20-%20HEALTH%20ENERGY%20MANA%20after%20a%20steak%20-%2053.jpg)
