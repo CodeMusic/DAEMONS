@@ -8,7 +8,8 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 ## v11.419 — 2026-11-30
 
 - **9.40 Two ways of speaking** (T-657; the user, 2026-11-26, its why 2026-11-29): words on the mainland and emoji in its groves; emoji grouped and spaced as ideas on the islands and the game's own letter symbols in theirs; the S.S. ANNE where it is spoken of. Emoji the language of the side that presents the whole, words of the side that works in order (0.5's reading, marked as interpretation; Cohn et al. 2019 for emoji borrowing their order from text); the player who holds both the game's PARALLAX, proposed as a routine's name. Nothing built; every word DRAFT.
-- Section 10: one Settled entry, one Open (how it is built, to the user by multiple choice).
+- **Its four questions answered the same day** (the user, by multiple choice, every recommendation): the islands' people speak in emoji and their signs stay in words; nothing ever translates it; the islands' groves speak the S.S. ANNE painting's mirror alphabet; PARALLAX placed when it is built.
+- Section 10: one Settled entry, one Open struck as decided.
 
 ## v11.418 — 2026-11-24
 
