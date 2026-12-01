@@ -718,12 +718,16 @@ def asks(text, lanes):
 
 
 def questions(issue, lane_by_user, lanes):
-    """A ticket's questions, oldest first, one for each account asked, each with its answer once there is one."""
+    """A ticket's questions, oldest first, one for each account asked, each with its answer once there is one. Of its
+    review requests (T-652) only the latest round counts: asking for review again sets aside the round before, half
+    answered or not (lane docs' review of T-652, 1 December)."""
     notes = [j for j in issue.get("journals", []) if (j.get("notes") or "").strip()]
+    asked = [asks(j["notes"], lanes) for j in notes]
+    rounds = [k for k, q in enumerate(asked) if q and q["choices"] == REVIEW_CHOICES]
     out = []
     for k, j in enumerate(notes):
-        q = asks(j["notes"], lanes)
-        if not q:
+        q = asked[k]
+        if not q or (q["choices"] == REVIEW_CHOICES and k != rounds[-1]):
             continue
         asker = lane_by_user.get(j["user"]["id"])
         for to in q["to"]:

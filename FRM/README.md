@@ -106,7 +106,9 @@ the choices *Approve* or *Changes needed*, so the reviewers find it in `mine` an
 Unless named with `--to`, the reviewers are lanes that closed tickets in the last week, the fewest questions waiting on
 them first, ties taken in turn by the ticket's number (*the ops lane's DRAFT rule*), never the author's own; `--user`
 asks for the user's own eyes too. Each reviewer answers `tickets.py answer T-n --lane theirs --choice Approve`, or
-`--choice "Changes needed" --text "..."`, which sends the ticket back to In Progress to change and review again.
+`--choice "Changes needed" --text "..."`, which sends the ticket back to In Progress to change and review again;
+asking for review again sets the round before aside, answered or not, so `close` and `asked` count only the latest
+(the docs lane's review of T-652 found the half-answered round).
 `close` refuses a ticket in Code Review until every reviewer has answered (`--unreviewed`, with the reason in `--note`,
 to close it anyway). Not yet on THE DASHBOARD: a Code Review that tags the user is not in WAITING ON YOU.
 
