@@ -80,3 +80,15 @@ T-657 batch 1, DRAFT, drawn from the built ROM: ONE ISLAND's teacher, CELIO's DO
 T-657 batch 1, DRAFT, drawn from the built ROM: ONE ISLAND's teacher, CELIO's DOLDRUM line, an old man, FOUR ISLAND's fir carving
 
 ![1Dec2026 - T657 - ONE ISLAND in pictures - 16](1Dec2026%20-%20T657%20-%20ONE%20ISLAND%20in%20pictures%20-%2016.png)
+
+### 1Dec2026 - C579 - LIBRARY scrolled past its top, then the tab tapped again - 7
+
+Tab5 on companion b768a7e6: the LIBRARY, after SCROLL -900 (pulled past its top, a blank gap), and after tapping LIBRARY again (the gap stays)
+
+![1Dec2026 - C579 - LIBRARY scrolled past its top, then the tab tapped again - 7](1Dec2026%20-%20C579%20-%20LIBRARY%20scrolled%20past%20its%20top%2C%20then%20the%20tab%20tapped%20again%20-%207.png)
+
+### 1Dec2026 - C635 - THE MEALS on a Pi board - 8
+
+C-635 on the Cardputer Zero (window, scratch hub): A MEAL's LUNCH, a choice's gift, A DRINK's DAY, and SUSHI given -- Mm. Good. (DRAFT)
+
+![1Dec2026 - C635 - THE MEALS on a Pi board - 8](1Dec2026%20-%20C635%20-%20THE%20MEALS%20on%20a%20Pi%20board%20-%208.png)
