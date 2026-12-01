@@ -92,3 +92,33 @@ Tab5 on companion b768a7e6: the LIBRARY, after SCROLL -900 (pulled past its top,
 C-635 on the Cardputer Zero (window, scratch hub): A MEAL's LUNCH, a choice's gift, A DRINK's DAY, and SUSHI given -- Mm. Good. (DRAFT)
 
 ![1Dec2026 - C635 - THE MEALS on a Pi board - 8](1Dec2026%20-%20C635%20-%20THE%20MEALS%20on%20a%20Pi%20board%20-%208.png)
+
+### 1Dec2026 - C707 - THE THRESHOLD and THE LITANY on the Cardputer Zero - 17
+
+Cardputer Zero, drawn at 320x170 on the Mac: THE THRESHOLD with ROOMS and THE LITANY, and THE LITANY running two commands (DRAFT)
+
+![1Dec2026 - C707 - THE THRESHOLD and THE LITANY on the Cardputer Zero - 17](1Dec2026%20-%20C707%20-%20THE%20THRESHOLD%20and%20THE%20LITANY%20on%20the%20Cardputer%20Zero%20-%2017.png)
+
+### 1Dec2026 - C707 - THE SANCTUM and ROOMS on the Cardputer Zero - 18
+
+Cardputer Zero, drawn on the Mac: THE THRESHOLD, THE SANCTUM, and ROOMS -- the device's own apps, back here when one closes (DRAFT)
+
+![1Dec2026 - C707 - THE SANCTUM and ROOMS on the Cardputer Zero - 18](1Dec2026%20-%20C707%20-%20THE%20SANCTUM%20and%20ROOMS%20on%20the%20Cardputer%20Zero%20-%2018.png)
+
+### 1Dec2026 - C708 - THE SITES first on PLACES - 19
+
+Tab5, off the device: THE SITES first on PLACES -- OPEN HERE where the Tab5 can show it, a QR for the rest (DRAFT)
+
+![1Dec2026 - C708 - THE SITES first on PLACES - 19](1Dec2026%20-%20C708%20-%20THE%20SITES%20first%20on%20PLACES%20-%2019.png)
+
+### 1Dec2026 - C708 - EUDAIMONIAs board through the hub - 20
+
+Tab5, off the device: EUDAIMONIA's board, read through the hub (the house does not loop the public name back in) (DRAFT)
+
+![1Dec2026 - C708 - EUDAIMONIAs board through the hub - 20](1Dec2026%20-%20C708%20-%20EUDAIMONIAs%20board%20through%20the%20hub%20-%2020.png)
+
+### 1Dec2026 - C137 - the LIBRARYs MANUALS on the Tab5 - 21
+
+Tab5, off the device: the LIBRARY's MANUALS, HISTORY AND STUDY and DESIGNS shelves, each book asked for as it opens (DRAFT)
+
+![1Dec2026 - C137 - the LIBRARYs MANUALS on the Tab5 - 21](1Dec2026%20-%20C137%20-%20the%20LIBRARYs%20MANUALS%20on%20the%20Tab5%20-%2021.png)
