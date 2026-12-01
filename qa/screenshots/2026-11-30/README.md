@@ -61,3 +61,9 @@ C-628: the HackberryPi's new front, drawn on a Mac as its 360x360 canvas (DRAFT 
 C-589 on the companion's site with a made-up save (half the pages found): every QR code's share once, named from its address, found pages named and the rest counted, Listen or Read.
 
 ![30Nov2026 - C589 - CONTENT SHARES on a scratch save - 12](30Nov2026%20-%20C589%20-%20CONTENT%20SHARES%20on%20a%20scratch%20save%20-%2012.jpg)
+
+### 30Nov2026 - C646 - the uConsoles THRESHOLD, DEPART chosen - 24
+
+THE THRESHOLD as the uConsole will boot into it (C-646), drawn on its 320x180 canvas on the Mac: DEPART chosen, which now says it goes to the desktop. DRAFT, not yet on the device.
+
+![30Nov2026 - C646 - the uConsoles THRESHOLD, DEPART chosen - 24](30Nov2026%20-%20C646%20-%20the%20uConsoles%20THRESHOLD%2C%20DEPART%20chosen%20-%2024.png)
