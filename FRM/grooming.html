@@ -1,0 +1,413 @@
+<title>FRM Grooming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a working ledger. A header that names the cycle, a sticky bar with the counts and the one button, then a
+   section per lane; every ticket is one row with its three-way choice at the left edge, where the eye runs down. */
+:root {
+  --paper: #F2F4F0;
+  --card: #FFFFFF;
+  --ink: #1C2420;
+  --muted: #5A6660;
+  --rule: #D7DED8;
+  --chip: #E9EEEA;
+  --cycle: #9A5A06;
+  --cycle-bg: #FBEDD6;
+  --rev: #2C5B8E;
+  --rev-bg: #E1EAF6;
+  --later: #66706B;
+  --later-bg: #E9ECEA;
+  --mark: #7A3E8F;
+  --warn: #A13A2B;
+  --focus: #2C5B8E;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131816; --card: #1A201D; --ink: #E2E9E4; --muted: #98A49E; --rule: #2B3430; --chip: #222A26;
+    --cycle: #E6A752; --cycle-bg: #3A2A12; --rev: #86B2E6; --rev-bg: #1A2A3E; --later: #9BA49F; --later-bg: #222A26;
+    --mark: #C99BDA; --warn: #E8907F; --focus: #86B2E6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131816; --card: #1A201D; --ink: #E2E9E4; --muted: #98A49E; --rule: #2B3430; --chip: #222A26;
+  --cycle: #E6A752; --cycle-bg: #3A2A12; --rev: #86B2E6; --rev-bg: #1A2A3E; --later: #9BA49F; --later-bg: #222A26;
+  --mark: #C99BDA; --warn: #E8907F; --focus: #86B2E6; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font: 15px/1.5 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.head { padding-block: 28px 18px; display: grid; gap: 10px; }
+.eyebrow { font: 600 12px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font: 600 clamp(26px, 4.2vw, 38px)/1.1 var(--font-display); text-wrap: balance; }
+.dates { font: 500 15px/1.3 var(--font-body); color: var(--muted); }
+.dates code { font: 500 13px var(--font-mono); color: var(--ink); background: var(--chip); padding: 1px 6px; border-radius: 4px; }
+.lede { max-width: 68ch; margin: 4px 0 0; }
+.lede strong { font-weight: 600; }
+details.how { max-width: 72ch; color: var(--muted); font-size: 14px; }
+details.how summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+details.how p { margin: 8px 0 0; }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper);
+  border-bottom: 1px solid var(--rule); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+}
+.counts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-variant-numeric: tabular-nums; font-size: 14px; }
+.count b { font: 600 16px var(--font-display); }
+.count.cycle b { color: var(--cycle); }
+.count.rev b { color: var(--rev); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+.seg-view { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.seg-view button { border: 0; background: var(--card); color: var(--ink); font: 500 13px var(--font-body); padding: 6px 10px; cursor: pointer; }
+.seg-view button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+input[type="search"], select.filter {
+  font: 14px var(--font-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 6px 10px; min-width: 0;
+}
+input[type="search"] { width: 15em; max-width: 100%; }
+.done-btn {
+  font: 600 14px var(--font-body); border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+  border-radius: 8px; padding: 7px 14px; cursor: pointer;
+}
+.done-btn[data-done="true"] { background: var(--card); color: var(--ink); }
+.done-btn:disabled { opacity: .5; cursor: default; }
+.status { font-size: 13px; color: var(--muted); min-height: 1.5em; flex-basis: 100%; }
+.status.warn { color: var(--warn); }
+
+.lane { margin-top: 26px; }
+.lane-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.lane-head h2 { margin: 0; font: 600 21px/1.2 var(--font-display); text-transform: lowercase; }
+.lane-head .meta { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.lane-head .reset { margin-left: auto; font: 500 13px var(--font-body); background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.carry { font-size: 13.5px; color: var(--muted); margin: 6px 0 2px; }
+.carry summary { cursor: pointer; }
+.carry ul { margin: 6px 0 0; padding-left: 1.2em; }
+.carry li { margin: 2px 0; }
+
+.row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 14px; align-items: start;
+  padding: 10px 0; border-bottom: 1px solid var(--rule);
+}
+.row[data-place="cycle"] { box-shadow: inset 3px 0 0 var(--cycle); padding-left: 10px; }
+.row[data-place="revolution"] { box-shadow: inset 3px 0 0 var(--rev); padding-left: 10px; }
+.row[data-place="later"] { padding-left: 10px; }
+.place { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--card); }
+.place label { position: relative; cursor: pointer; }
+.place input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.place span { display: block; font: 500 12.5px/1 var(--font-body); padding: 7px 9px; color: var(--muted); white-space: nowrap; }
+.place label + label span { border-left: 1px solid var(--rule); }
+.place input:checked + span { color: var(--ink); font-weight: 600; }
+.place input[value="cycle"]:checked + span { background: var(--cycle-bg); color: var(--cycle); }
+.place input[value="revolution"]:checked + span { background: var(--rev-bg); color: var(--rev); }
+.place input[value="later"]:checked + span { background: var(--later-bg); color: var(--ink); }
+.place input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: -2px; }
+.what { min-width: 0; }
+.what .line1 { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.tid { font: 500 13px var(--font-mono); white-space: nowrap; }
+.tid a { text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.title { overflow-wrap: anywhere; }
+.line2 { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.chip { font: 600 10.5px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; background: var(--chip); color: var(--muted); }
+.chip.priority { color: var(--mark); }
+.chip.user { color: var(--warn); }
+.chip.mine { background: var(--ink); color: var(--paper); }
+.lanepick { display: grid; gap: 2px; justify-items: end; }
+.lanepick select { font: 13px var(--font-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; }
+.lanepick small { font-size: 11.5px; color: var(--muted); }
+.empty { color: var(--muted); padding: 18px 0; }
+.foot { margin-top: 32px; color: var(--muted); font-size: 13px; }
+.loading { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .bar { position: static; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .lanepick { justify-items: start; grid-auto-flow: column; align-items: center; gap: 8px; }
+  .tools { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row { transition: box-shadow .15s ease; }
+}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">FRM grooming</div>
+    <h1 id="long">Revolution 1, Cycle 2 (Forward)</h1>
+    <div class="dates" id="dates">Loading the proposal...</div>
+    <p class="lede" id="lede">Pick where each ticket goes: <strong>this cycle</strong>, <strong>the Revolution</strong> (the cycles after it), or <strong>later</strong>. Rows you don't touch keep the proposal.</p>
+    <details class="how" id="how">
+      <summary>How the proposal was made</summary>
+      <p id="how-pace"></p>
+      <p>Ranking reads the marks a ticket already carries. A Forward cycle takes your <b>PRIORITY</b> marks first, then what is <b>DECIDED</b>, then the rest, oldest first. Work that is <b>BUILT</b> and waits for a check is saved for the Horizon, which takes it first, with bugs. Tickets that <b>wait on you</b> and <b>broad</b> ones (a short name with no task in it, an area rather than a week's work) come last.</p>
+      <p>A ticket the move to Redmine left without a lane has one suggested from its words, marked <i>suggested</i>. Change it with the lane menu.</p>
+      <p>Unfinished tickets of the cycle before carry over by themselves; each lane lists its own.</p>
+    </details>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="counts" aria-live="polite">
+      <span class="count cycle"><b id="n-cycle">0</b> this cycle</span>
+      <span class="count"><b id="n-carry">0</b> carried over</span>
+      <span class="count rev"><b id="n-rev">0</b> for the Revolution</span>
+      <span class="count"><b id="n-mine">0</b> changed by you</span>
+    </div>
+    <div class="tools">
+      <div class="seg-view" role="group" aria-label="Which tickets to show">
+        <button type="button" id="v-proposed" aria-pressed="true">Proposed</button>
+        <button type="button" id="v-mine" aria-pressed="false">Changed</button>
+        <button type="button" id="v-all" aria-pressed="false">All</button>
+      </div>
+      <select class="filter" id="lane-filter" aria-label="Show one lane"><option value="">Every lane</option></select>
+      <input type="search" id="q" placeholder="Search tickets" aria-label="Search tickets">
+      <button type="button" class="done-btn" id="done" disabled>I'm done</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </div>
+
+  <main id="lanes"><div class="loading">Loading the proposal...</div></main>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(() => {
+  const LANE_ORDER = ["game", "story", "audio", "art", "app", "hub", "esp32", "pi-zero", "playground", "body", "docs", "ops"];
+  const REDMINE = "http://roverbyteseer:3333/issues/";
+  const MARK_WORDS = { priority: "Priority", decided: "Decided", built: "Built, to check", bug: "Bug", user: "Waits on you", broad: "Broad" };
+  const PLACES = [["cycle", "This cycle"], ["revolution", "Revolution"], ["later", "Later"]];
+  const $ = (id) => document.getElementById(id);
+
+  let P = null, db = null, canWrite = true, view = "proposed", query = "", laneOnly = "";
+  const picks = new Map();          // ticket id -> {place, lane}
+  const rows = new Map();           // ticket id -> {t, el, radios, select, mine}
+  const queue = new Map();          // ticket id -> the last write's promise (one write at a time per doc)
+  let doneDoc = null;
+
+  function setStatus(text, warn) { const s = $("status"); s.textContent = text || ""; s.classList.toggle("warn", !!warn); }
+  const eff = (t) => { const p = picks.get(t.id); return { place: (p && p.place) || t.place, lane: (p && p.lane) || t.lane }; };
+  const changed = (t) => { const e = eff(t); return e.place !== t.place || e.lane !== t.lane; };
+  const day = (iso) => { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString(undefined, { day: "numeric", month: "short" }); };
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function buildRow(t) {
+    const row = el("div", "row"); row.dataset.id = t.id;
+    const place = el("div", "place"); place.setAttribute("role", "radiogroup"); place.setAttribute("aria-label", "Where " + t.id + " goes");
+    const radios = {};
+    for (const [value, words] of PLACES) {
+      const lab = el("label"); const inp = el("input"); inp.type = "radio"; inp.name = "place-" + t.id; inp.value = value;
+      inp.id = "p-" + t.id + "-" + value;
+      inp.addEventListener("change", () => { if (inp.checked) choose(t, { place: value }); });
+      const span = el("span", null, words + (value === t.place ? " •" : ""));
+      if (value === t.place) span.title = "Proposed";
+      lab.append(inp, span); place.append(lab); radios[value] = inp;
+    }
+    const what = el("div", "what");
+    const l1 = el("div", "line1");
+    const tid = el("span", "tid"); const a = el("a", null, t.id);
+    if (Number.isInteger(t.issue)) { a.href = REDMINE + t.issue; a.target = "_blank"; a.rel = "noopener"; }
+    tid.append(a);
+    l1.append(tid, el("span", "title", t.title));
+    const l2 = el("div", "line2");
+    l2.append(el("span", null, "asked " + day(t.from)));
+    for (const m of t.marks || []) l2.append(el("span", "chip " + m, MARK_WORDS[m] || m));
+    const mine = el("span", "chip mine", "your pick"); mine.hidden = true; l2.append(mine);
+    what.append(l1, l2);
+    const lp = el("div", "lanepick");
+    const sel = el("select"); sel.id = "lane-" + t.id; sel.setAttribute("aria-label", "Lane for " + t.id);
+    for (const ln of LANE_ORDER) { const o = el("option", null, ln); o.value = ln; sel.append(o); }
+    sel.addEventListener("change", () => choose(t, { lane: sel.value }));
+    lp.append(sel);
+    if (t.suggested) lp.append(el("small", null, "suggested: " + t.lane));
+    row.append(place, what, lp);
+    rows.set(t.id, { t, el: row, radios, select: sel, mine });
+    paintRow(t.id);
+    return row;
+  }
+
+  function paintRow(id) {
+    const r = rows.get(id); if (!r) return;
+    const e = eff(r.t);
+    for (const [v, inp] of Object.entries(r.radios)) { inp.checked = v === e.place; inp.disabled = !canWrite && !!db; }
+    r.select.value = e.lane; r.select.disabled = !canWrite && !!db;
+    r.el.dataset.place = e.place;
+    r.mine.hidden = !changed(r.t);
+  }
+
+  function visible(t) {
+    const e = eff(t);
+    if (laneOnly && t.lane !== laneOnly) return false;
+    if (view === "proposed" && t.place === "later" && e.place === "later") return false;
+    if (view === "mine" && !changed(t)) return false;
+    if (query) {
+      const hay = (t.id + " " + t.title + " " + (t.marks || []).join(" ")).toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  }
+
+  function applyFilters() {
+    for (const sec of document.querySelectorAll(".lane")) {
+      let any = 0;
+      for (const rowEl of sec.querySelectorAll(".row")) {
+        const r = rows.get(rowEl.dataset.id); const on = visible(r.t); rowEl.hidden = !on; if (on) any++;
+      }
+      const lane = sec.dataset.lane;
+      sec.hidden = (laneOnly && lane !== laneOnly) || (!any && (view !== "proposed" || query));
+      sec.querySelector(".empty").hidden = any > 0;
+    }
+  }
+
+  function counts() {
+    let c = 0, r = 0, m = 0;
+    for (const t of P.tickets) { const e = eff(t); if (e.place === "cycle") c++; if (e.place === "revolution") r++; if (changed(t)) m++; }
+    const carried = P.lanes.reduce((s, l) => s + (l.carry || []).length, 0);
+    $("n-cycle").textContent = c; $("n-rev").textContent = r; $("n-mine").textContent = m; $("n-carry").textContent = carried;
+  }
+
+  function render() {
+    $("long").textContent = P.long;
+    $("dates").textContent = "";
+    $("dates").append(document.createTextNode(P.dates + " · "));
+    const code = el("code", null, P.cycle); $("dates").append(code);
+    const dl = new Date(P.deadline);
+    const when = isNaN(dl) ? P.deadline : dl.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+    const lede = $("lede");
+    lede.append(document.createTextNode(" With nothing ticked by " + when + ", the proposal goes in as it stands."));
+    $("how-pace").textContent = "Each lane's pace is what it closed since " + day(P.paceFrom) + ", per week. Half of that pace comes into the cycle as new tickets (at least 1, at most " + P.cycleMost + "); the other half is left for what it already has in progress. The same number again is proposed for the Revolution, the way its Horizon would choose.";
+    const lf = $("lane-filter");
+    const byLane = new Map(P.lanes.map((l) => [l.lane, l]));
+    const lanes = LANE_ORDER.filter((l) => byLane.has(l)).concat(P.lanes.map((l) => l.lane).filter((l) => !LANE_ORDER.includes(l)));
+    for (const ln of lanes) { const o = el("option", null, ln); o.value = ln; lf.append(o); }
+    const main = $("lanes"); main.textContent = "";
+    for (const ln of lanes) {
+      const info = byLane.get(ln);
+      const sec = el("section", "lane"); sec.dataset.lane = ln;
+      const head = el("div", "lane-head");
+      head.append(el("h2", null, ln));
+      head.append(el("span", "meta", (info.pace ? "closes about " + info.pace + " a week" : "nothing closed yet") + " · proposed " + info.cycle + " this cycle, " + info.revolution + " for the Revolution · " + info.backlog + " waiting"));
+      const reset = el("button", "reset", "Back to the proposal"); reset.type = "button";
+      reset.addEventListener("click", () => resetLane(ln));
+      head.append(reset);
+      sec.append(head);
+      if ((info.carry || []).length) {
+        const d = el("details", "carry"); d.append(el("summary", null, "Carries " + info.carry.length + " from " + P.previous + " if unfinished"));
+        const ul = el("ul");
+        for (const c of info.carry) { const li = el("li"); li.append(el("span", "tid", c.id + " "), document.createTextNode(c.title + " (" + c.status + ")")); ul.append(li); }
+        d.append(ul); sec.append(d);
+      }
+      for (const t of P.tickets) if (t.lane === ln) sec.append(buildRow(t));
+      sec.append(Object.assign(el("div", "empty", "Nothing proposed here. Choose All to see this lane's whole backlog."), { hidden: true }));
+      main.append(sec);
+    }
+    $("foot").textContent = "Proposal made " + new Date(P.made).toLocaleString() + " by tools/groom.py from Redmine; " + P.tickets.length + " tickets to groom, " + P.unlaned + " with a suggested lane.";
+    counts(); applyFilters();
+  }
+
+  async function write(id, body) {
+    if (!db || !canWrite) return;
+    const ref = db.doc("picks/" + P.cycle + "/tickets/" + id);
+    const prev = queue.get(id) || Promise.resolve();
+    setStatus("Saving...");
+    const job = prev.then(() => (body ? ref.set(body) : ref.delete()))
+      .then(() => setStatus("Saved. Rows you don't touch keep the proposal."))
+      .catch((e) => {
+        if (e && e.code === "invalid_argument") { canWrite = false; setStatus("This view can't save picks: only the page's owner and editors can.", true); rows.forEach((_, k) => paintRow(k)); }
+        else if (e && e.code === "quota_exceeded") setStatus("The page's store is full, so this pick wasn't saved.", true);
+        else setStatus("Not saved (" + ((e && e.code) || "error") + "). Pick it again to retry.", true);
+      });
+    queue.set(id, job);
+    return job;
+  }
+
+  function choose(t, patch) {
+    const next = Object.assign({}, eff(t), patch);
+    const asProposed = next.place === t.place && next.lane === t.lane;
+    if (asProposed) picks.delete(t.id); else picks.set(t.id, { place: next.place, lane: next.lane });
+    paintRow(t.id); counts();
+    if (!db) { setStatus("Not saved: sign in to claude.ai to keep your picks.", true); return; }
+    write(t.id, asProposed ? null : { ticket: t.id, place: next.place, lane: next.lane, at: new Date().toISOString() });
+  }
+
+  async function resetLane(ln) {
+    for (const t of P.tickets) {
+      if (t.lane !== ln || !picks.has(t.id)) continue;
+      picks.delete(t.id); paintRow(t.id);
+      await write(t.id, null);
+    }
+    counts(); applyFilters();
+  }
+
+  function paintDone() {
+    const b = $("done"); const d = doneDoc && doneDoc.done;
+    b.dataset.done = d ? "true" : "false";
+    b.textContent = d ? "Done ✓ (reopen)" : "I'm done";
+    b.disabled = !db || !canWrite;
+  }
+
+  $("done").addEventListener("click", async () => {
+    if (!db || !canWrite) return;
+    const next = !(doneDoc && doneDoc.done);
+    try {
+      await db.doc("picks/" + P.cycle).set({ cycle: P.cycle, done: next, at: new Date().toISOString() });
+      setStatus(next ? "Marked done. Your picks go in on " + P.start + "; untouched rows keep the proposal." : "Reopened. Keep picking.");
+    } catch (e) { setStatus("Couldn't mark it done (" + ((e && e.code) || "error") + ").", true); }
+  });
+
+  function setView(v) {
+    view = v;
+    for (const [id, name] of [["v-proposed", "proposed"], ["v-mine", "mine"], ["v-all", "all"]]) $(id).setAttribute("aria-pressed", String(v === name));
+    applyFilters();
+  }
+  $("v-proposed").addEventListener("click", () => setView("proposed"));
+  $("v-mine").addEventListener("click", () => setView("mine"));
+  $("v-all").addEventListener("click", () => setView("all"));
+  $("lane-filter").addEventListener("change", (e) => { laneOnly = e.target.value; applyFilters(); });
+  let qt = 0;
+  $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value.trim().toLowerCase(); applyFilters(); }, 150); });
+
+  async function connect() {
+    const cl = window.claude;
+    if (!cl || !cl.use) { setStatus("Open this page on claude.ai to save picks."); return; }
+    db = await cl.use("db");
+    if (!db) { setStatus("Sign in to claude.ai to save your picks; changes here are not kept.", true); return; }
+    const user = await cl.use("user");
+    if (user) { try { const can = await user.can("data.write"); if (can === false) canWrite = false; } catch (e) { /* not told: keep the inputs */ } }
+    if (!canWrite) setStatus("You can read this page; only its owner and editors save picks.");
+    rows.forEach((_, k) => paintRow(k)); paintDone();
+    const slow = setTimeout(() => setStatus("Your saved picks can't be reached yet; what you see may be out of date.", true), 10000);
+    db.collection("picks/" + P.cycle + "/tickets").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(slow);
+      picks.clear();
+      for (const d of snap.docs) { const v = d.data(); if (v && v.place) picks.set(d.id, { place: v.place, lane: v.lane }); }
+      rows.forEach((_, k) => paintRow(k)); counts(); applyFilters();
+      if (!snap.metadata.fromCache && !$("status").classList.contains("warn")) setStatus(picks.size ? "Your " + picks.size + " pick(s) are saved. Rows you don't touch keep the proposal." : "Nothing changed yet: the proposal stands as it is.");
+    }, (e) => { clearTimeout(slow); setStatus("Saved picks can't be read (" + ((e && e.code) || "error") + ").", true); });
+    db.doc("picks/" + P.cycle).onSnapshot((s) => { doneDoc = s.exists ? s.data() : null; paintDone(); }, () => {});
+  }
+
+  (async () => {
+    try {
+      const r = await fetch("proposal.json", { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      P = await r.json();
+    } catch (e) {
+      $("lanes").textContent = ""; $("lanes").append(el("div", "loading", "The proposal didn't load (" + e.message + "). Reload the page to try again."));
+      return;
+    }
+    render();
+    connect();
+  })();
+})();
+</script>

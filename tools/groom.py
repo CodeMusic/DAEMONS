@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""groom.py -- FRM grooming: what goes into the next cycle, and into the Revolution (T-651; FRM/README.md).
+
+The user, 2026-11-25: before each cycle the ops lane proposes, ranked by priority and then age, what goes into the
+Cycle Backlog and the Revolution Backlog; the user ticks it on a page; with no answer by the cycle's Monday, the top of
+the list goes in. Unfinished tickets of the cycle before carry into the new one.
+
+    python3 tools/groom.py propose --cycle R1C2F          # the proposal -> FRM/R1C2F Forward/grooming.json
+    python3 tools/groom.py apply --cycle R1C2F --picks P.json [--write]   # the user's picks into Redmine; dry run without --write
+
+THE PAGE is FRM/grooming.html, published as a private artifact with the proposal beside it as proposal.json. The user's
+answers live in the artifact's db: `picks/<cycle>` (done: true when they finish) and `picks/<cycle>/tickets/<id>`
+({place: cycle | revolution | later, lane}). A session reads them with ArtifactData and writes them to P.json as
+{"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}, ...}}. A ticket with no pick keeps the proposal.
+
+THE PROPOSAL, per lane: its pace is what it closed since the cut-over to Redmine (PACE_FROM), per week. Half of that
+pace comes into the cycle as new tickets (at least 1, at most CYCLE_MOST); the other half is left for what the lane
+already has in progress. The same number again is proposed for the Revolution, chosen the way its Horizon cycle would
+choose; the rest waits. A ticket with no lane gets a suggested one from its words, shown as suggested.
+
+THE RANKING reads the marks a ticket already carries (its State and description), then its age. A FORWARD cycle takes
+the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and waits for a check is
+saved for the HORIZON, which takes it first, with bugs. Last in both: tickets that wait on the user, and BROAD ones
+(a short name with no task in it, like "The Pi Zero device": an area, not a week's work). Within a mark, oldest first:
+the date in its From field or the start of its description (most tickets moved from the TODO files on 2026-11-17, so
+Redmine's own created date says nothing about them), then its number. Redmine's priority comes before all of it.
+"""
+import argparse
+import datetime
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tickets as tk  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+PACE_FROM = datetime.date(2026, 11, 18)   # the day after the cut-over's mass closes (T-581)
+CYCLE_MOST = 6
+OPEN_PLACES = ("Backlog", "Revolution Backlog", "Cycle Backlog")
+PRIORITY = {"Urgent": 0, "High": 1, "Normal": 2, "Low": 3}
+DATE = re.compile(r"20\d\d-\d\d-\d\d")
+
+# A lane suggested from a ticket's words, for tickets the migration left without one. First match wins, in order;
+# the project's own lane when nothing matches. Only a suggestion: the page shows it as one.
+SUGGEST = {
+    "companion": [
+        ("body", r"\bPiDog\b|\bEMBODIED\b"),
+        ("esp32", r"T-Watch|\bwatch\b|ESP32|\bBOX-3\b|AMOLED|Kode ?Dot|StickC|\bM5\b|\bCYD\b|\bLVGL\b|firmware/esp32|"
+                  r"\bCardputer\b(?! ?Zero)|\bTab5\b|LODESTONE|\bAtom\b|\b[Hh]andhelds?\b|\b[Ff]irmware\b|\b[Bb]oards?\b"),
+        ("pi-zero", r"Pi Zero|\bZero\b|Raspberry|\bPi ?5\b|uConsole|Hackberry|Cardputer ?Zero|LLM630|\bKit\b|"
+                    r"GamePi|firmware/pi|\bLinux board"),
+        ("hub", r"\bhub\b|\bserver\b|THE MESH|\bMESH\b|HOARD|ENGINE ROOM|COMMONS|\bTiiny\b|LiteLLM|\bn8n\b|"
+                r"\bVAULT\b|\bbackup|\bseer\b|Cloudflare|tailnet|Tailscale|daemons-hearth|daemons-server"),
+        ("docs", r"\bmanual\b|\bwiki\b|README|MICRO-START|QUICK-START|HARDWARE\.md|\bbook audio\b"),
+        ("app", r"."),
+    ],
+    "daemons": [
+        ("audio", r"\bmusic\b|\bsong|\bsound|\bcry\b|\bcries\b|\bSE_|\bvoice|\baudio|\bmidi\b|instrument|\bchord"),
+        ("art", r"\bsprite|\bdraw|\bredraw|\bart\b|\bpalette|\btiles?\b|\bicon|\bportrait|\bpicture"),
+        ("story", r"dialogue|\bstory\b|\bNPC|\bfable|\bparable|\bINDEX entr|\bwriting\b|\bverses?\b"),
+        ("ops", r"tools/|\brelease|\bRedmine|\bmacOS|\bbackup|Tailscale|Docker|roverbyteseer|\bdisk\b|\bsync\b|"
+                r"\bGitHub|\bCI\b|\bpush routine"),
+        ("docs", r"\bmanual\b|\bwiki\b|README|\bPDF\b"),
+        ("game", r"."),
+    ],
+    "eudaimonia": [("playground", r".")],
+    "embodied": [("body", r".")],
+}
+
+
+def all_issues(rm, query):
+    out, offset = [], 0
+    while True:
+        page = rm.call("GET", f"/issues.json?{query}&limit=100&offset={offset}")
+        out += page["issues"]
+        offset += 100
+        if offset >= page["total_count"]:
+            return out
+
+
+def lane_of(issue):
+    name = (issue.get("assigned_to") or {}).get("name", "")
+    return name[5:] if name.startswith("Lane ") else None
+
+
+def suggest(issue, project):
+    c = tk.cf(issue)
+    words = " ".join([issue["subject"], c.get("Where") or "", c.get("See") or ""])
+    for lane, pattern in SUGGEST[project]:
+        if re.search(pattern, words, re.I if lane not in ("esp32", "pi-zero") else 0):
+            return lane
+    return None
+
+
+FORWARD = {"priority": 0, "decided": 1, "plain": 2, "built": 3, "bug": 2, "user": 4, "broad": 5}
+HORIZON = {"built": 0, "bug": 0, "priority": 1, "decided": 2, "plain": 3, "user": 4, "broad": 5}
+
+
+def marks(issue):
+    """What the ticket's own words say about it: the user's PRIORITY, DECIDED, BUILT (and waiting for a check), a Bug,
+    waiting on the user, or BROAD."""
+    c = tk.cf(issue)
+    text = " ".join([c.get("State") or "", (issue.get("description") or "")[:1500]])
+    title = strip_id(issue["subject"])
+    found = set()
+    if re.search(r"\bPRIORITY\b", text):
+        found.add("priority")
+    if re.search(r"\bDECIDED\b|\bdecided\b", text):
+        found.add("decided")
+    if re.search(r"\bBUILT\b|\bbuilt, to check|FIRST PIECE BUILT", text):
+        found.add("built")
+    if (issue.get("tracker") or {}).get("name") == "Bug":
+        found.add("bug")
+    if re.search(r"the user's call|waits? on the user|waiting on the user|for the user to |asks? the user", text, re.I):
+        found.add("user")
+    if ":" not in title and len(title.split()) <= 5:
+        found.add("broad")
+    return sorted(found)
+
+
+def mark_rank(found, order):
+    if "priority" in found:
+        return order["priority"]
+    for worst in ("broad", "user"):
+        if worst in found:
+            return order[worst]
+    return min((order[m] for m in found if m in order), default=order["plain"])
+
+
+def age(issue):
+    """The day the ticket was asked for: its From field, else the first date in its description, else Redmine's."""
+    c = tk.cf(issue)
+    m = DATE.search(c.get("From") or "") or DATE.search((issue.get("description") or "")[:400])
+    return m.group(0) if m else issue["created_on"][:10]
+
+
+def cycle_folder(cy):
+    return ROOT / "FRM" / f"{cy['name']} {'Horizon' if cy['name'].endswith('H') else 'Forward'}"
+
+
+def propose(cycle_name, out=None, today=None):
+    cy = tk.frm_named(cycle_name)
+    today = today or datetime.date.today()
+    prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
+    rm = tk.Redmine("ops")
+    st = rm.statuses()
+    weeks = max((today - PACE_FROM).days, 7) / 7
+
+    closed = all_issues(rm, f"status_id=closed&closed_on=%3E%3D{PACE_FROM.isoformat()}")
+    pace = {}
+    for i in closed:
+        lane = lane_of(i)
+        if lane and i["status"]["name"] == "Closed":
+            pace[lane] = pace.get(lane, 0) + 1
+
+    working = [i for name in ("In progress", "Ready for Development", "Code Review", "Awaiting Feedback")
+               if name in st for i in all_issues(rm, f"status_id={st[name]}")]
+    carry = {}
+    for i in working:
+        if prev and (i.get("fixed_version") or {}).get("name") == prev["name"]:
+            carry.setdefault(lane_of(i) or "(none)", []).append(
+                {"id": tk.cf(i).get("Ticket"), "title": strip_id(i["subject"]), "status": i["status"]["name"]})
+
+    candidates = [i for name in OPEN_PLACES if name in st for i in all_issues(rm, f"status_id={st[name]}")]
+    ticket_list = []
+    for i in candidates:
+        c = tk.cf(i)
+        key = c.get("Ticket")
+        if not key or "-clash-" in key:
+            continue
+        project = tk.PROJECT_OF[key[0]]
+        lane = lane_of(i)
+        blocked = any((c.get(n) or "") not in ("", tk.EMPTY) for n in ("Blocked on", "Why not yet"))
+        ticket_list.append({
+            "id": key, "issue": i["id"], "project": project, "title": strip_id(i["subject"]),
+            "lane": lane or suggest(i, project), "suggested": lane is None, "from": age(i),
+            "status": i["status"]["name"], "priority": i["priority"]["name"], "blocked": blocked,
+            "version": (i.get("fixed_version") or {}).get("name"), "marks": marks(i),
+        })
+    number = lambda t: int(re.sub(r"\D", "", t["id"]) or 0)
+    kind = HORIZON if cy["name"].endswith("H") else FORWARD
+    by = lambda order: (lambda t: (t["blocked"], PRIORITY.get(t["priority"], 2), mark_rank(t["marks"], order),
+                                   t["from"], t["project"], number(t)))
+    ticket_list.sort(key=by(kind))
+
+    lanes = sorted({t["lane"] for t in ticket_list} | set(pace) | {k for k in carry if k != "(none)"})
+    summary = []
+    for lane in lanes:
+        per_week = pace.get(lane, 0) / weeks
+        n_cycle = max(1, min(CYCLE_MOST, round(per_week / 2)))
+        its = [t for t in ticket_list if t["lane"] == lane]
+        ready = [t for t in its if not t["blocked"]]
+        for t in its:
+            t["place"] = "later"
+        for rank, t in enumerate(ready, 1):     # the cycle, by its own kind of ranking
+            t["rank"] = rank
+            if rank <= n_cycle:
+                t["place"] = "cycle"
+        # the Revolution: what its next cycle would take, ranked its way (a Forward cycle's next is often the Horizon)
+        nxt = tk.frm_cycle(cy["n"] + 1)
+        if nxt["name"].split("C")[0] == cy["name"].split("C")[0]:
+            for t in sorted([t for t in ready if t["place"] == "later"],
+                            key=by(HORIZON if nxt["name"].endswith("H") else FORWARD))[:n_cycle]:
+                t["place"] = "revolution"
+        summary.append({"lane": lane, "pace": round(per_week, 1), "closedSince": pace.get(lane, 0),
+                        "cycle": sum(t["place"] == "cycle" for t in its),
+                        "revolution": sum(t["place"] == "revolution" for t in its),
+                        "backlog": len(its), "carry": carry.get(lane, [])})
+
+    doc = {
+        "cycle": cy["name"], "long": cy["long"], "dates": tk.frm_dates(cy), "start": cy["start"].isoformat(),
+        "end": cy["end"].isoformat(), "previous": prev["name"] if prev else None,
+        "revolution": cy["name"].split("C")[0],
+        "made": datetime.datetime.now().astimezone().isoformat(timespec="minutes"),
+        "deadline": f"{cy['start'].isoformat()}T08:00",
+        "paceFrom": PACE_FROM.isoformat(), "weeks": round(weeks, 2), "cycleMost": CYCLE_MOST,
+        "redmine": rm.url, "lanes": summary, "tickets": ticket_list,
+        "unlaned": sum(t["suggested"] for t in ticket_list),
+    }
+    path = Path(out) if out else cycle_folder(cy) / "grooming.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    head = json.dumps({k: v for k, v in doc.items() if k != "tickets"}, ensure_ascii=False, indent=1)
+    assert head.endswith("\n}")
+    path.write_text(head[:-2] + ',\n "tickets": [\n' + ",\n".join(" " + json.dumps(t, ensure_ascii=False)
+                                                                  for t in doc["tickets"]) + "\n ]\n}\n", encoding="utf-8")
+    print(f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)}): {len(ticket_list)} tickets to groom, "
+          f"{doc['unlaned']} with a suggested lane; pace since {PACE_FROM} over {weeks:.1f} weeks")
+    print(f"{'lane':<12}{'pace/wk':>8}{'cycle':>7}{'revol.':>7}{'backlog':>8}{'carries':>8}")
+    for s in summary:
+        print(f"{s['lane']:<12}{s['pace']:>8}{s['cycle']:>7}{s['revolution']:>7}{s['backlog']:>8}{len(s['carry']):>8}")
+    print(f"  -> {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}")
+    return doc
+
+
+def strip_id(subject):
+    return re.sub(r"^[TCEB]-\d+[a-z]?\s+", "", subject)
+
+
+def apply(cycle_name, picks_path, write, early=False):
+    """The user's picks (a ticket with no pick keeps the proposal) into Redmine, and the cycle before carried over."""
+    cy = tk.frm_named(cycle_name)
+    if write and datetime.date.today() < cy["start"] and not early:
+        raise SystemExit(f"{cy['name']} starts {cy['start']}: applying now would carry {cycle_name}'s predecessor while it "
+                         f"is still running. Wait for the Monday, or pass --early if the user asked for it.")
+    prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
+    proposal = json.loads((cycle_folder(cy) / "grooming.json").read_text(encoding="utf-8"))
+    given = json.loads(Path(picks_path).read_text(encoding="utf-8")) if picks_path else {"done": False, "picks": {}}
+    picks = given.get("picks", {})
+    rm = tk.Redmine("ops")
+    st, lanes = rm.statuses(), tk.lane_ids(rm)
+    for want in ("Ready for Development", "Cycle Backlog", "Revolution Backlog", "Backlog"):
+        if want not in st:
+            raise SystemExit(f"Redmine has no status {want!r}: T-650's statuses first (tools/redmine_setup_tickets.rb)")
+    versions = {p: rm.versions(p) for p in tk.PROJECT_OF.values()}
+    missing = [p for p, v in versions.items() if cy["name"] not in v]
+    if missing:
+        raise SystemExit(f"no version {cy['name']} in {', '.join(missing)}: tickets.py cycle --lane ops --make")
+    stamp = f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)})"
+    plan, counts = [], {}
+
+    if prev:   # the cycle before: what is unfinished carries into this one
+        for project in tk.PROJECT_OF.values():
+            vid = versions[project].get(prev["name"])
+            if not vid:
+                continue
+            for i in all_issues(rm, f"project_id={project}&fixed_version_id={vid}&status_id=open"):
+                key = tk.cf(i).get("Ticket")
+                plan.append((key, i["id"], {"fixed_version_id": versions[project][cy["name"]]},
+                             f"Carried from {prev['name']} into {stamp}: unfinished at the cycle's end."))
+                counts["carried"] = counts.get("carried", 0) + 1
+
+    for t in proposal["tickets"]:
+        pick = picks.get(t["id"]) or {}
+        place, lane = pick.get("place") or t["place"], pick.get("lane") or t["lane"]
+        whose = "the user's pick" if pick.get("place") else "the proposal, unanswered"
+        lane_id = lanes.get(lane)
+        if place == "cycle":
+            issue = {"status_id": st["Ready for Development" if lane_id else "Cycle Backlog"],
+                     "fixed_version_id": versions[t["project"]][cy["name"]]}
+            note = f"Groomed into {stamp} ({whose})" + (f", for lane {lane}." if lane_id else ".")
+        elif place == "revolution":
+            issue = {"status_id": st["Revolution Backlog"]}
+            note = f"Groomed into the Revolution Backlog of {proposal['revolution']} ({whose})" + \
+                   (f", for lane {lane}." if lane_id else ".")
+        else:
+            if t["status"] == "Backlog" and not pick.get("lane"):
+                counts["later"] = counts.get("later", 0) + 1
+                continue   # stays where it is
+            issue = {"status_id": st["Backlog"]}
+            note = f"Back to the Backlog at grooming for {cy['name']} ({whose})."
+        if lane_id:
+            issue["assigned_to_id"] = lane_id
+        plan.append((t["id"], t["issue"], issue, note))
+        counts[place] = counts.get(place, 0) + 1
+
+    print(f"{'WRITING' if write else 'DRY RUN'}: {stamp}; picks given for {len(picks)} ticket(s)"
+          f"{', marked done' if given.get('done') else ''}")
+    for k in ("carried", "cycle", "revolution", "later"):
+        print(f"  {k:<11}{counts.get(k, 0):>5}")
+    if not write:
+        for key, _, issue, note in plan[:12]:
+            print(f"    {key}: {note}")
+        if len(plan) > 12:
+            print(f"    ... and {len(plan) - 12} more")
+        return
+    for key, issue_id, issue, note in plan:
+        rm.call("PUT", f"/issues/{issue_id}.json", {"issue": {**issue, "notes": note}})
+    print(f"written: {len(plan)} ticket(s)")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd")
+    p = sub.add_parser("propose", help="rank the backlog and propose the next cycle and the Revolution")
+    p.add_argument("--cycle", required=True, help="the cycle being groomed: R1C2F, R1C3H, R2C1F ...")
+    p.add_argument("--out", help="where to write the proposal (default FRM/<cycle folder>/grooming.json)")
+    a = sub.add_parser("apply", help="the user's picks into Redmine (dry run without --write)")
+    a.add_argument("--cycle", required=True)
+    a.add_argument("--picks", help='JSON {"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}')
+    a.add_argument("--write", action="store_true")
+    a.add_argument("--early", action="store_true", help="apply before the cycle's Monday (only if the user asked)")
+    # check_generators.py runs every tool bare and with --write: both only print what this tool does.
+    argv = sys.argv[1:]
+    if argv in ([], ["--write"]):
+        print(__doc__)
+        return
+    args = ap.parse_args(argv)
+    if args.cmd == "propose":
+        propose(args.cycle, args.out)
+    elif args.cmd == "apply":
+        apply(args.cycle, args.picks, args.write, args.early)
+
+
+if __name__ == "__main__":
+    main()

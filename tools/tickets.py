@@ -66,6 +66,8 @@ STATUS = [("Ready", "Ready"), ("Blocked", "Blocked"), ("Wants a decision", "Need
 # In progress -> (Code Review) -> Closed, and Awaiting Feedback for a question. Ready and Needs decision are the old
 # names, used only where Redmine has not got the new ones yet.
 QUEUED = ("Ready for Development", "Cycle Backlog", "Ready", "Revolution Backlog", "Backlog")
+WORK_ORDER = ["In progress", "Code Review", "Ready for Development", "Cycle Backlog", "Awaiting Feedback", "Blocked",
+              "Ready", "Revolution Backlog", "Backlog", "Needs decision", "Deferred"]
 
 
 def status_of(statuses, new, old):
@@ -659,9 +661,13 @@ def mine(rm, project=None):
     for proj in ([project] if project else PROJECT_OF.values()):
         issues = rm.call("GET", f"/issues.json?project_id={proj}&assigned_to_id=me&status_id=open"
                                 f"&sort=priority:desc,id&limit=100")["issues"]
+        # T-651: a lane's cycle first -- what it is doing, then what is ready for it, then the backlogs
+        issues.sort(key=lambda i: WORK_ORDER.index(i["status"]["name"]) if i["status"]["name"] in WORK_ORDER
+                    else len(WORK_ORDER))
         print(f"{proj}: {len(issues)} open for {me['login']}")
         for i in issues:
-            print(f"  {i['subject'][:110]}  ({i['status']['name']}, {i['priority']['name']})")
+            cycle = f", {i['fixed_version']['name']}" if i.get("fixed_version") else ""
+            print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']})")
 
 
 def needs_cutover(what):

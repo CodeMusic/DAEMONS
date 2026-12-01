@@ -63,9 +63,24 @@ Backlog and every Needs decision to Awaiting Feedback; `tickets.py new` opens in
 Feedback, and EUDAIMONIA's dashboard counts Code Review as work in hand and lists the backlogs as NEXT, nearest first.
 Redmine keeps the name *In progress* (one word changed in five places for nothing).
 
-**Grooming**: before each cycle the ops lane proposes, ranked by priority and age, what goes into the Revolution
-Backlog (before a Revolution) and the Cycle Backlog (before each cycle); the user ticks it on a page. With no answer by
-the Monday, the top of the list goes in.
+**Grooming** (T-651): before each cycle the ops lane proposes what goes into the Cycle Backlog and the Revolution
+Backlog; the user picks on [FRM Grooming](https://claude.ai/artifact/NBjznGy4HbKQZBiAuSN35Y), a private page where a row
+left alone keeps the proposal. With no answer by the cycle's Monday, the proposal goes in as it stands.
+
+- `python3 tools/groom.py propose --cycle R1C2F` ranks the backlog and writes `FRM/R1C2F Forward/grooming.json`, which is
+  published beside the page as `proposal.json` (the same page every cycle; its source is `FRM/grooming.html`).
+- **The ranking**: Redmine's priority, then the marks a ticket already carries, then its age (the date it was asked for).
+  A Forward cycle takes the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and
+  waits for a check goes to the Horizon, which takes it first, with bugs; tickets that wait on the user and broad ones
+  (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6), and the
+  same number again for the Revolution, chosen the way its next cycle would choose.
+- **On the Monday** a session reads the page's `picks/<cycle>` and `picks/<cycle>/tickets` with ArtifactData, writes
+  them as `{"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}`, and runs
+  `python3 tools/groom.py apply --cycle R1C2F --picks P.json --write`: the cycle before's unfinished tickets carry
+  over, a cycle pick becomes Ready for Development for its lane in the cycle's version, a Revolution pick becomes
+  Revolution Backlog. It refuses to write before the Monday.
+- Lanes then see their cycle first: `tickets.py mine` lists In progress, Code Review, Ready for Development and then
+  the backlogs, each ticket with its cycle.
 
 **Awaiting Feedback.** The agent's comment starts **`Requesting Feedback From: @<account>`**. Tagging the admin
 account asks the user; tagging a lane's account asks that lane's agent, which answers in the ticket, the way sessions
