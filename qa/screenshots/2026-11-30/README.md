@@ -55,3 +55,9 @@ NOTES on JOURNEY: your own notes and lists apart from the game's NOTEBOOK; a lis
 C-628: the HackberryPi's new front, drawn on a Mac as its 360x360 canvas (DRAFT words; pretend networks and a pretend release). THE THRESHOLD's doors, THE SANCTUM, NETWORK and its passphrase, PROGRAM, POWER, DEPART asking once more, and the doors on the first 320x170 canvas. Not yet seen on the handheld (companion 3406fdab).
 
 ![30Nov2026 - C628 - THE THRESHOLD and THE SANCTUM on the HackberryPis canvas - 10](30Nov2026%20-%20C628%20-%20THE%20THRESHOLD%20and%20THE%20SANCTUM%20on%20the%20HackberryPis%20canvas%20-%2010.png)
+
+### 30Nov2026 - C589 - CONTENT SHARES on a scratch save - 12
+
+C-589 on the companion's site with a made-up save (half the pages found): every QR code's share once, named from its address, found pages named and the rest counted, Listen or Read.
+
+![30Nov2026 - C589 - CONTENT SHARES on a scratch save - 12](30Nov2026%20-%20C589%20-%20CONTENT%20SHARES%20on%20a%20scratch%20save%20-%2012.jpg)
