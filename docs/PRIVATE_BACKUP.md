@@ -10,9 +10,14 @@ The development laptop (**DAEMONS-M2cBook**) and the always-on server (**DAEMONS
 private files, kept the same by [Syncthing](https://syncthing.net) over the tailnet only (no global discovery, no
 relays, each machine listening only on its tailnet address).
 
-- **What is shared** is exactly the `!/` lines of each repository's `.stignore` (DAEMONS and daemons-companion);
-  everything else is ignored, so nothing git tracks is ever moved by Syncthing. `.stignore`, `.stfolder/` and
-  `.stversions/` are themselves git-ignored.
+- **What is shared** is exactly the `!/` lines of each repository's root `.stignore` (DAEMONS and daemons-companion),
+  so nothing git tracks is ever moved by Syncthing. That file is **the list**, not a Syncthing folder of its own:
+  `tools/private_sync.py` makes one Syncthing folder per line (a directory is a folder rooted at it; a file or glob, a
+  folder rooted at its parent sharing only that name). Change the list on **both** machines, then run
+  `python3 tools/private_sync.py --write` on each. *Why not the repo root (as until 2026-11-30)*: a shared path below
+  the top level stops Syncthing skipping ignored directories, so every scan walked the whole repo -- worktrees,
+  node_modules -- about ten minutes each hour, and new files waited behind it. Now a new file crosses in about twenty
+  seconds. `.stignore`, `.stfolder/` and `.stversions/` are git-ignored at any depth.
 - **Each machine's own state is not shared**: the companion's `.hub`, `.hub-sync`, `server/companion.sqlite` and
   `server/config.json`, EUDAIMONIA's `data/`, the `.claude/` settings.
 - **Nothing is lost to a change or a deletion**: every file Syncthing replaces or deletes is kept in that repository's
