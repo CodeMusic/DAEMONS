@@ -4,7 +4,7 @@ title: DAEMONS press kit
 
 # How to use this kit {.t-CONTEXT .unnumbered}
 
-This is the promotional companion to *The Fourth Review* (revised for release **v11.382.1**, design bible **v11.382**, 17 November 2026). The review says what is true and what is not yet; this kit says it out loud, and it **only says things the
+This is the promotional companion to *The Fourth Review* (revised for release **v11.422.1**, design bible **v11.422**, 1 December 2026). The review says what is true and what is not yet; this kit says it out loud, and it **only says things the
 review found to be true**. Where a feature is in testing, the copy says so.
 
 Three kinds of page are in here:
@@ -52,8 +52,9 @@ Everything DAEMONS says about itself fits under one of three. Lead with the firs
 
 A full adventure on the Game Boy Advance -- towns, routes, eight leaders, a rival, a mystery -- in **two editions,
 CONTENT and CONTEXT**: one story, told two ways, with the same type chart in both. Seventeen types named for how
-minds work (LOGIC, CONTEXT, LATENT, SIGNAL, ENTROPY...), every one of Kanto's 151 creatures reborn as a DAEMON, and
-books hidden in the world to find and read. It never explains itself. You work it out.
+minds work (LOGIC, CONTEXT, LATENT, SIGNAL, ENTROPY...), every one of Kanto's 151 creatures reborn as a DAEMON, an original score
+-- every song, sound and cry -- in which every daemon has a song of its own, and books hidden in the world to find and
+read. It never explains itself. You work it out.
 :::
 
 {{frame battle|"A battle: the routine menu, with the INDEX and PERSPECTIVE on the shoulder buttons." crystal|"CRYSTAL CLEAR, who studies DAEMONS as a profession."}}
@@ -97,7 +98,8 @@ And until the review's output filter lands, never promote linking an *uncensored
 | **Local AI** | AX630 module on the hub; LM Studio via the companion server; Tiiny (runs on the hub); any OpenAI-compatible endpoint -- Ollama, LM Studio -- from the hub or the phone, and the phone's on-device model (*in testing*) |
 | **Price** | Free. A fan project, never sold |
 | **What you need** | A FireRed or LeafGreen you own. **No ROM is distributed** -- a patch is applied to yours |
-| **Current release** | v11.382.1 (17 November 2026) |
+| **Music** | An original score: every song, battle theme, sound and cry a player hears. Every daemon has its own song -- play it, and it comes |
+| **Current release** | v11.422.1 (1 December 2026) |
 | **Manuals** | MICRO-START (5 pp) · QUICK-START (25 pp, large type) · the player's manual · *Playing together* · *A bigger mind* (Tiiny) · *The Old Word* (why DAY-mons) · *Principles of Mind* (the in-game school's textbook) |
 | **Source** | github.com/CodeMusic -- DAEMONS (design), pokefirered-daemons (the game), daemons-companion (app, server, firmware), daemons-eudaimonia (browser) |
 
@@ -165,6 +167,7 @@ One caption per card, ready to paste. Hashtags last, five at most; leave them of
 | 10 | **Any board can host one** | A watch, a pocket keyboard, a radio with a dial. Most LilyGO and M5Stack boards can host a daemon -- one daemon to each. #DAEMONS #ESP32 #M5Stack #LilyGO |
 | 11 | **Bring your own game** | DAEMONS is free and never sold. You bring the FireRed or LeafGreen you own; a patch makes DAEMONS from it. No ROM is ever shared. #DAEMONS #FanGame |
 | 12 | **It never explains itself** | Books hidden in the world. A record you fill in. A story told in pieces, at your own pace. You work it out. #DAEMONS |
+| 13 | **Every daemon sings** | Every daemon has a song, and its cry is the first seven notes. Play the song, and it comes. Learn it, and the daemon colours in. #DAEMONS #GameMusic #chiptune |
 
 # A two-week plan {.t-GROWTH}
 
@@ -186,6 +189,7 @@ A suggestion, not a schedule. One card a day is plenty; the replies matter more 
 | 12 | Card 9, *A mind in your house* | For the local-AI crowd -- say *in testing* until it has been tried by hand |
 | 13 | Card 5, *Crystal Clear* | A character people can quote |
 | 14 | Card 12, *It never explains itself* | Ends on the mystery; invites the long-form players |
+| + | Card 13, *Every daemon sings*, with a short clip of a song summoning its daemon | Sound travels further than a still; for the game-music and chiptune crowd |
 
 # The cards {.t-VECTOR .unnumbered}
 
@@ -303,4 +307,13 @@ PNGs. The colour band at the top of each is the type its idea belongs to.
 <p>Books hidden in the world. A record you fill in. A story told in pieces, at your own pace.</p>
 <div class="art">{{frame index-toc|"THE INDEX"}}</div>
 <div class="foot"><span><b>DAEMONS</b></span><span>you work it out</span></div>
+</div>
+
+<div class="card t-SIGNAL">
+<div class="stripe"></div>
+<div class="k">13 · THE SONG</div>
+<h2>Every daemon has a song.</h2>
+<p>Its cry is the first seven notes. Play the song, and it comes. Learn it, and it colours in.</p>
+<div class="art">{{sprite.small MUSAI CAREMUSAI SEEKMUSAI CODEMUSAI LENSMUSAI}}</div>
+<div class="foot"><span><b>DAEMONS</b> · an original score</span><span>every song a DRAFT</span></div>
 </div>
