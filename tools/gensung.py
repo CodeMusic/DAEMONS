@@ -121,19 +121,38 @@ CACHE = os.path.expanduser("~/.cache/daemons/gensung")
 SING_LIKE = " It says these words slowly and evenly, each syllable clear, as if singing them softly."
 
 
-def tiiny(recipe):
+#  T-614 (the user, 2026-12-01: "each daemons voice"): its recipe made to SING -- what makes a voice unpitched (breathy,
+#  breathless, a hidden laugh, a rasp) turned clear, the closing "It is a ... creature" sentences left out for room (a
+#  long instruction made the Tiiny answer 500), and how it sings said last. Its pitch, pace and character stay its own.
+SINGING_SWAPS = [("a breathy voice", "a clear voice"), ("breathy", "clear"), ("a little breathless with eagerness", "bright with eagerness"),
+                 ("has a little laugh hidden in its voice", "smiles as it sings"), ("rasps softly at the end of phrases",
+                 "softens at the end of phrases"), ("slightly husky", "warm"), ("hushed", "soft"), ("muffled", "soft")]
+SINGS = " It sings these words softly and in tune, a clear voiced tone, each vowel held."
+
+
+def singing_recipe(recipe):
+    import re
+    r = re.sub(r"\s*It is an? [^.]*creature\.", "", recipe)
+    r = r.replace(" Not a human adult: a small living creature.", "")
+    for a, b in SINGING_SWAPS:
+        r = r.replace(a, b)
+    return r.strip() + SINGS
+
+
+def tiiny(recipe, sing=False):
     import hashlib, io, json, urllib.request, bookaudio as ba
     key = {"k": None}
     def say(text):
         text = ba.speakable(text)
-        path = os.path.join(CACHE, hashlib.sha1((recipe + SING_LIKE + "|" + text).encode()).hexdigest() + ".wav")
+        said = singing_recipe(recipe) if sing else recipe + SING_LIKE
+        path = os.path.join(CACHE, hashlib.sha1((said + "|" + text).encode()).hexdigest() + ".wav")
         if not os.path.exists(path):
             if key["k"] is None:
                 key["k"] = subprocess.run(["ssh", "-o", "ConnectTimeout=10", "roverbyte@roverbyteseer",
                                            "grep -h LITELLM_MASTER_KEY ~/.litellm.env | head -1 | cut -d= -f2-"],
                                           capture_output=True, text=True).stdout.strip().strip("\"'")
             body = json.dumps({"model": "tiiny-voice", "input": text, "voice": "default", "response_format": "wav",
-                               "instructions": recipe + SING_LIKE}).encode()
+                               "instructions": singing_recipe(recipe) if sing else recipe + SING_LIKE}).encode()
             req = urllib.request.Request(LITELLM + "/audio/speech", data=body, headers={
                 "Authorization": "Bearer " + key["k"], "Content-Type": "application/json"})
             for tries in (1, 2):                                   # the Tiiny may be busy with another's line: once more
@@ -149,6 +168,30 @@ def tiiny(recipe):
         y, sr = sf.read(path, dtype="float32")
         return (y if y.ndim == 1 else y.mean(axis=1)), sr
     return say
+
+
+def cut_words(y, sr, n):
+    """A line said with a pause between its words, into n words: cut at the middle of its n-1 longest quiet runs (frames
+    under a tenth of its loudest); None when it has fewer quiet runs than that (it ran its words together)."""
+    hop = sr // 100
+    env = np.array([np.sqrt(np.mean(y[i:i + hop] ** 2)) for i in range(0, max(1, len(y) - hop), hop)])
+    quiet = env < env.max() * 0.1
+    runs, i = [], 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]:
+                j += 1
+            if i > 0 and j < len(quiet):                            # inside the line, not its ends
+                runs.append((j - i, (i + j) // 2))
+            i = j
+        else:
+            i += 1
+    if len(runs) < n - 1:
+        return None
+    mids = sorted(m for _, m in sorted(runs, reverse=True)[:n - 1])
+    edges = [0] + [m * hop for m in mids] + [len(y)]
+    return [y[a:b] for a, b in zip(edges, edges[1:])]
 
 
 def cut_line(y, sr, n):
@@ -214,7 +257,34 @@ def rubberband(seg, sr, ratio, semis):
     return y if y.ndim == 1 else y.mean(axis=1)
 
 
-def take(name, sung, say, parts, words, sp, whole=False):
+def tune(z, sr, midi, slice_s=0.08):
+    """A syllable held on its note: cut into slices (80 ms, half overlapping), each slice's own pitch moved to the note's
+    nearest octave and the slices laid back under a Hann window -- so a voice that sings its own little melody inside a
+    syllable is held flat on the note. A slice with no pitch to find is left as it is."""
+    n = int(slice_s * sr)
+    if len(z) < n * 2:
+        return z
+    hop, win = n // 2, np.hanning(n).astype(np.float32)
+    out, norm = np.zeros(len(z) + n, dtype=np.float32), np.zeros(len(z) + n, dtype=np.float32)
+    for a in range(0, len(z) - n + 1, hop):
+        piece = z[a:a + n]
+        mine = own_midi(piece, sr)
+        if mine is not None:
+            semis = midi - mine
+            while semis > 7:
+                semis -= 12
+            while semis < -7:
+                semis += 12
+            if abs(semis) > 0.15:
+                piece = rubberband(piece, sr, 1.0, semis)[:n]
+                if len(piece) < n:
+                    piece = np.pad(piece, (0, n - len(piece)))
+        out[a:a + n] += piece * win
+        norm[a:a + n] += win
+    return (out / np.maximum(norm, 1e-3))[:len(z)]
+
+
+def take(name, sung, say, parts, words, sp, whole=False, apart=False, tuned=False):
     import librosa
     k = g.by_name(sp, name)
     p = parts[k]
@@ -228,7 +298,22 @@ def take(name, sung, say, parts, words, sp, whole=False):
     ws = words.get(k) or words.get(int(k))
     counts = [len(v.split_syllables("".join(c for c in w if c.isalpha() or c == "'") or "a")) for w, _ in ws]
     pieces = []                                                    # (note index, the syllable's sound, sr)
-    if whole:                                                      # the line said once, cut into its syllables
+    if whole and apart:                                            # said once, a pause between words: words, then syllables
+        y, sr = say(", ".join(w.strip(".,;:!?\"'\u201c\u201d-") for w, _ in ws) + ".")
+        y = trim(y, sr)
+        wsegs = cut_words(y, sr, len(ws))
+        segs = []
+        if wsegs is None:
+            segs = cut_line(y, sr, sum(counts))
+        else:
+            for wseg, n in zip(wsegs, counts):
+                segs += cut(trim(wseg, sr), sr, n)
+        i = 0
+        for (word, first), n in zip(ws, counts):
+            for j in range(n):
+                pieces.append((first + j, segs[i], sr))
+                i += 1
+    elif whole:                                                    # the line said once, cut into its syllables
         y, sr = say(" ".join(w for w, _ in ws))
         segs = cut_line(trim(y, sr), sr, sum(counts))
         i = 0
@@ -262,6 +347,8 @@ def take(name, sung, say, parts, words, sp, whole=False):
                 while semis < -7:
                     semis += 12
         z = rubberband(seg, sr, ratio, semis)
+        if tuned and sung:                                         # held flat on its note, slice by slice
+            z = tune(z, sr, midi)
         z = librosa.resample(z, orig_sr=sr, target_sr=g.SR)
         fade = min(len(z) // 4, g.SR // 100)
         if fade:
