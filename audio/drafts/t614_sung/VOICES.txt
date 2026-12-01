@@ -7,3 +7,9 @@ voices.mp3, in order:
   TANGENT, B its own voice: A thin and silvery voice, pitched higher than most of its kind; it speaks slowly and deliberately and lightly rolls its r's. Like all of its kind it has a smooth, flowing, musical voice with long easy phrases, like water, with a touch of quick. It is a heading creature. Not a human adult: a small living creature.: Water does not know where the sea is. It knows which way is down from here, and that is enough.
   PENPHIN, A Kokoro 'friend': From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
   PENPHIN, B its own voice: A reedy voice, surprisingly deep for its size; it speaks slowly and deliberately and has a little laugh hidden in its voice. Like all of its kind it has a thoughtful, attentive, mid-pitched voice that pauses to notice things, with a touch of smooth. It is a concord creature. Not a human adult: a small living creature.: From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
+
+2026-12-01, the user's choice: EACH DAEMON'S OWN VOICE. Made to sing: gensung.singing_recipe (its recipe with what makes
+a voice unpitched turned clear, "It sings these words softly and in tune" said last), the verse said with a pause
+between words and cut at those pauses first (cut_words), each syllable held on its note slice by slice (tune).
+own_tuned.mp3 (ROVERCUB, TANGENT, PENPHIN): on its note 92%, 100%, 75% of the syllables that carry a pitch
+(own_singing.mp3, before tuning: 38%, 80%, 56%; voices.mp3's B takes, the first try: 77%, 66%, 25%).
