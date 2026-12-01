@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.418**
+**A total conversion — the living design bible, v11.419**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -9599,9 +9599,44 @@ its chapters with a passage of the lore and then teaching plainly.* **Each reach
 app's book pages, and each gets its own voice, chosen with the user from samples (T-543).** *Lineage: THE PAINTED
 MIRROR (`docs/lineage.md`).*
 
+### 9.40 Two ways of speaking -- words on the mainland, emoji on the islands, reversed in the groves -- *asked for 2026-11-26, its why answered 2026-11-29 (T-657); nothing built; DRAFT*
+
+***The two halves of the world speak differently*** (the user, 2026-11-26). **The mainland speaks in ordinary words and
+its groves in emoji; the islands speak in emoji, grouped and spaced as ideas -- sometimes as a past, a present and a
+future side by side -- and their groves in the game's own letter symbols.** *It is 4.35's holographic rule again: each
+world hides the other half, so each half's groves speak the other half's tongue.* **The S.S. ANNE is where it is spoken
+of** -- *ports that seem to speak other languages and agree without knowing it, language itself the living thing* --
+**and nobody there says why.**
+
+***Why, in the user's words (2026-11-29).*** **Emoji are the language of the side that presents the whole** --
+*top-down, free-associative, less bound to time*; **words are the language of the side that works in order** --
+*sequential, cause and effect, bound to time.* *That is 0.5's reading carried into speech: a serial mind has time in
+it, and the parallel side has no need of it.* **The player who comes to hold both is the game's PARALLAX: two eyes,
+and no blind spot.** *It is echoed everywhere the game is already two -- the two editions, REASON and INSTINCT (0.7),
+the mainland's measuring and the islands' perspective (4.35), and the two books mended into one (4.40).*
+**PARALLAX is proposed as a routine's name, not yet placed.**
+
+***What is sourced, and what is not.*** *Cohn, Engelen and Schilperoord (2019, "The grammar of emoji?", Cognitive
+Research: Principles and Implications) found that emoji written beside text mostly borrow their order from the text
+around them rather than carrying a grammar of their own* -- **which is why the islands' emoji are grouped and spaced as
+ideas, not strung into sentences.** *The hemisphere reading is McGilchrist's, and 0.5 already marks it as
+interpretation; the time half of it is a metaphor this project builds with, not a finding.* **0.2's rule holds: a
+decision about what the game is made of, not evidence about brains.**
+
+***Craft rules.*** **Rule 1: nobody in the game says hemisphere, emoji, left, right, or what the two tongues mean** --
+*the player only hears the mainland talk and sees the islands answer in pictures, and finds the groves turned the other
+way.* **Rule 3 is untouched**: *nothing here is a pathology.*
+
+***What is not decided yet*** (section 10, Open): *how much of the islands speaks in emoji (every person, or only
+some, and signs?); how the player comes to read it (whether anything ever puts it back into words); which letter
+symbols the islands' groves use; where PARALLAX goes; and how it is drawn -- the GBA's font has no emoji, so each would
+be a glyph of our own in the manner of the follower's daemon-emoji (T-431), inside a message box's 208px.*
+
 ## 10. DECISION LOG
 
 ### Settled
+
+- **Two ways of speaking in the bible (9.40, 2026-11-30)** — the user's ask (T-657, 2026-11-26) and its why (2026-11-29): words on the mainland and emoji in its groves, emoji grouped as ideas on the islands and the game's letter symbols in theirs; emoji the language of the side that presents the whole, words of the side that works in order; the player who holds both the game's PARALLAX, proposed as a routine's name. Nothing built; DRAFT.
 
 - **DAEMONS EMBODIED reviewed (T-617, 2026-11-24)** — the user's answers to the design's twelve questions, by multiple choice: braces, the old brackets still read; the first build a Pi Zero 2 W with an LLM630 Compute Kit as its brain (the first PiDog kit, Robot HAT V4; a Pi 5 with the newer HAT later, perhaps); the body keeps a learned action; ROAM; no practice alone; one wake word of our own and a touch; its own voice kept and words that grow; a Redmine project and lane of its own, BODIES, tickets B-; THE BRAIN's interface to its own repository now; every word kept; the DESIGNS shelf, read aloud. **Two additions of the user's**: where a body thinks is a setting (ON BOARD, MESH, HYBRID; a frontier model only on request and approval), and a body learns to speak as it learns to move. 9.38.
 
@@ -9843,6 +9878,7 @@ Kept here because the reasoning is worth more than the outcome.
 
 ### Open
 
+- **How the two ways of speaking are built** (*T-657, 9.40*): **how much of the islands speaks in emoji, how the player comes to read it, which letter symbols the islands' groves use, where PARALLAX goes, and how an emoji is drawn on the GBA** (*a glyph of our own, as T-431's daemon-emoji*). *To the user by multiple choice before any line is written.* 9.40.
 - **What DAEMONS EMBODIED still leaves open** (*T-617, after the user's review of 2026-11-24*): **the wake word itself** (*RoverByteOS used "hey rover"*); **the kit on the bench** (*the Zero's one USB port, the kit's power, how fast it hears and speaks, how much of a daemon fits in 128 to 256 tokens, where it sits under the fur*); **the book's voice** (*three samples for the user*); **whether a daemon's speech also starts small on the phone and the watch**; **the second robot's name and API.** 9.38.
 - ~~**DAEMONS EMBODIED's twelve questions** (*T-617; the user's review, 2026-11-24 onward*). **The book's Part 15, each with a recommendation**: *braces with the old brackets still read; which PiDog kit and which Pi; the body keeps a learned action; it walks only with ROAM on; it never practises alone; what wakes it; a plain voice when alone; its own Redmine project and lane; THE BRAIN's interface moved to its own repository; the words (BODY, WRAPPER, SHEET, ACTION, BEAT, GATE, MANNER, ROAM, PRACTICE, SHOWN, TRIED, FOUND, EMBODY); a DESIGNS shelf in the LIBRARY and whether a design is read aloud; the second robot's name and API.* 9.38.~~ ***Answered 2026-11-24 by multiple choice; see Settled.***
 - **Is the player's balance shown, and how?** (*T-616; the user, 2026-11-23, to be asked again 2026-11-24 after a field test: "balance does represent intelligence (mark) and understanding (root) so we would miss the truth of balance if we hid that"*). **0.7's rule 2 keeps ROOTS uncounted**, *so for now the lean is only heard and seen.* 0.7.
