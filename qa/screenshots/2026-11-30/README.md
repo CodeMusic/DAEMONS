@@ -216,3 +216,9 @@ C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless 
 THE AETHER at https://aether.daemons.codemusic.ca: the passkey gate over https (C-648, companion 546a2b2e)
 
 ![30Nov2026 - C648 - THE AETHER live on its public name - 53](30Nov2026%20-%20C648%20-%20THE%20AETHER%20live%20on%20its%20public%20name%20-%2053.jpg)
+
+### 30Nov2026 - C462 - SUMMON a go and an ask - 56
+
+SUMMON on the uConsole's canvas (C-462), drawn on the Mac: HOW MUCH BATTERY ran at once; RESTART DAEMONS stopped to ask. DRAFT, not yet on a device.
+
+![30Nov2026 - C462 - SUMMON a go and an ask - 56](30Nov2026%20-%20C462%20-%20SUMMON%20a%20go%20and%20an%20ask%20-%2056.png)
