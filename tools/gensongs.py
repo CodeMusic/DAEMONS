@@ -381,6 +381,11 @@ def songs_table(sp=None):
     if sp is not None:
         sp = {k: v for k, v in sp.items() if v.get("name") and v["name"] != "?"}
     sp, paths, parts = build(sp)
+    import genverses                                      # C-485 (T-610's app half): each verse's words on their notes
+    verses, chorus_words = genverses.words_for_forms(sp, paths)
+    for f, part in parts.items():
+        if f in verses:
+            part["sung"] = [[w, n] for w, n in verses[f]]
     srows = summon_rows(engine_rows(sp))[0]               # C-419 (3): T-598's openings, as the engine's daemon_summons.h has them
     import genshinysongs                                  # C-482: T-602's shiny notes, as the engine's daemon_song_shiny.h has them
     shiny = {}
@@ -403,7 +408,9 @@ def songs_table(sp=None):
                   "until T-599 writes it), its first seven notes its HOOK (its summon, unique in shape); a note's beats "
                   "hold the rest after it, and it sounds at most ring beats. chorus: a final form's hidden CHORUS, one run "
                   "between each two of its verses (notes [midi, beats], bass, its key), sung only once the final form "
-                  "knows its own verse whole; words, a few words shown in italics between the verses' quotes. Every note DRAFT.",
+                  "knows its own verse whole; words, a few words shown in italics between the verses' quotes. C-485 "
+                  "(T-610's app half): sung, a verse's or a chorus run's words as it sings them -- [the word, the note its "
+                  "first syllable is sung on], the same words the engine's daemon_song_words.h prints. Every note DRAFT.",
         "ring": NOTE_RING,
         "window": WINDOW,
         "static": {"candidates": STATIC, "floor": 0, "chord": CHORD, "cents": CHORD_CENTS, "trueCents": TRUE_CENTS},
@@ -414,7 +421,8 @@ def songs_table(sp=None):
         "parts": parts,
         "songs": {k: paths[k] for k in sp},
         "chorus": {k: [{"notes": c["notes"], "bass": c["bass"], "tonic": c["tonic"], "minor": c["minor"],
-                        "key": key_name(c["tonic"], c["minor"]), "bpm": c["bpm"], "words": c["words"]} for c in gaps]
+                        "key": key_name(c["tonic"], c["minor"]), "bpm": c["bpm"], "words": c["words"],
+                        **({"sung": [[w, n] for w, n in chorus_words[k]]} if k in chorus_words else {})} for c in gaps]
                    for k, gaps in sorted(choruses(sp).items(), key=lambda kv: int(kv[0]))},
         "summons": {str(s["id"]): [s["wheel"], [None if x == SUMMON_ANY else (x + s["tonic"]) % 12 for x in s["full"][:s["len"]]]]
                     for s in srows},
