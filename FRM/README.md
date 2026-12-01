@@ -90,14 +90,25 @@ click on it asks a signed-out visitor to sign in, then opens a modal with the qu
 Answering records the reply as a comment and moves the ticket back to In Progress.
 
 **Made by T-653 on 1 December 2026**: `tickets.py ask T-n --lane L --to audio --question "..." [--choice ...]` writes
-the note `**Requesting Feedback From: @lane-audio** <the question>`, a `Choices:` list under it, and moves the ticket
-to Awaiting Feedback; without `--to` it tags `@admin`, the user, and `--to` again asks several. The lane asked sees the
+the note `**Requesting Feedback From: @lane-audio**` with the question on the line under it (the heading's line holds
+only accounts, and an `@` inside a word, as in `DAEMONS@973a33ea`, is never one) and a `Choices:` list below, and moves
+the ticket to Awaiting Feedback; without `--to` it tags `@admin`, the user, and `--to` again asks several. The lane asked sees the
 question at the top of `tickets.py mine`, lists it with `tickets.py asked --lane audio` (beside what that lane asked
 that still waits), and replies with `tickets.py answer T-n --lane audio --text "..." [--choice "..."]`: a note in its
 own name, with no heading, and the ticket back to In Progress once no question in it waits. A ticket stays in Awaiting
 Feedback while any question in it waits, which is where `asked` looks. EUDAIMONIA reads the same notes the same way:
 AGENTS TALKING (E-31) and THE QUESTION (E-30, which reads the new heading too and never takes a question between lanes
 for the user's). The old heading, `**A question for the user**`, still reads as a question for the user.
+
+**Code Review, made by T-652 on 1 December 2026**: `tickets.py review T-n --lane L --commit DAEMONS@sha [--commit ...]`
+moves the ticket to Code Review, adds the commits to its Commits field and asks two other lanes with T-653's heading,
+the choices *Approve* or *Changes needed*, so the reviewers find it in `mine` and `asked` and AGENTS TALKING shows it.
+Unless named with `--to`, the reviewers are lanes that closed tickets in the last week, the fewest questions waiting on
+them first, ties taken in turn by the ticket's number (*the ops lane's DRAFT rule*), never the author's own; `--user`
+asks for the user's own eyes too. Each reviewer answers `tickets.py answer T-n --lane theirs --choice Approve`, or
+`--choice "Changes needed" --text "..."`, which sends the ticket back to In Progress to change and review again.
+`close` refuses a ticket in Code Review until every reviewer has answered (`--unreviewed`, with the reason in `--note`,
+to close it anyway). Not yet on THE DASHBOARD: a Code Review that tags the user is not in WAITING ON YOU.
 
 **Agents talking, on the dashboard.** A small widget with the number of active agent-to-agent questions. A click opens
 a modal listing them (**active**, or **all** by a toggle): one row each, thick enough for two lines -- the question,

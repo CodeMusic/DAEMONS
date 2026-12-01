@@ -28,6 +28,7 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py ask T-581 --lane ops --to audio --question "Which key?"   # to a lane's agent (T-653)
     python3 tools/tickets.py asked --lane audio             # the questions waiting on a lane, and those it asked
     python3 tools/tickets.py answer T-581 --lane audio --text "D minor"   # back to In progress once none waits
+    python3 tools/tickets.py review T-581 --lane ops --commit DAEMONS@973a33ea   # Code Review by two lanes (T-652)
     python3 tools/tickets.py cycle                          # FRM (T-647): this week's cycle, its dates and tickets
     python3 tools/tickets.py cycle --lane ops --make        # this Revolution's cycles as versions, in every project
     python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this cycle (--name R1C2F for another)
@@ -662,12 +663,13 @@ def show(rm, key):
 # T-653: a question in a ticket (FRM/README.md, "Awaiting Feedback"; the user, 2026-11-25). Its note's first line starts
 # "Requesting Feedback From: @<account>": a lane's account (@lane-audio) asks that lane's agent, any other (@admin)
 # asks the user; the rest of that line and the lines after are the question, a "Choices:" list under it its choices.
+# `ask` and `review` write the question on the line under the heading, so that line holds nothing but accounts.
 # Its answer is the first later note by the lane asked (for the user, by anyone who is not a lane) and needs no
 # heading. EUDAIMONIA reads the same notes the same way: AGENTS TALKING (E-31, src/talk.ts) and THE QUESTION (E-30,
 # src/answers.ts). The old heading, "**A question for the user**", still reads as a question for the user. A ticket
 # stays in Awaiting Feedback while any question in it waits, and that is where `asked` looks for them.
 ASK_HEAD = re.compile(r"^\s*(?:\*\*)?\s*requesting feedback from\b", re.I)
-ASK_TAG = re.compile(r"@([A-Za-z0-9_-]+)")
+ASK_TAG = re.compile(r"(?<![\w@.])@([A-Za-z0-9_-]+)")   # an account, never the @ inside DAEMONS@973a33ea
 CHOICES_LINE = re.compile(r"\s*(?:\*\*)?choices(?:\*\*)?\s*:?\s*(?:\*\*)?\s*", re.I)
 CHOICES_HEAD = re.compile(r"\n\s*(?:\*\*)?choices(?:\*\*)?\s*:?\s*(?:\*\*)?\s*\n", re.I)
 USER_ACCOUNT = "admin"   # FRM/README.md: "Tagging the admin account asks the user"
@@ -743,7 +745,7 @@ def waiting_questions(rm, statuses=None):
     lanes = lane_ids(rm)
     by_user = {v: k for k, v in lanes.items()}
     out = []
-    for name in ("Awaiting Feedback", "Needs decision"):
+    for name in ("Awaiting Feedback", "Needs decision", "Code Review"):
         if name not in statuses:
             continue
         offset = 0
@@ -757,6 +759,53 @@ def waiting_questions(rm, statuses=None):
             if offset >= page["total_count"]:
                 break
     return out
+
+
+# T-652: Code Review by two other lanes' agents (FRM/README.md): `review` asks them with T-653's heading, so they find it
+# in `mine` and `asked` and AGENTS TALKING shows it; each answers Approve, or Changes needed with what to change, which
+# sends the ticket back to In progress. Reviewers, unless named: lanes that closed tickets this week, the fewest
+# questions waiting on them first, ties by a turn of the ticket's number so reviews spread (DRAFT, the ops lane's rule).
+REVIEW_CHOICES = ["Approve", "Changes needed"]
+
+
+def lanes_at_work(rm, days=7):
+    """How many tickets each lane closed in the last `days` days."""
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    out, offset = {}, 0
+    while True:
+        page = rm.call("GET", f"/issues.json?status_id=closed&closed_on=%3E%3D{since}&limit=100&offset={offset}")
+        for i in page["issues"]:
+            name = (i.get("assigned_to") or {}).get("name", "")
+            if name.startswith("Lane "):
+                out[name[5:]] = out.get(name[5:], 0) + 1
+        offset += 100
+        if offset >= page["total_count"]:
+            return out
+
+
+def reviewers(rm, key, author, named, waiting):
+    """Two lanes to review a ticket: any named, then the lanes at work with the fewest questions waiting on them; never
+    the author's own."""
+    lanes = lane_ids(rm)
+    picked = []
+    for t in named:
+        lane = lane_of_tag(t, lanes)
+        if not lane:
+            raise SystemExit(f"review --to {t}: a lane ({', '.join(sorted(lanes))})")
+        if lane == author:
+            raise SystemExit(f"review --to {t}: a lane does not review its own work")
+        if lane not in picked:
+            picked.append(lane)
+    if len(picked) > 2:
+        raise SystemExit("review: two reviewers, not more")
+    busy = {}
+    for _, _, q in waiting:
+        busy[q["to"]] = busy.get(q["to"], 0) + 1
+    at_work, every = lanes_at_work(rm), sorted(lanes)
+    turn = int(re.sub(r"\D", "", key) or 0)
+    pool = sorted((l for l in every if l != author and l not in picked),
+                  key=lambda l: (l not in at_work, busy.get(l, 0), (every.index(l) - turn) % len(every)))
+    return picked + pool[:2 - len(picked)]
 
 
 def asked_of(rm, lane):
@@ -1012,7 +1061,8 @@ def main():
                       ("close", "close a ticket with the commit that closed it"),
                       ("ask", "put a question to the user, or with --to to a lane's agent: Awaiting Feedback"),
                       ("asked", "the questions waiting on a lane, and those it asked that still wait (T-653)"),
-                      ("answer", "answer a question put to a lane: back to In progress once none waits (T-653)")):
+                      ("answer", "answer a question put to a lane: back to In progress once none waits (T-653)"),
+                      ("review", "Code Review: two other lanes' agents review the commits, Approve or Changes needed")):
         x = sub.add_parser(name, help=hlp)
         x.add_argument("--lane", help="work as this lane (its key in ~/.redmine.env): game, story, audio, art, app, "
                                       "hub, esp32, pi-zero, playground, body, docs, ops")
@@ -1024,8 +1074,14 @@ def main():
             x.add_argument("--to", required=True, help="the lane to give it to")
         if name == "claim":
             x.add_argument("--branch", required=True)
-        if name == "close":
+        if name in ("close", "review"):
             x.add_argument("--commit", required=True, action="append", help="repo@sha; more than once for several")
+        if name == "close":
+            x.add_argument("--unreviewed", action="store_true",
+                           help="close a ticket in Code Review before its reviewers have answered (say why in --note)")
+        if name == "review":
+            x.add_argument("--to", action="append", default=[], help="a reviewer lane (else chosen); at most two")
+            x.add_argument("--user", action="store_true", help="ask for the user's own eyes too")
         if name in ("assign", "claim", "close"):
             x.add_argument("--note", default="")
         if name == "ask":
@@ -1036,7 +1092,7 @@ def main():
         if name == "answer":
             x.add_argument("--text", default="", help="the answer, or what it adds to --choice")
             x.add_argument("--choice", help="the choice taken, one line")
-        if name in ("ask", "answer"):
+        if name in ("ask", "answer", "review"):
             x.add_argument("--dry-run", action="store_true", help="print the note and the move; write nothing")
     # check_generators.py runs every tool bare (and with --write in its sandbox): both are the dry run, which writes
     # nothing -- there is no Redmine write to make from here yet.
@@ -1063,8 +1119,8 @@ def main():
     if a.cmd == "mind":
         return mind(Redmine(a.lane), a.hold, a.about, a.source, a.let_go)
 
-    if a.cmd in ("show", "mine", "assign", "claim", "close", "ask", "asked", "answer"):
-        if a.cmd in ("mine", "claim", "close", "ask", "asked", "answer") and not a.lane:
+    if a.cmd in ("show", "mine", "assign", "claim", "close", "ask", "asked", "answer", "review"):
+        if a.cmd in ("mine", "claim", "close", "ask", "asked", "answer", "review") and not a.lane:
             ap.error(f"{a.cmd} needs --lane (whose tickets, who is working)")
         rm = Redmine(a.lane)
         if a.cmd == "mine":
@@ -1115,7 +1171,7 @@ def main():
                 tag = f"@lane-{lane}" if lane else f"@{USER_ACCOUNT}"
                 if tag not in tags:
                     tags.append(tag)
-            note = f"**Requesting Feedback From: {' '.join(tags)}** {a.question}"
+            note = f"**Requesting Feedback From: {' '.join(tags)}**\n{a.question}"
             if a.choice:
                 note += "\n\nChoices:\n" + "\n".join(f"- {c}" for c in a.choice)
             whom = " and ".join("the user" if t == f"@{USER_ACCOUNT}" else f"lane {t[6:]}" for t in tags)
@@ -1140,18 +1196,60 @@ def main():
             if not any(q["to"] == a.lane and not q["answer"] for q in asked_here):
                 raise SystemExit(f"{key}: no question here waits on lane {a.lane} "
                                  f"(python3 tools/tickets.py asked --lane {a.lane})")
+            review = any(q["to"] == a.lane and not q["answer"] and q["choices"] == REVIEW_CHOICES for q in asked_here)
+            if review:   # T-652: a reviewer answers Approve, or Changes needed and what to change
+                choice = next((c for c in REVIEW_CHOICES if c.lower() == choice.lower()), choice)
+                if choice not in REVIEW_CHOICES:
+                    raise SystemExit(f"{key}: a review -- answer --choice Approve, or --choice 'Changes needed' with --text")
+                if choice == "Changes needed" and not text:
+                    raise SystemExit("answer: say what to change (--text)")
             note = (f"**{choice}**" if choice else "") + (("\n\n" if "\n" in text else " -- ") if choice and text else "") + text
             others = sorted({"the user" if q["to"] == "user" else f"lane {q['to']}"
                              for q in asked_here if not q["answer"] and q["to"] != a.lane})
-            back = not others and i["status"]["name"] in ("Awaiting Feedback", "Needs decision")
-            move = "back to In progress" if back else (f"still waits on {', '.join(others)}" if others
-                                                       else f"stays {i['status']['name']}")
+            if review and choice == "Changes needed":
+                back, move = True, "back to In progress: changes needed"
+            else:
+                back = not others and i["status"]["name"] in ("Awaiting Feedback", "Needs decision")
+                move = "back to In progress" if back else (f"still waits on {', '.join(others)}" if others
+                                                           else f"stays {i['status']['name']}")
+                if review and not others:
+                    move += ": every review is in, so its lane may close it"
             if a.dry_run:
                 print(f"{key}: would answer as lane {a.lane} ({move}), with this note:\n{note}")
                 return
             update(rm, key, {"status_id": statuses["In progress"]} if back else {}, note)
             print(f"{key}: answered as lane {a.lane}; {move}")
             return
+        if a.cmd == "review":
+            commits = [c.strip() for c in a.commit]
+            bad = [c for c in commits if not re.fullmatch(r"[\w.-]+@[0-9a-f]{7,40}", c)]
+            if bad:
+                raise SystemExit(f"review --commit: repo@sha, as close takes them, not {', '.join(bad)}")
+            if "Code Review" not in statuses:
+                raise SystemExit("Redmine has no status Code Review: T-650's statuses first")
+            pair = reviewers(rm, key, a.lane, a.to, waiting_questions(rm, statuses))
+            tags = [f"@lane-{l}" for l in pair] + ([f"@{USER_ACCOUNT}"] if a.user else [])
+            note = (f"**Requesting Feedback From: {' '.join(tags)}**\nCode review, please: {', '.join(commits)}. Read the "
+                    f"diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n"
+                    + "\n".join(f"- {c}" for c in REVIEW_CHOICES))
+            whom = " and ".join([f"lane {l}" for l in pair] + (["the user"] if a.user else []))
+            if a.dry_run:
+                print(f"{key}: would move to Code Review and ask {whom}, with this note:\n{note}")
+                return
+            old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
+            update(rm, key, {"status_id": statuses["Code Review"],
+                             "custom_fields": [{"id": p["fields"]["Commits"],
+                                                "value": "\n".join(old + [c for c in commits if c not in old])}]}, note)
+            print(f"{key}: Code Review, asked {whom}; each answers with "
+                  f"python3 tools/tickets.py answer {key} --lane <theirs> --choice Approve (or 'Changes needed' --text ...)")
+            return
+        if i["status"]["name"] == "Code Review" and not a.unreviewed:   # T-652: not before its reviewers answer
+            lanes = lane_ids(rm)
+            unanswered = sorted({q["to"] for q in questions(i, {v: k for k, v in lanes.items()}, lanes)
+                                 if not q["answer"] and q["choices"] == REVIEW_CHOICES})
+            if unanswered:
+                raise SystemExit(f"{key} is in Code Review and {', '.join(unanswered)} has not answered yet: wait, or "
+                                 f"close --unreviewed and say why in --note")
         old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
         commits = old + [c for c in a.commit if c not in old]
         update(rm, key, {"status_id": statuses["Closed"],
