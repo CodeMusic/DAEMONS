@@ -25,6 +25,9 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py claim T-581 --lane ops --branch main      # after the cut-over only
     python3 tools/tickets.py close T-581 --lane ops --commit DAEMONS@6ff940f9   # after the cut-over only
     python3 tools/tickets.py ask T-581 --lane ops --question "Which?" --choice "One" --choice "Two"   # to the user
+    python3 tools/tickets.py ask T-581 --lane ops --to audio --question "Which key?"   # to a lane's agent (T-653)
+    python3 tools/tickets.py asked --lane audio             # the questions waiting on a lane, and those it asked
+    python3 tools/tickets.py answer T-581 --lane audio --text "D minor"   # back to In progress once none waits
     python3 tools/tickets.py cycle                          # FRM (T-647): this week's cycle, its dates and tickets
     python3 tools/tickets.py cycle --lane ops --make        # this Revolution's cycles as versions, in every project
     python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this cycle (--name R1C2F for another)
@@ -656,8 +659,132 @@ def show(rm, key):
     print(f"  {rm.url}/issues/{i['id']}")
 
 
+# T-653: a question in a ticket (FRM/README.md, "Awaiting Feedback"; the user, 2026-11-25). Its note's first line starts
+# "Requesting Feedback From: @<account>": a lane's account (@lane-audio) asks that lane's agent, any other (@admin)
+# asks the user; the rest of that line and the lines after are the question, a "Choices:" list under it its choices.
+# Its answer is the first later note by the lane asked (for the user, by anyone who is not a lane) and needs no
+# heading. EUDAIMONIA reads the same notes the same way: AGENTS TALKING (E-31, src/talk.ts) and THE QUESTION (E-30,
+# src/answers.ts). The old heading, "**A question for the user**", still reads as a question for the user. A ticket
+# stays in Awaiting Feedback while any question in it waits, and that is where `asked` looks for them.
+ASK_HEAD = re.compile(r"^\s*(?:\*\*)?\s*requesting feedback from\b", re.I)
+ASK_TAG = re.compile(r"@([A-Za-z0-9_-]+)")
+CHOICES_LINE = re.compile(r"\s*(?:\*\*)?choices(?:\*\*)?\s*:?\s*(?:\*\*)?\s*", re.I)
+CHOICES_HEAD = re.compile(r"\n\s*(?:\*\*)?choices(?:\*\*)?\s*:?\s*(?:\*\*)?\s*\n", re.I)
+USER_ACCOUNT = "admin"   # FRM/README.md: "Tagging the admin account asks the user"
+
+
+def lane_of_tag(tag, lanes):
+    """The lane an account names -- lane-pi-zero, pi_zero and PI-ZERO are all pi-zero -- or None (talk.ts's laneOfTag)."""
+    name = tag.lower().replace("_", "-")
+    name = name[5:] if name.startswith("lane-") else name
+    return name if name in lanes else None
+
+
+def choices_of(text):
+    """The list under a note's last "Choices:" line, at most eight (answers.ts's choicesOf)."""
+    lines = text.replace("\r", "").split("\n")
+    heads = [k for k, line in enumerate(lines) if CHOICES_LINE.fullmatch(line)]
+    out = []
+    for line in lines[heads[-1] + 1:] if heads else []:
+        m = re.fullmatch(r"\s*(?:[-*]|\d+[.)]|\(?[a-z]\))\s+(.+?)\s*", line, re.I)
+        if m:
+            out.append(m.group(1))
+        elif line.strip() or out:
+            break
+    return out[:8]
+
+
+def asks(text, lanes):
+    """Whom a note asks (lanes, and "user" for any other account) and its question; None when it asks nobody."""
+    text = (text or "").replace("\r", "")
+    lines = text.split("\n")
+    at = next((k for k, line in enumerate(lines) if line.strip()), None)
+    if at is not None and ASK_HEAD.match(lines[at]):
+        tags = ASK_TAG.findall(lines[at])
+        if not tags:
+            return None
+        to = list(dict.fromkeys(lane_of_tag(t, lanes) or "user" for t in tags))
+        rest = re.sub(r"^\s*:?\s*", "", ASK_HEAD.sub("", lines[at], count=1).replace("**", ""))
+        rest = re.sub(r"^[\s,:;-]+", "", ASK_TAG.sub("", rest)).strip()
+        body = "\n".join([rest] + lines[at + 1:])
+    elif re.search(r"\*\*A question for the user\*\*", text, re.I):
+        to = ["user"]
+        body = re.sub(r"^\s*\*\*A question for the user\*\*\s*(\([^)]*\))?\s*:?\s*", "", text, flags=re.I)
+    else:
+        return None
+    return {"to": to, "words": CHOICES_HEAD.split(body)[0].strip(), "choices": choices_of(text)}
+
+
+def questions(issue, lane_by_user, lanes):
+    """A ticket's questions, oldest first, one for each account asked, each with its answer once there is one."""
+    notes = [j for j in issue.get("journals", []) if (j.get("notes") or "").strip()]
+    out = []
+    for k, j in enumerate(notes):
+        q = asks(j["notes"], lanes)
+        if not q:
+            continue
+        asker = lane_by_user.get(j["user"]["id"])
+        for to in q["to"]:
+            if to == asker:
+                continue   # a lane does not ask itself
+            if to == "user":
+                reply = next((x for x in notes[k + 1:] if x["user"]["id"] not in lane_by_user), None)
+            else:
+                reply = next((x for x in notes[k + 1:] if lane_by_user.get(x["user"]["id"]) == to), None)
+            out.append({"at": j["created_on"], "from": asker, "by": j["user"]["name"], "to": to, "words": q["words"],
+                        "choices": q["choices"],
+                        "answer": {"at": reply["created_on"], "text": reply["notes"]} if reply else None})
+    return out
+
+
+def waiting_questions(rm, statuses=None):
+    """Every question still waiting, from the tickets waiting for feedback: (ticket id, issue, question)."""
+    statuses = statuses or rm.statuses()
+    lanes = lane_ids(rm)
+    by_user = {v: k for k, v in lanes.items()}
+    out = []
+    for name in ("Awaiting Feedback", "Needs decision"):
+        if name not in statuses:
+            continue
+        offset = 0
+        while True:
+            page = rm.call("GET", f"/issues.json?status_id={statuses[name]}&sort=id&limit=100&offset={offset}")
+            for i in page["issues"]:
+                full = rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"]
+                out += [(cf(i).get("Ticket") or f"#{i['id']}", full, q)
+                        for q in questions(full, by_user, lanes) if not q["answer"]]
+            offset += 100
+            if offset >= page["total_count"]:
+                break
+    return out
+
+
+def asked_of(rm, lane):
+    """T-653: the questions waiting on a lane, how to answer each, and the questions it asked that still wait."""
+    waiting = waiting_questions(rm)
+    mine_now = [w for w in waiting if w[2]["to"] == lane]
+    print(f"{len(mine_now)} question(s) wait on lane {lane}" + (":" if mine_now else ""))
+    for key, i, q in mine_now:
+        print(f"  {i['subject'][:110]}  ({i['status']['name']})")
+        print(f"    {'lane ' + q['from'] if q['from'] else q['by']} asked, {q['at'][:10]}: {q['words'][:700]}")
+        if q["choices"]:
+            print(f"    choices: {' | '.join(q['choices'])}")
+        print(f'    python3 tools/tickets.py answer {key} --lane {lane} --text "..."'
+              + (' --choice "..."' if q["choices"] else ""))
+    theirs = [w for w in waiting if w[2]["from"] == lane]
+    if theirs:
+        print(f"lane {lane} asked, still waiting ({len(theirs)}):")
+        for key, i, q in theirs:
+            print(f"  {key} -> {'the user' if q['to'] == 'user' else 'lane ' + q['to']}, {q['at'][:10]}: "
+                  f"{q['words'][:150]}")
+
+
 def mine(rm, project=None):
     me = rm.call("GET", "/users/current.json")["user"]
+    waiting = [w for w in waiting_questions(rm) if w[2]["to"] == rm.lane]
+    if waiting:   # T-653: a lane's agent finds the questions put to it here, first
+        print(f"{len(waiting)} question(s) wait on lane {rm.lane} ({', '.join(w[0] for w in waiting)}): "
+              f"python3 tools/tickets.py asked --lane {rm.lane}")
     for proj in ([project] if project else PROJECT_OF.values()):
         issues = rm.call("GET", f"/issues.json?project_id={proj}&assigned_to_id=me&status_id=open"
                                 f"&sort=priority:desc,id&limit=100")["issues"]
@@ -883,14 +1010,16 @@ def main():
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
                       ("assign", "give a ticket to a lane"), ("claim", "take a ticket: In progress, yours, a branch"),
                       ("close", "close a ticket with the commit that closed it"),
-                      ("ask", "put a question to the user: Awaiting Feedback, its choices listed for THE DASHBOARD")):
+                      ("ask", "put a question to the user, or with --to to a lane's agent: Awaiting Feedback"),
+                      ("asked", "the questions waiting on a lane, and those it asked that still wait (T-653)"),
+                      ("answer", "answer a question put to a lane: back to In progress once none waits (T-653)")):
         x = sub.add_parser(name, help=hlp)
         x.add_argument("--lane", help="work as this lane (its key in ~/.redmine.env): game, story, audio, art, app, "
                                       "hub, esp32, pi-zero, playground, body, docs, ops")
-        if name != "mine":
-            x.add_argument("ticket")
-        else:
+        if name == "mine":
             x.add_argument("--project", choices=list(PROJECT_OF.values()))
+        elif name != "asked":
+            x.add_argument("ticket")
         if name == "assign":
             x.add_argument("--to", required=True, help="the lane to give it to")
         if name == "claim":
@@ -900,8 +1029,15 @@ def main():
         if name in ("assign", "claim", "close"):
             x.add_argument("--note", default="")
         if name == "ask":
-            x.add_argument("--question", required=True, help="what the user is asked, one line")
+            x.add_argument("--to", action="append", default=[],
+                           help="whom: admin, the user (the default), or a lane; again to ask several")
+            x.add_argument("--question", required=True, help="the question, one line")
             x.add_argument("--choice", action="append", default=[], help="one choice; again for each (at most eight)")
+        if name == "answer":
+            x.add_argument("--text", default="", help="the answer, or what it adds to --choice")
+            x.add_argument("--choice", help="the choice taken, one line")
+        if name in ("ask", "answer"):
+            x.add_argument("--dry-run", action="store_true", help="print the note and the move; write nothing")
     # check_generators.py runs every tool bare (and with --write in its sandbox): both are the dry run, which writes
     # nothing -- there is no Redmine write to make from here yet.
     argv = sys.argv[1:]
@@ -927,12 +1063,14 @@ def main():
     if a.cmd == "mind":
         return mind(Redmine(a.lane), a.hold, a.about, a.source, a.let_go)
 
-    if a.cmd in ("show", "mine", "assign", "claim", "close", "ask"):
-        if a.cmd in ("mine", "claim", "close", "ask") and not a.lane:
+    if a.cmd in ("show", "mine", "assign", "claim", "close", "ask", "asked", "answer"):
+        if a.cmd in ("mine", "claim", "close", "ask", "asked", "answer") and not a.lane:
             ap.error(f"{a.cmd} needs --lane (whose tickets, who is working)")
         rm = Redmine(a.lane)
         if a.cmd == "mine":
             return mine(rm, a.project)
+        if a.cmd == "asked":
+            return asked_of(rm, a.lane)
         key = norm_key(a.ticket)
         if a.cmd == "show":
             return show(rm, key)
@@ -959,15 +1097,60 @@ def main():
             print(f"{key}: In progress, {me['login']}, {a.branch}")
             return
         if a.cmd == "ask":
-            # EUDAIMONIA's dashboard (E-1) shows WAITING ON YOU, and draws a "Choices:" list as buttons; the user's
-            # answer comes back as a note and the ticket returns to In progress for its lane
+            # T-653: "Requesting Feedback From: @<account>" (FRM/README.md), to the user unless --to names lanes. THE
+            # DASHBOARD shows the user's in WAITING ON YOU, a "Choices:" list as buttons (E-1, E-30), and the lanes' in
+            # AGENTS TALKING (E-31); the lane asked finds it in `mine` and `asked`, answers with `answer`, and the
+            # ticket goes back to In progress once nothing in it waits
             if "\n" in a.question or any("\n" in c for c in a.choice) or len(a.choice) > 8:
                 raise SystemExit("ask: one line a question and each choice, at most eight choices")
-            note = f"**A question for the user** (*lane {a.lane}, {time.strftime('%Y-%m-%d')}*): {a.question}"
+            lanes = lane_ids(rm)
+            tags = []
+            for t in a.to or [USER_ACCOUNT]:
+                user = t.lower() in (USER_ACCOUNT, "user")
+                lane = None if user else lane_of_tag(t, lanes)
+                if not user and not lane:
+                    raise SystemExit(f"ask --to {t}: a lane ({', '.join(sorted(lanes))}) or {USER_ACCOUNT} (the user)")
+                if lane and lane == a.lane:
+                    raise SystemExit(f"ask --to {t}: a lane does not ask itself")
+                tag = f"@lane-{lane}" if lane else f"@{USER_ACCOUNT}"
+                if tag not in tags:
+                    tags.append(tag)
+            note = f"**Requesting Feedback From: {' '.join(tags)}** {a.question}"
             if a.choice:
                 note += "\n\nChoices:\n" + "\n".join(f"- {c}" for c in a.choice)
+            whom = " and ".join("the user" if t == f"@{USER_ACCOUNT}" else f"lane {t[6:]}" for t in tags)
+            if a.dry_run:
+                print(f"{key}: would ask {whom} and move to Awaiting Feedback, with this note:\n{note}")
+                return
             update(rm, key, {"status_id": status_of(statuses, "Awaiting Feedback", "Needs decision")}, note)
-            print(f"{key}: {'Awaiting Feedback' if 'Awaiting Feedback' in statuses else 'Needs decision'}, asked{f' with {len(a.choice)} choices' if a.choice else ''}: it waits on the user")
+            print(f"{key}: Awaiting Feedback, asked {whom}{f' with {len(a.choice)} choices' if a.choice else ''}: "
+                  f"it waits on them")
+            return
+        if a.cmd == "answer":
+            # T-653: the answer is a note in the asked lane's own name -- AGENTS TALKING (E-31) takes the first later
+            # note by that lane as it, so it needs no heading -- and the ticket goes back to In progress once no
+            # question in it waits on anyone
+            text, choice = a.text.strip(), (a.choice or "").strip()
+            if not text and not choice:
+                raise SystemExit("answer: --text, --choice, or both")
+            if "\n" in choice:
+                raise SystemExit("answer: a choice is one line")
+            lanes = lane_ids(rm)
+            asked_here = questions(i, {v: k for k, v in lanes.items()}, lanes)
+            if not any(q["to"] == a.lane and not q["answer"] for q in asked_here):
+                raise SystemExit(f"{key}: no question here waits on lane {a.lane} "
+                                 f"(python3 tools/tickets.py asked --lane {a.lane})")
+            note = (f"**{choice}**" if choice else "") + (("\n\n" if "\n" in text else " -- ") if choice and text else "") + text
+            others = sorted({"the user" if q["to"] == "user" else f"lane {q['to']}"
+                             for q in asked_here if not q["answer"] and q["to"] != a.lane})
+            back = not others and i["status"]["name"] in ("Awaiting Feedback", "Needs decision")
+            move = "back to In progress" if back else (f"still waits on {', '.join(others)}" if others
+                                                       else f"stays {i['status']['name']}")
+            if a.dry_run:
+                print(f"{key}: would answer as lane {a.lane} ({move}), with this note:\n{note}")
+                return
+            update(rm, key, {"status_id": statuses["In progress"]} if back else {}, note)
+            print(f"{key}: answered as lane {a.lane}; {move}")
             return
         old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
         commits = old + [c for c in a.commit if c not in old]

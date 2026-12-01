@@ -45,6 +45,9 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py new --lane game --project daemons --title "..." --from "the user, 2026-11-18"
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
+  python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
+  python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
+  python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): this week's cycle and its tickets
@@ -56,7 +59,10 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go` clears). Its lane's
   page shows it to someone signed in, never publicly -- so keep the words to tickets and plain state, never a secret.
   `ask` puts a question to the user: *Awaiting Feedback*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
-  their answer comes back as a note and the ticket returns to In progress for its lane. **A ticket's way** (T-650,
+  their answer comes back as a note and the ticket returns to In progress for its lane. **Lanes ask lanes the same
+  way** (T-653): `ask --to <lane>` heads the note `Requesting Feedback From: @lane-<lane>`; that lane's `mine` says a
+  question waits, `asked` lists it, and a session that finds one waiting on its lane answers it with `answer`.
+  **A ticket's way** (T-650,
   2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; grooming moves it to *Revolution Backlog*, *Cycle Backlog*
   and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
   decision are retired names, kept only for history.
