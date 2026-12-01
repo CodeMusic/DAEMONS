@@ -1,0 +1,12 @@
+T-614, a singer for each type (the user's first try, 2026-12-01), DRAFT: each verse sung in its type's Kokoro blend (gensung.TYPE_SINGER, drawn from the companion's TYPE_VOICE), a second type at a quarter.
+
+by_type.mp3, in order:
+  ROVERCUB (GROWTH): Mind what you carry the small ones past. They are keeping all of it.
+  TANGENT (FLOW/VECTOR): Water does not know where the sea is. It knows which way is down from here, and that is enough.
+  PENPHIN (CONTEXT/FLOW): From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
+  LABEL (CONTENT): A name is a good start. Learn the thing as well as its name.
+  WORM (CORRUPT): Sharing is carrying.
+  SECTOR (STRATUM): Know one patch of ground well, and you can find anything you ever put down in it.
+  HEAP (LEGACY/STRATUM): Set things down with a name on them. Kept is not the same as found.
+  DANGLING (LATENT/CORRUPT): When the thing is long gone, what is left in the pointing? A habit, or a kind of faith?
+  CANARY (EMERGENT): The smallest one feels it first. Watch the small ones; the news always reaches them early.

@@ -1,0 +1,9 @@
+T-614, the voice that sings, DRAFT. Each verse sung twice: A in Kokoro's 'friend' (each word said alone), B in the daemon's own voice -- its recipe (the companion's voiceRecipe, C-251) said to the Tiiny's voice-design model, the verse said whole and cut into its syllables. Both moved onto the notes the same way.
+
+voices.mp3, in order:
+  ROVERCUB, A Kokoro 'friend': Mind what you carry the small ones past. They are keeping all of it.
+  ROVERCUB, B its own voice: A reedy voice, very high and small; it speaks quickly and has a little laugh hidden in its voice. Like all of its kind it has a fresh, earnest, young voice, a little breathless with eagerness. It is a portable creature. Not a human adult: a small living creature.: Mind what you carry the small ones past. They are keeping all of it.
+  TANGENT, A Kokoro 'friend': Water does not know where the sea is. It knows which way is down from here, and that is enough.
+  TANGENT, B its own voice: A thin and silvery voice, pitched higher than most of its kind; it speaks slowly and deliberately and lightly rolls its r's. Like all of its kind it has a smooth, flowing, musical voice with long easy phrases, like water, with a touch of quick. It is a heading creature. Not a human adult: a small living creature.: Water does not know where the sea is. It knows which way is down from here, and that is enough.
+  PENPHIN, A Kokoro 'friend': From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
+  PENPHIN, B its own voice: A reedy voice, surprisingly deep for its size; it speaks slowly and deliberately and has a little laugh hidden in its voice. Like all of its kind it has a thoughtful, attentive, mid-pitched voice that pauses to notice things, with a touch of smooth. It is a concord creature. Not a human adult: a small living creature.: From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
