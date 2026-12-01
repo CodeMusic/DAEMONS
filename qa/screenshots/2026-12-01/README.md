@@ -152,3 +152,9 @@ T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-buil
 T-657 batch 3, DRAFT, from the built ROM (v11.422.3): THREE ISLAND's bridge-builder, LOSTELLE in the wood, an islander answered by a biker in words, the spoon-bender, and the 74-glyph sheet
 
 ![1Dec2026 - T657 - THREE ISLAND in pictures - 26](1Dec2026%20-%20T657%20-%20THREE%20ISLAND%20in%20pictures%20-%2026.png)
+
+### 1Dec2026 - T600 - the eighteen hands - 7
+
+T-600 step 1, DRAFT: one hand per type, from the game's own font; each type's first quotation in its hand, wrapped as the 208px box wraps it
+
+![1Dec2026 - T600 - the eighteen hands - 7](1Dec2026%20-%20T600%20-%20the%20eighteen%20hands%20-%207.png)
