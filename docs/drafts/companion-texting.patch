@@ -1,7 +1,7 @@
-From 50b1a4930ade5b0474eee542391c68482cf87f83 Mon Sep 17 00:00:00 2001
+From f2168e382ca6a3a0ba5bea9c46566853ae2a8dc7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 09:13:28 +0000
-Subject: [PATCH 1/2] TEXTING: a daemon you can text -- the hub's door and the
+Subject: [PATCH 1/3] TEXTING: a daemon you can text -- the hub's door and the
  switchboard (docs/TEXTING.md)
 
 Every message an agent carries (Hermes, over iMessage) goes to /text/<key>/message as it came; the hub says who it
@@ -30,7 +30,7 @@ Claude-Session: https://claude.ai/code/session_01JKJow6mmAmHsk4LZgUqFKu
  create mode 100644 server/test/texting_api.test.ts
 
 diff --git a/LAYOUT.md b/LAYOUT.md
-index 5379594..3d4cc7f 100644
+index 718acdb..5f089de 100644
 --- a/LAYOUT.md
 +++ b/LAYOUT.md
 @@ -54,8 +54,8 @@ How the app *navigates* (tabs, the iPad split, the game view mounted once) is in
@@ -362,7 +362,7 @@ index 0000000..0ad2f30
 +- **Guests get the short self**, never the trainer's name, memory or party (3.5).
 +- **Several daemons in one group chat**, each answering when named (4.2).
 diff --git a/server/src/api.ts b/server/src/api.ts
-index 1d21abd..fd9dad8 100644
+index 3b04bfc..9bccb28 100644
 --- a/server/src/api.ts
 +++ b/server/src/api.ts
 @@ -48,7 +48,10 @@ import { asWav, Conversations, joinVoices, mp3Into, phoneAudio, streamParts, toD
@@ -386,7 +386,7 @@ index 1d21abd..fd9dad8 100644
  import { SharedNetworks } from "./devices/networks.js";
  import { SharedRemotes } from "./devices/remotes.js";
  import { hostname, networkInterfaces } from "node:os";
-@@ -385,6 +388,7 @@ function selfFacts(ecfg: Config, store: Store, deviceId: string, now = new Date(
+@@ -386,6 +389,7 @@ function selfFacts(ecfg: Config, store: Store, deviceId: string, now = new Date(
  }
  // C-296: the four running totals, from four weeks of the companion's own log
  const spiritTotalsNow = (store: Store, now = new Date()) => spiritTotals(store.interactionsSince(new Date(now.getTime() - (SPIRIT_DAYS + 1) * 86400000)), now);
@@ -394,7 +394,7 @@ index 1d21abd..fd9dad8 100644
  const TALK_TOKENS = 90;   // C-249: a talk's answer through the Tiiny -- two or three sentences
  const selfText = (ecfg: Config, store: Store, deviceId: string, length: SelfLength) =>
    selfOf(selfFacts(ecfg, store, deviceId), length, store.getSetting("self.instructions") || SELF_INSTRUCTIONS);
-@@ -1854,6 +1858,65 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+@@ -1855,6 +1859,65 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
      const carried = box ? carryView(store, away).byDevice[box.id] : null;
      return { byName, fallback: carried ? byName[away.indexOf(carried)] : byName[0] ?? null };
    };
@@ -460,7 +460,7 @@ index 1d21abd..fd9dad8 100644
    // C-142: Ollama's API, as much of it as Home Assistant's integration asks for (ollama.ts)
    async function answerOllama(req: IncomingMessage, res: ServerResponse, sub: string, cfg: Config) {
      const method = req.method ?? "GET";
-@@ -1968,6 +2031,12 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+@@ -1969,6 +2032,12 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
          if (req.headers[RELAY_HEADER] !== undefined || !same(ol[1], agentKey())) return send(res, 404, { error: "not found" });
          return await answerOllama(req, res, ol[2] ?? "/", ecfg);
        }
@@ -473,7 +473,7 @@ index 1d21abd..fd9dad8 100644
        // With "host": "0.0.0.0" the server is on the local network for a device -- and only the device's own door
        // answers it there. Settings, SYNC, the save and the goals stay this machine's, so nothing else on the network
        // can change the save path, write the save, or open a dialog on the Mac.
-@@ -2666,6 +2735,19 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+@@ -2669,6 +2738,19 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
          else return send(res, 400, { error: "forget {kept} or {what: yesterday | month}" });
          return send(res, 200, { yesterday: store.getSetting("self.yesterday"), month: store.getSetting("self.month"), kept: readKept(store.getSetting("self.kept")) });
        }
@@ -1032,10 +1032,10 @@ index 0000000..5c4e283
 2.43.0
 
 
-From 400e78a326e351acc40f964d34a1c5b19a961358 Mon Sep 17 00:00:00 2001
+From 3d94ee7bab22aead72433507dbf7eb47a6e67d19 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 09:28:52 +0000
-Subject: [PATCH 2/2] TEXTING: the night reads the day's texts (docs/TEXTING.md
+Subject: [PATCH 2/3] TEXTING: the night reads the day's texts (docs/TEXTING.md
  3.3)
 
 The day's texts with the daemon whose memory the night is making become one paragraph of its material: how many times
@@ -1100,10 +1100,10 @@ index 0ad2f30..db424b6 100644
  **`selfFactsFor` was not needed**: an away daemon's self is the device carrying it (`carrying`) asked for its own
  (`selfFacts`), or the trainer's own daemon when no device carries it; any other daemon gets the party self. An away
 diff --git a/server/src/api.ts b/server/src/api.ts
-index fd9dad8..0e8dd83 100644
+index 9bccb28..e889c6c 100644
 --- a/server/src/api.ts
 +++ b/server/src/api.ts
-@@ -1320,6 +1320,7 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+@@ -1321,6 +1321,7 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
    // YESTERDAY, folded into THE MONTH, and any moment worth keeping put on the shelf (self.yesterday, self.month,
    // self.kept, read by selfFacts). Background work, on the quick thinker. With no mind, or one that
    // failed, the day waits RETRY_MIN and is tried again; self.memoryFor names the day last made.
@@ -1111,7 +1111,7 @@ index fd9dad8..0e8dd83 100644
    let remembering = false, memoryFailedAt = 0;
    const rememberDay = () => {
      try {
-@@ -1332,9 +1333,13 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+@@ -1333,9 +1334,13 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
        try { const bytes = hostOf(ecfg).save.read(); game = bytes ? gameNow(readProfile(bytes)) : null; } catch { /* no save */ }
        // C-469: what the daemon has in mind (WORKING MEMORY), read again from the day, given to the night, then let go
        const mind = workingMind(ecfg, store, ""), held = mind?.held() ?? [];
@@ -1126,7 +1126,7 @@ index fd9dad8..0e8dd83 100644
        remembering = true;
        // the quick thinker: two short summaries need no long reasoning, and a long write is what a restart kills (the first,
        // thinking on, wrote 4468 tokens before the hub was deployed under it)
-@@ -1861,7 +1866,6 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+@@ -1862,7 +1867,6 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
    // TEXTING (docs/TEXTING.md): a daemon you can text. The agent that carries the messages (Hermes, over iMessage) calls
    // /text/<key>/message for every message in and sends back what it is told, word for word; /text/<key>/who answers
    // who can be texted. The key is in the address, as Home Assistant's is, and the door never answers through the relay.
@@ -1325,6 +1325,552 @@ index 0000000..f156a56
 +    expect(material).not.toContain("a guest's secret");
 +  });
 +});
+-- 
+2.43.0
+
+
+From cbe30b157e15cde45c17680c92be41cb323f440e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 09:46:37 +0000
+Subject: [PATCH 3/3] Each daemon its own memory: YESTERDAY, THE MONTH and KEPT
+ by personality (docs/TEXTING.md ticket 5)
+
+They were one setting each, so every daemon away shared one yesterday. Now kept by personality; the memory made before
+is adopted once by the trainer's own daemon. The night makes each its own: the trainer's own first, every other daemon
+away from its own cares, feelings, dream, working memory and texts (a quiet day, no model asked, when nothing of its
+own happened), then any daemon in the party or a box that was texted, from its texts alone. The mind portal and
+FORGET act on the daemon the device carries.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JKJow6mmAmHsk4LZgUqFKu
+---
+ docs/TEXTING.md                    |  21 ++--
+ server/src/api.ts                  | 127 ++++++++++++++++--------
+ server/src/damagotchi/textself.ts  |   6 +-
+ server/src/psyche/memory.ts        |  58 ++++++++++-
+ server/test/memory_daemons.test.ts | 154 +++++++++++++++++++++++++++++
+ server/test/texting.test.ts        |   8 +-
+ 6 files changed, 320 insertions(+), 54 deletions(-)
+ create mode 100644 server/test/memory_daemons.test.ts
+
+diff --git a/docs/TEXTING.md b/docs/TEXTING.md
+index db424b6..4e4cdff 100644
+--- a/docs/TEXTING.md
++++ b/docs/TEXTING.md
+@@ -4,7 +4,7 @@
+ daemons-companion's main at 8b56cf1 with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
+ This note belongs at `companion/docs/TEXTING.md` (the patch puts it there); it waits here because the session that
+ wrote it could read that repository but not push to it. **The night reading the texts BUILT 2026-12-01** (3.3), as the
+-patch's second commit. **Not built**: the Hermes side (4.4) and the house board's fallback when the Tiiny is away
++patch's second commit; **each daemon its own memory BUILT 2026-12-01** (ticket 5, 3.2), as its third. **Not built**: the Hermes side (4.4) and the house board's fallback when the Tiiny is away
+ (3.5). Tickets to file are named at the end.*
+ 
+ *The user, 2026-11-29: an agent already answers text messages on this machine, but it was set up before the Tiiny and
+@@ -120,9 +120,17 @@ Generalise `selfFacts(ecfg, store, deviceId)` to **`selfFactsFor(ecfg, store, wh
+ today) or a daemon's **personality** (its id that survives a rename). The device path becomes the personality path
+ after `carriedFor` picks the daemon; nothing a device sees changes.
+ 
+-- **The carried daemon's memory** (`self.yesterday`, `self.month`, `self.kept`) is given only to the daemon it belongs
+-  to. *Today these are single settings; they should become per personality (`self.yesterday.<personality>`) so two
+-  daemons away never share a yesterday -- a ticket of its own (C-253's), not texting's, but texting is what exposes it.*
++- **Each daemon its own memory -- BUILT 2026-12-01** (ticket 5; the user: "build per-daemon memory"). YESTERDAY, THE
++  MONTH, KEPT, the day last made and the game as it stood are kept by personality (`psyche/memory.ts` `memoryKey`:
++  `self.yesterday.<personality>`, ...). **The memory made before is adopted, once, by the trainer's own daemon**
++  (`adoptMemory`; `memory.adopted` names it), the old settings left untouched. **The night makes each its own**, one
++  after another on the quick thinker: the trainer's own first (as before, now with its own cares through `caresFor`),
++  then **every other daemon away**, from its own cares, feelings, dream (by `personality`), working memory and texts --
++  **a quiet day, with no model asked, when nothing of its own happened** -- then **any daemon in the party or a box that
++  was texted**, from its texts and the game's day alone (`heldDayMaterial`). The mind portal and FORGET read and forget
++  the memory of the daemon the device carries. A daemon in the party or a box is now given its own YESTERDAY and MONTH
++  in a text (`heldFacts`): they are made from its texts, so nothing is invented. Tested: `memory_daemons.test.ts`, the
++  pieces and the hub's own night over three daemons away (one quiet) and one texted in a box.
+ - **Working memory** is read as it is (`spaceKey(personality)`), and a text can **write** it: an open thread in a text
+   ("remind me tomorrow…") is held exactly as a talk's is (`OPEN_THREAD`, the `talk:` kind). So a promise made by text
+   is remembered on the watch.
+@@ -147,8 +155,7 @@ this person in this chat, and never what was said to DAEMONS or to PING.
+   texts are counted, never quoted** (*"Someone who is not your trainer wrote to you twice."*), so a stranger's words
+   never become a daemon's memory. `shared/texts.ts` `day(daemon, from, to)` and `guests(...)` read one day; the night
+   reads **the daemon whose memory it is making** (the trainer's own, `carriedDaemon(..., "")`), every chat it was in.
+-  *Until ticket 5 gives each daemon its own YESTERDAY, a daemon texted but not the trainer's own has its texts kept and
+-  not yet remembered.* Tested end to end: the hub made as it runs, a stand-in Tiiny, the night's first run called, and
++  *With ticket 5 built (below), every daemon texted remembers its own texts.* Tested end to end: the hub made as it runs, a stand-in Tiiny, the night's first run called, and
+   what it was handed read (`texting_night.test.ts`); the test fails with the wiring taken out.
+ - **Forget**: `POST /api/text/forget {persona, sender?}`, the same shape as `/api/self/forget`.
+ 
+@@ -301,7 +308,7 @@ there.
+ | 2 | ops | **The plus-address test**: a bot Apple Account, one `+name` address added; does Apple take it, and does the Mac record which address was texted? Decides 4.3 |
+ | 3 | hub | ***BUILT 2026-12-01 as a patch (`companion-texting.patch`)*** **the texting door and the switchboard** (sections 3, 4.1-4.2); was: `selfFactsFor`, the party self, the filtered history, the refusal, the sender list, the tests |
+ | 4 | ops | **The switchboard** (section 4): A if Hermes's plugin API allows it, else B; the thread switch first, the address second |
+-| 5 | hub | **YESTERDAY, THE MONTH and KEPT per daemon** (3.2): today they are one setting each, so two daemons away would share a memory |
++| 5 | hub | ***BUILT 2026-12-01 (the patch's third commit)*** **YESTERDAY, THE MONTH and KEPT per daemon** (3.2): today they are one setting each, so two daemons away would share a memory |
+ 
+ **Order**: 1 (an hour, and it may fix most of what was wrong), then 2 and 3 together, then 4 once 2 and Hermes's
+ plugin API are known. 5 can go any time and is not texting's to block on.
+diff --git a/server/src/api.ts b/server/src/api.ts
+index e889c6c..11722d4 100644
+--- a/server/src/api.ts
++++ b/server/src/api.ts
+@@ -162,7 +162,7 @@ import { DEFAULT_MODEL, OLLAMA_VERSION, QUIET, chatReply, heard, modelOf, ollama
+ import { kindOf } from "./devices/deviceid.js";
+ import { casinoAdmin, casinoForCable, houseTake } from "./game/casino.js";          // C-158, C-167
+ import { weatherNow, weatherToday } from "./psyche/context.js";
+-import { consolidate, dayMaterial, gameDay, gameNow, memoryDue, readGame, readKept, RETRY_MIN, type GameNow } from "./psyche/memory.js";   // C-253
++import { adoptMemory, ADOPTED, consolidate, dayMaterial, forgetRemembered, gameDay, gameNow, heldDayMaterial, keepRemembered, memoryDue, memoryKey, quietDay, readGame, rememberedOf, RETRY_MIN, type GameNow, type Remembered } from "./psyche/memory.js";   // C-253
+ import { buildPersona, personaFresh, readPersona, signatureOf, skyLine, todayOf, TODAY_SYSTEM, withToday, type DayPersonaFacts, type Persona } from "./psyche/persona.js";   // C-338
+ import { imagePromptOf, paintAsk, paintStyle, PAINT_SYSTEM, readPainting } from "./psyche/easel.js";   // C-338
+ import { comfyPaint, EASEL_HOST } from "./machine/comfy.js";   // C-387: the image door the painter is rendered through
+@@ -383,10 +383,22 @@ function selfFacts(ecfg: Config, store: Store, deviceId: string, now = new Date(
+            friendship: d && typeof d.friendship === "number" ? d.friendship : null, bondTrend: trend,
+            life: d?.life ?? null, feelings: d ? core.daemonFeelings(store, now) : null,
+            dream: (w.daemon as { dream?: string }).dream ?? null,
+-           yesterday: store.getSetting("self.yesterday"), month: store.getSetting("self.month"), kept: readKept(store.getSetting("self.kept")),
++           ...(carried ? (({ yesterday, month, kept }) => ({ yesterday, month, kept }))(memoryOf(ecfg, store, carried.personality)) : {}),   // its own
+            day: w.day, season: w.season, goal: w.goal, sky: skyLine(weatherToday(store, now)) || null, today,
+            spirits: d ? spiritsSaid(carried?.spirits?.class ?? null, spiritTotalsNow(store, now)) : null };
+ }
++// Per-daemon memory (docs/TEXTING.md ticket 5): what a daemon remembers, by its personality -- the memory made before it
++// was kept apart adopted, once, by the trainer's own daemon (memory.ts adoptMemory)
++function adoptOnce(ecfg: Config, store: Store) {
++  if (store.getSetting(ADOPTED) !== null) return;
++  const y = carriedDaemon(ecfg, store, "");
++  if (y) adoptMemory((k) => store.getSetting(k), (k, v) => store.setSetting(k, v), y.personality);
++}
++function memoryOf(ecfg: Config, store: Store, daemon: number): Remembered {
++  adoptOnce(ecfg, store);
++  return rememberedOf((k) => store.getSetting(k), daemon);
++}
++const NO_MEMORY: Remembered = { yesterday: null, month: null, kept: [], day: null };
+ // C-296: the four running totals, from four weeks of the companion's own log
+ const spiritTotalsNow = (store: Store, now = new Date()) => spiritTotals(store.interactionsSince(new Date(now.getTime() - (SPIRIT_DAYS + 1) * 86400000)), now);
+ const TEXT_TOKENS = 160;  // TEXTING: a text or two
+@@ -1318,45 +1330,75 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+   setInterval(wakePersonas, 10 * 60_000).unref();
+ 
+   // C-253: MEMORY MADE AT NIGHT (memory.ts) -- once a day after the wake, what the day before it left behind written as
+-  // YESTERDAY, folded into THE MONTH, and any moment worth keeping put on the shelf (self.yesterday, self.month,
+-  // self.kept, read by selfFacts). Background work, on the quick thinker. With no mind, or one that
+-  // failed, the day waits RETRY_MIN and is tried again; self.memoryFor names the day last made.
++  // YESTERDAY, folded into THE MONTH, and any moment worth keeping put on the shelf. Background work, on the quick thinker.
++  // With no mind, or one that failed, the night waits RETRY_MIN and is tried again.
++  // EACH DAEMON ITS OWN (docs/TEXTING.md ticket 5): the trainer's own daemon first, then every other daemon AWAY, each
++  // from its own cares (core.ts caresFor), feelings, dream, working memory and texts, then any daemon held in the game
++  // that was texted, from its texts and the game's day; each keeps its own memory (memory.ts memoryKey). An away daemon
++  // with nothing of its own in the day has a quiet day, written without a model.
+   const texts = new Texts(store);   // TEXTING: the texts kept (shared/texts.ts) -- the door's, and the night's to read
+   let remembering = false, memoryFailedAt = 0;
++  const get = (k: string) => store.getSetting(k), put = (k: string, v: string | null) => store.setSetting(k, v);
++  const ownCares = (p: number, from: Date, to: Date) => Number((store.db.prepare("SELECT COUNT(*) AS n FROM interactions WHERE daemon = ? AND at >= ? AND at < ?")
++    .get(String(p >>> 0), from.toISOString(), to.toISOString()) as { n: number } | undefined)?.n ?? 0);
++  type Rememberer = { p: number; nickname: string; kind: "yours" | "away" | "held" };
+   const rememberDay = () => {
+     try {
+-      const now = new Date(), due = memoryDue(store.getSetting("self.memoryFor"), now);
+-      if (!due || remembering || !writerNow() || now.getTime() - memoryFailedAt < RETRY_MIN * 60_000) return;
+-      const ecfg: Config = { ...cfg, savePath: savePathOf(cfg, store) }, f = selfFacts(ecfg, store, "", now);
+-      const dream = dreamsOf(store).find((d) => { const e = Date.parse(d.to); return e >= due.from.getTime() && e <= due.to.getTime() + 6 * 3600_000; });
+-      const painted = paintings().filter((p) => p.state === "done" && Date.parse(p.at) >= due.from.getTime() && Date.parse(p.at) < due.to.getTime()).map((p) => p.title);
+-      let game: GameNow | null = null;                         // the save now, beside the last memory's (memory.game)
++      const now = new Date(), win = memoryDue(null, now);
++      if (!win || remembering || !writerNow() || now.getTime() - memoryFailedAt < RETRY_MIN * 60_000) return;
++      const ecfg: Config = { ...cfg, savePath: savePathOf(cfg, store) };
++      adoptOnce(ecfg, store);
++      const yours = carriedDaemon(ecfg, store, ""), away = awayNow(ecfg), seen = new Set<number>();
++      const who: Rememberer[] = [];
++      const add = (p: number, nickname: string, kind: Rememberer["kind"]) => { if (!seen.has(p >>> 0)) { seen.add(p >>> 0); who.push({ p: p >>> 0, nickname, kind }); } };
++      if (yours) add(yours.personality, yours.nickname, "yours");
++      for (const d of away) add(d.personality, d.nickname, "away");
++      for (const d of textHeld(ecfg).held)
++        if (texts.day(d.personality, win.from, win.to).length || texts.guests(d.personality, win.from, win.to)) add(d.personality, d.nickname, "held");
++      const queue = who.filter((r) => memoryDue(get(memoryKey("for", r.p)), now));
++      if (!queue.length) return;
++      let game: GameNow | null = null;                         // the save now, beside each daemon's last memory of it
+       try { const bytes = hostOf(ecfg).save.read(); game = bytes ? gameNow(readProfile(bytes)) : null; } catch { /* no save */ }
+-      // C-469: what the daemon has in mind (WORKING MEMORY), read again from the day, given to the night, then let go
+-      const mind = workingMind(ecfg, store, ""), held = mind?.held() ?? [];
+-      // TEXTING (docs/TEXTING.md 3.3): the day's texts with the daemon whose memory this is -- its trainer's read, a guest's counted
+-      const whose = carriedDaemon(ecfg, store, "")?.personality;
+-      const texted = whose === undefined ? [] : texts.day(whose, due.from, due.to), guestTexts = whose === undefined ? 0 : texts.guests(whose, due.from, due.to);
+-      const material = dayMaterial(store, due.from, due.to, { nickname: f.nickname, feelings: f.feelings ? feelingsSaid(f.feelings) : null,
+-        dream: dream?.text ?? null, paintings: painted, dayName: due.from.toLocaleDateString("en-CA", { weekday: "long" }),
+-        game: gameDay(readGame(store.getSetting("memory.game")), game), held: held.map((h) => h.words),
+-        texts: texted.map(({ said, answer }) => ({ said, answer })), guestTexts });
+       remembering = true;
+-      // the quick thinker: two short summaries need no long reasoning, and a long write is what a restart kills (the first,
+-      // thinking on, wrote 4468 tokens before the hub was deployed under it)
+-      const w = ledgered({ kind: "memory", title: `${f.nickname || "the daemon"} remembers ${due.day}`, quick: true });   // DRAFT
+-      consolidate(material, { month: store.getSetting("self.month"), kept: readKept(store.getSetting("self.kept")) }, due.day, persp(w, "memory"),   // C-588
+-                  f.nickname || "the daemon")
+-        .then((m) => {
+-          store.setSetting("self.yesterday", m.yesterday); store.setSetting("self.month", m.month);
+-          store.setSetting("self.kept", JSON.stringify(m.kept)); store.setSetting("self.memoryFor", due.day);
+-          if (game) store.setSetting("memory.game", JSON.stringify(game));
+-          try { mind?.clear(held.map((h) => h.id)); } catch { /* kept until the next night */ }   // C-469
+-          w.end("done");
+-        }, (e) => { memoryFailedAt = Date.now(); w.end("failed", { error: (e as Error)?.message?.slice(0, 120) }); })
+-        .finally(() => { remembering = false; });
++      (async () => {
++        for (const r of queue) await rememberOne(ecfg, r, win, game, now);
++      })().catch(() => { memoryFailedAt = Date.now(); }).finally(() => { remembering = false; });
+     } catch { /* next time */ }
+   };
++  async function rememberOne(ecfg: Config, r: Rememberer, due: { day: string; from: Date; to: Date }, game: GameNow | null, now: Date) {
++    const texted = texts.day(r.p, due.from, due.to).map(({ said, answer }) => ({ said, answer })), guestTexts = texts.guests(r.p, due.from, due.to);
++    const dayName = due.from.toLocaleDateString("en-CA", { weekday: "long" });
++    const gameLine = gameDay(readGame(get(memoryKey("game", r.p))), game), had = rememberedOf(get, r.p);
++    let material: string, mind: ReturnType<typeof store.workingMemory> | null = null, held: { id: string; words: string }[] = [];
++    if (r.kind === "held") material = heldDayMaterial({ dayName, game: gameLine, texts: texted, guestTexts });
++    else {
++      const whose = core.caresFor(store, r.p);
++      // C-469: what it has in mind (WORKING MEMORY) -- the trainer's own read again from the day -- given to the night, then let go
++      mind = r.kind === "yours" ? workingMind(ecfg, store, "") : store.workingMemory(r.p);
++      held = mind?.held() ?? [];
++      // its dream: one it dreamt (by its personality), or, for the trainer's own, one from before dreams were told apart
++      const dream = dreamsOf(store).find((d) => { const e = Date.parse(d.to);
++        return e >= due.from.getTime() && e <= due.to.getTime() + 6 * 3600_000 && (d.personality === r.p || (d.personality == null && r.kind === "yours")); });
++      if (r.kind === "away" && !ownCares(r.p, due.from, due.to) && !texted.length && !guestTexts && !held.length && !dream) {
++        quietDay(put, r.p, due.day);                            // nothing of its own: no model asked
++        if (game) put(memoryKey("game", r.p), JSON.stringify(game));
++        return;
++      }
++      const painted = r.kind !== "yours" ? [] : paintings().filter((p) => p.state === "done" && Date.parse(p.at) >= due.from.getTime() && Date.parse(p.at) < due.to.getTime()).map((p) => p.title);
++      const feelings = core.daemonFeelings(store, now, null, whose);
++      material = dayMaterial(store, due.from, due.to, { who: whose, nickname: r.nickname, feelings: feelings ? feelingsSaid(feelings) : null,
++        dream: dream?.text ?? null, paintings: painted, dayName, game: gameLine, held: held.map((h) => h.words), texts: texted, guestTexts });
++    }
++    // the quick thinker: two short summaries need no long reasoning, and a long write is what a restart kills (the first,
++    // thinking on, wrote 4468 tokens before the hub was deployed under it)
++    const w = ledgered({ kind: "memory", title: `${r.nickname || "the daemon"} remembers ${due.day}`, quick: true });   // DRAFT
++    try {
++      const m = await consolidate(material, { month: had.month, kept: had.kept }, due.day, persp(w, "memory"), r.nickname || "the daemon");   // C-588
++      keepRemembered(put, r.p, m, due.day, game ? JSON.stringify(game) : null);
++      try { mind?.clear(held.map((h) => h.id)); } catch { /* kept until the next night */ }   // C-469
++      w.end("done");
++    } catch (e) { w.end("failed", { error: (e as Error)?.message?.slice(0, 120) }); throw e; }
++  }
+   setTimeout(rememberDay, 4 * 60_000).unref();
+   setInterval(rememberDay, 30 * 60_000).unref();
+ 
+@@ -1892,7 +1934,8 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+     const row = SPECIES[String(d.species)], base = selfFacts(cfg, store, "");
+     return { nickname: d.nickname, name: rec?.name, types: (row?.types ?? []).join("/"), category: row?.category,
+              entry: row?.entry?.[cfg.edition] ?? undefined, said: row?.said || undefined, level: d.level,
+-             friendship: rec?.friendship ?? null, trainer: base.trainer, box: base.box, day: base.day, season: base.season };
++             friendship: rec?.friendship ?? null, trainer: base.trainer, box: base.box, day: base.day, season: base.season,
++             ...(({ yesterday, month, kept }) => ({ yesterday, month, kept }))(memoryOf(cfg, store, d.personality)) };   // its own memory: its texts
+   };
+   // the one hot model: the Tiiny's quick thinker, through LiteLLM or straight -- a text waits for no other
+   const textThink = async (system: string, history: { said: string; answer: string }[], said: string) => {
+@@ -2729,18 +2772,20 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+           now: mindNow(core.daemonFeelings(store, now)),
+           held: workingMind(ecfg, store, deviceId, now)?.held() ?? [],                                            // C-469: what it has in mind
+           dream: last ? { title: titleOf(last), text: last.text, at: last.to, quality: last.quality } : null, game,
+-          remembered: { yesterday: store.getSetting("self.yesterday"), month: store.getSetting("self.month"),
+-                        kept: readKept(store.getSetting("self.kept")), day: store.getSetting("self.memoryFor") },   // C-253, C-254 KEPT
++          remembered: (() => { const c = carriedDaemon(ecfg, store, deviceId); return c ? memoryOf(ecfg, store, c.personality) : NO_MEMORY; })(),   // C-253, C-254 KEPT: its own
+           voice: voiceFor(ecfg, store, deviceId, now), self: selfText(ecfg, store, deviceId, "full"),
+           spirits: spiritsPortal(carriedDaemon(ecfg, store, deviceId)?.spirits ?? null, spiritTotalsNow(store, now)) });
+       }
+       // C-254: FORGET -- a kept moment ({kept: its line}), or yesterday or the month ({what}); what the daemon is told forgets it too
+       if (req.method === "POST" && path === "/api/mind/forget") {
+-        const b = await body(req);
+-        if (typeof b.kept === "string") store.setSetting("self.kept", JSON.stringify(readKept(store.getSetting("self.kept")).filter((k) => k !== b.kept)));
+-        else if (b.what === "yesterday" || b.what === "month") store.setSetting(`self.${b.what}`, "");
+-        else return send(res, 400, { error: "forget {kept} or {what: yesterday | month}" });
+-        return send(res, 200, { yesterday: store.getSetting("self.yesterday"), month: store.getSetting("self.month"), kept: readKept(store.getSetting("self.kept")) });
++        const b = await body(req), c = carriedDaemon(ecfg, store, deviceId);   // the daemon this device carries: its own memory
++        if (!(typeof b.kept === "string" || b.what === "yesterday" || b.what === "month")) return send(res, 400, { error: "forget {kept} or {what: yesterday | month}" });
++        if (!c) return send(res, 200, NO_MEMORY);
++        adoptOnce(ecfg, store);
++        forgetRemembered((k) => store.getSetting(k), (k, v) => store.setSetting(k, v), c.personality,
++                         typeof b.kept === "string" ? { kept: b.kept } : { what: b.what });
++        const { yesterday, month, kept } = memoryOf(ecfg, store, c.personality);
++        return send(res, 200, { yesterday, month, kept });
+       }
+       // TEXTING's settings, for THE ENGINE ROOM: the door's address, and who is the trainer or blocked (each kept only as
+       // a hash: a handle given here is never read back). At home and on the tailnet only.
+diff --git a/server/src/damagotchi/textself.ts b/server/src/damagotchi/textself.ts
+index 53c157e..1de2ecc 100644
+--- a/server/src/damagotchi/textself.ts
++++ b/server/src/damagotchi/textself.ts
+@@ -66,10 +66,12 @@ export const NOT_HELD = "No daemon by that name is with you.";
+ // A guest who names no daemon -- DRAFT
+ export const GUEST_HELLO = "Hello. The daemons here talk to friends of the house: write one's name to talk with it.";
+ 
+-/** the facts a daemon not AWAY has: who it is from the save and the INDEX, and the day -- nothing the companion keeps */
++/** the facts a daemon not AWAY has: who it is from the save and the INDEX, the day, and its own memory (made at night
++ *  from its texts alone, per-daemon memory) -- none of the cares, feelings or dreams the companion keeps for the away */
+ export function heldFacts(f: SelfFacts): SelfFacts {
+   return { nickname: f.nickname, name: f.name, types: f.types, category: f.category, entry: f.entry, level: f.level, gender: f.gender,
+-           said: f.said, trainer: f.trainer, box: f.box, friendship: f.friendship, day: f.day, season: f.season };
++           said: f.said, trainer: f.trainer, box: f.box, friendship: f.friendship, day: f.day, season: f.season,
++           yesterday: f.yesterday, month: f.month, kept: f.kept };
+ }
+ 
+ /** a guest's facts: the short self's own, with nothing of the trainer's -- no name, goal, memory, dream or day of theirs */
+diff --git a/server/src/psyche/memory.ts b/server/src/psyche/memory.ts
+index 526eb3a..2d79b19 100644
+--- a/server/src/psyche/memory.ts
++++ b/server/src/psyche/memory.ts
+@@ -58,6 +58,7 @@ export function gameDay(was: GameNow | null, now: GameNow | null): string {
+ }
+ 
+ export type Extra = { nickname?: string; feelings?: string | null; dream?: string | null; paintings?: string[]; dayName?: string | null; game?: string;
++  who?: number | null;   // per-daemon memory: whose cares are read (core.ts caresFor) -- null, the household's, everything
+   held?: string[];   // C-469: what it had in mind (WORKING MEMORY), folded in tonight and then let go
+   texts?: { said: string; answer: string }[]; guestTexts?: number };   // TEXTING (docs/TEXTING.md 3.3): the day's texts
+ 
+@@ -79,7 +80,7 @@ export function textsSaid(texts: { said: string; answer: string }[] = [], guests
+ 
+ // What the day left behind, in words (the mind's material; never shown)
+ export function dayMaterial(store: Store, from: Date, to: Date, extra: Extra = {}): string {
+-  const seen = store.interactionsSince(from).filter((e) => Date.parse(e.at) < to.getTime());
++  const seen = store.interactionsSince(from, extra.who ?? null).filter((e) => Date.parse(e.at) < to.getTime());
+   const counts = DAY_WORDS.map(([kinds, one, many]) => { const k = seen.filter((e) => kinds.includes(e.kind)).length;
+     return k === 0 ? "" : k === 1 ? one : `${k} ${many}`; }).filter(Boolean);
+   const { steps, goals } = store.goalsDoneBetween(from, to);   // C-430: from PRAXIS's LIFE space
+@@ -139,6 +140,61 @@ export async function consolidate(material: string, had: { month: string | null;
+   return { yesterday: y.yesterday, month: month || had.month || y.yesterday, kept: keepMoments(had.kept, y.keep, day) };
+ }
+ 
++// ---- each daemon its own memory (docs/TEXTING.md ticket 5; the user, 2026-12-01: "build per-daemon memory") ----------
++// YESTERDAY, THE MONTH, KEPT, the day last made and the game as it stood were one setting each, so every daemon away
++// would have shared one yesterday. Each is now kept by the daemon's personality. The memory made before is ADOPTED, once,
++// by the daemon it was made for -- the trainer's own at the time -- and the old settings are left as they were.
++export type MemoryPart = "yesterday" | "month" | "kept" | "for" | "game";
++const PART_KEY: Record<MemoryPart, string> = { yesterday: "self.yesterday", month: "self.month", kept: "self.kept", for: "self.memoryFor", game: "memory.game" };
++export const memoryKey = (part: MemoryPart, daemon: number) => `${PART_KEY[part]}.${daemon >>> 0}`;
++export type Remembered = { yesterday: string | null; month: string | null; kept: string[]; day: string | null };
++type Get = (k: string) => string | null;
++type Put = (k: string, v: string | null) => void;
++export const ADOPTED = "memory.adopted";
++
++/** the memory made before memory was kept apart, given once to `daemon`; true when it was given now */
++export function adoptMemory(get: Get, set: Put, daemon: number): boolean {
++  if (get(ADOPTED) !== null) return false;
++  set(ADOPTED, String(daemon >>> 0));
++  let any = false;
++  for (const part of Object.keys(PART_KEY) as MemoryPart[]) {
++    const old = get(PART_KEY[part]);
++    if (old !== null && get(memoryKey(part, daemon)) === null) { set(memoryKey(part, daemon), old); any = true; }
++  }
++  return any;
++}
++
++/** what a daemon remembers */
++export function rememberedOf(get: Get, daemon: number): Remembered {
++  return { yesterday: get(memoryKey("yesterday", daemon)) || null, month: get(memoryKey("month", daemon)) || null,
++           kept: readKept(get(memoryKey("kept", daemon))), day: get(memoryKey("for", daemon)) };
++}
++
++/** a night's memory kept for its daemon; `game` the save as it stood, when read */
++export function keepRemembered(set: Put, daemon: number, m: Memory, day: string, game?: string | null) {
++  set(memoryKey("yesterday", daemon), m.yesterday); set(memoryKey("month", daemon), m.month);
++  set(memoryKey("kept", daemon), JSON.stringify(m.kept)); set(memoryKey("for", daemon), day);
++  if (game) set(memoryKey("game", daemon), game);
++}
++
++/** a quiet day for a daemon with nothing to remember: no yesterday to tell, the month and the shelf kept as they are */
++export function quietDay(set: Put, daemon: number, day: string) {
++  set(memoryKey("yesterday", daemon), null); set(memoryKey("for", daemon), day);
++}
++
++/** FORGET (C-254), for one daemon: a kept moment, or its yesterday or month */
++export function forgetRemembered(get: Get, set: Put, daemon: number, f: { kept?: string; what?: "yesterday" | "month" }) {
++  if (f.kept !== undefined) set(memoryKey("kept", daemon), JSON.stringify(readKept(get(memoryKey("kept", daemon))).filter((k) => k !== f.kept)));
++  else if (f.what) set(memoryKey(f.what, daemon), "");
++}
++
++// A daemon held in the game and not carried has no cares or dreams of the companion's: its day is its texts, and the
++// game's own day, nothing more (TEXTING)
++export function heldDayMaterial(extra: Extra = {}): string {
++  return [extra.dayName ? `The day was a ${extra.dayName}.` : "", extra.game ?? "", textsSaid(extra.texts, extra.guestTexts)]
++    .filter(Boolean).join("\n");
++}
++
+ export const readKept = (raw: string | null | undefined): string[] => {
+   try { const l = JSON.parse(raw ?? "[]"); return Array.isArray(l) ? l.filter((x) => typeof x === "string") : []; } catch { return []; }
+ };
+diff --git a/server/test/memory_daemons.test.ts b/server/test/memory_daemons.test.ts
+new file mode 100644
+index 0000000..d1075e2
+--- /dev/null
++++ b/server/test/memory_daemons.test.ts
+@@ -0,0 +1,154 @@
++// Per-daemon memory (docs/TEXTING.md ticket 5): each daemon its own YESTERDAY, MONTH and KEPT. The pieces, then the
++// hub's own night over three daemons away and one texted in a box, with a stand-in Tiiny. Synthetic saves only.
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { AddressInfo } from "node:net";
++import { createServer } from "node:http";
++import { mkdtempSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { makeServer } from "../src/api.js";
++import { DEFAULTS } from "../src/shared/config.js";
++import { Store } from "../src/shared/db.js";
++import { Texts } from "../src/shared/texts.js";
++import { adoptMemory, ADOPTED, dayMaterial, forgetRemembered, heldDayMaterial, keepRemembered, memoryDue, memoryKey, quietDay,
++         rememberedOf } from "../src/psyche/memory.js";
++import { buildSave } from "./build_save.js";
++
++const dir = mkdtempSync(join(tmpdir(), "memory-daemons-"));
++const fresh = () => new Store(join(mkdtempSync(join(dir, "s-")), "s.db"));
++const acc = (s: Store) => [(k: string) => s.getSetting(k), (k: string, v: string | null) => s.setSetting(k, v)] as const;
++
++describe("a daemon's own memory", () => {
++  it("is kept by its personality, apart from every other's", () => {
++    const s = fresh(), [get, put] = acc(s);
++    keepRemembered(put, 1, { yesterday: "lake", month: "a month of lakes", kept: ["2026-11-30: the lake"] }, "2026-11-30");
++    keepRemembered(put, 2, { yesterday: "pier", month: "a month of piers", kept: [] }, "2026-11-30");
++    expect(rememberedOf(get, 1)).toEqual({ yesterday: "lake", month: "a month of lakes", kept: ["2026-11-30: the lake"], day: "2026-11-30" });
++    expect(rememberedOf(get, 2).yesterday).toBe("pier");
++    expect(rememberedOf(get, 3)).toEqual({ yesterday: null, month: null, kept: [], day: null });
++  });
++  it("adopts the memory made before, once, for the daemon it was made for", () => {
++    const s = fresh(), [get, put] = acc(s);
++    put("self.yesterday", "the old yesterday"); put("self.month", "the old month"); put("self.kept", '["x"]'); put("self.memoryFor", "2026-11-29");
++    expect(adoptMemory(get, put, 7)).toBe(true);
++    expect(rememberedOf(get, 7)).toEqual({ yesterday: "the old yesterday", month: "the old month", kept: ["x"], day: "2026-11-29" });
++    expect(get(ADOPTED)).toBe("7");
++    expect(adoptMemory(get, put, 8)).toBe(false);   // never twice, never to another
++    expect(rememberedOf(get, 8).month).toBeNull();
++  });
++  it("forgets for one daemon only", () => {
++    const s = fresh(), [get, put] = acc(s);
++    keepRemembered(put, 1, { yesterday: "a", month: "m", kept: ["k1", "k2"] }, "d");
++    keepRemembered(put, 2, { yesterday: "b", month: "m", kept: ["k1"] }, "d");
++    forgetRemembered(get, put, 1, { kept: "k1" });
++    forgetRemembered(get, put, 1, { what: "yesterday" });
++    expect(rememberedOf(get, 1)).toMatchObject({ yesterday: null, kept: ["k2"] });
++    expect(rememberedOf(get, 2)).toMatchObject({ yesterday: "b", kept: ["k1"] });
++  });
++  it("has a quiet day with no yesterday, its month and shelf kept", () => {
++    const s = fresh(), [get, put] = acc(s);
++    keepRemembered(put, 1, { yesterday: "a", month: "m", kept: ["k"] }, "d1");
++    quietDay(put, 1, "d2");
++    expect(rememberedOf(get, 1)).toEqual({ yesterday: null, month: "m", kept: ["k"], day: "d2" });
++  });
++  it("reads its own cares, never another daemon's", () => {
++    const s = fresh(), from = new Date("2026-12-01T00:00:00"), to = new Date("2026-12-02T00:00:00"), at = new Date("2026-12-01T10:00:00");
++    s.logInteraction("feed", null, at, 1); s.logInteraction("feed", null, at, 1); s.logInteraction("water", null, at, 2);
++    const one = dayMaterial(s, from, to, { who: 1 }), two = dayMaterial(s, from, to, { who: 2 });
++    expect(one).toMatch(/fed twice|2 meals|feed/i);
++    expect(one).not.toMatch(/drink/i);
++    expect(two).toMatch(/drink/i);
++    expect(two).not.toMatch(/feed|meal/i);
++  });
++  it("of a daemon held in the game is its texts and the game's day, nothing else", () => {
++    const m = heldDayMaterial({ dayName: "Monday", texts: [{ said: "hi", answer: "hello" }], game: "In the game together: 1 MARK won." });
++    expect(m).toBe('The day was a Monday.\nIn the game together: 1 MARK won.\nYour trainer wrote to you by text once: they wrote "hi" and you answered "hello".');
++  });
++});
++
++// ---- the hub's own night ---------------------------------------------------------------------------------------------
++const PIP = 11, ROVER = 22, QUIET = 33, BOXED = 44;
++const savePath = join(dir, "copy.sav"), database = join(dir, "c.db");
++writeFileSync(savePath, buildSave({ player: "ROVER", trainerId: 7, slots: [{ counter: 1, party: [
++  { personality: PIP, otId: 7, species: 1, nickname: "PIP", level: 5, away: true },
++  { personality: ROVER, otId: 7, species: 1, nickname: "ROVERCUB", level: 6, away: true },
++  { personality: QUIET, otId: 7, species: 1, nickname: "HUSH", level: 7, away: true },
++  { personality: BOXED, otId: 7, species: 1, nickname: "QUILL", level: 8 }] }, { counter: 0, party: [] }] }));
++
++// the stand-in Tiiny: YESTERDAY names the daemon it was asked for, and repeats the material's lines it was handed
++const asked: any[] = [];
++const tiiny = createServer((req, res) => {
++  let b = "";
++  req.on("data", (c) => (b += c)).on("end", () => {
++    const j = b ? JSON.parse(b) : null, sys = j?.messages?.[0]?.content ?? "", user = j?.messages?.at(-1)?.content ?? "";
++    if (j) asked.push(j);
++    const name = /The daemon is ([A-Z]+)/.exec(user)?.[1] ?? "?";
++    const content = sys.includes("YESTERDAY") ? `YESTERDAY: ${name}'s day.` : sys.includes("THE MONTH") ? `the month, after: ${user.includes("the old month") ? "the old month" : "nothing before"}` : "OK";
++    res.writeHead(200, { "content-type": "application/json" });
++    res.end(JSON.stringify(req.url?.endsWith("/models") ? { data: [{ id: "fake" }] } : { choices: [{ message: { role: "assistant", content } }] }));
++  });
++});
++
++const FOUR = 4 * 60_000, later: (() => void)[] = [], realTimeout = globalThis.setTimeout;
++let server: ReturnType<typeof makeServer>, base = "";
++const nights = () => asked.filter((j) => j.messages?.[0]?.content?.includes("YESTERDAY"));
++
++beforeAll(async () => {
++  await new Promise<void>((r) => tiiny.listen(0, "127.0.0.1", () => r()));
++  const s = new Store(database), t = new Texts(s), due = memoryDue(null, new Date())!, inDay = new Date(due.from.getTime() + 3600_000);
++  s.setSetting("tiiny.url", `http://127.0.0.1:${(tiiny.address() as AddressInfo).port}/v1`);
++  s.setSetting("tiiny.model", "fake"); s.setSetting("tiiny.quick", "fake");
++  s.setSetting("carry.yours", String(PIP));
++  s.setSetting("self.yesterday", "the old yesterday"); s.setSetting("self.month", "the old month");   // before memory was kept apart
++  s.logInteraction("feed", null, inDay, ROVER);                                                        // ROVERCUB's own care
++  t.trust("+1 555 0100");
++  t.keep(BOXED, "+1 555 0100", "+1 555 0100", "are you comfy in the box?", "very, it smells of cedar", false, inDay);
++  globalThis.setTimeout = ((fn: () => void, ms?: number, ...a: unknown[]) => { if (ms === FOUR) later.push(fn); return realTimeout(fn, ms, ...a); }) as typeof setTimeout;
++  try { server = makeServer({ ...DEFAULTS, database, savePath, edition: "CONTEXT" as const }); } finally { globalThis.setTimeout = realTimeout; }
++  await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
++  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
++  await fetch(`${base}/api/talk/check`, { method: "POST" });
++  for (const f of later) try { f(); } catch { /* another four-minute job */ }
++  const deadline = Date.now() + 15_000;
++  while (Date.now() < deadline) {
++    const s2 = new Store(database);
++    if ([PIP, ROVER, QUIET, BOXED].every((p) => s2.getSetting(memoryKey("for", p)) !== null)) break;
++    await new Promise((r) => realTimeout(r, 50));
++  }
++});
++afterAll(() => { server.close(); tiiny.close(); });
++
++describe("the night, each daemon its own", () => {
++  const mem = (p: number) => rememberedOf((k) => new Store(database).getSetting(k), p);
++  it("gives the trainer's own daemon the memory made before, and folds the night into it", () => {
++    expect(mem(PIP).yesterday).toBe("PIP's day.");
++    expect(mem(PIP).month).toBe("the month, after: the old month");
++  });
++  it("makes each other daemon away its own memory, from its own cares", () => {
++    expect(mem(ROVER).yesterday).toBe("ROVERCUB's day.");
++    expect(mem(ROVER).month).toBe("the month, after: nothing before");   // never PIP's month
++    const rover = nights().find((j) => j.messages.at(-1).content.includes("The daemon is ROVERCUB"));
++    expect(rover.messages.at(-1).content).toMatch(/feed|meal|fed/i);
++  });
++  it("asks no model for a daemon away with nothing of its own that day", () => {
++    expect(nights().some((j) => j.messages.at(-1).content.includes("The daemon is HUSH"))).toBe(false);
++    expect(mem(QUIET)).toMatchObject({ yesterday: null });
++    expect(mem(QUIET).day).not.toBeNull();
++  });
++  it("makes a daemon in a box that was texted a memory of its texts alone", () => {
++    expect(mem(BOXED).yesterday).toBe("QUILL's day.");
++    const quill = nights().find((j) => j.messages.at(-1).content.includes("The daemon is QUILL")).messages.at(-1).content as string;
++    expect(quill).toContain("smells of cedar");
++    expect(quill).not.toMatch(/Together you had/);
++  });
++  it("shows the mind portal the trainer's own daemon's memory", async () => {
++    const p = await fetch(`${base}/api/mind/portal`).then((r) => r.json());
++    expect(p.remembered).toMatchObject({ yesterday: "PIP's day." });
++  });
++  it("makes each memory once a day", async () => {
++    const n = nights().length;
++    for (const f of later) try { f(); } catch { /* */ }
++    await new Promise((r) => realTimeout(r, 300));
++    expect(nights().length).toBe(n);
++  });
++});
+diff --git a/server/test/texting.test.ts b/server/test/texting.test.ts
+index 5f60215..21a540c 100644
+--- a/server/test/texting.test.ts
++++ b/server/test/texting.test.ts
+@@ -56,11 +56,13 @@ describe("the self for a text", () => {
+     expect(t).toContain("We walked to the lake.");
+     expect(t).toContain("text message");
+   });
+-  it("gives a daemon in the party or a box no days of the companion's, and says where it is", () => {
++  it("gives a daemon in the party or a box no days of the companion's, only its own memory, and says where it is", () => {
+     for (const d of [party, boxed]) {
+       const t = textSelf(FACTS(d), d.kind);
+-      expect(t).not.toContain("lake");
+-      expect(t).not.toContain("Run a 5K");
++      expect(t).not.toContain("a long lake");        // no dream of the companion's
++      expect(t).not.toContain("Run a 5K");           // no goal
++      expect(t).not.toContain("GLAD");               // no feelings
++      expect(t).toContain("We walked to the lake.");  // its own yesterday, made at night from its texts
+       expect(t).toContain(WHERE_LINE[d.kind as "party" | "boxed"]);
+       expect(t).toContain("Asks one question.");
+     }
 -- 
 2.43.0
 
