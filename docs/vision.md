@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.419**
+**A total conversion — the living design bible, v11.420**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -9518,7 +9518,7 @@ things added***:
   the body.**
 - ***Its tickets are B-1 onward, in a Redmine project and a lane of their own, BODIES. THE BRAIN's interface moves to
   a repository of its own now*** (*the body is its second user*). ***The book stands on the LIBRARY's DESIGNS shelf
-  and is read aloud***, *in a voice the user picks from three samples (T-543).*
+  and is read aloud***, *in WORKSHOP, the voice the user picked from three samples (T-634, recorded 2026-11-30).*
 
 ***What the bible keeps from it***: **colour still carries the argument** (*a body's lights show its daemon's manner,
 never decoration*), **the process is named, never the pathology** (*a body that cannot do something has not learned
@@ -9879,7 +9879,7 @@ Kept here because the reasoning is worth more than the outcome.
 ### Open
 
 - **How the two ways of speaking are built** (*T-657, 9.40*): **how much of the islands speaks in emoji, how the player comes to read it, which letter symbols the islands' groves use, where PARALLAX goes, and how an emoji is drawn on the GBA** (*a glyph of our own, as T-431's daemon-emoji*). *To the user by multiple choice before any line is written.* 9.40.
-- **What DAEMONS EMBODIED still leaves open** (*T-617, after the user's review of 2026-11-24*): **the wake word itself** (*RoverByteOS used "hey rover"*); **the kit on the bench** (*the Zero's one USB port, the kit's power, how fast it hears and speaks, how much of a daemon fits in 128 to 256 tokens, where it sits under the fur*); **the book's voice** (*three samples for the user*); **whether a daemon's speech also starts small on the phone and the watch**; **the second robot's name and API.** 9.38.
+- **What DAEMONS EMBODIED still leaves open** (*T-617, after the user's review of 2026-11-24*): **the wake word itself** (*RoverByteOS used "hey rover"*); **the kit on the bench** (*the Zero's one USB port, the kit's power, how fast it hears and speaks, how much of a daemon fits in 128 to 256 tokens, where it sits under the fur*); **whether a daemon's speech also starts small on the phone and the watch**; **the second robot's name and API.** 9.38.
 - ~~**DAEMONS EMBODIED's twelve questions** (*T-617; the user's review, 2026-11-24 onward*). **The book's Part 15, each with a recommendation**: *braces with the old brackets still read; which PiDog kit and which Pi; the body keeps a learned action; it walks only with ROAM on; it never practises alone; what wakes it; a plain voice when alone; its own Redmine project and lane; THE BRAIN's interface moved to its own repository; the words (BODY, WRAPPER, SHEET, ACTION, BEAT, GATE, MANNER, ROAM, PRACTICE, SHOWN, TRIED, FOUND, EMBODY); a DESIGNS shelf in the LIBRARY and whether a design is read aloud; the second robot's name and API.* 9.38.~~ ***Answered 2026-11-24 by multiple choice; see Settled.***
 - **Is the player's balance shown, and how?** (*T-616; the user, 2026-11-23, to be asked again 2026-11-24 after a field test: "balance does represent intelligence (mark) and understanding (root) so we would miss the truth of balance if we hid that"*). **0.7's rule 2 keeps ROOTS uncounted**, *so for now the lean is only heard and seen.* 0.7.
 - **What a daemon's second type adds to its three notes** (*T-615; the user, 2026-11-23: for true synesthesia the second type should influence something*). **For now it adds nothing**; *a faint fourth colour or a blend of the two tonics were drafted (`docs/three-notes-draft.md` 5), to be asked again once the user has field tested C-490.* 9.36.

@@ -5,6 +5,12 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.420 — 2026-11-30
+
+- **9.38 DAEMONS EMBODIED: the book's voice settled** (T-634): it is read aloud in WORKSHOP, the voice the user picked
+  from three samples (2026-11-24), recorded 2026-11-30; *the book's voice* comes off the list of what the design still
+  leaves open.
+
 ## v11.419 — 2026-11-30
 
 - **9.40 Two ways of speaking** (T-657; the user, 2026-11-26, its why 2026-11-29): words on the mainland and emoji in its groves; emoji grouped and spaced as ideas on the islands and the game's own letter symbols in theirs; the S.S. ANNE where it is spoken of. Emoji the language of the side that presents the whole, words of the side that works in order (0.5's reading, marked as interpretation; Cohn et al. 2019 for emoji borrowing their order from text); the player who holds both the game's PARALLAX, proposed as a routine's name. Nothing built; every word DRAFT.
