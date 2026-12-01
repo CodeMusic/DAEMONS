@@ -301,3 +301,21 @@ C-672 on two scratch hubs and a scratch vault: a new hub's BACKUP card offers RE
 C-586 on the site with a scratch companion (made-up save, three MARKs): THE SLATE MARK's purple play button and its ASK box under the title; asked 'Why stone?', the dialog's red dots while it thinks.
 
 ![30Nov2026 - C586 - ASKED OF THE SLATE MARK thinking - 50](30Nov2026%20-%20C586%20-%20ASKED%20OF%20THE%20SLATE%20MARK%20thinking%20-%2050.jpg)
+
+### 30Nov2026 - C633 - STORYBOOK on the Pi boards - 50
+
+C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
+
+![30Nov2026 - C633 - STORYBOOK on the Pi boards - 50](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2050.png)
+
+### 30Nov2026 - C633 - STORYBOOK on the Pi boards - 51
+
+C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
+
+![30Nov2026 - C633 - STORYBOOK on the Pi boards - 51](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2051.png)
+
+### 30Nov2026 - C633 - STORYBOOK on the Pi boards - 52
+
+C-633 STORYBOOK (DRAFT) on the Linux boards, companion 8b2efdf7, drawn headless on the Mac against a scratch hub: the Cardputer Zero's list and a page with its 16-colour picture, and the HackberryPi's square screen. The words are a stand-in mind's; the pictures were painted on roverbyteseer's ComfyUI.
+
+![30Nov2026 - C633 - STORYBOOK on the Pi boards - 52](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20the%20Pi%20boards%20-%2052.png)
