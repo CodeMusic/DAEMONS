@@ -76,8 +76,8 @@ the pad, and the rest of a Game Boy Advance's buttons sit where the hands fall:
 Away from the game, **Z** and **C** (or **TAB**) move along a row, **ENTER** chooses, **ESC** goes back, and
 **BACKSPACE** takes back a letter, or a step just ticked.
 
-The keys are **kept in a file on the device**, one line a button (`A = L`), so they can be changed. *The keys are a
-draft until they have been held in the hand: they were chosen from M5Stack's own drawings, before the device came.*
+The keys are **kept in a file on the device**, one line a button (`A = L`), so they can be changed. They were chosen
+from M5Stack's own drawings before the device came, and held in the hand once it had.
 
 # The Cardputer and the ADV {#esp .t-SIGNAL}
 
@@ -195,8 +195,8 @@ keeps it. Around the game is the companion: your daemon, its care, the day's ste
 ::: note
 **The Zero is new.** It came on the day this book was first printed, and in its first days DAEMONS was installed on
 it, built there and played there, faster than it needs. Its program had been written and played on a computer first, in
-a window the size of its screen. What is still marked *(not yet seen on the device)* is what is left to settle: the
-keys in the hand, the sound, and a daemon arriving.
+a window the size of its screen. Its keys have since been held in the hand. What is still marked *(not yet seen on
+the device)* is what is left to settle: the sound, and a daemon arriving.
 :::
 
 ## What you need {#zero-need}
@@ -423,9 +423,11 @@ they say so; at **5%** they go into a deep sleep to save the battery. Charge the
 other boards: M5Stack gives two and a half watts at rest, which would make **about two and a half hours of play** a charge.
 *(Not yet seen on the device.)* Its battery shows at the top right of every page, and in the strip beside the game.
 
-**To switch the Zero off**, **LEAVE** DAEMONS first, so your save is kept, then **shut the Zero down from its own
-menu**, and only then move its **slide switch**. Whether the switch alone shuts it down cleanly is not yet known, so do
-not trust it with your save. If the Zero closes DAEMONS itself -- its Home key held five seconds -- the save is kept.
+**To switch the Zero off**, **save** in the game, leave it with **ESC**, and wait for HOME to finish its **SYNC**;
+then move the **slide switch**. The switch is not a shutdown, but it is safe for the card: the Zero makes everything
+already written safe before the power goes. Only what is being written at that moment is lost -- a save going down,
+or a SYNC under way -- so wait for both. The app has no POWER OFF yet. If the Zero closes DAEMONS itself -- its Home
+key held five seconds -- the save is kept.
 
 ## Bringing them up to date {#updating}
 

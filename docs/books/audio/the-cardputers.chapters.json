@@ -8,8 +8,8 @@
  "speed": 1.03,
  "sentence": 0.3,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "f084e527d2629b62",
- "duration": 1595.73,
+ "sources": "8290f3c7c6307fba",
+ "duration": 1602.3,
  "chapters": [
   {
    "kind": "section",
@@ -45,181 +45,181 @@
    "kind": "entry",
    "title": "On the Zero",
    "start": 215.18,
-   "end": 281.79
+   "end": 280.66
   },
   {
    "kind": "section",
    "title": "The Cardputer and the A D V",
-   "start": 281.79,
-   "end": 311.62
+   "start": 280.66,
+   "end": 310.49
   },
   {
    "kind": "entry",
    "title": "Putting the software on",
-   "start": 311.62,
-   "end": 339.9
+   "start": 310.49,
+   "end": 338.77
   },
   {
    "kind": "entry",
    "title": "Linking it",
-   "start": 339.9,
-   "end": 388.6
+   "start": 338.77,
+   "end": 387.47
   },
   {
    "kind": "entry",
    "title": "The corner",
-   "start": 388.6,
-   "end": 408.05
+   "start": 387.47,
+   "end": 406.92
   },
   {
    "kind": "entry",
    "title": "Its pages",
-   "start": 408.05,
-   "end": 447.63
+   "start": 406.92,
+   "end": 446.5
   },
   {
    "kind": "entry",
    "title": "Care",
-   "start": 447.63,
-   "end": 466.16
+   "start": 446.5,
+   "end": 465.02
   },
   {
    "kind": "entry",
    "title": "A word to every daemon",
-   "start": 466.16,
-   "end": 514.26
+   "start": 465.02,
+   "end": 513.12
   },
   {
    "kind": "entry",
    "title": "Routines",
-   "start": 514.26,
-   "end": 572.12
+   "start": 513.12,
+   "end": 570.98
   },
   {
    "kind": "entry",
    "title": "Sound and light",
-   "start": 572.12,
-   "end": 596.57
+   "start": 570.98,
+   "end": 595.44
   },
   {
    "kind": "section",
    "title": "The Cardputer Zero",
-   "start": 596.57,
-   "end": 655.51
+   "start": 595.44,
+   "end": 654.96
   },
   {
    "kind": "entry",
    "title": "What you need",
-   "start": 655.51,
-   "end": 713.39
+   "start": 654.96,
+   "end": 712.83
   },
   {
    "kind": "entry",
    "title": "Installing it",
-   "start": 713.39,
-   "end": 752.27
+   "start": 712.83,
+   "end": 751.71
   },
   {
    "kind": "entry",
    "title": "GAMES: making the game",
-   "start": 752.27,
-   "end": 849.66
+   "start": 751.71,
+   "end": 849.11
   },
   {
    "kind": "entry",
    "title": "Playing",
-   "start": 849.66,
-   "end": 890.34
+   "start": 849.11,
+   "end": 889.78
   },
   {
    "kind": "entry",
    "title": "Your save",
-   "start": 890.34,
-   "end": 930.96
+   "start": 889.78,
+   "end": 930.4
   },
   {
    "kind": "entry",
    "title": "Linking to the hub",
-   "start": 930.96,
-   "end": 990.18
+   "start": 930.4,
+   "end": 989.63
   },
   {
    "kind": "entry",
    "title": "SYNC",
-   "start": 990.18,
-   "end": 1033.23
+   "start": 989.63,
+   "end": 1032.67
   },
   {
    "kind": "entry",
    "title": "A daemon sent from the game",
-   "start": 1033.23,
-   "end": 1072.35
+   "start": 1032.67,
+   "end": 1071.79
   },
   {
    "kind": "entry",
    "title": "Away from home",
-   "start": 1072.35,
-   "end": 1090.19
+   "start": 1071.79,
+   "end": 1089.64
   },
   {
    "kind": "entry",
    "title": "The companion on it",
-   "start": 1090.19,
-   "end": 1156.54
+   "start": 1089.64,
+   "end": 1155.99
   },
   {
    "kind": "entry",
    "title": "Not on the Zero yet",
-   "start": 1156.54,
-   "end": 1191.59
+   "start": 1155.99,
+   "end": 1191.04
   },
   {
    "kind": "section",
    "title": "The caps",
-   "start": 1191.59,
-   "end": 1243.23
+   "start": 1191.04,
+   "end": 1242.68
   },
   {
    "kind": "entry",
    "title": "The Cap LoRa twelve sixty-two",
-   "start": 1243.23,
-   "end": 1303.3
+   "start": 1242.68,
+   "end": 1302.75
   },
   {
    "kind": "entry",
    "title": "The Cap C C eleven oh one + NFC",
-   "start": 1303.3,
-   "end": 1381.4
+   "start": 1302.75,
+   "end": 1380.85
   },
   {
    "kind": "section",
    "title": "Looking after them",
-   "start": 1381.4,
-   "end": 1384.31
+   "start": 1380.85,
+   "end": 1383.75
   },
   {
    "kind": "entry",
    "title": "The batteries",
-   "start": 1384.31,
-   "end": 1435.48
+   "start": 1383.75,
+   "end": 1442.05
   },
   {
    "kind": "entry",
    "title": "Bringing them up to date",
-   "start": 1435.48,
-   "end": 1457.08
+   "start": 1442.05,
+   "end": 1463.65
   },
   {
    "kind": "entry",
    "title": "When something is wrong",
-   "start": 1457.08,
-   "end": 1554.03
+   "start": 1463.65,
+   "end": 1560.6
   },
   {
    "kind": "entry",
    "title": "Still to come",
-   "start": 1554.03,
-   "end": 1595.73
+   "start": 1560.6,
+   "end": 1602.3
   }
  ]
 }

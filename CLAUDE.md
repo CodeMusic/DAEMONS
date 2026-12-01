@@ -20,6 +20,11 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   before proposing anything. It carries a version (its first lines and the head of `docs/CHANGELOG.md` say which;
   no number is kept here, because this file drifted from it for five weeks) and a decision
   log with a **Reversed** table — check that before re-suggesting something.
+- **Three models govern every part, where they make sense** (the user, 2026-11-30): the **FRM** (`FRM/README.md`) is how
+  the project works -- plan, name and review in its terms (cycle, Revolution, Forward, Horizon, demo, retro, a ticket's
+  way); the **CFM** is how a daemon works inside (content, context, feedback, attention: bible 0.3 and the companion's
+  mind); the **AFM** is the ground (awareness first; consciousness is awareness reflecting on itself). In the game they
+  shape mechanics and fable only, never a line (craft rule 1). `docs/lineage.md` says where each came from.
 - **`docs/CHANGELOG.md`** is what moved and when.
 - **The tickets live in Redmine** (T-581; the user, 2026-11-17): http://roverbyteseer:3333, projects `daemons` (T-),
   `companion` (C-), `eudaimonia` (E-, 2026-11-20) and `embodied` (B- for BODIES, 2026-11-25), over the tailnet.
@@ -43,6 +48,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): this week's cycle and its tickets
+  python3 tools/groom.py propose --cycle R1C2F              # FRM grooming (T-651): the proposal the user picks from
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it

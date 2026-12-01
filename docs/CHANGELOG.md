@@ -5,11 +5,27 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.422 — 2026-11-30
+
+- **Three models govern every part, where they make sense** (the user, 2026-11-30): the FRM for how the project works, the CFM for how a daemon works inside, the AFM as the ground. The AFM goes into the game as structure only (EMERGENT, S.T.A.R.R., FOLDS, the GREEN PATH scientist), never said; lineage 11.7's *not in the game, deliberately* is reversed.
+- **Ten SeeingSharp posts read again** (T-678): the five new to the project are in `lineage.md` 4.8-4.12. Five Open entries gain a candidate answer from the user's own writing: self-alignment over a run (T-676), convergence as depth (T-677), how balance is heard (T-616), the names, and the second type. One Open entry is added: may a judgement change the judged? (the user: not yet; asked again after T-676 is played). The first four of THE PARABLES drafted, `docs/parables-draft.md` (T-675, DRAFT).
+- Section 10: one Settled entry, one Reversed row, one Open entry.
+
+## v11.421 — 2026-11-30
+
+- **9.40's four questions answered** (T-657; the user, by multiple choice, every recommendation): the islands' people speak in emoji and their signs, menus and INDEX stay in words; nothing ever translates it; the islands' groves speak the S.S. ANNE painting's mirror alphabet; PARALLAX placed when the islands' speech is built. Left for the build: an emoji glyph of our own, in the manner of T-431's daemon-emoji.
+- Section 10: one Open entry struck as decided.
+
+## v11.420 — 2026-11-30
+
+- **9.38 DAEMONS EMBODIED: the book's voice settled** (T-634): it is read aloud in WORKSHOP, the voice the user picked
+  from three samples (2026-11-24), recorded 2026-11-30; *the book's voice* comes off the list of what the design still
+  leaves open.
+
 ## v11.419 — 2026-11-30
 
 - **9.40 Two ways of speaking** (T-657; the user, 2026-11-26, its why 2026-11-29): words on the mainland and emoji in its groves; emoji grouped and spaced as ideas on the islands and the game's own letter symbols in theirs; the S.S. ANNE where it is spoken of. Emoji the language of the side that presents the whole, words of the side that works in order (0.5's reading, marked as interpretation; Cohn et al. 2019 for emoji borrowing their order from text); the player who holds both the game's PARALLAX, proposed as a routine's name. Nothing built; every word DRAFT.
-- **Its four questions answered the same day** (the user, by multiple choice, every recommendation): the islands' people speak in emoji and their signs stay in words; nothing ever translates it; the islands' groves speak the S.S. ANNE painting's mirror alphabet; PARALLAX placed when it is built.
-- Section 10: one Settled entry, one Open struck as decided.
+- Section 10: one Settled entry, one Open (how it is built, to the user by multiple choice).
 
 ## v11.418 — 2026-11-24
 
