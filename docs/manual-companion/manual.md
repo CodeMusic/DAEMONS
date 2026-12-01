@@ -47,7 +47,7 @@ page. On a narrow phone the strip scrolls, and a **›** at the right shows ther
 | **JOURNEY** | your GOALS and your JOURNAL |
 | **LIBRARY** | a bookcase: the books found in the game, the manuals, CALLOW SCHOOL, the DREAM-BOOKS, the NOTEBOOK and the SONGBOOK |
 | **YOU** | you as the game draws you: MARKS, ROOTS, the maps, the story so far, THE ROAD AHEAD, TRADE |
-| **PLACES** | your devices, the hub, the glasses, the house's lights and the TV |
+| **PLACES** | your devices, the hub, THE HOARD, the glasses, the house's lights and the TV |
 
 Beside the tabs, at the top right, are two more:
 
@@ -1351,7 +1351,8 @@ a web app the hub serves at **/admin/** on your home network and the tailnet, ne
 on a phone's home screen like an app, and is paired once with a code from the hub's screen.
 
 Its pages are **THE HUB**, **THE MIND** (everyone's work, and **LATER**), **THE HOUSE**, **VOICES**, **DEVICES**,
-**EXCHANGE**, **THE COMMONS**, **KEYS**, **JOBS**, **CREATIONS** and **SAVES**.
+**EXCHANGE**, **THE COMMONS**, **KEYS**, **JOBS**, **CREATIONS**, **SAVES** and **THE HOARD** (its machines:
+see [THE HOARD](#hoard-machines)).
 
 - **LATER**, on THE MIND -- the work given a time: the week's WHAT'S NEW, the four MENTIONS letters, and **DREAMS
   TOLD**, the nights the house's mind tells a dream again (every night is still kept, and its dream written). Each can
@@ -1374,6 +1375,123 @@ rest follow while it plays. Once it has all come, the phone keeps it, so **HEAR 
 heard once -- an INDEX entry, a page -- are kept on the phone, and open away from home.
 
 {{daemons INFERENCE}}
+
+# THE HOARD {#hoard .t-LEGACY}
+
+**THE HOARD** is the household's own storage: a cloud of your own, kept on your own machines. It is to files what THE
+MIND is to thought. The hub, and any computer you choose, each offer some room; a file you put in is kept there,
+belongs to you, and is shared only as you say. Nothing is kept on anyone else's computers.
+
+It is in **PLACES**, on THE HOARD's card: **OPEN THE HOARD ›**. A phone on its own has no HOARD: pair it with a
+companion in SETTINGS first. Every word of it is still a **DRAFT**.
+
+## FILES, JOBS and CREATIONS {#hoard-page}
+
+THE HOARD's page has three parts:
+
+- **FILES** -- **MINE**, what you put in, and **SHARED WITH ME**, what others in the house shared with you. A
+  **PROTECTED** file is marked so.
+- **JOBS** -- what the house's mind is making for you, one at a time, in the order it was asked for (below).
+- **CREATIONS** -- what it made: **TEXTS READ ALOUD**, **PHOTOS THAT SPEAK**, **MAGIC VIDEOS** and **ANSWERS**, with
+  **MAKE A MAGIC VIDEO** at the top.
+
+## Putting a file in {#hoard-put}
+
+**PUT A FILE IN**, then **CHOOSE A FILE** from the phone's Files, its photos, or the computer you are on. Then:
+
+- **COPY IT, OR MOVE IT** -- a **COPY** is a backup, and your device keeps its own. A **MOVE** lets go of it on your
+  device, but only once the hub has checked that every byte arrived.
+- **WHO IT IS SHARED WITH** -- **ONLY YOU**, **THE HOUSEHOLD**, or **A FRIEND** (a link that opens that one file).
+- **FOR HOW LONG** -- **ALWAYS**, **A LIMITED TIME** (so many **DAYS**, **HOURS** or **MINUTES**), or **UNTIL THEY
+  HAVE DOWNLOADED IT**.
+
+**PUT IT IN THE HOARD** sends it. If your phone is set to wait for Wi-Fi or a charger (below), the file waits under
+**WAITING TO GO**, with **SEND IT NOW** for when it cannot wait, and **FORGET** to drop it.
+
+## A file of your own {#hoard-file}
+
+Tap a file to open it. A picture is shown, a song or a recording plays (**PLAY**, **PAUSE**, **PLAY IT AGAIN**), a
+video plays, and a text is shown. A long one shows its first part: **SAVE THE ORIGINAL** for all of it. **SAVE OR SHARE
+THE ORIGINAL** hands the file itself to the phone, exactly as it went in.
+
+On a file that **IS YOURS**:
+
+- **CHANGE WHO IT IS SHARED WITH** -- the same choices as when it went in. A friend's link is made again, and any link
+  from before stops opening it. **COPY THE LINK** or **SEND THE LINK** to give it.
+- **PROTECTED** -- a protected file is never removed to make room (below).
+- **REMOVE IT FROM THE HOARD** (then **TAP AGAIN TO REMOVE IT**) -- it is removed from every machine that holds it, and
+  cannot be brought back.
+
+Only the one who put a file in can change who it is shared with, or remove it. When a share runs out, the file is not
+removed: it is only its owner's again. A file shared **until they have downloaded it** can be downloaded once, and
+saving it is that once.
+
+## Read aloud, made to speak, and asked {#hoard-ask}
+
+The house's mind can do more with a file than show it:
+
+- **READ IT ALOUD** -- a text is read by the hub, which keeps the reading under CREATIONS. Choose **IN WHOSE VOICE**:
+  **ITS OWN VOICE** (one cast from the text itself), **YOUR DAEMON**, or **PICK A DAEMON**. A very long text is read
+  from its start, as far as one reading goes.
+- **MAKE IT SPEAK** -- a picture is looked at by the house's own seeing model, given something to say and a voice that
+  sounds the way it looks, and made into a short video whose mouth moves with the voice: a **PHOTO THAT SPEAKS**.
+- **ASK** -- ask a picture, a recording, a text or a creation something, typed or with **HOLD TO ASK ALOUD**. It answers
+  as itself, aloud, in its own voice (**HEAR IT**). **WHAT IT HAS ANSWERED** keeps the answers.
+
+A picture is only ever shown to the house's own models, never to anyone else's.
+
+## Magic videos {#hoard-video}
+
+**MAKE A MAGIC VIDEO** puts pictures together into one video. Tap **ITS PICTURES, IN THE ORDER YOU TAP THEM**, give it
+**ITS TITLE**, and for each picture choose what it says: **IT DECIDES**, **YOUR WORDS**, or **A DAEMON** of yours
+speaking. Then **ITS MUSIC**: **NONE**, **MUSIC UNDER THE VOICES**, or **A SONG** that sings its own words (offered
+only when no picture has words of yours or a daemon speaking). **MAKE IT** asks for it.
+
+## JOBS {#hoard-jobs}
+
+Everything above is made by the hub, **one at a time**, in the order it was asked for. **JOBS** shows what is
+**BEING MADE NOW**, with its step (**THINKING**, **FINDING ITS VOICE**, **SPEAKING**) and how far along it is, and what
+waits its turn. **STOP** cancels one; **TRY AGAIN** asks again for one that failed; **OPEN IT ›** opens one that is
+done. A finished one is a creation, yours alone until you share it.
+
+## THE HOARD in SETTINGS {#hoard-settings}
+
+SETTINGS has THE HOARD's card, and both of its choices are this phone's own:
+
+- **WHEN THIS PHONE SENDS A FILE** -- **ANY TIME**, **ONLY ON WI-FI** (so a file never costs mobile data), **ONLY
+  PLUGGED IN** (so a long one never costs the battery), or **WI-FI AND PLUGGED IN**.
+- **A NEW FILE IS SHARED WITH** -- **ONLY YOU** (a backup of your own) or **THE HOUSEHOLD**, unless you say otherwise
+  as you put it in.
+
+## Where your files are kept {#hoard-machines}
+
+This part is for whoever looks after the house; it is all in **THE ENGINE ROOM**, on its **THE HOARD** page.
+
+- **The machines** -- the hub offers a drive or a folder, and so can any computer running **DAEMONS Server**. Each
+  offer says the most it will share, and is one of two kinds: **EXTEND** adds its room (a 1 TB hoard and a new 1 TB
+  offer make 2 TB), and **REPLICA** keeps a copy of everything, so a file can still be reached while another machine is
+  off. THE HOARD keeps to a folder of its own and never touches anything else on the drive.
+- **The fastest copy** -- a file you open comes from whichever machine would bring it to you soonest: how near it is,
+  its connection, how busy it is, and how its last deliveries went.
+- **When it is full** -- **BY HAND** (a new file is refused) or **THE OLDEST FIRST** (only as many as the new file
+  needs, with a dry run to see which). A **PROTECTED** file is never removed this way.
+- **Keepers** -- the people who look after THE HOARD. A keeper sees that a file is there, never what is in it.
+
+## Still to come {#hoard-next}
+
+Decided, and not yet built:
+
+- **Your hoard and the household's** -- each of you keeps a hoard of your own beside the household's, and anything can
+  be copied or moved between them, back and forth.
+- **Daemons in THE HOARD** -- put a daemon in the household's hoard and it leaves your game, as a real trade does, so
+  there is never a copy; anyone at home can then bring it into their own game.
+- **FIND MY DAEMON** -- a map of where each daemon is right now: on the watch, the phone, a handheld or the hub. Only
+  its owner sees it, unless they choose to show the household.
+- **Every device** -- THE HOARD on the site and on each device, as its hardware allows: a watch lists and fetches small
+  files, a phone or a computer puts in, saves and plays anything.
+- **Friends by invite code** -- a friend enters your code once and stays a friend until you take it back; anything can
+  then be shared with them, wherever they are.
+- **A site of your own** -- a household's things, or a chosen few, made into a site of their own with its own way in.
 
 # Settings {#settings .t-HARDENED}
 

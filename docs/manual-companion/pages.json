@@ -61,7 +61,16 @@
   "screens/daemon/Creations.tsx": "creations",
   "screens/daemon/Sing.tsx": "sings",
   "screens/game/InPlay.tsx": "in-play",
-  "screens/library/Shadow.tsx": "found"
+  "screens/library/Shadow.tsx": "found",
+  "screens/places/Hoard.tsx": "hoard-page",
+  "screens/places/HoardPut.tsx": "hoard-put",
+  "screens/places/HoardFile.tsx": "hoard-file",
+  "screens/places/HoardLook.tsx": "hoard-file",
+  "screens/places/HoardParts.tsx": "hoard-put",
+  "screens/places/HoardAsk.tsx": "hoard-ask",
+  "screens/places/HoardVideo.tsx": "hoard-video",
+  "screens/places/HoardJobs.tsx": "hoard-jobs",
+  "screens/settings/Hoard.tsx": "hoard-settings"
  },
  "not for players": [
   "screens/dev/Dev.tsx"
