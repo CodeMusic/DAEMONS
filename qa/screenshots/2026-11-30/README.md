@@ -67,3 +67,45 @@ C-589 on the companion's site with a made-up save (half the pages found): every 
 C-588 on the site with a scratch companion: SETTINGS > VOICES > PERSPECTIVE THINKING, TASKS over six tasks each with its note; MEMORY switched off and kept by the hub.
 
 ![30Nov2026 - C588 - PERSPECTIVE THINKING in SETTINGS on a scratch companion - 19](30Nov2026%20-%20C588%20-%20PERSPECTIVE%20THINKING%20in%20SETTINGS%20on%20a%20scratch%20companion%20-%2019.jpg)
+
+### 30Nov2026 - E8 - the players - 13
+
+E-8: WAITING ON YOU draws REASON, as chosen in the household's game (live); SIGN IN draws INSTINCT; YOUR PLAYER chooses one where no game is known (a test copy)
+
+![30Nov2026 - E8 - the players - 13](30Nov2026%20-%20E8%20-%20the%20players%20-%2013.jpg)
+
+### 30Nov2026 - E8 - the players - 14
+
+E-8: WAITING ON YOU draws REASON, as chosen in the household's game (live); SIGN IN draws INSTINCT; YOUR PLAYER chooses one where no game is known (a test copy)
+
+![30Nov2026 - E8 - the players - 14](30Nov2026%20-%20E8%20-%20the%20players%20-%2014.jpg)
+
+### 30Nov2026 - E8 - the players - 15
+
+E-8: WAITING ON YOU draws REASON, as chosen in the household's game (live); SIGN IN draws INSTINCT; YOUR PLAYER chooses one where no game is known (a test copy)
+
+![30Nov2026 - E8 - the players - 15](30Nov2026%20-%20E8%20-%20the%20players%20-%2015.jpg)
+
+### 30Nov2026 - E30 - awaiting feedback - 16
+
+E-30: WAITING ON YOU filtered by kind and project; THE QUESTION read signed out; answered with OTHER, back In progress (a test copy, the answer stubbed, never sent)
+
+![30Nov2026 - E30 - awaiting feedback - 16](30Nov2026%20-%20E30%20-%20awaiting%20feedback%20-%2016.jpg)
+
+### 30Nov2026 - E30 - awaiting feedback - 17
+
+E-30: WAITING ON YOU filtered by kind and project; THE QUESTION read signed out; answered with OTHER, back In progress (a test copy, the answer stubbed, never sent)
+
+![30Nov2026 - E30 - awaiting feedback - 17](30Nov2026%20-%20E30%20-%20awaiting%20feedback%20-%2017.jpg)
+
+### 30Nov2026 - E30 - awaiting feedback - 18
+
+E-30: WAITING ON YOU filtered by kind and project; THE QUESTION read signed out; answered with OTHER, back In progress (a test copy, the answer stubbed, never sent)
+
+![30Nov2026 - E30 - awaiting feedback - 18](30Nov2026%20-%20E30%20-%20awaiting%20feedback%20-%2018.jpg)
+
+### 30Nov2026 - E26 - the machines - 19
+
+E-26: THE MACHINES, live -- roverbyteseer (the main server) easy at load 5 of 10, the laptop flagged for too much CPU (load 43 of 10), the Tiiny answering in 25 ms
+
+![30Nov2026 - E26 - the machines - 19](30Nov2026%20-%20E26%20-%20the%20machines%20-%2019.jpg)
