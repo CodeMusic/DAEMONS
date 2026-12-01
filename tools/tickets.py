@@ -25,6 +25,9 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py claim T-581 --lane ops --branch main      # after the cut-over only
     python3 tools/tickets.py close T-581 --lane ops --commit DAEMONS@6ff940f9   # after the cut-over only
     python3 tools/tickets.py ask T-581 --lane ops --question "Which?" --choice "One" --choice "Two"   # to the user
+    python3 tools/tickets.py cycle                          # FRM (T-647): this week's cycle, its dates and tickets
+    python3 tools/tickets.py cycle --lane ops --make        # this Revolution's cycles as versions, in every project
+    python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this cycle (--name R1C2F for another)
 
 Redmine's address and key come from ~/.redmine.env (0600, outside every repo); the key is never printed. The Redmine
 side is set up by tools/redmine_setup_tickets.rb (statuses, trackers, priorities, fields, projects, membership).
@@ -664,6 +667,80 @@ def new_ticket(a):
     raise SystemExit("could not get an id after five tries")
 
 
+# FRM (FRM/README.md, T-647; the user, 2026-11-25): one-week cycles, Monday to Sunday, from R1C1F on Monday 30
+# November 2026; Forward, Forward, Horizon make a Revolution. Each cycle is a Redmine version of its short name in every
+# project (a version shared across projects needs an admin, and the lanes are not), due on its Sunday, its long name
+# and dates in the description, so the roadmap of each project shows it and every ticket can carry its cycle.
+import datetime
+
+FRM_START = datetime.date(2026, 11, 30)
+
+
+def frm_cycle(n):
+    """The n-th cycle (0 = R1C1F): its short name, long name and dates."""
+    rev, c = divmod(n, 3)
+    kind = "Horizon" if c == 2 else "Forward"
+    start = FRM_START + datetime.timedelta(weeks=n)
+    end = start + datetime.timedelta(days=6)
+    return {"n": n, "name": f"R{rev + 1}C{c + 1}{kind[0]}", "long": f"Revolution {rev + 1}, Cycle {c + 1} ({kind})",
+            "start": start, "end": end}
+
+
+def frm_cycle_on(day=None):
+    n = ((day or datetime.date.today()) - FRM_START).days // 7
+    return frm_cycle(n) if n >= 0 else None
+
+
+def frm_named(name):
+    m = re.fullmatch(r"R(\d+)C([123])([FH])", name or "")
+    if not m or (m.group(2) == "3") != (m.group(3) == "H"):
+        raise SystemExit(f"no cycle {name!r}: R<n>C1F, R<n>C2F or R<n>C3H")
+    return frm_cycle((int(m.group(1)) - 1) * 3 + int(m.group(2)) - 1)
+
+
+def frm_dates(cy):
+    s, e = cy["start"], cy["end"]
+    return (f"{s.day}-{e.day} {e:%B %Y}" if s.month == e.month
+            else f"{s.day} {s:%B}{' %d' % s.year if s.year != e.year else ''} - {e.day} {e:%B %Y}")
+
+
+def cycle(rm, name=None, make=False, add=()):
+    cy = frm_named(name) if name else frm_cycle_on()
+    if cy is None:
+        raise SystemExit(f"FRM starts {FRM_START}; before it there is no cycle (name one with --name R1C1F)")
+    if make:   # every cycle of this one's Revolution, in every project; never changes one already there
+        first = cy["n"] - cy["n"] % 3
+        for x in map(frm_cycle, range(first, first + 3)):
+            for proj in PROJECT_OF.values():
+                if x["name"] in rm.versions(proj):
+                    print(f"  {proj}: {x['name']} already there")
+                    continue
+                rm.call("POST", f"/projects/{proj}/versions.json", {"version": {
+                    "name": x["name"], "status": "open", "sharing": "none", "due_date": x["end"].isoformat(),
+                    "description": f"{x['long']}, {frm_dates(x)} (FRM)"[:255]}})
+                print(f"  {proj}: {x['name']} made, due {x['end']}")
+    for key in map(norm_key, add):
+        p, i = find(rm, key)
+        vid = rm.versions(p["identifier"]).get(cy["name"])
+        if not vid:
+            raise SystemExit(f"{p['identifier']} has no version {cy['name']}: make it first (--make)")
+        rm.call("PUT", f"/issues/{i['id']}.json", {"issue": {"fixed_version_id": vid,
+                                                            "notes": f"Into {cy['name']} ({cy['long']}, {frm_dates(cy)})."}})
+        print(f"  {key}: into {cy['name']}")
+    print(f"{cy['name']}  {cy['long']}  {frm_dates(cy)}")
+    for proj in PROJECT_OF.values():
+        vid = rm.versions(proj).get(cy["name"])
+        if not vid:
+            print(f"  {proj}: no version {cy['name']} yet")
+            continue
+        issues = rm.call("GET", f"/issues.json?project_id={proj}&fixed_version_id={vid}&status_id=*&limit=100")["issues"]
+        for i in issues:
+            print(f"  {cf(i).get('Ticket') or i['id']}  {i['status']['name']:<12} "
+                  f"{(i.get('assigned_to') or {}).get('name', ''):<16} {i['subject'][:80]}")
+        if not issues:
+            print(f"  {proj}: nothing in it yet")
+
+
 EUDAIMONIA = os.environ.get("EUDAIMONIA_URL", "http://127.0.0.1:4741")
 
 
@@ -725,6 +802,11 @@ def main():
     mi.add_argument("--about", help="what it is about: in-flight, waiting, next, or a ticket id (default: its words)")
     mi.add_argument("--from", dest="source", default="handoff", help="where it came from (default: handoff)")
     mi.add_argument("--let-go", nargs="?", const="", help="let go of what is held --about this, or (bare) of everything")
+    cy = sub.add_parser("cycle", help="FRM (T-647): this week's cycle, its versions, and tickets into it")
+    cy.add_argument("--lane", help="work as this lane (needed for --make and --add)")
+    cy.add_argument("--name", help="another cycle than this week's: R1C2F, R1C3H, R2C1F ...")
+    cy.add_argument("--make", action="store_true", help="make this Revolution's three cycles as versions in every project")
+    cy.add_argument("--add", nargs="+", default=[], metavar="TICKET", help="put these tickets into the cycle")
     ex = sub.add_parser("export", help="Redmine -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
@@ -765,6 +847,11 @@ def main():
             Path(a.json).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"\npayload written to {a.json}")
         sys.exit(0 if ok else 1)
+
+    if a.cmd == "cycle":
+        if (a.make or a.add) and not a.lane:
+            ap.error("cycle --make and --add need --lane (who is changing Redmine)")
+        return cycle(Redmine(a.lane), a.name, a.make, a.add)
 
     if a.cmd == "mind":
         return mind(Redmine(a.lane), a.hold, a.about, a.source, a.let_go)

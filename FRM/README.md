@@ -17,7 +17,15 @@ The three together are a **Revolution**.
 | Revolution 2, Cycle 1 (Forward) | R2C1F |
 
 Presentations and demos say the long name, with the dates the cycle ran in smaller text beneath it. Each cycle is a
-Redmine version (T-582's "a version per loop"), and every ticket reviewed in a demo carries its cycle.
+Redmine version (T-582's "a version per loop"), and every ticket reviewed in a demo carries its cycle. **Made by
+T-647**: a version of the cycle's short name in each of the four projects (one shared across projects needs an admin),
+due on its Sunday, its long name and dates in the description; R1's three were made on 30 November.
+
+```sh
+python3 tools/tickets.py cycle                                # this week's cycle, its dates, its tickets in every project
+python3 tools/tickets.py cycle --lane ops --make              # this Revolution's three cycles, made where missing
+python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this week's cycle (--name R1C2F: another)
+```
 
 **A demo follows every cycle. A retro follows every Horizon cycle**, and may follow any other.
 

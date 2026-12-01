@@ -42,6 +42,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
+  python3 tools/tickets.py cycle                            # FRM (FRM/README.md): this week's cycle and its tickets
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
