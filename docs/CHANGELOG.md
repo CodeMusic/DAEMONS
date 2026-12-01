@@ -5,6 +5,11 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.421 — 2026-11-30
+
+- **9.40's four questions answered** (T-657; the user, by multiple choice, every recommendation): the islands' people speak in emoji and their signs, menus and INDEX stay in words; nothing ever translates it; the islands' groves speak the S.S. ANNE painting's mirror alphabet; PARALLAX placed when the islands' speech is built. Left for the build: an emoji glyph of our own, in the manner of T-431's daemon-emoji.
+- Section 10: one Open entry struck as decided.
+
 ## v11.420 — 2026-11-30
 
 - **9.38 DAEMONS EMBODIED: the book's voice settled** (T-634): it is read aloud in WORKSHOP, the voice the user picked
