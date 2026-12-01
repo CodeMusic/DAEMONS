@@ -3,6 +3,14 @@
 *Decided by the user, 2026-11-25. This folder will hold every cycle's demo and every retro. Nothing in it is built
 yet; the tickets that build it are listed at the end. Shown on EUDAIMONIA (the dashboard), read from here.*
 
+## Why *Field Resonance*
+
+The name echoes the user's own creation story, [*In the Beginning Was the Field*](https://seeingsharpca.wordpress.com/2025/07/26/%f0%9f%93%96-in-the-beginning-was-the-field/)
+(2025), where the first gaze *did not create like a craftsman. It tuned.* Resonance tunes; it never commands. That is how
+the lanes are meant to work: each its own voice, a demo where they are heard side by side, a retro where they are tuned.
+The FRM is one of three models the project follows wherever they make sense (the user, 2026-11-30): the **CFM**, how a
+daemon works inside, and the **AFM**, what comes first (`docs/lineage.md` 4.10-4.11; the bible's decision log).
+
 ## Cycles and Revolutions
 
 Work runs in **cycles** of **one week** (the user's pick, 2026-11-25), Monday to Sunday. **R1C1F starts Monday 30 November 2026**: R1C1F 30 Nov-6 Dec, R1C2F 7-13 Dec, R1C3H 14-20 Dec. Two **Forward** cycles of momentum are followed
@@ -178,3 +186,4 @@ a slowdown only **notifies**), a clean-up list after each release, and the lane 
 | T-653 | Requesting Feedback From: agents ask agents (ops) |
 | E-30 | Awaiting Feedback answered on the dashboard (playground) |
 | E-31 | the agents-talking widget (playground) |
+| E-44 | each lane's health on the dashboard, read from its own notes (playground; 2026-11-30) |

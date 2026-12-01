@@ -20,6 +20,11 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   before proposing anything. It carries a version (its first lines and the head of `docs/CHANGELOG.md` say which;
   no number is kept here, because this file drifted from it for five weeks) and a decision
   log with a **Reversed** table — check that before re-suggesting something.
+- **Three models govern every part, where they make sense** (the user, 2026-11-30): the **FRM** (`FRM/README.md`) is how
+  the project works -- plan, name and review in its terms (cycle, Revolution, Forward, Horizon, demo, retro, a ticket's
+  way); the **CFM** is how a daemon works inside (content, context, feedback, attention: bible 0.3 and the companion's
+  mind); the **AFM** is the ground (awareness first; consciousness is awareness reflecting on itself). In the game they
+  shape mechanics and fable only, never a line (craft rule 1). `docs/lineage.md` says where each came from.
 - **`docs/CHANGELOG.md`** is what moved and when.
 - **The tickets live in Redmine** (T-581; the user, 2026-11-17): http://roverbyteseer:3333, projects `daemons` (T-),
   `companion` (C-), `eudaimonia` (E-, 2026-11-20) and `embodied` (B- for BODIES, 2026-11-25), over the tailnet.

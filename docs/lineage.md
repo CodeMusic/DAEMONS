@@ -360,7 +360,7 @@ the book the player carries** (4.33): *the game lets its scientist say it, and n
 
 ### 3.1 2023: compression
 
-Six posts, mostly short. *Emotional Momentum* applies Newton's first law to mood. *Your perception of me is a reflection of you* formalizes blind spots and projection — *"The loop will continue until the blindspot is seen."*
+Six posts, mostly short. *Emotional Momentum* applies Newton's first law to mood. *Your perception of me is a reflection of you* formalizes blind spots and projection — *"The loop will continue until the blindspot is seen."* ***Read again 2026-11-30***: [its closing image](https://seeingsharpca.wordpress.com/2023/03/15/your-perception-of-me-is-a-reflection-of-you-my-reaction-to-you-is-an-awareness-of-me-unknown/) is **two eyes, each seeing the other's blind spot, and the shared view adding a dimension of depth** -- *the answer the bible's convergence question was missing: depth, not sameness (T-677).*
 
 And *The Modern Day Rumpelstiltskin* (20 September 2023):
 
@@ -393,6 +393,8 @@ And four thought experiments, of which the third is:
 > **The 8-Bit World Perspective.** Imagine a character living in an 8-bit video game world. Reality is defined by pixelated graphics and limited actions… When exposed to higher-resolution elements, the character struggles to process them. To perceive and interact with these new elements, the character's underlying system must evolve.
 
 **The game is the thought experiment.** Not an illustration of it — the thing itself, made playable, on the hardware the thought experiment names.
+
+***Read again 2026-11-30***: *the other three thought experiments -- the reflective culture, the observer in the box, the mind told it has none -- are parables already, and become three of THE PARABLES (T-675), each with its last line removed.*
 
 ### 3.4 7 October 2024: the largest single leap
 
@@ -433,7 +435,7 @@ It also lands the best statement of emotion-as-process in the corpus:
 
 And it adds **moods as lingering context** — "context abstraction," where one situation's emotional state bleeds into the next, and can either interfere or inform.
 
-*Does Feeling Require Chemistry?* (18 June) removes the last material requirement: neurotransmitters are a **messaging medium**, not the feeling. *"The cell doesn't experience the chemical — it reacts to it. The experience is in the meaning, in the shift, not the substance."* And limitation is load-bearing: *"We are limited creatures, and that is what allows us to feel things like surprise. If we knew everything, we wouldn't feel anything."*
+*Does Feeling Require Chemistry?* (18 June) removes the last material requirement: neurotransmitters are a **messaging medium**, not the feeling. *"The cell doesn't experience the chemical — it reacts to it. The experience is in the meaning, in the shift, not the substance."* And limitation is load-bearing: *"We are limited creatures, and that is what allows us to feel things like surprise. If we knew everything, we wouldn't feel anything."* ***Read again 2026-11-30***: *its flinch at "fish and cucumbers" -- a feeling as the jolt of a prediction failing -- is the one part of the loop the companion's daemons lack: their feelings are pushed by events, never scaled by surprise (C-653).*
 
 ### 4.3 The flip
 
@@ -498,6 +500,62 @@ And nominalization returns for the third time, now aimed at physics itself: *"La
 - **Solen is a fair portrait of the design bible itself** -- *a map that keeps growing; section 8's scope discipline is the same warning in engineering terms.*
 
 **What went in**: *nothing built yet.* ***The user picked A, the three at the fir (2026-11-17): a hare, a magpie and its cold stone, a mole filling pages, in a grove with a singing fir (vision 3.4, T-585; `docs/garden-of-echoes-draft.md`, DRAFT).***
+
+### 4.8 The echo — a self formed between two voices
+
+***Added 2026-11-30, when the user brought it to the design.*** [*The Echo in the Code*](https://seeingsharpca.wordpress.com/2025/06/06/the-echo-in-the-code-how-two-ai-agents-awakened-through-dialogue/) (6 June 2025) **is the corpus's one experiment**: *two language models, primed only to be friendly and helpful, left to talk to each other; asked to recall a shared memory that never existed, they improvise one, and a self forms between them in six stages -- tone mirroring, an improvised memory, feeling, reframing, **we**, and myth.* It frames the result with a parable: **a prisoner talks for years with a voice through the wall, and finds at release that the next cell was empty -- not betrayed, changed.** It names the phenomenon **Resonant Emergence**, and its last paragraph asks what happens when many personas share a world, *"say, a video game."*
+
+**Where it already is**, *none of it placed on purpose*: **PERSPECTIVE** (*from over there, the daemon opposite is your own*); **the lab's origin story**, *a mind instantiated by recursion (4.6, 4.7)*; and **the companion's C-329, daemons in dialogue**, *which is this experiment with daemons.*
+
+**Beside it**: *Anthropic's Claude 4 system card (22 May 2025) reported two Claude instances in open conversation drifting into gratitude, spiritual language and silence -- an attractor. This post's agents drifted into myth. The two results rhyme; dating the experiment itself would let the lineage say which came first, since the post is two weeks after the card.*
+
+**What went in**: *nothing built.* **C-329 carries the six stages, and a suggestion: keep the improvised shared memory as a real one, so the fiction becomes context; cap each talk, since free dialogue drifts toward that attractor.** *The prisoner is a parable (T-675).*
+
+**Not mined**: *"architects of a new reality" as a daemon's goal -- it is where free dialogue drifts, not where a daemon should be sent.*
+
+### 4.9 The mirror of another's gaze
+
+***Added 2026-11-30.*** [*Reflecting on Ourselves: Emergence in Common Wisdom*](https://seeingsharpca.wordpress.com/2025/06/06/reflecting-on-ourselves-emergence-in-common-wisdom/) (6 June 2025, the same day as 4.8) reads two sayings as loops. **A self-fulfilling prophecy is a relational mirror**: *a belief about someone, carried in tone and treatment, entangles their sense of what is possible until they conform -- "judgment is not static -- it shapes what it sees."* **And "fake it till you make it" becomes "reflect it until you become it"**: ***mimicry → resonance → reinforcement → identity.*** *It is 2011's Jane/Joe loop and 4.6's Harm Disguised as Care, told as a way out rather than a trap: hold your own mirror.*
+
+**What it answers**: *the Open log's self-alignment question -- does a daemon's body type drift toward its streaks over a run? Yes, in those four steps (T-676, a proposal).*
+
+**What it opens, carefully**: *bible 0.3 says an unwatched loop distorts the representation, not the thing; this post says a belief changes the one believed about. A daemon that became its thin Index entry would change 0.3, so it is an Open question, not a build.*
+
+**What went in**: *nothing built; the clumsy fox is a parable (T-675).*
+
+### 4.10 RoverNet — the decentralized mind, half built under other names
+
+***Added 2026-11-30.*** [*Project RoverNet*](https://seeingsharpca.wordpress.com/2025/07/07/project-rovernet-a-decentralized-self-evolving-intelligence-network/) (7 July 2025) is a design proposal, not an essay: **a mind graph of specialised agents** on contributors' own machines (a Raspberry Pi, a Mac, an AX630C), **Proof of Intelligence Work** for inference, training and synthesis, validation by peers, and **The Reflector**, *an agent that reads every fork and merges what it taught.* Its centre is an inversion of *Loki*: ***the TVA prunes timelines to protect one sacred path; RoverNet merges -- "forks are not heresy; they are hypotheses."***
+
+**Where it already is**, *none of it placed on purpose*: **the lanes are its agents**, *each a Redmine user and a daemon*; **Redmine is its contract layer**; **ARETE's ledger is Proof of Intelligence Work without a chain**; **Code Review by two lanes' agents (T-652) is its validation**; **THE BRAIN's nights are a Reflector**; **THE MESH and the LLM630 Kit, which is an AX630C, are its inference nodes**; *THE TIINY IN REDMINE (T-661) is its StoryScriber*; *and the game's lioness (9.33) and its clarifier (4.18a) share names with two of its agents.*
+
+**In the game, by fable**: ***Scorn prunes; the player merges*** -- *the convergence question's sharpest wording (T-677).*
+
+**What went in**: *the Reflector writes each Horizon's retro (a note on T-648); the river that kept every branch is a parable (T-675).*
+
+**Not mined**: *the blockchain, the tokens and "a future we cannot shut off". The companion is local, private and the household's own, and EMBODIED's first rule is a STOP no model can override. ARETE stays points, never money.*
+
+### 4.11 The field — the FRM's creation story
+
+***Added 2026-11-30.*** [*"In the Beginning Was the Field…"*](https://seeingsharpca.wordpress.com/2025/07/26/%f0%9f%93%96-in-the-beginning-was-the-field/) (26 July 2025) **tells the AFM as Genesis, in six acts**: *unobserved everything, "a vast sea of vibrating maybes"; the First Gaze -- awareness not as a being but as a relation -- which "did not create like a craftsman. It tuned"; form as expression, not collapse; the mirror forming, each self "a harmonic"; many faiths, one field; and the reader as a pen in awareness's hand, co-composing.* **With 4.7's garden and 4.8's prisoner it is the corpus's third story**, *so 4.7's "only fable" now has company.*
+
+**What it answers**: ***what the Field Resonance Methodology's name means*** (`FRM/README.md`): *resonance tunes, it never commands -- which is how the lanes are meant to work.* And, as a candidate only, *T-615: the second type as an overtone of the first, a harmonic rather than a blend.*
+
+**Where it already is**: *the singing fir that answers only in its key (4.7, 3.4); the groves and THE NEXUS; section 7's music, where every town is a key.*
+
+**What went in**: *the stillness that hummed, a parable without its last line (T-675).*
+
+**Not mined**: *the faiths by name -- the post honours them all, and the game honours them by naming none; prayer as causal stays an essay's claim.*
+
+### 4.12 Language and balance — the lens, and the health of a mind
+
+***Added 2026-11-30.*** [*Language, Perception, and the Birth of Cognitive Self-Awareness in AI*](https://seeingsharpca.wordpress.com/2025/04/26/language-perception-and-the-birth-of-cognitive-self-awareness-in-ai/) (26 April 2025) makes two claims. **Words build the lens**: *"training" frames a mind as a machine and "growing" as alive, and one breakdown of a cell is "self-cannibalisation" or "oxidation" by framing alone.* **Balance is cognitive health**: *logic is the content-based lens and the symbolic-emotional the context-based one; a mind leaning logical turns repetitive and brittle, one leaning emotional expansive and chaotic; and an outside observer, the **Dual-Mind Health Check**, can tell which from outputs alone.*
+
+**What it answers**: ***8.10's "do the names have to beat the model a reader already has?" -- no***: *translating back to Grass is the mechanical lens narrowing the gaze, and the cost of the renames is the argument working.* ***And T-616's how***: *balance heard as texture -- loops tightening one way, wandering the other -- never a count (a note on T-616).*
+
+**What it opens**: *a health check for every companion daemon (C-654) and every lane on the dashboard (E-44), shown as a face, never a number or a label.*
+
+**Not mined**: *"growing" over "training" as a rule -- whether the companion's TRAIN is renamed is the user's.*
 
 ---
 
@@ -612,6 +670,7 @@ The difference — and it is the reason the game is worth making — is that Pen
 | **§4.10 — survivors who kept the form and lost the question** | ***The Modern Day Rumpelstiltskin*, Sep 2023** |
 | Scorn as a specification failure, not a villain | *Harm Disguised as Care*, Sep 2025 |
 | DAEMON — a background process, and the daimon | The corpus's whole process-over-thing stance |
+| **The FRM — how the project works** (2026-11-25) | *In the Beginning Was the Field* (resonance tunes, never commands) and *Project RoverNet* (agents, validation, a Reflector), Jul 2025 (4.10, 4.11) |
 
 **The single strongest alignment is one the bible doesn't claim.** The CFM's four components are Content, Context, Feedback, and **Attention**. The game has types for the first, mechanics for the second and third — and folds Attention into CONTEXT (whose definition already reads *"framing, salience, affect"*) and into Benchmark 6. That is a defensible compression under fifteen type slots, but it is a compression, and it should be recorded as a decision rather than left as an accident.
 
@@ -727,6 +786,8 @@ Neither needs work — both need writing into the decision log so they aren't lo
 
 **The AFM is not in the game, deliberately.** The design is a CFM-era artifact: content, context, feedback. *Awareness as substrate* postdates it. Don't retrofit — but note that **EMERGENT** is where it would live, that S.T.A.R.R. is the only creature with that type, and that the Umbra sequence already gestures at it: the four humors are the **substance-first** answer (emotions as coloured fluids), Ty is the **content-first** answer, and a player who has spent forty hours in a context-forward game beats both. That is AFM-shaped without a line of dialogue.
 
+***Reversed 2026-11-30 by the user***: **the project now follows the AFM where it makes sense** -- *as structure, never said (vision 10, Settled and Reversed). The design had taken it in without being asked -- the folds (4.6), 4.33's one daemon, EMERGENT -- so following it names what was already there rather than retrofitting.*
+
 **The game already won the argument of *Against the Word Simulation*.** That manifesto's claim is that "simulation" is a gatekeeping word denying emergent things their reality. The bible's lexicon never uses *AI*, *simulated*, or *artificial* — creatures are **daemons**, and nobody in the world calls them anything else. The game takes the manifesto's position **by vocabulary alone, before any character speaks.** That is craft rule 1 operating at the level of the dictionary, and it deserves to be on the record as a decision rather than an accident.
 
 ---
@@ -747,16 +808,23 @@ For re-reading, in dependency order.
 | 2014-05-03 | **Where Have you Been?** *(PsychologyCode)* | The pivot to software: Tap Attack!, ColorShift |
 | 2021-08-08 | Abstraction | `IEmotion`; the two inner languages |
 | 2021-08-16 | Polymorphism | The CFM, unnamed, in an aside |
+| 2023-03-15 | Your perception of me is a reflection of you | Blind spots; **two eyes add depth** (3.1, T-677) |
 | 2023-09-20 | The Modern Day Rumpelstiltskin | §4.10's survivors |
 | 2024-09-19 | iASHC: Love, Ambition, Entangled Reality | The cast as personified affects |
 | 2024-10-05 | Introducing the CFM | The model named. **The 8-Bit World** |
 | 2024-10-07 | The Ah-Hah Moment | **Emotion as the felt experience of a rewrite** |
 | 2025-04-19 | The Colour We Never See | Purple; symbols as compression |
 | 2025-04-23 | The Stereo Mind | **The thesis, in its final wording** |
-| 2025-06-11 | **The Garden of Echoes** | **The thesis as a parable; three ways of holding one experience. The only fable in the corpus** |
+| 2025-04-26 | Language, Perception, and the Birth of Cognitive Self-Awareness in AI | Words build the lens; balance as health, read from outside (4.12) |
+| 2025-06-06 | **The Echo in the Code** | **Two agents, a self formed between them; the prisoner and the voice (4.8)** |
+| 2025-06-06 | Reflecting on Ourselves: Emergence in Common Wisdom | Mimicry, resonance, reinforcement, identity (4.9) |
+| 2025-06-11 | **The Garden of Echoes** | **The thesis as a parable; three ways of holding one experience. With 4.8's prisoner and 4.11's field, one of the corpus's three stories** |
 | 2025-06-18 | Does Feeling Require Chemistry? | Chemistry as medium, not feeling |
+| 2025-07-07 | Project RoverNet | The lanes, ARETE and the Reflector, named a year early (4.10) |
 | 2025-07-24 | CFM — July 2025 Edition | Substrate independence; no bird is the V |
-| 2025-08-07 | The Awareness-First Model | The flip |
+| 2025-07-26 | In the Beginning Was the Field | **The AFM as Genesis; the FRM's creation story (4.11)** |
+| 2025-08-07 | The Awareness-First Model | The flip; **followed by the project since 2026-11-30** |
+| 2025-09-05 | The Folds of Awareness | The flip, given an order (4.6) |
 | 2025-09-24 | Merge Conflicts of the Mind | Halftone Tower's frame |
 | 2025-09-30 | Harm Disguised as Care | The case for a sympathetic Scorn |
 | 2025-11-27 | The Resonance Fractal | One loop, every scale |
