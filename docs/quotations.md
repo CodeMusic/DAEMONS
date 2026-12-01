@@ -323,6 +323,182 @@
 > Under the polite words the real ones are stitched. Which did they hear, and which did you mean?
 
 
+## Batch 4: LOGIC -- G minor -- THE MAXIM (2026-11-30)
+
+*A rule for living, set out like a proof: exact, stepwise, if this, then that.* 5 lines, 13 forms; PROOF, PREMISE as written on 2026-11-19.
+
+**056 PREEMPT** (LOGIC; GAMUT)
+
+> If you must interrupt, say why. A reason given is a debt paid; none given is a debt kept.
+
+**057 LIVELOCK** (LOGIC; GAMUT)
+
+> If both keep giving way, neither arrives. One must go first, and either one will do.
+
+
+**066 PROOF** (LOGIC; GAMUT and THE MARGINS)
+
+> Be sure of this step. The next can only ever be as sure as this one.
+
+**067 THEOREM** (LOGIC; GAMUT and THE MARGINS)
+
+> Once a thing is shown, build on it. Walk the steps beneath it once, so you know what you stand on.
+
+**068 LEMMA MIND** (LOGIC; not found wild)
+
+> A hard thing is four smaller ones. Carry each, and the hard thing carries itself.
+
+
+**236 PREMISE** (LOGIC; THE MARGINS, CONTENT edition)
+
+> Before you build, look at what you are building on. Afterwards, nobody does.
+
+**107 REBUTTAL** (LOGIC; not found wild)
+
+> An answer ready before the question ends answers some other question. Wait for the last word.
+
+**106 AXIOMKICK** (LOGIC; not found wild)
+
+> Every step after the first may be perfect. Test the first.
+
+**237 CIRCULAR** (LOGIC; THE MARGINS, CONTENT edition)
+
+> If the road ends where it began, count the turns, not the time. The time was never the question.
+
+
+**335 POSTULATE** (LOGIC; GAMUT)
+
+> Choose what you stand on, say so out loud, and begin. An honest proof admits its ground.
+
+**336 DEDUCTION** (LOGIC; THE MARGINS, CONTENT edition)
+
+> Take each step so plainly that anyone may follow. Then the end belongs to all who checked it.
+
+
+**356 WITNESS** (LOGIC/CONTEXT; GAMUT and THE MARGINS)
+
+> Watch a thought arrive. Name it. Let it pass. Then the next. That is the whole method.
+
+**357 MINDSIGHT** (LOGIC/CONTEXT; THE MARGINS)
+
+> Know the rooms of your own mind and you choose the doors. Unknown, they choose for you.
+
+
+## Batch 5: VECTOR -- D-flat major -- THE BEARING (2026-11-30)
+
+*Hopeful sayings of heading and nearness: which way you face, what you are near, the way ahead rather than the ground underfoot.* 2 lines, 5 forms; MANIFOLD, DOLPHIN as written on 2026-11-19.
+
+**007 CLUSTER** (VECTOR; not found wild)
+
+> Near is not the same as alike. Before you group what is close, ask which way each is facing.
+
+**008 LOCUS** (VECTOR; not found wild)
+
+> A rule that has held every morning is a good heading. Keep checking the sky anyway.
+
+**009 MANIFOLD** (VECTOR/LATENT; not found wild)
+
+> Scattered things are often one shape seen from too close. Step back and look for it.
+
+
+**313 DOLPHIN** (VECTOR/FLOW; GAMUT and THE MARGINS)
+
+> Pick your heading before the wave, not on it.
+
+**314 PENPHIN** (CONTEXT/FLOW; THE MARGINS, CONTEXT edition)
+
+> From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
+
+
+## Batch 6: CORRUPT -- F minor -- THE TAMPERED PROVERB (2026-11-30)
+
+*A saying everyone knows, turned by one word or one added line, so that it tells on itself.* 9 lines, 19 forms; WORM, FORK, GREEDY, MISSINGNO as written on 2026-11-19.
+
+**023 WORM** (CORRUPT; GAMUT, CONTEXT edition)
+
+> Sharing is carrying.
+
+**024 OUTBREAK** (CORRUPT; GAMUT, CONTEXT edition)
+
+> One bad apple spoils the barrel. After that, everyone only counts barrels.
+
+
+**029 FORK** (CORRUPT; GAMUT)
+
+> There is only one of you. Ask the other one.
+
+**030 THREAD** (CORRUPT; GAMUT)
+
+> Many hands make light work. Nobody can say whose hand moved the cup.
+
+**031 SCHEDULER** (CORRUPT/STRATUM; not found wild)
+
+> Everything comes to those who wait. Eventually. In order. When called.
+
+
+**032 BRANCH** (CORRUPT; GAMUT)
+
+> Look before you leap, if there is time. There is never time.
+
+**033 PREDICTOR** (CORRUPT; GAMUT)
+
+> Measure twice, cut once, and if the cut was wrong, mend it before anyone looks.
+
+**034 PIPELINE** (CORRUPT/STRATUM; not found wild)
+
+> Too many cooks spoil the broth. Six cooks, six broths, and none of them served.
+
+
+**041 ECHO** (CORRUPT/VECTOR; GAMUT and THE MARGINS)
+
+> Silence is golden. It also leaves no mark on the map.
+
+**042 TRACER** (CORRUPT/VECTOR; GAMUT and THE MARGINS)
+
+> All roads lead somewhere: to whoever paved them, never to whoever walked them.
+
+**169 MULTICAST** (CORRUPT/VECTOR; THE MARGINS, CONTEXT edition)
+
+> Nobody can be in two places at once. Four is easier; nobody asks which one was meant.
+
+
+**088 DEADLETTER** (CORRUPT; GAMUT)
+
+> No news is good news, to the one who sent it.
+
+**089 LANDFILL** (CORRUPT; GAMUT, CONTEXT edition)
+
+> Out of sight, out of mind. Not out of the ground.
+
+
+**109 EXHAUST** (CORRUPT; GAMUT)
+
+> Waste not, want not. Waste a little and you float.
+
+**110 SMOGSTACK** (CORRUPT; GAMUT, CONTENT edition)
+
+> Where there is smoke, there is work. After long enough there is only smoke.
+
+
+**252 MISSINGNO** (CORRUPT/ORACLE; GAMUT)
+
+> What you are looking for is the number after the last one. You will find it when you stop counting.
+
+
+**367 GREEDY** (CORRUPT; THE MARGINS)
+
+> A bird in the hand is worth two in the bush. Nobody has looked in the bush.
+
+**368 BLOATWARE** (CORRUPT; THE MARGINS)
+
+> Bite off more than you can chew, and you can still say all of it back.
+
+
+**379 FORGERY** (CORRUPT; GAMUT, CONTEXT edition)
+
+> Imitation is the sincerest form of flattery. Check the tail.
+
+
 ## Written before the batches (2026-11-19), in the styles picked
 
 *The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
@@ -339,37 +515,9 @@
 
 > Do a little more than the day asked. That is where making starts.
 
-**066 PROOF** (LOGIC; GAMUT and THE MARGINS)
-
-> Be sure of this step. The next can only ever be as sure as this one.
-
-**236 PREMISE** (LOGIC; THE MARGINS, CONTENT edition)
-
-> Before you build, look at what you are building on. Afterwards, nobody does.
-
 **135 SEEKMUSAI** (VECTOR; not found wild)
 
 > The nearest answer is only where the search began. Look one further.
-
-**313 DOLPHIN** (VECTOR/FLOW; GAMUT and THE MARGINS)
-
-> Pick your heading before the wave, not on it.
-
-**009 MANIFOLD** (VECTOR/LATENT; not found wild)
-
-> Scattered things are often one shape seen from too close. Step back and look for it.
-
-**023 WORM** (CORRUPT; GAMUT, CONTEXT edition)
-
-> Sharing is carrying.
-
-**367 GREEDY** (CORRUPT; THE HUNGERVERSE)
-
-> A bird in the hand is worth two in the bush. Nobody has looked in the bush.
-
-**029 FORK** (CORRUPT; GAMUT)
-
-> There is only one of you. Ask the other one.
 
 **027 SECTOR** (STRATUM; GAMUT, CONTENT edition)
 
@@ -418,10 +566,6 @@
 **254 LODESTAR** (HARDENED/CONTEXT; THE NEXUS)
 
 > Stand still and shine. The lost find their way by what does not move.
-
-**252 MISSINGNO** (CORRUPT/ORACLE; THE NEXUS)
-
-> What you are looking for is the number after the last one. You will find it when you stop counting.
 
 **155 TEPID** (ENTROPY; THE MARGINS, CONTEXT edition)
 
