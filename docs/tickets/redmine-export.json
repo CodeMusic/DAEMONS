@@ -75630,7 +75630,20 @@
      "estimated_hours": null,
      "id": 1322,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-01T01:34:34Z",
+       "details": [],
+       "id": 674,
+       "notes": "The user's picks, 2026-11-30 (multiple choice): off = told once plainly; DREAM SIGNS, MEMORY, MEETINGS and JOURNAL CHAPTERS join DREAMING and JOURNAL SYMBOLISM; one setting kept by the hub. Built (companion b9e175a2), hub deployed and site sent: machine/perspective.ts asks each task in order, all at once, then whole (as C-308's dream), GET/POST /api/perspective, the card on SETTINGS > VOICES (app and site) and on the Tab5's SETTINGS (built, not flashed). All six start ON, so those tasks now take three writes each on the house's mind. Checked on a scratch companion in the browser. The handhelds' small settings menus are not done -- a later piece if wanted. Waiting on the user's look.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T01:34:34Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -75651,7 +75664,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-11-27T01:45:12Z",
+     "updated_on": "2026-12-01T01:34:34Z",
      "watchers": []
     },
     {
@@ -172586,7 +172599,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": "2026-11-22T14:47:41Z",
+     "closed_on": "2026-12-01T01:31:58Z",
      "created_on": "2026-11-21T19:30:33Z",
      "custom_fields": [
       {
@@ -172612,12 +172625,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@e5f3914\ndaemons-eudaimonia@2f0f8d0"
+       "value": "daemons-eudaimonia@e5f3914\ndaemons-eudaimonia@2f0f8d0\neudaimonia@df5cae0"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -172828,6 +172841,37 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-01T01:31:58Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@e5f3914\ndaemons-eudaimonia@2f0f8d0\neudaimonia@df5cae0",
+         "old_value": "daemons-eudaimonia@e5f3914\ndaemons-eudaimonia@2f0f8d0",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 672,
+       "notes": "Built and live, 2026-11-30 (eudaimonia@df5cae0), as the user said on 2026-11-22: WAITING ON YOU draws the player chosen at the title of the household's game (the hub's /api/profile choice, read through the site's hub key, ten minutes at a time) -- live now REASON, 'as chosen in the game'; where no game is known, the signed-in person's own (YOUR ACCOUNT > YOUR PLAYER, REASON or INSTINCT, or none); else REASON. To keep the two balanced, the SIGN IN dialog draws INSTINCT. /art/player/reason.png and /instinct.png; /art/player.png is REASON.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T01:31:58Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -172840,9 +172884,9 @@
      },
      "start_date": "2026-11-21",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "E-8 WAITING ON YOU's player: REASON or INSTINCT",
      "total_estimated_hours": null,
@@ -172850,7 +172894,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:25:30Z",
+     "updated_on": "2026-12-01T01:31:58Z",
      "watchers": []
     },
     {
@@ -175597,7 +175641,7 @@
       "id": 6,
       "name": "Lane game"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-01T01:38:22Z",
      "created_on": "2026-11-25T06:34:09Z",
      "custom_fields": [
       {
@@ -175623,12 +175667,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "eudaimonia@ebc04a1"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -175707,6 +175751,37 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-01T01:38:22Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@ebc04a1",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 675,
+       "notes": "Built and live on roverbyteseer, 2026-11-30 (eudaimonia@ebc04a1), every word DRAFT. THE MACHINES on THE DASHBOARD: each machine's CPU (load against cores), memory (on a Mac, active+wired+compressed) and disk, roverbyteseer first as the main server, each marked when it is too much (CPU past 80% of cores, memory past 90%, under 5 GB of disk); signed in, the Claude sessions there by repository and our ca.codemusic.* login agents. The site samples roverbyteseer itself every 30 s; the laptop (M2cBook) reports every minute with ./bindEudaimonia.sh machine always (login agent ca.codemusic.eudaimonia-machine), with a random machines' key in ~/.eudaimonia-machines.env (0600) on both machines. The Tiiny, an appliance, is asked whether its API answers and how fast. First live numbers: roverbyteseer load 5.3 of 10, memory 77%, 120 GB free; the laptop load 43 of 10 (flagged CPU), memory 79%, 9.9 GB free; the Tiiny 25 ms.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T01:38:22Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -175719,9 +175794,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "E-26 The dashboard shows how much work each machine is doing",
      "total_estimated_hours": null,
@@ -175729,7 +175804,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:25:39Z",
+     "updated_on": "2026-12-01T01:38:22Z",
      "watchers": []
     },
     {
@@ -176099,7 +176174,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-01T01:34:13Z",
      "created_on": "2026-11-25T18:27:04Z",
      "custom_fields": [
       {
@@ -176125,12 +176200,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "eudaimonia@5effc33"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -176209,6 +176284,37 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-01T01:34:13Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@5effc33",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 673,
+       "notes": "Built and live on roverbyteseer, 2026-11-30 (eudaimonia@5effc33), every word DRAFT. WAITING ON YOU has a filter: ALL, TO DECIDE, BLOCKED ON YOU and each project with tickets waiting, with counts. A waiting ticket's modal shows THE QUESTION to anyone, signed out too: the newest note's question (what tools/tickets.py ask writes) and its choices numbered. Signed in as an admin: its choices as buttons, then OTHER (your own words), the text area, and 'It still waits on me'. The answer becomes the note in the user's name, and the ticket goes back In progress (the user's words in this ticket; Ready where Redmine has no In progress). Tested on a throwaway copy with the answer request stubbed; no real ticket was answered. Note: DAEMONS' CLAUDE.md still says an answered ticket 'returns to Ready'.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T01:34:13Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -176221,9 +176327,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "E-30 Awaiting Feedback on the dashboard: filter, read the question signed out, answer in a modal signed in",
      "total_estimated_hours": null,
@@ -176231,7 +176337,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:25:35Z",
+     "updated_on": "2026-12-01T01:34:13Z",
      "watchers": []
     },
     {
