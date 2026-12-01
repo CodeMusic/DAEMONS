@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""T-657 batch 1: ONE ISLAND's people speak in pictures (bible 9.40) -- DRAFT.
+
+    python3 tools/port_t657.py --engine ENGINE            # report: every line built and measured, nothing written
+    python3 tools/port_t657.py --engine ENGINE --write    # rewrite each people's line in its .inc
+
+WHAT IT DOES. `speech.json`'s `one_island` list holds each line's label, its words exactly as in the .inc and its
+draft in glyph ids. For every line with a draft that is not a mainland visitor's (HOLT keeps his words) and not
+`keep_words` -- except CELIO's DOLDRUM page, which the user chose as pictures with DOLDRUM left as a word
+(2026-11-30) -- it finds the label in the engine's text and writes the draft in its place:
+
+    an id            {E_<ID>}, a glyph of the island font (tools/genemojifont.py --write puts it in the charmap)
+    QUESTION EXCLAIM the font's own ? and !
+    _                a space, 6px: the gap between ideas
+    /  |             a new line (\\n; \\l past the box's second line) and a new page (\\p)
+    NAME:X {PLAYER}  a name, kept as a word
+    …                the font's own ellipsis
+
+A speaker's tag the words had (`CELIO: `, `KIA: `, `MIK: `) stays in front, as the names do. Every line is measured
+against the 208px box with the engine's own widths: FONT_NORMAL's table, the emoji font's header, {PLAYER} as
+seven W (as check_lexicon counts it). A line over is reported and its string is not written.
+
+It writes a line only while the .inc still holds the words speech.json read; a line already in pictures is left,
+and one that changed since (later work, engine.md trap 32) stops the write, named. Every line it writes carries an
+`@ T-657, DRAFT` comment above its label.
+"""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SPEECH = os.environ.get("T657_SPEECH") or os.path.join(os.path.dirname(HERE), "docs", "drafts", "t657", "speech.json")
+WRITE = "--write" in sys.argv
+ENGINE = os.environ.get("T657_ENGINE")
+if "--engine" in sys.argv:
+    ENGINE = sys.argv[sys.argv.index("--engine") + 1]
+if not ENGINE:
+    ENGINE = os.path.join(os.path.dirname(HERE), "engineGba")
+ENGINE = os.path.abspath(ENGINE)
+
+DOLDRUM = "OneIsland_PokemonCenter_1F_Text_SomethingElseAnswered"    # keep_words, overruled by the user's choice
+FONT_CHARS = {"QUESTION": "?", "EXCLAIM": "!"}
+BOX = 208
+DRAFT_NOTE = "@ T-657, DRAFT: in pictures (bible 9.40; DAEMONS tools/port_t657.py from speech.json)"
+FILES = ["data/maps/OneIsland/text.inc", "data/maps/OneIsland_House1/text.inc", "data/maps/OneIsland_House2/text.inc",
+         "data/maps/OneIsland_KindleRoad/text.inc", "data/maps/OneIsland_KindleRoad_EmberSpa/text.inc",
+         "data/maps/OneIsland_PokemonCenter_1F/text.inc", "data/maps/OneIsland_TreasureBeach/text.inc",
+         "data/text/trainers.inc"]
+
+_ESCAPED = {"'\\''": "'", '"\\""': '"', "'\\\\'": "\\"}
+
+
+# ---- the engine's widths (DAEMONS tools/fontwidth.py's reading, pointed at ENGINE) ---------------------------------
+def charmap():
+    cm = {}
+    for line in open(os.path.join(ENGINE, "charmap.txt"), encoding="utf-8"):
+        line = line.split("@")[0].strip()
+        if "=" not in line:
+            continue
+        k, v = (p.strip() for p in line.split("=", 1))
+        if k in _ESCAPED:
+            k = _ESCAPED[k]
+        elif len(k) == 3 and k[0] == k[2] == "'":
+            k = k[1]
+        try:
+            cm[k] = [int(x, 16) for x in v.split()]
+        except ValueError:
+            pass
+    return cm
+
+
+def latin_widths():
+    src = open(os.path.join(ENGINE, "src/text.c"), encoding="utf-8").read()
+    body = re.search(r"sFontNormalLatinGlyphWidths\[\]\s*=\s*\{(.*?)\};", src, re.S).group(1)
+    return [int(x) for x in re.findall(r"\d+", body)]
+
+
+def emoji_widths():
+    h = open(os.path.join(ENGINE, "src/data/text/emoji_font_widths.h"), encoding="utf-8").read()
+    body = re.search(r"sFontEmojiGlyphWidths\[\w*\]\s*=\s*\{(.*?)\};", h, re.S).group(1)
+    return [int(x) for x in re.findall(r"^\s*(\d+),", body, re.M)]
+
+
+CM = charmap()
+LW = latin_widths()
+EW = emoji_widths()
+
+
+def text_width(s):
+    """One line of .inc text (no \\n), in px: {E_X} by the emoji header, {PLAYER} as seven W, letters by the table."""
+    w = 0
+    for tok in re.findall(r"\{[^}]*\}|.", s):
+        if tok.startswith("{"):
+            name = tok[1:-1]
+            if name == "PLAYER":
+                w += 7 * LW[CM["W"][0]]
+            elif name.startswith("E_"):
+                code = CM[name]
+                assert code[:2] == [0xFC, 0x19], name
+                w += EW[code[2]]
+            else:
+                raise SystemExit("  unmeasured code %s" % tok)
+            continue
+        w += LW[CM[tok][0]]
+    return w
+
+
+# ---- the draft, built ----------------------------------------------------------------------------------------------
+def vocab():
+    return {v["id"] for v in json.load(open(SPEECH))["vocabulary"]}
+
+
+VOCAB = vocab()
+
+
+def token(t):
+    if t == "_":
+        return " "
+    if t in FONT_CHARS:
+        return FONT_CHARS[t]
+    if t == "…" or t == "{PLAYER}":
+        return t
+    if t.startswith("NAME:"):
+        return t[5:]
+    if t in VOCAB:
+        assert "E_" + t in CM, "charmap.txt has no E_%s: run genemojifont.py --write first" % t
+        return "{E_%s}" % t
+    raise SystemExit("  unknown token %r" % t)
+
+
+def build(entry):
+    """(the .inc string, [(line text, px)]) for a draft; the words' speaker tag kept in front."""
+    tag = re.match(r"^([A-Z]+): ", entry["words"])
+    pages = []
+    for page in entry["emoji"].split("|"):
+        pages.append([[token(t) for t in ln.split()] for ln in page.split("/")])
+    if tag:
+        pages[0][0].insert(0, tag.group(0))
+    out, measured = "", []
+    for pi, lines in enumerate(pages):
+        for li, toks in enumerate(lines):
+            text = "".join(toks)
+            measured.append((text, text_width(text)))
+            out += text
+            if li + 1 < len(lines):
+                out += "\\n" if li == 0 else "\\l"
+        out += "\\p" if pi + 1 < len(pages) else "$"
+    return out, measured
+
+
+# ---- the .inc files --------------------------------------------------------------------------------------------------
+def find(label):
+    for rel in FILES:
+        p = os.path.join(ENGINE, rel)
+        s = open(p, encoding="utf-8").read()
+        m = re.search(r"^" + re.escape(label) + r"::\n((?:[ \t]*\.string \"[^\"\n]*\"\n)+)", s, re.M)
+        if m:
+            return rel, s, m
+    return None, None, None
+
+
+def as_strings(text, indent):
+    """One .string per printed line, broken after \\n, \\l and \\p as the files are."""
+    parts = re.split(r"(?<=\\[nlp])", text)
+    return "".join('%s.string "%s"\n' % (indent, p) for p in parts if p)
+
+
+def main():
+    d = json.load(open(SPEECH))
+    todo, done, over, kept, visitors, later = [], [], [], [], [], []
+    for e in d["one_island"]:
+        if e.get("visitor") or not e.get("emoji"):
+            visitors.append(e["label"])
+            continue
+        if e.get("keep_words") and e["label"] != DOLDRUM:
+            kept.append(e["label"])
+            continue
+        built, measured = build(e)
+        wide = [(t, w) for t, w in measured if w > BOX]
+        if wide:
+            over.append((e["label"], wide))
+            continue
+        rel, src, m = find(e["label"])
+        assert rel, "no label %s in the engine" % e["label"]
+        now = "".join(re.findall(r'\.string "([^"\n]*)"', m.group(1)))
+        if now == built:
+            done.append(e["label"])
+        elif now == e["words"].replace("\\\\", "\\"):
+            todo.append((e, rel, built, measured))
+        else:
+            later.append(e["label"])
+    print("port_t657 (T-657) against %s" % ENGINE)
+    print("  ONE ISLAND: %d people's lines to pictures, %d already, %d visitors' kept in words, %d kept by keep_words"
+          % (len(todo), len(done), len(visitors), len(kept)))
+    widest = max((w for _, _, _, ms in todo for _, w in ms), default=0)
+    print("  every line measured: widest %dpx of %d" % (widest, BOX))
+    for label, wide in over:
+        print("  OVER %s: %s" % (label, "; ".join("%dpx %s" % (w, t) for t, w in wide)))
+    if later:
+        print("  refused: %d line(s) changed since speech.json read them (trap 32): %s" % (len(later), ", ".join(later)))
+        return 1
+    if "--show" in sys.argv:
+        for e, rel, built, ms in todo:
+            print("  %s\n    %s" % (e["label"], built))
+    if not WRITE or not todo:
+        return 1 if over else 0
+    by_file = {}
+    for e, rel, built, ms in todo:
+        by_file.setdefault(rel, []).append((e, built))
+    for rel, items in by_file.items():
+        p = os.path.join(ENGINE, rel)
+        s = open(p, encoding="utf-8").read()
+        for e, built in items:
+            m = re.search(r"^" + re.escape(e["label"]) + r"::\n((?:[ \t]*\.string \"[^\"\n]*\"\n)+)", s, re.M)
+            indent = re.match(r"([ \t]*)", m.group(1)).group(1)
+            note = "" if s[:m.start()].endswith(DRAFT_NOTE + "\n") else DRAFT_NOTE + "\n"
+            s = s[:m.start()] + note + e["label"] + "::\n" + as_strings(built, indent) + s[m.end():]
+        open(p + ".tmp", "w", encoding="utf-8").write(s)
+        os.replace(p + ".tmp", p)
+        print("  wrote %s (%d)" % (rel, len(items)))
+    return 1 if over else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

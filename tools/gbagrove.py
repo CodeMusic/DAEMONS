@@ -37,11 +37,24 @@ lives there is the user's (family None: nobody yet, and no encounter table).
 THE RESIDENTS. Each grove's encounter table is its family alone (FAMILY below), in both editions. Every one of them
 is past the first 151, so -- FireRed's own rule -- its INDEX page shows and it evolves only once the GLOBAL INDEX is
 held. That is the user's to keep or lift (T-221).
+
+A LINE CARVED AT EACH ISLAND FIR (T-657, the user 2026-11-30, by multiple choice; DRAFT). The islands' groves speak the
+other half's tongue (bible 9.40), so pressing A on an island grove's fir first reads, in words (it is narration), that
+something is carved low on the trunk -- then the carved line, in the mirror alphabet (A for Z, the S.S. ANNE painting's
+and DAVID's COMPASS's), and nothing translates it. CARVINGS below holds each line held still; the tool mirrors it.
+EventScript_SingingFir (THE NEXUS's, tools/gbanexusmap.py) calls EventScript_FirCarving first, which this tool writes
+into data/scripts/fir_carvings.inc with each grove's line: one file, so the fir keeps its one script (src/play.c knows
+a fir by it) and the mainland's groves are untouched.
+
+    python3 tools/gbagrove.py --engine DIR        # (or T657_ENGINE=DIR) another engine tree than engineGba
 """
 import json, os, re, struct, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GBA = os.path.join(ROOT, "engineGba")
+ROOT = os.environ.get("DAEMONS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+GBA = os.environ.get("T657_ENGINE") or os.path.join(ROOT, "engineGba")
+if "--engine" in sys.argv:
+    GBA = os.path.abspath(sys.argv[sys.argv.index("--engine") + 1])
 WRITE = "--write" in sys.argv
 
 #  The general tileset's own pieces (the primary every outdoor map shares). A tree is 2x2; which corner piece each
@@ -308,6 +321,70 @@ GARDEN_OBJECTS = [                                                              
     _garden("OBJ_EVENT_GFX_GARDEN_STONES", 13, 5, "MOVEMENT_TYPE_FACE_UP", "EventScript_Garden_Nothing", "FLAG_HIDE_GARDEN_TRACKS"),
 ]
 
+#  T-657 (DRAFT): the line carved low on each island fir's trunk, held still; the game prints it mirrored (mirror()).
+#  Each is about the grove's family and what it stands for (docs/school.md, *Fourteen families*), as fable, never named.
+CARVINGS = {
+    "OneIsland_Grove": "ONE SEED, TWO WAYS.",                              # WURMPLE: the random seed
+    "TwoIsland_Grove": "SAME TREE, EVERY WEATHER.",                        # CASTFORM: context, not the weights
+    "ThreeIsland_BerryForest_Grove": "IT ATE THE BOOK WHOLE.",             # GULPIN: memorising, not learning
+    "FourIsland_Grove": "ONE SMALL MARK, AND IT SAW A FIR.",               # NINCADA: an adversarial example
+    "FiveIsland_Meadow_Grove": "FOUR VOICES, ONE ANSWER.",                 # BELDUM: an ensemble
+    "SixIsland_WaterPath_Grove": "EVERY STEP A LITTLE DOWNHILL.",          # NOSEPASS: the gradient
+    "SevenIsland_Grove": "SHAPED FROM CLAY NOBODY SEES.",                  # BALTOY: latent space
+}
+CARVED_INTRO = "Something is carved low on the trunk."
+CARVINGS_INC = "data/scripts/fir_carvings.inc"
+
+
+def mirror(s):
+    """The mirror alphabet: A for Z, B for Y ... Punctuation and spaces stay."""
+    return "".join(chr(ord("Z") - (ord(c) - ord("A"))) if "A" <= c <= "Z" else c for c in s)
+
+
+def carvings_inc():
+    """data/scripts/fir_carvings.inc: EventScript_FirCarving, which EventScript_SingingFir calls first, and each line."""
+    import fontwidth
+    w, cm = fontwidth.font(GBA)
+    for line in [CARVED_INTRO] + [mirror(v) for v in CARVINGS.values()]:
+        px = sum(w[cm[c]] for c in line)
+        assert px <= 208, "fir carving %r is %dpx, past the 208px box" % (line, px)
+    rows = {g["name"]: g for g in GROVES}
+    out = ["@ T-657, DRAFT: a line carved low on each island grove's fir, in the mirror alphabet (bible 9.40).",
+           "@ tools/gbagrove.py writes this file (DAEMONS); EventScript_SingingFir calls EventScript_FirCarving first.",
+           "EventScript_FirCarving::",
+           "\tspecial Compass_CurrentMap"]
+    for name in CARVINGS:
+        out.append("\tgoto_if_eq VAR_RESULT, %s, %s_EventScript_Carving" % (map_const(rows[name]), name))
+    out += ["\treturn", ""]
+    for name in CARVINGS:
+        out += ["%s_EventScript_Carving::" % name, "\tmsgbox %s_Text_Carving" % name, "\treturn", ""]
+    for name, plain in CARVINGS.items():
+        out += ["%s_Text_Carving::" % name,
+                '\t.string "%s\\p"' % CARVED_INTRO, '\t.string "%s$"' % mirror(plain), ""]
+    return "\n".join(out)
+
+
+def ensure_carvings():
+    """T-657: the carvings' file and its include. Returns what is (or was) missing."""
+    todo = []
+    p = os.path.join(GBA, CARVINGS_INC)
+    text = carvings_inc()
+    if not os.path.exists(p) or open(p).read() != text:
+        todo.append("the fir carvings (%s)" % CARVINGS_INC)
+        if WRITE:
+            open(p, "w").write(text)
+    ep = os.path.join(GBA, "data/event_scripts.s")
+    ev = open(ep).read()
+    inc = '\t.include "%s"   @ T-657: a line carved at each island fir\n' % CARVINGS_INC
+    if inc not in ev:
+        todo.append("its include in event_scripts.s")
+        anchor = '\t.include "data/scripts/garden_of_echoes.inc"   @ T-585: the three at ROUTE 24\'s grove fir\n'
+        assert anchor in ev, "event_scripts.s: no garden_of_echoes include to follow"
+        if WRITE:
+            open(ep, "w").write(ev.replace(anchor, anchor + inc, 1))
+    return todo
+
+
 FIR_SYNTH = (11, 3)                                     # the fir in a drawn clearing: row 1's open ground, right of the way out
 FLAG_BASE = 0x110                                       # FLAG_<GROVE>_FOUND, DAEMONS_FLAGS_START + 0x110 up, in GROVES order
 
@@ -441,10 +518,13 @@ def main():
     layouts = load("data/layouts/layouts.json")
     groups = load("data/maps/map_groups.json")
     wild = load("src/data/wild_encounters.json")
-    events = open(os.path.join(GBA, "data/event_scripts.s")).read()
     changes = ensure_tell()
     print("  the tell (T-337): %s" % ("; ".join(changes) if changes else "drawn, nothing to do"))
     flag_todo = ensure_flags()
+    carve_todo = ensure_carvings()      # T-657: before event_scripts.s is read below, so its include is kept
+    print("  the fir carvings (T-657): %s" % ("; ".join(carve_todo) + (" -- written" if WRITE else "") if carve_todo else "current"))
+    changes += carve_todo
+    events = open(os.path.join(GBA, "data/event_scripts.s")).read()
     print("  the FOUND flags: %s" % ("written" if flag_todo and WRITE else "would change" if flag_todo else "current"))
     changes += flag_todo
     planted = []
