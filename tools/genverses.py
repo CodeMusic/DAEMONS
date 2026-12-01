@@ -545,6 +545,40 @@ def choruses_for(sp, paths):
     return out
 
 
+def sung_words(text):
+    """T-610: a verse's or a chorus's words as it sings them, [(word, the note its first syllable is sung on)], and the
+    notes they take. Split as syllabify splits them, so each word lands on its own note: a word keeps its punctuation, a
+    token with no letters (a dash) joins the word before it, and the "la"s a short text is padded with have no words."""
+    out, note = [], 0
+    for raw in text.split():
+        w = re.sub(r"[^A-Za-z']", "", raw)
+        if not w:
+            if out:
+                out[-1] = (out[-1][0] + " " + raw, out[-1][1])
+            continue
+        out.append((raw, note))
+        note += len(split_syllables(w))
+    return out, note
+
+
+def words_for_forms(sp, paths):
+    """T-610: every form's verse words {form: [(word, note)]}, and each final form's chorus words {final: [...]}, from
+    the same lines the parts are (so a word is on the note its syllable was composed to)."""
+    verses, chorus = {}, {}
+    for k, line in all_lines(sp, paths).items():
+        vs = [s for s in line["segs"] if not s.get("chorus")]
+        for f, v in zip(paths[k], vs):
+            if f not in verses:
+                words, n = sung_words(v["text"])
+                assert n <= len(v["tune"]), (v["name"], n, len(v["tune"]))
+                verses[f] = words
+        if any(s.get("chorus") for s in line["segs"]):
+            words, n = sung_words(line["chorus_words"])
+            assert n == len([s for s in line["segs"] if s.get("chorus")][0]["tune"]), (line["final"], n)
+            chorus[k] = words
+    return verses, chorus
+
+
 def render_line(line, with_chorus=True):
     import numpy as np
     sec = 60 / line["bpm"]

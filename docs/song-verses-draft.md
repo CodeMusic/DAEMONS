@@ -156,8 +156,17 @@ true note 6 flat), coming into tune as it closes, the true note last. The hiss i
 The game, gensongs' previews and the companion (app and widget) play it from the same three numbers in songs.json.
 Listen in `audio/drafts/t611_chord/`.
 
+**The words as it sings (2026-11-30, T-610, the game's half):** a summoned daemon's verse words appear in the field's
+text box, each word as the note its first syllable is set to begins (`gensongs.py --write` writes
+`src/data/daemon_song_words.h` from the verses, so the words follow the quotes as T-599 changes them). A word is drawn
+in its note's colour: the seven notes of the verse's key go into the box's spare inks, darkened to be read on the paper.
+A word sung on notes not yet learned is drawn as symbols, as many as fit its width, redrawn every few frames in the ink
+of a note near its own. Each verse and each chorus starts a new page, and the words stay a moment after the song. The
+game's font has no italics, so the chorus is coloured like a verse. The model is `gensongs.py --words-sheet OUT.png
+NAME:SHARE ...` (`audio/drafts/t610_words/`). The app's half is C-485.
+
 **Not built yet:**
-- the quotation's words appearing as the daemon sings (T-610 and C-485, which wait on T-599);
+- the quotation's words appearing in the app (C-485);
 - ALMOST in the companion's PLAY FREELY;
 
 Steps 1 and 2 can run side by side. Step 3 follows step 2 a batch behind, so the first types can be heard while the

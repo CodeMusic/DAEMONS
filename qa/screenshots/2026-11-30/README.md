@@ -85,3 +85,9 @@ THE HOARD's site on a scratch hub with test pictures: the sign-in, the gallery, 
 THE HOARD's site on a scratch hub with test pictures: the sign-in, the gallery, and one picture opened with its spells (CAST: SPEAK, ASK). Companion 51f0b2e7.
 
 ![30Nov2026 - C648 - THE HOARD site on a scratch hub - 27](30Nov2026%20-%20C648%20-%20THE%20HOARD%20site%20on%20a%20scratch%20hub%20-%2027.jpg)
+
+### 30Nov2026 - T610 - the summons words as it sings - 29
+
+T-610, DRAFT: a summoned daemon's words in the text box as it sings, modelled from the engine's own font and widths (not a ROM capture) -- ROVERSEER half learned, ROVERBYTE whole with its chorus, TANGENT with nothing learned
+
+![30Nov2026 - T610 - the summons words as it sings - 29](30Nov2026%20-%20T610%20-%20the%20summons%20words%20as%20it%20sings%20-%2029.png)
