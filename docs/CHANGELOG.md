@@ -8,7 +8,7 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 ## v11.422 — 2026-11-30
 
 - **Three models govern every part, where they make sense** (the user, 2026-11-30): the FRM for how the project works, the CFM for how a daemon works inside, the AFM as the ground. The AFM goes into the game as structure only (EMERGENT, S.T.A.R.R., FOLDS, the GREEN PATH scientist), never said; lineage 11.7's *not in the game, deliberately* is reversed.
-- **Ten SeeingSharp posts read again** (T-678): the five new to the project are in `lineage.md` 4.8-4.12. Five Open entries gain a candidate answer from the user's own writing: self-alignment over a run (T-676), convergence as depth (T-677), how balance is heard (T-616), the names, and the second type. One Open entry is added: may a judgement change the judged?
+- **Ten SeeingSharp posts read again** (T-678): the five new to the project are in `lineage.md` 4.8-4.12. Five Open entries gain a candidate answer from the user's own writing: self-alignment over a run (T-676), convergence as depth (T-677), how balance is heard (T-616), the names, and the second type. One Open entry is added: may a judgement change the judged? (the user: not yet; asked again after T-676 is played). The first four of THE PARABLES drafted, `docs/parables-draft.md` (T-675, DRAFT).
 - Section 10: one Settled entry, one Reversed row, one Open entry.
 
 ## v11.421 — 2026-11-30
