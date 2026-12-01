@@ -1,0 +1,19 @@
+C-487 -- A BATTLE'S END SONG LEANS WITH ITS PLAYER (DRAFT, for the user's ear; listen in headphones)
+
+DAEMONS vision 0.7 (T-609, the user 2026-11-23): the lean is the paired MARKS held minus the understandings held, and it
+is never shown -- "a battle's end song leans its way". Built in the companion's app (daemons-companion b96fd5c8).
+
+At a battle's end, after the EXP line, the player's own daemon's song is panned toward the side they lean to, like a
+stereo balance knob: the near ear whole, the far ear quieter. One step off is just heard (0.15 of the way); all seven
+steps most of the way (0.8); never one ear alone. In balance it is in the middle, exactly as before. REASON is the left
+in CONTENT and the right in CONTEXT (the edition mirrors the side, never the meaning). The other side's song stays in
+the middle: its player's balance is theirs. The title's choice is not heard: it names the integrated view (HARMONIA,
+TECHNE, SOPHROSYNE), and the lean alone tilts the song.
+
+The reel (c487_lean_reel.mp3), LABEL's song, its last verse 80% learned, a pause between each:
+  1  in balance (3 MARKS, 3 understandings), CONTENT, harp -- the middle
+  2  leaning REASON by 5 (6 MARKS, 1 understanding), CONTENT, harp -- to the left
+  3  the same lean in CONTEXT, flute -- to the right
+  4  leaning INSTINCT by 2 (2 MARKS, 4 understandings), CONTENT, harp -- a little to the right
+
+Each is also its own file. Made by lean_song.mts from the app's own mixer and the companion's own instruments.
