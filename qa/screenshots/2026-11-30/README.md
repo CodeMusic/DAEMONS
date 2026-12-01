@@ -186,3 +186,9 @@ THE DASHBOARD on the Cardputer Zero's own screen: WAITING read from PRAXIS, five
 ACCOUNT on the Cardputer Zero's own screen, unpaired: it says to pair with the hub first and waits for the guardian's eight-letter code.
 
 ![30Nov2026 - C513 - ACCOUNT on the Cardputer Zero - 45](30Nov2026%20-%20C513%20-%20ACCOUNT%20on%20the%20Cardputer%20Zero%20-%2045.png)
+
+### 30Nov2026 - C672 - RESTORE on a new hub, step by step - 46
+
+C-672 on two scratch hubs and a scratch vault: a new hub's BACKUP card offers RESTORE; the recovery code typed (a scratch household's, masked here), it restores beside its database, the server starts again to take it, and the card follows with the backup on and every space back (the goal, the journal and the study with its file). DRAFT
+
+![30Nov2026 - C672 - RESTORE on a new hub, step by step - 46](30Nov2026%20-%20C672%20-%20RESTORE%20on%20a%20new%20hub%2C%20step%20by%20step%20-%2046.png)
