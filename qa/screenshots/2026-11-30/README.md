@@ -289,3 +289,9 @@ E-29 THE DASHBOARD's daemons speak (eudaimonia 4d5ca52..a723580, companion f6087
 E-29 THE DASHBOARD's daemons speak (eudaimonia 4d5ca52..a723580, companion f608719b): PLAY on hover, STOP while it thinks, the home sentence, the full view's paragraphs with HUSH, and ONE AT A TIME -- the live dashboard, ENSEMBLE and ROVERBYTE thought by the household's Tiiny in their own personas
 
 ![30Nov2026 - E29 - the daemons speak - 44](30Nov2026%20-%20E29%20-%20the%20daemons%20speak%20-%2044.jpg)
+
+### 30Nov2026 - C672 - RESTORE on a new hub, step by step - 46
+
+C-672 on two scratch hubs and a scratch vault: a new hub's BACKUP card offers RESTORE; the recovery code typed (a scratch household's, masked here), it restores beside its database, the server starts again to take it, and the card follows with the backup on and every space back (the goal, the journal and the study with its file). DRAFT
+
+![30Nov2026 - C672 - RESTORE on a new hub, step by step - 46](30Nov2026%20-%20C672%20-%20RESTORE%20on%20a%20new%20hub%2C%20step%20by%20step%20-%2046.png)
