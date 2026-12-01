@@ -163,3 +163,33 @@ C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO'
 C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO's new door, the kinds and YOUR STORIES, and pages one and two of a bedtime story. The words came from a stand-in mind (fixed DRAFT text); the pictures were painted for real on roverbyteseer's ComfyUI in the test daemon's EASEL style.
 
 ![30Nov2026 - C633 - STORYBOOK on a scratch companion - 33](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20a%20scratch%20companion%20-%2033.jpg)
+
+### 30Nov2026 - E31 - agents talking - 34
+
+E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting, an answer on a phone -- on a scratch copy with TEST questions only -- and the live dashboard, where none has been asked yet (T-653 writes them)
+
+![30Nov2026 - E31 - agents talking - 34](30Nov2026%20-%20E31%20-%20agents%20talking%20-%2034.jpg)
+
+### 30Nov2026 - E31 - agents talking - 35
+
+E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting, an answer on a phone -- on a scratch copy with TEST questions only -- and the live dashboard, where none has been asked yet (T-653 writes them)
+
+![30Nov2026 - E31 - agents talking - 35](30Nov2026%20-%20E31%20-%20agents%20talking%20-%2035.jpg)
+
+### 30Nov2026 - E31 - agents talking - 36
+
+E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting, an answer on a phone -- on a scratch copy with TEST questions only -- and the live dashboard, where none has been asked yet (T-653 writes them)
+
+![30Nov2026 - E31 - agents talking - 36](30Nov2026%20-%20E31%20-%20agents%20talking%20-%2036.jpg)
+
+### 30Nov2026 - E31 - agents talking - 37
+
+E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting, an answer on a phone -- on a scratch copy with TEST questions only -- and the live dashboard, where none has been asked yet (T-653 writes them)
+
+![30Nov2026 - E31 - agents talking - 37](30Nov2026%20-%20E31%20-%20agents%20talking%20-%2037.jpg)
+
+### 30Nov2026 - E31 - agents talking - 38
+
+E-31 AGENTS TALKING (eudaimonia 699111d): the widget, ALL, one question waiting, an answer on a phone -- on a scratch copy with TEST questions only -- and the live dashboard, where none has been asked yet (T-653 writes them)
+
+![30Nov2026 - E31 - agents talking - 38](30Nov2026%20-%20E31%20-%20agents%20talking%20-%2038.jpg)
