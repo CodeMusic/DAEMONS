@@ -145,3 +145,15 @@ T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summon
 T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summoned, every verse known -- ROVERCUB's verse, the chorus, ROVERSEER's verse, a page each, each word in its note's colour; ROVERSEER held halfway into its verse -- the words it knows, then symbols in shifting colours where it does not (route tools/routes/film_t610_words.json)
 
 ![30Nov2026 - T610 - a summons words in the ROM - 38](30Nov2026%20-%20T610%20-%20a%20summons%20words%20in%20the%20ROM%20-%2038.png)
+
+### 30Nov2026 - C649 - the uConsoles ROOMS - 39
+
+ROOMS on the uConsole's 320x180 canvas (C-649), your first four, drawn on the Mac. Each opens full screen under labwc; SUPER + ESC comes back. DRAFT, not yet on the device.
+
+![30Nov2026 - C649 - the uConsoles ROOMS - 39](30Nov2026%20-%20C649%20-%20the%20uConsoles%20ROOMS%20-%2039.png)
+
+### 30Nov2026 - C650 - THE SANCTUMs new rows and THE MIND - 40
+
+THE SANCTUM's eight rows (C-650) scrolled to THE MIND, and THE MIND's page, on the uConsole's canvas, drawn on the Mac (no mixer or backlight there, so those rows say so). DRAFT, not yet on a device.
+
+![30Nov2026 - C650 - THE SANCTUMs new rows and THE MIND - 40](30Nov2026%20-%20C650%20-%20THE%20SANCTUMs%20new%20rows%20and%20THE%20MIND%20-%2040.png)
