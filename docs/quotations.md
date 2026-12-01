@@ -179,6 +179,110 @@
 > Fruit grown far off still feeds the young at home. What you learned travels well.
 
 
+## Batch 2: SIGNAL -- F-sharp major -- THE SPARK (2026-11-30)
+
+*Motivating: short and bright, to the reader; a push to begin, to go first, to keep the charge moving.* Eleven lines, 22 forms; SPIKE, CRANK and PERIHELION as written on 2026-11-19.
+
+**081 SENTINEL** (SIGNAL/HARDENED; GAMUT)
+
+> Stay awake for the ones who are sleeping. Someone has to see it first, and it may as well be you.
+
+**082 QUORUM** (SIGNAL/HARDENED; GAMUT)
+
+> Speak up when you see it. Somebody else saw it too, and is only waiting for a first voice.
+
+
+**100 FUSE** (SIGNAL; GAMUT)
+
+> Some courage lasts a single moment and saves the whole house. Be ready for yours.
+
+**101 BREAKER** (SIGNAL; GAMUT)
+
+> When it is too much, stop. Stopping in time is how the lights come back on.
+
+
+**145 ASCLEPIUS** (SIGNAL/VECTOR; not found wild)
+
+> What has stopped can start again. Bring the spark, and ask it gently first.
+
+
+**172 STATIC** (SIGNAL; GAMUT)
+
+> Every small push you pick up along the way counts. Pass the charge to the next hand.
+
+**025 SPIKE** (SIGNAL; GAMUT)
+
+> Fire, even when nobody is counting. Every line that ever rose began with one jump.
+
+**026 SURGE** (SIGNAL; not found wild)
+
+> Start, then keep on until starting is no longer needed. That is all a habit is.
+
+
+**179 TENSION** (SIGNAL; GAMUT and THE MARGINS)
+
+> Gather what is around you: the hum, the hope, the nerve. Someone will need it soon.
+
+**180 BUILDUP** (SIGNAL; THE MARGINS)
+
+> Charge that waits too long only hums. Find somewhere to put it before the room goes quiet.
+
+**181 RELEASE** (SIGNAL; THE MARGINS)
+
+> Give all of it, once, and light the whole coast. The dark after is only resting.
+
+
+**239 CRANK** (SIGNAL; THE MARGINS)
+
+> Start it by hand. The first turn is the only hard one.
+
+**125 DYNAMO** (SIGNAL; GAMUT, CONTENT edition)
+
+> Every turn of the wheel lights something. Down the wire, a room is bright because of you.
+
+
+**243 BRONTES** (SIGNAL; not found wild)
+
+> Move on the flash. Do not wait for the thunder; by then the moment has passed.
+
+
+**255 PERIHELION** (SIGNAL; not found wild)
+
+> Be the strange light in the sky. Everyone looks up for that one.
+
+
+**261 HANDSHAKE** (SIGNAL; not found wild)
+
+> Hold your hand out first, and keep it out. Brave beginnings are mostly patience.
+
+**262 TETHERING** (SIGNAL; not found wild)
+
+> Walk a long way with someone. The steps change you more than the places do.
+
+**263 COROUTINE** (SIGNAL/STRATUM; not found wild)
+
+> Rest, then pick up exactly where you left off. Nothing you started is lost by pausing.
+
+
+**337 CRACKLE** (SIGNAL; GAMUT)
+
+> Run anyway, before you know what for. The spark comes first; the reason follows.
+
+**338 ARCFLASH** (SIGNAL; THE MARGINS)
+
+> Jump the gap. Everything you gathered was waiting for one bright moment.
+
+
+**353 ANODE** (SIGNAL; GAMUT, CONTENT edition)
+
+> Give what you have, all day. The best of it flows when someone stands beside you.
+
+
+**354 CATHODE** (SIGNAL; GAMUT, CONTEXT edition)
+
+> Taking in is half the work. Nothing moves until someone is ready to receive it.
+
+
 ## Written before the batches (2026-11-19), in the styles picked
 
 *The first slice's samples, kept as drafted (a sample with no pick is kept); their batches will read them with their lines.*
@@ -314,18 +418,6 @@
 **257 MULTIMAL** (FLOW; THE NEXUS)
 
 > The river could not carry every stone with it. It is still a river.
-
-**025 SPIKE** (SIGNAL; GAMUT)
-
-> Fire, even when nobody is counting. Every line that ever rose began with one jump.
-
-**239 CRANK** (SIGNAL; THE MARGINS)
-
-> Start it by hand. The first turn is the only hard one.
-
-**255 PERIHELION** (SIGNAL; THE NEXUS)
-
-> Be the strange light in the sky. Everyone looks up for that one.
 
 **063 HUNCH** (CONTEXT; GAMUT)
 
