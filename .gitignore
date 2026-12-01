@@ -59,6 +59,8 @@ companion
 eudaimonia
 # daemons-embodied (2026-11-25, T-617): a daemon in a robot body, its own repo, symlinked too
 embodied
+# daemons-site (2026-11-30): the public front door at daemons.codemusic.ca, its own repo, symlinked too
+site
 
 # the bridge venv -- rebuilt by ./bindDaemons.sh --ai when absent
 ai/bridgevenv/
