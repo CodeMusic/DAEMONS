@@ -109,3 +109,9 @@ E-30: WAITING ON YOU filtered by kind and project; THE QUESTION read signed out;
 E-26: THE MACHINES, live -- roverbyteseer (the main server) easy at load 5 of 10, the laptop flagged for too much CPU (load 43 of 10), the Tiiny answering in 25 ms
 
 ![30Nov2026 - E26 - the machines - 19](30Nov2026%20-%20E26%20-%20the%20machines%20-%2019.jpg)
+
+### 30Nov2026 - C587 - a static note opened on ITS SONG - 32
+
+C-587 on the site with a scratch companion: a static note tapped on ITS SONG's staff -- the part's staff behind, its five candidates in their colours (each sounds when tapped), the superposition again with the circle arrow, D4 kept for the next TRAIN.
+
+![30Nov2026 - C587 - a static note opened on ITS SONG - 32](30Nov2026%20-%20C587%20-%20a%20static%20note%20opened%20on%20ITS%20SONG%20-%2032.jpg)
