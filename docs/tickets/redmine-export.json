@@ -72984,6 +72984,25 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-01T02:04:38Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1264,
+       "notes": "Night 6 approved by the user in the session (2026-11-30) and run: companion 29302c19 (b2, C-521: the router behind signal.ts's relayThrough; six pinning tests; per-model histories kept; talk unchanged; hedge bug filed as C-647). Next SOON: b3 (the hub's doors, the connectome grouping models by machine), b4, b6.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T02:04:38Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -72996,9 +73015,9 @@
      },
      "start_date": "2026-11-24",
      "status": {
-      "id": 13,
+      "id": 2,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "In progress"
      },
      "subject": "C-518 THE BRAIN's nightly refactor: research, review, approve, then move",
      "total_estimated_hours": null,
@@ -73006,7 +73025,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:58:23Z",
+     "updated_on": "2026-12-01T02:04:38Z",
      "watchers": []
     },
     {
@@ -73297,7 +73316,7 @@
       "id": 10,
       "name": "Lane app"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-01T02:04:40Z",
      "created_on": "2026-11-24T06:07:18Z",
      "custom_fields": [
       {
@@ -73323,12 +73342,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-companion@29302c19"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -73401,6 +73420,31 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-01T02:04:40Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@29302c19",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1265,
+       "notes": "Closed by lane-app: daemons-companion@29302c19.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T02:04:40Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -73413,9 +73457,9 @@
      },
      "start_date": "2026-11-24",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "C-521 BRAIN region: THALAMUS (relay, attend, gate)",
      "total_estimated_hours": null,
@@ -73423,7 +73467,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:53:53Z",
+     "updated_on": "2026-12-01T02:04:40Z",
      "watchers": []
     },
     {
@@ -93067,7 +93111,20 @@
      "estimated_hours": null,
      "id": 1408,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-01T02:04:34Z",
+       "details": [],
+       "id": 1263,
+       "notes": "Built and deployed (companion 51f0b2e7, 8eb26aae; the hub answers on 8eb26aae): /hoard/ on the hub, members and one-time codes in THE ENGINE ROOM, passkey sign-in, the gallery with versions, spells and the queue, the app's link. 12 tests. Left: the public name -- a CNAME hoard.daemons -> codemusic.ca at the registrar (the user's), then the Mac mini's Apache vhost and certificate as C-504 did for engine.daemons, without the Apache password (the passkey is the sign-in). Until then a passkey cannot be made (it needs https); at home the site pairs with a code. The containing site's name is still to be chosen.",
+       "private_notes": false,
+       "updated_on": "2026-12-01T02:04:34Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -93088,7 +93145,483 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:58:47Z",
+     "updated_on": "2026-12-01T02:04:34Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "attachments": [],
+     "author": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-01T02:03:34Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-649"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "647"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "docs/OS.md 2-3"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The DAEMONS OS session: labwc as a kiosk on the uConsole, daemons-zero's window side as its home, ROOMS (Linux apps full screen) and THE LITANY, HOME back to THE THRESHOLD** (*the user, 2026-11-30*): C-646 step 2. Every window maximised and undecorated; HOME raises THE THRESHOLD while the room keeps running; the rooms on the door a short list the user keeps. DRAFT",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1418,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-01",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-649 The DAEMONS OS session: labwc as a kiosk on the uConsole, daemons-zero's window side as its home, ROOMS (Linux apps full screen) and THE LITANY, HOME back to THE THRESHOLD",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-01T02:03:34Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "attachments": [],
+     "author": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-01T02:03:44Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-650"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "648"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "docs/OS.md 3"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE SANCTUM's rows for an OS: SOUND, THE SCREEN, RADIOS and THE MIND (which regions run here, which go home, the ring)** (*the user, 2026-11-30*): C-646 step 3, on every board that starts in DAEMONS. DRAFT",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1419,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-01",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-650 THE SANCTUM's rows for an OS: SOUND, THE SCREEN, RADIOS and THE MIND (which regions run here, which go home, the ring)",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-01T02:03:44Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "attachments": [],
+     "author": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-01T02:03:55Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-651"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "649"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "docs/OS.md 4, BRAIN.md 5.6"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The hippocampus offline on a Pi: the day's episodes kept as PRAXIS events on the device, taken in by the hub when home is in reach** (*the user, 2026-11-30*): C-646 step 6 (the uConsole first). DRAFT",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1420,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-01",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-651 The hippocampus offline on a Pi: the day's episodes kept as PRAXIS events on the device, taken in by the hub when home is in reach",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-01T02:03:55Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "attachments": [],
+     "author": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-01T02:04:04Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-652"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "650"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "docs/OS.md 6"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The DAEMONS OS image: a flashable card for the uConsole built by pi-gen from the shell, the session, HANDS and the low road, with its own boot picture** (*the user, 2026-11-30*): C-646 step 7; its name is the user's. DRAFT",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1421,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-01",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-652 The DAEMONS OS image: a flashable card for the uConsole built by pi-gen from the shell, the session, HANDS and the low road, with its own boot picture",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-01T02:04:04Z",
      "watchers": []
     }
    ],
