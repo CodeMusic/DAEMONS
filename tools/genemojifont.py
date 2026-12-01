@@ -16,9 +16,9 @@ a block in charmap.txt naming each glyph `E_<ID> = FC 19 <id>` -- EXT_CTRL_CODE_
 src/text.c draws from the emoji font in the text's own colours and measures in GetStringWidth. Ids are the drawn
 glyphs' order in speech.json's vocabulary: a new glyph goes at the END, or every string already built moves.
 
-WHAT IT IS. `docs/drafts/t657/speech.json` names a vocabulary of 74 ids, each with a sentence saying what to draw.
+WHAT IT IS. `docs/drafts/t657/speech.json` names a vocabulary of 75 ids, each with a sentence saying what to draw.
 QUESTION and EXCLAIM are the font's own ? and ! and are not drawn here; the four arrows are one drawing turned. The
-rest are 72 glyphs that print the way a letter does: SINGLE INK plus the font's own shadow, so they take the text's
+rest are 73 glyphs that print the way a letter does: SINGLE INK plus the font's own shadow, so they take the text's
 colours (dark grey on the box's white, a light grey shadow under each stroke) and sit on the same baseline as the
 capitals. Never a letter or a digit inside one (craft rule 1: the islands' speech is never translated back).
 
@@ -45,6 +45,7 @@ GBA = os.environ.get("T657_ENGINE") or os.path.join(ROOT, "engineGba")
 if "--write" in sys.argv[1:-1] and not sys.argv[sys.argv.index("--write") + 1].startswith("-"):
     GBA = os.path.abspath(sys.argv[sys.argv.index("--write") + 1])
 SPEECH = os.environ.get("T657_SPEECH") or os.path.join(ROOT, "docs", "drafts", "t657", "speech.json")
+SPEECH2 = os.environ.get("T657_SPEECH2") or os.path.join(os.path.dirname(SPEECH), "speech2.json")   # batch 2
 LATIN = os.path.join(GBA, "graphics", "fonts", "latin_normal.png")
 CHARMAP = os.path.join(GBA, "charmap.txt")
 STDPAL = os.path.join(GBA, "graphics", "text_window", "stdpal_0.pal")
@@ -1011,6 +1012,21 @@ G["ARROW_UP"] = """
 """
 
 
+# T-657 batch 2 (the user, 2026-12-01): the 73rd glyph, appended -- the ROUTINE ARCHIVIST's price (two small, or one big)
+G["MUSHROOM"] = """
+...#####...
+.#########.
+##..###..##
+##..###..##
+###########
+###########
+....###....
+...#####...
+...#####...
+...#####...
+..#######..
+"""
+
 def raw(name):
     """The glyph as 11 rows of 0/1, as drawn (untrimmed)."""
     if name == "TIME_FUTURE":
@@ -1139,6 +1155,11 @@ def tokens_to_pages(s):
     return pages
 
 
+# a name the game fills in, as the sheet and the report measure it: the player as a short name, as before; a species
+# ({STR_VAR_1}) as ten W and a ROUTINE ({STR_VAR_2}) as twelve, as tools/port_t657.py measures them (T-657 batch 2)
+NAMES = {"{PLAYER}": "RED", "{STR_VAR_1}": "W" * 10, "{STR_VAR_2}": "W" * 12}
+
+
 def line_items(toks, font):
     """[(cell, advance)] for a line of tokens: glyphs, names in the font's letters, the 6px gap."""
     out = []
@@ -1148,8 +1169,8 @@ def line_items(toks, font):
         elif t == "…" or t in FONT_CHARS:
             c, w = font.letter(FONT_CHARS.get(t, t))
             out.append((c, w))
-        elif t.startswith("NAME:") or t == "{PLAYER}":
-            word = t[5:] if t.startswith("NAME:") else "RED"
+        elif t.startswith("NAME:") or t in NAMES:
+            word = t[5:] if t.startswith("NAME:") else NAMES[t]
             for ch in word:
                 c, w = font.letter(ch)
                 out.append((c, w))
@@ -1385,19 +1406,24 @@ def report():
     dup = [v for v in shapes.values() if len(v) > 1]
     print("  identical drawings: %s" % (dup or "none"))
     print("  not drawn: %s" % (missing or "none"))
-    over, total = [], 0
-    for e in json.load(open(SPEECH))["one_island"]:
-        if not e.get("emoji"):
-            continue
-        for page in tokens_to_pages(e["emoji"]):
-            for t in page:
-                total += 1
-                w = line_width(t, font)
-                if w > 208:
-                    over.append((e["label"], w, " ".join(t)))
-    print("  ONE ISLAND lines at the real widths: %d checked, %d over 208px" % (total, len(over)))
-    for o in over:
-        print("    %s %dpx  %s" % o)
+    sections = [("ONE ISLAND", json.load(open(SPEECH))["one_island"])]
+    if os.path.exists(SPEECH2):          # T-657 batch 2: the GARDEN OF ECHOES and TWO ISLAND
+        d2 = json.load(open(SPEECH2))
+        sections += [("GARDEN", d2["garden"]), ("TWO ISLAND", d2["two_island"])]
+    for title, entries in sections:
+        over, total = [], 0
+        for e in entries:
+            if not e.get("emoji"):
+                continue
+            for page in tokens_to_pages(e["emoji"]):
+                for t in page:
+                    total += 1
+                    w = line_width(t, font)
+                    if w > 208:
+                        over.append((e["label"], w, " ".join(t)))
+        print("  %s lines at the real widths: %d checked, %d over 208px" % (title, total, len(over)))
+        for o in over:
+            print("    %s %dpx  %s" % o)
 
 
 def main():

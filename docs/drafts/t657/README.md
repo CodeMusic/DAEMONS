@@ -174,3 +174,124 @@ the teacher, the spa's six, the beach boy and the Center's crowd. The other 16 a
 - Names stay words inside emoji lines (HOLT, CELIO, {PLAYER}).
 - Visitors from the mainland (HOLT, the ROCKETs, GIOVANNI, TY) keep their words.
 - CELIO's DOLDRUM page: pictures, with the cave's name DOLDRUM standing alone as a word.
+
+
+## Batch 2: the GARDEN OF ECHOES and TWO ISLAND -- DRAFT, built 2026-12-01
+
+### Decided by the user, 2026-12-01 (every recommendation)
+
+1. **The GARDEN**: the hare's, magpie's and mole's spoken lines are pictures as drafted. The mole's last line,
+   "Where was that? I had it written.", **stays in words**. Narration ("The stone is cold.", the SUBTLE LAYER read)
+   stays words.
+2. **MUSHROOM**, the 73rd glyph (id 72, `{E_MUSHROOM}`), is appended at the end of the vocabulary: a domed cap with
+   two spots on a short thick stem. The ROUTINE ARCHIVIST's four lines use it in place of FOOD, and his price is
+   pictures: `MUSHROOM MUSHROOM _ YES / MUSHROOM BIG _ YES` (noun then BIG, as ONE ISLAND draws FISH BIG and ROCK BIG).
+3. **Visitors**: the shopkeeper, the biker and the game corner info man keep their words (8 lines).
+4. **The full bag**: `TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag` stays in words.
+5. Every other TWO ISLAND person's line is pictures as drafted. Names stay letters; `port_t657.py` keeps
+   `{STR_VAR_1}` and `{STR_VAR_2}` as names, measured as ten and twelve W.
+
+Built: GARDEN 9 lines in pictures (1 kept in words); TWO ISLAND 37 in pictures (8 visitors' and 1 keep_words in words).
+`speech2.json` carries the decisions (`decided`, and on each line it touches). The text below is the draft as it went
+to the user.
+
+Bible 9.40. Every draft here is DRAFT. The engine was read, not changed. `speech2.json` uses the same field shapes
+as batch 1's `one_island`: `garden` and `two_island` (label, speaker, words exactly as in the `.inc`, emoji, and
+`visitor` / `keep_words` / `notes` where they apply), plus `proposed_glyphs`. The drafts used only the 74 ids; the user's MUSHROOM (below) is now the 75th.
+`build.py` rebuilds the json from `drafts.py` and measures every line by importing dm-t657's `tools/port_t657.py`
+against eng-t657. It counts `{PLAYER}` as seven W, `{STR_VAR_1}` (a species) as ten W and `{STR_VAR_2}` (a ROUTINE)
+as twelve W, and checks for no more than three lines on a page. **It measured 210 lines. The widest is 104px, and
+none is over 208px.**
+
+### Counts
+
+- **GARDEN**: 10 spoken lines, all drafted (hare 1, magpie 3, mole 6). Two things stay in words because they are
+  narration: "The stone is cold." and the SUBTLE LAYER read that the cairn prints from C.
+- **TWO ISLAND**: 46 people's strings, all drafted, which matches batch 1's estimate of 46.
+  - 38 are islanders: the sailor, the woman, the beauty, the daemon maniac, the boy, the little boy, the Center's
+    two, the ROUTINE ARCHIVIST's 8, the writer, the cape's old woman's 9, LOSTELLE's daddy's 10 and LOSTELLE's 2.
+  - 8 are marked `visitor: "proposed"`: the shopkeeper's 4, the biker's 2 and the game corner info man's 2.
+  - 3 carry `keep_words`.
+  - TWO ISLAND has **no trainers**: none of its maps has a trainer object, so `trainers.inc` holds nothing for it.
+  - These stay in words: the 3 signs, the 4 receipts ("handed over", "received"), the mart, the ferry, the nurse,
+    the cable club, and the game corner's attendant and info-man lines after the rescue (all from `cable_club.inc`).
+- **One new convention**: writing is `HAND BOOK`. The mole and the writer share it.
+
+### The GARDEN's drafts
+
+| line | words | pictures |
+|---|---|---|
+| hare | Oh. Thank you. | `… _ HEART HAND` |
+| magpie | It was warm, the day I found it. | `TIME_PAST SUN _ ME EYE ROCK / ROCK HOT _ SMILE` |
+| magpie | I keep it here so it stays. | `ME _ ROCK ARROW_DOWN / SUN HOT _ TIME_FUTURE TIME_FUTURE` |
+| magpie | Touch it, if you like. Gently. | `ROCK _ YOU HAND QUESTION / … HAND HEART` |
+| mole | Leaf, leaf, leaf. / North wind, two knots. | `TREE TREE TREE / ARROW_UP WIND _ LINK LINK` |
+| mole | I have nearly all of it. | `ME HAND BOOK _ TREE WIND SUN / YES YES YES …` |
+| mole | The light was here. / I have it down. | `TIME_PAST _ SUN ARROW_DOWN / ME HAND BOOK _ YES` |
+| mole | I hear it is beautiful. / I have that down too. | `ME EAR _ EYE HEART / ME HAND BOOK _ YES AGAIN` |
+| mole (the song PLAYed) | ... | `…` |
+| mole (the song PLAYed) | Where was that? I had it written. | **keep words** (recommended); alternative `ARROW_DOWN QUESTION / ME HAND BOOK _ TIME_PAST …` |
+
+- **The magpie found its stone.** In the pictures it SAW the stone (`ME EYE ROCK`). There is no HAND and no SEARCH,
+  so nothing is grasped or hunted.
+- **The magpie's mistake is not drawn.** What it keeps is the warm sun, carried into the future. The cold stone the
+  player touches next is the only answer.
+- **The moral is never drawn.**
+- **The mole hears the beauty it never saw**: its EAR, not its EYE.
+
+### Why the mole's last line should stay words (recommended)
+
+The user allowed one break, and this line is the right place for it:
+- The mole is the one that writes everything down. When the player's listening reaches it, the record speaks for
+  one line.
+- It is new speech, not a translation of any picture, so the rule that nothing translates the pictures back is kept.
+- It is the line the bible quotes in 3.4.
+
+### keep_words: these go to the user
+
+1. **The ROUTINE ARCHIVIST's price**: `TwoIsland_House_Text_TeachMonMoveForMushroom` and `..._NeedMushroomOrTwoToLearnMove`.
+   - The deal is two TINYMUSHROOMS or one BIG MUSHROOM. With only the 74 ids, a mushroom has to be FOOD, and the two
+     kinds blur together.
+   - He is the game's only move relearner.
+   - *Recommended*: pictures if the MUSHROOM glyph below is added, words if it is not.
+2. **The full POOL**: `TwoIsland_JoyfulGameCorner_Text_NotGoingToFitInBag`. When the bag is full, the reward is
+   held back. That is a mechanic and it is rare. *Recommended*: words.
+3. **(GARDEN) the mole's last line**, as above. *Recommended*: words.
+
+### Decisions on visitors (`visitor: "proposed"`)
+
+- **The shopkeeper** (4 lines). He moved here from VERDIGRIS, and his own line says "I'm from GAMUT".
+  - *Recommended*: words. His line after the rescue, about THREE ISLAND changing its mind about GAMUT people, only
+    lands if he speaks as a mainlander.
+  - The pictures are drafted as the alternative: a settler who has learned them.
+- **The biker** (2 lines). He is a mainland gang member who finds the islands "confusing".
+  - *Recommended*: words, like the ROCKETs. The scene then repeats ONE ISLAND's: he talks, LOSTELLE's daddy answers
+    in pictures, and he gets it ("Oh, oh, gotcha").
+- **The game corner info man** (2 lines). He might be the shopkeeper's brother, but the code never says so.
+  - *Recommended*: he follows whatever is decided for the shopkeeper.
+
+Smaller drops, each one noted in its line's `notes`:
+- The red roof of LOSTELLE's house is gone. A glyph has one ink and no colour, and no progress depends on the roof.
+- The shopkeeper's money is gone. There is no glyph for it and none is needed.
+
+### Proposed glyph
+
+- **MUSHROOM**: a domed cap with two spots, on a short thick stem. It would make the ARCHIVIST's price exact
+  (`MUSHROOM MUSHROOM / MUSHROOM BIG`) and turn his two keep_words lines into pictures. The drafts use FOOD for now.
+
+### Engine note
+
+`port_t657.py`'s `token()` does not accept `{STR_VAR_1}` or `{STR_VAR_2}` yet. The cape's tutor needs both, kept as
+names the way `{PLAYER}` is. The tool would also need TWO ISLAND's files in `FILES`, plus `move_tutors.inc` for the
+tutor's labels, which are `Text_*` in `TwoIsland_CapeBrink_House/text.inc`.
+
+### See these three first
+
+1. **The writer**, `TwoIsland_House_Text_Writer` (T-310's CASE 4):
+   `ME HAND BOOK _ AGAIN / TIME_PAST TIME_PAST TIME_PAST | SUN _ ME HAND BOOK / ARROW_RIGHT ARROW_RIGHT _ NO | SUN _ ME HAND BOOK / ARROW_RIGHT ARROW_RIGHT _ NO | ME EYE _ ARROW_DOWN YES / ARROW_RIGHT _ EYE NO`.
+   The same page appears twice, so the player reads the loop instead of being told about it.
+2. **CHOLERIC and the tide** (the beauty, a Fame Checker beat):
+   `... | SEA ARROW_UP _ EAR NO / NAME:CHOLERIC _ FROWN HAND SEA`. The sea rose and did not listen, and he said sorry
+   to it.
+3. **The magpie's two lines** (above). These are the words the user chose most carefully: found, not took; and the
+   keeping that is never judged.
