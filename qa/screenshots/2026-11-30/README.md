@@ -91,3 +91,27 @@ THE HOARD's site on a scratch hub with test pictures: the sign-in, the gallery, 
 T-610, DRAFT: a summoned daemon's words in the text box as it sings, modelled from the engine's own font and widths (not a ROM capture) -- ROVERSEER half learned, ROVERBYTE whole with its chorus, TANGENT with nothing learned
 
 ![30Nov2026 - T610 - the summons words as it sings - 29](30Nov2026%20-%20T610%20-%20the%20summons%20words%20as%20it%20sings%20-%2029.png)
+
+### 30Nov2026 - C633 - STORYBOOK on a scratch companion - 30
+
+C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO's new door, the kinds and YOUR STORIES, and pages one and two of a bedtime story. The words came from a stand-in mind (fixed DRAFT text); the pictures were painted for real on roverbyteseer's ComfyUI in the test daemon's EASEL style.
+
+![30Nov2026 - C633 - STORYBOOK on a scratch companion - 30](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20a%20scratch%20companion%20-%2030.jpg)
+
+### 30Nov2026 - C633 - STORYBOOK on a scratch companion - 31
+
+C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO's new door, the kinds and YOUR STORIES, and pages one and two of a bedtime story. The words came from a stand-in mind (fixed DRAFT text); the pictures were painted for real on roverbyteseer's ComfyUI in the test daemon's EASEL style.
+
+![30Nov2026 - C633 - STORYBOOK on a scratch companion - 31](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20a%20scratch%20companion%20-%2031.jpg)
+
+### 30Nov2026 - C633 - STORYBOOK on a scratch companion - 32
+
+C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO's new door, the kinds and YOUR STORIES, and pages one and two of a bedtime story. The words came from a stand-in mind (fixed DRAFT text); the pictures were painted for real on roverbyteseer's ComfyUI in the test daemon's EASEL style.
+
+![30Nov2026 - C633 - STORYBOOK on a scratch companion - 32](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20a%20scratch%20companion%20-%2032.jpg)
+
+### 30Nov2026 - C633 - STORYBOOK on a scratch companion - 33
+
+C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO's new door, the kinds and YOUR STORIES, and pages one and two of a bedtime story. The words came from a stand-in mind (fixed DRAFT text); the pictures were painted for real on roverbyteseer's ComfyUI in the test daemon's EASEL style.
+
+![30Nov2026 - C633 - STORYBOOK on a scratch companion - 33](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20a%20scratch%20companion%20-%2033.jpg)
