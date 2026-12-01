@@ -246,3 +246,16 @@ THE DASHBOARD on the Cardputer Zero's own screen: WAITING read from PRAXIS, five
 ACCOUNT on the Cardputer Zero's own screen, unpaired: it says to pair with the hub first and waits for the guardian's eight-letter code.
 
 ![30Nov2026 - C513 - ACCOUNT on the Cardputer Zero - 45](30Nov2026%20-%20C513%20-%20ACCOUNT%20on%20the%20Cardputer%20Zero%20-%2045.png)
+
+
+### 30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 41
+
+C-628 (companion d6c23175, DRAFT): the same front of doors on the three boards with no letters, drawn on a Mac from each board's build, not on the devices. Top: the GamePi20's and Game HAT's 320x240 by its pad -- the doors filling the screen with no DEPART, THE SANCTUM, a network that wants a passphrase said plainly, LINK saying how the link is made over SSH, NETWORK with X to listen again, POWER. Second: the DAEMICOM's 480x320 touch screen -- the doors over the daemon's strip, THE SANCTUM, LINK, NETWORK. The networks are a pretend nmcli's, made up.
+
+![30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 41](30Nov2026%20-%20C628%20-%20THE%20THRESHOLD%20on%20the%20GamePi20%20the%20Game%20HAT%20and%20the%20DAEMICOM%20-%2041.png)
+
+### 30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 42
+
+C-628 (companion d6c23175, DRAFT): the same front of doors on the three boards with no letters, drawn on a Mac from each board's build, not on the devices. Top: the GamePi20's and Game HAT's 320x240 by its pad -- the doors filling the screen with no DEPART, THE SANCTUM, a network that wants a passphrase said plainly, LINK saying how the link is made over SSH, NETWORK with X to listen again, POWER. Second: the DAEMICOM's 480x320 touch screen -- the doors over the daemon's strip, THE SANCTUM, LINK, NETWORK. The networks are a pretend nmcli's, made up.
+
+![30Nov2026 - C628 - THE THRESHOLD on the GamePi20 the Game HAT and the DAEMICOM - 42](30Nov2026%20-%20C628%20-%20THE%20THRESHOLD%20on%20the%20GamePi20%20the%20Game%20HAT%20and%20the%20DAEMICOM%20-%2042.png)
