@@ -1,8 +1,10 @@
 # TEXTING: a daemon you can text
 
-*DRAFT, 2026-11-29. A design note, not built. It belongs at `companion/docs/TEXTING.md` in daemons-companion; it was
-written from a cloud session that could read that repository but not push to it, so it waits here to be copied
-across (it has no history to keep). Tickets to file are named at the end; none are open yet.*
+*DRAFT, 2026-11-29; **the hub's half BUILT 2026-12-01** (section 3 and the switchboard of 4.1-4.2), as a patch on
+daemons-companion with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
+This note belongs at `companion/docs/TEXTING.md` (the patch puts it there); it waits here because the session that
+wrote it could read that repository but not push to it. **Not built**: the Hermes side (4.4), the house board's
+fallback when the Tiiny is away (3.5), and the night reading the texts (3.3). Tickets to file are named at the end.*
 
 *The user, 2026-11-29: an agent already answers text messages on this machine, but it was set up before the Tiiny and
 its replies were poor. Rework it so messages come in **through our system**, on **the models we keep hot**, with the
@@ -71,29 +73,45 @@ Three kinds, and the difference is honest rather than hidden:
 **When the save changes** (a daemon traded or released) the next text to it is refused; its history is
 kept (section 3.3), so it is still there if it comes back.
 
-## 3. #3: the hub's door for a text (`POST /api/text`)
+## 3. #3: the hub's door for a text (`/text/<key>/…`) -- BUILT
 
-### 3.1 The request and the answer
+**Built so, 2026-12-01: the switchboard moved onto the hub.** The first draft had the agent decide who a message was
+for and call the hub with a persona. Building it showed the deciding is the part worth testing, and the part that must
+not drift between agents -- so **every message goes to the hub as it came**, and the hub says what to do with it. The
+agent is only a mouth (4.4).
+
+### 3.1 The requests and the answers (as built)
+
+The door is `/text/<key>/`, the key in the address as the Ollama door's is (`machine/ollama.ts`, C-142), never
+through the relay, never from outside (a wrong key, the relay or the public name all get `404`).
 
 ```
-POST /api/text            (the key in the address, as the Ollama door: /text/<key>/api/text -- or a header)
-{ "from":    "<a sender's id: the handle, hashed by the switchboard>",
-  "to":      "rovercub" | "daemons",          // the persona; "daemons" is the default, answered by Hermes not here
-  "text":    "what did you dream?",
-  "chat":    "<the chat's id, hashed>",       // a group chat is its own history
-  "at":      "2026-11-29T21:14:00-05:00" }
+POST /text/<key>/message
+{ "from":  "<the sender's handle, as the agent has it>",    // hashed by the hub before anything is kept
+  "chat":  "<the chat's id>",                               // optional: a direct chat is the sender's own
+  "text":  "what did you dream?",
+  "group": false }                                          // true in a group chat
 
-200 { "persona": "rovercub", "answer": "…", "provider": "tiiny:tiiny-35b", "kind": "away" | "party" | "boxed" }
-404 { "refused": "not-held", "answer": "<a short in-world line, DRAFT>", "party": ["ping", "rovercub", …] }
-403 { "refused": "stranger" }                 // a sender not on the hub's list (3.5)
+200 { "route": "daemons" }                                  // DAEMONS answers: the agent's own turn
+200 { "route": "quiet" }                                    // a blocked sender: send nothing at all
+200 { "route": "here", "guest": false,
+      "note": "ROVERCUB is here.",                          // the house's line, sent first, when there is one
+      "answers": [{ "daemon": "rovercub", "nickname": "ROVERCUB", "kind": "away" | "party" | "boxed",
+                    "answer": "…" }] }                       // each sent as its own message, word for word
+503 { "error": "no mind is answering a text right now" }   // the Tiiny away (the board's fallback: not built)
+
+GET  /text/<key>/who      → { daemons: [{ name, nickname, species, level, kind, box? }] }
+POST /text/<key>/forget   { daemon, from? } → { forgot: <turns> }
+
+GET  /api/text/settings   → { path: "/text/<key>", trainers: <n>, blocked: <n> }    (THE ENGINE ROOM; home only)
+POST /api/text/settings   { trainer: "<handle>" } | { block: "<handle>" } (+ remove: true) | { renew: true }
 ```
 
-`GET /api/text/who` answers who can be texted: each daemon's texted name, species, level, and `away`, `party` or
-`boxed` (with its box) -- what DAEMONS, the default persona, reads to answer "who is in my party" (the party and the
-away) and "who else could I text" (the boxes, 3.4).
+`/who` answers who can be texted, `away`, `party` or `boxed` (with its box) -- what DAEMONS, the default persona,
+reads to answer "who is in my party" (the party and the away) and "who else could I text" (the boxes, 3.4).
 
-**The refusal answers in the world, not with an error**: texting a name no daemon you hold has gets one short line
--- *"No daemon by that name is with you."* (DRAFT) -- and the party's names, so the person can try again.
+**A refusal answers in the world, not with an error**: a name no daemon you hold has gets the house's line -- *"No
+daemon by that name is with you."* (DRAFT).
 
 ### 3.2 The self for a daemon named
 
@@ -154,17 +172,22 @@ It answers *about* daemons; it never answers *as* one. "Ask RoverCub what it dre
 - **A text is never spoken** unless asked; if a voice memo reply is added later, every line goes through `sayable()`
   first (DAY-mons).
 
-### 3.6 Where the code goes (LAYOUT.md)
+### 3.6 Where the code is (LAYOUT.md) -- as built
 
 | file | side | what |
 |---|---|---|
-| `server/src/damagotchi/textself.ts` | MIND | the party self (2), the text's instruction line (3.2), the refusal line; handed a thinker, calls none |
-| `server/src/damagotchi/self.ts` | MIND | `selfFactsFor` beside `selfFacts` |
-| `server/src/shared/texts.ts` | neither | the `texts` table, hashing, the window (3.3) |
-| `server/src/api.ts` | wiring | `/api/text`, `/api/text/who`, `/api/text/forget`, the key, the relay refused |
-| `server/test/text.test.ts` | | refused when not held; the history never crosses personas or chats; a guest gets the short self and no party; away, party and boxed selves |
+| `server/src/damagotchi/textself.ts` | MIND | who can be texted (`textables`: the party, then the boxes, an egg never, two of one name told apart), a name found (`whom`, `named`), and the self for a text: full for the away, the party or box self, the guest's short self (`textSelf`); every line DRAFT |
+| `server/src/damagotchi/texting.ts` | MIND | the switchboard (section 4.1-4.2): talk to / bring in / go / back to DAEMONS / `@name:`, up to three in a group, each asked in turn; handed a thinker, calls none |
+| `server/src/shared/texts.ts` | neither | the `texts` table, senders and chats as HMACs under the hub's own salt, the window (12 turns, 2,000 words), the trainer and blocked lists, who is in each chat |
+| `server/src/api.ts` | wiring | the door, the facts for each daemon (`textFacts`), the one hot model (`textThink`: the Tiiny's quick thinker, 160 tokens), the settings |
+| `server/test/texting.test.ts`, `texting_api.test.ts` | | 20 tests: who and by what name; away, party, boxed and guest selves; history apart by daemon and chat; groups, three at most, each told who answered first; a guest never DAEMONS; a blocked sender nothing; a daemon traded away dropped; no number kept; the door by its key only, never through the relay, carried to a stand-in Tiiny |
 
-`LAYOUT.md` names `textself.ts` MIND and `texts.ts` in `src/shared/` in the same commit.
+**`selfFactsFor` was not needed**: an away daemon's self is the device carrying it (`carrying`) asked for its own
+(`selfFacts`), or the trainer's own daemon when no device carries it; any other daemon gets the party self. An away
+daemon carried by no device and not the trainer's own is given the party self too -- honest, if thin.
+
+**One limit found**: `tiinyChat` hands a model the last **6** turns, whatever it is given, so a text has 6 of the 12
+the window keeps. Kept as it is: the same limit every talk has; raise both together if texts want more.
 
 ## 4. #4: the switchboard (on the Hermes side)
 
@@ -176,7 +199,8 @@ For every message in, **one question: who is this talking to?** In this order:
 2. **The address texted**, if the gateway can tell which of the bot's addresses received it (4.3).
 3. **DAEMONS**, the default.
 
-Then: DAEMONS → Hermes's own agent, as now. A daemon → `POST /api/text`, and **its answer is sent back verbatim**.
+Then: DAEMONS → Hermes's own agent, as now. A daemon → its answer, **sent back verbatim**. *(Built on the hub:
+`texting.ts`. Rule 2, the address texted, is not built: it waits on 4.3.)*
 
 ### 4.2 The switch in a thread (works without any Apple question settled)
 
@@ -215,7 +239,11 @@ to that address. If any fails, 4.2 does the whole job and nothing else changes.
 
 ### 4.4 How it is built in Hermes (to confirm against v0.23's docs)
 
-**Wanted: the switchboard runs *before* Hermes's agent loop**, so a daemon's conversation never enters Hermes's own
+**With the switchboard on the hub, the Hermes side is a forwarder of about twenty lines**: for every message in, POST
+it to `/text/<key>/message`; on `daemons`, let the agent answer; on `quiet`, send nothing; on `here`, send `note` (if
+any) and then each answer as its own message, prefixed with the daemon's name in a group chat.
+
+**Wanted: the forwarder runs *before* Hermes's agent loop**, so a daemon's conversation never enters Hermes's own
 memory, its skill review, or its context. In order of preference:
 
 | how | daemon talk enters Hermes's memory? | verbatim? | notes |
@@ -260,7 +288,7 @@ there.
 |---|---|---|
 | 1 | ops | **Hermes on the hot model**: the main and every helper model set to `tiiny-35b` through LiteLLM; reply quality checked before anything else is built |
 | 2 | ops | **The plus-address test**: a bot Apple Account, one `+name` address added; does Apple take it, and does the Mac record which address was texted? Decides 4.3 |
-| 3 | hub | **`/api/text`** (section 3): `selfFactsFor`, the party self, the filtered history, the refusal, the sender list, the tests |
+| 3 | hub | ***BUILT 2026-12-01 as a patch (`companion-texting.patch`)*** **the texting door and the switchboard** (sections 3, 4.1-4.2); was: `selfFactsFor`, the party self, the filtered history, the refusal, the sender list, the tests |
 | 4 | ops | **The switchboard** (section 4): A if Hermes's plugin API allows it, else B; the thread switch first, the address second |
 | 5 | hub | **YESTERDAY, THE MONTH and KEPT per daemon** (3.2): today they are one setting each, so two daemons away would share a memory |
 

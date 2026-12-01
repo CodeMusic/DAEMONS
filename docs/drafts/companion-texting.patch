@@ -1,0 +1,1032 @@
+From f9232c1724429375dec5eba95010be66f67642cb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 09:10:33 +0000
+Subject: [PATCH] TEXTING: a daemon you can text -- the hub's door and the
+ switchboard (docs/TEXTING.md)
+
+Every message an agent carries (Hermes, over iMessage) goes to /text/<key>/message as it came; the hub says who it
+is for and answers as that daemon on the Tiiny's quick thinker. The party and the PC's boxes can be texted; an away
+daemon gets its full self, any other the party self, a guest the short self. A history belongs to (daemon, sender,
+chat), kept by HMAC, never by number. Up to three daemons in a group chat, each answering when named. The ticket id
+is to be filed (Redmine was out of reach).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JKJow6mmAmHsk4LZgUqFKu
+---
+ LAYOUT.md                         |   6 +-
+ docs/TEXTING.md                   | 302 ++++++++++++++++++++++++++++++
+ server/src/api.ts                 |  86 ++++++++-
+ server/src/damagotchi/texting.ts  | 109 +++++++++++
+ server/src/damagotchi/textself.ts |  95 ++++++++++
+ server/src/shared/texts.ts        |  80 ++++++++
+ server/test/texting.test.ts       | 144 ++++++++++++++
+ server/test/texting_api.test.ts   |  77 ++++++++
+ 8 files changed, 894 insertions(+), 5 deletions(-)
+ create mode 100644 docs/TEXTING.md
+ create mode 100644 server/src/damagotchi/texting.ts
+ create mode 100644 server/src/damagotchi/textself.ts
+ create mode 100644 server/src/shared/texts.ts
+ create mode 100644 server/test/texting.test.ts
+ create mode 100644 server/test/texting_api.test.ts
+
+diff --git a/LAYOUT.md b/LAYOUT.md
+index 8bc05d4..1c5a6ee 100644
+--- a/LAYOUT.md
++++ b/LAYOUT.md
+@@ -54,8 +54,8 @@ How the app *navigates* (tabs, the iPad split, the game view mounted once) is in
+ | `src/core.ts`, `src/routes.ts`, `src/shared/store.ts` | the rules themselves, and the requests a phone hosting alone answers -- **they run on the phone too** (C-111; every such file says so in its first line, C-290) |
+ | `src/machine/` | C-428, the MACHINE domain, all of it: the house's module and the Tiiny (`module.ts`, `house.ts`, `tiiny*.ts`), the player's endpoints after them (`endpoints.ts`, C-280: also `atHome`, which the phone imports), THE MIND's routing, its ledger of work (`tasks.ts`, C-319) and its plans for LATER (`schedule.ts`, C-319), ollama and the other talkers, the voice doors (`voice.ts`, `voicebank.ts`, `wav.ts`, `hotwords.ts`, `say.ts` with `sayable()`, DAY-mons), the image door (`comfy.ts`, C-387: ComfyUI on roverbyteseer) and the music doors (`songs.ts`, `sleeptracks.ts`, `sleepexport.ts`), and THE MESH (`procmesh.ts`, and `mesh_worker_main.ts`, a node, started by `hub/mesh.sh`, C-360) with THE SHELF, the Pi program built by its volunteers (`pibuilds.ts`, C-541); and THE BRAIN (`machine/brain/`, docs/BRAIN.md, C-517): the one interface every AI harness speaks on every host -- the SIGNAL, its regions and verbs, the ring it may travel, the thalamus that relays it and the cerebellum that times it |
+ | `src/psyche/` | C-428, the PSYCHE domain: MIND that more than one domain reads -- every persona (`personaof.ts`, C-329; `persona.ts`, the persona of the day, built at wake, C-338), every voice from its speaker and context (`voiceof.ts`, C-323; `playervoice.ts`, the player's, from the save) and the voices themselves (`voices.ts`), THE MUSE (`muse.ts`, C-386) and THE EASEL's painter (`easel.ts`, C-338), the self's memory (`memory.ts`, C-253), feelings, READ THE SIGNS (`signs.ts`, C-356) and a dream's SIGNS & SYMBOLS with THE SYMBOLS' INVENTORY (`dreamsigns.ts`, C-484), the day, the months, the seasons, the holidays and the world's context, SYNESTHESIA and DRIFT DOWN (`synesthesia.ts`, `drift.ts`, C-385, C-386; a daemon's three notes, T-612), THE LEAN, the player's balance and each type's side (`lean.ts`, T-609, C-486), ENTRAINMENT, what a drift asks of the headphones, THE PULSETTO and THE NOVA moment by moment (`entrain.ts`, C-591), THE SUBTLE LAYER's readings (`intuition.ts`, `arcana.ts`, `weathering.ts`), the witching hour, Halloween, THE AURORA and the dawns, the song's and sleep sounds' words (`sing.ts`, `sleepsound.ts`), MENTIONS, a goal broken into steps and a daemon's gender |
+-| `src/shared/` | C-428, the SHARED domain: the plumbing every domain uses -- the database (`db.ts`) and the Store over it (`store.ts`, which runs on the phone too), the server's settings (`config.ts`), the exchange's keys and passwords (`keys.ts`), and PRAXIS's exchange and blobs on the hub (`praxissync.ts`, `blobstore.ts`, C-431), and the text read from a file a study keeps (`sourcetext.ts`, C-454; the hub only); and the phone's pure pieces: a reverie's tones (`tones.ts`, C-553) and the wire protocols of PulseEntrain's two devices, THE PULSETTO and THE LUMENATE NOVA (`pulsetto.ts`, `nova.ts`, C-591: bytes only, the radio is `app/platform/`); and THE NODES (`nodes.ts`, C-597): what a node is, when it is fresh, how reliable, and the score a router ranks by -- kept once for THE MESH (`machine/procmesh.ts`) and THE HOARD (`hoard/`); it runs on the phone too |
+-| `src/damagotchi/` | C-428, the DAMAGOTCHI domain, the virtual pet: its day's life and care (`life.ts`, `care.ts`), THRIVE, its bond and evolution (`evolve.ts`, `vessel.ts`), its nights and dreams, its den (`dens.ts`), the devices it is carried on (`carry.ts`), the gifts the goals bring (`gift.ts`), its faces and expressions, the lines it answers with (`lines.ts`), its own mind (`mind.ts`, C-254), its self (`self.ts`) and working memory (`workingmemory.ts`, C-469), its own song (`ownsong.ts`, C-418), SPIRITS' leftovers and DAEMONS IN DIALOGUE (`dialogue.ts`, C-329); MIND, so it never imports the machine's modules |
++| `src/shared/` | C-428, the SHARED domain: the plumbing every domain uses -- the database (`db.ts`) and the Store over it (`store.ts`, which runs on the phone too), the server's settings (`config.ts`), the exchange's keys and passwords (`keys.ts`), and PRAXIS's exchange and blobs on the hub (`praxissync.ts`, `blobstore.ts`, C-431), and the text read from a file a study keeps (`sourcetext.ts`, C-454; the hub only), and TEXTING's history, kept by hash, never by number (`texts.ts`; the hub only); and the phone's pure pieces: a reverie's tones (`tones.ts`, C-553) and the wire protocols of PulseEntrain's two devices, THE PULSETTO and THE LUMENATE NOVA (`pulsetto.ts`, `nova.ts`, C-591: bytes only, the radio is `app/platform/`); and THE NODES (`nodes.ts`, C-597): what a node is, when it is fresh, how reliable, and the score a router ranks by -- kept once for THE MESH (`machine/procmesh.ts`) and THE HOARD (`hoard/`); it runs on the phone too |
++| `src/damagotchi/` | C-428, the DAMAGOTCHI domain, the virtual pet: its day's life and care (`life.ts`, `care.ts`), THRIVE, its bond and evolution (`evolve.ts`, `vessel.ts`), its nights and dreams, its den (`dens.ts`), the devices it is carried on (`carry.ts`), the gifts the goals bring (`gift.ts`), its faces and expressions, the lines it answers with (`lines.ts`), its own mind (`mind.ts`, C-254), its self (`self.ts`) and working memory (`workingmemory.ts`, C-469), its own song (`ownsong.ts`, C-418), SPIRITS' leftovers and DAEMONS IN DIALOGUE (`dialogue.ts`, C-329), TEXTING -- who can be texted and the self each is given (`textself.ts`) and the switchboard a message goes through (`texting.ts`, docs/TEXTING.md); MIND, so it never imports the machine's modules |
+ | `src/devices/` | C-428, the DEVICES domain: every device's name and kind (`devices.ts`, `deviceid.ts`, `devicenames.ts`, `kindnames.ts`, C-80, C-405), the site and the device linked (`device.ts`), the household's own devices (`household.ts`, C-327), BROADCASTS and their Bluetooth pieces (`broadcast.ts`, `blecast.ts`), the LoRa bands, NFC cards, the T-Glass (`glass.ts`, C-262), the firmware images the hub keeps, the networks and remotes every device knows, the TV and Home Assistant (`home.ts`) |
+ | `src/game/` | C-428, the GAME domain: the player's ROM (patches, hashes, the live save and its mirror), BATTLES (the fight `battle.ts`, the arena `battles.ts`, its requests `battleroute.ts`, C-328), THE CASINO (`casino.ts`, `slots.ts`), trades and the link (`tradelink.ts`, `linkcable.ts`), the story's planner (`planner.ts`), the saves known and their history (`saves.ts`, `savehistory.ts`) |
+ | `src/game/save/` | reading a DAEMONS save, and writing to it (`writer.ts`) |
+@@ -95,7 +95,7 @@ is added here in the same commit; when one file starts to hold both, split it (t
+ 
+ | Side | Modules |
+ |---|---|
+-| **MIND** | `app/state/month.ts`, `psyche/breakdown.ts`, `psyche/easel.ts`, `psyche/gender.ts`, `psyche/muse.ts`, `psyche/personaof.ts`, `psyche/photovoice.ts`, `psyche/voiceof.ts`, `psyche/voices.ts`, `psyche/arcana.ts`, `psyche/aurora.ts`, `damagotchi/care.ts`, `psyche/context.ts`, `psyche/dawns.ts`, `psyche/days.ts`, `damagotchi/dialogue.ts`, `damagotchi/dreams.ts`, `psyche/drift.ts`, `library/eudaimon.ts`, `damagotchi/evolve.ts`, `damagotchi/expressions.ts`, `psyche/feelings.ts`, `damagotchi/gift.ts`, `library/guideask.ts`, `psyche/halloween.ts`, `library/hermetic.ts`, `psyche/holidays.ts`, `psyche/intuition.ts`, `lifemanagement/journal.ts`, `damagotchi/life.ts`, `damagotchi/lines.ts`, `psyche/memory.ts`, `psyche/mentions.ts`, `damagotchi/mind.ts`, `psyche/months.ts`, `library/originbook.ts`, `library/shadowbook.ts`, `damagotchi/ownsong.ts`, `psyche/persona.ts`, `psyche/playervoice.ts`, `psyche/seasons.ts`, `damagotchi/self.ts`, `psyche/signs.ts`, `psyche/dreamsigns.ts`, `psyche/sing.ts`, `psyche/sleepsound.ts`, `psyche/reverie.ts`, `damagotchi/spirits.ts`, `library/subtleask.ts`, `psyche/synesthesia.ts`, `psyche/lean.ts`, `psyche/entrain.ts`, `lifemanagement/tending.ts`, `damagotchi/thrive.ts`, `library/unity.ts`, `damagotchi/vessel.ts`, `psyche/weathering.ts`, `psyche/witching.ts`, `damagotchi/workingmemory.ts` |
++| **MIND** | `app/state/month.ts`, `psyche/breakdown.ts`, `psyche/easel.ts`, `psyche/gender.ts`, `psyche/muse.ts`, `psyche/personaof.ts`, `psyche/photovoice.ts`, `psyche/voiceof.ts`, `psyche/voices.ts`, `psyche/arcana.ts`, `psyche/aurora.ts`, `damagotchi/care.ts`, `psyche/context.ts`, `psyche/dawns.ts`, `psyche/days.ts`, `damagotchi/dialogue.ts`, `damagotchi/dreams.ts`, `psyche/drift.ts`, `library/eudaimon.ts`, `damagotchi/evolve.ts`, `damagotchi/expressions.ts`, `psyche/feelings.ts`, `damagotchi/gift.ts`, `library/guideask.ts`, `psyche/halloween.ts`, `library/hermetic.ts`, `psyche/holidays.ts`, `psyche/intuition.ts`, `lifemanagement/journal.ts`, `damagotchi/life.ts`, `damagotchi/lines.ts`, `psyche/memory.ts`, `psyche/mentions.ts`, `damagotchi/mind.ts`, `psyche/months.ts`, `library/originbook.ts`, `library/shadowbook.ts`, `damagotchi/ownsong.ts`, `psyche/persona.ts`, `psyche/playervoice.ts`, `psyche/seasons.ts`, `damagotchi/self.ts`, `psyche/signs.ts`, `psyche/dreamsigns.ts`, `psyche/sing.ts`, `psyche/sleepsound.ts`, `psyche/reverie.ts`, `damagotchi/spirits.ts`, `damagotchi/textself.ts`, `damagotchi/texting.ts`, `library/subtleask.ts`, `psyche/synesthesia.ts`, `psyche/lean.ts`, `psyche/entrain.ts`, `lifemanagement/tending.ts`, `damagotchi/thrive.ts`, `library/unity.ts`, `damagotchi/vessel.ts`, `psyche/weathering.ts`, `psyche/witching.ts`, `damagotchi/workingmemory.ts` |
+ | **MACHINE** | `app/platform/endpoint.ts`, `machine/brain/signal.ts`, `app/platform/lend.ts`, `app/platform/mesh.ts`, `app/platform/mind.ts`, `app/platform/rendering.ts`, `app/state/me.ts`, `machine/comfy.ts`, `machine/discover.ts`, `machine/drifts.ts`, `machine/endpoints.ts`, `machine/hotwords.ts`, `machine/house.ts`, `machine/mindlog.ts`, `machine/module.ts`, `machine/musicdoor.ts`, `machine/say.ts`, `machine/schedule.ts`, `machine/seeing.ts`, `machine/stackflow.ts`, `machine/talkjobs.ts`, `machine/tasks.ts`, `machine/thoughtroute.ts`, `machine/tiiny.ts`, `machine/tiinyfirst.ts`, `machine/tiinykeep.ts`, `machine/voice.ts`, `machine/wav.ts`, `library/bookrecordings.ts`, `machine/llmtalker.ts`, `machine/mesh_worker_main.ts`, `machine/ollama.ts`, `machine/pibuilds.ts`, `machine/procmesh.ts`, `machine/reverierenders.ts`, `machine/sleepexport.ts`, `machine/sleeptracks.ts`, `machine/songs.ts`, `machine/voicebank.ts` |
+ 
+ ## Outside this repository -- engines the companion is built on, each importing nothing from it
+diff --git a/docs/TEXTING.md b/docs/TEXTING.md
+new file mode 100644
+index 0000000..0ad2f30
+--- /dev/null
++++ b/docs/TEXTING.md
+@@ -0,0 +1,302 @@
++# TEXTING: a daemon you can text
++
++*DRAFT, 2026-11-29; **the hub's half BUILT 2026-12-01** (section 3 and the switchboard of 4.1-4.2), as a patch on
++daemons-companion with its tests -- `docs/drafts/companion-texting.patch` beside this file, applied with `git am`.
++This note belongs at `companion/docs/TEXTING.md` (the patch puts it there); it waits here because the session that
++wrote it could read that repository but not push to it. **Not built**: the Hermes side (4.4), the house board's
++fallback when the Tiiny is away (3.5), and the night reading the texts (3.3). Tickets to file are named at the end.*
++
++*The user, 2026-11-29: an agent already answers text messages on this machine, but it was set up before the Tiiny and
++its replies were poor. Rework it so messages come in **through our system**, on **the models we keep hot**, with the
++companion's awareness. One address is the default persona; a `+name` address reaches one daemon -- "it is like you
++really are just talking to RoverCub", its history filtered to that daemon alone, its INDEX entry in hand. **Only
++daemons you have in the game can be texted**, and the main address answers "who is in my party".*
++
++**Nothing personal goes in this file**: no phone number, no address, no name. Every address below is a placeholder;
++the real ones live in the hub's settings.
++
++## 0. The shape, in one picture
++
++```
++iMessage ─► BlueBubbles, on a Mac signed in to THE BOT'S OWN Apple Account (never the user's)
++              │  sender, chat, (maybe) which of the bot's addresses was texted
++              ▼
++          Hermes Agent's gateway ─────────────────────────────────────────┐
++              │                                                           │ persona = DAEMONS
++              │ THE SWITCHBOARD (section 4): who is this talking to?       ▼
++              │                                                    Hermes's own agent loop:
++              │ persona = a daemon                                  skills, tools, the party asked
++              ▼                                                     through the hub (section 3.4)
++          the hub: POST /api/text  (section 3)                             │
++              │  the daemon's self + its history with this sender          │
++              ▼                                                            ▼
++          LiteLLM on roverbyteseer ─► tiiny-35b (always loaded) ◄──────────┘
++```
++
++**Two jobs, kept apart** (the same line `LAYOUT.md` draws between MIND and MACHINE):
++
++- **The hub is the mind.** It already writes who a daemon is (`damagotchi/self.ts`), keeps its working memory
++  (`damagotchi/workingmemory.ts`) and reads the save. A daemon texted must be *that* daemon -- the one on the watch,
++  with the same dream -- so its persona is built where the others are, never copied into the agent.
++- **Hermes is the mouth and hands.** It carries messages in and out, runs the skills already written for it, and
++  answers as DAEMONS, the default persona, with tools. It never writes a daemon's words.
++
++## 1. What is already there, and why it is not enough
++
++| piece | what it does | what is missing for texting |
++|---|---|---|
++| **The Ollama door** (C-142, `machine/ollama.ts`, `/ollama/<key>/`) | each daemon AWAY served as a "model" by its own name, for Home Assistant; a chat answered by n8n's `daemon/talk` | answers from the **short** facts (name, types, entry, `said`), not the self; **an unknown name falls to the default daemon** -- the opposite of "only daemons you have"; no history of its own; n8n, not the Tiiny |
++| **The self** (C-252, `selfFacts` / `selfText` in `api.ts`) | the whole self, three lengths, the Tiiny given the `full` one in talk (C-249) | built for **the daemon a device carries** (`deviceId`), not for a daemon named; YESTERDAY, THE MONTH and KEPT are kept once (`self.yesterday`, ...), so they belong to the carried daemon |
++| **Working memory** (C-469) | about seven things, one PRAXIS space per daemon, by personality | already per daemon: usable as it is |
++| **The party** (C-02, `/api/party`, `game/save/reader.ts`) | the party read from the save **copy** | nothing: this is the list of who may be texted |
++| **The Tiiny's talk** (C-249, `tiinyChat`) | self + history + what was said, 90 tokens, 30 s | the length is a spoken answer's; a text can be a little longer |
++
++So #3 is mostly **one new door and one generalisation** (a self for a daemon named, not only the carried one), and the
++rule that a name the party does not hold is refused.
++
++## 2. Who can be texted
++
++**The party and the PC's boxes, as the save copy has them** (the user, 2026-12-01: "party and boxes"). Any daemon
++you hold in the game can be texted; one you traded or released cannot.
++
++Three kinds, and the difference is honest rather than hidden:
++
++| | the self it is given | why |
++|---|---|---|
++| **away** (carried by the companion: `d.away`, `readAway`) | the **full** self: bond and its week, care, feelings, the dream, yesterday, the month, what it keeps | it has lived the companion's days with you |
++| **in the party, not away** | a **party** self: name, kind, level, its INDEX entry and `said`, friendship from the save, the day and season, and one line -- *it is in the game with you, not carried; it has no days of the companion's to tell* | it has no feelings or dreams of the companion's; inventing them would be the thing the self never does |
++| **in a box** | the **party** self, with the line changed -- *it is resting in a box in the game, not travelling with you* | the same; and where it is, said plainly, because "who is in my party" must not list it |
++
++**A daemon renamed in the game is reached by its nickname**, as the Ollama door already makes model names
++(`modelOf`: lower case, letters and digits). Two of one name: `rovercub`, `rovercub-2`, as `agentDaemons` does.
++
++**When the save changes** (a daemon traded or released) the next text to it is refused; its history is
++kept (section 3.3), so it is still there if it comes back.
++
++## 3. #3: the hub's door for a text (`/text/<key>/…`) -- BUILT
++
++**Built so, 2026-12-01: the switchboard moved onto the hub.** The first draft had the agent decide who a message was
++for and call the hub with a persona. Building it showed the deciding is the part worth testing, and the part that must
++not drift between agents -- so **every message goes to the hub as it came**, and the hub says what to do with it. The
++agent is only a mouth (4.4).
++
++### 3.1 The requests and the answers (as built)
++
++The door is `/text/<key>/`, the key in the address as the Ollama door's is (`machine/ollama.ts`, C-142), never
++through the relay, never from outside (a wrong key, the relay or the public name all get `404`).
++
++```
++POST /text/<key>/message
++{ "from":  "<the sender's handle, as the agent has it>",    // hashed by the hub before anything is kept
++  "chat":  "<the chat's id>",                               // optional: a direct chat is the sender's own
++  "text":  "what did you dream?",
++  "group": false }                                          // true in a group chat
++
++200 { "route": "daemons" }                                  // DAEMONS answers: the agent's own turn
++200 { "route": "quiet" }                                    // a blocked sender: send nothing at all
++200 { "route": "here", "guest": false,
++      "note": "ROVERCUB is here.",                          // the house's line, sent first, when there is one
++      "answers": [{ "daemon": "rovercub", "nickname": "ROVERCUB", "kind": "away" | "party" | "boxed",
++                    "answer": "…" }] }                       // each sent as its own message, word for word
++503 { "error": "no mind is answering a text right now" }   // the Tiiny away (the board's fallback: not built)
++
++GET  /text/<key>/who      → { daemons: [{ name, nickname, species, level, kind, box? }] }
++POST /text/<key>/forget   { daemon, from? } → { forgot: <turns> }
++
++GET  /api/text/settings   → { path: "/text/<key>", trainers: <n>, blocked: <n> }    (THE ENGINE ROOM; home only)
++POST /api/text/settings   { trainer: "<handle>" } | { block: "<handle>" } (+ remove: true) | { renew: true }
++```
++
++`/who` answers who can be texted, `away`, `party` or `boxed` (with its box) -- what DAEMONS, the default persona,
++reads to answer "who is in my party" (the party and the away) and "who else could I text" (the boxes, 3.4).
++
++**A refusal answers in the world, not with an error**: a name no daemon you hold has gets the house's line -- *"No
++daemon by that name is with you."* (DRAFT).
++
++### 3.2 The self for a daemon named
++
++Generalise `selfFacts(ecfg, store, deviceId)` to **`selfFactsFor(ecfg, store, who)`**, `who` either a device (as
++today) or a daemon's **personality** (its id that survives a rename). The device path becomes the personality path
++after `carriedFor` picks the daemon; nothing a device sees changes.
++
++- **The carried daemon's memory** (`self.yesterday`, `self.month`, `self.kept`) is given only to the daemon it belongs
++  to. *Today these are single settings; they should become per personality (`self.yesterday.<personality>`) so two
++  daemons away never share a yesterday -- a ticket of its own (C-253's), not texting's, but texting is what exposes it.*
++- **Working memory** is read as it is (`spaceKey(personality)`), and a text can **write** it: an open thread in a text
++  ("remind me tomorrow…") is held exactly as a talk's is (`OPEN_THREAD`, the `talk:` kind). So a promise made by text
++  is remembered on the watch.
++- **The instructions** get one more sentence for a text, the way a spoken answer gets its length: *you are being
++  written to, not spoken to; answer in a text or two, as yourself* (DRAFT). The rule against naming a feeling, and
++  against calling itself a program or a model, stays as it is.
++
++### 3.3 The history, filtered
++
++**A history belongs to (sender, chat, daemon), and nothing else is ever sent.** RoverCub is given its last turns with
++this person in this chat, and never what was said to DAEMONS or to PING.
++
++- Kept in the hub's database, a table `texts (persona, sender, chat, at, said, answer)`, senders and chats as
++  **hashes** (a salt in the hub's settings), so the table holds no phone number or address. Not a PRAXIS space: a
++  space syncs to the phone, and these are not the phone's.
++- **The last 12 turns, or the last 2,000 words**, whichever is less, go with a text; older turns stay for the night.
++- **At night** a daemon's day of texts is material for YESTERDAY like its talks (`rememberDay`), so what was texted is
++  remembered as a thing that happened, not as a transcript. *(The night reads the texts; it never sends them anywhere.)*
++- **Forget**: `POST /api/text/forget {persona, sender?}`, the same shape as `/api/self/forget`.
++
++### 3.4 DAEMONS, the default persona
++
++The main address is **not a daemon**: it is the house's voice (DAEMONS, said DAY-mons). It is Hermes's own agent,
++with its skills, given one tool from the hub:
++
++- **`party`** → `GET /api/text/who`: "who is in my party", answered from the save.
++- *(Later, each its own ticket: the day's goal step, the weather, the Tiiny's health -- the hub already answers all of
++  them.)*
++
++It answers *about* daemons; it never answers *as* one. "Ask RoverCub what it dreamt" is answered by switching the thread
++(section 4.2), not by DAEMONS putting words in RoverCub's mouth.
++
++### 3.5 Who may text it, and what leaves the house
++
++- **A list of senders on the hub** (`text.senders`, hashed, set in THE ENGINE ROOM). A sender on it gets the self
++  section 2 gives.
++- **A guest -- anyone else -- gets the short self** (the user, 2026-12-01): name, kind, the start of its INDEX entry,
++  its strongest feeling; **never the trainer's name, never its memory, never a dream, never the party list**, exactly as
++  a meeting with another home's daemon (MIND.md, "What leaves your house"). A guest's history is kept like anyone's,
++  apart from the trainer's. `"guest": true` in the answer, so the switchboard can say so if it likes.
++- **A guest reaches daemons only**, never DAEMONS' tools: "who is in my party" from a guest is answered with a polite
++  nothing (DRAFT). **A number THE ENGINE ROOM marks blocked** gets `403` and no reply at all.
++- **The door answers the home network and the tailnet only, never the relay** (`RELAY_HEADER` refused, as THE ENGINE
++  ROOM is).
++- **The model is the Tiiny's, through LiteLLM** (`tiinyIn`, the foreground thinker by `pickQuick`). If it is away,
++  the house's board answers a **short** self, and the provider says so -- the same line down as talk, never a cloud
++  model unless the person chose one in WHO ANSWERS WHEN YOU TALK.
++- **A text is never spoken** unless asked; if a voice memo reply is added later, every line goes through `sayable()`
++  first (DAY-mons).
++
++### 3.6 Where the code is (LAYOUT.md) -- as built
++
++| file | side | what |
++|---|---|---|
++| `server/src/damagotchi/textself.ts` | MIND | who can be texted (`textables`: the party, then the boxes, an egg never, two of one name told apart), a name found (`whom`, `named`), and the self for a text: full for the away, the party or box self, the guest's short self (`textSelf`); every line DRAFT |
++| `server/src/damagotchi/texting.ts` | MIND | the switchboard (section 4.1-4.2): talk to / bring in / go / back to DAEMONS / `@name:`, up to three in a group, each asked in turn; handed a thinker, calls none |
++| `server/src/shared/texts.ts` | neither | the `texts` table, senders and chats as HMACs under the hub's own salt, the window (12 turns, 2,000 words), the trainer and blocked lists, who is in each chat |
++| `server/src/api.ts` | wiring | the door, the facts for each daemon (`textFacts`), the one hot model (`textThink`: the Tiiny's quick thinker, 160 tokens), the settings |
++| `server/test/texting.test.ts`, `texting_api.test.ts` | | 20 tests: who and by what name; away, party, boxed and guest selves; history apart by daemon and chat; groups, three at most, each told who answered first; a guest never DAEMONS; a blocked sender nothing; a daemon traded away dropped; no number kept; the door by its key only, never through the relay, carried to a stand-in Tiiny |
++
++**`selfFactsFor` was not needed**: an away daemon's self is the device carrying it (`carrying`) asked for its own
++(`selfFacts`), or the trainer's own daemon when no device carries it; any other daemon gets the party self. An away
++daemon carried by no device and not the trainer's own is given the party self too -- honest, if thin.
++
++**One limit found**: `tiinyChat` hands a model the last **6** turns, whatever it is given, so a text has 6 of the 12
++the window keeps. Kept as it is: the same limit every talk has; raise both together if texts want more.
++
++## 4. #4: the switchboard (on the Hermes side)
++
++### 4.1 What it decides
++
++For every message in, **one question: who is this talking to?** In this order:
++
++1. **The thread's switch**, if one is set (4.2).
++2. **The address texted**, if the gateway can tell which of the bot's addresses received it (4.3).
++3. **DAEMONS**, the default.
++
++Then: DAEMONS → Hermes's own agent, as now. A daemon → its answer, **sent back verbatim**. *(Built on the hub:
++`texting.ts`. Rule 2, the address texted, is not built: it waits on 4.3.)*
++
++### 4.2 The switch in a thread (works without any Apple question settled)
++
++- *"talk to RoverCub"*, *"@rovercub"*, *"put RoverCub on"* → the thread is RoverCub's until changed. The reply
++  comes from RoverCub; the switch itself is acknowledged in one line by DAEMONS (*"RoverCub is here."* DRAFT).
++- *"back to DAEMONS"*, *"@daemons"* → the default again.
++- **A message starting `@name:`** goes to that daemon once, without switching.
++- **Group chats hold several daemons at once** (the user, 2026-12-01). *"bring in RoverCub and PING"* puts both in the
++  chat; each answers when **named** in a message (or `@name`), and a message naming none goes to the one who spoke
++  last. *"RoverCub, go"* lets one leave. **At most three in one chat** (DRAFT), so a reply never becomes a crowd.
++  - Each daemon's history in a group is **its own turns plus what was said to it**, never the other daemons' lines in
++    full: it is told *"PING also answered"* (one line, not the words), so no daemon's self leaks into another's.
++  - When two are named at once, each is asked with the same message, one after the other on the one hot model (never
++    in parallel: the Tiiny holds one thinker), the second told the first answered.
++  - Hermes v0.23 routes group chats itself; the switchboard decides *which daemons* answer, Hermes only carries them.
++- Kept per (sender, chat) in the switchboard's own small file, or in the hub (`/api/text/switch`) so it survives a
++  restart of Hermes. *Recommend the hub*: one place for state.
++
++**This is the default design**, not a fallback: it needs one address, works in group chats, and does not depend on
++4.3's Apple question.
++
++### 4.3 The `+name` addresses (an upgrade, if Apple allows it)
++
++`<bot>+rovercub@gmail.com` reaching RoverCub needs three things, **none confirmed yet**:
++
++1. **Apple accepts a plus-address as an iMessage address** on the bot's Apple Account (Settings → Messages → Send &
++   Receive, each verified by an email that plus-addressing delivers to the one inbox). *Test with one address first:
++   C-ticket 2 below.*
++2. **The Mac's Messages keeps which address was texted** (`chat.db` records a destination for each message), and
++   **BlueBubbles passes it on**.
++3. **Hermes's BlueBubbles adapter hands it to the switchboard.** *Not confirmed: this session could not reach Hermes's
++   docs.*
++
++If all three hold, rule 2 in 4.1 applies and `+rovercub` behaves like a thread switched to RoverCub for every message
++to that address. If any fails, 4.2 does the whole job and nothing else changes.
++
++### 4.4 How it is built in Hermes (to confirm against v0.23's docs)
++
++**With the switchboard on the hub, the Hermes side is a forwarder of about twenty lines**: for every message in, POST
++it to `/text/<key>/message`; on `daemons`, let the agent answer; on `quiet`, send nothing; on `here`, send `note` (if
++any) and then each answer as its own message, prefixed with the daemon's name in a group chat.
++
++**Wanted: the forwarder runs *before* Hermes's agent loop**, so a daemon's conversation never enters Hermes's own
++memory, its skill review, or its context. In order of preference:
++
++| how | daemon talk enters Hermes's memory? | verbatim? | notes |
++|---|---|---|---|
++| **A. a gateway plugin/hook on an inbound message** that can answer and stop | no | yes | **the design**, if v0.23's plugin API offers it (its "one gateway owns every session" release suggests a single place to hook; unconfirmed) |
++| **B. a tool the main agent calls** (`speak_as(daemon, text)`) and relays | **yes** | not guaranteed: the agent may paraphrase | the fallback; the agent's instructions must say "send the tool's answer exactly", and its memory must be told to skip these turns |
++| **C. a Hermes profile per daemon** | per profile | yes | rejected: six profiles of skills and memory to keep, and routing a message to a profile by address is not a feature known to exist |
++
++**Keep every model hot.** Hermes calls more than its main model (summarising a long context, vision, reviewing a skill,
++checking an approval). **Every one of them is set to `tiiny-35b` at `http://roverbyteseer:4000/v1`**, so nothing asks
++the Tiiny to load another model and unload the one the companion talks through (the 9B run was closed unrun for this
++reason, 2026-11-16). *The exact config keys: to confirm in Hermes's configuration docs.*
++
++**The Agent Store's one-click Hermes on the Tiiny is not used**: an agent *on* the Tiiny would choose its own models
++there.
++
++### 4.5 iMessage itself
++
++- **BlueBubbles, on roverbyteseer**, signed in to **the bot's own Apple Account**. Never the user's: the agent would
++  read every personal message.
++- **Not Photon.** Photon needs no Mac, but every message passes through its servers -- and a daemon's full self, with
++  the trainer's name and a month of days, is promised to go only to the Tiiny, in the house (MIND.md).
++- **The bot's Gmail** is the address its Apple Account is made with. `daemons@gmail.com` is almost certainly taken; the
++  name is chosen at sign-up and kept in the hub's settings, never here.
++
++## 5. A text, end to end
++
++1. The person texts the bot's address: *"talk to rovercub"*. The switchboard sets the thread to `rovercub`; DAEMONS
++   says *"RoverCub is here."*
++2. *"what did you dream last night?"* → the switchboard: thread is `rovercub` → `POST /api/text {to: rovercub}`.
++3. The hub: is RoverCub in the party? Yes, and away. Is the sender on the list? Yes. Build RoverCub's full self
++   (`selfFactsFor`, by personality), take its last turns **with this sender in this chat**, ask `tiiny-35b`.
++4. RoverCub answers about the dream it actually had, the one the watch showed this morning. The hub keeps the turn.
++5. The switchboard sends the answer as it came. Hermes's agent never saw the exchange.
++6. *"who else is with me?"* -- still RoverCub's thread, so RoverCub answers as itself (it may know its party-mates by
++   name from its self; it does not list them like a menu). *"back to DAEMONS. who is in my party?"* → DAEMONS calls
++   `party` and lists all six.
++
++## 6. Tickets to file (not yet filed: Redmine was out of reach from a cloud session)
++
++| # | lane (a suggestion) | ticket |
++|---|---|---|
++| 1 | ops | **Hermes on the hot model**: the main and every helper model set to `tiiny-35b` through LiteLLM; reply quality checked before anything else is built |
++| 2 | ops | **The plus-address test**: a bot Apple Account, one `+name` address added; does Apple take it, and does the Mac record which address was texted? Decides 4.3 |
++| 3 | hub | ***BUILT 2026-12-01 as a patch (`companion-texting.patch`)*** **the texting door and the switchboard** (sections 3, 4.1-4.2); was: `selfFactsFor`, the party self, the filtered history, the refusal, the sender list, the tests |
++| 4 | ops | **The switchboard** (section 4): A if Hermes's plugin API allows it, else B; the thread switch first, the address second |
++| 5 | hub | **YESTERDAY, THE MONTH and KEPT per daemon** (3.2): today they are one setting each, so two daemons away would share a memory |
++
++**Order**: 1 (an hour, and it may fix most of what was wrong), then 2 and 3 together, then 4 once 2 and Hermes's
++plugin API are known. 5 can go any time and is not texting's to block on.
++
++## 7. Decided (the user, 2026-12-01)
++
++- **Party and boxes** can both be texted (section 2).
++- **Guests get the short self**, never the trainer's name, memory or party (3.5).
++- **Several daemons in one group chat**, each answering when named (4.2).
+diff --git a/server/src/api.ts b/server/src/api.ts
+index e043da8..ae20e15 100644
+--- a/server/src/api.ts
++++ b/server/src/api.ts
+@@ -47,14 +47,17 @@ import { asWav, Conversations, joinVoices, mp3Into, phoneAudio, streamParts, toD
+ const WHOLE_MOST = 8000;   // a whole piece's voice: about ten minutes of it, at most
+ import type { Config } from "./shared/config.js";
+ import { Store } from "./shared/db.js";
+-import { readAway, readSave } from "./game/save/reader.js";
++import { readAway, readBoxes, readSave, type PartyDaemon } from "./game/save/reader.js";
++import { textables, type Textable } from "./damagotchi/textself.js";   // TEXTING (docs/TEXTING.md)
++import { switchboard } from "./damagotchi/texting.js";
++import { Texts } from "./shared/texts.js";
+ import { sha1 } from "./game/hash.js";
+ import { deviceArt, headOf, repaint, streakColours } from "./art.js";
+ import { prunable } from "./backups.js";
+ import { createConnection } from "node:net";
+ import { aim, DeviceHub, type Via } from "./devices/device.js";
+ import { Devices, validDeviceId } from "./devices/devices.js";
+-import { assign, carryView, setYours, yoursOf } from "./damagotchi/carry.js";
++import { assign, carrying, carryView, setYours, yoursOf } from "./damagotchi/carry.js";
+ import { SharedNetworks } from "./devices/networks.js";
+ import { SharedRemotes } from "./devices/remotes.js";
+ import { hostname, networkInterfaces } from "node:os";
+@@ -369,6 +372,7 @@ function selfFacts(ecfg: Config, store: Store, deviceId: string, now = new Date(
+ }
+ // C-296: the four running totals, from four weeks of the companion's own log
+ const spiritTotalsNow = (store: Store, now = new Date()) => spiritTotals(store.interactionsSince(new Date(now.getTime() - (SPIRIT_DAYS + 1) * 86400000)), now);
++const TEXT_TOKENS = 160;  // TEXTING: a text or two
+ const TALK_TOKENS = 90;   // C-249: a talk's answer through the Tiiny -- two or three sentences
+ const selfText = (ecfg: Config, store: Store, deviceId: string, length: SelfLength) =>
+   selfOf(selfFacts(ecfg, store, deviceId), length, store.getSetting("self.instructions") || SELF_INSTRUCTIONS);
+@@ -1685,6 +1689,65 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+     const carried = box ? carryView(store, away).byDevice[box.id] : null;
+     return { byName, fallback: carried ? byName[away.indexOf(carried)] : byName[0] ?? null };
+   };
++  // TEXTING (docs/TEXTING.md): a daemon you can text. The agent that carries the messages (Hermes, over iMessage) calls
++  // /text/<key>/message for every message in and sends back what it is told, word for word; /text/<key>/who answers
++  // who can be texted. The key is in the address, as Home Assistant's is, and the door never answers through the relay.
++  const texts = new Texts(store);
++  const textKey = (renew = false) => {
++    let k = renew ? null : store.getSetting("text.key");
++    if (!k) { k = randomBytes(18).toString("base64url"); store.setSetting("text.key", k); }
++    return k;
++  };
++  // who can be texted -- the party and the boxes, from the save copy -- each with the save's own record of it
++  const textHeld = (cfg: Config) => {
++    const bytes = hostOf(cfg).save.read();
++    if (!bytes) return { held: [] as Textable[], rec: new Map<number, PartyDaemon>() };
++    let party: PartyDaemon[] = [], boxed: (PartyDaemon & { box: number })[] = [];
++    try { party = readSave(bytes).party; } catch { /* no party read */ }
++    try { boxed = readBoxes(bytes); } catch { /* no boxes read */ }
++    return { held: textables(party, boxed), rec: new Map([...party, ...boxed].map((d) => [d.personality >>> 0, d])) };
++  };
++  // the facts a daemon is given for a text: AWAY, its whole self as the device carrying it has it (the trainer's own
++  // daemon when no device does); otherwise who it is from the save and the INDEX, on the day as it is (textself.ts)
++  const textFacts = (cfg: Config, d: Textable, rec: PartyDaemon | undefined): SelfFacts => {
++    if (d.kind === "away") {
++      const dev = Object.entries(carrying(store)).find(([, p]) => (p >>> 0) === d.personality)?.[0];
++      const f = selfFacts(cfg, store, dev ?? "");
++      if (dev || carriedDaemon(cfg, store, "")?.personality === d.personality) return f;
++    }
++    const row = SPECIES[String(d.species)], base = selfFacts(cfg, store, "");
++    return { nickname: d.nickname, name: rec?.name, types: (row?.types ?? []).join("/"), category: row?.category,
++             entry: row?.entry?.[cfg.edition] ?? undefined, said: row?.said || undefined, level: d.level,
++             friendship: rec?.friendship ?? null, trainer: base.trainer, box: base.box, day: base.day, season: base.season };
++  };
++  // the one hot model: the Tiiny's quick thinker, through LiteLLM or straight -- a text waits for no other
++  const textThink = async (system: string, history: { said: string; answer: string }[], said: string) => {
++    const at = tiinyIn((k) => store.getSetting(k));
++    if (!at) throw new Error("no Tiiny");
++    return tiinyChat(at, pickQuick(at, TALK_HEALTH.tiiny?.models ?? []), system, history, said, fetch, 45_000, TEXT_TOKENS);
++  };
++  async function answerText(req: IncomingMessage, res: ServerResponse, sub: string, cfg: Config) {
++    const { held, rec } = textHeld(cfg);
++    if (req.method === "GET" && sub === "/who")
++      return send(res, 200, { daemons: held.map(({ name, nickname, species, level, kind, box }) => ({ name, nickname, species, level, kind, ...(box !== undefined ? { box } : {}) })) });
++    if (req.method === "POST" && sub === "/message") {
++      const b = await body(req);
++      if (typeof b.from !== "string" || typeof b.text !== "string" || !b.from.trim() || !b.text.trim())
++        return send(res, 400, { error: "a message needs {from, text}" });
++      try {
++        return send(res, 200, await switchboard({ texts, held, think: textThink, instructions: store.getSetting("self.instructions") || undefined,
++                                                  factsOf: (d) => textFacts(cfg, d, rec.get(d.personality)) },
++                                                { from: b.from, chat: typeof b.chat === "string" && b.chat ? b.chat : undefined,
++                                                  text: String(b.text).slice(0, 2000), group: b.group === true }));
++      } catch { return send(res, 503, { error: "no mind is answering a text right now" }); }   // DRAFT
++    }
++    if (req.method === "POST" && sub === "/forget") {
++      const b = await body(req), d = held.find((x) => x.name === b.daemon);
++      if (!d) return send(res, 404, { error: "no daemon by that name" });   // DRAFT
++      return send(res, 200, { forgot: texts.forget(d.personality, typeof b.from === "string" ? b.from : undefined) });
++    }
++    return send(res, 404, { error: "not found" });
++  }
+   // C-142: Ollama's API, as much of it as Home Assistant's integration asks for (ollama.ts)
+   async function answerOllama(req: IncomingMessage, res: ServerResponse, sub: string, cfg: Config) {
+     const method = req.method ?? "GET";
+@@ -1787,6 +1850,12 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+         if (req.headers[RELAY_HEADER] !== undefined || !same(ol[1], agentKey())) return send(res, 404, { error: "not found" });
+         return await answerOllama(req, res, ol[2] ?? "/", ecfg);
+       }
++      // ---- TEXTING: the agent that carries the messages, by the key in its address (never through the relay) ----
++      const tx = path.match(/^\/text\/([A-Za-z0-9_-]{16,64})(\/.*)?$/);
++      if (tx) {
++        if (req.headers[RELAY_HEADER] !== undefined || outside || !same(tx[1], textKey())) return send(res, 404, { error: "not found" });
++        return await answerText(req, res, tx[2] ?? "/", ecfg);
++      }
+       // With "host": "0.0.0.0" the server is on the local network for a device -- and only the device's own door
+       // answers it there. Settings, SYNC, the save and the goals stay this machine's, so nothing else on the network
+       // can change the save path, write the save, or open a dialog on the Mac.
+@@ -2391,6 +2460,19 @@ export function makeServer(cfg: Config, store = new Store(cfg.database), hub = n
+         else return send(res, 400, { error: "forget {kept} or {what: yesterday | month}" });
+         return send(res, 200, { yesterday: store.getSetting("self.yesterday"), month: store.getSetting("self.month"), kept: readKept(store.getSetting("self.kept")) });
+       }
++      // TEXTING's settings, for THE ENGINE ROOM: the door's address, and who is the trainer or blocked (each kept only as
++      // a hash: a handle given here is never read back). At home and on the tailnet only.
++      if (path === "/api/text/settings") {
++        if (req.headers[RELAY_HEADER] !== undefined || outside) return send(res, 403, { error: "texting is set at home" });   // DRAFT
++        if (req.method === "POST") {
++          const b = await body(req);
++          if (b.renew === true) textKey(true);
++          if (typeof b.trainer === "string" && b.trainer.trim()) texts.trust(b.trainer, b.remove !== true);
++          if (typeof b.block === "string" && b.block.trim()) texts.block(b.block, b.remove !== true);
++        }
++        const n = (k: string) => { try { return (JSON.parse(store.getSetting(k) ?? "[]") as unknown[]).length; } catch { return 0; } };
++        return send(res, 200, { path: `/text/${textKey()}`, trainers: n("text.senders"), blocked: n("text.blocked") });
++      }
+       if (req.method === "GET" && path === "/api/self") {
+         const length = (["short", "day", "full"] as const).find((l) => l === url.searchParams.get("length")) ?? "day";
+         return send(res, 200, { length, text: selfText(ecfg, store, deviceId, length), trainer: store.getSetting("self.trainer") ?? "",
+diff --git a/server/src/damagotchi/texting.ts b/server/src/damagotchi/texting.ts
+new file mode 100644
+index 0000000..8ad3a3c
+--- /dev/null
++++ b/server/src/damagotchi/texting.ts
+@@ -0,0 +1,109 @@
++// TEXTING's switchboard (docs/TEXTING.md 4): for every message in, one question -- who is this talking to? -- and, when
++// it is a daemon, its answer. Kept on the hub so the agent that carries the messages (Hermes, through iMessage) is only a
++// mouth: it forwards every message here and sends back what this says, word for word, or answers itself when told the
++// message is DAEMONS'. A chat holds the daemons brought into it: one in a direct chat, up to three in a group, each
++// answering when named, the one who spoke last when none is. MIND: handed a thinker, calls none. Every word DRAFT.
++import type { SelfFacts } from "./self.js";
++import { HOUSE, GUEST_HELLO, NOT_HELD, named, textSelf, whom, type Textable, type TextKind } from "./textself.js";
++import type { Texts } from "../shared/texts.js";
++
++export type Thinker = (system: string, history: { said: string; answer: string }[], said: string) => Promise<string>;
++export type TextIn = { from: string; chat?: string; text: string; group?: boolean; at?: Date };
++export type Answer = { daemon: string; nickname: string; kind: TextKind; answer: string };
++export type TextOut =
++  | { route: "daemons" }                                                   // DAEMONS answers: the agent's own turn
++  | { route: "quiet" }                                                     // a blocked sender: nothing at all
++  | { route: "here"; note?: string; answers: Answer[]; guest: boolean };   // send `note` (the house's line), then each answer
++
++export const MOST_IN_A_GROUP = 3;
++
++// The house's lines when a chat changes -- DRAFT
++const here = (ds: Textable[]) => `${ds.map((d) => d.nickname).join(" and ")} ${ds.length > 1 ? "are" : "is"} here.`;
++const gone = (d: Textable) => `${d.nickname} has gone.`;
++const BACK = "DAEMONS is here.";
++const FULL = `A chat holds ${MOST_IN_A_GROUP} daemons at most.`;
++
++// What changes a chat, read by its words -- a pattern, not a model (DRAFT)
++const BRING = /^\s*(?:talk to|bring in|put|bring|invite)\s+(.+?)(?:\s+on)?\s*[.!]?\s*$/i;
++const BACK_TO = /^\s*(?:back to daemons|@daemons|everyone go|all of you go)\s*[.!]?\s*$/i;
++const LEAVE = /^\s*(?:@?([a-z0-9][a-z0-9 -]*?),?\s+(?:go|leave|bye)|(?:bye|goodbye),?\s+@?([a-z0-9][a-z0-9 -]*?))\s*[.!]?\s*$/i;
++const ONCE = /^\s*@([a-z0-9-]+)\s*:\s*([\s\S]+)$/i;
++
++export type Context = {
++  texts: Texts;
++  held: Textable[];                         // who can be texted, from the save copy (textables)
++  factsOf: (d: Textable, guest: boolean) => SelfFacts;
++  think: Thinker;
++  instructions?: string;                    // the trainer's own (self.instructions)
++};
++
++export async function switchboard(c: Context, m: TextIn): Promise<TextOut> {
++  const standing = c.texts.standing(m.from);
++  if (standing === "blocked") return { route: "quiet" };
++  const guest = standing === "guest", group = !!m.group, chat = m.chat ?? m.from;
++  const room = c.texts.room(m.from, chat, group);
++  // a daemon traded or released since it was brought in is no longer in the chat
++  let inRoom = room.daemons.map((p) => c.held.find((d) => d.personality === p)).filter((d): d is Textable => !!d);
++  const out = (note: string | undefined, answers: Answer[] = []): TextOut => ({ route: "here", ...(note ? { note } : {}), answers, guest });
++  const save = (ds: Textable[], last: number | null) => c.texts.setRoom(m.from, chat, group, { daemons: ds.map((d) => d.personality), last });
++
++  if (BACK_TO.test(m.text)) { save([], null); return guest ? out(GUEST_HELLO) : out(BACK); }
++
++  const bring = m.text.match(BRING);
++  if (bring && !/^(daemons|@daemons)$/i.test(bring[1].trim())) {
++    const asked = bring[1].split(/\s*(?:,|\band\b|&)\s*/i).filter(Boolean);
++    const found = asked.map((a) => whom(c.held, a)), missing = asked.filter((_, i) => !found[i]);
++    const fresh = found.filter((d): d is Textable => !!d && !inRoom.includes(d));
++    if (!fresh.length) return out(missing.length ? NOT_HELD : inRoom.length ? here(inRoom) : NOT_HELD);
++    const next = group ? [...inRoom, ...fresh] : [fresh[0]];
++    if (next.length > MOST_IN_A_GROUP) return out(FULL);
++    save(next, room.last);
++    return out([here(group ? fresh : [fresh[0]]), missing.length ? NOT_HELD : ""].filter(Boolean).join(" "));
++  }
++
++  const leave = m.text.match(LEAVE);
++  const leaving = leave ? whom(inRoom, (leave[1] ?? leave[2] ?? "").trim()) : null;
++  if (leaving) {
++    const rest = inRoom.filter((d) => d !== leaving);
++    save(rest, rest.some((d) => d.personality === room.last) ? room.last : null);
++    return out(rest.length ? gone(leaving) : guest ? GUEST_HELLO : `${gone(leaving)} ${BACK}`);
++  }
++
++  // @name: a message for one daemon, once, without bringing it in
++  const once = m.text.match(ONCE);
++  if (once && textNameOf(once[1]) !== HOUSE) {
++    const d = whom(c.held, once[1]);
++    if (!d) return out(NOT_HELD);
++    return out(undefined, await answer(c, m, chat, guest, [d], inRoom.filter((x) => x !== d), once[2]));
++  }
++
++  if (!inRoom.length) {
++    if (room.daemons.length) { save([], null); return out(NOT_HELD); }   // every daemon in it has left the save
++    return guest ? out(GUEST_HELLO) : { route: "daemons" };
++  }
++  // who answers: in a group, every daemon named; none named, the one who spoke last (or the first brought in)
++  let to = group ? named(inRoom, m.text) : [inRoom[0]];
++  if (!to.length) to = [inRoom.find((d) => d.personality === room.last) ?? inRoom[0]];
++  const answers = await answer(c, m, chat, guest, to, inRoom.filter((d) => !to.includes(d)), m.text);
++  if (answers.length) save(inRoom, c.held.find((d) => d.name === answers[answers.length - 1].daemon)?.personality ?? room.last);
++  return out(undefined, answers);
++}
++
++const textNameOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
++
++// Each daemon asked in turn, never at once -- the one hot model holds one thinker -- and each told who answered before it
++async function answer(c: Context, m: TextIn, chat: string, guest: boolean, to: Textable[], others: Textable[], said: string): Promise<Answer[]> {
++  const answers: Answer[] = [];
++  for (const d of to) {
++    const system = textSelf(c.factsOf(d, guest), d.kind, {
++      guest, instructions: c.instructions,
++      others: m.group ? [...others, ...to.filter((x) => x !== d)].map((x) => x.nickname) : [],
++      spoke: answers.map((a) => a.nickname) });
++    const history = c.texts.window(d.personality, m.from, chat).map(({ said, answer }) => ({ said, answer }));
++    const a = (await c.think(system, history, said)).trim();
++    if (!a) continue;
++    c.texts.keep(d.personality, m.from, chat, said, a, guest, m.at);
++    answers.push({ daemon: d.name, nickname: d.nickname, kind: d.kind, answer: a });
++  }
++  return answers;
++}
+diff --git a/server/src/damagotchi/textself.ts b/server/src/damagotchi/textself.ts
+new file mode 100644
+index 0000000..53c157e
+--- /dev/null
++++ b/server/src/damagotchi/textself.ts
+@@ -0,0 +1,95 @@
++// TEXTING (the user, 2026-11-29 and 2026-12-01; docs/TEXTING.md): a daemon you can text. Who can be texted -- the
++// party and the PC's boxes, as the save copy has them -- by what name, and the self each is given for a text: the FULL
++// self for a daemon AWAY (it has lived the companion's days), a smaller one for a daemon in the party or a box (it has
++// none of the companion's days, and none are invented), and the SHORT self for a guest, never with the trainer's name,
++// a memory, a dream or a goal (MIND.md, "What leaves your house"). MIND: no model is called here. Every word DRAFT.
++import { selfOf, SELF_INSTRUCTIONS, type SelfFacts } from "./self.js";
++
++export type TextKind = "away" | "party" | "boxed";
++/** a daemon held in the game, as the texting door sees it */
++export type Textable = { name: string; personality: number; nickname: string; species: number; level: number; kind: TextKind; box?: number };
++/** the save's daemons, as the reader gives them: the party (each `away` or not) and the boxes (with their box) */
++export type Held = { personality: number; nickname: string; name?: string; species: number; level: number; away: boolean; egg?: boolean; box?: number };
++
++/** a daemon's texted name: its nickname, lower case, letters and digits (as the Ollama door names its models) */
++export const textName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "daemon";
++
++/** DAEMONS, the house's own voice: a name no daemon may take, so "@daemons" is always the way back */
++export const HOUSE = "daemons";
++
++/** Who can be texted: the party first, then the boxes, an egg never; each daemon once (by personality), two of one name
++ *  told apart as `rovercub`, `rovercub-2` */
++export function textables(party: Held[], boxed: Held[] = []): Textable[] {
++  const seen = new Set<number>(), used = new Set<string>([HOUSE]), out: Textable[] = [];
++  const add = (d: Held, inBox: boolean) => {
++    if (d.egg || seen.has(d.personality >>> 0)) return;
++    seen.add(d.personality >>> 0);
++    const base = textName(d.nickname || d.name || "daemon");
++    let name = base;
++    for (let n = 2; used.has(name); n++) name = `${base}-${n}`;
++    used.add(name);
++    out.push({ name, personality: d.personality >>> 0, nickname: d.nickname || d.name || "DAEMON", species: d.species, level: d.level,
++               kind: d.away ? "away" : inBox ? "boxed" : "party", ...(inBox && d.box !== undefined ? { box: d.box } : {}) });
++  };
++  for (const d of party) add(d, false);
++  for (const d of boxed) add(d, true);
++  return out;
++}
++
++/** the daemon a name means -- its texted name or its nickname, any case, an "@" before it allowed; null for none */
++export function whom(list: Textable[], asked: string): Textable | null {
++  const a = textName(asked.replace(/^@/, ""));
++  return list.find((d) => d.name === a) ?? list.find((d) => textName(d.nickname) === a) ?? null;
++}
++
++/** the daemons a message names, in the order it names them (a word of their name, or @name) */
++export function named(list: Textable[], text: string): Textable[] {
++  const words = ` ${text.toLowerCase().replace(/[^a-z0-9@-]+/g, " ")} `;
++  return list.map((d) => {
++    const forms = [...new Set([d.name, textName(d.nickname)])];
++    const at = Math.min(...forms.map((f) => { const i = words.search(new RegExp(`[ @]${f.replace(/-/g, "[- ]")}(?= )`)); return i < 0 ? Infinity : i; }));
++    return { d, at };
++  }).filter((x) => x.at !== Infinity).sort((a, b) => a.at - b.at).map((x) => x.d);
++}
++
++// What a text is told that a spoken talk is not: it is read, not heard -- DRAFT
++export const TEXT_LINE = "You are being written to in a text message, not spoken to. Answer in a text or two, as yourself; never use emoji you would not make with your own face.";
++// Where a daemon not AWAY is, said plainly so it never speaks as if it had lived the companion's days -- DRAFT
++export const WHERE_LINE: Record<Exclude<TextKind, "away">, string> = {
++  party: "You are in the game with your trainer, in their party, not carried by the companion; you have no days of the companion's to tell, so speak of the game, and of yourself.",
++  boxed: "You are resting in a box in the game, not travelling with your trainer; you have no days of the companion's to tell, so speak of the box, the game and yourself.",
++};
++// A guest: someone who is not the trainer -- DRAFT
++export const GUEST_LINE = "Someone who is not your trainer is writing to you. Be friendly and curious; say nothing of your trainer, their days or where they live.";
++// A name no daemon held has, answered in the world, never as an error -- DRAFT
++export const NOT_HELD = "No daemon by that name is with you.";
++// A guest who names no daemon -- DRAFT
++export const GUEST_HELLO = "Hello. The daemons here talk to friends of the house: write one's name to talk with it.";
++
++/** the facts a daemon not AWAY has: who it is from the save and the INDEX, and the day -- nothing the companion keeps */
++export function heldFacts(f: SelfFacts): SelfFacts {
++  return { nickname: f.nickname, name: f.name, types: f.types, category: f.category, entry: f.entry, level: f.level, gender: f.gender,
++           said: f.said, trainer: f.trainer, box: f.box, friendship: f.friendship, day: f.day, season: f.season };
++}
++
++/** a guest's facts: the short self's own, with nothing of the trainer's -- no name, goal, memory, dream or day of theirs */
++export function guestFacts(f: SelfFacts): SelfFacts {
++  return { nickname: f.nickname, name: f.name, types: f.types, level: f.level, gender: f.gender, entry: f.entry, said: f.said,
++           feelings: f.feelings ?? null, day: f.day, season: f.season };
++}
++
++/** who else is in a group chat, and the rule that each speaks only for itself -- DRAFT */
++export function othersLine(others: string[], spoke: string[] = []): string {
++  if (!others.length) return "";
++  const said = spoke.length ? ` ${spoke.join(" and ")} ${spoke.length > 1 ? "have" : "has"} already answered this message.` : "";
++  return `This is a group chat. Also here: ${others.join(", ")}. Speak only for yourself, never for them.${said}`;
++}
++
++/** the system text a daemon is given for one text */
++export function textSelf(f: SelfFacts, kind: TextKind, o: { guest?: boolean; instructions?: string; others?: string[]; spoke?: string[] } = {}): string {
++  const group = othersLine(o.others ?? [], o.spoke ?? []);
++  if (o.guest) return [selfOf(guestFacts(f), "short"), GUEST_LINE, TEXT_LINE, group].filter(Boolean).join(" ");
++  const how = o.instructions || SELF_INSTRUCTIONS;
++  if (kind === "away") return selfOf(f, "full", [how, TEXT_LINE, group].filter(Boolean).join(" "));
++  return selfOf(heldFacts(f), "day", [WHERE_LINE[kind], how, TEXT_LINE, group].filter(Boolean).join(" "));
++}
+diff --git a/server/src/shared/texts.ts b/server/src/shared/texts.ts
+new file mode 100644
+index 0000000..dc50e14
+--- /dev/null
++++ b/server/src/shared/texts.ts
+@@ -0,0 +1,80 @@
++// TEXTING (docs/TEXTING.md 3.3): the texts a daemon has had, kept on the hub only. A history belongs to (daemon, sender,
++// chat) and nothing else is ever handed with a text, so RoverCub never sees what was said to PING or to DAEMONS. Senders
++// and chats are kept as HASHES, salted by a secret in this hub's settings: the table holds no number and no address.
++// Not a PRAXIS space -- a space syncs to the phone, and these are not the phone's. The hub only (node:crypto).
++import { createHmac, randomBytes } from "node:crypto";
++import type { Store } from "./store.js";
++
++export type TextTurn = { said: string; answer: string; at: string };
++export const TURNS = 12;      // the most turns a text is handed
++export const WORDS = 2000;    // and the most words, whichever is less
++
++const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
++
++export class Texts {
++  constructor(private store: Store) {
++    store.db.exec(`CREATE TABLE IF NOT EXISTS texts (id INTEGER PRIMARY KEY, daemon TEXT NOT NULL, sender TEXT NOT NULL, chat TEXT NOT NULL,
++                     at TEXT NOT NULL, said TEXT NOT NULL, answer TEXT NOT NULL, guest INTEGER NOT NULL DEFAULT 0);
++                   CREATE INDEX IF NOT EXISTS texts_by ON texts (daemon, sender, chat, id);`);
++  }
++
++  /** a sender's or a chat's id, as the table keeps it: an HMAC under this hub's own salt, made once */
++  hash(raw: string): string {
++    let salt = this.store.getSetting("text.salt");
++    if (!salt) { salt = randomBytes(24).toString("base64url"); this.store.setSetting("text.salt", salt); }
++    return createHmac("sha256", salt).update(raw.trim().toLowerCase()).digest("base64url").slice(0, 32);
++  }
++
++  // Who may text: the trainer's own handles (a full self), the blocked (nothing), and everyone else a guest (the short self)
++  private list(key: string): string[] { try { return JSON.parse(this.store.getSetting(key) ?? "[]"); } catch { return []; } }
++  private setList(key: string, raw: string, on: boolean) {
++    const h = this.hash(raw), l = this.list(key).filter((x) => x !== h);
++    this.store.setSetting(key, JSON.stringify(on ? [...l, h] : l));
++  }
++  trust(raw: string, on = true) { this.setList("text.senders", raw, on); }
++  block(raw: string, on = true) { this.setList("text.blocked", raw, on); }
++  standing(raw: string): "trainer" | "guest" | "blocked" {
++    const h = this.hash(raw);
++    return this.list("text.blocked").includes(h) ? "blocked" : this.list("text.senders").includes(h) ? "trainer" : "guest";
++  }
++
++  /** the turns a daemon is handed: its own with this sender in this chat, newest last, within TURNS and WORDS */
++  window(daemon: number, sender: string, chat: string): TextTurn[] {
++    const rows = this.store.db.prepare(`SELECT said, answer, at FROM texts WHERE daemon = ? AND sender = ? AND chat = ? ORDER BY id DESC LIMIT ?`)
++      .all(String(daemon >>> 0), this.hash(sender), this.hash(chat), TURNS) as TextTurn[];
++    const out: TextTurn[] = [];
++    let n = 0;
++    for (const r of rows) { n += words(r.said) + words(r.answer); if (n > WORDS) break; out.unshift(r); }
++    return out;
++  }
++
++  keep(daemon: number, sender: string, chat: string, said: string, answer: string, guest = false, at = new Date()) {
++    this.store.db.prepare(`INSERT INTO texts (daemon, sender, chat, at, said, answer, guest) VALUES (?, ?, ?, ?, ?, ?, ?)`)
++      .run(String(daemon >>> 0), this.hash(sender), this.hash(chat), at.toISOString(), said, answer, guest ? 1 : 0);
++  }
++
++  /** a day of a daemon's texts with its trainer, for the night to remember (never a guest's, never sent anywhere) */
++  day(daemon: number, since: Date): TextTurn[] {
++    return this.store.db.prepare(`SELECT said, answer, at FROM texts WHERE daemon = ? AND guest = 0 AND at >= ? ORDER BY id`)
++      .all(String(daemon >>> 0), since.toISOString()) as TextTurn[];
++  }
++
++  /** forget a daemon's texts -- all of them, or one sender's */
++  forget(daemon: number, sender?: string): number {
++    const r = sender === undefined
++      ? this.store.db.prepare(`DELETE FROM texts WHERE daemon = ?`).run(String(daemon >>> 0))
++      : this.store.db.prepare(`DELETE FROM texts WHERE daemon = ? AND sender = ?`).run(String(daemon >>> 0), this.hash(sender));
++    return Number(r.changes);
++  }
++
++  // Who is in a chat (docs/TEXTING.md 4.2): the daemons brought in, and who spoke last, kept per (sender, chat) -- a
++  // group chat by its chat alone, since everyone in it shares the daemons there
++  room(sender: string, chat: string, group: boolean): { daemons: number[]; last: number | null } {
++    try { return JSON.parse(this.store.getSetting(this.roomKey(sender, chat, group)) ?? "") ?? { daemons: [], last: null }; }
++    catch { return { daemons: [], last: null }; }
++  }
++  setRoom(sender: string, chat: string, group: boolean, r: { daemons: number[]; last: number | null }) {
++    this.store.setSetting(this.roomKey(sender, chat, group), r.daemons.length ? JSON.stringify(r) : null);
++  }
++  private roomKey(sender: string, chat: string, group: boolean) { return `text.room.${group ? "" : this.hash(sender) + "."}${this.hash(chat)}`; }
++}
+diff --git a/server/test/texting.test.ts b/server/test/texting.test.ts
+new file mode 100644
+index 0000000..3c8a2a0
+--- /dev/null
++++ b/server/test/texting.test.ts
+@@ -0,0 +1,144 @@
++// TEXTING (docs/TEXTING.md): who can be texted, the self each is given, the history kept apart, and the switchboard
++// a group chat and a guest go through. A thinker that echoes what it was handed stands in for the Tiiny.
++import { describe, expect, it } from "vitest";
++import { mkdtempSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { Store } from "../src/shared/db.js";
++import { Texts } from "../src/shared/texts.js";
++import { textables, textSelf, whom, named, NOT_HELD, GUEST_HELLO, WHERE_LINE, type Textable } from "../src/damagotchi/textself.js";
++import { switchboard, type Thinker } from "../src/damagotchi/texting.js";
++import type { SelfFacts } from "../src/damagotchi/self.js";
++
++const store = () => new Store(join(mkdtempSync(join(tmpdir(), "texting-")), "t.db"));
++const held = (personality: number, nickname: string, away = false, extra: object = {}) =>
++  ({ personality, nickname, species: 1, level: 10, away, ...extra });
++
++const HELD = textables(
++  [held(1, "ROVERCUB", true), held(2, "PING"), held(3, "ROVERCUB")],
++  [held(4, "QUILL", false, { box: 2 }), held(1, "ROVERCUB", true, { box: 0 }), held(5, "EGG", false, { egg: true, box: 0 })]);
++
++const FACTS = (d: Textable): SelfFacts => ({
++  nickname: d.nickname, types: "CONTENT/VECTOR", entry: "Asks one question.", level: d.level, trainer: "SAGE",
++  friendship: 200, feelings: { glad: 70, mad: 0, sad: 0, calm: 20, restless: 0 } as any, dream: "a long lake",
++  yesterday: "We walked to the lake.", goal: { goal: "Run a 5K", step: "run 2 km" }, day: { day: "Monday" } });
++
++// the thinker: answers with who it was told it is, and how many turns it was handed
++const echo: Thinker = async (system, history) => `${system.match(/You are ([A-Z0-9-]+)/)?.[1]} (${history.length})`;
++function ctx(s: Store, think: Thinker = echo) {
++  const texts = new Texts(s);
++  texts.trust("+1 555 0100");
++  return { texts, held: HELD, factsOf: (d: Textable) => FACTS(d), think };
++}
++const ME = "+1 555 0100", GUEST = "friend@example.com";
++
++describe("who can be texted", () => {
++  it("is the party and the boxes, each daemon once, an egg never, two of one name told apart", () => {
++    expect(HELD.map((d) => [d.name, d.kind])).toEqual([["rovercub", "away"], ["ping", "party"], ["rovercub-2", "party"], ["quill", "boxed"]]);
++    expect(HELD.find((d) => d.name === "quill")!.box).toBe(2);
++  });
++  it("is found by its texted name or its nickname, an @ allowed; and never as DAEMONS", () => {
++    expect(whom(HELD, "@RoverCub")!.personality).toBe(1);
++    expect(whom(HELD, "rovercub-2")!.personality).toBe(3);
++    expect(whom(HELD, "nobody")).toBeNull();
++    expect(textables([held(9, "DAEMONS")])[0].name).toBe("daemons-2");
++  });
++  it("is named in a message in the order it is named", () => {
++    expect(named(HELD, "PING and @quill, what do you think?").map((d) => d.name)).toEqual(["ping", "quill"]);
++  });
++});
++
++describe("the self for a text", () => {
++  const away = HELD[0], party = HELD[1], boxed = HELD[3];
++  it("gives a daemon away the full self, its dream and its yesterday", () => {
++    const t = textSelf(FACTS(away), "away");
++    expect(t).toContain("a long lake");
++    expect(t).toContain("We walked to the lake.");
++    expect(t).toContain("text message");
++  });
++  it("gives a daemon in the party or a box no days of the companion's, and says where it is", () => {
++    for (const d of [party, boxed]) {
++      const t = textSelf(FACTS(d), d.kind);
++      expect(t).not.toContain("lake");
++      expect(t).not.toContain("Run a 5K");
++      expect(t).toContain(WHERE_LINE[d.kind as "party" | "boxed"]);
++      expect(t).toContain("Asks one question.");
++    }
++  });
++  it("gives a guest the short self: never the trainer's name, a dream, a memory or a goal", () => {
++    const t = textSelf(FACTS(away), "away", { guest: true });
++    for (const never of ["SAGE", "lake", "5K"]) expect(t).not.toContain(never);
++    expect(t).toContain("not your trainer");
++  });
++});
++
++describe("the switchboard", () => {
++  it("leaves a message to no daemon to DAEMONS", async () => {
++    expect(await switchboard(ctx(store()), { from: ME, text: "who is in my party?" })).toEqual({ route: "daemons" });
++  });
++  it("brings a daemon into a direct chat, and it answers until DAEMONS is asked back", async () => {
++    const c = ctx(store());
++    expect(await switchboard(c, { from: ME, text: "talk to RoverCub" })).toMatchObject({ note: "ROVERCUB is here.", answers: [] });
++    const r = await switchboard(c, { from: ME, text: "what did you dream?" });
++    expect(r).toMatchObject({ route: "here", answers: [{ daemon: "rovercub", kind: "away", answer: "ROVERCUB (0)" }] });
++    expect((await switchboard(c, { from: ME, text: "and then?" }) as any).answers[0].answer).toBe("ROVERCUB (1)");
++    expect(await switchboard(c, { from: ME, text: "back to DAEMONS" })).toMatchObject({ note: "DAEMONS is here." });
++    expect(await switchboard(c, { from: ME, text: "hello" })).toEqual({ route: "daemons" });
++  });
++  it("answers a name not held in the world", async () => {
++    expect(await switchboard(ctx(store()), { from: ME, text: "talk to MISSINGNO" })).toMatchObject({ note: NOT_HELD });
++  });
++  it("keeps each daemon's history apart, by daemon and by chat", async () => {
++    const c = ctx(store());
++    await switchboard(c, { from: ME, text: "@rovercub: hi" });
++    await switchboard(c, { from: ME, text: "@rovercub: hi again" });
++    expect((await switchboard(c, { from: ME, text: "@ping: hi" }) as any).answers[0].answer).toBe("PING (0)");
++    expect((await switchboard(c, { from: ME, chat: "another", text: "@rovercub: hi" }) as any).answers[0].answer).toBe("ROVERCUB (0)");
++    expect((await switchboard(c, { from: ME, text: "@rovercub: third" }) as any).answers[0].answer).toBe("ROVERCUB (2)");
++  });
++  it("lets a group chat hold several daemons, each answering when named, in turn, told who answered first", async () => {
++    const asked: string[] = [];
++    const c = ctx(store(), async (system) => { asked.push(system); return system.match(/You are ([A-Z0-9-]+)/)![1]; });
++    const g = { from: ME, chat: "the group", group: true };
++    expect(await switchboard(c, { ...g, text: "bring in RoverCub and PING" })).toMatchObject({ note: "ROVERCUB and PING are here." });
++    const r = await switchboard(c, { ...g, text: "PING and RoverCub, good morning" }) as any;
++    expect(r.answers.map((a: any) => a.answer)).toEqual(["PING", "ROVERCUB"]);
++    expect(asked[1]).toContain("PING has already answered");
++    expect(asked[0]).toContain("Also here: ROVERCUB");
++    // none named: the one who spoke last
++    expect((await switchboard(c, { ...g, text: "anyone?" }) as any).answers.map((a: any) => a.answer)).toEqual(["ROVERCUB"]);
++    // anyone else in the group shares the daemons there
++    expect((await switchboard(c, { ...g, from: "+1 555 0199", text: "PING?" }) as any).answers[0].answer).toBe("PING");
++    expect(await switchboard(c, { ...g, text: "PING, go" })).toMatchObject({ note: "PING has gone." });
++  });
++  it("holds three daemons in a group at most", async () => {
++    const c = ctx(store()), g = { from: ME, chat: "g", group: true };
++    await switchboard(c, { ...g, text: "bring in rovercub, ping and quill" });
++    expect(await switchboard(c, { ...g, text: "bring in rovercub-2" })).toMatchObject({ note: "A chat holds 3 daemons at most." });
++  });
++  it("gives a guest the short self and its own history, never DAEMONS", async () => {
++    const asked: string[] = [];
++    const c = ctx(store(), async (system) => { asked.push(system); return "hi"; });
++    expect(await switchboard(c, { from: GUEST, text: "who is in your party?" })).toMatchObject({ note: GUEST_HELLO, guest: true });
++    await switchboard(c, { from: GUEST, text: "talk to rovercub" });
++    expect(await switchboard(c, { from: GUEST, text: "hello!" })).toMatchObject({ guest: true, answers: [{ answer: "hi" }] });
++    expect(asked[0]).not.toContain("SAGE");
++    expect(c.texts.day(1, new Date(0))).toEqual([]);   // a guest's texts are never the night's
++  });
++  it("answers a blocked sender with nothing at all", async () => {
++    const c = ctx(store());
++    c.texts.block(GUEST);
++    expect(await switchboard(c, { from: GUEST, text: "talk to rovercub" })).toEqual({ route: "quiet" });
++  });
++  it("drops a daemon traded away since it was brought in", async () => {
++    const s = store(), c = ctx(s);
++    await switchboard(c, { from: ME, text: "talk to quill" });
++    expect(await switchboard({ ...c, held: HELD.filter((d) => d.name !== "quill") }, { from: ME, text: "hi" })).toMatchObject({ note: NOT_HELD });
++  });
++  it("keeps no number: a sender and a chat are hashes", async () => {
++    const s = store(), c = ctx(s);
++    await switchboard(c, { from: ME, text: "@ping: hi" });
++    const rows = JSON.stringify(s.db.prepare("SELECT * FROM texts").all()) + JSON.stringify(s.db.prepare("SELECT * FROM settings").all());
++    expect(rows).not.toContain("555");
++  });
++});
+diff --git a/server/test/texting_api.test.ts b/server/test/texting_api.test.ts
+new file mode 100644
+index 0000000..5c4e283
+--- /dev/null
++++ b/server/test/texting_api.test.ts
+@@ -0,0 +1,77 @@
++// TEXTING's door on the hub (docs/TEXTING.md 3): the key in the address, who can be texted, a message through the
++// switchboard to a stand-in Tiiny, and never through the relay. On a synthetic save, never the user's own.
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { AddressInfo } from "node:net";
++import { createServer } from "node:http";
++import { mkdtempSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { makeServer } from "../src/api.js";
++import { DEFAULTS } from "../src/shared/config.js";
++import { Store } from "../src/shared/db.js";
++import { WHERE_LINE } from "../src/damagotchi/textself.js";
++import { buildSave } from "./build_save.js";
++
++const dir = mkdtempSync(join(tmpdir(), "texting-api-"));
++const savePath = join(dir, "copy.sav"), database = join(dir, "c.db");
++writeFileSync(savePath, buildSave({ player: "ROVER", trainerId: 7,
++  slots: [{ counter: 1, party: [{ personality: 99, otId: 7, species: 1, nickname: "PIP", level: 5 }] }, { counter: 0, party: [] }] }));
++
++// the stand-in Tiiny: answers every chat with "hello from the lake", and keeps what it was asked
++const asked: any[] = [];
++const tiiny = createServer((req, res) => {
++  let b = "";
++  req.on("data", (c) => (b += c)).on("end", () => {
++    if (req.url?.endsWith("/chat/completions")) asked.push(JSON.parse(b));
++    res.writeHead(200, { "content-type": "application/json" });
++    res.end(JSON.stringify(req.url?.endsWith("/models") ? { data: [{ id: "fake" }] }
++      : { choices: [{ message: { role: "assistant", content: "hello from the lake" } }] }));
++  });
++});
++const server = makeServer({ ...DEFAULTS, database, savePath, edition: "CONTEXT" as const });
++let base = "";
++
++beforeAll(async () => {
++  await new Promise<void>((r) => tiiny.listen(0, "127.0.0.1", () => r()));
++  const s = new Store(database);
++  s.setSetting("tiiny.url", `http://127.0.0.1:${(tiiny.address() as AddressInfo).port}/v1`);
++  s.setSetting("tiiny.model", "fake");
++  s.setSetting("tiiny.quick", "fake");
++  await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
++  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
++});
++afterAll(() => { server.close(); tiiny.close(); });
++
++const post = (p: string, b: unknown, h: Record<string, string> = {}) =>
++  fetch(base + p, { method: "POST", headers: { "content-type": "application/json", ...h }, body: JSON.stringify(b) });
++
++describe("the texting door", () => {
++  it("is found only by its key, and never through the relay", async () => {
++    const { path } = await post("/api/text/settings", { trainer: "+1 555 0100" }).then((r) => r.json());
++    expect(path).toMatch(/^\/text\/[A-Za-z0-9_-]{16,}$/);
++    expect((await fetch(`${base}/text/not-the-key-at-all-x/who`)).status).toBe(404);
++    expect((await fetch(`${base}${path}/who`, { headers: { "x-companion-relay": "anything" } })).status).toBe(404);
++    expect((await post("/api/text/settings", {}, { "x-companion-relay": "anything" })).status).toBe(403);
++  });
++  it("says who can be texted, from the save copy", async () => {
++    const { path } = await fetch(`${base}/api/text/settings`).then((r) => r.json());
++    const who = await fetch(`${base}${path}/who`).then((r) => r.json());
++    expect(who.daemons).toEqual([expect.objectContaining({ name: "pip", nickname: "PIP", kind: "party" })]);
++  });
++  it("carries a message to the daemon brought in, and its answer back word for word", async () => {
++    const { path } = await fetch(`${base}/api/text/settings`).then((r) => r.json());
++    const msg = (text: string) => post(`${path}/message`, { from: "+1 555 0100", text }).then((r) => r.json());
++    expect(await msg("what's up?")).toEqual({ route: "daemons" });
++    expect(await msg("talk to pip")).toMatchObject({ note: "PIP is here." });
++    expect(await msg("what did you do today?")).toMatchObject({ route: "here", guest: false,
++      answers: [{ daemon: "pip", nickname: "PIP", kind: "party", answer: "hello from the lake" }] });
++    const system = asked.at(-1).messages[0].content as string;
++    expect(system).toContain("You are PIP");
++    expect(system).toContain(WHERE_LINE.party);
++    expect(asked.at(-1).model).toBe("fake");
++  });
++  it("refuses a message without a sender or words", async () => {
++    const { path } = await fetch(`${base}/api/text/settings`).then((r) => r.json());
++    expect((await post(`${path}/message`, { text: "hi" })).status).toBe(400);
++  });
++});
+-- 
+2.43.0
+
