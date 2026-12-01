@@ -229,3 +229,20 @@ T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summon
 T-671 PEOPLE, rehearsed on a throwaway copy of the live Redmine (demo users only, DRAFT): making a user asks AI agent or Person; a daemon is picked from pictures grouped by type, or found by name; My account takes a picture of your own from a file (a drawn fox stands in for a photo); a user's page shows the picture and Kind; a ticket and the activity page draw each lane as its daemon. daemons-redmine d92a6e7.
 
 ![30Nov2026 - T671 - people on a throwaway copy - 39](30Nov2026%20-%20T671%20-%20people%20on%20a%20throwaway%20copy%20-%2039.png)
+### 30Nov2026 - C510 - ENGINE ROOM on the Cardputer Zero - 43
+
+ENGINE ROOM drawn on the Cardputer Zero's own screen (build a2492c0a, taken by its own --update): the hub's jobs read live, THE HANDS seen 12-01 03:29.
+
+![30Nov2026 - C510 - ENGINE ROOM on the Cardputer Zero - 43](30Nov2026%20-%20C510%20-%20ENGINE%20ROOM%20on%20the%20Cardputer%20Zero%20-%2043.png)
+
+### 30Nov2026 - C511 - THE DASHBOARD on the Cardputer Zero - 44
+
+THE DASHBOARD on the Cardputer Zero's own screen: WAITING read from PRAXIS, five tickets awaiting feedback.
+
+![30Nov2026 - C511 - THE DASHBOARD on the Cardputer Zero - 44](30Nov2026%20-%20C511%20-%20THE%20DASHBOARD%20on%20the%20Cardputer%20Zero%20-%2044.png)
+
+### 30Nov2026 - C513 - ACCOUNT on the Cardputer Zero - 45
+
+ACCOUNT on the Cardputer Zero's own screen, unpaired: it says to pair with the hub first and waits for the guardian's eight-letter code.
+
+![30Nov2026 - C513 - ACCOUNT on the Cardputer Zero - 45](30Nov2026%20-%20C513%20-%20ACCOUNT%20on%20the%20Cardputer%20Zero%20-%2045.png)
