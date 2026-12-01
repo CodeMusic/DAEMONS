@@ -295,3 +295,9 @@ E-29 THE DASHBOARD's daemons speak (eudaimonia 4d5ca52..a723580, companion f6087
 C-672 on two scratch hubs and a scratch vault: a new hub's BACKUP card offers RESTORE; the recovery code typed (a scratch household's, masked here), it restores beside its database, the server starts again to take it, and the card follows with the backup on and every space back (the goal, the journal and the study with its file). DRAFT
 
 ![30Nov2026 - C672 - RESTORE on a new hub, step by step - 46](30Nov2026%20-%20C672%20-%20RESTORE%20on%20a%20new%20hub%2C%20step%20by%20step%20-%2046.png)
+
+### 30Nov2026 - C586 - ASKED OF THE SLATE MARK thinking - 50
+
+C-586 on the site with a scratch companion (made-up save, three MARKs): THE SLATE MARK's purple play button and its ASK box under the title; asked 'Why stone?', the dialog's red dots while it thinks.
+
+![30Nov2026 - C586 - ASKED OF THE SLATE MARK thinking - 50](30Nov2026%20-%20C586%20-%20ASKED%20OF%20THE%20SLATE%20MARK%20thinking%20-%2050.jpg)
