@@ -115,3 +115,15 @@ C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO'
 C-633 STORYBOOK (DRAFT), companion 6996b40c, on a scratch companion: THE STUDIO's new door, the kinds and YOUR STORIES, and pages one and two of a bedtime story. The words came from a stand-in mind (fixed DRAFT text); the pictures were painted for real on roverbyteseer's ComfyUI in the test daemon's EASEL style.
 
 ![30Nov2026 - C633 - STORYBOOK on a scratch companion - 33](30Nov2026%20-%20C633%20-%20STORYBOOK%20on%20a%20scratch%20companion%20-%2033.jpg)
+
+### 30Nov2026 - C485 - ROVERCUB summoned, 38 percent known - 34
+
+C-485 on a scratch companion (synthetic save, DRAFT): PLAY FREELY in F, ROVERCUB's seven-note opening played -- it comes, sings its verse as it knows it (38%), and its words form under the staff in their notes' colours as far as it has learned; the rest are symbol-words whose colour moves among the notes they might be (the game's T-610 rule)
+
+![30Nov2026 - C485 - ROVERCUB summoned, 38 percent known - 34](30Nov2026%20-%20C485%20-%20ROVERCUB%20summoned%2C%2038%20percent%20known%20-%2034.png)
+
+### 30Nov2026 - C485 - ROVERBYTE summoned, its song whole - 35
+
+C-485: ROVERBYTE, held and knowing its verse whole, sings its whole line -- ROVERCUB's verse, the hidden chorus in italics, ROVERSEER's, the chorus, its own -- every word clear; on a phone it then says its own verse in its voice (daemon:3), here on the site only LET IT GO ON ITS WAY. DRAFT
+
+![30Nov2026 - C485 - ROVERBYTE summoned, its song whole - 35](30Nov2026%20-%20C485%20-%20ROVERBYTE%20summoned%2C%20its%20song%20whole%20-%2035.png)
