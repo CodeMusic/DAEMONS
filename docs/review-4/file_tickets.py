@@ -7,6 +7,7 @@ Redmine. Run it on a machine that can (it calls tools/tickets.py new, which need
     python3 docs/review-4/file_tickets.py            # prints what it would file
     python3 docs/review-4/file_tickets.py --write    # files each with tools/tickets.py new
     python3 docs/review-4/file_tickets.py --write --lane game   # file as another lane (default: ops)
+    python3 docs/review-4/file_tickets.py --write --skip 16     # the rest, after the first run stopped at 16
 
 Only JOBS are here. The findings that are still a QUESTION (the user's call) are in QUESTIONS below; per CLAUDE.md they belong in the bible's Open log, not in TODO. T-50 (play it
 through) already exists and is not filed again. The lanes in --to are a suggestion: change any before --write.
@@ -94,41 +95,41 @@ TICKETS = [
      "which to keep is the user's call (finding 41).",
      "tools/check_lexicon.py"),
     # ---- the companion -----------------------------------------------------------------------------------------
-    ("companion", "companion", "One output filter in front of every mind that can answer",
+    ("companion", "hub", "One output filter in front of every mind that can answer",
      "safeLine() runs only where one daemon speaks to another player's; a daemon's own answer from any linked "
      "endpoint reaches the screen and the voice unread. One output pipeline for every provider, with a written "
      "in-character line as the fallback. The review's most urgent companion item (finding 14).",
      "server/src/meetsafe.ts; the talk path; app/platform/mind.ts"),
-    ("companion", "companion", "The phone's saves pruned, and written atomically",
+    ("companion", "app", "The phone's saves pruned, and written atomically",
      "Every SYNC keeps a 128 KB copy in save-backups/ and nothing prunes them; the write goes over the live file. "
      "Prune by the server's rule and write temp-then-rename (finding 15).",
      "app/platform/local.ts"),
-    ("companion", "companion", "CI runs the tests",
+    ("companion", "ops", "CI runs the tests",
      "C-515's Actions build the Pi programs and the site; nothing runs the server's 210 test files or tsc. One job "
      "for vitest and tsc, and the patch flow's pure parts (hash -> patch -> verify) lifted into a tested module "
      "(finding 42).",
      ".github/workflows/"),
-    ("companion", "companion", "The store record and privacy page describe this app",
+    ("companion", "app", "The store record and privacy page describe this app",
      "APPSTORE.md answers no gambling and 4+ while THE CASINO stakes the save's money; it predates the game tab, the "
      "emulator and the microphone and says the app needs the server. PRIVACY says words stay home while a talk can "
      "reach a cloud model. Rewrite both; local-by-default, a cloud badge and children's lock are the user's call "
      "(finding 37).",
      "docs/APPSTORE.md; PRIVACY.md"),
-    ("companion", "companion", "patches.json pinned or signed",
+    ("companion", "app", "patches.json pinned or signed",
      "The patch list is fetched live from main and is the trust root for every patch hash: a bad push is a bad patch "
      "on every device. Pin it to release tags, or sign it (finding 46).",
      "app/game/rom.ts; patches.json"),
-    ("companion", "companion", "DAY-mons respelled at the last two voices",
+    ("companion", "esp32", "DAY-mons respelled at the last two voices",
      "The LLM630's offline voice and the BOX-3's Home Assistant voice speak without sayable(); app/AGENTS.md admits "
      "both. Respell at each boundary, and at any generic speech adapter (finding 38).",
      "firmware/llm630; firmware/box3; app/AGENTS.md"),
-    ("companion", "companion", "The endpoint plan's last pieces: probe, Ollama's context, tiers",
+    ("companion", "hub", "The endpoint plan's last pieces: probe, Ollama's context, tiers",
      "Registry, keys, the at-home ring, the mesh and C-480's choosing are built. Left: probe a linked endpoint "
      "(/v1/models, a test turn) before it is trusted, set Ollama's num_ctx, and the output pipeline (the filter "
      "ticket) (the endpoint spec).",
      "docs/daemons-review-4.md, Bring your own mind"),
     # ---- the playground ----------------------------------------------------------------------------------------
-    ("eudaimonia", "eudaimonia", "The playground patches in the browser, and serves no ROM",
+    ("eudaimonia", "playground", "The playground patches in the browser, and serves no ROM",
      "A tester's browser still receives the built engine, which WHERES_THE_ROMS.md says is not ours to post. The "
      "tester supplies their own ROM and the page applies the BPS, as the one app does on a phone (finding 19).",
      "server/playground.py"),
@@ -162,8 +163,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--write", action="store_true", help="file each ticket with tools/tickets.py new")
     ap.add_argument("--lane", default="ops", help="the lane filing them (default: ops)")
+    ap.add_argument("--skip", type=int, default=0,
+                    help="leave out the first N (already filed: the first run on 2026-12-01 filed 16, T-692 to T-707)")
     a = ap.parse_args()
-    for project, to, title, body, where in TICKETS:
+    for project, to, title, body, where in TICKETS[a.skip:]:
         cmd = [sys.executable, "tools/tickets.py", "new", "--lane", a.lane, "--project", project,
                "--title", title, "--body", body, "--where", where, "--from", FROM, "--to", to]
         print(f"[{project} -> {to}] {title}")
@@ -171,7 +174,7 @@ def main():
             r = subprocess.run(cmd)
             if r.returncode:
                 sys.exit(f"stopped at: {title}")
-    print(f"\n{len(TICKETS)} tickets{' filed' if a.write else ' (dry run; --write to file)'}; "
+    print(f"\n{len(TICKETS) - a.skip} tickets{' filed' if a.write else ' (dry run; --write to file)'}; "
           f"{len(QUESTIONS)} questions for the Open log (not filed):")
     for q in QUESTIONS:
         print(" -", q)
