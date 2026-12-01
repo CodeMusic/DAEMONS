@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""T-657 batch 1: ONE ISLAND's people speak in pictures (bible 9.40) -- DRAFT.
+"""T-657: the islands' people speak in pictures (bible 9.40) -- DRAFT. Batch 1 ONE ISLAND; batch 2 (2026-12-01) the
+GARDEN OF ECHOES and TWO ISLAND.
 
     python3 tools/port_t657.py --engine ENGINE            # report: every line built and measured, nothing written
     python3 tools/port_t657.py --engine ENGINE --write    # rewrite each people's line in its .inc
+    python3 tools/port_t657.py --section garden ...       # one section only (one_island, garden, two_island)
+
+SECTIONS. `speech.json` holds the vocabulary and batch 1's `one_island`; `speech2.json` beside it holds batch 2's
+`garden` and `two_island`, in the same shapes. Every section is read and reported on its own line, so batch 1's
+"already" count stays as it was. A visitor is any line whose `visitor` is set (HOLT; batch 2's shopkeeper, biker and
+game corner info man, kept in words by the user, 2026-12-01).
 
 WHAT IT DOES. `speech.json`'s `one_island` list holds each line's label, its words exactly as in the .inc and its
 draft in glyph ids. For every line with a draft that is not a mainland visitor's (HOLT keeps his words) and not
@@ -13,7 +20,8 @@ draft in glyph ids. For every line with a draft that is not a mainland visitor's
     QUESTION EXCLAIM the font's own ? and !
     _                a space, 6px: the gap between ideas
     /  |             a new line (\\n; \\l past the box's second line) and a new page (\\p)
-    NAME:X {PLAYER}  a name, kept as a word
+    NAME:X {PLAYER}  a name, kept as a word; {STR_VAR_1} and {STR_VAR_2} too (a species, a ROUTINE: batch 2's
+                     cape tutor), measured as ten and twelve W
     …                the font's own ellipsis
 
 A speaker's tag the words had (`CELIO: `, `KIA: `, `MIK: `) stays in front, as the names do. Every line is measured
@@ -28,6 +36,9 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEECH = os.environ.get("T657_SPEECH") or os.path.join(os.path.dirname(HERE), "docs", "drafts", "t657", "speech.json")
+SPEECH2 = os.environ.get("T657_SPEECH2") or os.path.join(os.path.dirname(SPEECH), "speech2.json")
+SECTIONS = [("one_island", "ONE ISLAND", SPEECH), ("garden", "GARDEN", SPEECH2), ("two_island", "TWO ISLAND", SPEECH2)]
+ONLY = sys.argv[sys.argv.index("--section") + 1] if "--section" in sys.argv else None
 WRITE = "--write" in sys.argv
 ENGINE = os.environ.get("T657_ENGINE")
 if "--engine" in sys.argv:
@@ -43,7 +54,13 @@ DRAFT_NOTE = "@ T-657, DRAFT: in pictures (bible 9.40; DAEMONS tools/port_t657.p
 FILES = ["data/maps/OneIsland/text.inc", "data/maps/OneIsland_House1/text.inc", "data/maps/OneIsland_House2/text.inc",
          "data/maps/OneIsland_KindleRoad/text.inc", "data/maps/OneIsland_KindleRoad_EmberSpa/text.inc",
          "data/maps/OneIsland_PokemonCenter_1F/text.inc", "data/maps/OneIsland_TreasureBeach/text.inc",
-         "data/text/trainers.inc"]
+         "data/text/trainers.inc",
+         # batch 2 (2026-12-01): the GARDEN OF ECHOES' words live in its script; TWO ISLAND's people
+         "data/scripts/garden_of_echoes.inc",
+         "data/maps/TwoIsland/text.inc", "data/maps/TwoIsland_PokemonCenter_1F/text.inc",
+         "data/maps/TwoIsland_House/text.inc", "data/maps/TwoIsland_CapeBrink_House/text.inc",
+         "data/maps/TwoIsland_JoyfulGameCorner/text.inc"]
+NAMES = {"PLAYER": 7, "STR_VAR_1": 10, "STR_VAR_2": 12}       # a name the game fills in, measured as so many W
 
 _ESCAPED = {"'\\''": "'", '"\\""': '"', "'\\\\'": "\\"}
 
@@ -90,8 +107,8 @@ def text_width(s):
     for tok in re.findall(r"\{[^}]*\}|.", s):
         if tok.startswith("{"):
             name = tok[1:-1]
-            if name == "PLAYER":
-                w += 7 * LW[CM["W"][0]]
+            if name in NAMES:
+                w += NAMES[name] * LW[CM["W"][0]]
             elif name.startswith("E_"):
                 code = CM[name]
                 assert code[:2] == [0xFC, 0x19], name
@@ -116,7 +133,7 @@ def token(t):
         return " "
     if t in FONT_CHARS:
         return FONT_CHARS[t]
-    if t == "…" or t == "{PLAYER}":
+    if t == "…" or (t.startswith("{") and t[1:-1] in NAMES):
         return t
     if t.startswith("NAME:"):
         return t[5:]
@@ -163,10 +180,10 @@ def as_strings(text, indent):
     return "".join('%s.string "%s"\n' % (indent, p) for p in parts if p)
 
 
-def main():
-    d = json.load(open(SPEECH))
+def survey(entries):
+    """Sort a section's lines: (todo, done, over, kept, visitors, later)."""
     todo, done, over, kept, visitors, later = [], [], [], [], [], []
-    for e in d["one_island"]:
+    for e in entries:
         if e.get("visitor") or not e.get("emoji"):
             visitors.append(e["label"])
             continue
@@ -187,9 +204,26 @@ def main():
             todo.append((e, rel, built, measured))
         else:
             later.append(e["label"])
+    return todo, done, over, kept, visitors, later
+
+
+def main():
     print("port_t657 (T-657) against %s" % ENGINE)
-    print("  ONE ISLAND: %d people's lines to pictures, %d already, %d visitors' kept in words, %d kept by keep_words"
-          % (len(todo), len(done), len(visitors), len(kept)))
+    todo, over, later = [], [], []
+    for key, title, path in SECTIONS:
+        if ONLY and key != ONLY:
+            continue
+        if not os.path.exists(path):
+            print("  %s: no %s" % (title, os.path.basename(path)))
+            continue
+        t, done, o, kept, visitors, l = survey(json.load(open(path))[key])
+        print("  %s: %d people's lines to pictures, %d already, %d visitors' kept in words, %d kept by keep_words"
+              % (title, len(t), len(done), len(visitors), len(kept)))
+        todo += t
+        over += o
+        later += l
+    if ONLY and ONLY not in [k for k, _, _ in SECTIONS]:
+        raise SystemExit("  no section %r" % ONLY)
     widest = max((w for _, _, _, ms in todo for _, w in ms), default=0)
     print("  every line measured: widest %dpx of %d" % (widest, BOX))
     for label, wide in over:

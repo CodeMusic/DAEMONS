@@ -458,6 +458,12 @@
    "draw": "a straight arrow pointing east (also: to, away, onward)",
    "uses": 217,
    "uses_one_island_drafts": 10
+  },
+  {
+   "id": "MUSHROOM",
+   "draw": "a mushroom: a domed cap with two spots, on a short thick stem",
+   "added": "T-657 batch 2, the user 2026-12-01: appended (glyph id 72, the 73rd drawn), for the ROUTINE ARCHIVIST's price",
+   "uses_two_island_drafts": 4
   }
  ],
  "counts": {
