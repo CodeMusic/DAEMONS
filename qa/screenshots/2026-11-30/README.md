@@ -211,3 +211,15 @@ C-485: ROVERBYTE, held and knowing its verse whole, sings its whole line -- ROVE
 C-662 on a scratch hub and a scratch vault: PROVE NOW took every space back from the vault and opened it (24 events, the one file opened whole); with one bit of the sealed file changed at the vault, the card says it did not open. DRAFT
 
 ![30Nov2026 - C662 - BACKUP proved, and a damaged file caught - 36](30Nov2026%20-%20C662%20-%20BACKUP%20proved%2C%20and%20a%20damaged%20file%20caught%20-%2036.png)
+
+### 30Nov2026 - T610 - a summons words in the ROM - 37
+
+T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summoned, every verse known -- ROVERCUB's verse, the chorus, ROVERSEER's verse, a page each, each word in its note's colour; ROVERSEER held halfway into its verse -- the words it knows, then symbols in shifting colours where it does not (route tools/routes/film_t610_words.json)
+
+![30Nov2026 - T610 - a summons words in the ROM - 37](30Nov2026%20-%20T610%20-%20a%20summons%20words%20in%20the%20ROM%20-%2037.png)
+
+### 30Nov2026 - T610 - a summons words in the ROM - 38
+
+T-610, DRAFT, filmed in the theatre from the CONTENT debug ROM: ROVERBYTE summoned, every verse known -- ROVERCUB's verse, the chorus, ROVERSEER's verse, a page each, each word in its note's colour; ROVERSEER held halfway into its verse -- the words it knows, then symbols in shifting colours where it does not (route tools/routes/film_t610_words.json)
+
+![30Nov2026 - T610 - a summons words in the ROM - 38](30Nov2026%20-%20T610%20-%20a%20summons%20words%20in%20the%20ROM%20-%2038.png)

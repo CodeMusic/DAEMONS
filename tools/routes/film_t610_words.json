@@ -1,0 +1,71 @@
+{
+ "rom": "debug",
+ "about": "T-610 A SUMMONED DAEMON'S WORDS APPEAR AS IT SINGS (DRAFT, every word and pixel): its seven-note hook played on the HARP in freestyle, on its key's wheel, and the daemon comes and sings its whole song; its verse words appear in the text box, each as its first syllable's note begins, in its note's colour, symbols in a near note's colour where the song is not yet learned, a page a verse. ROVERSEER (F: 5 6 6 4 3 5 3) and ROVERBYTE (F: 5 6 1 7 1 2 5). The theatre's debug scratch save; nothing is saved. Watch held at day, clear weather. Stop 3: the lead made a ROVERSEER about halfway into its own verse (exp 15000; Lv 16-32), so a held one sings its verse as far as it knows it: the rest symbols.",
+ "stops": [
+  {
+   "stop": "ROVERSEER's hook on F's wheel: it comes and sings, its words appearing",
+   "timeout": 900,
+   "steps": [
+    "load debug",
+    "finish",
+    "poke gDaemonsWatchOverride 8 1",
+    "poke gDaemonsWeatherOverride 8 1",
+    "events \"EVERY DAEMON, INDEX + PORT\"",
+    "keyitem ITEM_HARP",
+    "register ITEM_HARP",
+    "goto Route1 10 29",
+    "wait 60",
+    "finish",
+    "repel 999",
+    "var VAR_PLAY_KEY 5",
+    "press SELECT",
+    "wait 90",
+    "press A",
+    "wait 30",
+    "play 5 6 6 4 3 5 3",
+    "burst \"it comes\" 6 10",
+    "burst \"it sings, its words appearing\" 60 20",
+    "burst \"its words left to read, then it goes\" 12 15",
+    "wait 120",
+    "shot \"gone; the field is the player's again\""
+   ]
+  },
+  {
+   "stop": "ROVERBYTE's hook on F's wheel: three verses, a page each",
+   "timeout": 900,
+   "steps": [
+    "var VAR_PLAY_KEY 5",
+    "press SELECT",
+    "wait 90",
+    "press A",
+    "wait 30",
+    "play 5 6 1 7 1 2 5",
+    "burst \"it comes\" 6 10",
+    "burst \"it sings, its words appearing\" 90 20",
+    "burst \"its words left to read, then it goes\" 12 15",
+    "wait 120",
+    "shot \"gone\""
+   ]
+  },
+  {
+   "stop": "ROVERSEER held halfway into its verse: the words it knows, then symbols",
+   "timeout": 900,
+   "steps": [
+    "mon 0 species 2",
+    "mon 0 exp 15000",
+    "wait 30",
+    "var VAR_PLAY_KEY 5",
+    "press SELECT",
+    "wait 90",
+    "press A",
+    "wait 30",
+    "play 5 6 6 4 3 5 3",
+    "burst \"it comes\" 6 10",
+    "burst \"it sings, the words it does not know as symbols\" 70 15",
+    "burst \"its words left to read, then it goes\" 12 15",
+    "wait 120",
+    "shot \"gone\""
+   ]
+  }
+ ]
+}
