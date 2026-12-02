@@ -240,7 +240,7 @@ after the review. Read from the documents and the ticket mirror only; nothing wa
 | What to do, in order | Stands at |
 |---|---|
 | 1. Write 1.0 into the bible (8.8) | **Not written.** The bible has no 8.8 and no ruling on the Fourth Review's 46 findings. A decision for the author, never ticketed |
-| 2. Play it through, once, each edition | **Not run.** T-50 (read `playtest.json` and act on it) is Ready and assigned to no lane. The AI harness's brief has been kept current to v11.412.6 (T-319) and, from today, knows DURABLE and the cave's second gate |
+| 2. Play it through, once, each edition | **Run once, CONTENT, 2026-12-02** (T-50, 501 turns, Blanche Town and Route 1; `docs/playtest-t50-2026-12-02.md`): five CONFUSED, none about a line; the harness, not the writing, is what the run found wanting. CONTEXT, and anything past the first town, still unplayed |
 | 3. The secrets sweep | **Done** (T-555, v11.365.1). `check_secrets.py` runs on every push; `check_todo.py` is clean on main today |
 | 4. Three small mechanics | **Done**: DURABLE holds from full (T-556); the dream's pointer to the seventh chamber (T-557); the sixty-daemon gate dropped outright, since it had been dead code since T-27 |
 | 5. Rule on the moral | **Not ruled.** No Settled or Reversed row names the mended book, the leaders' pointing or INSIGHT's place; the five places stand as the review found them |
