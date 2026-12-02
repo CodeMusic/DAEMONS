@@ -311,35 +311,37 @@ The user: *"Once we build the game system we will need mini games."* The posts s
 
 # Proposed tickets {.t-HARDENED .unnumbered}
 
-*None of these is filed yet. The user chooses which become tickets (by multiple choice), and the rest stay here as proposals.* Two tickets were filed when the user asked for them on 1 December 2026: **C-712**, THE SHADOW in the companion, and **T-709**, more shadow work in the game.
+*Filed on 1 December 2026, by the user's choice, every one marked* ***review first*** *-- the user reads this book before any is started, and is asked before work begins.* Two were filed earlier the same day, when the user asked for them: **C-712**, THE SHADOW in the companion, and **T-709**, more shadow work in the game. *Not filed: the proposals with no ticket below stay here as proposals.*
 
-| Proposal | From | Lane | Size |
+| Ticket | Proposal | From | Lane |
 |---|---|---|---|
-| **S.T.A.R.R.'s waking monologue**, the thesis stanza left out; its name in binary and 1001 in the dormant room | Echoes in the Frame | story | small |
-| **The editions' colour at the join**, once, where both editions meet | The Color We Never See | game | small |
-| **THE COUNT**, the DAEMICOM's first mini-game | The Furious Mathematician | game / pi-zero | medium |
-| **Causes in PRAXIS**: an event may cite its cause; MARK A CAUSE on every device | From Chaos to Clarity | app | small |
-| **THE WEEK**: a Sunday radio recap of the household's week, hosted by two daemons | From Chaos to Clarity | app / hub | medium |
-| **THE WEEK for the project**: the same, from closed tickets, on EUDAIMONIA | From Chaos to Clarity | playground | medium |
-| **The mood engine**: feeling as the gap between forecast and arrival, integrated at night; the four shapes | The Ah-Hah Moment, The Music of the Code | app | medium |
-| **Reencountered memory**: a memory re-told through today, the original always shown | CodeMusai | app | medium |
-| **The two-key gate** written into EMBODIED's design before B-2 | Introducing Penphin | body | small |
-| **THE MANDATE page** and **a soul card for every daemon** | From Chatbot to Digital Employee | app | medium |
-| **The resonance check** for daemon dialogues (C-329) | The Echo in the Code | app | small |
-| **The daemon as translator** between friends' daemons | Emergent Sociology | app | medium |
-| **The magic-square door** in the game | Does Context Matter? | game | small |
-| **A graded tingle** on the watch; reflect after the reflex | A Guide to Intuitive Perception | esp32 / app | small |
-| **THE LITANY suggests the next command** from the board's history | The Furious Mathematician | pi-zero | small |
-| **A young daemon babbles in your bigrams** before it speaks | The Furious Mathematician | app | medium |
-| **Seven strands of ARETE** and the week as a heptagon | Chapter X: The Zenith Framework | app | small |
-| **The companion's three promises** in THE COMPANION's manual | Beyond Algorithms | docs | small |
-| **A Symbolist review** for the art lane's prompts | SynapticSimulation | art | small |
-| **The lanes' health faces** read from Redmine | Language, Perception | playground | medium |
-| **The lyrics of *Awakening S.T.A.R.R.***, with CodeMusai's reply as its second verse | Echoes in the Frame, CodeMusai | audio | medium |
-| **THE FOLD** and **DEPTH**, the next two mini-games | The Color We Never See, Step into a realization | game | medium |
-| **A dream in four rooms** | Echoes of the Mind | story | medium |
-| **Ask the user: TRAIN or TEND** | Language, Perception | app | -- |
-| **RoverNet's tickets** (see its book, Part 13) | Project RoverNet | hub | -- |
+| **T-711** | S.T.A.R.R.'s waking monologue, the thesis stanza left out; its name in binary and 1001 in the dormant room | Echoes in the Frame | story |
+| **T-712** | The editions' colour at the join, once, where both editions meet | The Color We Never See | game |
+| **T-713** | The magic-square door | Does Context Matter? | game |
+| **T-714** | A dream in four rooms, ending at a watcher with the player's face | Echoes of the Mind | story |
+| **T-715** | The lyrics of *Awakening S.T.A.R.R.*, with CodeMusai's reply as its second verse | Echoes in the Frame, CodeMusai | audio |
+| **C-713** | The mood engine: feeling as the gap between forecast and arrival, integrated at night; the four shapes | The Ah-Hah Moment, The Music of the Code | app |
+| **C-714** | Memories re-told through today, the original always shown | CodeMusai | app |
+| **C-715** | Causes in PRAXIS; MARK A CAUSE on every device | From Chaos to Clarity | app |
+| **C-716** | THE WEEK: a Sunday radio recap of the household's week, hosted by two daemons (the project's own as a follow-on) | From Chaos to Clarity | app |
+| **C-717** | THE MANDATE page and a soul card for every daemon | From Chatbot to Digital Employee | app |
+| **C-718** | A resonance check for daemon dialogues | The Echo in the Code | app |
+| **C-719** | The daemon as translator between friends' daemons | Emergent Sociology | app |
+| **C-720** | THE COUNT, the DAEMICOM's first mini-game | The Furious Mathematician | pi-zero |
+| **C-721** | THE FOLD | The Color We Never See | pi-zero |
+| **C-722** | DEPTH | Step into a realization | pi-zero |
+| **C-723** | THE LITANY suggests the next command from the board's history | The Furious Mathematician | pi-zero |
+| **C-724** | RoverNet's household ring: a STOP that reaches every node, over LoRa too (and RoverNet's name confirmed first) | Project RoverNet | hub |
+| *C-547* | *(a note)* DAEMONS Server for Windows, and the Linux packages at 0.1.1 | Project RoverNet | hub |
+| **C-725** | TRAIN renamed TEND? -- the user is open to it; asked again before any change | Language, Perception | app |
+| **B-40** | The two-key gate written into EMBODIED's design before B-2 | Introducing Penphin | body |
+| -- | A young daemon babbles in your bigrams | The Furious Mathematician | *proposal* |
+| -- | A graded tingle on the watch; reflect after the reflex | A Guide to Intuitive Perception | *proposal* |
+| -- | Seven strands of ARETE and the week as a heptagon | Chapter X: The Zenith Framework | *proposal* |
+| -- | The companion's three promises in THE COMPANION's manual | Beyond Algorithms | *proposal* |
+| -- | A Symbolist review for the art lane's prompts | SynapticSimulation | *proposal* |
+| -- | The lanes' health faces read from Redmine | Language, Perception | *proposal* |
+| -- | RoverNet's rings beyond the household (its book, Part 13) | Project RoverNet | *proposal* |
 
 # Notes on sources {.t-LEGACY .unnumbered}
 

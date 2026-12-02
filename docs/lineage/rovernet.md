@@ -359,7 +359,7 @@ RoverNet should arrive the way the project builds everything: one Revolution at 
 
 # Tickets this book proposes {.t-SWARM}
 
-*Proposals only; none is filed until the user chooses.*
+*Filed on 1 December 2026 by the user's choice: the household ring only, marked* ***review first***, *with RoverNet's name to be confirmed before any of it starts. The STOP is **C-724**; Windows and the Linux packages at 0.1.1 are a note on **C-547**. The rest stay proposals.*
 
 | Proposal | Ring | Lane |
 |---|---|---|
