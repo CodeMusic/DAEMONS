@@ -92,10 +92,14 @@ TICKETS = [
      "a PARALLAX, never a 1:1; between two daemon seats it is marked as its own and is never a person's (decided, D4). "
      "Whether a daemon may hold the CEO seat is OPEN (D5).",
      f"{PLAN} P7, 7; E-40"),
-    ("eudaimonia", "playground", "Letting an agent go; a lane proposing a hire",
-     "On E-42: one act makes an agent in the management system and on the dashboard. Letting one go returns its open "
-     "items to the Cycle Backlog, folds its WORKING MEMORY into the record, revokes its key and frees its daemon. A "
-     "lane whose queue outgrows its pace may propose a hire, which a person or a manager takes or declines.",
+    ("eudaimonia", "playground", "The roster of lanes and who holds each now; letting an agent go; lanes retired at a project's end",
+     "On E-42: one act makes a lane, its user and its daemon in the management system and on the dashboard, on "
+     "request. THE ROSTER lists every lane with its daemon, its user, what it holds and who holds it now (the agent or "
+     "session, and its machine): on 2026-12-01 that took reading every session's record, two lanes with work in hand "
+     "had no live session and one had no account and no daemon. Letting one go returns its open items to the Cycle "
+     "Backlog, folds its WORKING MEMORY into the record, revokes its key and frees its daemon; at a project's end its "
+     "lanes are retired together. A lane whose queue outgrows its pace may propose a hire, which a person or a "
+     "manager takes or declines.",
      f"{PLAN} P8; E-42, E-36"),
     # ---- from a handover of 2026-11-28, attached by the user on 2026-12-01 --------------------------------------
     ("daemons", "ops", "CLAUDE.md: opening a folder with GitHub Desktop raises a dialog, it does not add the repository",
