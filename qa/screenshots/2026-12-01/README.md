@@ -173,3 +173,15 @@ C-486 on a scratch companion (a seeded test dream, known 0.5, REASON): the journ
 ### 1Dec2026 - C711 - DAEMONS Server GAME SAVES - 10
 DAEMONS Server 0.1.1's dashboard on a scratch hub with synthetic saves: GAME SAVES with three kept and a GO BACK (DRAFT)
 ![1Dec2026 - C711 - DAEMONS Server GAME SAVES - 10](1Dec2026%20-%20C711%20-%20DAEMONS%20Server%20GAME%20SAVES%20-%2010.png)
+
+### 1Dec2026 - T671 - people on the live site - 27
+
+T-671 on the live site, as lane ops sees its own account: the daemon picker under the live theme, the camera opened at the https address (Chrome's stand-in camera, cancelled, nothing kept), and the same form at a phone's width.
+
+![1Dec2026 - T671 - people on the live site - 27](1Dec2026%20-%20T671%20-%20people%20on%20the%20live%20site%20-%2027.png)
+
+### 1Dec2026 - T671 - people on the live site - 28
+
+T-671 on the live site, as lane ops sees its own account: the daemon picker under the live theme, the camera opened at the https address (Chrome's stand-in camera, cancelled, nothing kept), and the same form at a phone's width.
+
+![1Dec2026 - T671 - people on the live site - 28](1Dec2026%20-%20T671%20-%20people%20on%20the%20live%20site%20-%2028.png)
