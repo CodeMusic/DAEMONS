@@ -1,0 +1,808 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "batch": 3,
+ "three_island": [
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_IslandBelongsToUs",
+   "speaker": "biker (BIKER 6, of the RIDER FEDERATION)",
+   "words": "Hyahoo!\\pFrom this day on, this island\\nbelongs to us!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "PROPOSED VISITOR: one of the GAMUT RIDER FEDERATION (the COURIER), mainlanders who rode over to take the island ('From this day on, this island belongs to us!'). RECOMMENDED words, like HOLT and the ROCKETs: the invasion then reads as two tongues meeting -- the bikers talk, the islanders answer in pictures -- and BIKER 2's 'Aren't you from GAMUT? You should be on our side!' lands, because the player speaks as they do. No emoji is drafted."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_GoBackToKanto",
+   "speaker": "islander (the first of the two who stand up to the bikers)",
+   "words": "We don't need you people bringing\\nyour noise and trouble here!\\pWe're asking you to go back to\\nGAMUT!$",
+   "emoji": "YOU PEOPLE _ MOUTH MOUTH BREAK / ARROW_DOWN NO EXCLAIM | YOU _ SEA ARROW_RIGHT / MANY HOME EXCLAIM",
+   "notes": "Noise and trouble as mouths and breaking; here, no. GAMUT as MANY HOME over the sea (the ONE ISLAND convention): go back across it. The bikers answer in words.",
+   "widest_px": 75
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_BossIsOnHisWay",
+   "speaker": "biker (BIKER 1)",
+   "words": "Hey, go cry somewhere else.\\nOur boss is on his way.\\pWhen he gets here, we'll give you\\na k-rad motorbike show you won't\\lsoon forget!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_GetOffIslandNow",
+   "speaker": "islander (the second who stands up)",
+   "words": "W-what!? Not on your life!\\nGet off the island now!$",
+   "emoji": "QUESTION EXCLAIM _ NO NO EXCLAIM / YOU _ ISLAND ARROW_RIGHT _ TIME_NOW EXCLAIM",
+   "widest_px": 70
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_WhosGonnaMakeMe",
+   "speaker": "biker (BIKER 3)",
+   "words": "Who's gonna make me?$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_AreYouBossGoBackToKanto",
+   "speaker": "islander (the first, to PAXTON)",
+   "words": "Are you the boss?\\nGo back to GAMUT right now!$",
+   "emoji": "YOU _ PERSON BIG QUESTION / YOU _ SEA ARROW_RIGHT MANY HOME / TIME_NOW EXCLAIM",
+   "notes": "The boss as PERSON BIG. Go back as in GoBackToKanto, word for word, so the two lines point the same way.",
+   "widest_px": 71
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_JustGotHerePal",
+   "speaker": "PAXTON (the bikers' boss)",
+   "words": "Hah?\\pI just got here, pal.\\pWhat's with the hostile attitude?\\nIt's mighty cold of you!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_FollowersRaisingHavoc",
+   "speaker": "islander (the first)",
+   "words": "Your gang of followers have been\\nraising havoc on their bikes.\\pDo you have any idea how much\\ntrouble they've caused us on the\\lisland?$",
+   "emoji": "YOU PEOPLE _ MACHINE MACHINE / MOUTH MOUTH BREAK | ISLAND PEOPLE _ FROWN FROWN / YOU MIND QUESTION",
+   "notes": "The bikes as MACHINE (TWO ISLAND drew the biker's motorbike so). Do you have any idea: YOU MIND QUESTION.",
+   "widest_px": 60
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_OughtToBeThankingUs",
+   "speaker": "PAXTON",
+   "words": "No, man, I don't get it at all.\\pLook at this place.\\nWhat do you do for entertainment?\\pYou ought to be thanking us for\\nlivening up this sleepy village.\\pBut hey, if you insist, you can try\\nmaking us leave.$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs. 'This sleepy village' answered later by the woman's ISLAND _ SLEEP SLEEP, in pictures."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_YouCowardsToughInPack",
+   "speaker": "islander (the first)",
+   "words": "Grr… You cowards…\\nSo tough in a pack…$",
+   "emoji": "FROWN … YOU … / PEOPLE MANY _ STRONG / PERSON _ STRONG NO …",
+   "notes": "Tough in a pack, drawn as the comparison itself: many, strong; one, not.",
+   "widest_px": 46
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_WannaMakeSomethingOfYourStaring",
+   "speaker": "biker (BIKER 1, before a YES/NO)",
+   "words": "You, what are you staring at?\\nDon't you know it's not polite?\\pYou wanna make something of it\\nor what?$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs. It also asks the YES/NO that starts the fights, so words suit it twice."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_ThatsSmart",
+   "speaker": "biker (BIKER 1, if the player says NO)",
+   "words": "That's smart.\\nKeep your nose out of this.$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker1Intro",
+   "speaker": "biker (BIKER 1, trainer)",
+   "words": "Heh, I like your guts.\\nYou'll be losing money to me, but…$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker1Defeat",
+   "speaker": "biker (BIKER 1)",
+   "words": "Wha…\\nWhat is this kid?!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker1PostBattle",
+   "speaker": "biker (BIKER 1)",
+   "words": "Aww, man…\\nDon't you dare laugh!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker2Intro",
+   "speaker": "biker (BIKER 2, trainer)",
+   "words": "Aren't you from GAMUT?\\nYou should be on our side!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs. 'Aren't you from GAMUT?' is the line that needs him in words."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker2Defeat",
+   "speaker": "biker (BIKER 2)",
+   "words": "Stop fooling around!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker2PostBattle",
+   "speaker": "biker (BIKER 2)",
+   "words": "What's the matter with you,\\ngetting all hot like that?\\pTotally uncool, man!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker3Intro",
+   "speaker": "biker (BIKER 3, trainer)",
+   "words": "We invited the boss out here,\\nbut you had to mess it up!\\pYou embarrassed us, man!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker3Defeat",
+   "speaker": "biker (BIKER 3)",
+   "words": "… … …   … … …$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs. Already wordless (ellipses only)."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_Biker3PostBattle",
+   "speaker": "biker (BIKER 3)",
+   "words": "Boss, I'm telling you, you've gotta\\ndo something about this kid!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_PaxtonIntro",
+   "speaker": "PAXTON (trainer)",
+   "words": "I've been watching you, and I'd say\\nyou've done enough.\\pWhat are you, their friend or\\nsomething?\\pThen I guess you'll be battling me\\nin their place.$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_PaxtonDefeat",
+   "speaker": "PAXTON",
+   "words": "All right, enough!\\nWe'll leave like you wanted!\\pWe'll be happy to see the last of\\nthis boring island!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_PaxtonPostBattle",
+   "speaker": "PAXTON",
+   "words": "Humph! Yeah, go right on hanging\\naround with these hayseeds!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See IslandBelongsToUs. 'These hayseeds' -- the mainlander's last word on the islanders, in his own tongue."
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_ThankYouOhYourMonGotHurt",
+   "speaker": "islander (the first, after the bikers leave)",
+   "words": "Thank you! Those goons were\\nnothing but bad trouble.\\pOh, look, your DAEMON got hurt on\\nmy account.$",
+   "emoji": "HEART HAND EXCLAIM / PEOPLE MACHINE _ BREAK BREAK | EXCLAIM _ YOU DAEMON BREAK / ME … FROWN HAND",
+   "notes": "Thank you is HEART HAND, sorry FROWN HAND (the ONE ISLAND conventions). The bikers as PEOPLE MACHINE. The SNAPSHOT receipt that follows stays words.",
+   "widest_px": 59
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_OhYourBagIsFull",
+   "speaker": "islander (the first)",
+   "words": "Oh? Your POOL is full.$",
+   "emoji": "QUESTION _ YOU GIFT MANY BIG",
+   "keep_words": "DECIDED words (the user, 2026-12-01). A MECHANIC: the POOL is full, so the SNAPSHOT is held back (the flag is not set; he gives it when the player comes back with room). RECOMMENDED words, as the user decided for TWO ISLAND's full-bag line (2026-12-01); the emoji is the alternative.",
+   "widest_px": 61
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_YouveGotImpressiveMons",
+   "speaker": "islander (the first)",
+   "words": "You've got seriously impressive\\nDAEMON with you.$",
+   "emoji": "YOU DAEMON _ STRONG STRONG / GOOD GOOD EXCLAIM",
+   "widest_px": 57
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_LostelleWentOffTowardsBondBridge",
+   "speaker": "islander (the second, after the bikers leave)",
+   "words": "It'd be fantastic if someone as\\nstrong as you lived here.\\pI hope you'll at least stay here\\na while.\\p…I beg your pardon?\\nYou're looking for LOSTELLE?\\pLOSTELLE went off towards\\nLONGCROSS a while ago.$",
+   "emoji": "YOU STRONG _ ISLAND HOME / STAR STAR | YOU _ ARROW_DOWN WAIT / SMILE QUESTION | … QUESTION / YOU SEARCH _ NAME:LOSTELLE QUESTION | NAME:LOSTELLE _ TIME_PAST / WALK ARROW_LEFT _ SEA LINK",
+   "notes": "THE STORY'S POINTER: where LOSTELLE went. LONGCROSS (BOND BRIDGE) drawn as SEA LINK -- a joining over the sea -- and ARROW_LEFT is the real way: LONGCROSS joins the town on its west edge, and its sign reads LONGCROSS in words. ALTERNATIVE for the user: keep the place as a word (WALK ARROW_LEFT _ NAME:LONGCROSS), 86px. Live here as ISLAND HOME; stay a while as here, wait. DECIDED (the user, 2026-12-01): LONGCROSS drawn, SEA LINK with the westward arrow, as drafted.",
+   "widest_px": 87
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_WouldntWantToSeeBikersHereAgain",
+   "speaker": "woman",
+   "words": "THREE ISLAND is actually the most\\npopulous of the islands here.\\pStill, it could be less sleepy.\\pBut I wouldn't want to see goons\\nlike those COURIER here again.$",
+   "emoji": "ISLAND ISLAND ISLAND _ PEOPLE MANY / STAR | ISLAND _ SLEEP SLEEP … | PEOPLE MACHINE _ AGAIN / NO NO EXCLAIM",
+   "notes": "THREE ISLAND as three ISLAND (TWO ISLAND's convention); most populous as many people, first. 'It could be less sleepy' as the island asleep and a trailing silence. The bikers, again: no.",
+   "widest_px": 67
+  },
+  {
+   "map": "ThreeIsland",
+   "label": "ThreeIsland_Text_WhenDodouEvolvesGoingToPlayGame",
+   "speaker": "little boy (his DUALCORE beside him)",
+   "words": "I'm going to train my DUALCORE in\\nthe DENSE WOOD.\\pWhen it evolves, I'm going to play\\na game on TWO ISLAND.$",
+   "emoji": "ME NAME:DUALCORE _ TREE TREE TREE / STRONG STRONG | NAME:DUALCORE ARROW_RIGHT BIG _ TIME_FUTURE / ISLAND ISLAND _ GAME SMILE",
+   "notes": "DUALCORE kept as a name: the species stands beside him and its cry is printed 'DUALCORE: Gigiih!' (a cry, not speech, so it stays). DENSE WOOD as TREE TREE TREE; evolving as ARROW_RIGHT BIG (the ROUTINE ARCHIVIST draws growing up so); TWO ISLAND's game corner as two ISLAND, GAME.",
+   "widest_px": 105
+  },
+  {
+   "map": "ThreeIsland_Port",
+   "label": "ThreeIsland_Port_Text_WereKantoRiderFederation",
+   "speaker": "biker (the port)",
+   "words": "We're the GAMUT RIDER FEDERATION!\\nVroom! Vavavavooom! Vroom!\\pMy bike's wimpy, so I have to\\nmake exhaust noises myself!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See ThreeIsland_Text_IslandBelongsToUs; he names the federation GAMUT's."
+  },
+  {
+   "map": "ThreeIsland_Port",
+   "label": "ThreeIsland_Port_Text_ForkOverMoney",
+   "speaker": "biker (the port, to the woman)",
+   "words": "Hey, hey, lady!\\nFork over some spending money!$",
+   "emoji": null,
+   "visitor": "kept in words (the user, 2026-12-01)",
+   "notes": "See ThreeIsland_Text_IslandBelongsToUs."
+  },
+  {
+   "map": "ThreeIsland_Port",
+   "label": "ThreeIsland_Port_Text_IllCallThePolice",
+   "speaker": "woman (the port; she takes the player for one of them)",
+   "words": "Aiyeeh!\\pWh-who are you?!\\nI… I'll call the police!$",
+   "emoji": "EXCLAIM EXCLAIM EXCLAIM | YOU _ QUESTION EXCLAIM / ME … ME MOUTH / PEOPLE STRONG _ ARROW_DOWN EXCLAIM",
+   "notes": "The police as PEOPLE STRONG, called here. Her mistake (the player is a mainlander too) stays: she sees YOU and panics.",
+   "widest_px": 49
+  },
+  {
+   "map": "ThreeIsland_Port",
+   "label": "ThreeIsland_Port_Text_ThankGoodnessBikersGone",
+   "speaker": "woman (the port)",
+   "words": "Those COURIER… Are they gone?\\pOh, thank goodness! They certainly\\nhad me terrified!$",
+   "emoji": "PEOPLE MACHINE … / ARROW_RIGHT QUESTION | YES QUESTION _ SMILE HEART / TIME_PAST _ ME TEAR TEAR",
+   "widest_px": 57
+  },
+  {
+   "map": "ThreeIsland_Port",
+   "label": "ThreeIsland_Port_Text_EverythingTurnedOutForBest",
+   "speaker": "woman (the port, after LOSTELLE is home)",
+   "words": "Those COURIER ran off, and\\nLOSTELLE was found safe.\\pEverything turned out for the best!$",
+   "emoji": "PEOPLE MACHINE _ ARROW_RIGHT / NAME:LOSTELLE _ HOME GOOD | SUN SMILE _ GOOD GOOD EXCLAIM",
+   "notes": "What changed, both halves: the bikers gone, LOSTELLE home and well.",
+   "widest_px": 79
+  },
+  {
+   "map": "ThreeIsland_House1",
+   "label": "ThreeIsland_House1_Text_YoureAlwaysSoCool",
+   "speaker": "LOSTELLE (at home)",
+   "words": "LOSTELLE: Hi, {PLAYER}!\\nYou're always so cool!\\pI'll make lunch for you, too, one\\nday, {PLAYER}.$",
+   "emoji": "HAND _ {PLAYER} EXCLAIM / YOU STAR STAR EXCLAIM | TIME_FUTURE _ ME FOOD / ARROW_RIGHT {PLAYER} SMILE",
+   "notes": "The 'LOSTELLE:' tag stays in front; {PLAYER} kept twice. Cool as YOU STAR (her TWO ISLAND line draws it so); lunch as FOOD, as her daddy's lines do. The display case beside her is narration and stays words.",
+   "widest_px": 123
+  },
+  {
+   "map": "ThreeIsland_House2",
+   "label": "ThreeIsland_House2_Text_CantMakeThisSpoonBend",
+   "speaker": "rocker (the spoon-bender, T-503)",
+   "words": "Urrrrrrrrgggghhhh…\\nKwaaaaah!\\p…It's useless! This spoon will\\nnot bend for me.\\pMaybe it was never the spoon.\\nMaybe it was who was watching.$",
+   "emoji": "MOUTH MOUTH MOUTH … / EXCLAIM EXCLAIM | … NO EXCLAIM / ME MIND _ SPOON BREAK NO | SPOON NO QUESTION … / EYE PERSON QUESTION",
+   "notes": "T-503's rewrite (reads and steering, not force): 'Maybe it was never the spoon. Maybe it was who was watching.' Without a spoon, the draft makes it the HAND: my mind can't bend it with a hand; never the hand? the one with the eye? With the proposed SPOON (emoji_with_spoon) it says the spoon, which ties him to MATTE's spoon in BRAZEN and THE SUBTLE LAYER's 'Do not try to bend the spoon', both in words. BREAK stands for bend (the vocabulary's break, hurt). Urrrgh... Kwaaaah as three mouths and two shouts. RECOMMENDED: add SPOON. SPOON (the user, 2026-12-01): added, glyph id 73; the line uses it (its emoji_with_spoon draft, now its emoji; the hand version kept as emoji_before_spoon).",
+   "widest_px": 66,
+   "emoji_before_spoon": "MOUTH MOUTH MOUTH … / EXCLAIM EXCLAIM | … NO EXCLAIM / ME MIND _ HAND BREAK NO | HAND NO QUESTION … / EYE PERSON QUESTION"
+  },
+  {
+   "map": "ThreeIsland_House2",
+   "label": "ThreeIsland_House2_Text_IAdmireSabrina",
+   "speaker": "man (a Fame Checker beat: MATTE)",
+   "words": "Everybody over in BRAZEN says\\nMATTE works for the company.\\pEverybody over in BRAZEN works\\nfor the company.$",
+   "emoji": "SEA ARROW_RIGHT MANY HOME / PEOPLE MOUTH _ NAME:MATTE / HAND _ HOME BIG | SEA ARROW_RIGHT MANY HOME / PEOPLE PEOPLE _ HAND / HOME BIG _ YES YES",
+   "notes": "BRAZEN as the mainland's MANY HOME over the sea; the company as HOME BIG (one big building); works as HAND. MATTE kept as a name; the Fame Checker's own entry stays words. The dry joke survives as the same picture twice: they say MATTE works for it; everybody there works for it.",
+   "widest_px": 64
+  },
+  {
+   "map": "ThreeIsland_House3",
+   "label": "ThreeIsland_House3_Text_WantedToLiveSomewhereQuiet",
+   "speaker": "beauty (T-310's CASE 1)",
+   "words": "I built bridges, once. Every bolt\\nI signed for, I saw the bridge fall.\\pI bought this house because nothing\\nhere is high enough to fall.\\pI still check the door three times.\\nIf it were open, anything at all\\lcould come in.$",
+   "emoji": "TIME_PAST _ ME HAND _ SEA LINK / ME HAND BOOK _ MANY MANY / ME MIND EYE _ SEA LINK BREAK | ME HOME ARROW_DOWN / ARROW_UP BIG NO _ BREAK NO | TIME_NOW _ ME HAND KEY / ME HAND KEY / ME HAND KEY | HOME _ KEY NO QUESTION / MANY MANY MANY _ WALK ARROW_DOWN …",
+   "notes": "SEE FIRST. The Guide's CASE 1 as an islander; the process shown, never named (rule 3). A bridge as SEA LINK (the same picture as the islander's LONGCROSS). Every bolt signed (HAND BOOK, writing, many) and every one SEEN falling in the mind's eye (MIND EYE: imagined, not watched). Here, nothing high, nothing falls. Then the door three times, drawn as the same line three times -- the player counts it, as the writer's page on TWO ISLAND repeats. Last: if it were not locked, anything at all walks in.",
+   "widest_px": 88
+  },
+  {
+   "map": "ThreeIsland_House4",
+   "label": "ThreeIsland_House4_Text_GhostsInBerryForest",
+   "speaker": "balding man (a father)",
+   "words": "You must never, ever go out to\\nthe DENSE WOOD alone.\\pWhy?\\nThere are ghosts there.$",
+   "emoji": "YOU PERSON _ TREE TREE TREE / NO NO EXCLAIM | QUESTION … / TREE TREE TREE _ PEOPLE EYE NO",
+   "notes": "Alone, the wood, never. Ghosts as PEOPLE EYE NO -- people you cannot see -- with no new glyph. His son beside him says it is a lie; the scary daemon in the wood says it is half true.",
+   "widest_px": 85
+  },
+  {
+   "map": "ThreeIsland_House4",
+   "label": "ThreeIsland_House4_Text_PapaKeepsLyingToMe",
+   "speaker": "little boy (his son)",
+   "words": "Papa keeps lying to me, and won't\\nlet me go out and play!$",
+   "emoji": "FAMILY MOUTH _ NO NO NO / ME GAME ARROW_RIGHT _ NO FROWN",
+   "notes": "'Lying' has no glyph: Papa's mouth says no, no, no; I can't go and play. The accusation is softer in pictures; the father's ghosts line beside it does the rest.",
+   "widest_px": 67
+  },
+  {
+   "map": "ThreeIsland_House5",
+   "label": "ThreeIsland_House5_Text_ImNotLostelle",
+   "speaker": "little girl (LOSTELLE's friend)",
+   "words": "Me?\\nI'm not LOSTELLE.\\pShe's probably gone to the\\nDENSE WOOD, I think.\\pShe picks BERRIES there for making\\nlunch.$",
+   "emoji": "ME QUESTION / NAME:LOSTELLE _ NO | NAME:LOSTELLE _ TREE TREE TREE / ARROW_RIGHT QUESTION | TREE FOOD _ HAND HAND / FOOD ARROW_RIGHT FAMILY",
+   "notes": "THE STORY'S SECOND POINTER: LOSTELLE has gone to the DENSE WOOD (TREE TREE TREE), picking berries to make lunch for her daddy. BERRIES as TREE FOOD (a convention, no new glyph); the wood's signs name BERRIES in words.",
+   "widest_px": 93
+  },
+  {
+   "map": "ThreeIsland_House5",
+   "label": "ThreeIsland_House5_Text_IllGoPlayWithLostelle",
+   "speaker": "little girl (after the rescue)",
+   "words": "I think I'll go play with LOSTELLE\\ntoday.$",
+   "emoji": "TIME_NOW _ ME NAME:LOSTELLE / GAME TOGETHER SMILE",
+   "widest_px": 79
+  },
+  {
+   "map": "ThreeIsland_Mart",
+   "label": "ThreeIsland_Mart_Text_TrueThatCeldadonDeptStoreBigger",
+   "speaker": "picnicker",
+   "words": "Is it true?\\pVERDIGRIS DEPT. STORE is several\\ntimes bigger than this shop?$",
+   "emoji": "QUESTION QUESTION | SEA ARROW_RIGHT MANY HOME / HOME GIFT _ BIG BIG BIG / ARROW_DOWN HOME GIFT QUESTION",
+   "notes": "VERDIGRIS DEPT. STORE as a shop (HOME GIFT, TWO ISLAND's) over the sea, three times BIG; this one, here?",
+   "widest_px": 69
+  },
+  {
+   "map": "ThreeIsland_Mart",
+   "label": "ThreeIsland_Mart_Text_PeopleHealWithBerriesFromForest",
+   "speaker": "bug catcher",
+   "words": "I sometimes buy medicine here.\\pBut a lot of people heal DAEMON\\nwith BERRIES from DENSE WOOD.\\pAfter all, BERRIES are free and\\nthey never run out.$",
+   "emoji": "ME _ HOME GIFT ARROW_DOWN / DAEMON HEART YES | PEOPLE MANY _ TREE TREE TREE / TREE FOOD _ DAEMON HEART | TREE FOOD _ HAND YES / AGAIN AGAIN AGAIN",
+   "notes": "Healing as DAEMON HEART. Free and never running out: take it (HAND YES), and again, again, again.",
+   "widest_px": 70
+  },
+  {
+   "map": "ThreeIsland_Mart",
+   "label": "ThreeIsland_Mart_Text_BikersWereAboutToTrashMart",
+   "speaker": "youngster",
+   "words": "Those COURIER were about to trash\\nthis REPO.\\pAm I glad they decided to leave!$",
+   "emoji": "PEOPLE MACHINE _ ARROW_DOWN / HOME GIFT BREAK … | PEOPLE MACHINE ARROW_RIGHT / ME SMILE SMILE EXCLAIM",
+   "widest_px": 44
+  },
+  {
+   "map": "ThreeIsland_PokemonCenter_1F",
+   "label": "ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto",
+   "speaker": "rocker",
+   "words": "Hey, did you hear the news?\\pThe PORT network here can now link\\nwith PORT in GAMUT.\\pI don't know how that came about,\\nbut it's fantastic!$",
+   "emoji": "YOU EAR QUESTION | MACHINE LINK _ SEA ARROW_RIGHT / MANY HOME _ TIME_NOW YES | ME MIND NO … / GOOD GOOD EXCLAIM",
+   "notes": "The PORT link as MACHINE LINK and GAMUT as MANY HOME over the sea, as ONE ISLAND's old man draws them.",
+   "widest_px": 60
+  },
+  {
+   "map": "ThreeIsland_PokemonCenter_1F",
+   "label": "ThreeIsland_PokemonCenter_1F_Text_ImpossibleToSurfBetweenIslands",
+   "speaker": "sailor",
+   "words": "It's impossible to TRAVERSE between\\nthe islands around these parts.\\pThe tides are too fast and\\ntreacherous.$",
+   "emoji": "ISLAND SWIM ISLAND _ NO NO | SEA _ WIND WIND / SEA FIGHT BIG",
+   "notes": "TRAVERSE between the islands, no: the engine already stops it, so nothing the player needs is lost. The tides as the sea fighting, big.",
+   "widest_px": 66
+  },
+  {
+   "map": "ThreeIsland_PokemonCenter_1F",
+   "label": "ThreeIsland_PokemonCenter_1F_Text_AlwaysBerriesInBerryForest",
+   "speaker": "lass",
+   "words": "Let's crush BERRIES!\\n…That'd be wasting BERRIES?\\pYou can always find some BERRIES\\non the ground in DENSE WOOD.$",
+   "emoji": "TREE FOOD _ BREAK EXCLAIM / … NO GOOD QUESTION | TREE TREE TREE _ TREE FOOD / AGAIN AGAIN YES",
+   "notes": "A pointer to the DENSE WOOD's berries: always there. BERRIES as TREE FOOD.",
+   "widest_px": 71
+  },
+  {
+   "map": "ThreeIsland_DunsparceTunnel",
+   "label": "ThreeIsland_DunsparceTunnel_Text_ProspectingForGold",
+   "speaker": "prospector",
+   "words": "Hey, there!\\nHow's it going?\\pWhat am I doing here, you ask?\\nWhy, I'm prospecting for gold!\\pWhen I strike it rich, I'm buying\\na house in GAMUT.$",
+   "emoji": "HAND _ SMILE QUESTION | ME QUESTION _ ROCK SEARCH / GEM GEM EXCLAIM | GEM MANY _ TIME_FUTURE / SEA ARROW_RIGHT MANY HOME / ME HOME SMILE",
+   "notes": "Gold as GEM; prospecting as ROCK SEARCH. An islander who dreams of a house on the mainland (MANY HOME over the sea) -- not a visitor.",
+   "widest_px": 51
+  },
+  {
+   "map": "ThreeIsland_DunsparceTunnel",
+   "label": "ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou",
+   "speaker": "prospector (after the national INDEX)",
+   "words": "Hey, there! How's it going?\\nDid you hear? I've struck gold!\\pYou remembered that I was\\nprospecting, didn't you?\\pYou can't begin to imagine just\\nhow happy I am.\\pSo, I'll show you!\\nThis is for you!$",
+   "emoji": "HAND _ SMILE QUESTION / YOU EAR QUESTION _ GEM EXCLAIM | YOU MIND _ ME ROCK SEARCH / YES QUESTION | ME _ SMILE SMILE SMILE / HEART BIG EXCLAIM | YOU EYE _ GIFT YOU EXCLAIM",
+   "notes": "You remembered (YOU MIND) my digging, yes? The NUGGET's receipt names it in words.",
+   "widest_px": 72
+  },
+  {
+   "map": "ThreeIsland_DunsparceTunnel",
+   "label": "ThreeIsland_DunsparceTunnel_Text_ThatsANugget",
+   "speaker": "prospector",
+   "words": "That's a NUGGET!\\pI can't give you any nuggets of\\nwisdom, so that'll have to do!$",
+   "emoji": "GEM EXCLAIM | MIND GEM _ ME NO … / GEM _ GOOD SMILE",
+   "notes": "The 'nuggets of wisdom' pun becomes MIND GEM: a gem of the mind, I have none; this gem will do.",
+   "widest_px": 62
+  },
+  {
+   "map": "ThreeIsland_DunsparceTunnel",
+   "label": "ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull",
+   "speaker": "prospector",
+   "words": "Whoops, your POOL is crammed full!\\nI'll give this to you later.$",
+   "emoji": "EXCLAIM _ YOU GIFT MANY BIG / TIME_FUTURE _ GIFT YOU",
+   "keep_words": "DECIDED words (the user, 2026-12-01). A MECHANIC: the POOL is full, so the NUGGET waits until there is room ('I'll give this to you later'). RECOMMENDED words, as the user decided for TWO ISLAND's full-bag line (2026-12-01); the emoji is the alternative.",
+   "widest_px": 61
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_NikkiIntro",
+   "speaker": "aroma lady NIKKI",
+   "words": "The salty tang of the sea…\\nIt tickles my heart.$",
+   "emoji": "SEA … / HEART SMILE",
+   "widest_px": 26
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_NikkiDefeat",
+   "speaker": "aroma lady NIKKI",
+   "words": "…Sniff, sniff…\\nSomething smells unpleasant…$",
+   "emoji": "MOUTH … MOUTH … / FROWN QUESTION",
+   "notes": "Sniff as a breath at the mouth (TWO ISLAND's ARCHIVIST: there is no nose).",
+   "widest_px": 40
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_NikkiPostBattle",
+   "speaker": "aroma lady NIKKI",
+   "words": "Perhaps that reek is your sweaty\\nDAEMON's body odor…$",
+   "emoji": "YOU DAEMON _ HOT HOT / FROWN …",
+   "notes": "Sweaty as HOT (the vocabulary's heat, warm, sweat).",
+   "widest_px": 59
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_NikkiRematchIntro",
+   "speaker": "aroma lady NIKKI (rematch)",
+   "words": "Are we to battle again?$",
+   "emoji": "FIGHT AGAIN QUESTION",
+   "widest_px": 34
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_VioletIntro",
+   "speaker": "aroma lady VIOLET",
+   "words": "Where are you off to in such\\na hurry?$",
+   "emoji": "YOU _ WALK WALK WALK / ARROW_RIGHT QUESTION",
+   "widest_px": 59
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_VioletDefeat",
+   "speaker": "aroma lady VIOLET",
+   "words": "You're raising some wonderful\\nDAEMON.$",
+   "emoji": "YOU DAEMON _ GOOD GOOD / SMILE",
+   "widest_px": 57
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_VioletPostBattle",
+   "speaker": "aroma lady VIOLET",
+   "words": "If you keep going this way, you'll\\neventually reach DENSE WOOD.$",
+   "emoji": "YOU WALK ARROW_LEFT … / TREE TREE TREE _ YES",
+   "notes": "A direction: on west along LONGCROSS, the DENSE WOOD. ARROW_LEFT is the real way (the bridge runs west from the town); the sign at its end reads DENSE WOOD AHEAD in words.",
+   "widest_px": 58
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_VioletRematchIntro",
+   "speaker": "aroma lady VIOLET (rematch)",
+   "words": "From where have you come, and\\nwhere are you bound?$",
+   "emoji": "YOU _ ARROW_LEFT QUESTION / ARROW_RIGHT QUESTION",
+   "notes": "From where and to where: ARROW_LEFT as from, ARROW_RIGHT as to (the vocabulary's own senses).",
+   "widest_px": 39
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AmiraIntro",
+   "speaker": "tuber AMIRA",
+   "words": "My mommy said that I can't swim\\nwithout my float ring.$",
+   "emoji": "FAMILY MOUTH EXCLAIM / ME SWIM _ NO … FROWN",
+   "notes": "The float ring is dropped (no glyph, nothing hangs on it): Mommy said, no swimming.",
+   "widest_px": 62
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AmiraDefeat",
+   "speaker": "tuber AMIRA",
+   "words": "Waaah!\\nWaaah!$",
+   "emoji": "TEAR EXCLAIM / TEAR EXCLAIM",
+   "widest_px": 19
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AmiraPostBattle",
+   "speaker": "tuber AMIRA",
+   "words": "This year, I'm going to finally\\nlearn how to swim!$",
+   "emoji": "TIME_FUTURE _ ME SWIM / YES STRONG EXCLAIM",
+   "widest_px": 45
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AmiraRematchIntro",
+   "speaker": "tuber AMIRA (rematch)",
+   "words": "I want to swim without my float\\nring soon.$",
+   "emoji": "ME SWIM _ TIME_FUTURE / STRONG STRONG SMILE",
+   "widest_px": 45
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AlexisIntro",
+   "speaker": "tuber ALEXIS",
+   "words": "Yay, yay! DAEMON!$",
+   "emoji": "SMILE SMILE EXCLAIM / DAEMON EXCLAIM",
+   "widest_px": 32
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AlexisDefeat",
+   "speaker": "tuber ALEXIS",
+   "words": "What happens now?$",
+   "emoji": "TIME_NOW QUESTION",
+   "widest_px": 19
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AlexisPostBattle",
+   "speaker": "tuber ALEXIS",
+   "words": "Did I just win?\\nOr did I lose?$",
+   "emoji": "ME WIN QUESTION / ME LOSE QUESTION",
+   "widest_px": 31
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_AlexisRematchIntro",
+   "speaker": "tuber ALEXIS (rematch)",
+   "words": "Yay, yay! DAEMON!$",
+   "emoji": "SMILE SMILE EXCLAIM / DAEMON EXCLAIM",
+   "notes": "The same words as her first intro, so the same pictures.",
+   "widest_px": 32
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_TishaIntro",
+   "speaker": "swimmer TISHA",
+   "words": "Oh, no, don't come here!\\nPlease, stay away from me!$",
+   "emoji": "NO NO EXCLAIM / YOU WALK ARROW_DOWN _ NO EXCLAIM",
+   "widest_px": 61
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_TishaDefeat",
+   "speaker": "swimmer TISHA",
+   "words": "Okay, you've won!\\nNow will you please go away?$",
+   "emoji": "YOU WIN EXCLAIM / YOU ARROW_RIGHT _ QUESTION",
+   "widest_px": 39
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_TishaPostBattle",
+   "speaker": "swimmer TISHA",
+   "words": "A DAEMON bit through my swimsuit.\\pI can't get out of the water!$",
+   "emoji": "DAEMON _ ME CLOTHES BREAK | ME _ WATER ARROW_UP NO / FROWN …",
+   "notes": "Why she wants no one near: a daemon bit her swimsuit (CLOTHES BREAK) and she can't come out of the water.",
+   "widest_px": 57
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_TishaRematchIntro",
+   "speaker": "swimmer TISHA (rematch)",
+   "words": "Oh, no, didn't I tell you already?\\nPlease, stay away from me!$",
+   "emoji": "NO NO _ ME MOUTH TIME_PAST / YOU WALK ARROW_DOWN _ NO EXCLAIM",
+   "widest_px": 67
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_JoyIntro",
+   "speaker": "twin JOY",
+   "words": "JOY: We'll teach you what our\\nfavorite DAEMON is!$",
+   "emoji": "ME FAMILY _ DAEMON HEART / YOU EYE EXCLAIM",
+   "notes": "The 'JOY:' tag stays; her sister inside a line is FAMILY (as ONE ISLAND drew KIA).",
+   "widest_px": 87
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_JoyDefeat",
+   "speaker": "twin JOY",
+   "words": "JOY: Ohh…\\nMEG!$",
+   "emoji": "… / NAME:MEG EXCLAIM",
+   "notes": "A name called aloud stays a name.",
+   "widest_px": 35
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_JoyPostBattle",
+   "speaker": "twin JOY",
+   "words": "JOY: Wasn't that fun?\\nI hope we can battle again!$",
+   "emoji": "SMILE QUESTION / FIGHT AGAIN _ YES QUESTION",
+   "widest_px": 53
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_JoyNotEnoughMons",
+   "speaker": "twin JOY (one daemon only)",
+   "words": "JOY: I really want to engage with\\nMEG.\\pOne DAEMON isn't enough.$",
+   "emoji": "ME FAMILY TOGETHER _ FIGHT / HEART | DAEMON DAEMON _ YES / DAEMON _ NO",
+   "notes": "A rule the engine enforces (a double battle needs two), carried by pictures as ONE ISLAND's MIK and KIA were (decided 2026-11-30): two daemons ticked, one crossed.",
+   "widest_px": 87
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_JoyRematchIntro",
+   "speaker": "twin JOY (rematch)",
+   "words": "JOY: We've gotten stronger!\\nLots and lots!$",
+   "emoji": "ME FAMILY _ STRONG EXCLAIM / MANY MANY EXCLAIM",
+   "widest_px": 79
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_MegIntro",
+   "speaker": "twin MEG",
+   "words": "MEG: We'll show you our favorite\\nDAEMON.$",
+   "emoji": "ME FAMILY _ DAEMON HEART / YOU EYE",
+   "widest_px": 87
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_MegDefeat",
+   "speaker": "twin MEG",
+   "words": "MEG: Ohh…\\nJOY!$",
+   "emoji": "… / NAME:JOY EXCLAIM",
+   "widest_px": 35
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_MegPostBattle",
+   "speaker": "twin MEG",
+   "words": "MEG: JOY, wasn't that fun?$",
+   "emoji": "NAME:JOY _ SMILE QUESTION",
+   "widest_px": 72
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_MegNotEnoughMons",
+   "speaker": "twin MEG (one daemon only)",
+   "words": "MEG: I want to engage together\\nwith JOY.\\pOne DAEMON isn't enough.$",
+   "emoji": "ME FAMILY TOGETHER _ FIGHT | DAEMON DAEMON _ YES / DAEMON _ NO",
+   "notes": "As JOY's.",
+   "widest_px": 87
+  },
+  {
+   "map": "ThreeIsland_BondBridge",
+   "label": "ThreeIsland_BondBridge_Text_MegRematchIntro",
+   "speaker": "twin MEG (rematch)",
+   "words": "MEG: You can't beat us today!$",
+   "emoji": "TIME_NOW _ YOU WIN NO EXCLAIM",
+   "widest_px": 89
+  },
+  {
+   "map": "ThreeIsland_BerryForest",
+   "label": "ThreeIsland_BerryForest_Text_HelpScaryPokemon",
+   "speaker": "LOSTELLE (lost in the wood)",
+   "words": "LOSTELLE: Whimper… Sniff… Oh!\\nPlease, help!\\pA scary DAEMON appeared there a\\nlittle while ago.\\pIt kept scaring. It made LOSTELLE\\nscared.\\pI'm too scared to move! But I want\\nto go home…$",
+   "emoji": "TEAR … MOUTH … EXCLAIM / HAND EXCLAIM | TIME_PAST _ DAEMON ARROW_DOWN / FROWN FROWN | DAEMON _ AGAIN AGAIN / NAME:LOSTELLE _ TEAR | ME WALK NO _ TEAR / HOME ARROW_RIGHT _ HEART …",
+   "notes": "SEE FIRST. The 'LOSTELLE:' tag stays; she speaks of herself by name, so the third page keeps NAME:LOSTELLE where the words did. Please help as HAND EXCLAIM. Too scared to move: I walk, no; home, wanted.",
+   "widest_px": 104
+  },
+  {
+   "map": "ThreeIsland_BerryForest",
+   "label": "ThreeIsland_BerryForest_Text_HereItComesAgain",
+   "speaker": "LOSTELLE",
+   "words": "Oh! Here it comes again!\\nNo! Go away! It's scaring me!\\pWaaaaaaah!\\nI want my daddy!$",
+   "emoji": "EXCLAIM _ DAEMON AGAIN EXCLAIM / NO NO _ YOU ARROW_RIGHT EXCLAIM | TEAR TEAR TEAR EXCLAIM / ME FAMILY _ ARROW_DOWN QUESTION EXCLAIM",
+   "notes": "Go away said to the daemon. I want my daddy: my family -- here?! The fight follows at once.",
+   "widest_px": 61
+  },
+  {
+   "map": "ThreeIsland_BerryForest",
+   "label": "ThreeIsland_BerryForest_Text_ThankYouHaveThis",
+   "speaker": "LOSTELLE",
+   "words": "Ohh! That was so scary!\\nThank you!\\pLOSTELLE came to pick some\\nBERRIES.\\pYou can have this!$",
+   "emoji": "EXCLAIM … FROWN / HEART HAND EXCLAIM | NAME:LOSTELLE _ TREE FOOD / HAND HAND | GIFT _ YOU EXCLAIM",
+   "notes": "She came to pick berries (TREE FOOD, two hands). The berry's receipt stays words.",
+   "widest_px": 80
+  },
+  {
+   "map": "ThreeIsland_BerryForest",
+   "label": "ThreeIsland_BerryForest_Text_LetsGoHome",
+   "speaker": "LOSTELLE",
+   "words": "What's your name?\\pLOSTELLE's scared, so can I go\\nwith you to my daddy's house?\\pOkay!\\nLet's go home!$",
+   "emoji": "YOU _ QUESTION | NAME:LOSTELLE _ FROWN … / YOU ME TOGETHER / ME FAMILY HOME QUESTION | YES EXCLAIM / HOME ARROW_RIGHT _ SMILE EXCLAIM",
+   "notes": "What's your name: YOU, a question; no name is asked back in the words either. Daddy's house as ME FAMILY HOME (it is on TWO ISLAND; the warp takes them there).",
+   "widest_px": 73
+  },
+  {
+   "map": "ThreeIsland_BerryForest",
+   "label": "ThreeIsland_BerryForest_Text_BerryPouchIsFull",
+   "speaker": "LOSTELLE",
+   "words": "Your TRAP TABLE is full. I guess\\nyou don't want this.$",
+   "emoji": "TREE FOOD _ MANY BIG / … NO QUESTION",
+   "keep_words": "DECIDED words (the user, 2026-12-01). A MECHANIC, and a harsher one: the TRAP TABLE (berry pouch) is full and the berry is NOT held -- the script goes on without it ('I guess you don't want this'). A player who misreads the pictures loses it unknowing. RECOMMENDED words, with TWO ISLAND's full-bag precedent (2026-12-01); the emoji is the alternative.",
+   "widest_px": 56
+  }
+ ],
+ "proposed_glyphs": [
+  {
+   "id": "SPOON",
+   "draw": "a spoon, bowl up, handle straight down (unbent: the bend is the question)",
+   "why": "THREE ISLAND's spoon-bender (T-503's rewrite) turns on the spoon -- 'Maybe it was never the spoon' -- and the same spoon is in MATTE's BRAZEN lines and THE SUBTLE LAYER's 'Do not try to bend the spoon', both in words. With SPOON the pictures meet them; without it the draft makes it the HAND, which reads but loses the tie. One line uses it (two places in it).",
+   "lines": [
+    "ThreeIsland_House2_Text_CantMakeThisSpoonBend"
+   ],
+   "recommended": "add, appended after MUSHROOM",
+   "decided": "added (the user, 2026-12-01), appended: glyph id 73, the 74th drawn"
+  }
+ ],
+ "conventions_new": {
+  "SEA LINK": "a bridge: a joining over the sea (LONGCROSS; the bridge-builder's bridges)",
+  "TREE TREE TREE": "the DENSE WOOD (a wood is many trees)",
+  "TREE FOOD": "BERRIES",
+  "PEOPLE MACHINE": "the bikers (the COURIER): people on machines",
+  "PEOPLE STRONG": "the police",
+  "MIND EYE": "seen in the mind: imagined, not watched",
+  "PEOPLE EYE NO": "ghosts: people you cannot see",
+  "DAEMON HEART": "healing a daemon"
+ },
+ "decided": {
+  "by": "the user, 2026-12-01",
+  "choice": "every recommendation",
+  "visitors": "the bikers and PAXTON keep their words as visitors (21 lines)",
+  "full_bag": "ThreeIsland_Text_OhYourBagIsFull, ThreeIsland_DunsparceTunnel_Text_WhoopsBagCrammedFull and ThreeIsland_BerryForest_Text_BerryPouchIsFull stay in words",
+  "longcross": "drawn: SEA LINK with the westward arrow, as drafted (not NAME:LONGCROSS)",
+  "glyph": "SPOON added, appended at the end of the vocabulary (glyph id 73, the 74th drawn); the spoon-bender's line uses it (its emoji_with_spoon draft, now its emoji)",
+  "rest": "every other THREE ISLAND person's line in pictures as drafted (64 lines); names stay letters"
+ }
+}

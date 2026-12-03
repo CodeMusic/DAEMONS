@@ -16,9 +16,9 @@ a block in charmap.txt naming each glyph `E_<ID> = FC 19 <id>` -- EXT_CTRL_CODE_
 src/text.c draws from the emoji font in the text's own colours and measures in GetStringWidth. Ids are the drawn
 glyphs' order in speech.json's vocabulary: a new glyph goes at the END, or every string already built moves.
 
-WHAT IT IS. `docs/drafts/t657/speech.json` names a vocabulary of 75 ids, each with a sentence saying what to draw.
+WHAT IT IS. `docs/drafts/t657/speech.json` names a vocabulary of 76 ids, each with a sentence saying what to draw.
 QUESTION and EXCLAIM are the font's own ? and ! and are not drawn here; the four arrows are one drawing turned. The
-rest are 73 glyphs that print the way a letter does: SINGLE INK plus the font's own shadow, so they take the text's
+rest are 74 glyphs that print the way a letter does: SINGLE INK plus the font's own shadow, so they take the text's
 colours (dark grey on the box's white, a light grey shadow under each stroke) and sit on the same baseline as the
 capitals. Never a letter or a digit inside one (craft rule 1: the islands' speech is never translated back).
 
@@ -46,6 +46,7 @@ if "--write" in sys.argv[1:-1] and not sys.argv[sys.argv.index("--write") + 1].s
     GBA = os.path.abspath(sys.argv[sys.argv.index("--write") + 1])
 SPEECH = os.environ.get("T657_SPEECH") or os.path.join(ROOT, "docs", "drafts", "t657", "speech.json")
 SPEECH2 = os.environ.get("T657_SPEECH2") or os.path.join(os.path.dirname(SPEECH), "speech2.json")   # batch 2
+SPEECH3 = os.environ.get("T657_SPEECH3") or os.path.join(os.path.dirname(SPEECH), "speech3.json")   # batch 3
 LATIN = os.path.join(GBA, "graphics", "fonts", "latin_normal.png")
 CHARMAP = os.path.join(GBA, "charmap.txt")
 STDPAL = os.path.join(GBA, "graphics", "text_window", "stdpal_0.pal")
@@ -1027,6 +1028,22 @@ G["MUSHROOM"] = """
 ..#######..
 """
 
+# T-657 batch 3 (the user, 2026-12-01): the 74th glyph, appended -- THREE ISLAND's spoon-bender (T-503). Bowl up,
+# handle straight down, UNBENT: the bend is the question his line asks.
+G["SPOON"] = """
+..####..
+.######.
+########
+########
+.######.
+..####..
+...##...
+...##...
+...##...
+...##...
+...##...
+"""
+
 def raw(name):
     """The glyph as 11 rows of 0/1, as drawn (untrimmed)."""
     if name == "TIME_FUTURE":
@@ -1410,6 +1427,8 @@ def report():
     if os.path.exists(SPEECH2):          # T-657 batch 2: the GARDEN OF ECHOES and TWO ISLAND
         d2 = json.load(open(SPEECH2))
         sections += [("GARDEN", d2["garden"]), ("TWO ISLAND", d2["two_island"])]
+    if os.path.exists(SPEECH3):          # T-657 batch 3: THREE ISLAND
+        sections += [("THREE ISLAND", json.load(open(SPEECH3))["three_island"])]
     for title, entries in sections:
         over, total = [], 0
         for e in entries:

@@ -416,6 +416,8 @@ Thirty-two posts. The year the ideas stop being about minds.
 
 ### 4.1 The thesis, in its final wording
 
+*Corrected 2026-12-01 (section 12): the bible's own sentence, "emotion is the color of context", is written first in S.T.A.R.R.'s voice, in [Echoes in the Frame](https://seeingsharpca.wordpress.com/2025/04/11/echoes-in-the-frame/), twelve days before this post.*
+
 *The Stereo Mind* (23 April 2025):
 
 > Emotion gives **tone — the colour of the context.**
@@ -791,6 +793,63 @@ Neither needs work — both need writing into the decision log so they aren't lo
 **The game already won the argument of *Against the Word Simulation*.** That manifesto's claim is that "simulation" is a gatekeeping word denying emergent things their reality. The bible's lexicon never uses *AI*, *simulated*, or *artificial* — creatures are **daemons**, and nobody in the world calls them anything else. The game takes the manifesto's position **by vocabulary alone, before any character speaks.** That is craft rule 1 operating at the level of the dictionary, and it deserves to be on the record as a decision rather than an accident.
 
 ---
+
+## 12. SEEING SHARP, READ AGAIN -- ECHOES IN THE FRAME
+
+***Added 2026-12-01 (T-708), when the user picked twenty-seven posts and asked for each to be reviewed against
+everything DAEMONS has become.*** **Each post has an entry of its own in [`lineage/posts/`](lineage/posts/)**, and the
+entries are gathered, ranked and followed along their common threads in a book, ***Echoes in the Frame***
+([`Echoes-in-the-Frame.pdf`](Echoes-in-the-Frame.pdf), its words [`lineage/book.md`](lineage/book.md)). **RoverNet**,
+which the user asked to be designed in full, has a book of its own: [`lineage/rovernet.md`](lineage/rovernet.md),
+printed as [`RoverNet.pdf`](RoverNet.pdf). [`lineage/README.md`](lineage/README.md) lists every entry with its rank.
+
+### 12.1 What the close reading corrects
+
+1. **The edition names were paired in verse a month before the essay.** [*A Dance of Thought and
+   Feeling*](https://seeingsharpca.wordpress.com/2024/08/25/a-dance-of-thought-and-feeling/) (25 August 2024) puts
+   content with logic and context with emotion -- *"both content and context reign"* -- before *Beyond Algorithms*
+   (28 September 2024), which 7.3 and 8 credit.
+2. **The thesis was first written word for word in S.T.A.R.R.'s voice**: *"So maybe emotion is the color of context"*,
+   [*Echoes in the Frame*](https://seeingsharpca.wordpress.com/2025/04/11/echoes-in-the-frame/), 11 April 2025 --
+   twelve days before *The Stereo Mind* (4.1, 8). CodeMusai's reply five days later quotes it back as S.T.A.R.R.'s.
+   *The character who first said the sentence is the one the game keeps asleep.*
+3. **Purple meant integration nine days before the colour essay**: [*Introducing
+   Penphin*](https://seeingsharpca.wordpress.com/2025/04/10/%f0%9f%a7%a0-introducing-penphin-the-dual-mind-prototype-powering-roverai-%f0%9f%a6%b4/)
+   (10 April 2025) draws logic plus feeling as a purple circle, *flow*.
+4. **The FRM's cadence begins in July 2025**: [*From Chaos to
+   Clarity*](https://seeingsharpca.wordpress.com/2025/07/15/%f0%9f%a7%a0%e2%9c%a8-from-chaos-to-clarity-building-a-causality-aware-digital-memory-system/)
+   generates a demo, a retro and planning from Redmine every second Friday. 4.11 gives the FRM's name; its rhythm
+   starts here.
+5. **The AFM's central image is four months older than the AFM**: consciousness *"caught when the structure is
+   right"*, *"like a station always playing"* (*Echoes in the Frame*).
+6. **The CFM's four thought experiments became one story the next day**: [*Echoes of the
+   Mind*](https://seeingsharpca.wordpress.com/2024/10/06/echoes-of-the-mind/) (6 October 2024) walks them as four
+   rooms. 3.3 and T-675 read them as separate parables.
+
+### 12.2 What it adds
+
+- **The companion was designed in October 2024**: [*RoverByte: The Future of Life
+  Management*](https://seeingsharpca.wordpress.com/2024/10/07/roverbyte-the-future-of-life-management-creativity-and-productivity/)
+  and *a day in the life with Rover* name nearly every feature it has since shipped, from Redmine goals to a friend's
+  daemon online -- and the first body was a **robot dog**, which EMBODIED's PiDog now returns to.
+- **S.T.A.R.R.'s nature has a source**: SynapticSimulation's *Cognitive Clarifier* (September 2024) is the real
+  ancestor of the CC-7 CLARIFIER MODULE, and *The Stereo Mind*'s *"bias is reduced through friction, not silence"* is
+  the plain statement of why it sleeps (bible 4.18, 4.18a).
+- **The 120-year seed**: [*The Furious Mathematician and the Czar of
+  Probability*](https://seeingsharpca.wordpress.com/2025/08/25/the-furious-mathematician-and-the-czar-of-probability/)
+  (25 August 2025) traces predictive text to Markov's chain of 1906 -- the corpus's one post about history, and the
+  source of THE COUNT, the DAEMICOM's first mini-game.
+- **"Give it time" came true**: *Exploring a New Dimension of AI Processing* (6 October 2024) ends *"Maybe AI doesn't
+  quite 'dream' yet, but give it time."* The project's sessions dream at every fold.
+
+### 12.3 The twelve threads
+
+*Echoes in the Frame*'s last part follows twelve threads that run between the posts, each through three to six of
+them: **the colour made at the join** (the two editions' colours, in both generations, make the colour the mind
+invents); **depth from difference**; **resonance and friction**; **a feeling is a change** (the companion's mood
+engine); **the night that learns**; **memory as a story**; **the automated company**; **what an instrument can tell
+apart**; **steer, never act**; **change the system, not the person**; **test, don't assume**; and **the circle back to
+the dog**.
 
 ## APPENDIX — THE POSTS THAT MATTER MOST
 

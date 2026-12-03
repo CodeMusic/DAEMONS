@@ -464,6 +464,12 @@
    "draw": "a mushroom: a domed cap with two spots, on a short thick stem",
    "added": "T-657 batch 2, the user 2026-12-01: appended (glyph id 72, the 73rd drawn), for the ROUTINE ARCHIVIST's price",
    "uses_two_island_drafts": 4
+  },
+  {
+   "id": "SPOON",
+   "draw": "a spoon, bowl up, handle straight down, unbent",
+   "added": "T-657 batch 3, the user 2026-12-01: appended (glyph id 73, the 74th drawn), for THREE ISLAND's spoon-bender (T-503)",
+   "uses_three_island_drafts": 1
   }
  ],
  "counts": {

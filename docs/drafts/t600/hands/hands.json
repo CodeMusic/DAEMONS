@@ -1,0 +1,97 @@
+{
+ "chars": "',-.:;?ABCDEFGHIJKLMNOPRSTUWYabcdefghijklmnopqrstuvwxyz\u2026",
+ "glyph_bytes": 64,
+ "map_bytes": 256,
+ "hand_bytes": 3840,
+ "total_bytes": 65280,
+ "hands": {
+  "CONTENT": {
+   "why": "THE PLAIN SAYING: the engine's own hand, unchanged -- the one every other is a habit of"
+  },
+  "LOGIC": {
+   "square": true,
+   "why": "THE MAXIM: an upright print with squared corners, ruled"
+  },
+  "VECTOR": {
+   "slant": 1,
+   "join": true,
+   "shadow": "none",
+   "why": "THE BEARING: leaning the way it is going, never lifting the pen"
+  },
+  "CORRUPT": {
+   "glitch": true,
+   "shadow": "up",
+   "why": "THE TAMPERED PROVERB: the plain hand with a pixel moved in every letter, its shadow on the wrong side"
+  },
+  "STRATUM": {
+   "heavy": true,
+   "why": "THE GROUND: pressed hard, every stroke doubled downward"
+  },
+  "LEGACY": {
+   "square": true,
+   "shadow": "left",
+   "why": "THE INSCRIPTION: squared and cut in, lit from the other side"
+  },
+  "SWARM": {
+   "shadow": "right",
+   "bob": true,
+   "why": "THE CHORUS: each letter with a second voice beside it, none quite in line"
+  },
+  "LATENT": {
+   "slant": -1,
+   "shadow": "none",
+   "why": "THE DEEP QUESTION: thin, leaning back from what it asks"
+  },
+  "HARDENED": {
+   "square": true,
+   "heavy": true,
+   "why": "THE STAND: squared and heavy, nothing leaning"
+  },
+  "ORACLE": {
+   "bob": true,
+   "shadow": "none",
+   "why": "THE ANSWER: thin, and no line holds it"
+  },
+  "ENTROPY": {
+   "slant": 1,
+   "join": true,
+   "bob": true,
+   "why": "THE DARE: fast, joined, jumping the line"
+  },
+  "FLOW": {
+   "slant": 1,
+   "join": true,
+   "why": "THE CURRENT: a joined, leaning running hand"
+  },
+  "GROWTH": {
+   "join": true,
+   "why": "THE GARDENER'S: upright and joined, patient"
+  },
+  "SIGNAL": {
+   "slant": 1,
+   "shadow": "none",
+   "why": "THE SPARK: thin and quick, every letter lifted"
+  },
+  "CONTEXT": {
+   "slant": "turn",
+   "why": "THE TURN: each letter leaning the other way from the one before"
+  },
+  "FROZEN": {
+   "square": true,
+   "shadow": "right",
+   "why": "THE STILL IMAGE: squared, upright, frost on one side"
+  },
+  "EMERGENT": {
+   "slant": 1,
+   "heavy": true,
+   "why": "THE EPIPHANY: leaning in, and pressed"
+  },
+  "OPAQUE": {
+   "slant": -1,
+   "square": true,
+   "heavy": true,
+   "why": "THE RIDDLE: squared, heavy, leaning away"
+  }
+ },
+ "status": "DRAFT (T-600 step 1)"
+}

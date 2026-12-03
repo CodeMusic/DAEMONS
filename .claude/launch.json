@@ -1,0 +1,86 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "companion-train-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/DAEMONS/companion/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMPANION_CONFIG=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/038bf43c-c2c2-4e2b-87a6-a48786ac3c6d/scratchpad/trainsite/config.json exec npx tsx src/main.ts"
+      ],
+      "port": 4730
+    },
+    {
+      "name": "companion-battle-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/DAEMONS/companion/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMPANION_CONFIG=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/748ad34b-d1b5-44a3-b584-a621375ac618/scratchpad/battlesite/config.json exec npx tsx src/main.ts"
+      ],
+      "port": 4730
+    },
+    {
+      "name": "battle-check-commons",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/DAEMONS/companion/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMMONS_DB=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/748ad34b-d1b5-44a3-b584-a621375ac618/scratchpad/battlesite/commons.sqlite COMMONS_PORT=4751 COMMONS_HOST=127.0.0.1 exec npx tsx src/commons_main.ts"
+      ],
+      "port": 4751
+    },
+    {
+      "name": "battle-check-kit",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/DAEMONS/companion/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMPANION_CONFIG=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/748ad34b-d1b5-44a3-b584-a621375ac618/scratchpad/battlesite/kit.json exec npx tsx src/main.ts"
+      ],
+      "port": 4731
+    },
+    {
+      "name": "companion-mentions-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/DAEMONS/companion/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMPANION_CONFIG=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/83d4c4e2-1cb1-4115-88fc-4f6b1084f1e8/scratchpad/mentions/config.json exec npx tsx src/main.ts"
+      ],
+      "port": 4730
+    },
+    {
+      "name": "eudaimonia-e10-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/daemons-eudaimonia && PRAXIS_REPLICA=off PLAYGROUND_PORT=4740 exec /opt/homebrew/opt/node@24/bin/node src/main.ts --port 4761 --data /private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/4decb72a-1aa4-4820-933f-64973fe13cc5/scratchpad/e10site"
+      ],
+      "port": 4761
+    },
+    {
+      "name": "research-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/8ae70391-2d4f-4784-9884-81da2f958de5/scratchpad/c454/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMPANION_CONFIG=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/8ae70391-2d4f-4784-9884-81da2f958de5/scratchpad/rs/config.json exec npx tsx src/main.ts"
+      ],
+      "port": 4730
+    },
+    {
+      "name": "companion-inplay-check",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/dc-c493/server && PATH=/opt/homebrew/opt/node@22/bin:$PATH COMPANION_CONFIG=/private/tmp/claude-502/-Users-christopherhicks-Projects-DAEMONS/c915f9a7-e415-47fb-9c5c-9ae4db77310b/scratchpad/c493/config.json exec npx tsx src/main.ts"
+      ],
+      "port": 4732
+    },
+    {
+      "name": "daemons-server",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/christopherhicks/Projects/daemons-server && PATH=/opt/homebrew/opt/node@22/bin:$PATH exec node src/main.ts"
+      ],
+      "port": 4770
+    }
+  ]
+}
