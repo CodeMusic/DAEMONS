@@ -13,7 +13,7 @@
 # When roverbyteseer or its drive can't be reached it says so and changes nothing here.
 set -uo pipefail
 HOST="${ROM_ARCHIVE_HOST:-roverbyte@roverbyteseer}"
-DEST="${ROM_ARCHIVE_DEST:-/Volumes/CODE_Backup/DAEMONS ROM ARCHIVE}"   # moves to THE HOARD once it exists (C-500)
+DEST="${ROM_ARCHIVE_DEST:-/Volumes/ROVER_DATA/ARCHIVES/DAEMONS ROM ARCHIVE}"   # moves to THE HOARD once it exists (C-500)
 KEEP_DAYS="${ROM_ARCHIVE_KEEP_DAYS:-14}"
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 cd "$(dirname "$0")/.." || exit 1

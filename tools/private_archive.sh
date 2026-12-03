@@ -17,7 +17,7 @@
 # written down here. Archives older than the newest KEEP are removed. The restore script and its README are copied
 # beside the archives, so the drive alone is enough to recover. Nothing is ever pushed anywhere.
 set -uo pipefail
-DEST="${PRIVATE_ARCHIVE_DEST:-/Volumes/CODE_Backup/DAEMONS PRIVATE ARCHIVE}"   # moves to THE HOARD with C-500
+DEST="${PRIVATE_ARCHIVE_DEST:-/Volumes/ROVER_DATA/ARCHIVES/DAEMONS PRIVATE ARCHIVE}"   # the grey drive (the storage move, 2026-12-03); THE HOARD with C-500
 KEEP="${PRIVATE_ARCHIVE_KEEP:-12}"
 SERVICE=daemons-private-archive
 SEVENZ=/opt/homebrew/bin/7zz
