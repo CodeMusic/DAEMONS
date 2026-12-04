@@ -13,7 +13,7 @@ There are three, and two kinds of caps that fit on top:
 | **the screen** | 240 x 135 | 240 x 135 | 320 x 170 |
 | **the keys** | four rows of fourteen | the same | forty-six, with Shift, Sym and Fn |
 | **DAEMONS on it** | the companion: your daemon, its care, its routines | the same, and LoRa with its cap | **the game, played on it**, and the companion around it |
-| **how it gets there** | put on by its cable | put on by its cable | installed as an app; nothing is put over its own software |
+| **how it gets there** | put on by its cable | put on by its cable | installed beside its own software, which stays; the Zero starts in DAEMONS |
 | **a cap on top** | -- | yes | yes |
 
 Where this book says *a Cardputer*, it means any of the three. The Cardputer and the ADV run the **same software**,
@@ -138,7 +138,9 @@ Left alone two minutes it sleeps, and a key wakes it back at HOME.
 
 ## Care {#care}
 
-**Enter** at HOME opens **CARE**: **DRINK**, **FEED**, **TRAIN**, **SLEEP**, or **ITS INDEX ENTRY**. The daemon answers
+**Enter** at HOME opens **CARE**: **DRINK**, **FEED**, **TRAIN**, **SLEEP**, or **ITS INDEX ENTRY** -- and under them
+**CHOOSE A MEAL** and **CHOOSE A DRINK**, the day's three of each, the same on every device, each saying what it gives
+and what it costs after. The daemon answers
 at once -- its word, its face, a hop and a few notes in the day's key -- and the companion is told after, so the
 Cardputer never waits on the network. **Each step you finish counts as a meal**, and comes home with your daemon at
 the next SYNC.
@@ -165,6 +167,8 @@ companion.
 |---|---|
 | **CASINO** | **SLOTS**: three reels of daemons, played with your game's own money. The next SYNC writes the difference into your save |
 | **CHORUS** | an act or a word to every daemon, and **WHAT CAME** |
+| **STORYBOOK** | **TELL ME ONE**: a story told by your daemon, a page at a time, its picture first, then its words *(built, not yet run on a Cardputer)* |
+| **MUSIC** | your game's harp or flute on the number keys, once your save holds it: **SONGBOOK**, the songs it has learned, and **PLAY FREELY** |
 | **WHISPER** | your phone, over Bluetooth: **PAIR MY PHONE**, **OPEN TO MY PHONE**, **FORGET MY PHONES** |
 | **TOUCHSTONE** | **A NOTE FOR A CARD**: type a note, and the companion keeps it until one of your devices with a card reader writes it onto the next card held to it |
 | **MESH** | on an ADV with its LoRa cap: **NEARBY**, the daemons heard over the air, and **CALL OUT**, a wave or a word to them |
@@ -185,8 +189,9 @@ board that listens.
 
 # The Cardputer Zero {#zero .t-GROWTH}
 
-The Zero is a **Raspberry Pi** in a Cardputer's body, running Linux, with its own home screen of apps. DAEMONS is one
-of them. It is **the first device the game is played on**: made on the device from your own *FireRed* and *LeafGreen*,
+The Zero is a **Raspberry Pi** in a Cardputer's body, running Linux, with its own home screen of apps. DAEMONS is
+installed beside them, and the Zero **starts in DAEMONS** ([THE THRESHOLD](#threshold)), with M5Stack's own home screen
+one door away. It is **the first device the game is played on**: made on the device from your own *FireRed* and *LeafGreen*,
 played on its screen at its own size, in a save that is **the real one**, kept in step with the hub as the phone app
 keeps it. Around the game is the companion: your daemon, its care, the day's step, and a word to every daemon.
 
@@ -218,10 +223,35 @@ From the companion's folder on your computer, its **install script** reaches the
 **on the Zero itself** -- about seventeen minutes the first time, about five after a change -- and installs it as
 M5Stack's own apps are installed. The first time, two of the tools it builds with are added to the Zero, and it asks
 for the Zero's password to add them.
-**DAEMONS then stands on the Zero's home screen.** Nothing of M5Stack's is replaced, and nothing is flashed. The same
-script, asked to **probe** first, only reads what the device is and writes it down.
+**DAEMONS then stands on the Zero's home screen**, and the Zero starts in it from then on. Nothing of M5Stack's is
+replaced, and nothing is flashed. The same script, asked to **probe** first, only reads what the device is and writes
+it down.
 
 The companion's own notes for the Zero, `firmware/pizero/README.md`, have every command.
+
+## THE THRESHOLD {#threshold}
+
+When the Zero starts, the first page is **THE THRESHOLD**: a screen of doors. **The game** first -- or making it, until
+there is one -- then each of DAEMONS' apps, each a door of its own and an icon on M5Stack's home screen too:
+
+| the door | what is behind it |
+|---|---|
+| **DAEMONS** | HOME: your daemon and the day, and every page of this chapter |
+| **ENGINE ROOM** | the hub's own room, as on its site: its jobs, its site, its devices and its saves -- at home or on the tailnet only |
+| **DASHBOARD** | EUDAIMONIA's board: what waits on you, and your answers |
+| **ACCOUNT** | the profile the Zero plays as on THE COMMONS |
+| **CAPS** | the cap on the header, and what it can do ([The caps](#caps)) |
+| **TALK** | talking with the daemon you carry: typed, or **TAB** held to speak |
+| **KIT** | the LLM630 Kit, where one is fitted on the back |
+
+Then **ROOMS**, M5Stack's own apps, each given the whole screen (hold **ESC** five seconds to close one, and you are
+back);
+**THE LITANY**, a terminal; **THE SANCTUM**, the Zero's own -- its network, its hub, its program, its power, and two
+choices: whether it starts in THE THRESHOLD or M5Stack's home screen, and where leaving an app goes back to; and
+**DEPART**, out of DAEMONS to M5Stack's home screen, asked twice. **ESC** on THE THRESHOLD does nothing: it is the
+front, with nothing behind it.
+
+*Every word on it is a DRAFT.*
 
 ## GAMES: making the game {#make}
 
@@ -361,14 +391,16 @@ ANSWERING***. With no daemon sent yet: ***NO DAEMON CARRIED HERE*** -- send one 
 - The **CASINO**, and the routines run as the boards run them.
 - The **LIBRARY**: the NOTEBOOK, THE GUIDE, the INDEX cards and the books.
 - Your daemon's picture in the game's strip.
-- Its radios: meetings over Bluetooth, the infrared remote, and the caps ([The caps](#caps)).
+- Its radios: meetings over Bluetooth and the infrared remote. The caps have begun, in CAPS ([The caps](#caps)), and
+  are not yet seen on the device.
 - On the full model, its motion sensor and its camera; and the game on a television, through its video out.
 
 # The caps {#caps .t-VECTOR}
 
 A **cap** is a small board that sits along the top of the **ADV** or the **Zero**, on the header there, and gives it
 a radio of its own. The plain Cardputer has no header for one. M5Stack's own apps for both caps come installed on the
-Zero; DAEMONS does not use them, and they do not use your daemon.
+Zero; DAEMONS does not use them, and they do not use your daemon. On the Zero, DAEMONS' own **CAPS** -- a door on THE
+THRESHOLD, and an icon of its own -- says which cap is on, finds it by asking its chips, and runs what it can do.
 
 - **Switch the Cardputer off before fitting a cap or taking it off.** On the Zero this is not a choice: its caps are
   not made to be changed while it runs.
@@ -376,8 +408,8 @@ Zero; DAEMONS does not use them, and they do not use your daemon.
 
 | | the Cardputer | the Cardputer ADV | the Cardputer Zero |
 |---|---|---|---|
-| **the Cap LoRa-1262** | -- | **works**: MESH, at 868 MHz | fits; not yet used |
-| **the Cap CC1101 + NFC** | -- | fits; not yet used | fits; not yet used |
+| **the Cap LoRa-1262** | -- | **works**: MESH, at 868 MHz | MESH, at 915 MHz *(not yet seen on the device)* |
+| **the Cap CC1101 + NFC** | -- | fits; not yet used | its band, and ROLL CALL *(not yet seen on the device)* |
 
 ## The Cap LoRa-1262 {#lora}
 
@@ -390,8 +422,15 @@ app's settings for every device, **LORA BAND**), and many boards use 433. The ca
 433 setting is taken as **868**: it hears the 868 boards, and the 433 ones still reach it by Bluetooth and through the
 companion.
 
-*It runs on the ADV, listening at 868 MHz; it has not yet heard another board over the air. Its GPS is not used yet.
-On the Zero, it fits the header but is not used yet.*
+*It runs on the ADV, listening at 868 MHz; it has not yet heard another board over the air. Its GPS is not used yet.*
+
+**On the Zero**, **MESH** is in **CAPS** (**M**): **NEARBY** and **CALL OUT** on one page -- who has been heard in the
+last ten minutes; a **WAVE**, one of four set words, or a word typed, to one of them or to **EVERYONE NEARBY**; and
+**O** to call out, with thirty seconds for answers. It speaks the same frames as every other LoRa board, and runs only
+while its page is open. **It sends only at 915 MHz**, never 868, and only once CAPS has been told the **868/915
+antenna** is on and a daemon is carried, at low power (**P** steps it, never above the other boards' own); otherwise
+it only listens. So the Zero and an ADV at 868 do not hear each other over the air -- set the LoRa band to **915** for
+both. *(Built and drawn on a computer, with a pretend cap; not yet seen on the device.)*
 
 ## The Cap CC1101 + NFC {#cc1101}
 
@@ -400,8 +439,13 @@ remotes, doorbells, weather sensors and car keys talk -- and an **NFC** reader, 
 made for both the ADV and the Zero. Three antennas come with it, and screw on: **315**, **433**, and **868**, which
 serves the 915 band as well. The **433** is the one to start with: it is LONGWAVE's band, and most home gear's.
 
-**It is not supported yet.** What it is meant to do is already done on other boards, and comes to the Cardputers from
-there:
+**On the Zero**, CAPS finds it, switches its band -- **315**, **433** or **915**; never 868 -- tells which antenna is
+on, and listens to the band; and **ROLL CALL** (**R**) is a radio test between your own devices: one calls, each that
+hears answers in a slot of its own, and a table says who answered and how loud, both ways. It sends only on 433 or 915,
+with that band's antenna said to be on, at very low power, and at 433 a call at most every ten seconds. *(Built; not
+yet seen on the device.)* On the ADV it is not supported yet.
+
+What it is meant to do besides is already done on other boards, and comes to the Cardputers from there:
 
 - **LONGWAVE**: **WHAT'S ON THE AIR** listens -- never sends -- across the bands, and shows each one's level and the
   bursts it heard; **FIND IT** is hot-and-cold, for finding one of your own transmitters.
@@ -426,8 +470,9 @@ other boards: M5Stack gives two and a half watts at rest, which would make **abo
 **To switch the Zero off**, **save** in the game, leave it with **ESC**, and wait for HOME to finish its **SYNC**;
 then move the **slide switch**. The switch is not a shutdown, but it is safe for the card: the Zero makes everything
 already written safe before the power goes. Only what is being written at that moment is lost -- a save going down,
-or a SYNC under way -- so wait for both. The app has no POWER OFF yet. If the Zero closes DAEMONS itself -- its Home
-key held five seconds -- the save is kept.
+or a SYNC under way -- so wait for both. Or turn it off from DAEMONS: **THE SANCTUM**, **POWER**, **TURN THE BOARD
+OFF**, which keeps the save first; the slide switch then turns it on again *(not yet seen on the device)*. If the Zero closes DAEMONS itself -- its
+Home key held five seconds -- the save is kept.
 
 ## Bringing them up to date {#updating}
 
@@ -435,7 +480,9 @@ key held five seconds -- the save is kept.
   put on.
 - **The Zero's game**: **GAMES** on HOME shows when a newer release is out; **ENTER** makes it, from your own file,
   kept since the first time.
-- **The Zero's program**: the **install script** again, from the computer.
+- **The Zero's program**: **THE SANCTUM**, **PROGRAM**, says whether a newer build is waiting; **TAKE IT** fetches
+  and checks it, and it runs from the next start (**START DAEMONS AGAIN**). **GO BACK ONE** returns to the build
+  before. No computer and no password are needed. The **install script** still does it from the computer.
 
 ## When something is wrong {#trouble}
 
@@ -458,8 +505,8 @@ The companion's wiki has a page called *Troubleshooting*, with more.
 
 ## Still to come {#coming}
 
-- On the **Zero**: RETURN, the CASINO and the routines, the LIBRARY, the radios and the caps, the camera, and
-  the game on a television.
+- On the **Zero**: RETURN, the CASINO and the routines, the LIBRARY, its Bluetooth and infrared, the caps seen on
+  the device, the camera, and the game on a television.
 - On the **Cardputer and the ADV**: their microphones, so they can be talked to; the ADV's cap's GPS.
 - The **CC1101 + NFC cap**, on the ADV and the Zero.
 
