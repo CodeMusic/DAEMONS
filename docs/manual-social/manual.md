@@ -265,12 +265,20 @@ routines, the type chart and the game's own words. **Win or lose, every daemon c
 
 1. Under **Fight with**, choose one of your daemons that is AWAY. (None away? SEND one from the game first.)
 2. **Online now** lists everyone you can ask: your own other devices -- a watch, a board, the site -- and, on the
-   exchange, other players. **BATTLE** asks one; **WITHDRAW** takes it back. A request not answered in a minute lapses.
+   exchange, other players, and players in friends' homes ([THE COMMONS](#commons)). **BATTLE** asks one;
+   **WITHDRAW** takes it back. A request not answered in a minute lapses. Each side sees both daemons' levels, and the
+   gap between them.
 3. Once it is accepted, the battle opens over every screen. Each turn, both choose a routine. A side that has not
    chosen in thirty seconds has one chosen for it; three turns missed in a row, or leaving, gives the battle away.
 
-The winner is told in the game's words. The winner gains the game's experience for the battle, and the other a third
-of it; it reaches the game at the next **SYNC**. Nobody's health is kept: a battle costs nothing.
+**Nobody online?** Leave a **CHALLENGE**: for one player or device, or for **ANYONE AT HOME**, **ANYONE ON THE
+EXCHANGE** or **ANYONE IN FRIENDS' HOMES**. It waits a day. Challenges left for you are under **CHALLENGES waiting for
+you**; **TAKE IT**, and you fight live while the daemon that left it fights by itself. Its player watches the battle
+afterwards, at their next look.
+
+The winner is told in the game's words. **A daemon's first three battles each day** give it the game's experience --
+the winner the full amount, the other a third -- and it reaches the game at the next **SYNC**; after those three, a
+battle is fought for the result alone. Nobody's health is kept: a battle costs nothing.
 
 # Friends and dreams at home {#home .t-OPAQUE}
 
@@ -368,12 +376,14 @@ For the curious: a trade is a few bits in a daemon's own record, written by the 
 Decided, and not yet built:
 
 - **Meetings on your devices** -- a watch or a board showing its daemon's meeting, a line at a time.
-- **Meeting nearby** -- two devices carrying daemons meet on their own when they pass each other.
-- **The link cable** -- the game's own TRADE CENTER and link battles, between two players' emulators.
-- **A lobby**, safe for kids, with friends, invite codes and players nearby -- and, later, **accounts** of your own,
-  beyond your home's hub.
+- **A lobby**, safe for kids, with friends, invite codes and players nearby, beyond your home's hub. The accounts it
+  needs have begun: **GUARDIAN**, a grown-up's account with a profile for each player, kept on THE COMMONS.
 - **It all just works**: install the app, choose your game, make an account, and play -- no Tailscale, devices that
   arrive ready, and their firmware kept up to date by the app.
+
+Two things once listed here have come since, and are told in **THE COMPANION**: **MET NEARBY**, where daemons
+carried past each other meet on their own, and the **LINK CABLE**, on the GAME tab's title, where two games joined at
+home meet at the Cable Club to trade.
 
 ::: note
 Every word this book quotes from the game or the app is a **DRAFT**, as the game's own are, until it is approved.
