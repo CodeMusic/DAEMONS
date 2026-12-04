@@ -142,7 +142,7 @@ You choose the face in the app: PLACES, your devices, the watch, **ITS FACE**.
 | **DAEMON** | the season's sky and weather, the day's theme, the time, your daemon walking on its hill, and the day's virtue |
 | **CLOCK** | a clock's hands, drawn over your daemon |
 | **VIRTUE** | the time large, the day's virtue, its centre and note, your steps, and a **TALK** button |
-| **TOGETHER** | three rings: steps toward ten thousand, cares out of six, steps done out of three |
+| **TOGETHER** | your daemon full size on its hill, under the season's sky and its weather, with three thin rings round the edge: steps toward ten thousand, cares out of six, steps done out of three |
 | **ORBIT** | the minutes filling the edge, the hour a bead going round |
 | **SUSPEND** | dark and dim, for the night: a crescent moon, and how long your daemon slept, and how well |
 
@@ -205,8 +205,9 @@ With no goal yet, it says so. Goals are set in the app.
 ## Your daemon's page {#daemonpage}
 
 Your daemon in its den, its name and kind and level, how it is (or *ASLEEP*), and how fed and watered it is today:
-*fed 2/3 water 1/3*. **Tap**, and four tiles open: **CARE** ([Caring for it](#care)), **INDEX** (its
-[entry](#entry)), **TALK** ([Talking](#talk)) and **DREAM** (last night's, [Nights and dreams](#nights)).
+*fed 2/3 water 1/3*. **Tap**, and its tiles open: **CARE** ([Caring for it](#care)), **INDEX** (its
+[entry](#entry)), **TALK** ([Talking](#talk)) and **DREAM** (last night's, [Nights and dreams](#nights)); swipe for
+**TOGETHER**, **SWAP**, **DIALOGUE** and **BATTLE** ([Your household](#household)).
 
 With no daemon, it tells you how to send one.
 
@@ -246,13 +247,23 @@ under *CARE FOR* your daemon's name:
 |---|---|
 | **DRINK** | *Drank.* |
 | **FEED** | *Eaten.* |
-| **TRAIN** | *Trained.* |
+| **TRAIN** | *Trained.* And it sings: its song as far as it knows it, each note rising from it in its colour ([Its song](#song)) |
 | **SLEEP** | *Asleep.* Tucked in for the night ([Nights and dreams](#nights)). While it sleeps, the tile is **WAKE** |
 
 Tap one. It is done, and you are home again. Press the crown, or hold, to go home without doing anything. In the
 evening, from six, SLEEP is outlined: it is bedtime.
 
+**Swipe** the tiles for the day's menu: **A MEAL** and **A DRINK**. Each lists the day's three -- the same on every
+device -- with what it gives and what it costs after; tap one, and that is the care given. Swipe again to go back.
+
 After a care, a panel shows how fed or watered your daemon is today, and its experience; then a word from it.
+
+## Its song {#song}
+
+Every daemon has a **song** of its own, which it learns as it grows (THE COMPANION tells it whole). A **TRAIN** on the
+watch is a lesson: your daemon tries its part on your instrument, each note rising from it in its colour, a wrong one
+shaken, and then what it learned flows back into it. *Its song:* and how much of it is known, after. Three TRAINs a
+day teach it.
 
 **Its care is the same everywhere.** Feed it on the watch, and the app knows; put it to bed on the phone, and the
 watch is dark for the night.
@@ -304,7 +315,14 @@ the Ultra's strip says ***A DREAM IS WAITING***. The **DREAM** button shows it a
 
 Now and then, later in the morning, the hub has more to say about the night: ***IT REMEMBERS MORE***.
 
-Every dream is kept in the app, under DREAMS.
+Every dream is kept in the app, under DREAMS, and on the watch's BOOKS shelf ([More on the shelf](#shelf)).
+
+## SLEEP SOUNDS (Ultra) {#sleepsounds}
+
+**ROUTINES**, **NIGHT**, **SLEEP SOUNDS**: tonight's music for your daemon, made by the companion and kept on the
+memory card, played from there for half an hour, the last ten minutes fading to nothing. While it plays the screen is
+dark and the watch's radios and location rest, to save the battery. A tap shows what is playing; a hold stops it.
+Away from any network, the newest piece kept plays.
 
 ## HOURS {#hours}
 
@@ -345,8 +363,9 @@ FIND IT needs the watch to be in reach of the companion.
 **BOOKS**, in ROUTINES or the Ultra's strip. Each book your save holds -- **THE SUBTLE LAYER**, **THE GUIDE**, the
 **NOTEBOOK** -- stands here once you have found it in the game, and not before.
 
-BOOKS opens as **tiles**, four to a screen, each with its picture: an open book for a book, a **?** for each way of
-asking, a card for the cards, four squares for THE INDEX, and, on the Ultra, a memory card for KEEP ON THE CARD.
+BOOKS opens as **tiles**, four to a screen, each with its picture: a **?** for each way of asking, a card for the
+cards, four squares for THE INDEX, then **DREAMS**, **MUSIC** and, on the Ultra, **WALKS** ([More on the
+shelf](#shelf)), an open book for each book, and, on the Ultra, a memory card for KEEP ON THE CARD.
 **Swipe** for the next four; **tap** a tile to open it. Leave BOOKS, and you are back where you opened it.
 
 A book opens on its chapters, as tiles numbered 1, 2, 3 and on. Inside a chapter, **swipe** to turn the page, and
@@ -366,11 +385,27 @@ With a book found, BOOKS also lets you **ask** it, aloud:
 
 Asking needs home; away from it, the watch says *ASK THE BOOK AT HOME*.
 
+## STORYBOOK {#storybook}
+
+**ROUTINES**, **STORYBOOK**, **TELL ME ONE**: **READ** the newest story, or choose a kind -- **BEDTIME**,
+**ADVENTURE**, **MYSTERY**, **THRILLER**, **FABLE**, **FUNNY** or **EERIE** -- and your daemon tells one. It is read a
+page at a time: the page's picture first, then its words; swipe to turn. At the end of the last page told, a tap asks
+for the next. A story of your own, typed, is the app's. *(Built, not yet tried on the wrist.)*
+
 ## THE INDEX {#index}
 
-First in BOOKS is **THE INDEX**: every daemon you have met in the game, numbered, and how many you have seen and
+After the ways of asking comes **THE INDEX**: every daemon you have met in the game, numbered, and how many you have seen and
 bound, as a list: swipe up or down to move through it. A daemon only seen says so. Tap one for its picture, its kind and types, its entry, what was written in the
 margin, and **LISTEN**.
+
+## More on the shelf {#shelf}
+
+- **DREAMS** -- every dream your daemon has had, newest first, each with its title and the night it came from, to read
+  again and **LISTEN** to. On the Ultra it is kept on the card, so it opens away from any network.
+- **MUSIC** -- the game's own music, the tracks the companion keeps, played on the watch; on the Ultra each is kept on
+  the card once heard, and plays from there after.
+- **WALKS** (Ultra) -- a day's walks, drawn with no network from what the card kept: north up, a ring where each began
+  and a dot where it ended, how far, and a scale. **Swipe** for the next day. No streets are drawn under them.
 
 ## The memory card (Ultra) {#sd}
 
@@ -423,6 +458,26 @@ ALL IS WELL**. **CALL OUT** asks who is near, and waits half a minute for answer
 **CHORUS** does something for every daemon in reach at once: **WAVE**, **BOW**, **HUM A TUNE**, **DANCE**, **SHARE A
 BERRY**, **GLOW**, **CALL OUT**, **SETTLE TO REST**, **CHEER**, **INVITE TO PLAY**. **WHAT CAME** shows what others
 did to yours. Anything that came while the watch slept is shown when it wakes.
+
+## Your household {#household}
+
+Your daemon's page has four more tiles, for the other devices at home that carry a daemon:
+
+- **TOGETHER** -- choose another device, and the two daemons share one space, shown on both: a care given on either is
+  drawn between them, and both eat or drink it. **APART** ends it.
+- **SWAP** -- choose another device, and the two trade the daemons they carry.
+- **DIALOGUE** -- once two devices are TOGETHER, the two daemons talk at length: **STANDARD** or **TWO VOICES**, how
+  many turns each, then say aloud what they should talk about. Each line comes as a bubble; tap one to hear it.
+  **INTEGRATE**, at the end, has the house's mind write the talk up as one piece. **PLAYING TOGETHER** tells it as
+  **IN DIALOGUE**.
+
+## BATTLE {#battle}
+
+**BATTLE**, on your daemon's page, asks a device or a player online to battle, as the app's BATTLE does (**PLAYING
+TOGETHER** tells it whole). A battle asked of your watch shows over any screen -- never over a night's sleep --
+**ACCEPT** or **DECLINE**, for a minute. In the battle, both daemons and their health, and the turn's lines in the
+game's words; **tap** for your four routines, and choose one in thirty seconds or one is chosen for you. **Hold
+twice** to leave, and give the battle away. The experience reaches the game at the next SYNC.
 
 ## Cards and TOUCH (Ultra) {#cards}
 
@@ -482,6 +537,12 @@ A day on the wrist is a good day's charge. To make it last longer:
 
 The watch's software is put on, and brought up to date, by its cable, from the computer that runs the companion: the
 companion's **update script**, told which watch it is. The companion's wiki, *Flashing and linking*, has every step.
+
+**The Ultra can also be brought up to date with no cable.** Now and then, on its charger or awake, it asks the
+companion for the newest build and copies it onto its memory card, checking it as it comes, and says ***UPDATE
+READY***. It installs only when told: **UPDATE**, on the watch's page in the app's PLACES, with a second tap to be
+sure -- on the charger, or above a third of its battery. It then starts again on the new build; the old one is kept
+until the new one has started.
 
 If the computer cannot reach the watch to update it, hold the watch's **BOOT** button, press **RST**, and let go.
 If the watch looks lifeless after an update, press **RST** once.
