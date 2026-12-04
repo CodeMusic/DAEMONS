@@ -95,7 +95,7 @@ Download these in TiinyOS. Each is what Tiiny measured on its own device; yours 
 | **your daemons' talk** | Qwen3.6-35B-A3B | 36 to 47 words-pieces a second |
 | quick lines, many at once | Qwen3.5-9B | 34 to 50 a second, first word in 3.5 s |
 | **hearing you** | Qwen3-ASR-1.7B | 8 seconds of speech heard in about 3 |
-| **voices** | Qwen3-TTS-12Hz-1.7B-CustomVoice | not published yet |
+| **voices** | Qwen3-TTS-12Hz-1.7B-VoiceDesign: a new voice from a written description | not published yet |
 | dream pictures, later | Z-Image-Turbo | about a minute a picture |
 
 Several can be loaded at once, as long as their shares of the Tiiny's processor add up to no more than all of it.
@@ -122,19 +122,21 @@ every door the Tiiny has. **Keep it out of anything shared**: not in a file in a
 
 ## Through LiteLLM, the usual way {#litellm}
 
-roverbyteseer already runs **LiteLLM** on port 4000, one address and key for every model in the house. Add the Tiiny's
-thinker under `model_list` in its `config.yaml`:
+roverbyteseer already runs **LiteLLM** on port 4000, one address and key for every model in the house. The companion
+sets it up: from the companion's folder on roverbyteseer, run
 
-```yaml
-  - model_name: tiiny-35b
-    litellm_params:
-      model: openai/Qwen3.6-35B-A3B
-      api_base: http://<its address>/openai/v1
-      api_key: os.environ/TIINY_KEY
+```
+seer/bindSeer.sh
 ```
 
-Put the key in roverbyteseer's environment as `TIINY_KEY`, never in the file, and restart LiteLLM. The address the hub
-is given is then **`http://roverbyteseer:4000/v1`**.
+Its first question is **Is a Tiiny plugged into this machine?** Answer yes, and give the address and key `tiiny auth
+key` printed. It writes LiteLLM's settings, keeps the key in a file of its own that is never committed, starts the
+Tiiny's streamed voice on port **4001**, and ends by printing **what to give the hub**. Run it again at any time; it
+offers your last answers.
+
+LiteLLM then answers by four names, whatever is behind them: **`seer-talk`**, the big thinker; **`seer-quick`**, the
+quick one; **`seer-hear`**, hearing; and **`seer-voice`**, the voice. The Tiiny's own older names, `tiiny-35b` and the
+rest, are kept too. The address the hub is given is **`http://roverbyteseer:4000/v1`**.
 
 ## Or straight to the Tiiny {#straight}
 
@@ -155,8 +157,11 @@ On the companion (the app, or the site, on the hub), open **SETTINGS**, then **W
 
 1. **Its address**: `http://roverbyteseer:4000/v1`, or the Tiiny's own, ending `/openai/v1`. It must end in `/v1`.
 2. **Its key**: LiteLLM's key, or the Tiiny's. Once kept, the box says *its key is kept* and never shows it again.
-3. **Its model**: `tiiny-35b` through LiteLLM, or `Qwen3.6-35B-A3B` straight. Leave it empty and the hub takes the
-   first thinker the Tiiny lists.
+3. **Its model**: `seer-talk` (or `tiiny-35b`) through LiteLLM, or `Qwen3.6-35B-A3B` straight. Leave it empty and
+   the hub takes the first thinker the Tiiny lists. The boxes below it take the rest of what the setup printed: **its
+   quick thinker**, for talking (`seer-quick`); **its hearing model** (`seer-hear`); **its voice model**
+   (`seer-voice`); and **its voice, streamed** (`http://roverbyteseer:4001/v1`). Each left empty falls back as its box
+   says.
 4. Press **Look for it**. Under it the hub says **Answering**, and how many models it found, or **Not answering yet**.
 5. Choose **The Tiiny** at the top of the card. The choice only appears once an address is given.
 
@@ -230,8 +235,8 @@ The last paragraph -- how to speak -- is yours to write. The companion's server 
 | **the box** | what it runs on: "a BOX in the den" | `POST /api/self` with `box` |
 | **the instructions** | how it speaks; replaces the paragraph above | `POST /api/self` with `instructions` |
 
-`GET /api/self?length=full` shows the self exactly as the Tiiny is given it. The **mind portal**, coming on the site, will
-show and set all of this with a tap.
+`GET /api/self?length=full` shows the self exactly as the Tiiny is given it, and so does **SELF** in **THE MIND ›**,
+under your daemon's card on DAEMON ([What has come since](#since)).
 
 ::: safe
 **What leaves your house.** The full self has your name and a month of your days in it. It goes only to the Tiiny, in
@@ -265,22 +270,26 @@ be measured. Since the Tiiny lives beside roverbyteseer, the plinth can also hol
 | **Answering: 0 models** | it is reached but holds no thinker | download the 35B in TiinyOS, or name the model by hand |
 | **The Tiiny is not a choice** | no address is kept yet | give the address and press Look for it |
 | **The answer came from the module** | the Tiiny was away or slow for that talk | nothing: the talk went down the line, as it should. Check the dot. |
+| **After a restart, or a TiinyOS update, it stops answering** | its models come back unloaded, or one was removed | in TiinyOS's Model Management, tick the 35B, the ASR, the voice and the 9B again; download any that went. The hub's MIND says which are not loaded |
 | **TiinyOS will not install** | the computer is not Apple Silicon with macOS 15+, or Windows 11 | set it up on another computer; the hub only needs the network after |
 
 {{daemons FAULT}}
 
-# Coming next {#next .t-EMERGENT}
+# What has come since {#since .t-EMERGENT}
 
-The Tiiny is the start of a bigger mind. These are planned, in the companion's TODO:
+The Tiiny was the start of a bigger mind. Three of the things this chapter once listed as planned are built, and told
+in **THE COMPANION**:
 
-- **Voices for every daemon (C-251).** Each daemon gets a **voice recipe**, a base voice and a description from its type
-  and family, beside its INDEX entry. Fixed lines are spoken ahead and kept on the hub, so they cost nothing to say;
-  only chat is spoken live. The voice can carry the mood: a little slower when sad.
-- **Memory, made at night (C-253).** While a daemon sleeps, the Tiiny folds the day into one paragraph and the month into a
-  few, writes the dream from the day, and keeps a shelf of moments. Your daemon will remember the lake.
-- **The mind portal (C-254).** A page on the site to look around your daemon's mind. It opens on **NOW**: how it feels,
-  shown as its face, its colour and the weather in its room, with the words a tap away. Then YESTERDAY, THE MONTH,
-  DREAMS (the companion's and the game's side by side), KEPT, VOICE and SELF.
-- **Pictures for dreams.** The night's dream drawn in the house style, waiting in the app in the morning.
+- **A voice for every daemon (C-251).** Its type sets its family's voice, and its kind adds a pitch, a pace and a
+  habit of its own, so no two kinds sound alike. Fixed lines are spoken ahead and kept, so they cost nothing to say;
+  only talk is spoken live.
+- **Memory, made at night (C-253).** Once a day, after it wakes, the house's mind folds yesterday into a paragraph and
+  rewrites the month the same size, and keeps a shelf of moments worth keeping. Your daemon will remember the lake.
+- **A look inside (C-254).** **THE MIND ›**, under your daemon's card: **NOW** -- its face, the colour of what it
+  feels and the weather in its room, the words a tap away -- then both dreams, the companion's and the game's side by
+  side, its voice, its **SELF**, and what it **REMEMBERED**, each memory with **FORGET**.
+
+Still to come: **pictures for dreams**, the night's dream drawn in the house style, waiting in the app in the
+morning.
 
 {{daemons ROVERBYTE}}
