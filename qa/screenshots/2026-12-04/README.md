@@ -109,3 +109,9 @@ T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box draw
 T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
 
 ![4Dec2026 - T657 - FIVE ISLAND in pictures - 18](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2018.png)
+
+### 4Dec2026 - T613 - GROWTHs choruses, the ROVERCUB line - 19
+
+T-613's hidden choruses, GROWTH's 12 lines (DRAFT): each line sung whole, its chorus in italics between the verses, on the line's old cry.
+
+![4Dec2026 - T613 - GROWTHs choruses, the ROVERCUB line - 19](4Dec2026%20-%20T613%20-%20GROWTHs%20choruses%2C%20the%20ROVERCUB%20line%20-%2019.png)
