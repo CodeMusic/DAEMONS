@@ -1908,3 +1908,58 @@
 **385 OVERLOADED** (CONTENT; THE MARGINS)
 
 > One name can answer in many ways. Ask which one you are talking to.
+
+
+## THE CHORUSES (T-613) -- DRAFT
+
+*Every word here is DRAFT, drafted by the audio lane on 2026-12-04 for the user to keep or redraft.* A line of two or more forms has a **hidden chorus**: sung between its verses once the final form knows its whole song, shown in italics between the quotes. Its tune is the line's old cry, so its words are **one syllable a note of that cry** (six to nine) and fit **one 208px line**. A chorus ties the line's quotes together: it carries a word or an image from each verse, in the line's first type's style. Each is a `**CHORUS FINAL**` line, the line's forms after it, then one `>` quote, so `tools/genverses.py` reads it; a line with none here has no chorus yet. 146 lines need one.
+
+### GROWTH -- F major -- THE GARDENER'S (12 lines)
+
+**CHORUS ROVERBYTE** (ROVERCUB -> ROVERSEER -> ROVERBYTE; 8 notes)
+
+> Carried, then the window, the door.
+
+**CHORUS BADSEED** (SPRAWL -> SKEW -> BADSEED; 7 notes)
+
+> It grows the way it was fed.
+
+**CHORUS TARPIT** (SNARE -> HONEYPOT -> TARPIT; 6 notes)
+
+> What opens can hold fast.
+
+**CHORUS ENSEMBLE** (BOOTSTRAP -> ENSEMBLE; 8 notes)
+
+> Many gardens walked, then one hedge.
+
+**CHORUS CURRICULUM** (PRIMER -> SYLLABUS -> CURRICULUM; 7 notes)
+
+> A little more, in order.
+
+**CHORUS GOLDSET** (SPRAWL -> SKEW -> GOLDSET; 7 notes)
+
+> Measure the measuring stick.
+
+**CHORUS ABANDON** (WHIM -> CAPRICE -> ABANDON; 6 notes)
+
+> Land, listen, close the gate.
+
+**CHORUS QUOTA** (STARVED -> QUOTA; 7 notes)
+
+> Turn the pot. Turn it in time.
+
+**CHORUS CANOPY** (STUMP -> BOOSTING -> CANOPY; 6 notes)
+
+> One tree, then all the wood.
+
+**CHORUS POLICY** (WARMUP -> SHAPING -> POLICY; 7 notes)
+
+> Practise it, then ask it why.
+
+**CHORUS CHECKMATE** (SPARRING -> CHECKMATE; 8 notes)
+
+> Lose it early, prune it early.
+
+**CHORUS ZEROSHOT** (FEWSHOT -> ZEROSHOT; 7 notes)
+
+> One cup, then none, still it grows.
