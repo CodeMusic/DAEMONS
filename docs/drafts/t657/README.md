@@ -441,3 +441,32 @@ For `port_t657.py` to write this batch:
 - add the twelve THREE ISLAND `text.inc` files to `FILES` (`data/text/trainers.inc` is already there).
 
 `emoji_with_spoon` needs SPOON in the vocabulary and the charmap (`genemojifont.py`) before it can replace `emoji`.
+
+## Batch 4: FOUR ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04 while the user was away, by the precedents the user set for batches 2
+and 3 on 2026-12-01. No new glyph: the 76 suffice. One question went to the user (below).*
+
+### Decided by precedent (the user's choices of 2026-12-01)
+
+1. **Visitors**: AL (the rival, on his EGG) and the CORPUS grunt in STILLFALL CAVE keep their words, 7 lines.
+2. **Mechanics stay words**: the DAY-CARE's no room for the EGG, money short, the party full, and the price before
+   YES/NO (`DayCare_Text_ItWillCostX`). The two receipts (`ReceivedEgg`, `TookBackMon`) are narration.
+3. **TULIKKO speaks in pictures**, as the GARDEN OF ECHOES' hare, magpie and mole do: an islander, and every person an
+   animal. Its sparks are `FIRE ARROW_UP`; the conjugate light's two colours are `FIRE TOGETHER FIRE`.
+4. **The DAY-CARE couple speak in pictures** (`data/text/day_care.inc`, printed only on FOUR ISLAND; Route 5's man
+   has his own words). The DAY-CARE is `DAEMON HOME`; a wife or husband `HEART PERSON`; the species and levels the
+   game fills in stay as printed. The one-daemon rule is drawn, as ONE ISLAND's MIK rule was.
+5. **The BLOCK WRITE tutor speaks in pictures** (his words live in the centre's file): the move is
+   `BIG ARROW_DOWN FIGHT`, a weight coming down; the party menu and YES/NO stay words, as TWO ISLAND's tutor.
+6. **CORPUS is kept as a name** (`NAME:CORPUS`), as names stay letters.
+
+### Asked (T-657, 2026-12-04)
+
+**PHLEGMATIC** was born on FOUR ISLAND and sits on the REVIEW BOARD. Her 8 lines (her house, STILLFALL CAVE) stay in
+words until the user answers; `emoji_proposed` on each holds the pictures, ready to move into `emoji`. The
+recommendation is words: she has lived on the mainland, and the islanders around her answer in pictures.
+
+Built: FOUR ISLAND **40 lines in pictures** across 5 files (the town 9, the tutor's house 1 and his 4 in the
+centre's file, the centre's 3 islanders, the mart 2, the DAY-CARE 21); **21 kept in words** (8 PHLEGMATIC's, asked;
+7 visitors'; 6 mechanics and narration). The widest built line is 150px. `speech4.json` carries the decisions.

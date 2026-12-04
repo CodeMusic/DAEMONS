@@ -1,0 +1,526 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "batch": 4,
+ "four_island": [
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_LoreleiHasReturned",
+   "speaker": "islander (woman by PHLEGMATIC's house, before the CORPUS is gone)",
+   "words": "PHLEGMATIC has returned.\\pDid she find the city life too\\nstressful, I wonder?$",
+   "emoji": "NAME:PHLEGMATIC _ HOME ARROW_DOWN EXCLAIM | MANY HOME _ MIND BREAK / QUESTION …",
+   "notes": "Home again, here; the city (MANY HOME, the ONE ISLAND convention) as a mind broken, and a question left hanging."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_LoreleiMetLaprasAsChild",
+   "speaker": "islander (the same woman, after)",
+   "words": "PHLEGMATIC has gone back.\\pShe told the CORPUS people in\\nSTILLFALL CAVE to keep their hands\\loff the DAEMON there.\\pShe didn't raise her voice. They\\nleft anyway.$",
+   "emoji": "NAME:PHLEGMATIC _ MANY HOME ARROW_RIGHT | NAME:PHLEGMATIC _ CAVE ICE / NAME:CORPUS PEOPLE _ DAEMON HAND NO | MOUTH ARROW_DOWN … | NAME:CORPUS PEOPLE _ WALK ARROW_RIGHT",
+   "notes": "CORPUS kept as a name (an organisation, as names stay letters), its people PEOPLE. 'She didn't raise her voice' as the mouth brought low and silence; they walk away."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_RivalAlreadyGotEggBeSmellingYa",
+   "speaker": "AL (the rival)",
+   "words": "{RIVAL}: {PLAYER}.\\pWhat are you doing in THE MARGINS?\\pYou keep turning up wherever I\\nhave just been.\\pI have my EGG already. There is\\nnothing else here for me.\\pYou do not know about EGGS. I can\\ntell.\\pThat will cost you pages in the\\nGLOBAL INDEX.\\pSomebody we both know is on this\\nisland.\\pGo and look, if you want to know.\\pI do not have the time.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor: keeps words (the precedent of HOLT, the ROCKETs, the bikers; the user, 2026-12-01)"
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_LoreleiHasLotsOfStuffedDolls",
+   "speaker": "a child hiding",
+   "words": "Oh, you found me!\\pPHLEGMATIC sits by the water a\\nwhole day when she comes home.\\pGrown-ups say she's wasting time.\\nShe says the water isn't.$",
+   "emoji": "EXCLAIM _ YOU SEARCH _ ME SMILE | NAME:PHLEGMATIC _ HOME ARROW_DOWN / WATER _ WAIT SUN | PEOPLE BIG _ TIME_NOW NO GOOD / NAME:PHLEGMATIC _ WATER TIME_NOW GOOD",
+   "notes": "Grown-ups as PEOPLE BIG (against the CHILD who speaks). Wasting time as time not good; the water's time good."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_MadeSlushieUsingIcefallCaveIce",
+   "speaker": "a girl with a slushie",
+   "words": "Ooh, chilly!\\pI made a slushie using ice I\\nshaved inside STILLFALL CAVE.\\pIt's chilly and tasty!$",
+   "emoji": "ICE EXCLAIM | ME _ CAVE ICE ARROW_RIGHT FOOD | ICE FOOD _ GOOD SMILE EXCLAIM",
+   "notes": "STILLFALL CAVE as CAVE ICE, here and below."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_SouthWindDawn",
+   "speaker": "islander (T-528's line on the south wind's dawn)",
+   "words": "Down here it's the dawn the\\nsouth wind brings.\\pUp north they think it's theirs.$",
+   "emoji": "ARROW_DOWN _ WIND ARROW_UP _ SUN | ARROW_UP PEOPLE MIND / SUN _ ARROW_UP HOME …",
+   "notes": "Here, the wind from the south carries the sun up; the north thinks the sun is the north's -- and the ellipsis, which does not correct them."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_TulikkoSweep",
+   "speaker": "TULIKKO (the fox, an islander; animals speak in pictures, the GARDEN OF ECHOES' hare, magpie and mole, the user 2026-12-01)",
+   "words": "Sweep, sweep. Snow likes to go\\nback where it came from.$",
+   "emoji": "WIND WIND _ ICE / ICE ARROW_LEFT _ HOME SMILE",
+   "notes": "The sweeping tail as wind; the snow going back home."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_TulikkoMended",
+   "speaker": "TULIKKO",
+   "words": "Somebody mended something old.\\nLook up. The sky noticed.$",
+   "emoji": "PERSON _ BOOK BREAK ARROW_RIGHT BOOK GOOD | ARROW_UP _ EYE EXCLAIM / ARROW_UP EYE YES",
+   "notes": "'Something old' is the UNITY BOOK, mended: a broken book become a good one. The sky is ARROW_UP, and it saw."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_TulikkoLightNight",
+   "speaker": "TULIKKO",
+   "words": "Every flick of my tail goes up\\nand stays up.\\pDon't tell anyone. They think\\nit's the wind.$",
+   "emoji": "ME _ FIRE ARROW_UP / FIRE ARROW_UP _ WAIT | MOUTH NO EXCLAIM / PEOPLE MIND _ WIND …",
+   "notes": "The sparks are fox fires (revontulet): FIRE rising and staying. Tell no one; they think it is the wind."
+  },
+  {
+   "map": "FourIsland",
+   "label": "FourIsland_Text_TulikkoConjugate",
+   "speaker": "TULIKKO (the conjugate light)",
+   "words": "Both colours! My cousin's sweeping\\non the other side tonight, too.$",
+   "emoji": "FIRE TOGETHER FIRE EXCLAIM / FAMILY _ WIND WIND / SEA ARROW_UP _ MOON TIME_NOW",
+   "notes": "Both colours as two fires together (the font draws in one ink, so the two lines are two fires). The cousin over the sea to the north, sweeping tonight."
+  },
+  {
+   "map": "FourIsland_House1",
+   "label": "FourIsland_House1_Text_YoureAwfullyHeavy",
+   "speaker": "a man bouncing with the tutor",
+   "words": "There! Boing!\\nYou're awfully heavy!$",
+   "emoji": "EXCLAIM _ ARROW_UP ARROW_DOWN / YOU _ BIG BIG EXCLAIM",
+   "notes": "Boing as up and down."
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "Text_BodySlamTeach",
+   "speaker": "the BLOCK WRITE tutor",
+   "words": "Ready? Boing!\\pWe're having a BLOCK WRITE match\\nto see who wimps out first.\\pIf you were to join us, you'd be\\nsquashed like a bug, though…\\pHow about I teach BLOCK WRITE to\\na DAEMON of yours instead?$",
+   "emoji": "QUESTION _ ARROW_UP ARROW_DOWN EXCLAIM | ME PERSON _ BIG ARROW_DOWN FIGHT / LOSE QUESTION | YOU ARROW_RIGHT _ YOU BREAK … | ME _ BIG ARROW_DOWN FIGHT / ARROW_RIGHT _ YOU DAEMON QUESTION",
+   "notes": "BLOCK WRITE (a body slam) as BIG ARROW_DOWN FIGHT: a big weight coming down. Who wimps out first as LOSE?; join and you break. YES/NO follows in the menu, which stays words (TWO ISLAND's tutor)."
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "Text_BodySlamDeclined",
+   "speaker": "the tutor",
+   "words": "Come again!\\nBoing!$",
+   "emoji": "HAND _ AGAIN / ARROW_UP ARROW_DOWN EXCLAIM"
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "Text_BodySlamWhichMon",
+   "speaker": "the tutor",
+   "words": "Which DAEMON wants to learn how to\\nBLOCK WRITE?$",
+   "emoji": "DAEMON QUESTION",
+   "notes": "Before the party menu, which names them (TWO ISLAND's TutorWhichMon)."
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "Text_BodySlamTaught",
+   "speaker": "the tutor",
+   "words": "Boioing!$",
+   "emoji": "ARROW_UP ARROW_DOWN ARROW_UP EXCLAIM",
+   "notes": "Boioing: one bounce more."
+  },
+  {
+   "map": "FourIsland_LoreleisHouse",
+   "label": "FourIsland_LoreleisHouse_Text_IfAnythingWereToHappenToIsland",
+   "speaker": "PHLEGMATIC",
+   "words": "PHLEGMATIC: There's something\\nweighing heavily on my mind.\\pIf anything were to happen on\\nthe island where I was born…\\pI wouldn't know about it if I\\nwere in the DAEMON LEAGUE.\\pI wonder if that would make\\nme irresponsible to my home…$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "MIND _ ROCK … | ISLAND _ BREAK QUESTION / ME HOME | ME _ MANY HOME / ISLAND EYE NO | ME HOME _ HAND NO QUESTION …"
+  },
+  {
+   "map": "FourIsland_LoreleisHouse",
+   "label": "FourIsland_LoreleisHouse_Text_IllReturnToLeagueInShortWhile",
+   "speaker": "PHLEGMATIC",
+   "words": "PHLEGMATIC: So, you managed to\\nsolve all the problems here?\\pThat's wonderful.\\pThat means there isn't any reason\\nfor me to be here all the time.\\pThank you…\\pI'll return to the DAEMON LEAGUE\\nin a short while.$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "YOU _ ISLAND GOOD QUESTION | GOOD GOOD | ME ARROW_DOWN _ WAIT NO | HEART HAND … | ME _ MANY HOME ARROW_RIGHT / TIME_FUTURE"
+  },
+  {
+   "map": "FourIsland_LoreleisHouse",
+   "label": "FourIsland_LoreleisHouse_Text_WillDoWhatICanHereAndNow",
+   "speaker": "PHLEGMATIC",
+   "words": "I don't know what will happen in\\nthe future, but…\\pI will do what I can here and now.\\nThat's all I can do.$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "TIME_FUTURE _ ME MIND NO … | ARROW_DOWN TIME_NOW _ ME HAND / YES"
+  },
+  {
+   "map": "FourIsland_LoreleisHouse",
+   "label": "FourIsland_LoreleisHouse_Text_StuffedMonDollsGalore",
+   "speaker": "narration (an object)",
+   "words": "Stuffed DAEMON dolls galore!$",
+   "emoji": null,
+   "notes": "narration: stays words"
+  },
+  {
+   "map": "FourIsland_Mart",
+   "label": "FourIsland_Mart_Text_LoreleiGrewUpOnThisIsland",
+   "speaker": "an old man in the mart (not the clerk)",
+   "words": "Somebody from this island sits\\non the REVIEW BOARD now.\\pYou would know the name.\\nI knew the child.\\pWhen PHLEGMATIC was just a\\ntyke, I taught her about DAEMON.$",
+   "emoji": "ARROW_DOWN ISLAND PERSON / MANY HOME _ PEOPLE STAR STAR | YOU EYE _ STAR / ME EYE _ CHILD | TIME_PAST _ NAME:PHLEGMATIC CHILD / ME BOOK ARROW_RIGHT _ DAEMON",
+   "notes": "The REVIEW BOARD as famous people in the city (PEOPLE STAR STAR). You know the star; I knew the child -- the line's turn kept. Her name arrives last, as the words have it."
+  },
+  {
+   "map": "FourIsland_Mart",
+   "label": "FourIsland_Mart_Text_IcefallCaveIsFrigid",
+   "speaker": "a woman in the mart",
+   "words": "THE MARGINS are warm,\\npeople say, and they are.\\pAll but one room of them.\\pSTILLFALL CAVE is frigid because\\nof the DAEMON that live in it.$",
+   "emoji": "ISLAND MANY _ HOT / PEOPLE MOUTH _ YES YES | HOME HOME HOME HOT _ HOME ICE | CAVE ICE _ ARROW_LEFT _ DAEMON",
+   "notes": "All but one room: three warm rooms and one cold one. The cold comes from the daemon."
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "FourIsland_PokemonCenter_1F_Text_RareIceMonsInCave",
+   "speaker": "islander in the centre",
+   "words": "There's a rare kind of FROZEN\\nDAEMON that lives in the cave.\\pWe get a lot of visitors hoping to\\nsee that DAEMON.$",
+   "emoji": "CAVE _ DAEMON ICE STAR | PEOPLE PEOPLE BOAT ARROW_DOWN / DAEMON EYE QUESTION",
+   "notes": "A rare one as STAR (the vocabulary's 'first, famous'). Visitors by boat, hoping to see it."
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "FourIsland_PokemonCenter_1F_Text_DayCarePeopleFoundEggBefore",
+   "speaker": "islander in the centre",
+   "words": "Oh? A DAEMON EGG? …I have no\\nidea.\\p…Oh, wait. The DAY-CARE people in\\ntown were saying something.\\pThey said that they'd found EGGS\\nbefore on their property.$",
+   "emoji": "QUESTION _ EGG QUESTION / … ME MIND NO | … EXCLAIM / DAEMON HOME PEOPLE _ MOUTH | TIME_PAST _ EGG EGG / DAEMON HOME SEARCH",
+   "notes": "The DAY-CARE as DAEMON HOME, its keepers DAEMON HOME PEOPLE."
+  },
+  {
+   "map": "FourIsland_PokemonCenter_1F",
+   "label": "FourIsland_PokemonCenter_1F_Text_NewPokemonJournalHasntArrived",
+   "speaker": "islander in the centre",
+   "words": "What's this?\\pThe new DAEMON JOURNAL hasn't\\narrived on this island?$",
+   "emoji": "QUESTION | BOOK DAEMON TIME_NOW / ISLAND ARROW_DOWN NO QUESTION",
+   "notes": "The new JOURNAL as a book of daemons, now; not come down to the island."
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_LoreleiKeepHandsOffMons",
+   "speaker": "PHLEGMATIC",
+   "words": "PHLEGMATIC: Put them back.\\pI was raised on the other side\\nof that wall.\\pI know what is in there.\\nYou do not.$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "DAEMON ARROW_LEFT EXCLAIM | ME _ ROCK ARROW_LEFT / CHILD HOME | ME EYE YES / YOU EYE NO"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_ShutItLadyLeaveUsBe",
+   "speaker": "a CORPUS grunt",
+   "words": "Aww, shut it, lady, and leave\\nus be.\\pDon't let your glasses get all\\nsteamed up!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor: keeps words (the precedent of HOLT, the ROCKETs, the bikers; the user, 2026-12-01)"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_LoreleiPlayerHelpMeKickPoachersOut",
+   "speaker": "PHLEGMATIC",
+   "words": "PHLEGMATIC: {PLAYER}?! What\\nare you doing here?\\pNo, we can talk later. Right\\nnow, I need your help.\\pHelp me kick these poachers out\\nbefore they do anything else.\\pThey've been binding DAEMONS\\nhere, then selling them off!\\pAre you ready? You take that\\none, please!$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "{PLAYER} QUESTION EXCLAIM | MOUTH _ TIME_FUTURE / TIME_NOW _ HAND QUESTION | PEOPLE ARROW_RIGHT _ CAVE NO | DAEMON HAND _ GEM ARROW_RIGHT EXCLAIM | YOU _ PERSON FIGHT / ME _ PERSON FIGHT"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_GruntIntro",
+   "speaker": "a CORPUS grunt",
+   "words": "W-what?!\\pWho says we can't do what we want\\nwith the DAEMON we bind?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor: keeps words (the precedent of HOLT, the ROCKETs, the bikers; the user, 2026-12-01)"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_GruntDefeat",
+   "speaker": "a CORPUS grunt",
+   "words": "We didn't plan on this!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor: keeps words (the precedent of HOLT, the ROCKETs, the bikers; the user, 2026-12-01)"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_LoreleiWhereHaveYouTakenMons",
+   "speaker": "PHLEGMATIC",
+   "words": "PHLEGMATIC: That was quick.\\pWhere have you taken the ones\\nyou already have?\\pI am not asking twice.$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "TIME_NOW GOOD | DAEMON DAEMON _ ARROW_RIGHT QUESTION | QUESTION AGAIN NO"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_NotTellingYouThat",
+   "speaker": "a CORPUS grunt",
+   "words": "N-no way!\\nI'm not telling you that!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor: keeps words (the precedent of HOLT, the ROCKETs, the bikers; the user, 2026-12-01)"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_LoreleiWellDeepFreezeYou",
+   "speaker": "PHLEGMATIC",
+   "words": "PHLEGMATIC: If you won't\\nconfess, we'll deep-freeze you.\\pMy FERRY is furious for what\\nyou've done to its friends.\\pGo, FERRY! FREEZE…$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "MOUTH NO QUESTION / YOU _ ICE ICE ICE | DAEMON _ FIRE MIND / DAEMON DAEMON BREAK | NAME:FERRY EXCLAIM _ ICE …"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_OkayRocketWareHouseFiveIsland",
+   "speaker": "a CORPUS grunt",
+   "words": "Wawaah! Okay! I'll talk!\\pThe DAEMONS are in the CORPUS\\nWAREHOUSE on FIVE ISLAND.\\pThere! I said it! We'll be going\\nnow!\\p…But I doubt you'll ever make it\\ninto the CORPUS WAREHOUSE!\\pHeheheheh!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor: keeps words (the precedent of HOLT, the ROCKETs, the bikers; the user, 2026-12-01)"
+  },
+  {
+   "map": "FourIsland_IcefallCave_Back",
+   "label": "FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful",
+   "speaker": "PHLEGMATIC",
+   "words": "{PLAYER}, thank you.\\pI was born and raised here on\\nthese islands.\\pThey kept a ledger. Every one of\\nthem, numbered, with a price.\\pVery neat. That is the part I\\nwill keep seeing.$",
+   "emoji": null,
+   "visitor": null,
+   "asked": "ASKED (T-657, 2026-12-04): PHLEGMATIC was born on FOUR ISLAND and sits on the REVIEW BOARD -- islander or visitor? Words until answered; emoji_proposed is the alternative",
+   "emoji_proposed": "{PLAYER} _ HEART HAND | ME _ ISLAND CHILD / ISLAND HOME | PEOPLE BOOK _ DAEMON DAEMON DAEMON / GEM GEM GEM | BOOK GOOD … / EYE AGAIN AGAIN"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_ImDaycareManSpeakToMyWife",
+   "speaker": "the DAY-CARE MAN",
+   "words": "I'm the DAY-CARE MAN.\\pI help take care of the precious\\nDAEMON of USERS.\\pIf you'd like me to raise your\\nDAEMONS, have a word with my wife.$",
+   "emoji": "ME _ DAEMON HOME PERSON | ME HAND _ PEOPLE DAEMON / HEART | YOU DAEMON ARROW_UP QUESTION / ME HEART PERSON _ MOUTH",
+   "notes": "The DAY-CARE as DAEMON HOME; his wife as HEART PERSON (ONE ISLAND's boyfriend far away). Raising as ARROW_UP."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_DoYouWantEgg",
+   "speaker": "the DAY-CARE MAN",
+   "words": "Ah, it's you!\\pWe were raising your DAEMON, and\\nmy goodness, were we surprised!\\pYour DAEMON had an EGG!\\pWe don't know how it got there, but\\nyour DAEMON had it.\\pYou do want it, yes?$",
+   "emoji": "EXCLAIM _ YOU SMILE | ME ME _ YOU DAEMON ARROW_UP / EXCLAIM EXCLAIM | YOU DAEMON _ EGG EXCLAIM | EGG _ ME MIND NO … / YOU DAEMON EGG YES | EGG ARROW_RIGHT YOU _ YES QUESTION",
+   "notes": "Five pages, as the words. YES/NO follows in the menu."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_YourMonIsDoingFine",
+   "speaker": "the DAY-CARE MAN",
+   "words": "Ah, it's you! Good to see you.\\nYour {STR_VAR_1}'s doing fine.$",
+   "emoji": "EXCLAIM _ YOU SMILE / {STR_VAR_1} _ GOOD",
+   "notes": "The species kept as a name (TWO ISLAND's cape tutor)."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_IllKeepIt",
+   "speaker": "the DAY-CARE MAN",
+   "words": "Well then, I'll keep it.\\nThanks!$",
+   "emoji": "GOOD _ EGG ARROW_LEFT ME / HEART HAND EXCLAIM"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_YouHaveNoRoomForIt",
+   "speaker": "the DAY-CARE MAN",
+   "words": "You have no room for it…\\nCome back when you've made room.$",
+   "emoji": null,
+   "keep_words": true,
+   "notes": "DECIDED words by precedent: a MECHANIC (the full-bag lines, the user, 2026-12-01); the emoji is not drafted (the party is full, the EGG waits)"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_ReceivedEgg",
+   "speaker": "narration",
+   "words": "{PLAYER} received the EGG from\\nthe DAY-CARE MAN.$",
+   "emoji": null,
+   "notes": "narration (a receipt): stays words, as every island's narration"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_TakeGoodCareOfIt",
+   "speaker": "the DAY-CARE MAN",
+   "words": "Take good care of it.$",
+   "emoji": "EGG _ HEART HAND",
+   "notes": "Care as heart and hand."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_YourMonsAreDoingFine",
+   "speaker": "the DAY-CARE MAN",
+   "words": "Ah, it's you! Your {STR_VAR_1} and\\n{STR_VAR_2} are doing fine.$",
+   "emoji": "EXCLAIM _ YOU SMILE / {STR_VAR_1} {STR_VAR_2} _ GOOD"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_IWillKeepDoYouWantIt",
+   "speaker": "the DAY-CARE MAN",
+   "words": "I really will keep it.\\nYou do want this, yes?$",
+   "emoji": "EGG ARROW_LEFT ME QUESTION / EGG ARROW_RIGHT YOU QUESTION",
+   "notes": "Asked again before YES/NO: mine, or yours?"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_WouldYouLikeUsToRaiseMon",
+   "speaker": "the DAY-CARE LADY",
+   "words": "I'm the DAY-CARE LADY.\\pWe can raise DAEMONS for you.\\pWould you like us to raise one?$",
+   "emoji": "ME _ DAEMON HOME PERSON | ME ME _ DAEMON ARROW_UP / YES | YOU DAEMON _ ME ME QUESTION",
+   "notes": "YES/NO follows."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_WhichMonShouldWeRaise",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Which DAEMON should we raise for\\nyou?$",
+   "emoji": "DAEMON QUESTION",
+   "notes": "Before the party menu, which names them."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_WellRaiseYourMon",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Fine, we'll raise your {STR_VAR_1}\\nfor a while.\\pCome back for it later.$",
+   "emoji": "GOOD _ {STR_VAR_1} ARROW_UP / WAIT | TIME_FUTURE _ YOU ARROW_LEFT"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_WeCanRaiseOneMore",
+   "speaker": "the DAY-CARE LADY",
+   "words": "We can raise two of your DAEMONS.\\pWould you like us to raise one\\nmore DAEMONS for you?$",
+   "emoji": "DAEMON DAEMON _ YES | DAEMON AGAIN QUESTION",
+   "notes": "Two can stay; one more? YES/NO follows."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_HusbandWasLookingForYou",
+   "speaker": "the DAY-CARE LADY",
+   "words": "My husband was looking for you.$",
+   "emoji": "ME HEART PERSON _ YOU SEARCH"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_FineThenComeAgain",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Oh, fine, then.\\nCome again.$",
+   "emoji": "GOOD … / HAND _ AGAIN"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_NotEnoughMoney",
+   "speaker": "the DAY-CARE LADY",
+   "words": "You don't have enough money…$",
+   "emoji": null,
+   "keep_words": true,
+   "notes": "DECIDED words by precedent: a MECHANIC (the full-bag lines, the user, 2026-12-01); the emoji is not drafted (money short)"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_TakeOtherOneBackToo",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Will you take back the other one,\\ntoo?$",
+   "emoji": "DAEMON AGAIN _ ARROW_RIGHT YOU QUESTION",
+   "notes": "YES/NO follows."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_ComeAgain",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Fine.\\nCome again.$",
+   "emoji": "GOOD / HAND _ AGAIN"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_GoodToSeeYou",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Ah, it's you! Good to see you.\\pYour DAEMON can only be doing\\ngood!$",
+   "emoji": "EXCLAIM _ YOU SMILE | YOU DAEMON _ GOOD GOOD EXCLAIM"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_YourMonHasGrownXLevels",
+   "speaker": "the DAY-CARE LADY",
+   "words": "By level, your {STR_VAR_1} has\\ngrown by {STR_VAR_2}.$",
+   "emoji": "{STR_VAR_1} _ ARROW_UP {STR_VAR_2}",
+   "notes": "The levels gained, a number the game fills in, kept as it is printed."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_YourPartyIsFull",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Your DAEMON party is full. Make\\nroom, then come see me.$",
+   "emoji": null,
+   "keep_words": true,
+   "notes": "DECIDED words by precedent: a MECHANIC (the full-bag lines, the user, 2026-12-01); the emoji is not drafted (the party is full)"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_ItWillCostX",
+   "speaker": "the DAY-CARE LADY",
+   "words": "If you want your {STR_VAR_1} back,\\nit will cost ¥{STR_VAR_2}.$",
+   "emoji": null,
+   "keep_words": true,
+   "notes": "DECIDED words by precedent: a MECHANIC (the full-bag lines, the user, 2026-12-01); the emoji is not drafted (a price before YES/NO, in money; batch 2's drawn price was MUSHROOMS)"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_HeresYourMon",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Perfect! Here's your DAEMON.$",
+   "emoji": "GOOD EXCLAIM / DAEMON ARROW_RIGHT YOU"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_TookBackMon",
+   "speaker": "narration",
+   "words": "{PLAYER} took back {STR_VAR_1} from\\nthe DAY-CARE LADY.$",
+   "emoji": null,
+   "notes": "narration (a receipt): stays words, as every island's narration"
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_YouHaveJustOneMon",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Oh? But you have just one\\nDAEMONS.\\pCome back another time.$",
+   "emoji": "QUESTION _ YOU _ DAEMON … | TIME_FUTURE _ AGAIN",
+   "notes": "A rule the engine enforces (the last daemon stays), drawn as ONE ISLAND's MIK rule was: nothing is lost by misreading it."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_TakeYourMonBack",
+   "speaker": "the DAY-CARE LADY",
+   "words": "Will you take your DAEMON back?$",
+   "emoji": "DAEMON ARROW_RIGHT YOU QUESTION",
+   "notes": "YES/NO follows."
+  },
+  {
+   "map": "FourIsland_PokemonDayCare",
+   "label": "DayCare_Text_WhatWillYouBattleWith",
+   "speaker": "the DAY-CARE LADY",
+   "words": "If you leave me that DAEMON, what\\nwill you battle with?\\pCome back another time.$",
+   "emoji": "DAEMON ARROW_LEFT ME / YOU FIGHT _ DAEMON NO QUESTION | TIME_FUTURE _ AGAIN"
+  }
+ ],
+ "proposed_glyphs": [],
+ "conventions_new": {
+  "DAEMON HOME": "the DAY-CARE (its keepers DAEMON HOME PEOPLE)",
+  "HEART PERSON": "a wife or husband (ONE ISLAND's boyfriend far away)",
+  "CAVE ICE": "STILLFALL CAVE",
+  "PEOPLE BIG": "grown-ups, against a CHILD",
+  "PEOPLE STAR STAR": "the REVIEW BOARD: famous people in the city",
+  "BIG ARROW_DOWN FIGHT": "BLOCK WRITE, the body slam",
+  "NAME:CORPUS": "the CORPUS kept as a name, as names stay letters",
+  "FIRE ARROW_UP": "TULIKKO's sparks, the fox fires"
+ },
+ "decided": {
+  "by": "the game lane, 2026-12-04, by the user's precedents of 2026-12-01 (the user away; every line DRAFT)",
+  "visitors": "AL and the CORPUS grunt keep their words (7 lines)",
+  "mechanics": "no room for the EGG, money short, the party full and the price stay words; the two receipts are narration",
+  "phlegmatic": "ASKED (T-657): her 8 lines stay words until the user answers; emoji_proposed holds the pictures",
+  "tulikko": "in pictures, as the GARDEN OF ECHOES' animals",
+  "glyphs": "none added: the 76 suffice",
+  "rest": "every other FOUR ISLAND person's line in pictures, the DAY-CARE couple included; names stay letters"
+ }
+}

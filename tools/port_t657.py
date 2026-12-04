@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """T-657: the islands' people speak in pictures (bible 9.40) -- DRAFT. Batch 1 ONE ISLAND; batch 2 (2026-12-01) the
-GARDEN OF ECHOES and TWO ISLAND; batch 3 (2026-12-01) THREE ISLAND.
+GARDEN OF ECHOES and TWO ISLAND; batch 3 (2026-12-01) THREE ISLAND; batch 4 (2026-12-04) FOUR ISLAND.
 
     python3 tools/port_t657.py --engine ENGINE            # report: every line built and measured, nothing written
     python3 tools/port_t657.py --engine ENGINE --write    # rewrite each people's line in its .inc
-    python3 tools/port_t657.py --section garden ...       # one section only (one_island, garden, two_island, three_island)
+    python3 tools/port_t657.py --section garden ...       # one section only (one_island, garden, two_island, three_island,
+                                                            four_island)
 
 SECTIONS. `speech.json` holds the vocabulary and batch 1's `one_island`; `speech2.json` beside it holds batch 2's
-`garden` and `two_island`, and `speech3.json` batch 3's `three_island`, in the same shapes. Every section is read and reported on its own line, so batch 1's
+`garden` and `two_island`, `speech3.json` batch 3's `three_island` and `speech4.json` batch 4's `four_island`, in the
+same shapes. Every section is read and reported on its own line, so batch 1's
 "already" count stays as it was. A visitor is any line whose `visitor` is set (HOLT; batch 2's shopkeeper, biker and
-game corner info man, kept in words by the user, 2026-12-01; batch 3's bikers and PAXTON, the same day).
+game corner info man, kept in words by the user, 2026-12-01; batch 3's bikers and PAXTON, the same day; batch 4's AL and the CORPUS grunt, by that precedent). A line whose `asked`
+is set waits on a question to the user and stays in words; its pictures are in `emoji_proposed` (batch 4's PHLEGMATIC).
 
 WHAT IT DOES. `speech.json`'s `one_island` list holds each line's label, its words exactly as in the .inc and its
 draft in glyph ids. For every line with a draft that is not a mainland visitor's (HOLT keeps his words) and not
@@ -38,8 +41,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPEECH = os.environ.get("T657_SPEECH") or os.path.join(os.path.dirname(HERE), "docs", "drafts", "t657", "speech.json")
 SPEECH2 = os.environ.get("T657_SPEECH2") or os.path.join(os.path.dirname(SPEECH), "speech2.json")
 SPEECH3 = os.environ.get("T657_SPEECH3") or os.path.join(os.path.dirname(SPEECH), "speech3.json")
+SPEECH4 = os.environ.get("T657_SPEECH4") or os.path.join(os.path.dirname(SPEECH), "speech4.json")
 SECTIONS = [("one_island", "ONE ISLAND", SPEECH), ("garden", "GARDEN", SPEECH2), ("two_island", "TWO ISLAND", SPEECH2),
-            ("three_island", "THREE ISLAND", SPEECH3)]
+            ("three_island", "THREE ISLAND", SPEECH3), ("four_island", "FOUR ISLAND", SPEECH4)]
 ONLY = sys.argv[sys.argv.index("--section") + 1] if "--section" in sys.argv else None
 WRITE = "--write" in sys.argv
 ENGINE = os.environ.get("T657_ENGINE")
@@ -53,7 +57,8 @@ DOLDRUM = "OneIsland_PokemonCenter_1F_Text_SomethingElseAnswered"    # keep_word
 FONT_CHARS = {"QUESTION": "?", "EXCLAIM": "!"}
 BOX = 208
 DRAFT_NOTE = "@ T-657, DRAFT: in pictures (bible 9.40; DAEMONS tools/port_t657.py from speech.json)"
-DRAFT_NOTES = {SPEECH3: DRAFT_NOTE.replace("from speech.json", "from speech3.json")}     # batch 3 names its file
+DRAFT_NOTES = {SPEECH3: DRAFT_NOTE.replace("from speech.json", "from speech3.json"),      # batch 3 names its file
+               SPEECH4: DRAFT_NOTE.replace("from speech.json", "from speech4.json")}      # and batch 4
 FILES = ["data/maps/OneIsland/text.inc", "data/maps/OneIsland_House1/text.inc", "data/maps/OneIsland_House2/text.inc",
          "data/maps/OneIsland_KindleRoad/text.inc", "data/maps/OneIsland_KindleRoad_EmberSpa/text.inc",
          "data/maps/OneIsland_PokemonCenter_1F/text.inc", "data/maps/OneIsland_TreasureBeach/text.inc",
@@ -67,7 +72,12 @@ FILES = ["data/maps/OneIsland/text.inc", "data/maps/OneIsland_House1/text.inc", 
          "data/maps/%s/text.inc" % m for m in
          ["ThreeIsland", "ThreeIsland_Port", "ThreeIsland_House1", "ThreeIsland_House2", "ThreeIsland_House3",
           "ThreeIsland_House4", "ThreeIsland_House5", "ThreeIsland_Mart", "ThreeIsland_PokemonCenter_1F",
-          "ThreeIsland_DunsparceTunnel", "ThreeIsland_BondBridge", "ThreeIsland_BerryForest"]]
+          "ThreeIsland_DunsparceTunnel", "ThreeIsland_BondBridge", "ThreeIsland_BerryForest"]] + [
+         # batch 4 (2026-12-04): FOUR ISLAND's people (the BLOCK WRITE tutor's words live in its centre's file) and the
+         # DAY-CARE couple, whose words only FOUR ISLAND prints (Route 5's man has his own)
+         "data/maps/%s/text.inc" % m for m in
+         ["FourIsland", "FourIsland_House1", "FourIsland_LoreleisHouse", "FourIsland_Mart", "FourIsland_PokemonCenter_1F",
+          "FourIsland_IcefallCave_Back"]] + ["data/text/day_care.inc"]
 NAMES = {"PLAYER": 7, "STR_VAR_1": 10, "STR_VAR_2": 12}       # a name the game fills in, measured as so many W
 
 _ESCAPED = {"'\\''": "'", '"\\""': '"', "'\\\\'": "\\"}
