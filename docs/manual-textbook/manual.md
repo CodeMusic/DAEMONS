@@ -57,15 +57,15 @@ examination the school sets. A Glossary and a list of References close the book.
 
 Each chapter has the same parts, so that a reader always knows where to look.
 
-- **The placard.** Every chapter opens with the placard that stands by its floor's stairs, stating in two sentences
-  what the floor is for.
+- **The placard.** Every chapter opens with the placard that stands by its floor's stairs, stating in a sentence or
+  two what the floor is for.
 - **Learning objectives.** A short list of what you should be able to do when you have finished the chapter. Return
   to it afterwards and test yourself against it.
 - **On the board.** Each section begins with one of the five board entries, quoted exactly and set on slate. *This is
   what the school's examination covers.* The text that follows the board explains it; the board itself is what to
   study.
-- **Key terms** are printed in **bold** where they are defined, and collected in the Glossary with the section in
-  which each appears.
+- **Key terms** are printed in **bold** where they are defined, and listed at the end of each chapter with the section
+  in which each appears. The most important of them are defined again in the Glossary.
 - **Research Spotlight** boxes describe a single landmark study in detail: who did it, what they did, what they
   found, and why it mattered.
 - **Try It** boxes give a short exercise you can do with a pencil or a friend, so that you experience a finding
@@ -870,7 +870,7 @@ right ones. Classification systems are revised, in libraries, in medicine and in
 
 ::: terms
 **basic level** (4.4) · **categorise** (intro) · **classical view** (intro) · **exemplar theory** (4.1) · **family
-resemblance** (intro, 4.3) · **necessary and sufficient conditions** (intro) · **prototype** (4.1) · **prototype
+resemblance** (intro) · **necessary and sufficient conditions** (intro) · **prototype** (4.1) · **prototype
 theory** (4.1) · **residual category** (4.5) · **subordinate level** (4.4) · **superordinate level** (4.4) ·
 **taxonomy** (4.4) · **theory-based categorisation** (4.3) · **typicality** (4.1)
 :::
@@ -1459,7 +1459,7 @@ not prevent learning from a correction; it prevents looking for one.
 ::: terms
 **aftereffect** (7.3) · **blocking** (7.2) · **calibration** (7.5) · **error-related negativity** (7.4) · **generation
 effect** (7.4) · **hypercorrection effect** (7.5) · **mismatch negativity** (7.1) · **oddball paradigm** (7.1) ·
-**overconfidence** (7.5) · **prediction error** (intro, 7.1) · **predictive processing** (7.1) · **pretesting** (7.4) ·
+**overconfidence** (7.5) · **prediction error** (intro) · **predictive processing** (7.1) · **pretesting** (7.4) ·
 **prism adaptation** (7.3) · **regression to the mean** (7.3) · **Rescorla-Wagner rule** (7.2) · **reward prediction
 error** (7.2) · **shaping** (7.3) · **successive approximation** (7.3) · **unconscious inference** (7.1)
 :::
