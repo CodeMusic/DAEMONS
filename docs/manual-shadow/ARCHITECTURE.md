@@ -181,13 +181,13 @@ voice.*
   lane's two cautions for the wiring: the pickup's message must not open during the mending's HALFTONE burst (it
   fires on the first step inside any floor with both halves held -- test once so), and BOOK_SHADOW carries nothing
   that reads as a half (the torn-page tint is keyed on the halves' items).
-- **The companion.** The book on the LIBRARY shelf (its cover by `shelfcovers.py` once it is on `PDFS`), its pages
-  exported like the other books. The day's SPELL CHECK beside the day's word on TODAY. And the gamified part not yet
-  built: **spell cards in the companion** -- the user writes a card for a routine of their own (trigger, task, *for*,
+- **The companion.** *On the LIBRARY shelf* (C-474, closed): FOUND IN THE GAME once the save holds it, the game's own
+  cover and plates (`shelfcovers.py`), read as the game's open book. The day's SPELL CHECK beside the day's word on
+  TODAY is C-488. THE HOARD's spells borrow the book's words (C-624, C-648). And the gamified part not yet built: **spell cards in the companion** -- the user writes a card for a routine of their own (trigger, task, *for*,
   *done when*, *watched by*), and the companion's nudges become the hat. That is a ticket of its own, to file when the
   user wants it.
-- **Its voice.** Chosen with the user from samples (T-543). The book wants one voice that can be both the slow
-  Sorcerer and the quick Apprentice: unhurried, warm, a little amused.
+- **Its voice.** *Chosen 2026-11-22* (T-543; vision 9.37): **the Sorcerer's**, low and slow, an old tortoise in the
+  habit of being right (A, the user's pick from three samples), recorded at the next minor release.
 
 ## 8. Research, and the rules it keeps
 
@@ -206,5 +206,5 @@ voice.*
 2. The hare and the tortoise, or other animals.
 3. Which plates stay, and which are redrawn.
 4. ~~Where the book is found in the game.~~ DAEMON TOWER's top floor, where INIT knelt (2026-11-21).
-5. Its voice, from samples.
+5. ~~Its voice, from samples.~~ The Sorcerer's (A, 2026-11-22).
 6. Whether spell cards become a companion feature (a C- ticket).

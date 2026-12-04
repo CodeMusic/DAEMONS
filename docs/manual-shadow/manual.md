@@ -10,7 +10,7 @@ Samosata told the story in the second century; Goethe set it in verse in 1797; P
 later (Lucian, 1921; Goethe, 1798; Dukas, 1897). It keeps being retold because it keeps coming true.
 
 This book retells it once more, as a key to something older still: the parts of a person that run without being
-watched. Carl Jung called them the **shadow** (Jung, 1959a). The desert monks who first made a list of them, sixteen
+watched. Carl Jung called them the **shadow** (Jung, 1959). The desert monks who first made a list of them, sixteen
 centuries ago, called them simply *logismoi*: **thoughts**, patterns that arrive on their own and do their work
 whether or not anyone invited them (Evagrius, 2003). This book calls each one by the name of what it most resembles in
 an age of machines. In a computer, a **daemon** is a helper that runs in the background, unseen, doing the one thing it
@@ -206,7 +206,7 @@ is the attention of whoever speaks it.
 I had not typed anything. I had only lain down in the sun. It comes to the same thing.
 :::
 
-Jung's shadow is the part of a personality the conscious self does not acknowledge as its own (Jung, 1959a). It is not
+Jung's shadow is the part of a personality the conscious self does not acknowledge as its own (Jung, 1959). It is not
 only what is worst in a person. It holds whatever was set aside: the anger that was not allowed, and also the ambition,
 the play and the tenderness that were not allowed either. Jung's warning was that what is not seen does not go away; it
 works unwatched. Everyone carries a shadow, he wrote, and "the less it is embodied in the individual's conscious life,
@@ -358,8 +358,8 @@ shadow slain. Here, nothing is slain. Each virtue is not a weapon but a word, an
 {{diagram cupboard | **Figure 3.1** Every broom is a protector. Above each, what it was started to guard; above them all, whoever wears the hat.}}
 
 The week keeps them in order, one a day, Sunday first, each with its centre and its note, as the game and the companion
-do. Modern research on character treats every one of the seven virtues as a strength a person can practise and grow
-(Peterson & Seligman, 2004).
+do. Modern research on character treats virtues like these, kindness, forgiveness, humility and self-control among
+them, as strengths a person can practise and grow (Peterson & Seligman, 2004).
 
 {{week}}
 
@@ -620,7 +620,7 @@ Four remedies, each from computing, each with a human form:
        write(page)
    ```
 2. **A steward.** Let a steward allow at most four scribes to reach at once, so there is always a free quill. A
-   **semaphore** is a counter that keeps exactly that kind of count (Dijkstra, 1965). The steward, in a person, is
+   **semaphore** is a counter that keeps exactly that kind of count (Dijkstra, 1968). The steward, in a person, is
    whoever is wearing the hat.
 3. **Backing off.** A scribe who cannot get both quills puts down the one it holds and tries again later, at a moment
    chosen a little at random so that two scribes do not keep colliding. Step away; come back at an hour you did not
@@ -753,6 +753,9 @@ Coffman, E. G., Elphick, M. J., & Shoshani, A. (1971). System deadlocks. *ACM Co
 Dijkstra, E. W. (1965). Solution of a problem in concurrent programming control. *Communications of the ACM, 8*(9),
 569.
 
+Dijkstra, E. W. (1968). Cooperating sequential processes. In F. Genuys (Ed.), *Programming languages* (pp. 43-112).
+Academic Press.
+
 Dijkstra, E. W. (1971). Hierarchical ordering of sequential processes. *Acta Informatica, 1*(2), 115-138.
 
 Dukas, P. (1897). *L'apprenti sorcier* [Scherzo for orchestra]. Durand.
@@ -768,7 +771,7 @@ Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple pl
 Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (1999). *Acceptance and commitment therapy: An experiential approach to
 behavior change.* Guilford Press.
 
-Jung, C. G. (1959a). *Aion: Researches into the phenomenology of the self* (R. F. C. Hull, Trans.; Collected Works,
+Jung, C. G. (1959). *Aion: Researches into the phenomenology of the self* (R. F. C. Hull, Trans.; Collected Works,
 Vol. 9, Part 2). Princeton University Press. (Original work published 1951)
 
 Jung, C. G. (1967). The philosophical tree. In *Alchemical studies* (R. F. C. Hull, Trans.; Collected Works, Vol. 13).
