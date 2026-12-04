@@ -1,0 +1,1105 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "batch": 6,
+ "six_island": [
+  {
+   "map": "SixIsland",
+   "label": "SixIsland_Text_ThatWayToWaterPathRuinValley",
+   "speaker": "islander (the town)",
+   "words": "Keep on and the path gets wet.\\pKeep on after that and it stops\\nbeing a path.$",
+   "emoji": "WALK _ WATER | WALK WALK _ WATER WATER / WALK NO …",
+   "notes": "The path gets wet, then stops being a path: walking, then water, then no walking."
+  },
+  {
+   "map": "SixIsland",
+   "label": "SixIsland_Text_SkyAtNightIsFantastic",
+   "speaker": "islander (the town)",
+   "words": "When you're this far away from the\\ncity, the sky at night is fantastic.$",
+   "emoji": "MANY HOME _ SEA SEA / MOON STAR STAR _ BIG GOOD",
+   "notes": "The city far off (MANY HOME across two seas), so the night sky is big."
+  },
+  {
+   "map": "SixIsland_House",
+   "label": "SixIsland_House_Text_GoodPlaceForNatureAndHistory",
+   "speaker": "elder (the house)",
+   "words": "There's nothing that young people'd\\nfind exciting here on this island.\\pBut there are old things here,\\nand quiet, if those suit you.\\pRelax and enjoy your stay.$",
+   "emoji": "CHILD _ EXCLAIM NO … | TIME_PAST TIME_PAST _ ARROW_DOWN / MOUTH NO _ YES | YOU _ SMILE SLEEP",
+   "notes": "Quiet is MOUTH NO."
+  },
+  {
+   "map": "SixIsland_Mart",
+   "label": "SixIsland_Mart_Text_AgathaOldestEverEliteFourMember",
+   "speaker": "elder (the mart)",
+   "words": "Play with DAEMON lots and live a\\nlong life!\\pTake MELANCHOLIC, for example.\\pNobody has ever sat on the REVIEW\\nBOARD as long, and she is not\\lfinished.\\pShe spurs me to do bigger things.$",
+   "emoji": "DAEMON _ GAME GAME / TIME_FUTURE TIME_FUTURE | NAME:MELANCHOLIC … | PEOPLE STAR STAR / TIME_PAST TIME_PAST TIME_PAST / NAME:MELANCHOLIC _ ARROW_RIGHT … | ME _ BIG BIG EXCLAIM",
+   "notes": "The REVIEW BOARD is batch 4's PEOPLE STAR STAR; she is not finished: her name, and on."
+  },
+  {
+   "map": "SixIsland_Mart",
+   "label": "SixIsland_Mart_Text_ShouldBuyMailAndWriteLetter",
+   "speaker": "islander (the mart)",
+   "words": "I should buy some MAIL and write\\nhim a letter…$",
+   "emoji": "ME HAND BOOK _ BOAT / HEART PERSON …",
+   "notes": "A letter is HAND BOOK sent by boat; 'him' is HEART PERSON."
+  },
+  {
+   "map": "SixIsland_PokemonCenter_1F",
+   "label": "SixIsland_PokemonCenter_1F_Text_SomethingHiddenOnThisIsland",
+   "speaker": "ruin seeker (the Center)",
+   "words": "For ten years, I've searched for\\nRUINS.\\pNo, make that twenty years.\\pI get this feeling that there's\\nsomething hidden on this island.$",
+   "emoji": "TIME_PAST _ ME SEARCH / HOME BREAK | TIME_PAST … NO / TIME_PAST TIME_PAST | ISLAND ARROW_DOWN / EYE NO _ ARROW_DOWN QUESTION",
+   "notes": "Ten years, no, twenty: one TIME_PAST corrected to two."
+  },
+  {
+   "map": "SixIsland_PokemonCenter_1F",
+   "label": "SixIsland_PokemonCenter_1F_Text_SomeMonsEvolveByTradingWithHeldItem",
+   "speaker": "islander (the Center)",
+   "words": "You know of DAEMON that evolve\\nonly upon trading, yes?\\pBut did you know that there are\\nstill others?\\pSome DAEMONS evolve only when\\ntraded while holding specific items.$",
+   "emoji": "DAEMON LINK DAEMON _ BIG / YOU EYE QUESTION | … MANY QUESTION | DAEMON HAND GIFT / LINK _ BIG EXCLAIM",
+   "notes": "The tip is kept: a trade is LINK, growing into the next form BIG; holding something is DAEMON HAND GIFT."
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_JaclynIntro",
+   "speaker": "JACLYN (trainer)",
+   "words": "…Huh?\\pI was envisioning my house, but\\nthis is where I YIELD?$",
+   "emoji": "… QUESTION | ME MIND EYE _ HOME / NAME:YIELD _ ARROW_DOWN QUESTION",
+   "notes": "YIELD, the move, stays a name; imagining is batch 3's MIND EYE."
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_JaclynDefeat",
+   "speaker": "JACLYN",
+   "words": "Big boo-boo!$",
+   "emoji": "BREAK BIG EXCLAIM"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_JaclynPostBattle",
+   "speaker": "JACLYN",
+   "words": "I am so scatterbrained!\\pI need to focus so I can YIELD\\nproperly to my house!$",
+   "emoji": "ME MIND _ WIND WIND | ME MIND _ HOME / NAME:YIELD _ HOME GOOD"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_JaclynRematchIntro",
+   "speaker": "JACLYN (rematch)",
+   "words": "…Huh?\\pI envision my house, but YIELD\\nalways brings me here!$",
+   "emoji": "… QUESTION | ME MIND EYE _ HOME / NAME:YIELD _ ARROW_DOWN AGAIN EXCLAIM"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_TylorIntro",
+   "speaker": "TYLOR (trainer, a fisher)",
+   "words": "I'm having no luck at all.\\nA battle'd be a change of pace!$",
+   "emoji": "ME _ STAR NO … / FIGHT _ SMILE QUESTION",
+   "notes": "No luck is a wish that does not come (STAR NO)."
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_TylorDefeat",
+   "speaker": "TYLOR",
+   "words": "Nope, no luck at all…$",
+   "emoji": "STAR NO … STAR NO"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_TylorPostBattle",
+   "speaker": "TYLOR",
+   "words": "I can't very well go home without\\nbinding something, though.$",
+   "emoji": "HOME ARROW_RIGHT … / DAEMON HAND NO _ NO"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_TylorRematchIntro",
+   "speaker": "TYLOR (rematch)",
+   "words": "I'm still having no luck at all.\\nA battle'd be a change of pace!$",
+   "emoji": "ME _ STAR NO AGAIN / FIGHT _ SMILE QUESTION"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_MymoIntro",
+   "speaker": "MYMO (trainer, a swimmer)",
+   "words": "Gasp… Gasp…\\pI swam here from SIX ISLE PORT\\nin one go.$",
+   "emoji": "MOUTH … MOUTH … | ISLAND ISLAND ISLAND / ISLAND ISLAND ISLAND BOAT | ME SWIM ARROW_DOWN _ SLEEP NO",
+   "notes": "SIX ISLE PORT is six ISLAND and a BOAT; in one go is no rest."
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_MymoDefeat",
+   "speaker": "MYMO",
+   "words": "Gasp…\\nGasp…$",
+   "emoji": "MOUTH … / MOUTH …"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_MymoPostBattle",
+   "speaker": "MYMO",
+   "words": "I'm only at the halfway point…\\nI'm beat…$",
+   "emoji": "SEA _ ARROW_RIGHT … / ME SLEEP …"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_MymoRematchIntro",
+   "speaker": "MYMO (rematch)",
+   "words": "Gasp… Gasp…\\pI swam here from SIX ISLAND's port\\nin one go again.$",
+   "emoji": "MOUTH … MOUTH … | ISLAND ISLAND ISLAND / ISLAND ISLAND ISLAND BOAT | ME SWIM _ AGAIN"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_NicoleIntro",
+   "speaker": "NICOLE (trainer, a swimmer)",
+   "words": "It's not so easy sending DAEMON out\\nwhile swimming, you know?$",
+   "emoji": "SWIM _ DAEMON ARROW_RIGHT / GOOD NO …"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_NicoleDefeat",
+   "speaker": "NICOLE",
+   "words": "I didn't lose to you at swimming.\\nThis doesn't bother me.$",
+   "emoji": "ME SWIM _ LOSE NO / SMILE"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_NicolePostBattle",
+   "speaker": "NICOLE",
+   "words": "Are you headed for the island up\\npast here?\\pI didn't see anything interesting\\nthere.$",
+   "emoji": "YOU _ ISLAND ARROW_UP QUESTION | ARROW_UP _ EYE … NO"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_NicoleRematchIntro",
+   "speaker": "NICOLE (rematch)",
+   "words": "You always come along while I'm\\nswimming.$",
+   "emoji": "YOU _ AGAIN / ME SWIM _ ARROW_DOWN"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_AvaIntro",
+   "speaker": "AVA (a twin pair with GEB)",
+   "words": "AVA: Let's have a two-on-two\\nmarine battle!$",
+   "emoji": "DAEMON DAEMON _ FIGHT / SEA EXCLAIM"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_AvaDefeat",
+   "speaker": "AVA",
+   "words": "AVA: Oh, you're amazing!\\nEven better, you're on your own!$",
+   "emoji": "EXCLAIM EXCLAIM / YOU _ PERSON _ STRONG",
+   "notes": "On your own: one PERSON, and strong."
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_AvaPostBattle",
+   "speaker": "AVA",
+   "words": "AVA: You know, I do prefer the\\nsea over any pool.$",
+   "emoji": "SEA _ GOOD / WATER HOME _ NO",
+   "notes": "A pool is batch 5's WATER HOME."
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_AvaNotEnoughMons",
+   "speaker": "AVA",
+   "words": "AVA: You're challenging us to a\\nbattle?\\pYou'll need at least two DAEMONS if\\nyou want to do that.$",
+   "emoji": "YOU _ FIGHT QUESTION | DAEMON DAEMON _ YES / DAEMON _ NO",
+   "notes": "The two-daemon rule drawn, as ONE ISLAND's twins."
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_AvaRematchIntro",
+   "speaker": "AVA (rematch)",
+   "words": "AVA: Let's have another\\ntwo-on-two marine battle today!$",
+   "emoji": "DAEMON DAEMON _ FIGHT AGAIN / SEA EXCLAIM"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_GebIntro",
+   "speaker": "GEB",
+   "words": "GEB: Big Sister, help!\\nPlease battle with me!$",
+   "emoji": "FAMILY _ HAND EXCLAIM / FIGHT TOGETHER EXCLAIM",
+   "notes": "Big Sister is FAMILY."
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_GebDefeat",
+   "speaker": "GEB",
+   "words": "GEB: Wow, Big Sister, this person's\\nreally good!$",
+   "emoji": "FAMILY EXCLAIM / PERSON _ STRONG EXCLAIM"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_GebPostBattle",
+   "speaker": "GEB",
+   "words": "GEB: I'm hanging onto my sister\\nbecause I can't touch the bottom.$",
+   "emoji": "ME HAND _ FAMILY / SEA ARROW_DOWN _ NO"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_GebNotEnoughMons",
+   "speaker": "GEB",
+   "words": "GEB: Please battle against me and\\nmy sister!\\p…Oh, you don't have two DAEMONS?$",
+   "emoji": "FIGHT _ FAMILY TOGETHER | … DAEMON DAEMON _ NO QUESTION"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_GebRematchIntro",
+   "speaker": "GEB (rematch)",
+   "words": "GEB: My big sister and I are way\\ntougher than before!$",
+   "emoji": "FAMILY TOGETHER / STRONG STRONG EXCLAIM"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_CantFigureOutHowToGetInside",
+   "speaker": "explorer (RUIN VALLEY)",
+   "words": "I can't figure out how I'm supposed\\nto get inside.$",
+   "emoji": "HOME BREAK _ ARROW_DOWN / ME WALK ARROW_DOWN _ QUESTION",
+   "notes": "A ruin is batch 5's HOME BREAK."
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_IFoundThisPlace",
+   "speaker": "explorer (RUIN VALLEY)",
+   "words": "Let me tell you, I found this\\nplace.\\pDon't look so envious, will you?$",
+   "emoji": "ME EYE _ HOME BREAK STAR | YOU _ FROWN NO …"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_StanlyIntro",
+   "speaker": "STANLY (trainer)",
+   "words": "There appear to be many secrets\\nstill unsolved in this world.$",
+   "emoji": "ISLAND SEA _ EYE NO / MANY MANY"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_StanlyDefeat",
+   "speaker": "STANLY",
+   "words": "Hmm…$",
+   "emoji": "… MIND"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_StanlyPostBattle",
+   "speaker": "STANLY",
+   "words": "I suggest to you that you, too,\\ngive a thought to the secrets and\\lmysteries of our world once a day.$",
+   "emoji": "SUN _ YOU MIND / EYE NO _ SEARCH"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_StanlyRematchIntro",
+   "speaker": "STANLY (rematch)",
+   "words": "There appear to be many secrets\\nstill unsolved in this world.$",
+   "emoji": "ISLAND SEA _ EYE NO / MANY MANY"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_FosterIntro",
+   "speaker": "FOSTER (trainer)",
+   "words": "I'm curious, what compelled you to\\ncome here?$",
+   "emoji": "YOU _ ARROW_DOWN / QUESTION"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_FosterDefeat",
+   "speaker": "FOSTER",
+   "words": "It's been so long since I battled,\\nmy instincts are off.$",
+   "emoji": "TIME_PAST TIME_PAST _ FIGHT NO / ME _ MIND BREAK"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_FosterPostBattle",
+   "speaker": "FOSTER",
+   "words": "There are several ruins on THE\\nMARGINS.\\pThe majority of them date back\\na long way.$",
+   "emoji": "HOME BREAK _ MANY / TIME_PAST TIME_PAST TIME_PAST"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_FosterRematchIntro",
+   "speaker": "FOSTER (rematch)",
+   "words": "Hi, didn't we meet before?\\nWhat compelled you to come back?$",
+   "emoji": "YOU _ AGAIN QUESTION / ARROW_DOWN _ QUESTION"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_LarryIntro",
+   "speaker": "LARRY (trainer)",
+   "words": "It's been said that there are\\nmysterious stones on this island.\\pI suspect it has something to do\\nwith the ruins here.$",
+   "emoji": "ISLAND _ ROCK GEM QUESTION | HOME BREAK _ ROCK GEM / ME MIND _ YES …"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_LarryDefeat",
+   "speaker": "LARRY",
+   "words": "Oh, interesting.$",
+   "emoji": "… EYE EXCLAIM"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_LarryPostBattle",
+   "speaker": "LARRY",
+   "words": "Those ruins over there…\\pI haven't had any luck in finding\\nhow I can get inside.$",
+   "emoji": "HOME BREAK _ ARROW_RIGHT | ME WALK ARROW_DOWN _ NO …"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_LarryRematchIntro",
+   "speaker": "LARRY (rematch)",
+   "words": "It's been said that there are\\nmysterious stones on this island.\\pHave you discovered anything since\\nwe last met?$",
+   "emoji": "ISLAND _ ROCK GEM QUESTION | YOU EYE _ TIME_NOW QUESTION"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_DarylIntro",
+   "speaker": "DARYL (trainer, a climber)",
+   "words": "A battle with you, so high up!$",
+   "emoji": "FIGHT _ MOUNTAIN ARROW_UP EXCLAIM"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_DarylDefeat",
+   "speaker": "DARYL",
+   "words": "Oh, the heartbreak of losing so\\neasily to you!$",
+   "emoji": "LOSE … / HEART BREAK"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_DarylPostBattle",
+   "speaker": "DARYL",
+   "words": "Experience the joy of climbing!$",
+   "emoji": "MOUNTAIN ARROW_UP _ SMILE EXCLAIM"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_DarylRematchIntro",
+   "speaker": "DARYL (rematch)",
+   "words": "A rematch with you, so high up!$",
+   "emoji": "FIGHT AGAIN _ MOUNTAIN ARROW_UP EXCLAIM"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_HectorIntro",
+   "speaker": "HECTOR (trainer)",
+   "words": "I'm pretty familiar with the land\\naround these parts.$",
+   "emoji": "ME _ ISLAND / EYE EYE _ YES"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_HectorDefeat",
+   "speaker": "HECTOR",
+   "words": "You don't need to be so pushy.\\nI'll be happy to tell you.$",
+   "emoji": "… YES YES / ME MOUTH"
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_HectorPostBattle",
+   "speaker": "HECTOR",
+   "words": "The door to the ruins…\\nIt has these strange patterns\\lengraved on the outside.\\pI don't know what they mean,\\nthough.$",
+   "emoji": "HOME BREAK _ HAND EYE / MIND QUESTION … | ME MIND _ NO",
+   "notes": "The hint is kept: the ruin's door is drawn on (HAND EYE, batch 5's drawing), and he does not know what it means."
+  },
+  {
+   "map": "SixIsland_RuinValley",
+   "label": "SixIsland_RuinValley_Text_HectorRematchIntro",
+   "speaker": "HECTOR (rematch)",
+   "words": "I'm pretty familiar with the land\\naround these parts.$",
+   "emoji": "ME _ ISLAND / EYE EYE _ YES"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_BethanyIntro",
+   "speaker": "BETHANY (trainer)",
+   "words": "I'm curious, how do you raise your\\nDAEMON?$",
+   "emoji": "YOU _ DAEMON HEART / QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_BethanyDefeat",
+   "speaker": "BETHANY",
+   "words": "You raise your DAEMON with a whole\\nlot of love!$",
+   "emoji": "YOU DAEMON _ HEART HEART HEART"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_BethanyPostBattle",
+   "speaker": "BETHANY",
+   "words": "In the same way your mother raised\\nyou full of love, you should raise\\lyour DAEMON.$",
+   "emoji": "FAMILY _ YOU HEART / YOU _ DAEMON HEART"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_AllisonIntro",
+   "speaker": "ALLISON (trainer)",
+   "words": "I'm working to preserve the natural\\necology of DAEMON here.$",
+   "emoji": "ME HAND _ DAEMON TREE SEA / GOOD _ TIME_FUTURE"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_AllisonDefeat",
+   "speaker": "ALLISON",
+   "words": "Oh, for someone so young, you are\\ntremendous!$",
+   "emoji": "EXCLAIM / CHILD _ STRONG BIG"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_AllisonPostBattle",
+   "speaker": "ALLISON",
+   "words": "I'm not saying that you shouldn't\\nbind DAEMONS.\\pI just want people to raise their\\nDAEMON responsibly.$",
+   "emoji": "DAEMON HAND _ NO NO | DAEMON _ HEART HAND / YES"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_GarretIntro",
+   "speaker": "GARRET (trainer)",
+   "words": "I bound a SWARM DAEMON that lives\\nonly around here!$",
+   "emoji": "ME HAND _ NAME:SWARM DAEMON / ARROW_DOWN _ YES EXCLAIM",
+   "notes": "SWARM, a type, stays a name."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_GarretDefeat",
+   "speaker": "GARRET",
+   "words": "Heheh… Isn't my DAEMON awesome?$",
+   "emoji": "SMILE … / ME DAEMON _ GOOD QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_GarretPostBattle",
+   "speaker": "GARRET",
+   "words": "There's a girl near the BUSH who\\nmeasures DRIVE for USERS.$",
+   "emoji": "TREE ARROW_RIGHT _ CHILD / NAME:DRIVE _ BIG QUESTION",
+   "notes": "Points at the girl who measures DRIVE; the species stays a name."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_JonahIntro",
+   "speaker": "JONAH (trainer)",
+   "words": "You know, it just doesn't feel right\\nif I don't use SWARM DAEMON.$",
+   "emoji": "NAME:SWARM DAEMON _ NO / GOOD NO"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_JonahDefeat",
+   "speaker": "JONAH",
+   "words": "It's okay, losing is a fun part of\\nDAEMON's appeal, too.$",
+   "emoji": "LOSE _ SMILE / DAEMON _ GAME HEART"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_JonahPostBattle",
+   "speaker": "JONAH",
+   "words": "By the way, “appeal” is a weird\\nword, if you think about it.\\pLike, is it like an orange peel?\\nOr like a ringing bell?$",
+   "emoji": "MOUTH … QUESTION | FOOD QUESTION / MUSIC QUESTION",
+   "notes": "The 'appeal' pun cannot be drawn; what is left is a word turned over: is it a peel (FOOD) or a bell (MUSIC)?"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_VanceIntro",
+   "speaker": "VANCE (trainer)",
+   "words": "Yeah, yeah, yeah! Look at all the\\nSWARM DAEMON!$",
+   "emoji": "YES YES YES EXCLAIM / NAME:SWARM DAEMON _ MANY EXCLAIM"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_VanceDefeat",
+   "speaker": "VANCE",
+   "words": "I got beat while I was still busy\\ncelebrating!$",
+   "emoji": "ME SMILE SMILE / LOSE …"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_VancePostBattle",
+   "speaker": "VANCE",
+   "words": "I'm going to bring my little brother\\nhere next time.$",
+   "emoji": "TIME_FUTURE _ CHILD FAMILY / ARROW_DOWN",
+   "notes": "A little brother is CHILD FAMILY."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_NashIntro",
+   "speaker": "NASH (trainer)",
+   "words": "Look, look! There are funny\\npatterns on the ground.$",
+   "emoji": "EYE EYE EXCLAIM / ARROW_DOWN _ HAND EYE",
+   "notes": "Patterns are drawings, HAND EYE."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_NashDefeat",
+   "speaker": "NASH",
+   "words": "Super awesome!$",
+   "emoji": "STRONG BIG EXCLAIM"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_NashPostBattle",
+   "speaker": "NASH",
+   "words": "The funny patterns on the ground…\\pThey look like the patterns on my\\ngrandpa's clothes.$",
+   "emoji": "ARROW_DOWN _ HAND EYE … | ELDER CLOTHES _ HAND EYE / YES"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_CordellIntro",
+   "speaker": "CORDELL (trainer)",
+   "words": "I bet you think I'm just some guy,\\ndon't you, eh?$",
+   "emoji": "ME _ PERSON … / YOU MIND QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_CordellDefeat",
+   "speaker": "CORDELL",
+   "words": "I bet you think I'm weak,\\ndon't you, eh?$",
+   "emoji": "ME _ STRONG NO / YOU MIND QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_CordellPostBattle",
+   "speaker": "CORDELL",
+   "words": "Ayup, you townies come around all\\nso dandy with a hat that flashy…\\pHow about giving me that?$",
+   "emoji": "MANY HOME PEOPLE _ CLOTHES STAR | CLOTHES _ ME HAND QUESTION",
+   "notes": "Townies are MANY HOME PEOPLE; the flashy hat CLOTHES STAR."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_DaliaIntro",
+   "speaker": "DALIA (trainer)",
+   "words": "Take a deep breath.\\nIsn't the air delicious?$",
+   "emoji": "WIND _ MOUTH ARROW_DOWN / WIND GOOD QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_DaliaDefeat",
+   "speaker": "DALIA",
+   "words": "If you'd like, I can teach you how\\nto breathe properly.$",
+   "emoji": "ME BOOK _ YOU / WIND MOUTH QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_DaliaPostBattle",
+   "speaker": "DALIA",
+   "words": "First, exhale.\\nBlow everything out.\\pWhen you can't exhale anymore,\\ninhale the clean air!\\pIsn't it refreshing?$",
+   "emoji": "MOUTH ARROW_RIGHT _ WIND / WIND WIND WIND | WIND NO … / MOUTH ARROW_LEFT _ WIND | SMILE QUESTION",
+   "notes": "Breathe out, out, out; then nothing; then in."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_JoanaIntro",
+   "speaker": "JOANA (trainer)",
+   "words": "I love SWARM DAEMON. That's why\\nI'm here all the time.\\pAm I the only girl like that?$",
+   "emoji": "ME HEART _ NAME:SWARM DAEMON / TIME_NOW AGAIN _ ARROW_DOWN | ME … PEOPLE NO QUESTION",
+   "notes": "Her refrain, 'Am I the only girl like that?', is the same page each time: me, and no other people?"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_JoanaDefeat",
+   "speaker": "JOANA",
+   "words": "I lost, but I'm still laughing.\\nAm I the only girl like that?$",
+   "emoji": "LOSE _ SMILE SMILE | ME … PEOPLE NO QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_JoanaPostBattle",
+   "speaker": "JOANA",
+   "words": "I'm going to keep on collecting\\nSWARM DAEMON.\\pAm I the only girl like that?$",
+   "emoji": "NAME:SWARM DAEMON _ HAND AGAIN | ME … PEOPLE NO QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_RileyIntro",
+   "speaker": "RILEY (trainer, a camper)",
+   "words": "This is a good spot.\\nI'll pitch my tent here.$",
+   "emoji": "ARROW_DOWN _ GOOD / ME HOME _ ARROW_DOWN",
+   "notes": "The tent is a HOME, here."
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_RileyDefeat",
+   "speaker": "RILEY",
+   "words": "Wimped out…$",
+   "emoji": "… LOSE"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_RileyPostBattle",
+   "speaker": "RILEY",
+   "words": "I'm going to observe the night sky\\nhere.$",
+   "emoji": "MOON STAR STAR _ ME EYE / ARROW_DOWN"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_MarcyIntro",
+   "speaker": "MARCY (trainer)",
+   "words": "Oh, yuck!\\nI think a bug stung me!$",
+   "emoji": "EXCLAIM / … BREAK EXCLAIM / DAEMON QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_MarcyDefeat",
+   "speaker": "MARCY",
+   "words": "It wasn't a bug.\\nI cut my shin on some grass.$",
+   "emoji": "DAEMON NO / TREE _ BREAK"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_MarcyPostBattle",
+   "speaker": "MARCY",
+   "words": "A little cut like that…\\nA little spit's enough to cure it!$",
+   "emoji": "BREAK … / MOUTH WATER _ GOOD"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_LaytonIntro",
+   "speaker": "LAYTON (trainer)",
+   "words": "Have you noticed something odd\\nabout these parts?$",
+   "emoji": "YOU EYE _ ARROW_DOWN / QUESTION QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_LaytonDefeat",
+   "speaker": "LAYTON",
+   "words": "Have you taken a good look around\\nyour feet?$",
+   "emoji": "YOU EYE / ARROW_DOWN ARROW_DOWN QUESTION"
+  },
+  {
+   "map": "SixIsland_PatternBush",
+   "label": "SixIsland_PatternBush_Text_LaytonPostBattle",
+   "speaker": "LAYTON",
+   "words": "There are places in THE SAME BUSH\\nwhere grass won't grow.\\pWhat could be the cause of such\\na phenomenon?$",
+   "emoji": "TREE TREE _ TREE NO / ARROW_DOWN ARROW_DOWN | QUESTION …",
+   "notes": "The hint is kept: places where the grass will not grow."
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_RoseIntro",
+   "speaker": "ROSE (trainer)",
+   "words": "I let a pleasant breeze lead me\\nall the way here.$",
+   "emoji": "WIND _ SMILE / WIND ARROW_RIGHT _ ME"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_RoseDefeat",
+   "speaker": "ROSE",
+   "words": "Giggle… You're so cute when you're\\ndetermined.$",
+   "emoji": "SMILE … / YOU STRONG _ HEART"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_RosePostBattle",
+   "speaker": "ROSE",
+   "words": "I want to go to the woods over\\nthere, but…\\pThere are lots of SWARM DAEMONS.\\nThey scare me a little.$",
+   "emoji": "TREE TREE TREE _ ARROW_RIGHT … | NAME:SWARM DAEMON _ MANY / ME _ FROWN …"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_RoseRematchIntro",
+   "speaker": "ROSE (rematch)",
+   "words": "Oh, hello.\\nA pleasant breeze is blowing again.$",
+   "emoji": "HAND / WIND _ AGAIN SMILE"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EdwardIntro",
+   "speaker": "EDWARD (trainer, a performer)",
+   "words": "I'm practicing in secret so no one\\ncan see me.$",
+   "emoji": "ME _ FIGHT FIGHT / EYE NO EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EdwardDefeat",
+   "speaker": "EDWARD",
+   "words": "Nobody saw me losing, right?$",
+   "emoji": "LOSE … / EYE NO QUESTION"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EdwardPostBattle",
+   "speaker": "EDWARD",
+   "words": "As a performer, I don't want people\\nto know about the effort I put in.$",
+   "emoji": "ME _ MUSIC STAR | HAND HAND HAND _ EYE NO"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EdwardRematchIntro",
+   "speaker": "EDWARD (rematch)",
+   "words": "Hehehe, I'm practicing in secret\\nagain.$",
+   "emoji": "SMILE … / ME FIGHT _ EYE NO _ AGAIN"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_SamirIntro",
+   "speaker": "SAMIR (trainer, a swimmer)",
+   "words": "What, you're suggesting that you're\\nsick of seeing SWIMMERS like me?\\pAww, don't be hatin'!$",
+   "emoji": "YOU EYE _ SWIM PERSON / FROWN QUESTION | FROWN NO EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_SamirDefeat",
+   "speaker": "SAMIR",
+   "words": "Oh, no, no, no.$",
+   "emoji": "NO NO NO"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_SamirPostBattle",
+   "speaker": "SAMIR",
+   "words": "I couldn't lift the stigma of being\\na SWIMMER…$",
+   "emoji": "PEOPLE EYE _ SWIM PERSON / FROWN … NO"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_SamirRematchIntro",
+   "speaker": "SAMIR (rematch)",
+   "words": "What, you're sick of seeing\\nSWIMMERS like me?\\pAww, don't be hatin'!\\nBattle with me again.$",
+   "emoji": "YOU EYE _ SWIM PERSON / FROWN QUESTION | FROWN NO EXCLAIM / FIGHT AGAIN"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_DeniseIntro",
+   "speaker": "DENISE (trainer, a swimmer)",
+   "words": "My boyfriend's always busy, so I\\ncome swimming by myself.$",
+   "emoji": "HEART PERSON _ WALK WALK / ME SWIM _ ME"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_DeniseDefeat",
+   "speaker": "DENISE",
+   "words": "Awww, I knew this would happen!$",
+   "emoji": "FROWN … YES …"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_DenisePostBattle",
+   "speaker": "DENISE",
+   "words": "When I can't be with my boyfriend,\\nI spend time with the DAEMON he\\lgave me.$",
+   "emoji": "HEART PERSON _ NO | ME _ DAEMON TOGETHER / GIFT _ HEART PERSON"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_DeniseRematchIntro",
+   "speaker": "DENISE (rematch)",
+   "words": "Sigh…\\nMy boyfriend's busy again…$",
+   "emoji": "… / HEART PERSON _ WALK WALK AGAIN …"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EarlIntro",
+   "speaker": "EARL (trainer)",
+   "words": "Tell me, where are the mountains\\naround these parts?$",
+   "emoji": "MOUNTAIN _ ARROW_LEFT ARROW_RIGHT QUESTION"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EarlDefeat",
+   "speaker": "EARL",
+   "words": "I lost my way while I was busy\\nbattling!$",
+   "emoji": "FIGHT FIGHT / ME _ MAP NO …"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EarlPostBattle",
+   "speaker": "EARL",
+   "words": "Aren't there any mountains around\\nthese parts?$",
+   "emoji": "MOUNTAIN _ NO QUESTION"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_EarlRematchIntro",
+   "speaker": "EARL (rematch)",
+   "words": "Come on, tell me, where are the\\nmountains around these parts?$",
+   "emoji": "MOUNTAIN _ ARROW_LEFT ARROW_RIGHT QUESTION / QUESTION"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiuIntro",
+   "speaker": "MIU (twin with MIA)",
+   "words": "MIU: Hello, DAEMON! It's time to\\nplay!$",
+   "emoji": "HAND DAEMON EXCLAIM / GAME EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiuDefeat",
+   "speaker": "MIU",
+   "words": "MIU: Oh, no!\\nMommy!$",
+   "emoji": "NO EXCLAIM / FAMILY EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiuPostBattle",
+   "speaker": "MIU",
+   "words": "MIU: It makes me all sad inside\\nwhen we lose…$",
+   "emoji": "LOSE _ ME TEAR …"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiuNotEnoughMons",
+   "speaker": "MIU",
+   "words": "MIU: MIA and I are DUPLICATE. We\\nwant to engage together.$",
+   "emoji": "NAME:MIA _ ME _ TOGETHER / DAEMON DAEMON _ YES",
+   "notes": "DUPLICATE, the move, is not named: MIA and me, together; two daemons."
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiuRematchIntro",
+   "speaker": "MIU (rematch)",
+   "words": "MIU: Hello, DAEMON! It's time to\\nplay again!$",
+   "emoji": "HAND DAEMON EXCLAIM / GAME AGAIN EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiaIntro",
+   "speaker": "MIA",
+   "words": "MIA: Hello, DAEMON! It's time to\\nbattle!$",
+   "emoji": "HAND DAEMON EXCLAIM / FIGHT EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiaDefeat",
+   "speaker": "MIA",
+   "words": "MIA: You're mean!\\nYou're bad for winning!$",
+   "emoji": "YOU FROWN EXCLAIM / YOU WIN _ NO NO"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiaPostBattle",
+   "speaker": "MIA",
+   "words": "MIA: Ohh… I'm sorry, my DAEMONS…$",
+   "emoji": "… FROWN HAND / ME DAEMON"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiaNotEnoughMons",
+   "speaker": "MIA",
+   "words": "MIA: Oh, you only have one\\nDAEMON?\\pDon't you feel lonesome?$",
+   "emoji": "YOU _ DAEMON QUESTION | YOU _ PERSON _ FROWN QUESTION"
+  },
+  {
+   "map": "SixIsland_WaterPath",
+   "label": "SixIsland_WaterPath_Text_MiaRematchIntro",
+   "speaker": "MIA (rematch)",
+   "words": "MIA: Hello, DAEMON! It's time to\\nbattle again!$",
+   "emoji": "HAND DAEMON EXCLAIM / FIGHT AGAIN EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_LoveItNeedItHeracross",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Spin it, spin it, DRIVE!\\nBig and shiny and never still!\\lLove it, need it, DRIVE!$",
+   "emoji": "NAME:DRIVE AGAIN AGAIN EXCLAIM / BIG _ GEM _ WALK WALK | NAME:DRIVE _ HEART HEART EXCLAIM",
+   "notes": "Her chant: spin it, big and shiny, never still, love it."
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_MayIMeasureHeracross",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Eeeeek!\\nThat's a DRIVE!\\pPlease, please, may I measure how\\nbig it is?$",
+   "emoji": "EXCLAIM EXCLAIM / NAME:DRIVE EXCLAIM | ME HAND _ BIG QUESTION / YES QUESTION YES QUESTION"
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_ItsXInchesDeserveReward",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Eeeek, it's {STR_VAR_2} inches!\\nI've never seen anything like this!\\lYou deserve a reward!$",
+   "emoji": "EXCLAIM _ {STR_VAR_2} EXCLAIM / EYE NO _ TIME_PAST | GIFT ARROW_RIGHT YOU",
+   "notes": "The measurement stays as the game prints it (batch 4's levels); the word inches is gone."
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_WantToSeeBiggerOne",
+   "speaker": "the girl who measures DRIVE",
+   "words": "I want to see a much, much bigger\\nDRIVE than that one.\\pOh, how I adore them, big\\nDRIVE!$",
+   "emoji": "NAME:DRIVE _ BIG BIG BIG / ME EYE QUESTION | NAME:DRIVE BIG _ HEART HEART"
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_ItsXInchesSameAsBefore",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Huh? This {STR_VAR_2}-inch measurement…\\nOh, boo! It's the same as before.$",
+   "emoji": "{STR_VAR_2} … / TIME_PAST AGAIN … FROWN"
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_ItsXInchesYInchesWasBiggest",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Oh, it's just {STR_VAR_2} inches.\\nThe DRIVE before was bigger.\\pIt was {STR_VAR_3} inches, the biggest\\nDRIVE you've brought me.$",
+   "emoji": "… {STR_VAR_2} … | TIME_PAST _ NAME:DRIVE BIG / {STR_VAR_3} _ STAR",
+   "notes": "The biggest so far is the record, a STAR."
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_ThisWontDo",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Oh, no! This won't do!\\pDRIVE looks much more macho\\nand cool, and has a lovely horn!$",
+   "emoji": "NO EXCLAIM NO EXCLAIM | NAME:DRIVE _ STRONG / GOOD _ HEART",
+   "notes": "Not that daemon: DRIVE, and only DRIVE."
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_YourBagIsFull",
+   "speaker": "the girl who measures DRIVE",
+   "words": "Your POOL is full. My reward won't\\nfit.$",
+   "emoji": "GIFT _ YOU ARROW_DOWN NO",
+   "keep_words": true,
+   "notes": "kept in words: a mechanic (no room), by the user's full-bag decisions (2026-12-01)"
+  },
+  {
+   "map": "SixIsland_WaterPath_House1",
+   "label": "SixIsland_WaterPath_House1_Text_BiggestHeracrossIsXInches",
+   "speaker": "the girl who measures DRIVE",
+   "words": "The biggest DRIVE that I have\\never seen measured so far is:\\p{STR_VAR_3} inches!$",
+   "emoji": "NAME:DRIVE _ BIG STAR | {STR_VAR_3} EXCLAIM"
+  },
+  {
+   "map": "SixIsland_WaterPath_House2",
+   "label": "SixIsland_WaterPath_House2_Text_MyNeighborMeasuredMe",
+   "speaker": "the neighbour",
+   "words": "My height is 67.0 inches on the\\nbutton.\\pI know it is this precisely because\\nmy neighbor measured me.$",
+   "emoji": "ME _ ARROW_UP ARROW_DOWN / YES YES YES | PERSON HOME _ HAND / ME _ ARROW_UP EYE",
+   "notes": "67.0 inches cannot be drawn (no digits); what is left is the exactness, yes yes yes, and who measured it."
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine1",
+   "speaker": "the doctrine's scientist (bible 4.33), step 1",
+   "words": "…so start from the top and it is\\nsimpler, not harder.\\pThe world is not a place with\\ndaemons in it.\\pIt is one daemon. Running.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "… ARROW_UP _ MIND GOOD | ISLAND SEA SUN / DAEMON DAEMON DAEMON _ NO | DAEMON BIG / WALK WALK …"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine2",
+   "speaker": "the doctrine's scientist (bible 4.33), step 2",
+   "words": "…and everything inside it is a\\nsub-process of that one.\\pYou. Me. The town. The company\\nthat owns the town.\\pThe nesting does not stop where\\nit would be convenient.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "… DAEMON BIG ARROW_DOWN / MANY MANY | YOU _ ME _ HOME HOME / PEOPLE GEM _ HOME HOME | ARROW_DOWN ARROW_DOWN ARROW_DOWN / NO …"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine3",
+   "speaker": "the doctrine's scientist (bible 4.33), step 3",
+   "words": "…this is where I lose people, so\\nI will go slowly.\\pPick up a rock. Something in\\nthere is holding it together\\lagainst everything that isn't.\\pThat is a process. It is doing\\nwork. It is running.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "… MIND _ WAIT WAIT | YOU HAND ROCK / ROCK _ TOGETHER STRONG | WALK WALK _ ROCK ARROW_DOWN / TIME_NOW"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine4",
+   "speaker": "the doctrine's scientist (bible 4.33), step 4",
+   "words": "…I did not say the rock thinks.\\pI said every process carries a\\nspark of the whole thing's\\lawareness.\\pThe smallest possible amount of\\nbeing something rather than\\lnothing. No more than that.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "… ROCK MIND _ NO | ROCK _ FIRE ARROW_UP / DAEMON BIG _ EYE | YES … NO NO _ YES"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine5",
+   "speaker": "the doctrine's scientist (bible 4.33), step 5",
+   "words": "…and they connect.\\pWhat two of them make together\\nis larger than either.\\pSo every solid thing you have\\never picked up is a crowd, not\\la one. Including the one asking.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "… LINK LINK | ROCK LINK ROCK _ BIG | YOU HAND _ PEOPLE / ME _ PEOPLE QUESTION"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine6",
+   "speaker": "the doctrine's scientist (bible 4.33), step 6",
+   "words": "…even the smallest of them has\\nan inside.\\pA particle meets something and\\nis changed by meeting it. It is\\lcharged now.\\pAnd what it does next is decided\\nby what it is carrying.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "… ROCK _ ARROW_DOWN HOME | ROCK LINK _ ROCK AGAIN / HOT | ROCK HAND _ ROCK TIME_FUTURE"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine7",
+   "speaker": "the doctrine's scientist (bible 4.33), step 7",
+   "words": "…so: parts that hold a state,\\npass information, connect, and\\lare changed by connecting.\\pThat is not LIKE a network of\\nthe kind that learns.\\pThat is one.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "HAND _ MOUTH _ LINK _ AGAIN | MIND MACHINE _ QUESTION NO | YES EXCLAIM"
+  },
+  {
+   "map": "SixIsland_GreenPath",
+   "label": "SixIsland_GreenPath_Text_Doctrine8",
+   "speaker": "the doctrine's scientist (bible 4.33), step 8",
+   "words": "…so we are processes of a very\\nlarge daemon.\\pAnd all of this, the water and\\nthe path and the light on it,\\lis what such a thing looks like\\lfrom the inside.\\pThat is as far as I have got.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): the doctrine's scientist (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him; words as a visitor recommended. His lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "ME YOU _ DAEMON BIG ARROW_DOWN | WATER _ WALK _ SUN / DAEMON BIG _ HOME ARROW_DOWN EYE | ME WALK _ ARROW_DOWN …"
+  },
+  {
+   "map": "SixIsland_PokemonCenter_1F",
+   "label": "SixIsland_PokemonCenter_1F_Text_RivalImpossibleToGetAllMonsAroundHere",
+   "speaker": "AL (the rival)",
+   "words": "{RIVAL}: {PLAYER}. How full is your\\nINDEX?\\pYou cannot get all of them around\\nhere. I checked.\\pThere are DAEMONS somewhere else.\\nSomewhere far off.\\p… … … … … … … … …\\pIf I cannot do it, you cannot.\\pI am not going to get desperate\\nabout it.\\pI will keep binding them at my own\\npace, and training them.\\pSo there is no reason to stay. I\\nam going home.\\pThat is that.$",
+   "emoji": null,
+   "visitor": "kept in words: AL (the rival), a mainland visitor (batch 4's precedent)"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_RocketIntro",
+   "speaker": "CORPUS grunt (OUTCAST ISLAND)",
+   "words": "There're no rare DAEMONS around\\nthese parts! Not a one!\\pThat burns me up, man. I'll take it\\nout on you!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_RocketDefeat",
+   "speaker": "CORPUS grunt (OUTCAST ISLAND)",
+   "words": "…Huh?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers"
+  },
+  {
+   "map": "SixIsland_OutcastIsland",
+   "label": "SixIsland_OutcastIsland_Text_RocketPostBattle",
+   "speaker": "CORPUS grunt (OUTCAST ISLAND)",
+   "words": "So listen, you haven't seen any rare\\nDAEMONS, have you?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers"
+  },
+  {
+   "map": "SixIsland_DottedHole_SapphireRoom",
+   "label": "SixIsland_DottedHole_SapphireRoom_Text_IWasRightInTailingYou",
+   "speaker": "GIDEON",
+   "words": "So you found it too.\\pI have been a step behind you all\\nmorning. That is not an accident.$",
+   "emoji": null,
+   "visitor": "kept in words: GIDEON, a mainland visitor (batch 5's precedent)"
+  },
+  {
+   "map": "SixIsland_DottedHole_SapphireRoom",
+   "label": "SixIsland_DottedHole_SapphireRoom_Text_SellToTeamRocketTellPassword",
+   "speaker": "GIDEON",
+   "words": "I worked out where it was. I came.\\nI looked. Nobody owned it.\\pAnd I know what it is worth, and\\nI know who pays that.\\pDo not look at me like that.\\pIf you want it back, go and get it\\nafter I have sold it.\\pThey keep things in the WAREHOUSE\\non FIVE ISLAND. The password I\\lknow is “Yes, nah, UPTIME.”\\pI am telling you where I am going.\\nThat is not nothing.\\pDo not think badly of me.$",
+   "emoji": null,
+   "visitor": "kept in words: GIDEON, a mainland visitor (batch 5's precedent)"
+  }
+ ],
+ "proposed_glyphs": [],
+ "conventions_new": {
+  "STAR NO": "no luck: a wish that does not come",
+  "MANY HOME PEOPLE": "townies, people from the city",
+  "CLOTHES STAR": "a flashy hat",
+  "CHILD FAMILY": "a little brother",
+  "DAEMON LINK DAEMON _ BIG": "evolving by trade",
+  "ISLAND x6 BOAT": "SIX ISLE PORT, by ONE ISLAND's counting",
+  "ME … PEOPLE NO QUESTION": "JOANA's refrain, 'Am I the only girl like that?'"
+ },
+ "decided": {
+  "by": "the game lane, 2026-12-04, by the user's precedents of 2026-11-30 to 2026-12-04 (every line DRAFT)",
+  "visitors": "AL, the CORPUS grunt on OUTCAST ISLAND and GIDEON at the PRIVATE KEY keep their words (6 lines)",
+  "doctrine": "ASKED (T-657): the doctrine's scientist on GREEN PATH (bible 4.33), 8 steps, stays words until the user answers; emoji_proposed holds the pictures",
+  "mechanics": "the DRIVE girl's full POOL stays words; signs, the door's dots and prompts, the WANTED notice, the blank chart and the PRIVATE KEY's receipt are narration",
+  "glyphs": "none added: the 76 suffice",
+  "rest": "every other SIX ISLAND person's line in pictures, the trainers' rematches included; names, types, moves and the numbers the game fills in stay as printed"
+ }
+}

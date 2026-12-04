@@ -518,3 +518,33 @@ a pool `WATER HOME` and a sun-room `SUN HOME`; a BREEDER `DAEMON EGG`; the BIRD 
 2. **ERMINE's sea**: `ME GEM ARROW_RIGHT / PEOPLE HAND EYE _ SEA | SEA _ SEA _ SEA / ME MOUTH _ NO! NO!`. His BLUE
    cannot be drawn: a glyph has one ink, so the sea is only ever painted as the sea.
 3. **SELPHY's thanks**: the resemblance is a mirror, `{STR_VAR_1} _ YOU / YOU _ {STR_VAR_1}`.
+
+## Batch 6: SIX ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04, by the user's precedents. No new glyph. One question went to the user.*
+
+### Decided by precedent
+
+1. **Visitors keep their words** (6 lines): AL in the Center, the CORPUS grunt on OUTCAST ISLAND, GIDEON at the PRIVATE KEY.
+2. **The DRIVE girl's full POOL stays words.** Signs, the ruin door's dots and prompts, the WANTED notice, the blank chart and
+   the PRIVATE KEY's receipt are narration.
+3. **Names, types, moves and numbers the game fills in stay as printed**: MELANCHOLIC, MIA, YIELD, SWARM, DRIVE, and the
+   DRIVE girl's measurements (`{STR_VAR_2}`, `{STR_VAR_3}`; port_t657.py now measures `{STR_VAR_3}` as twelve W). The word
+   inches is gone. The neighbour's 67.0 inches cannot be drawn (no digits): what is left is the exactness and who measured it.
+4. **The hints are kept**: HECTOR's drawn door, LAYTON's places where the grass will not grow, the trade-with-an-item tip
+   (`DAEMON HAND GIFT / LINK _ BIG`).
+5. **JONAH's pun** ("appeal": an orange peel, a ringing bell) cannot be drawn; it becomes a word turned over, FOOD? MUSIC?
+
+### Asked (T-657, 2026-12-04)
+
+**The doctrine's scientist** on GREEN PATH (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him. His 8
+steps stay in words until the user answers; `emoji_proposed` holds the pictures. *Recommended: words, as a visitor* -- he
+is allowed to say the whole doctrine at length (4.33), and pictures would turn his overshoot into the island's own voice.
+
+Built: SIX ISLAND **130 lines in pictures** across 12 files (the town 2, the house 1, the mart 2, the Center 2, GREEN PATH 3,
+OUTCAST ISLAND 17, RUIN VALLEY 17, THE SAME BUSH 36, WATER PATH 23, its two houses 9, and 18 rematch intros in
+`data/text/trainers.inc`); **14 in words** (6 visitors', 8 the doctrine's, asked) and 1 no-room line. The widest is 91px.
+
+New conventions: no luck is `STAR NO`; townies `MANY HOME PEOPLE`; a flashy hat `CLOTHES STAR`; a little brother
+`CHILD FAMILY`; evolving by trade `DAEMON LINK DAEMON _ BIG`; SIX ISLE PORT six ISLAND and a BOAT; JOANA's refrain
+"Am I the only girl like that?" is `ME … PEOPLE NO?`, the same page each time.
