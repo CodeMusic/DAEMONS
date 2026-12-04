@@ -115,3 +115,75 @@ T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box draw
 T-613's hidden choruses, GROWTH's 12 lines (DRAFT): each line sung whole, its chorus in italics between the verses, on the line's old cry.
 
 ![4Dec2026 - T613 - GROWTHs choruses, the ROVERCUB line - 19](4Dec2026%20-%20T613%20-%20GROWTHs%20choruses%2C%20the%20ROVERCUB%20line%20-%2019.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 20
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 20](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2020.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 21
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 21](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2021.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 22
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 22](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2022.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 23
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 23](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2023.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 24
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 24](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2024.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 25
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 25](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2025.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 26
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 26](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2026.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 27
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 27](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2027.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 28
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 28](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2028.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 29
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 29](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2029.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 30
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 30](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2030.png)
+
+### 4Dec2026 - T657 - SIX ISLAND in pictures - 31
+
+T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
+
+![4Dec2026 - T657 - SIX ISLAND in pictures - 31](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2031.png)
