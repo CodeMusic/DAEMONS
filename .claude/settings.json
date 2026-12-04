@@ -1,5 +1,52 @@
 {
   "worktree": {
     "baseRef": "head"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/tools/presence_beat.py\"; [ -f \"$f\" ] && python3 \"$f\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/tools/presence_beat.py\"; [ -f \"$f\" ] && python3 \"$f\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/tools/presence_beat.py\"; [ -f \"$f\" ] && python3 \"$f\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/tools/presence_beat.py\"; [ -f \"$f\" ] && python3 \"$f\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
