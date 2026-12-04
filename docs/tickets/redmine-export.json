@@ -195245,6 +195245,244 @@
      },
      "updated_on": "2026-12-02T02:31:08Z",
      "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-03T12:44:48Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-716"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "713"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "the Mac mini (10.0.0.150)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-03"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The Mac mini's Redmine gets a nightly dump** (*the user, 2026-12-03*): projects.codemusic.ca (the user's own Redmine, native on the Intel Mac mini, MySQL) has no scheduled dump -- only Time Machine copying live database files. A nightly mysqldump into a folder Time Machine carries, like roverbyteseer's 03:30 one. Reached as ssh mini from roverbyteseer; change nothing there without the user's word.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1541,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-03",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-716 The Mac mini's Redmine gets a nightly dump",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-03T12:44:48Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-03T12:44:53Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-717"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "714"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "the Mac mini (10.0.0.150)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-03"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The Mac mini's spare 1 TB: an archive volume, if it is safe** (*the user, 2026-12-03*): Its WD My Passport is 3 TB with one 2 TB Time Machine volume (TimeTravel) and about 1 TB never partitioned. The user would like it as an archive share and the home of that Redmine's dumps, ONLY if adding it cannot affect TimeTravel: read the partition table first (sudo gpt show, the user types the password), do it right after a fresh backup with Time Machine paused. Not for the mesh (the gateway, macOS 10.15).",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1542,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-03",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-717 The Mac mini's spare 1 TB: an archive volume, if it is safe",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-03T12:44:53Z",
+     "watchers": []
     }
    ],
    "versions": [
