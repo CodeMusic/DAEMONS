@@ -8,9 +8,12 @@ It is one system for many bodies. Some bodies arrive knowing how to move. Some h
 writing one small folder, and nothing else changes.
 
 ::: note
-**This is a design, reviewed and not yet built.** You answered its twelve questions on 2026-11-24, and Part 15
-records each answer and what is still open. Every name in capitals is still DRAFT and yours to change. Next come its
-tickets, B-1 onward, and the first wrapper: the PiDog, the body RoverByte was made from.
+**This is a design, reviewed and now being built.** You answered its twelve questions on 2026-11-24, and Part 15
+records each answer and what is still open. Every name in capitals is still DRAFT and yours to change. Its tickets
+are B-1 onward. The foundations are built (phase A), and so is most of the performance (phase B), against the
+simulated body. The first wrapper, the PiDog's, the body RoverByte was made from, is written and has not yet met the
+dog: no robot has moved. Where the code has settled a detail this book left loose, the repository's own pages
+(`README.md` and `LAYOUT.md` in `daemons-embodied`) say how it was done.
 :::
 
 {{diagram whole | The whole of it. The phone finds the body and puts a daemon in it. The house tells the body who the daemon is and helps it hear, think and speak. The body program is the same on every body; only the wrapper under it differs.}}
@@ -105,16 +108,16 @@ The companion was surveyed for every seam a body should plug into. Nothing below
 
 | What a body needs | What exists | Where |
 |------------------------------|------------------------------------------|------------------------------------|
-| **An identity** | a device id made of its kind and the end of its address, such as `pidog-a1b2c3` | `server/src/deviceid.ts` |
-| **To be listed** | the device registry, and YOUR DEVICES in the app | `server/src/devices.ts`, `app/screens/places/Places.tsx` |
-| **A daemon put in it** | carry: one daemon to a device, a device to a daemon | `server/src/carry.ts`, `POST /api/devices/carry` |
-| **Who the daemon is** | the SELF, in three lengths (about 80, 300 and 1,500 words) | `server/src/self.ts`, `GET /api/self` |
+| **An identity** | a device id made of its kind and the end of its address, such as `pidog-a1b2c3` | `server/src/devices/deviceid.ts` |
+| **To be listed** | the device registry, and YOUR DEVICES in the app | `server/src/devices/devices.ts`, `app/screens/places/Places.tsx` |
+| **A daemon put in it** | carry: one daemon to a device, a device to a daemon | `server/src/damagotchi/carry.ts`, `POST /api/devices/carry` |
+| **Who the daemon is** | the SELF, in three lengths (about 80, 300 and 1,500 words) | `server/src/damagotchi/self.ts`, `GET /api/self` |
 | **A turn of talk** | hear, think and speak, on the house's own models | `POST /api/ai/talk` |
-| **Its own voice** | a voice recipe for each daemon | `server/src/ai/voiceof.ts` |
+| **Its own voice** | a voice recipe for each daemon | `server/src/psyche/voiceof.ts` |
 | **A Bluetooth link** | one service and a line protocol, bonded by a passkey | `firmware/esp32/src/link.cpp`, `app/platform/handheld.ts` |
 | **A shared list of Wi-Fi networks** | handed to a board over its link | C-93 |
 | **A way home from anywhere** | the relay, with a key for each device | C-82 |
-| **A shape for its machinery** | THE BRAIN's regions, signal and rings | `docs/BRAIN.md`, `server/src/brain/signal.ts` |
+| **A shape for its machinery** | THE BRAIN's regions, signal and rings | `docs/BRAIN.md`, `server/src/machine/brain/signal.ts` |
 | **A rule for what it may do** | HANDS: named actions, the risky ones ask | `docs/ZEROKIT.md` 5, C-462 |
 
 **And five gaps**, each small, each a ticket after review:
@@ -123,7 +126,9 @@ The companion was surveyed for every seam a body should plug into. Nothing below
 2. **The phone holds one linked device at a time.** A body is a second.
 3. **The device pictures have no body in them.** A kind the app does not know is drawn as a grey board.
 4. **The SELF cannot be fetched with a board's own key.** A Pi pairs as a phone today, which opens more than a body needs.
-5. **HANDS is designed and not built.** This design builds it, as the gate (Part 5).
+5. **HANDS was designed and not built.** This design builds it for a body, as the gate (Part 5). Since the survey
+   the Pi devices' own half has been written (C-462: a manifest of named actions on the Zero, not yet run on a
+   device); a body's gate is the same rule, in Python, beside its servos.
 
 ## What others have found {#field}
 
@@ -250,14 +255,17 @@ joints:                      # leave out for a body you can only command
   # ... twelve in all
 senses:
   balance: {kind: balance, rate_hz: 20}      # roll and pitch
-  range:   {kind: range, min_m: 0.02, max_m: 4.0}
+  distance: {kind: range, min_m: 0.02, max_m: 2.5}
   touch:   {kind: touch, pads: [front, rear], strokes: true}
   ears:    {kind: sound_bearing, step_deg: 20}
   eye:     {kind: sight}
   cell:    {kind: cell, full_v: 8.4, low_v: 6.8, empty_v: 6.4}
+  warmth:  {kind: heat, warm_c: 70}
 voice:  {speaker: true, microphone: true}
 lights: {kind: strip, count: 11}
-postures: [lie, sit, stand]
+postures:                    # each a pose of the legs
+  lie: {lf_upper: 45, lf_lower: -45, ...}
+  # ... sit, stand and four more
 settle: lie                  # where STOP leaves it
 limits: {tilt_deg: 40, hold_s: 5, rest_ratio: 2.0}
 actions: actions/            # the ones it comes with (Part 5)
@@ -382,12 +390,13 @@ does: {native: hand_shake}   # or keyframes, or a generator (below)
 knows: {ms: 2400, runs: 0, clean: 0}
 ```
 
-`does` takes one of three forms:
+`does` takes one of three forms, and an action that asks a fourth:
 
 - **`native`**: one of the maker's own routines, by its key. The driver runs it.
 - **`keyframes`**: a list of poses, each a set of joint angles and a time to reach it. The motion engine runs it.
 - **`generator`**: a named pattern with numbers, such as a walking gait with its stride, lift and timing. PRACTICE
   tunes those numbers (Part 10).
+- **`reads`**: one of the body's senses, by its name. The reading goes back to the model (Part 6).
 
 `knows` is what the body has measured about the action: how long it takes, how often it has run, how often it ran
 cleanly. It is the cerebellum's part of the record, and the gate reads it.
@@ -414,8 +423,9 @@ The sheet names the body's postures, and every action says which it starts from 
 body program keeps them as a graph and **finds the way there itself**: asked for `SHAKE_PAW` while standing, it sits
 first. The daemon never has to think about it, and the model's list of actions stays short.
 
-On the PiDog the graph is three postures in a row, *lie, sit, stand*, and the step from sitting to standing is the
-maker's own routine for it.
+On the PiDog the postures are *lie, sit and stand*, and four more of its own (half sitting, lying with its paws out,
+its rump up, and the splayed pose it takes when lifted). As its wrapper is written, `LIE`, `SIT` and `STAND` each
+reach their posture from any other in one move, so most ways there are a single step.
 
 ## Channels {#channels}
 
@@ -838,8 +848,9 @@ ROAM. You asked for three. Each is a different way of setting the body's thalamu
 | What leaves the body | nothing | what was said | only what is sent on |
 
 - **ON BOARD** is private and whole, and it works anywhere. Its limits are the kit's small model and short prompt.
-- **MESH** is what your other devices do today: THE MESH picks the fastest mind that answers, the Tiiny when it is
-  awake. It gives the best answers and the daemon's own voice, and it needs the house or the relay.
+- **MESH** is what your other devices do today: THE MESH (C-360, the house's minds and machines, not the LoRa radios'
+  mesh) picks the fastest mind that answers, the Tiiny when it is awake. It gives the best answers and the daemon's
+  own voice, and it needs the house or the relay.
 - **HYBRID** is THE BRAIN's two roads on one body. The kit is the low road. It hears and sees, and before anything
   else it answers a few typed questions about what was said: *is this a direct word? a care? small talk? does it
   need the house?* What it can answer, it answers at once. What needs depth goes to the house, with the kit having
@@ -1222,8 +1233,9 @@ over SSH, as the companion's Pi devices are. A third, the developer's Tailscale,
 **Public, at CodeMusic/daemons-embodied, with nothing personal in it**: no key, no network name, no daemon's SELF, no
 recording.
 
-**Its tickets are B-1 onward**, in a Redmine project and a lane of their own, BODIES (decided). **THE BRAIN's
-interface is not kept here**: it is pinned by tag from a repository of its own (decided), as PRAXIS is.
+**Its tickets are B-1 onward**, in a Redmine project and a lane of their own, BODIES (decided): the project
+`embodied`, worked as the lane `body`. **THE BRAIN's interface is not kept here**: it is pinned by tag from a
+repository of its own (decided), as PRAXIS is.
 
 ## Phases {#phases}
 
