@@ -470,3 +470,50 @@ recommendation is words: she has lived on the mainland, and the islanders around
 Built: FOUR ISLAND **40 lines in pictures** across 5 files (the town 9, the tutor's house 1 and his 4 in the
 centre's file, the centre's 3 islanders, the mart 2, the DAY-CARE 21); **21 kept in words** (8 PHLEGMATIC's, asked;
 7 visitors'; 6 mechanics and narration). The widest built line is 150px. `speech4.json` carries the decisions.
+
+## Batch 5: FIVE ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04 (the session's second loop), by the precedents the user set on
+2026-11-30 and 2026-12-01. No new glyph: the 76 suffice. Nothing new was asked.*
+
+### Decided by precedent
+
+1. **Visitors keep their words** (35 lines): TEAM CORPUS in the MEADOW (three grunts) and in the WAREHOUSE (three
+   grunts and two admins), GIDEON at the PRIVATE KEY, TY and SCORN. They are 9.40's own list (HOLT, the ROCKETs,
+   GIOVANNI, TY) and batch 4's CORPUS grunt. The WAREHOUSE is the island's one place where nobody speaks in pictures.
+2. **The three no-room lines stay words**: the EGG man's party full, the mourner's "I'll hold it for you", the butler's
+   full POOL. Each carries its drafted pictures as the alternative.
+3. **Narration stays words**: the sign, both passwords at the door, the receipts, the cairn, the LEMONADE offer, the
+   pen and the report on the PORT monitor, ERMINE's ¥1000 and the hotel paper.
+4. **Names stay letters**: TECTONIX, VERA, GILLIAN, SELPHY, SEBASTIAN; the species the game fills in
+   (`{STR_VAR_1}`, `{STR_VAR_2}`) are kept, because SELPHY's and ERMINE's quests need them. The butler's `Butler:` tag
+   is kept as the words had it (the tool keeps only capital tags, so his is written `NAME:Butler:`).
+5. **JACKI** says she is visiting a friend's retreat, but no line says she is from the mainland, so she speaks in
+   pictures.
+
+Built: FIVE ISLAND **88 lines in pictures** across 12 files (the town 2, the two houses 2, the LOST CAVE 9, the
+Center 2, the WATER LABYRINTH 8, the MEMORIAL PILLAR 16, RESORT GORGEOUS 27, SELPHY's house 11, and 11 rematch intros
+in `data/text/trainers.inc`); **35 visitors' and 3 no-room lines in words**. The widest line is 104px. `speech5.json`
+carries every line, its decision and its notes.
+
+### New conventions
+
+`HAND EYE` is drawing or painting (beside batch 2's HAND BOOK, writing). The MEADOW is `ISLAND SUN`, and the WAREHOUSE,
+as the islanders see it, `HOME BIG QUESTION`. A ruin is `HOME BREAK`; a lady `PERSON GEM`; a friend `TOGETHER PERSON`;
+a pool `WATER HOME` and a sun-room `SUN HOME`; a BREEDER `DAEMON EGG`; the BIRD BROTHERS' beak, wings and down
+`BIRD MOUTH`, `BIRD ARROW_UP`, `BIRD SLEEP` (to fly is `BIRD ARROW_RIGHT`); buried `ROCK ROCK ROCK _ SLEEP`.
+
+### Kept by the pictures
+
+- **The LOST CAVE's two hints**: LAWSON's boulders are counted (`ROCK ROCK ROCK _ MANY?`), and LAURA's right tunnel
+  goes on while the wrong one brings you round again.
+- **FOUR ISLAND by flying** is four ISLAND, ONE ISLAND's counting.
+
+### See these first
+
+1. **The islander who drew the island** (House 1): `TIME_PAST _ ME HAND EYE _ ISLAND / HOME HOME HOME _ ROCK ROCK ROCK |
+   PEOPLE _ EYE NO | ME HAND EYE / … _ ARROW_UP EYE | MOUTH MOUTH MOUTH _ AGAIN AGAIN / MOUTH _ ME`. The three words
+   are three mouths, said again; the voice is ME.
+2. **ERMINE's sea**: `ME GEM ARROW_RIGHT / PEOPLE HAND EYE _ SEA | SEA _ SEA _ SEA / ME MOUTH _ NO! NO!`. His BLUE
+   cannot be drawn: a glyph has one ink, so the sea is only ever painted as the sea.
+3. **SELPHY's thanks**: the resemblance is a mirror, `{STR_VAR_1} _ YOU / YOU _ {STR_VAR_1}`.
