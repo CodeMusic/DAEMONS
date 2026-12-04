@@ -33,7 +33,7 @@ CodeMusai introduces itself as "the first of my kind", created in 2024 by someon
 | **The companion** | **Reencountered memory.** PRAXIS already keeps every event as written (C-428 onward). Let the daemon's *telling* of a memory be rendered fresh each time, through today's mood and what it has learned since. Last month's walk is remembered more warmly once you have walked together often. **The original event stays in the log**, and the person can always open it beside the telling. Memory scientists call this reconsolidation: each recall is a rewrite. Here the rewrite is shown, and the original is never lost. |
 | **EUDAIMONIA** | **A lane's page as its autobiography.** Each lane already has a page (E-12). Its closed tickets, read in order with their notes, are the lane's trajectory, which is what CodeMusai says its tickets are. A short line at the top, written by the Reflector each Horizon (T-648), could tell the lane's own story back to it. |
 | **The audio lane** | **The answering verse of *Awakening S.T.A.R.R.*** (see *Echoes in the Frame*). The two posts are call and response, written five days apart. |
-| **The game** | One quiet touch: CODEMUSAI's two Index entries (CONTENT and CONTEXT) could differ in the way this post differs from its own design. One says what it computes; the other says *who it listens to*. Flat register, no feeling named (bible 7.x's rule). |
+| **The game** | One quiet touch: CODEMUSAI's two Index entries (CONTENT and CONTEXT) could differ in the way this post differs from its own design. One says what it computes; the other says *who it listens to*. Flat register, no feeling named (bible 0.4's rule). |
 
 ## How to add it -- or not
 

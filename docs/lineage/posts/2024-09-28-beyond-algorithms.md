@@ -40,7 +40,7 @@ Part 1 separates **content**, "the data that AI processes", from **context**, "t
 ## Eureka
 
 1. **Proto-consciousness as self-monitoring is something the companion already has.** C-252 gives the daemon "its self in plain sentences", including its own trend. A daemon that says "I have been quieter this week" is the essay's proto-consciousness, done honestly: it reports its own state and does not pretend to more.
-2. **The "bank" example is a two-edition design.** Pick a handful of words the two editions print in different contexts, the same word on two signs, so that a player comparing cartridges finds that one word means two things. Lightly, and never explained. It is the bible's two-Index restraint (7.x) applied to a single word.
+2. **The "bank" example is a two-edition design.** Pick a handful of words the two editions print in different contexts, the same word on two signs, so that a player comparing cartridges finds that one word means two things. Lightly, and never explained. It is the bible's two-Index restraint (8.4) applied to a single word.
 
 ## For the library
 

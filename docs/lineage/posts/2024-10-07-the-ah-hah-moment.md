@@ -22,7 +22,7 @@ The author realises he does not touch objective reality, only a **model** of it,
 
 ## Where it already lives
 
-- **Lineage 3.4 and 11.1**, which recommend that **one Index entry rewrites itself**: the starter's, once, late, after a story beat. The bible now holds that job for the starter's entry (beside the two editions' Index, 7.x).
+- **Lineage 3.4 and 11.1**, which recommend that **one Index entry rewrites itself**: the starter's, once, late, after a story beat. The bible now holds that job for the starter's entry (beside the two editions' Index, 8.4).
 - **The REMNANT** (T-253), which keeps running after its record is deleted: a sub-model on stale assumptions.
 - **Halftone Tower** (lineage 11.2): two factions, each a sub-model that will not merge.
 - **C-252**: the companion's daemon already keeps "the save's friendship and its week's trend". A trend is a rate of change, which is what this post says a feeling is.

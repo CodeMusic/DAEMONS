@@ -29,7 +29,7 @@ The textbook picture of measurement is all-or-none: an observer looks and the wa
 ## Where it already lives
 
 - **The Awareness-First Model** (2025, lineage 4.3) defines awareness as "the capacity of a system to register and adapt to inputs", which is a *graded* capacity. This post's hierarchy of observers is the same gradient a year earlier, told as physics.
-- **The Index measures only what its instruments distinguish.** Bible 7.x: both editions' Index measure only content and disagree anyway; what differs is what the observer attended to. This post is the reason why: an instrument resolves only the differences it can register.
+- **The Index measures only what its instruments distinguish.** Bible 0.4: both editions' Index measure only content and disagree anyway; what differs is what the observer attended to. This post is the reason why: an instrument resolves only the differences it can register.
 - **SIGNAL and ORACLE** are already types for the raw edge and the box that answers.
 
 ## Where it applies
