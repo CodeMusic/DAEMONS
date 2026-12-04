@@ -43,7 +43,7 @@
   <!-- refused -->
   <rect x="200" y="150" width="310" height="80" rx="8" fill="none" stroke="#b3412e" stroke-width="1.2" stroke-dasharray="4 3"/>
   <text x="355" y="170" text-anchor="middle" font-weight="700" fill="#b3412e">REFUSED BY THE ALWAYS-ON REPLICA</text>
-  <text x="355" y="187" text-anchor="middle">any change to a mirrored space (T-, C-, E-),</text>
+  <text x="355" y="187" text-anchor="middle">any change to a mirrored space (T-, C-, E-, B-),</text>
   <text x="355" y="200" text-anchor="middle">and any new space under their prefixes, whoever sends it:</text>
   <text x="355" y="213" text-anchor="middle">until the cut-over, only the mirror writes them</text>
 </svg>
