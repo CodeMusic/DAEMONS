@@ -29,55 +29,6 @@ Redmine version (T-582's "a version per loop"), and every ticket reviewed in a d
 T-647**: a version of the cycle's short name in each of the four projects (one shared across projects needs an admin),
 due on its Sunday, its long name and dates in the description; R1's three were made on 30 November.
 
-## Innovation Cycle
-
-There is a fourth cycle type beyond **Forward** (build) and **Horizon** (polish/doc). An **Innovation Cycle** (sometimes
-called an **Innovation Sprint**) is a dedicated cycle for exploration and ideation — a "think up" cycle that prepares the
-ground for the next build. Unlike a Forward cycle, its work is not a committed feature set; unlike a Horizon, it is not a
-cleanup pass. It is the **Innovation Quest** phase: gathering raw ideas and perspectives from the team, surfacing unexpected
-connections, and producing a prioritized set of Innovation Candidates to evaluate.
-
-An Innovation Cycle is a specialized expression of the **Horizon/ThinkUp breath** — the rhythm of input and output that
-runs through the project. A Horizon cycle is the exhale: polish, feedback, documentation, tech debt — what comes out
-after building. An Innovation Cycle is the inhale: gathering, lateral thinking, breaking out of existing paths, and
-producing fresh material for the next Forward cycles to execute. ThinkUp breathes in; Horizon breathes out. Together
-they form the project's respiratory rhythm.
-
-### Innovation Cycle Ceremonies
-
-An Innovation Cycle is structured around four ceremonies (group rituals that happen at key points in the cycle, not
-individual tasks) rather than a traditional sprint plan. Each ceremony gathers diverse perspectives before decisions
-are made, following the principle that better ideas come from crossing different viewpoints, not from any single mind
-working in isolation.
-
-| Ceremony | What happens | Who leads |
-|---|---|---|
-| **Innovation Story Time** | The cycle opens with a "story time" — everyone shares what excited them, what puzzled them, what they noticed in the wild or in the code. No filtering, no judging. Just raw input. | Open floor |
-| **Innovation Candidates Selection** | Ideas are gathered and grouped into themes. Each theme is turned into a short candidate description. The team votes on candidates using a simple viability heuristic: does this solve a real problem? Is it doable in the next Forward cycle? | Conduit (a facilitator role — see Conduit below) |
-| **Innovation Engineering Refinement** | Selected candidates are developed into full innovation challenges — detailed descriptions with acceptance criteria. The engineering team breaks each challenge into the smallest testable unit. | Engineering lead + Conduit |
-| **Innovation GamePlan** | The cycle closes with a committed GamePlan: a prioritized list of innovation challenges the team will work on together in the next Forward cycle. Each challenge is sized to fit within one unit of team capacity (a single Forward cycle's output, not exceeding what the team can realistically deliver). | Product owner + Engineering lead |
-
-### Sizing the Innovation Load
-
-An Innovation Cycle should not be sized beyond the team's capacity to process. We use a simple **Field Load** metric
-(cycle capacity relative to what the team can absorb) to avoid overloading the Innovation Quest phase:
-
-- **Under-loaded** (< 3 units): plenty of room to explore; invite external perspectives
-- **Normal** (3–5 units): steady exploration; focus on the most promising themes
-- **Over-loaded** (> 5 units): narrow the scope; prioritize quality over quantity
-
-The Field Load is calculated by dividing the cycle's velocity (how many units the team completed last cycle) by the
-number of engineers actively contributing to the innovation work. This keeps the cycle sized to what the team can
-actually absorb.
-
-### When to use an Innovation Cycle
-
-Not every cycle needs to be an Innovation Cycle. Use them:
-- When the team has been building for two+ Forward cycles and needs fresh fuel
-- When the feedback from a recent Horizon cycle suggests a direction shift
-- When the team is stuck in a pattern and needs to break out laterally
-- When a new opportunity has emerged that doesn't fit the current product roadmap
-
 ```sh
 python3 tools/tickets.py cycle                                # this week's cycle, its dates, its tickets in every project
 python3 tools/tickets.py cycle --lane ops --make              # this Revolution's three cycles, made where missing
@@ -167,6 +118,61 @@ truncated, with the asking daemon's sprite to its left, and under it the answer,
 daemon's sprite. The ticket's small number heads the row and links to Redmine. A click on a row shows it in full in the
 same modal, a back arrow top left to the list; every modal has an **X** top right and **[Full View]** to open it in a
 new tab.
+
+## The LATENT cycle (DRAFT -- the user, 2026-12-04; nothing built)
+
+Now and then a cycle is given to the lanes' own ideas: what is latent in the game and has not been asked for. The
+cycle's name is DRAFT -- **LATENT** (the user offered *Latent Cycle* and *Emergence Cycle*; a model's ideas live in
+its latent space, so the word is already the lanes' own). One of its tickets is an **OFFERING** and the ceremony
+where they are shown is **THE OFFERINGS** (both the user's, 2026-12-04). It is this project's form of what a team of people would call an innovation cycle,
+changed in one way: **no selection ceremony**. The lanes are told to bring exactly one cycle's worth.
+
+**How the offerings are made.** Before the cycle, each lane's agent looks at the game through its own daemon's persona
+-- the bible, the lineage, the open tickets, `perspective/` -- and proposes tickets nobody asked for. The lanes talk it
+through in the tickets (`Requesting Feedback From:`, T-653) and settle on one cycle's worth, each lane within its
+**Agent Field Load**. Short of that, the cycle is topped up from the OFFERINGS kept from earlier cycles.
+
+**THE OFFERINGS** (a ceremony, on EUDAIMONIA). One screen per OFFERING, built from the demo's parts:
+
+- the ticket itself on screen, and its **presentation**: a description the lane's daemon wrote, spoken in its own
+  voice (the same persona and voice-recipe functions as the demos). **Play** to hear it again; while it speaks, **HUSH**;
+- **Ask about this offering**: E-28's chat, with its speaker toggle for spoken replies. The asker's bubbles are
+  **blue**, on the right. A daemon's bubbles are on the left, with its sprite, in **a colour the daemon chose**: unique
+  among everyone in the ceremony, and leaning to its type's colour;
+- **one voice at a time**, as everywhere: playing a bubble, the presentation, or a new reply hushes whatever was playing;
+- **four rulings**, on the same screen:
+
+| Ruling | What happens to the OFFERING |
+|---|---|
+| **Approve** | into the LATENT cycle's Cycle Backlog, for the lane that offered it |
+| **Keep** | stays in the OFFERINGS backlog for a later LATENT cycle |
+| **Reject** | closed, with the ruling recorded |
+| **Change** | the user writes what to alter; it goes back to the OFFERINGS backlog and is rewritten as a background task, and the user is told when it is ready to see again |
+
+An OFFERING **looks different wherever a ticket is shown**: dazzling, not merely tagged.
+
+**Settings** (a new page on THE DASHBOARD, signed-in admin only; a change takes hold at the next Revolution):
+
+| Setting | Default | Allowed |
+|---|---|---|
+| Length of a cycle | one week | DRAFT: whole weeks |
+| Cycles in a Revolution (N) | 3 | 2 or more |
+| Forward cycles (F) | 2 | 1 to N - 1 |
+| Horizon cycles (H) | 1 | 0 to N - F |
+| LATENT cycles | off | on or off |
+| When, if on | -- | a date picked by hand, **or** every X cycles (X a whole number above 0) |
+
+**Not yet decided** (questions for the user, in the tickets): what a cycle is when F + H is less than N; whether an
+LATENT cycle takes a slot in its Revolution or is added beside it; its letter in the short name (**L** is the
+DRAFT: R2C4L).
+
+## Words (the user, 2026-12-04)
+
+- **Ceremony**: a gathering that recurs -- the demo, the retro, grooming, THE OFFERINGS. A title carries the word
+  (the Demo Ceremony); running text may drop it. "Meeting" describes a gathering and never names one.
+- **Agent Field Load (AFL)**: what the project finishes in a cycle, divided by its lanes: one share. It is the
+  lanes' form of Field Load, and close to the weekly pace grooming already uses. It sizes work: anything larger than
+  one AFL is split. It is never a score for a lane.
 
 ## The folder
 
@@ -274,3 +280,7 @@ a slowdown only **notifies**), a clean-up list after each release, and the lane 
 | E-30 | Awaiting Feedback answered on the dashboard (playground) |
 | E-31 | the agents-talking widget (playground) |
 | E-44 | each lane's health on the dashboard, read from its own notes (playground; 2026-11-30) |
+
+**Proposed 2026-12-04, not yet opened** (the ids come from `tickets.py new`): the FRM settings page; cycles read from
+the settings; the lanes' offerings; THE OFFERINGS; the four rulings and the OFFERINGS backlog; the offerings' audio;
+the dazzling look; these words in the dashboard's glossary.
