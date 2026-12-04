@@ -208,7 +208,7 @@ September 2024: agents with roles, iterating, "evolving into an automated compan
 
 *The Wave Function Collapse* · *Spirituality and Observation* · *Does Context Matter?* · *Echoes in the Frame*
 
-An observer resolves only the differences it can register. A bee sees what we cannot. A spirit sees every path and moves none. Two observers hold contradictory facts, both valid. The lens, not the light, holds the colour. **This is the Index's whole design**: two editions measuring one creature and disagreeing, because "what differs is what the observer attended to" (bible 7.x). The posts give the game three new uses of it: encounters that stay undecided until the right daemon looks, a door that answers one row at a time, and a daemon that notices only what its type can register.
+An observer resolves only the differences it can register. A bee sees what we cannot. A spirit sees every path and moves none. Two observers hold contradictory facts, both valid. The lens, not the light, holds the colour. **This is the Index's whole design**: two editions measuring one creature and disagreeing, because "what differs is what the observer attended to" (bible 0.4). The posts give the game three new uses of it: encounters that stay undecided until the right daemon looks, a door that answers one row at a time, and a daemon that notices only what its type can register.
 
 ## 9. Steer, never act
 
@@ -340,7 +340,7 @@ The user: *"Once we build the game system we will need mini games."* The posts s
 | -- | Seven strands of ARETE and the week as a heptagon | Chapter X: The Zenith Framework | *proposal* |
 | -- | The companion's three promises in THE COMPANION's manual | Beyond Algorithms | *proposal* |
 | -- | A Symbolist review for the art lane's prompts | SynapticSimulation | *proposal* |
-| -- | The lanes' health faces read from Redmine | Language, Perception | *proposal* |
+| *E-44* | *(filed before this book, 2026-11-30)* The lanes' health faces read from Redmine | Language, Perception | playground |
 | -- | RoverNet's rings beyond the household (its book, Part 13) | Project RoverNet | *proposal* |
 
 # Notes on sources {.t-LEGACY .unnumbered}

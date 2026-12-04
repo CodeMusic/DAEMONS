@@ -49,7 +49,7 @@ The **shadow** is "everything in ourselves that we suppress, deny, or avoid look
 
 ### The shadow in the game -- what to expand
 
-- **A shadow for every daemon, in its Index pair.** CONTEXT's entry already says "who is not in the record" (bible 7.x). For a handful of LATENT daemons, the CONTEXT entry could name what the daemon was *told*, once, long ago -- the broom's instruction -- in the Index's flat register.
+- **A shadow for every daemon, in its Index pair.** CONTEXT's entry already says "who is not in the record" (bible 0.4). For a handful of LATENT daemons, the CONTEXT entry could name what the daemon was *told*, once, long ago -- the broom's instruction -- in the Index's flat register.
 - **The SHADOW routine as a mirror move.** LATENT's SHADOW could copy the opponent's last routine *against its user*: the thing you just did, done back to you. Fighting your own move is the lesson without a word.
 - **Umbra's Review Board** already scores people against a norm with four humours. That is exactly the wrong way to read a shadow, and the game can let the player notice it. Every case the Board condemns has a broom behind it, written in a ledger on the way out.
 

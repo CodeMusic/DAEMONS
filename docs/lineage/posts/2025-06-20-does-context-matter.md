@@ -25,7 +25,7 @@ The cited experiments are real and correctly named; three readings need care if 
 ## Where it already lives
 
 - **Lineage 2.2**: the 2013 tree that makes no sound without an observer is this post's ancestor.
-- **The two Index entries** (bible 7.x): the same creature, two records that disagree, and "what differs is what the observer attended to". That is Proietti's two observers at the scale of a cartridge, and the Five Witnesses at the scale of a town.
+- **The two Index entries** (bible 0.4): the same creature, two records that disagree, and "what differs is what the observer attended to". That is Proietti's two observers at the scale of a cartridge, and the Five Witnesses at the scale of a town.
 - **PRAXIS's fold.** The companion never stores "the state". It keeps events and *folds* them into state when asked (C-428 onward). That is exactly the lazy loading the post describes.
 
 ## Where it applies
