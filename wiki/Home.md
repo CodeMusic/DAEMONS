@@ -13,8 +13,11 @@ step at a time.
 **Then [the player's manual](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-manual.pdf)**: every way to play, getting started,
 the world, the daemons and the types, the BENCHMARKS, the INDEX, the NOTEBOOK, PLAY, the GAME CORNER and the companion,
 and a glossary, in one PDF. Like this wiki, it says how things work, never where.
+**Playing with others? [PLAYING TOGETHER](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-social-manual.pdf)** (29 pages):
+trading, lending and giving daemons, evolving by trade, OUT TOGETHER meetings, friends and shared dreams, and friends'
+homes through THE COMMONS.
 
-**Carrying your daemons AWAY? [THE COMPANION](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-companion-manual.pdf)** (85 pages) is the companion app's own manual -- TODAY, your daemon's care, talk and nights, MEETINGS, JOURNEY, the LIBRARY, the house's mind, the devices and every setting.
+**Carrying your daemons AWAY? [THE COMPANION](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-companion-manual.pdf)** (89 pages) is the companion app's own manual -- TODAY, your daemon's care, talk and nights, MEETINGS, JOURNEY, the LIBRARY, the house's mind, the devices and every setting.
 **On a device of its own?** [THE WATCH](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-watch-manual.pdf) (26 pages), [THE GLASSES](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-glass-manual.pdf) (12) and [THE CARDPUTERS](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-cardputer-manual.pdf) (24) -- the T-Watch, the T-Glass, and M5Stack's Cardputer, ADV and Zero, the last of which plays the game itself; and [THE KODE DOT](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-kodedot-manual.pdf) (16), Kode's pocket device, with every routine in one, LODESTONE's 125 kHz among them.
 **Working on the project, or following it?** [THE SITE](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-eudaimonia-site-manual.pdf) (29 pages) is the manual of EUDAIMONIA, the web site where the work is kept -- THE DASHBOARD, THE SPACES, PRAXIS, ARETE, each lane's working memory, and THE TRIAL before the cut-over from Redmine. A manual for the site, not a book of the game.
 **Why the name? [THE OLD WORD](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-etymology.pdf)** (19 pages) tells how the Greek *daimon* branched, and why it is said *DAY-mons*.
@@ -88,7 +91,7 @@ for them; THE MARGINS had their music, in the two keys the spectrum leaves witho
 the game's own songs; before that, every battle had its music, our harp and flute over the
 cartridge. Before that, THE WALLED
 GARDEN's rooms became a glasshouse -- light comes in, and nothing is seen out. Before that, the SAFARI ZONE became THE
-WALLED GARDEN, and its WARDEN its GATEKEEPER. Next, the SAFARI ZONE becomes THE WALLED GARDEN. What is done and what is not is kept honestly in the
+WALLED GARDEN, and its WARDEN its GATEKEEPER. What is done and what is not is kept honestly in the
 [design bible](https://github.com/CodeMusic/DAEMONS/blob/main/docs/vision.md) and the
 [TODO list](https://github.com/CodeMusic/DAEMONS/blob/main/docs/TODO.md).
 

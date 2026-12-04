@@ -1,8 +1,8 @@
 # THE SPELL LEFT RUNNING — the text the game prints (T-606)
 
 *DRAFT, every word, until the user approves it. `tools/gensubtle.py --book shadow` reads this file, measures every line
-against the reader's open book and checks the rules below word by word; until the book's pictures are drawn, it
-measures only and its `--write` refuses. **The source is the book `docs/manual-shadow/manual.md`** (the PDF, with its
+against the reader's open book and checks the rules below word by word; its pictures are drawn by `tools/shadow_art.py`, one to an entry.
+**The source is the book `docs/manual-shadow/manual.md`** (the PDF, with its
 research and references), compressed to twenty-four entries the way the GUIDE was: its order, its tale, its brooms and
 its quills kept.*
 

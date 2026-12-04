@@ -3,6 +3,11 @@
 Why this project is two git repositories joined by a symlink, what that buys,
 what it costs, and how to apply it elsewhere.
 
+*It began as two. The same pattern now joins six to this one, each a gitignored
+symlink that `setup.sh` remakes: the three engine forks (`engine/`, `engineGba/`,
+`engineAi/`) and three repositories of our own (`companion/`, `eudaimonia/`,
+`embodied/`). Everything below holds for each of them.*
+
 ---
 
 ## The problem
@@ -116,6 +121,12 @@ git worktree remove --force /tmp/pristine
 `build`/`clean` into theirs and add your own targets — but *your* targets only
 exist at your root. Document which is which or you will run one from inside the
 other and get `No rule to make target`.
+
+**A git worktree has none of the links.** They are gitignored, so a worktree
+checkout simply lacks them, and nothing warns you: every build and every tool
+fails on a missing path. And a relative link (`../theirproject-mine`), the kind `setup.sh`
+makes, resolves against the worktree's own folder, which is wrong. Remake them inside
+the worktree with absolute paths.
 
 **Gitignore the build artefacts on the far side too.** `engine/*.gbc` and
 `engine/*.sav` are yours to ignore even though they land in their tree.

@@ -1,6 +1,6 @@
 # Building from source
 
-DAEMONS is three repositories joined by symlinks: this one holds the design and the tools, and the engines are
+DAEMONS is several repositories joined by symlinks: this one holds the design and the tools, and the engines are
 **forks kept beside it**, never merged in, so no Nintendo-derived asset ever enters
 [CodeMusic/DAEMONS](https://github.com/CodeMusic/DAEMONS). The pattern and its trade-offs:
 [`docs/two-repo-pattern.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/two-repo-pattern.md).
@@ -23,6 +23,8 @@ cd DAEMONS
 | `engine/` | [pokered-daemons](https://github.com/CodeMusic/pokered-daemons) -- the Game Boy build, a reference, not updated further |
 | `engineAi/` | [gpt-play-pokemon-firered-daemons](https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons) -- the harness that lets a model play it |
 | `companion/` | [daemons-companion](https://github.com/CodeMusic/daemons-companion) -- see [The companion](The-companion) |
+| `eudaimonia/` | [daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) -- EUDAIMONIA to come; today the playground, the game in a browser |
+| `embodied/` | [daemons-embodied](https://github.com/CodeMusic/daemons-embodied) -- a daemon in a robot body; designed, nothing built yet |
 
 ## The toolchain
 

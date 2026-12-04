@@ -9,7 +9,7 @@ anything: most ideas have been considered, and some were tried and reversed, wit
 |---|---|
 | [`docs/vision.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/vision.md) | **The design bible, and the single source of truth.** It carries a version and a decision log with a **Reversed** table -- check it before re-suggesting something |
 | [`docs/CHANGELOG.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/CHANGELOG.md) | what moved, and when |
-| [`docs/TODO.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/TODO.md) | work that has been **decided and not done**. The bible's Open log holds a *question*; TODO holds a *job*. Ids are permanent; a closed ticket is struck through with its commit, never deleted |
+| [`docs/TODO.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/TODO.md) | work that has been **decided and not done**, rebuilt every night from the project's ticket tracker, so never edited by hand. The bible's Open log holds a *question*; TODO holds a *job*. Ids are permanent; a closed ticket is struck through with its commit, never deleted |
 | [`docs/lineage.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/lineage.md) | where the ideas came from: three blogs, 2011 to 2026. Read it before writing anything about the theory |
 | [`docs/engine.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/engine.md) | the hardware, not the design: the memory budgets, every fixed width, and the traps that have already cost the project time. Read it before adding a static, a name, or a line of text to a pane |
 | [`docs/type-chart.pdf`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/type-chart.pdf) | the chart on one sheet |

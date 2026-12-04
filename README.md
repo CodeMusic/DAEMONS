@@ -13,7 +13,7 @@ world, the daemons and the seventeen types with the chart, the BENCHMARKS, MARKS
 PLAY, the GAME CORNER and the companion, and a glossary, in one PDF. It says how things work, never where.
 **Playing with others? [Playing together](docs/DAEMONS-social-manual.pdf)** — trading, lending and giving daemons,
 evolving by trade, OUT TOGETHER meetings, friends and shared dreams, and friends' homes through THE COMMONS.
-**Carrying them AWAY? [THE COMPANION](docs/DAEMONS-companion-manual.pdf)** (85 pages) — the whole companion app: TODAY,
+**Carrying them AWAY? [THE COMPANION](docs/DAEMONS-companion-manual.pdf)** (89 pages) — the whole companion app: TODAY,
 your daemon's care, talk and nights, MEETINGS, JOURNEY, the LIBRARY, the house's mind, the devices and every setting.
 **On a device of its own?** [THE WATCH](docs/DAEMONS-watch-manual.pdf) (26 pages), [THE GLASSES](docs/DAEMONS-glass-manual.pdf)
 (12) and [THE CARDPUTERS](docs/DAEMONS-cardputer-manual.pdf) (24) — the T-Watch, the T-Glass, and M5Stack's Cardputer, ADV
@@ -41,7 +41,7 @@ colour; the story had its music, from CRYSTAL CLEAR's first
 entrance to credits made of the game's own songs; before that, every battle had its music, our harp
 and flute over the cartridge. Before that, THE WALLED
 GARDEN's rooms became a glasshouse -- light comes in, and nothing is seen out. Before that, the SAFARI ZONE became THE
-WALLED GARDEN, and its WARDEN its GATEKEEPER. Next, the SAFARI ZONE becomes THE WALLED GARDEN. Each release on GitHub carries four BPS patches — CONTENT for *FireRed* 1.0 and Rev 1, CONTEXT for
+WALLED GARDEN, and its WARDEN its GATEKEEPER. Each release on GitHub carries four BPS patches — CONTENT for *FireRed* 1.0 and Rev 1, CONTEXT for
 *LeafGreen* 1.0 and Rev 1 — and the [**wiki**](https://github.com/CodeMusic/DAEMONS/wiki) walks through playing,
 building and the two editions.
 
