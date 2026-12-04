@@ -55,3 +55,57 @@ E-48: a lane at its keyboard only on a live heartbeat; then a coffee (IDLE), the
 E-48: a lane at its keyboard only on a live heartbeat; then a coffee (IDLE), the window (AWAY), asleep (OFFLINE), each with when it was last seen. Test copy on port 4791, states staged.
 
 ![4Dec2026 - E48 - dashboard presence states - 9](4Dec2026%20-%20E48%20-%20dashboard%20presence%20states%20-%209.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 10
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 10](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2010.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 11
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 11](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2011.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 12
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 12](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2012.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 13
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 13](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2013.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 14
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 14](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2014.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 15
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 15](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2015.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 16
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 16](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2016.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 17
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 17](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2017.png)
+
+### 4Dec2026 - T657 - FIVE ISLAND in pictures - 18
+
+T-657 batch 5, DRAFT: FIVE ISLAND's 88 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, the LOST CAVE, the WATER LABYRINTH, the MEMORIAL PILLAR, RESORT GORGEOUS, SELPHY's house); TEAM CORPUS, GIDEON, TY and SCORN keep their words
+
+![4Dec2026 - T657 - FIVE ISLAND in pictures - 18](4Dec2026%20-%20T657%20-%20FIVE%20ISLAND%20in%20pictures%20-%2018.png)
