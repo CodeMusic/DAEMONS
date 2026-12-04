@@ -37,7 +37,8 @@ a bigger mind for the house, is in **A BIGGER MIND**. All three stand on the LIB
 ## The tabs {#tabs}
 
 Across the top of every screen is a strip of tabs. Tap one to open it. Tap the open one again to go back to its first
-page. On a narrow phone the strip scrolls, and a **›** at the right shows there are more.
+page. On a narrow phone the strip sets its words smaller to fit every tab across; only when they still do not fit
+does it scroll, and a **›** at the right shows there are more.
 
 | tab | what it holds |
 |---|---|
@@ -47,7 +48,8 @@ page. On a narrow phone the strip scrolls, and a **›** at the right shows ther
 | **JOURNEY** | your GOALS and your JOURNAL |
 | **LIBRARY** | a bookcase: the books found in the game, the manuals, CALLOW SCHOOL, the DREAM-BOOKS, the NOTEBOOK and the SONGBOOK |
 | **YOU** | you as the game draws you: MARKS, ROOTS, the maps, the story so far, THE ROAD AHEAD, TRADE |
-| **PLACES** | your devices, the hub, THE HOARD, the glasses, the house's lights and the TV |
+| **PLACES** | your devices, the hub, the glasses, the house's lights and the TV |
+| **AETHER** | the household's own cloud: THE HOARD, LATELY, FIND MY DAEMON, SHARED and FRIENDS |
 
 Beside the tabs, at the top right, are two more:
 
@@ -377,9 +379,10 @@ in its galleries: **ITS GALLERIES ›**, under its card on **Yours** ([CREATIONS
 
 ## THE STUDIO {#studio}
 
-**THE STUDIO**, at the top of **Routines**, is what your daemon makes with you. It has four doors, each in one of your
-daemon's three colours -- its key, its day and its month: **IT SINGS** and **THE EASEL** (with a daemon carried, when the
-companion is with a hub), **REVERIE** ([SLEEP SOUNDS](#sleepsounds)) and **SYNESTHESIA** ([SYNESTHESIA, FELT](#synesthesia)).
+**THE STUDIO**, at the top of **Routines**, is what your daemon makes with you. It has five doors, each in your
+daemon's colours -- its key, its day and its month: **IT SINGS**, **THE EASEL** and **STORYBOOK** (with a daemon
+carried, when the companion is with a hub), **REVERIE** ([SLEEP SOUNDS](#sleepsounds)) and **SYNESTHESIA**
+([SYNESTHESIA, FELT](#synesthesia)).
 Each opens a page of its own, with **‹ THE STUDIO** to come back.
 
 While a reverie plays, **NOW PLAYING** stays at the top of the studio and its pages: what is playing, where the drift is
@@ -428,6 +431,17 @@ background in the month's colour, the main form in the weekday's. A painting tak
 
 **THE GALLERY**, under the easel, keeps every painting, a wall for each daemon, each one framed. Tap a painting to see
 it large; hold it to see **WHAT WAS ASKED**. **TAKE IT DOWN** takes one off the wall.
+
+## STORYBOOK {#storybook}
+
+**STORYBOOK**, in **THE STUDIO** and on the LIBRARY's last shelf, is a story your daemon tells you, a page and a
+picture at a time. Choose a kind -- **BEDTIME**, **ADVENTURE**, **MYSTERY**, **THRILLER**, **FABLE**, **FUNNY** or
+**EERIE** -- or **YOUR OWN**, and say what it should be about if you like; then **TELL IT**. The daemon you carry
+thinks of the story from how it is today, then tells the first page and paints its picture. **NEXT ›** tells and paints
+the next, and **‹ BACK** turns back, to **THE END**, six pages on. Leaving does not stop a page: it is there when it is
+done.
+
+**YOUR STORIES** keeps every story, to read again; **PUT IT AWAY** takes one off the list.
 
 ## CREATIONS {#creations}
 
@@ -540,14 +554,20 @@ When the house's mind tells a dream, it tells it **twice**, as two halves of a m
 - **INSTINCT**, in blue: all at once, one image becoming another;
 - **WHOLE**, in purple, both lit together: the dream as it is kept, with its title.
 
-Tap a lens to read that telling. **LISTEN** reads aloud whatever is shown. **SHARE** shows a dream to the other players
+Tap a lens to read that telling. With both lit, the word beside them names how you see the whole: **HARMONIA** while
+your MARKS and your understandings are in balance, and otherwise **TECHNE** or **SOPHROSYNE**, by REASON or INSTINCT
+as you chose in the game.
+
+**A dream is as clear as its song is known.** The whole telling stays clear only as far as the daemon you carry knows
+its own song; past that it leans its own way -- REASON's or INSTINCT's, as its type does -- and is written in that
+side's ink. **LISTEN** reads aloud whatever is shown. **SHARE** shows a dream to the other players
 at your home ([PLAYING TOGETHER](#together-pointer)).
 
 With no dreams yet, it says so: wear the watch to bed, or tuck the daemon in with **Sleep**, and the dream is here in
 the morning.
 
-Every dream is also **bound**, a book a month, on the LIBRARY's [DREAM-BOOKS](#dreambooks) shelf, and kept there for
-good.
+Every dream is also **bound**, a book for each daemon who dreams, on the LIBRARY's [DREAM-BOOKS](#dreambooks) shelf,
+and kept there for good.
 
 ## SLEEP SOUNDS {#sleepsounds}
 
@@ -840,14 +860,22 @@ there next time. When a newer reading comes out, **LISTEN** fetches it.
 
 ## DREAM-BOOKS {#dreambooks}
 
-Your daemon's dreams are **bound** here: **a book a month** for each daemon who dreamt them, its name on the cover --
-*STARR'S DREAMS* -- with the month and how many dreams are in it, over a painting of the month's first. The
-newest month stands first. Until a dream is kept it says *Each month's dreams are bound here, a book for each daemon
-who dreamt them.*
+Your daemons' dreams are **bound** here, in one book: **DAEMON DREAMS**, its cover a night sky over the dreamers, with
+how many there are and how many dreams. Until the first is dreamt it says *Your daemons' dreams are bound here, in one
+book, once the first is dreamt.*
 
-Open one, and its first page is the title page: the daemon, the month, and *Dreamt, and written down, by* its name.
-Then **NEXT ›** and **‹ BACK** turn a dream at a time, each with its title and the day's symbol at the top, the dream
-in the middle, and when it woke at the foot. **○ Read aloud** has your daemon read it to you.
+Open it, and inside is a shelf for each type, and on it **a book for each daemon who has dreamt**, its name on the
+cover with the months its dreams span. **MOST DREAMS** stands the dreamiest first; **MOST RECENT**, the latest dreamer.
+
+Open a daemon's book, and its first page is the title page: the daemon, and *Dreamt, and written down, by* its name.
+Then the **CONTENTS**: the week's days, each with its dreams -- choose one to go to its page. Each day that has dreams
+opens on a page of its own, then its dreams in the order dreamt. **NEXT ›** and **‹ BACK** turn a page at a time; each
+dream has its title and the day's symbol at the top, the dream in the middle, and when it woke at the foot. **○ Read
+aloud** has your daemon read it to you.
+
+Under a dream are its **SIGNS & SYMBOLS**: the signs the house reads in it, and through which books. The part of a dream
+its daemon's song does not yet know **breathes**, slowly, in its side's ink, and a sign read from that part is not yet
+clear: its name scrambled, and no reading yet.
 
 {{pictures dreambooks | A DREAM-BOOK open at a dream, set over its painting.}}
 
@@ -869,6 +897,9 @@ The last shelf is what your game has given you to keep.
 - **SONGBOOK** -- every song you have learned, each with its key and its notes on a staff, every note in the colour of
   its pitch, as the game draws them. **LISTEN** plays it on your game's own instrument.
 - **STREAM** -- every lesson a MARK or a ROOT has opened, read as their pages read them.
+- **CONTENT SHARES** -- every song and post the pages' QR codes open, each once, with where it goes. The pages that
+  carry one are named only once you have found them.
+- **STORYBOOK** -- the stories your daemon has told you ([STORYBOOK](#storybook)).
 
 {{pictures songbook | The SONGBOOK: each song in its key's colour, and LISTEN.}}
 
@@ -884,6 +915,13 @@ Once the game has given you your instrument, the SONGBOOK holds it too. Before t
 
 Each note drifts up in its key's colour. Play a learned song in its key, and it joins the staff and echoes. The right
 notes in another key are **ALMOST**.
+
+**PLAY FREELY** also listens for a daemon's **opening**: the first notes of its own song, on its key's wheel. Play the
+opening of one your INDEX has seen, and it comes to its song: a flash and its key's chord rising, then it sings its
+whole line -- every verse before its own whole, then its own as far as it knows it, with a chorus between them once
+it knows its own whole. Under the staves the words of its quotation appear as they are sung, each in its note's colour; a
+word on a note it has not learned yet is a scramble of symbols, its colour never still. A daemon that knows its song
+whole then says its words in its own voice. **LET IT GO ON ITS WAY** closes it. It is never caught, and never a battle.
 
 # YOU, and your game {#you .t-CONTENT}
 
@@ -912,6 +950,10 @@ PLUGIN** once given, and its insight once it has come.
 
 **ROOTS** are the understandings, each in its own colour, filled once held. Tap one: its lesson, where it was arrived
 at, the MARK it is **PAIRED WITH**, and its insight. One not yet held says only *Not yet.*
+
+Under an open one's symbol and title, **▶** reads its lesson aloud in the INDEX's voice (**■** stops it). **PRESS AND
+HOLD TO ASK** -- on the site, type it and **ASK ›** -- puts a question to it, and the answer comes in a window: three
+dots, red while it thinks, blue while its voice is made, purple while it speaks; then **▶** to hear it again.
 
 {{pictures marks | MARKS and ROOTS: the ones held, filled; the rest, faint.}}
 
@@ -1344,6 +1386,15 @@ Below it, the phone says whether it is lending now, and how many thoughts it has
 
 {{pictures mind-at-work | THE MIND AT WORK: the minds on their ring, and the river of the day's work.}}
 
+## PERSPECTIVE THINKING {#perspective}
+
+**PERSPECTIVE THINKING**, under THE MIND AT WORK, is how the hub thinks in the background. With it on, each task is
+told twice -- in order, then all at once -- and then the two are made whole, each correcting the other, as a night's
+dream is ([DREAMS, the journal](#dreams)). **TASKS** turns it on or off for all of them; under it each has a switch of
+its own and a line on what it is: **DREAMING**, **JOURNAL SYMBOLISM**, **DREAM SIGNS**, **MEMORY**, **MEETINGS** and
+**JOURNAL CHAPTERS**. Switched off, a task is still done, told once and plainly. It is one setting for the whole
+household, kept by the hub.
+
 ## THE ENGINE ROOM {#engine-room}
 
 Everything that looks after the whole house, rather than one player, is in **THE ENGINE ROOM**: the hub's own admin,
@@ -1368,6 +1419,9 @@ see [THE HOARD](#hoard-machines)).
   lost. Where the app used to hold one of these -- THE HOUSE, making the voices again,
 forgetting a device, invite codes, the commons' link -- it now says so, with **Open THE ENGINE ROOM ›**.
 
+On a Linux board -- a Cardputer Zero, a uConsole and their kind -- **ENGINE ROOM** is an app of its own, drawn on the
+board from the same hub: **JOBS**, **RUN**, **SITE**, **DEVICES**, **SAVES** and **HUB**, at home and on the tailnet only.
+
 ## The voice, quickly {#voice}
 
 A daemon's spoken answer is **streamed**: the hub hands the phone the first words as soon as they are made, and the
@@ -1376,24 +1430,35 @@ heard once -- an INDEX entry, a page -- are kept on the phone, and open away fro
 
 {{daemons INFERENCE}}
 
-# THE HOARD {#hoard .t-LEGACY}
+# THE AETHER {#aether .t-LEGACY}
+
+**THE AETHER** is the household's own cloud, by an older name: in old thought daemons lived in the aether, between
+earth and sky. It is the **AETHER** tab, after PLACES, and it holds five pages, chosen along its top: **THE HOARD**,
+**LATELY**, **FIND MY DAEMON**, **SHARED** and **FRIENDS**. All of it is kept by the hub, so a phone on its own has no
+AETHER: pair it with a companion in SETTINGS first. Every word of it is still a **DRAFT**.
+
+## THE HOARD {#hoard}
 
 **THE HOARD** is the household's own storage: a cloud of your own, kept on your own machines. It is to files what THE
 MIND is to thought. The hub, and any computer you choose, each offer some room; a file you put in is kept there,
 belongs to you, and is shared only as you say. Nothing is kept on anyone else's computers.
 
-It is in **PLACES**, on THE HOARD's card: **OPEN THE HOARD ›**. A phone on its own has no HOARD: pair it with a
-companion in SETTINGS first. Every word of it is still a **DRAFT**.
+Its card says how much of it is used and which machines hold it. **Open THE HOARD's gallery ›** opens the same HOARD as
+a gallery: a site that also opens in any browser, at home, on the tailnet, or by its own name, signed into with a
+passkey.
 
-## FILES, JOBS and CREATIONS {#hoard-page}
+## FILES, DAEMONS, JOBS, CREATIONS and DELETED {#hoard-page}
 
-THE HOARD's page has three parts:
+THE HOARD's page has five parts:
 
-- **FILES** -- **MINE**, what you put in, and **SHARED WITH ME**, what others in the house shared with you. A
-  **PROTECTED** file is marked so.
+- **FILES** -- **PUT A FILE IN** at the top, then three lists: **MINE**, what is in your own hoard; **THE
+  HOUSEHOLD'S**, the household's hoard, which every member can open; and **SHARED WITH ME**, what others shared with
+  you. A **PROTECTED** file is marked so, and so is a time capsule of yours, **A TIME CAPSULE**.
+- **DAEMONS** -- the daemons in the household's hoard ([Daemons in THE HOARD](#hoard-daemons)).
 - **JOBS** -- what the house's mind is making for you, one at a time, in the order it was asked for (below).
 - **CREATIONS** -- what it made: **TEXTS READ ALOUD**, **PHOTOS THAT SPEAK**, **MAGIC VIDEOS** and **ANSWERS**, with
   **MAKE A MAGIC VIDEO** at the top.
+- **DELETED** -- what was removed, kept for thirty days ([RECENTLY DELETED](#hoard-deleted)).
 
 ## Putting a file in {#hoard-put}
 
@@ -1401,12 +1466,22 @@ THE HOARD's page has three parts:
 
 - **COPY IT, OR MOVE IT** -- a **COPY** is a backup, and your device keeps its own. A **MOVE** lets go of it on your
   device, but only once the hub has checked that every byte arrived.
-- **WHO IT IS SHARED WITH** -- **ONLY YOU**, **THE HOUSEHOLD**, or **A FRIEND** (a link that opens that one file).
+- **INTO WHOSE HOARD** -- **YOUR OWN**, yours and shared only as you say, or **THE HOUSEHOLD'S**, where every member can
+  open it and take a copy into their own.
+
+A file going into your own hoard is shared as you choose:
+
+- **WHO IT IS SHARED WITH** -- **ONLY YOU**, **THE HOUSEHOLD**, **FRIENDS** (the ones you tick, friends made by an
+  invite code: [FRIENDS](#friends)), or **A LINK** (made for a friend you name: whoever holds it can download that one
+  file, and nobody else).
 - **FOR HOW LONG** -- **ALWAYS**, **A LIMITED TIME** (so many **DAYS**, **HOURS** or **MINUTES**), or **UNTIL THEY
   HAVE DOWNLOADED IT**.
+- **WHEN IT OPENS** -- **NOW**, or **ON A DAY TO COME**: a **time capsule**. Until that day, whoever it is shared with
+  sees its name, who it is from and the day it opens, and nothing more. You can always open it yourself.
 
-**PUT IT IN THE HOARD** sends it. If your phone is set to wait for Wi-Fi or a charger (below), the file waits under
-**WAITING TO GO**, with **SEND IT NOW** for when it cannot wait, and **FORGET** to drop it.
+**PUT IT IN THE HOARD** sends it. A link is shown only this once: copy it or send it then. If your phone is set to wait
+for Wi-Fi or a charger (below), the file waits under **WAITING TO GO**, with **SEND IT NOW** for when it cannot wait,
+and **FORGET** to drop it.
 
 ## A file of your own {#hoard-file}
 
@@ -1414,17 +1489,26 @@ Tap a file to open it. A picture is shown, a song or a recording plays (**PLAY**
 video plays, and a text is shown. A long one shows its first part: **SAVE THE ORIGINAL** for all of it. **SAVE OR SHARE
 THE ORIGINAL** hands the file itself to the phone, exactly as it went in.
 
+A file in your own hoard can go to the household's: **COPY TO THE HOUSEHOLD'S**, or **MOVE TO THE HOUSEHOLD'S**, and it
+leaves yours. One in the household's can come into your own: **COPY INTO MINE**, or **MOVE INTO MINE**, and it leaves
+the household's. A copy takes no more room.
+
+Put a file in again under the same name and it **replaces** the one before, which is kept as one of its **EARLIER
+VERSIONS** for thirty days. Anyone who may open the file sees them; its owner can **MAKE IT THIS ONE** again, or
+**DELETE NOW**.
+
 On a file that **IS YOURS**:
 
-- **CHANGE WHO IT IS SHARED WITH** -- the same choices as when it went in. A friend's link is made again, and any link
-  from before stops opening it. **COPY THE LINK** or **SEND THE LINK** to give it.
-- **PROTECTED** -- a protected file is never removed to make room (below).
-- **REMOVE IT FROM THE HOARD** (then **TAP AGAIN TO REMOVE IT**) -- it is removed from every machine that holds it, and
-  cannot be brought back.
+- **CHANGE WHO IT IS SHARED WITH** -- the same choices as when it went in; **KEEP IT SO**. A link is made again, and
+  any link from before stops opening it. **COPY THE LINK** or **SEND THE LINK** to give it.
+- **WHEN THE HOARD IS FULL** -- **PROTECTED**, never removed to make room, or **NOT PROTECTED** (below).
+- **REMOVE IT FROM THE HOARD** (then **TAP AGAIN TO REMOVE IT**) -- it leaves every list and waits thirty days in
+  [RECENTLY DELETED](#hoard-deleted), where it can be brought back.
 
 Only the one who put a file in can change who it is shared with, or remove it. When a share runs out, the file is not
 removed: it is only its owner's again. A file shared **until they have downloaded it** can be downloaded once, and
-saving it is that once.
+saving it is that once. A time capsule shared with you opens on a page of its own, which says who left it and the day
+it opens, until that day comes.
 
 ## Read aloud, made to speak, and asked {#hoard-ask}
 
@@ -1454,9 +1538,44 @@ Everything above is made by the hub, **one at a time**, in the order it was aske
 waits its turn. **STOP** cancels one; **TRY AGAIN** asks again for one that failed; **OPEN IT ›** opens one that is
 done. A finished one is a creation, yours alone until you share it.
 
+## Daemons in THE HOARD {#hoard-daemons}
+
+A daemon, too, can be put in the household's hoard. It **moves** there, as a gift given does, so there is never a copy:
+it leaves your game at your next SYNC, and anyone at home can then take it into their own game, where it arrives at
+their next SYNC, in the first empty box. It travels by your home's exchange, so the companion must have joined it first
+(YOU, TRADE; [PLAYING TOGETHER](#together-pointer)).
+
+- **PUT ONE OF YOURS IN** -- only a daemon AWAY from your game can go. **PUT IT IN THE HOARD**, then **TAP AGAIN: IT
+  LEAVES YOUR GAME**.
+- **THE HOUSEHOLD'S DAEMONS** -- each one **IN THE HOARD**, in no game at all, with **TAKE IT INTO MY GAME**. The one who
+  put it in may **DELETE** it (it waits thirty days in RECENTLY DELETED) or **LEAVE IT AT A PLACE**.
+- **ON THEIR WAY** -- one **LEAVING** a game or **ARRIVING** in one, until its SYNC. **CALL IT OFF** keeps it where it
+  was.
+
+**LEAVE IT AT A PLACE** leaves a daemon where you are, **FOR THE HOUSEHOLD** or **FOR FRIENDS TOO**. Only you see where
+it is, under **LEFT AT A PLACE**, and **CALL IT BACK** brings it home to the household's hoard. Anyone else finds it by
+being there: **NEAR YOU**, **LOOK AROUND** lists what was left within fifty metres, and **TAKE IT HERE** takes it into
+their game. On a phone of this build, where you are is typed in, as a latitude and a longitude; the site asks the
+browser.
+
+## RECENTLY DELETED {#hoard-deleted}
+
+Nothing removed from THE HOARD is gone at once. **DELETED** keeps it for **thirty days**, with how long it has left:
+**BRING IT BACK** returns it as it was, shared as it was, and **DELETE NOW** (then **TAP AGAIN: IT IS GONE FOR GOOD**)
+lets it go. A daemon you deleted from the household's hoard waits here too; brought back, it is in the household's
+hoard again. Past its thirty days the hub lets it go by itself, and when THE HOARD is full, what was removed goes
+first.
+
+## BACK UP THIS PHONE {#hoard-backup}
+
+On a phone, **BACK UP THIS PHONE** in FILES is a switch, **OFF** until you turn it **ON**. Your photos go into your own
+hoard, kept to you, each one kept once, and only while the phone is at home and charging. It says when it last ran:
+how many were sent, and how many were kept already. *This build cannot read your photos yet*: the next TestFlight build
+brings it, and the switch is kept until then.
+
 ## THE HOARD in SETTINGS {#hoard-settings}
 
-SETTINGS has THE HOARD's card, and both of its choices are this phone's own:
+SETTINGS, **VOICES**, has THE HOARD's card, and both of its choices are this phone's own:
 
 - **WHEN THIS PHONE SENDS A FILE** -- **ANY TIME**, **ONLY ON WI-FI** (so a file never costs mobile data), **ONLY
   PLUGGED IN** (so a long one never costs the battery), or **WI-FI AND PLUGGED IN**.
@@ -1477,20 +1596,63 @@ This part is for whoever looks after the house; it is all in **THE ENGINE ROOM**
   needs, with a dry run to see which). A **PROTECTED** file is never removed this way.
 - **Keepers** -- the people who look after THE HOARD. A keeper sees that a file is there, never what is in it.
 
+## LATELY {#lately}
+
+**LATELY** is what was **put in, made or shared** in the household, the latest first: only what you may open, each
+with who did it and when. Tap one to open it. A file kept to its owner is nobody's news, and is not listed, and
+**nobody is ever told what you open or read**.
+
+Above it, **ROOM** says how much THE HOARD holds and has free, how much **your own hoard** and each member's take, by
+name, and the household's; what RECENTLY DELETED still keeps; and how much room the hub's own disk has.
+
+## FIND MY DAEMON {#findmy}
+
+**FIND MY DAEMON** shows where each of your daemons is now: on the watch, this phone, a handheld, or at home with the
+hub. Its place comes from the newest fix of the device that carries it, and the page asks again every half minute.
+
+- **The map** is sketched: dots in a box, north up, with how far it is across. No map is fetched from anyone else's
+  servers, so no one else learns where anyone is. Tap a dot to bring its daemon's card to the top; **OPEN IN MAPS ›**
+  hands one place to the phone's Maps.
+- **Whose** -- a daemon no one has claimed is listed under **NO ONE'S YET**, with no place: **IT IS MINE** claims it.
+  Your own is seen by **ONLY ME**, unless you choose **SHOW THE HOUSEHOLD**. Never a friend, never anyone else. **IT IS
+  NOT MINE** lets it go.
+- **PLAY A SOUND** -- its devices sound the next time they check in, for ten minutes or until **STOP THE SOUND**. Anyone
+  who may see where it is may ask.
+- **MARK AS LOST** -- yours alone. Write what its devices should show and a way home (*Say nothing you would not want a
+  stranger to read*), then **MARK IT LOST**. The card says **LOST SINCE** and whether a device has been heard from
+  since; **FOUND IT** ends it.
+- **WHERE HOME IS** -- for a keeper: a latitude and a longitude, **KEEP IT**, so a daemon with the hub shows on the
+  map. It is kept on the hub only.
+
+Today only a watch with a GNSS, the T-Watch Ultra, tells its place and sounds; the other devices learn to in time, and
+a daemon carried only on the phone's widget is shown by when the phone last checked in.
+
+## SHARED {#shared}
+
+**SHARED** gathers what was shared in one place: **WITH ME**, the files others have shared with you, and **BY ME**,
+your own files you have shared, each opening on its file's page. The household's hoard is everyone's, so it is not
+listed here.
+
+## FRIENDS {#friends}
+
+**FRIENDS** are made by an invite code:
+
+- **MAKE AN INVITE CODE** -- eight letters, shown this once. Give it to someone: it works for one person, for a week.
+- **ENTER A FRIEND'S CODE** -- type the code a friend gave you, and **ENTER IT**.
+- **YOUR FRIENDS** -- each friend, since when, and whether they are from outside the household. **REVOKE** (then **TAP
+  AGAIN TO REVOKE**) ends it, and closes everything shared with them by name.
+
+A file of your own is shared with friends from its page: **WHO IT IS SHARED WITH**, then **FRIENDS**. A friend from
+outside the household enters your code on THE AETHER's own site and makes a passkey there; signed in with it, they see
+only what is shared with them, and may end the friendship from their side too. FIND MY DAEMON is never shown to a
+friend.
+
 ## Still to come {#hoard-next}
 
 Decided, and not yet built:
 
-- **Your hoard and the household's** -- each of you keeps a hoard of your own beside the household's, and anything can
-  be copied or moved between them, back and forth.
-- **Daemons in THE HOARD** -- put a daemon in the household's hoard and it leaves your game, as a real trade does, so
-  there is never a copy; anyone at home can then bring it into their own game.
-- **FIND MY DAEMON** -- a map of where each daemon is right now: on the watch, the phone, a handheld or the hub. Only
-  its owner sees it, unless they choose to show the household.
-- **Every device** -- THE HOARD on the site and on each device, as its hardware allows: a watch lists and fetches small
-  files, a phone or a computer puts in, saves and plays anything.
-- **Friends by invite code** -- a friend enters your code once and stays a friend until you take it back; anything can
-  then be shared with them, wherever they are.
+- **Every device** -- THE AETHER on each device, as its hardware allows: a watch lists and fetches small files, a
+  handheld shows LOST on its own screen, a phone tells its own place.
 - **A site of your own** -- a household's things, or a chosen few, made into a site of their own with its own way in.
 
 # Settings {#settings .t-HARDENED}
@@ -1543,6 +1705,13 @@ These show only on the site opened on the hub itself:
 - **PAIR A PHONE** -- **Open to my network**, **Show a code**, and every paired phone with **Forget** beside it.
 - **AWAY FROM HOME** -- the relay, so phones reach home from outside.
 - **HOME ASSISTANT** -- the house's address and key, for HOME in PLACES.
+- **BACKUP** -- **THE VAULT**: everything that is the household's -- your goals, your journals and the rest -- kept
+  sealed away from home, where the vault can never read it. Give the vault's address and this household's token and
+  **Save**, then **Turn on**. You are shown a **recovery code** once (**I wrote it down**): with it alone, a new hub gets
+  everything back. Once a week, and on **Prove now**, the hub takes everything back from the vault and checks that it
+  opens, for a backup is only as good as a restore. A new hub that holds nothing yet offers **Restore** instead, with
+  the recovery code; what it had is kept aside, never deleted. If a proof fails, or the hub has not reached the vault
+  for a day, a **THE VAULT** card at the top of TODAY says so, until all is well again.
 
 And THE MIND's cards, from the chapter before.
 
