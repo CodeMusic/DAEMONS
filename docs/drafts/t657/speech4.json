@@ -352,7 +352,7 @@
    "label": "DayCare_Text_YourMonsAreDoingFine",
    "speaker": "the DAY-CARE MAN",
    "words": "Ah, it's you! Your {STR_VAR_1} and\\n{STR_VAR_2} are doing fine.$",
-   "emoji": "EXCLAIM _ YOU SMILE / {STR_VAR_1} {STR_VAR_2} _ GOOD"
+   "emoji": "EXCLAIM _ YOU SMILE / {STR_VAR_1} _ {STR_VAR_2} _ GOOD"
   },
   {
    "map": "FourIsland_PokemonDayCare",
