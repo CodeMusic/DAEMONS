@@ -29,6 +29,55 @@ Redmine version (T-582's "a version per loop"), and every ticket reviewed in a d
 T-647**: a version of the cycle's short name in each of the four projects (one shared across projects needs an admin),
 due on its Sunday, its long name and dates in the description; R1's three were made on 30 November.
 
+## Innovation Cycle
+
+There is a fourth cycle type beyond **Forward** (build) and **Horizon** (polish/doc). An **Innovation Cycle** (sometimes
+called an **Innovation Sprint**) is a dedicated cycle for exploration and ideation — a "think up" cycle that prepares the
+ground for the next build. Unlike a Forward cycle, its work is not a committed feature set; unlike a Horizon, it is not a
+cleanup pass. It is the **Innovation Quest** phase: gathering raw ideas and perspectives from the team, surfacing unexpected
+connections, and producing a prioritized set of Innovation Candidates to evaluate.
+
+An Innovation Cycle is a specialized expression of the **Horizon/ThinkUp breath** — the rhythm of input and output that
+runs through the project. A Horizon cycle is the exhale: polish, feedback, documentation, tech debt — what comes out
+after building. An Innovation Cycle is the inhale: gathering, lateral thinking, breaking out of existing paths, and
+producing fresh material for the next Forward cycles to execute. ThinkUp breathes in; Horizon breathes out. Together
+they form the project's respiratory rhythm.
+
+### Innovation Cycle Ceremonies
+
+An Innovation Cycle is structured around four ceremonies (group rituals that happen at key points in the cycle, not
+individual tasks) rather than a traditional sprint plan. Each ceremony gathers diverse perspectives before decisions
+are made, following the principle that better ideas come from crossing different viewpoints, not from any single mind
+working in isolation.
+
+| Ceremony | What happens | Who leads |
+|---|---|---|
+| **Innovation Story Time** | The cycle opens with a "story time" — everyone shares what excited them, what puzzled them, what they noticed in the wild or in the code. No filtering, no judging. Just raw input. | Open floor |
+| **Innovation Candidates Selection** | Ideas are gathered and grouped into themes. Each theme is turned into a short candidate description. The team votes on candidates using a simple viability heuristic: does this solve a real problem? Is it doable in the next Forward cycle? | Conduit (a facilitator role — see Conduit below) |
+| **Innovation Engineering Refinement** | Selected candidates are developed into full innovation challenges — detailed descriptions with acceptance criteria. The engineering team breaks each challenge into the smallest testable unit. | Engineering lead + Conduit |
+| **Innovation GamePlan** | The cycle closes with a committed GamePlan: a prioritized list of innovation challenges the team will work on together in the next Forward cycle. Each challenge is sized to fit within one unit of team capacity (a single Forward cycle's output, not exceeding what the team can realistically deliver). | Product owner + Engineering lead |
+
+### Sizing the Innovation Load
+
+An Innovation Cycle should not be sized beyond the team's capacity to process. We use a simple **Field Load** metric
+(cycle capacity relative to what the team can absorb) to avoid overloading the Innovation Quest phase:
+
+- **Under-loaded** (< 3 units): plenty of room to explore; invite external perspectives
+- **Normal** (3–5 units): steady exploration; focus on the most promising themes
+- **Over-loaded** (> 5 units): narrow the scope; prioritize quality over quantity
+
+The Field Load is calculated by dividing the cycle's velocity (how many units the team completed last cycle) by the
+number of engineers actively contributing to the innovation work. This keeps the cycle sized to what the team can
+actually absorb.
+
+### When to use an Innovation Cycle
+
+Not every cycle needs to be an Innovation Cycle. Use them:
+- When the team has been building for two+ Forward cycles and needs fresh fuel
+- When the feedback from a recent Horizon cycle suggests a direction shift
+- When the team is stuck in a pattern and needs to break out laterally
+- When a new opportunity has emerged that doesn't fit the current product roadmap
+
 ```sh
 python3 tools/tickets.py cycle                                # this week's cycle, its dates, its tickets in every project
 python3 tools/tickets.py cycle --lane ops --make              # this Revolution's three cycles, made where missing
