@@ -14,7 +14,7 @@ This book designs those three things. It keeps every aim of the 2025 post except
 - **No tokens.** **ARETE stays points, never money** (lineage 4.10). It is earned by work, spent on requests, and never bought or sold.
 - **Not "a future we cannot shut off".** The opposite: **a mind any household can always stop.** EMBODIED's first rule is a STOP no model can override, and RoverNet inherits it at every scale.
 
-**Every word in this book is DRAFT.** It is a design, not a decision. Section 12 lists what is open, and Section 13 the tickets it proposes. The post itself is reviewed in `docs/lineage/posts/2025-07-07-project-rovernet.md`, and its place in the lineage in `docs/lineage.md` 4.10.
+**Every word in this book is DRAFT.** It is a design, not a decision. Part 12 lists what is open, and Part 13 the tickets it proposes. The post itself is reviewed in `docs/lineage/posts/2025-07-07-project-rovernet.md`, and its place in the lineage in `docs/lineage.md` 4.10.
 
 ## How to read it
 
