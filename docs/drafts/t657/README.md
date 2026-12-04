@@ -461,11 +461,12 @@ and 3 on 2026-12-01. No new glyph: the 76 suffice. One question went to the user
    `BIG ARROW_DOWN FIGHT`, a weight coming down; the party menu and YES/NO stay words, as TWO ISLAND's tutor.
 6. **CORPUS is kept as a name** (`NAME:CORPUS`), as names stay letters.
 
-### Asked (T-657, 2026-12-04)
+### Asked (T-657, 2026-12-04) -- answered the same day: words, as a visitor
 
 **PHLEGMATIC** was born on FOUR ISLAND and sits on the REVIEW BOARD. Her 8 lines (her house, STILLFALL CAVE) stay in
 words until the user answers; `emoji_proposed` on each holds the pictures, ready to move into `emoji`. The
-recommendation is words: she has lived on the mainland, and the islanders around her answer in pictures.
+recommendation is words: she has lived on the mainland, and the islanders around her answer in pictures. **The user
+chose "Words, as a visitor" (2026-12-04)**: her lines stay words, and `emoji_proposed` is kept as the draft not taken.
 
 Built: FOUR ISLAND **40 lines in pictures** across 5 files (the town 9, the tutor's house 1 and his 4 in the
 centre's file, the centre's 3 islanders, the mart 2, the DAY-CARE 21); **21 kept in words** (8 PHLEGMATIC's, asked;
