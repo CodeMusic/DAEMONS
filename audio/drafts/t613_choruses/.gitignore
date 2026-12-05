@@ -1,0 +1,4 @@
+# genverses --choruses TYPE makes these again; kept out of git for size (GROWTH's are the first, kept)
+*.mp3
+sheets/
+!growth.mp3
