@@ -136,7 +136,8 @@ season's piece, a holiday's hats -- and luck from the game's own day: the holida
 
 ## Music
 
-Four towns have their own themes, and each of the hidden places has a loop of its own.
+Every song a player hears is DAEMONS' own: the towns' themes, the battles, the story's set pieces and the GAME
+CORNER's reels, played on instruments made for them. Each of the hidden places has a loop of its own.
 
 ## The NOTEBOOK
 
@@ -149,7 +150,7 @@ image, with a title and no interpretation. Someone else's dreams are kept there 
 dreams while it sleeps there: at the next SYNC its dream comes home, and is filed under **ITS DREAMS** at the next dawn
 -- titled, never explained (draft).
 
-**THE LOG**, once you hold [THE SUBTLE LAYER](Books#the-subtle-layer-a-trainers-handbook), counts the reads and leans
+**THE LOG**, once you hold [THE SUBTLE LAYER](Books#the-subtle-layer-a-users-handbook), counts the reads and leans
 you were given and which of them landed.
 
 ## CALLOW SCHOOL
