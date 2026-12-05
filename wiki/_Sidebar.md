@@ -16,10 +16,11 @@
 - [MICRO-START](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-microstart.pdf) (PDF, 5 pages)
 - [QUICK-START](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-quickstart.pdf) (PDF, 25 pages)
 - [The player's manual](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-manual.pdf) (PDF)
-- [THE COMPANION](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-companion-manual.pdf) (PDF, 85 pages) -- the companion app
-- [THE WATCH](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-watch-manual.pdf) (PDF, 26 pages) -- the T-Watch Ultra and S3
+- [PLAYING TOGETHER](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-social-manual.pdf) (PDF, 29 pages) -- trading, lending, meetings and friends
+- [THE COMPANION](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-companion-manual.pdf) (PDF, 93 pages) -- the companion app
+- [THE WATCH](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-watch-manual.pdf) (PDF, 28 pages) -- the T-Watch Ultra and S3
 - [THE GLASSES](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-glass-manual.pdf) (PDF, 12 pages) -- the T-Glass
-- [THE CARDPUTERS](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-cardputer-manual.pdf) (PDF, 24 pages) -- the Cardputer, the ADV and the Zero
+- [THE CARDPUTERS](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-cardputer-manual.pdf) (PDF, 27 pages) -- the Cardputer, the ADV and the Zero
 - [THE KODE DOT](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-kodedot-manual.pdf) (PDF, 16 pages) -- every routine in your pocket
 - [THE SITE](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-eudaimonia-site-manual.pdf) (PDF, 29 pages) -- EUDAIMONIA, the web site
 - [THE OLD WORD](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-etymology.pdf) (PDF, 19 pages) -- why the name

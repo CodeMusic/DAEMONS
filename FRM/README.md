@@ -187,6 +187,9 @@ FRM/
 
 Each cycle's folder also holds the demo's screenshots, slides and one audio file per feature.
 
+*The pages are T-648's and not built yet: today the folder holds this README, `grooming.html` and
+`R1C2F Forward/grooming.json` (`tools/groom.py`).*
+
 ## A demo page
 
 One section per **feature** (one or more tickets closed in the cycle):
