@@ -271,3 +271,9 @@ T-657 batch 7: USER TOWER's proposed pictures, asked on the dashboard; built in 
 T-657 batch 7: USER TOWER's proposed pictures, asked on the dashboard; built in words for now.
 
 ![4Dec2026 - T657 - USER TOWER asked - 45](4Dec2026%20-%20T657%20-%20USER%20TOWER%20asked%20-%2045.png)
+
+### 4Dec2026 - T657 - the S.S. ANNE speaks of it - 46
+
+T-657, DRAFT: the S.S. ANNE's five new lines (bible 9.40), each page a box, with the words they replace at right.
+
+![4Dec2026 - T657 - the S.S. ANNE speaks of it - 46](4Dec2026%20-%20T657%20-%20the%20S.S.%20ANNE%20speaks%20of%20it%20-%2046.png)
