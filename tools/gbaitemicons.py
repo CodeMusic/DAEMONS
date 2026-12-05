@@ -452,7 +452,7 @@ def type_colours():
     import ast
     src = open(os.path.join(ROOT, "tools/gbasprite.py")).read()
     m = re.search(r"^TYPE_COLOR = \{.*?^\}", src, re.S | re.M)
-    return ast.literal_eval(m.group(0).split("=", 1)[1])
+    return ast.literal_eval(m.group(0).split("=", 1)[1].strip())
 
 
 def power_symbol(c, cx, cy, r, col):

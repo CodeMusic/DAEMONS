@@ -300,7 +300,7 @@ def type_colours():
     import ast
     s = open(os.path.join(ROOT, "tools/gbasprite.py")).read()
     m = re.search(r"^TYPE_COLOR = \{.*?^\}", s, re.S | re.M)
-    return ast.literal_eval(m.group(0).split("=", 1)[1])
+    return ast.literal_eval(m.group(0).split("=", 1)[1].strip())
 
 
 def cursor_tri(im, x, y, c):

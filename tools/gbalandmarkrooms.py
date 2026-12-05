@@ -3321,7 +3321,9 @@ def report5():
     print("    gbapreviews: the chamber's name card (T-445) and the plant's -- pictures, not these tiles; gbamachines: "
           "the plant's consoles (primary/building); gbatowns: the chamber doors on SEVEN ISLAND (sevii_islands_67)")
     #  gbaislands (T-569) names TanobyRuins only to leave the chamber fronts drawn there to this pair (ONLY_LANDMARK_MAPS)
-    known = {"gbacaves.py", "gbatowns.py", "gbamachines.py", "gbapreviews.py", "port_music.py", "gbaislands.py"}
+    #  port_t657 (T-657 batch 7) names SevenIsland_TanobyRuins only for its text.inc, the ruins' people's words in pictures
+    known = {"gbacaves.py", "gbatowns.py", "gbamachines.py", "gbapreviews.py", "port_music.py", "gbaislands.py",
+             "port_t657.py"}
     found = set()
     me = os.path.basename(__file__)
     for f in sorted(glob.glob(os.path.join(ROOT, "tools", "*.py"))):
