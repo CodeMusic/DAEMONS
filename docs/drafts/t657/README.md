@@ -598,3 +598,17 @@ bravo `HAND HAND`; an argument with oneself `ME MOUTH FIGHT ME`; ten ferries ten
 Every island's people speak in pictures: ONE to SEVEN ISLAND and the GARDEN OF ECHOES, 584 lines in all, every line
 DRAFT. Kept in words by the user's answers: the mainland's visitors (HOLT, the ROCKETs and CORPUS, GIOVANNI and SCORN, TY,
 AL, GIDEON, the bikers, PHLEGMATIC, the doctrine's scientist), USER TOWER's people, and the mechanics and narration.
+
+## The S.S. ANNE, 2026-12-04 -- DRAFT
+
+Bible 9.40: *the S.S. ANNE is where it is spoken of -- ports that seem to speak other languages and agree without
+knowing it, language itself the living thing -- and nobody there says why.* Five lines that were vanilla filler now carry
+it (engine f55205a61), none of them a story line: the 2F sailor (every port speaks its own way; one talks and talks, one
+draws you a picture and waits; all of them told him the same thing and not one knows it), the mother in 1F room 2 (by the
+third port her children stopped needing a word for hello), the passenger in 1F room 3 (one story told start to finish,
+then drawn all at once: the same story), the deck hand (a word is a passenger, never quite the same as it got on), and
+the sailor on the deck (every port a different tongue, and everyone laughs at the same moment). Nobody says islands,
+pictures, sides or why (craft rule 1). Every word DRAFT; the widest line 199px.
+
+Left on T-657: **PARALLAX**, 9.40's proposed routine name, "placed when the islands' speech is built" -- which routine
+carries it is the user's to choose.
