@@ -535,10 +535,10 @@ a pool `WATER HOME` and a sun-room `SUN HOME`; a BREEDER `DAEMON EGG`; the BIRD 
    (`DAEMON HAND GIFT / LINK _ BIG`).
 5. **JONAH's pun** ("appeal": an orange peel, a ringing bell) cannot be drawn; it becomes a word turned over, FOOD? MUSIC?
 
-### Asked (T-657, 2026-12-04)
+### Asked (T-657, 2026-12-04) -- answered: words, as a visitor
 
 **The doctrine's scientist** on GREEN PATH (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him. His 8
-steps stay in words until the user answers; `emoji_proposed` holds the pictures. *Recommended: words, as a visitor* -- he
+steps stay in words *(the user, 2026-12-04: "Words, as a visitor")*; `emoji_proposed` keeps the pictures that were offered. *Recommended: words, as a visitor* -- he
 is allowed to say the whole doctrine at length (4.33), and pictures would turn his overshoot into the island's own voice.
 
 Built: SIX ISLAND **130 lines in pictures** across 12 files (the town 2, the house 1, the mart 2, the Center 2, GREEN PATH 3,
@@ -548,3 +548,47 @@ OUTCAST ISLAND 17, RUIN VALLEY 17, THE SAME BUSH 36, WATER PATH 23, its two hous
 New conventions: no luck is `STAR NO`; townies `MANY HOME PEOPLE`; a flashy hat `CLOTHES STAR`; a little brother
 `CHILD FAMILY`; evolving by trade `DAEMON LINK DAEMON _ BIG`; SIX ISLE PORT six ISLAND and a BOAT; JOANA's refrain
 "Am I the only girl like that?" is `ME … PEOPLE NO?`, the same page each time.
+
+## Batch 7: SEVEN ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04, by the user's precedents. No new glyph. One question went to the user.
+The last island: every island's people now speak in pictures.*
+
+### Decided by precedent
+
+1. **Mechanics stay words**: the host's save prompt before the hidden room's battle, the TIME ATTACK rules (no EXP. Points
+   or money) and the time the game fills in. The dance's receipt ("{PLAYER} danced the UPTIME Dance!"), the far rumble at
+   the TANOBY KEY and the draw in the hidden room are narration; the signs are signs.
+2. **The tutor speaks in pictures** (FOUR ISLAND's BLOCK WRITE tutor): SPIN UP stays a name, and the party menu and YES/NO
+   stay words.
+3. **Names, moves and what the game fills in stay as printed**: THE MARGINS, SPIN UP, SPIKE, CHOLERIC, NYA, LEX, EVE, JON,
+   CLIFFORD, UPTIME, and the visiting USER's name in the hidden room (`{STR_VAR_1}`).
+4. **The rules are carried by the pictures**: three daemons a side, because the room below is not strong
+   (`DAEMON DAEMON DAEMON / FIGHT / DAEMON DAEMON DAEMON _ YES?`); the two pairs' two-daemon rule, as ONE ISLAND's twins.
+5. **The hints are kept**: the Center's connections (`ISLAND _ LINK LINK`), RODETTE's sleeping daemons, BENJAMIN's other
+   ruins with other sleepers.
+6. **UPTIME's hum** is pictures with its tag (`UPTIME: MUSIC! MUSIC!`), as the GARDEN's animals speak.
+
+### Asked (T-657, 2026-12-04)
+
+**USER TOWER's people** (the receptionist, the OWNER on the roof, two challengers in the lobby; 18 lines). The island's own
+sign calls it "a tower somebody built later", where USERS gather from all over. They stay in words until the user answers;
+`emoji_proposed` holds the pictures. *Recommended: words, as a place built from the mainland.* DARIO and RODETTE, the
+trainers outside its door, are islanders and speak in pictures.
+
+Built: SEVEN ISLAND **110 lines in pictures** across 10 files (the town 6, the house 8, the mart 3, the Center 3, LONG DROP 27,
+its way in 20, its house 5, TANOBY RUINS 12, outside the tower 6, and 20 rematch intros in `data/text/trainers.inc`); **22 in
+words** (18 the tower's, asked; 3 mechanics; 1 narration). The widest is 116px.
+
+New conventions: THE MARGINS a name; USER TOWER `HOME ARROW_UP ARROW_UP`; a POKé BOX `DAEMON HOME`; a mystic daemon
+`DAEMON STAR`; the stone chamber `ROCK HOME`; dancing `MUSIC WALK`; a fan club `HEART PEOPLE`; shoes `CLOTHES ARROW_DOWN`;
+bravo `HAND HAND`; an argument with oneself `ME MOUTH FIGHT ME`; ten ferries ten BOAT; SEVEN ISLAND seven ISLAND.
+
+### See these first
+
+1. **Why THE MARGINS** (the old woman in the town): `THE MARGINS | ISLAND ISLAND _ BREAK … | … CHILD CHILD _ MIND YES |
+   NO NO … | MANY HOME _ HAND BOOK / BOOK BOOK _ BOOK NO | ISLAND ISLAND ISLAND / ISLAND _ BOOK NO`. The mainland wrote
+   until it ran out of paper, and there were still islands.
+2. **CHOLERIC's worst argument** (the black belt in LONG DROP, a Fame Checker fact): `ME MOUTH FIGHT ME / WIN … FROWN FROWN`.
+3. **DARIO's future**: `YOU TIME_FUTURE / PEOPLE PEOPLE PEOPLE | YOU _ PEOPLE / LINK STAR …`, linked to each other by a
+   strange power.

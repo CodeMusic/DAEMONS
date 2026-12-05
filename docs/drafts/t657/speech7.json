@@ -1,0 +1,1049 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "batch": 7,
+ "seven_island": [
+  {
+   "map": "SevenIsland",
+   "label": "Text_SwordsDanceTeach",
+   "speaker": "tutor (the town; YES/NO follows)",
+   "words": "Not many people come out here.\\pIf I train here, I'm convinced that\\nI'll get stronger and stronger.\\pYep, stronger and stronger…\\pHow would you like to learn a\\nROUTINE like that? It is SPIN UP.$",
+   "emoji": "PEOPLE _ ARROW_DOWN NO | ME FIGHT _ ARROW_DOWN / STRONG STRONG STRONG | STRONG STRONG … | ME FIGHT ARROW_RIGHT / NAME:SPIN _ NAME:UP / YOU DAEMON QUESTION",
+   "notes": "SPIN UP, the ROUTINE, stays a name; teaching is FOUR ISLAND's ME FIGHT ARROW_RIGHT. The menu's YES/NO stays words."
+  },
+  {
+   "map": "SevenIsland",
+   "label": "Text_SwordsDanceDeclined",
+   "speaker": "tutor",
+   "words": "Well, that's fine, too.$",
+   "emoji": "… GOOD _ GOOD"
+  },
+  {
+   "map": "SevenIsland",
+   "label": "Text_SwordsDanceWhichMon",
+   "speaker": "tutor",
+   "words": "All right, pick which DAEMON I\\nshould teach it to.$",
+   "emoji": "DAEMON QUESTION",
+   "notes": "Before the party menu, which names them."
+  },
+  {
+   "map": "SevenIsland",
+   "label": "Text_SwordsDanceTaught",
+   "speaker": "tutor",
+   "words": "If only we could keep getting\\nstronger and stronger, eh?$",
+   "emoji": "STRONG STRONG STRONG / TIME_FUTURE _ STAR … QUESTION",
+   "notes": "A wish is STAR."
+  },
+  {
+   "map": "SevenIsland",
+   "label": "SevenIsland_Text_IslandsMadeInSevenDays",
+   "speaker": "old woman (the town)",
+   "words": "These islands are called THE\\nMARGINS because they are what was\\lleft over.\\p…Or at least that's what the young\\npeople believe.\\pThe truth is, they are so named\\nbecause the mainland ran out of\\lpaper before it ran out of islands.$",
+   "emoji": "NAME:THE _ NAME:MARGINS | ISLAND ISLAND _ BREAK … | … CHILD CHILD _ MIND YES | NO NO … | MANY HOME _ HAND BOOK / BOOK BOOK _ BOOK NO | ISLAND ISLAND ISLAND / ISLAND _ BOOK NO",
+   "notes": "THE MARGINS stays a name. What was left over is pieces (BREAK); the young believe it. The truth: the mainland (MANY HOME) wrote and wrote (HAND BOOK, batch 2's writing) until there was no paper, and there were still islands, off the page."
+  },
+  {
+   "map": "SevenIsland",
+   "label": "SevenIsland_Text_IslandVirtuallyUntouched",
+   "speaker": "scientist (the town)",
+   "words": "This island has been left virtually\\nuntouched in its natural state.\\pIt could be a little difficult to\\nhike around because of that.$",
+   "emoji": "ISLAND _ HAND NO / TIME_PAST TIME_NOW | WALK _ ARROW_UP ARROW_DOWN / WALK … FROWN",
+   "notes": "Untouched is no hand, then and now."
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_OnlyEnjoymentWatchingBattles",
+   "speaker": "old man (the house)",
+   "words": "I may not look like much now, but\\nwhen I was younger…\\pI flew everywhere, challenging\\nUSERS wherever I found them.\\pNow, my only source of enjoyment\\nis reminiscing about the past while\\lwatching battles.$",
+   "emoji": "ME ELDER … | TIME_PAST _ ME BIRD ARROW_RIGHT / FIGHT FIGHT FIGHT _ MANY ISLAND | TIME_NOW _ ME EYE FIGHT / TIME_PAST _ MIND SMILE",
+   "notes": "To fly is batch 5's BIRD ARROW_RIGHT."
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_ChallengeVisitingTrainer",
+   "speaker": "host (the house)",
+   "words": "Ah! Welcome, my friend!\\pLet me tell you something. There's\\na hidden room in the basement.\\pA USER named {STR_VAR_1} is waiting\\nthere now.\\pTell me, you did come to challenge\\n{STR_VAR_1}, am I right?$",
+   "emoji": "EXCLAIM _ TOGETHER PERSON EXCLAIM | HOME ARROW_DOWN _ HOME / EYE NO … | {STR_VAR_1} _ ARROW_DOWN WAIT | YOU FIGHT _ {STR_VAR_1} / YES QUESTION",
+   "notes": "The visiting USER's name stays as the game fills it in; a friend is batch 5's TOGETHER PERSON; the hidden room is a home below, unseen."
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_OhYouWontBattle",
+   "speaker": "host",
+   "words": "Oh…\\nYou won't battle…\\pI see, I see.\\n… …\\pWell, perhaps if you change your\\nmind, do come back.$",
+   "emoji": "… / FIGHT NO … | YES YES / … … | TIME_FUTURE _ YOU MIND AGAIN / HOME _ AGAIN SMILE"
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_LimitThreeMonsPerSide",
+   "speaker": "host",
+   "words": "Ah! You will battle for me?\\pIt was worth my time moving the\\nbox aside, then.\\p… … But there is one slight\\nproblem.\\pThis hidden room is not built very\\nsturdy.\\pCan I get you to limit it to\\nbattles of three DAEMONS per side?$",
+   "emoji": "EXCLAIM _ YOU FIGHT EXCLAIM | ME HAND _ GIFT ARROW_RIGHT / GOOD … | … … _ QUESTION | HOME ARROW_DOWN _ STRONG NO | DAEMON DAEMON DAEMON / FIGHT / DAEMON DAEMON DAEMON _ YES QUESTION",
+   "notes": "The rule is carried by the pictures: three daemons a side, because the room below is not strong. The box he moved is a GIFT moved aside."
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_DontHoldAnythingBack",
+   "speaker": "host",
+   "words": "All right.\\nDon't hold anything back!$",
+   "emoji": "YES EXCLAIM / STRONG STRONG STRONG EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_DrawWasIt",
+   "speaker": "host",
+   "words": "A draw, was it?\\pHowever, let me say that it was\\na worthy spectacle.\\pI'd say it was a wonderful battle\\nwith a real sense of depth!$",
+   "emoji": "WIN NO _ LOSE NO QUESTION | … EYE _ GOOD | FIGHT GOOD _ ARROW_DOWN ARROW_DOWN EXCLAIM",
+   "notes": "A draw is no win and no loss; depth goes down and down."
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_AstoundingBattle",
+   "speaker": "host",
+   "words": "Bravo!\\pBravo, indeed!\\nWhat an astounding battle!\\pIt was so astounding, why, it keeps\\nfilling my eyes with tears!\\pThe thrust and parry of expertly\\nused techniques!\\pThe clash of power upon power!\\pYes!\\nIt was sheer magnificence!$",
+   "emoji": "HAND HAND EXCLAIM | HAND HAND EXCLAIM / FIGHT _ STAR EXCLAIM | EYE _ TEAR TEAR TEAR | FIGHT ARROW_RIGHT _ FIGHT ARROW_LEFT EXCLAIM | STRONG _ STRONG EXCLAIM | YES EXCLAIM / STAR STAR STAR EXCLAIM",
+   "notes": "Bravo is two hands, clapping; thrust and parry a move each way."
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_FeelYourDisappointment",
+   "speaker": "host",
+   "words": "Too bad!\\nI feel your disappointment.\\pHowever, that disappointment is\\nwhat will make you better.\\pUse it, learn from it, and make it\\nmotivate you to seek greatness.\\pForget not this disappointment\\nand redouble your training!$",
+   "emoji": "FROWN EXCLAIM / ME HEART _ YOU FROWN | FROWN _ YOU STRONG / TIME_FUTURE | FROWN _ BOOK MIND / STAR ARROW_UP | MIND _ FROWN / FIGHT AGAIN AGAIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_Mart",
+   "label": "SevenIsland_Mart_Text_MonHavePersonalitiesOfTheirOwn",
+   "speaker": "islander (the mart)",
+   "words": "DAEMONS have personalities of their\\nown, just like people.\\pMy SPIKE has a HASTY nature, so it\\ngrew to be a speedy DAEMON.$",
+   "emoji": "DAEMON _ HEART / PERSON _ HEART | ME NAME:SPIKE _ WAIT NO / WALK WALK WALK EXCLAIM",
+   "notes": "SPIKE stays a name; its HASTY nature is drawn, not named: it never waits."
+  },
+  {
+   "map": "SevenIsland_Mart",
+   "label": "SevenIsland_Mart_Text_PreparationsCompleteForRuins",
+   "speaker": "ruin seeker (the mart)",
+   "words": "Okay, preparations are complete\\nfor me to explore the RUINS.$",
+   "emoji": "ME _ YES / HOME BREAK _ SEARCH EXCLAIM",
+   "notes": "A ruin is batch 5's HOME BREAK."
+  },
+  {
+   "map": "SevenIsland_Mart",
+   "label": "SevenIsland_Mart_Text_NeedToFishOnSevenIsland",
+   "speaker": "fisher (the mart)",
+   "words": "I need to fish on SEVEN ISLAND.\\pThat will complete my fishing tour\\nof THE MARGINS.\\pI'd better stock up on some POKé\\nBOXES first, though.$",
+   "emoji": "ME FISH _ ISLAND ISLAND ISLAND ISLAND ISLAND ISLAND ISLAND | FISH _ ISLAND ISLAND ISLAND / ISLAND ISLAND ISLAND _ YES | TIME_NOW _ DAEMON HOME / MANY",
+   "notes": "SEVEN ISLAND is seven ISLAND, ONE ISLAND's counting; the tour is the six done. A POKé BOX is a home for a daemon, DAEMON HOME."
+  },
+  {
+   "map": "SevenIsland_PokemonCenter_1F",
+   "label": "SevenIsland_PokemonCenter_1F_Text_EventsDependingOnConnections",
+   "speaker": "islander (the Center)",
+   "words": "On this island, different events\\noccur depending on connections.\\pWhat are those connections?\\pThey are for you to discover on\\nyour own.$",
+   "emoji": "ISLAND _ LINK LINK / QUESTION … | LINK _ QUESTION | YOU SEARCH / ME MOUTH NO",
+   "notes": "The hint is kept: connections, LINK, for you to find."
+  },
+  {
+   "map": "SevenIsland_PokemonCenter_1F",
+   "label": "SevenIsland_PokemonCenter_1F_Text_DidYouRideSeagallopHere",
+   "speaker": "islander (the Center)",
+   "words": "Did you ride a SEAGALLOP ferry\\nto get here?\\pThere are at least ten of those\\nhigh-speed ships.\\pI don't know where they all go,\\nthough.$",
+   "emoji": "YOU _ BOAT ARROW_RIGHT QUESTION | BOAT BOAT BOAT BOAT BOAT / BOAT BOAT BOAT BOAT BOAT | BOAT _ ARROW_RIGHT QUESTION / ME MIND NO",
+   "notes": "At least ten ferries, counted: ten BOAT."
+  },
+  {
+   "map": "SevenIsland_PokemonCenter_1F",
+   "label": "SevenIsland_PokemonCenter_1F_Text_CheckOutTrainerTower",
+   "speaker": "islander (the Center)",
+   "words": "If you're confident, you should\\ncheck out USER TOWER.$",
+   "emoji": "YOU STRONG QUESTION / HOME ARROW_UP ARROW_UP _ EYE EXCLAIM",
+   "notes": "USER TOWER is a home going up and up."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_CyndyIntro",
+   "speaker": "CYNDY (trainer)",
+   "words": "My conditioning's in top form!$",
+   "emoji": "ME STRONG _ STAR EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_CyndyDefeat",
+   "speaker": "CYNDY",
+   "words": "Huh?\\nSomething's not right…$",
+   "emoji": "QUESTION / ME _ GOOD NO …"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_CyndyPostBattle",
+   "speaker": "CYNDY",
+   "words": "The way I am now, I may have to\\nhold off on USER TOWER…$",
+   "emoji": "ME TIME_NOW … / HOME ARROW_UP ARROW_UP _ WAIT …"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_CyndyRematchIntro",
+   "speaker": "CYNDY (rematch)",
+   "words": "Let's have another battle.\\nMy conditioning's in top form!$",
+   "emoji": "FIGHT AGAIN / ME STRONG _ STAR EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_EvanIntro",
+   "speaker": "EVAN (trainer)",
+   "words": "It doesn't matter if you happen to\\nhave the strongest DAEMON…\\pIt doesn't mean a thing if you don't\\nknow how to use them properly!$",
+   "emoji": "DAEMON STRONG STRONG … | MIND NO _ STRONG NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_EvanDefeat",
+   "speaker": "EVAN",
+   "words": "You're a master at this.$",
+   "emoji": "YOU _ STAR EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_EvanPostBattle",
+   "speaker": "EVAN",
+   "words": "You see them every so often, USERS\\nwith awesome DAEMON who have no\\lidea what to do.\\pBefore training DAEMON, USERS\\nthemselves need to grow up.$",
+   "emoji": "PEOPLE _ DAEMON STRONG / MIND NO … | PERSON BIG _ TIME_PAST / DAEMON BIG _ TIME_FUTURE",
+   "notes": "The person grows first, the daemon after."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_EvanRematchIntro",
+   "speaker": "EVAN (rematch)",
+   "words": "It doesn't matter if you happen to\\nhave the strongest DAEMON…\\pIt doesn't mean a thing if you don't\\nknow how to use them properly!$",
+   "emoji": "DAEMON STRONG STRONG … | MIND NO _ STRONG NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_JacksonIntro",
+   "speaker": "JACKSON (trainer)",
+   "words": "I work to protect the environment.\\nIn turn, nature protects me!$",
+   "emoji": "ME HAND _ TREE SEA / TREE SEA _ HAND ME",
+   "notes": "Protecting is a hand held over; the mirror is the words' own."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_JacksonDefeat",
+   "speaker": "JACKSON",
+   "words": "Whoa! You're tough!\\nHow about protecting me?$",
+   "emoji": "EXCLAIM _ YOU STRONG / YOU HAND _ ME QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_JacksonPostBattle",
+   "speaker": "JACKSON",
+   "words": "From far out among the stars, our\\nplanet is just a drop of water.\\pBut we want to protect that drop\\nof water for everyone.$",
+   "emoji": "STAR STAR STAR _ EYE ARROW_DOWN / … WATER | ME HAND _ WATER / PEOPLE _ MANY",
+   "notes": "From the stars, the world is one drop of WATER."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_JacksonRematchIntro",
+   "speaker": "JACKSON (rematch)",
+   "words": "I work to protect the environment.\\nIn turn, nature protects me!$",
+   "emoji": "ME HAND _ TREE SEA / TREE SEA _ HAND ME"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_KatelynIntro",
+   "speaker": "KATELYN (trainer)",
+   "words": "Those shoes you have are pretty\\nsnazzy.$",
+   "emoji": "YOU CLOTHES ARROW_DOWN / STAR EXCLAIM",
+   "notes": "Shoes are clothes below; snazzy is batch 6's STAR (a flashy hat, CLOTHES STAR)."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_KatelynDefeat",
+   "speaker": "KATELYN",
+   "words": "You're hot stuff in spite of your\\ncute looks.$",
+   "emoji": "YOU _ CHILD SMILE … / HOT EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_KatelynPostBattle",
+   "speaker": "KATELYN",
+   "words": "Your mom bought those snazzy\\nRUNNING SHOES for you?\\pShe must adore you.$",
+   "emoji": "FAMILY _ GIFT / CLOTHES ARROW_DOWN QUESTION | FAMILY _ HEART HEART YOU"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_KatelynRematchIntro",
+   "speaker": "KATELYN (rematch)",
+   "words": "Every time we meet, you have those\\nsnazzy shoes on.$",
+   "emoji": "YOU AGAIN _ CLOTHES ARROW_DOWN / STAR AGAIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LeroyIntro",
+   "speaker": "LEROY (trainer)",
+   "words": "You look strong.\\nLet me battle you, please!$",
+   "emoji": "YOU _ STRONG / FIGHT QUESTION EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LeroyDefeat",
+   "speaker": "LEROY",
+   "words": "I knew it!\\nYou're as tough as I thought!$",
+   "emoji": "YES EXCLAIM / YOU STRONG _ ME MIND YES"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LeroyPostBattle",
+   "speaker": "LEROY",
+   "words": "The way you battle has given me\\na lot of useful data.\\pThanks so much!$",
+   "emoji": "YOU FIGHT _ ME BOOK MANY | HEART HAND EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LeroyRematchIntro",
+   "speaker": "LEROY (rematch)",
+   "words": "You must have gotten tougher.\\nLet me battle you, please!$",
+   "emoji": "YOU _ STRONG BIG QUESTION / FIGHT AGAIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_MichelleIntro",
+   "speaker": "MICHELLE (trainer)",
+   "words": "I was given the best possible\\neducation to become this strong.\\pI don't want to lose to anyone!$",
+   "emoji": "ME BOOK BOOK BOOK _ STRONG | LOSE NO _ NO NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_MichelleDefeat",
+   "speaker": "MICHELLE",
+   "words": "Thank you. I feel like I've been\\nset free by losing to you.$",
+   "emoji": "HEART HAND … | ME LOSE _ BIRD ARROW_UP",
+   "notes": "Set free is a bird going up."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_MichellePostBattle",
+   "speaker": "MICHELLE",
+   "words": "For some reason, I get furious\\nover the slightest thing.\\pI'll calm myself by breathing\\ndeeply.$",
+   "emoji": "ME _ FIRE FIRE … QUESTION | MOUTH ARROW_LEFT _ WIND / MOUTH ARROW_RIGHT _ WIND",
+   "notes": "Breathing in and out, as batch 6's DALIA breathes."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_MichelleRematchIntro",
+   "speaker": "MICHELLE (rematch)",
+   "words": "I was given the best possible\\neducation to become this strong.\\pI won't lose this time.\\nAbsolutely not!$",
+   "emoji": "ME BOOK BOOK BOOK _ STRONG | TIME_NOW _ LOSE NO / NO NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LexIntro",
+   "speaker": "LEX (a pair with NYA)",
+   "words": "LEX: My darling NYA, together\\nwe could win!$",
+   "emoji": "NAME:NYA _ HEART / TOGETHER _ WIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LexDefeat",
+   "speaker": "LEX",
+   "words": "LEX: I seem to have been too\\ncareless…$",
+   "emoji": "ME EYE NO …"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LexPostBattle",
+   "speaker": "LEX",
+   "words": "LEX: I think it was a good\\nexperience for NYA.\\pYou have my gratitude.$",
+   "emoji": "NAME:NYA _ BOOK GOOD | HEART HAND"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LexNotEnoughMons",
+   "speaker": "LEX",
+   "words": "LEX: May I ask you to battle the\\nboth of us at the same time?$",
+   "emoji": "FIGHT _ ME NAME:NYA / TOGETHER QUESTION | DAEMON DAEMON _ YES / DAEMON _ NO",
+   "notes": "The two-daemon rule drawn, as ONE ISLAND's twins."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_LexRematchIntro",
+   "speaker": "LEX (rematch)",
+   "words": "LEX: My darling NYA, together\\nwe will win for certain!$",
+   "emoji": "NAME:NYA _ HEART / TOGETHER _ WIN WIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_NyaIntro",
+   "speaker": "NYA",
+   "words": "NYA: I'll do my best so I won't\\ndrag down my mentor, LEX!$",
+   "emoji": "ME STRONG / NAME:LEX _ ARROW_DOWN NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_NyaDefeat",
+   "speaker": "NYA",
+   "words": "NYA: Oh, no…\\nI'm so sorry, I…$",
+   "emoji": "NO … / FROWN HAND _ ME …",
+   "notes": "Sorry is FROWN HAND."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_NyaPostBattle",
+   "speaker": "NYA",
+   "words": "NYA: I think I'm going to need\\nmuch more seasoning and tutoring\\lunder LEX…\\p…So, LEX, please, may I stay with\\nyou like this?$",
+   "emoji": "ME BOOK _ NAME:LEX / MANY MANY … | … NAME:LEX / ME _ YOU TOGETHER QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_NyaNotEnoughMons",
+   "speaker": "NYA",
+   "words": "NYA: I'm sorry, but may we battle\\nin two-on-two style?$",
+   "emoji": "FROWN HAND … | DAEMON DAEMON _ YES / DAEMON _ NO QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_NyaRematchIntro",
+   "speaker": "NYA (rematch)",
+   "words": "NYA: I won't drag down my mentor\\nLEX! We're going to win!$",
+   "emoji": "NAME:LEX _ ARROW_DOWN NO EXCLAIM / WIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon",
+   "label": "SevenIsland_SevaultCanyon_Text_BrunoTrainedWithBrawly",
+   "speaker": "black belt (LONG DROP; a Fame Checker fact)",
+   "words": "Training by oneself is certainly\\nnot a bad thing.\\pBut CHOLERIC trained alone for\\nyears.\\pHe says it was the worst argument\\nhe ever won.$",
+   "emoji": "PERSON _ FIGHT / GOOD … | NAME:CHOLERIC _ PERSON / TIME_PAST TIME_PAST TIME_PAST | ME MOUTH FIGHT ME / WIN … FROWN FROWN",
+   "notes": "CHOLERIC stays a name. The worst argument he ever won is one with himself: ME MOUTH FIGHT ME, won, and the worse for it."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahIntro",
+   "speaker": "MIAH (trainer)",
+   "words": "Kyahaha!\\nI'll flick you away effortlessly!$",
+   "emoji": "SMILE SMILE EXCLAIM / HAND _ YOU ARROW_RIGHT EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahDefeat",
+   "speaker": "MIAH",
+   "words": "Tch!\\nToo strong for me!$",
+   "emoji": "… EXCLAIM / YOU STRONG BIG"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahPostBattle",
+   "speaker": "MIAH",
+   "words": "What's that?\\nI don't act the way I look?\\pHeh, that's a part of my strategy!$",
+   "emoji": "QUESTION | ME EYE _ ME MIND / NO QUESTION | SMILE _ ME GAME EXCLAIM",
+   "notes": "How she looks is not how she thinks, and that is her game."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MiahRematchIntro",
+   "speaker": "MIAH (rematch)",
+   "words": "Kyahaha!\\pComing back won't change a thing.\\nI'll flick you away effortlessly!$",
+   "emoji": "SMILE SMILE EXCLAIM | YOU AGAIN _ NO NO | HAND _ YOU ARROW_RIGHT EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonIntro",
+   "speaker": "MASON (trainer)",
+   "words": "Howdy!\\nAre you a member of my fan club?$",
+   "emoji": "HAND EXCLAIM / YOU _ ME HEART PEOPLE QUESTION",
+   "notes": "A fan club is HEART PEOPLE."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonDefeat",
+   "speaker": "MASON",
+   "words": "Oh, so you're not a fan…\\pWell, I can change that.\\nLet me sing for you!$",
+   "emoji": "… YOU HEART NO … | SMILE / ME MUSIC _ YOU EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonPostBattle",
+   "speaker": "MASON",
+   "words": "Lalalah… My DAEMONS, I send them\\nout, all the girls scream and\\lshout!$",
+   "emoji": "MUSIC MUSIC MUSIC … | ME DAEMON _ ARROW_RIGHT / PEOPLE _ MOUTH EXCLAIM EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MasonRematchIntro",
+   "speaker": "MASON (rematch)",
+   "words": "Howdy! You're a member of my\\nfan club, isn't that right?$",
+   "emoji": "HAND EXCLAIM / YOU _ ME HEART PEOPLE / YES QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasIntro",
+   "speaker": "NICOLAS (trainer, a patrol)",
+   "words": "This island is too spread out…\\nIt's not easy patrolling the place.$",
+   "emoji": "ISLAND _ BIG BIG … / ME WALK WALK WALK …"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasDefeat",
+   "speaker": "NICOLAS",
+   "words": "Uh-huh…$",
+   "emoji": "YES …"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasPostBattle",
+   "speaker": "NICOLAS",
+   "words": "USERS like you from cities, they\\nsure are tough.\\pYou'll be headed for the TOWER,\\nwon't you?$",
+   "emoji": "MANY HOME PEOPLE _ STRONG | YOU _ HOME ARROW_UP ARROW_UP / ARROW_RIGHT QUESTION",
+   "notes": "USERS from cities are batch 6's townies, MANY HOME PEOPLE."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_NicolasRematchIntro",
+   "speaker": "NICOLAS (rematch)",
+   "words": "This island is too spread out…\\nPatrolling the place is a drag…$",
+   "emoji": "ISLAND _ BIG BIG … / ME WALK WALK _ SLEEP …"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelineIntro",
+   "speaker": "MADELINE (trainer)",
+   "words": "I punish people who abuse DAEMON!$",
+   "emoji": "PERSON HAND _ DAEMON FROWN / ME FIGHT PERSON EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelineDefeat",
+   "speaker": "MADELINE",
+   "words": "You don't seem to be a problem\\nUSER.$",
+   "emoji": "YOU _ GOOD / YES"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelinePostBattle",
+   "speaker": "MADELINE",
+   "words": "If you treat your DAEMON with\\nkindness, they'll understand.$",
+   "emoji": "YOU HEART _ DAEMON / DAEMON MIND _ YES"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_MadelineRematchIntro",
+   "speaker": "MADELINE (rematch)",
+   "words": "I don't forgive people who abuse\\nDAEMON!$",
+   "emoji": "PERSON HAND _ DAEMON FROWN / ME _ NO NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveIntro",
+   "speaker": "EVE (a pair with JON)",
+   "words": "EVE: I'll team up with JON and\\nbattle together.$",
+   "emoji": "ME NAME:JON _ TOGETHER / FIGHT EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat",
+   "speaker": "EVE",
+   "words": "EVE: Me and JON, we lost.\\nEhehe.$",
+   "emoji": "ME NAME:JON _ LOSE / SMILE SMILE"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_EvePostBattle",
+   "speaker": "EVE",
+   "words": "EVE: I'm going to work harder with\\nJON.$",
+   "emoji": "ME NAME:JON / STRONG STRONG _ TIME_FUTURE"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveNotEnoughMons",
+   "speaker": "EVE",
+   "words": "EVE: I want to team up with JON\\nwhen I battle you.\\pCome back with two DAEMONS, okay?$",
+   "emoji": "ME NAME:JON _ TOGETHER | DAEMON DAEMON _ YES / DAEMON _ NO QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_EveRematchIntro",
+   "speaker": "EVE (rematch)",
+   "words": "EVE: I'll team up with JON and\\nbattle together again.$",
+   "emoji": "ME NAME:JON _ TOGETHER / FIGHT AGAIN EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonIntro",
+   "speaker": "JON",
+   "words": "JON: When I'm with EVE, it feels\\nlike we could never lose.$",
+   "emoji": "ME NAME:EVE _ TOGETHER / LOSE NO"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat",
+   "speaker": "JON",
+   "words": "JON: When I'm with EVE,\\nit doesn't feel like I've lost!$",
+   "emoji": "ME NAME:EVE _ TOGETHER / LOSE … NO EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonPostBattle",
+   "speaker": "JON",
+   "words": "JON: When I'm with EVE, I feel\\ngiddy whether I win or lose.\\pIt's magical!$",
+   "emoji": "ME NAME:EVE _ TOGETHER / WIN SMILE _ LOSE SMILE | STAR EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonNotEnoughMons",
+   "speaker": "JON",
+   "words": "JON: If it's with EVE, I'll be\\nhappy to battle with you.\\pSo, I'd like to make it a\\ntwo-on-two battle, if I may.$",
+   "emoji": "ME NAME:EVE _ TOGETHER / SMILE | DAEMON DAEMON _ YES / DAEMON _ NO QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_Entrance",
+   "label": "SevenIsland_SevaultCanyon_Entrance_Text_JonRematchIntro",
+   "speaker": "JON (rematch)",
+   "words": "JON: When I'm with EVE, it feels\\nlike we could never lose, not ever.$",
+   "emoji": "ME NAME:EVE _ TOGETHER / LOSE NO NO NO"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_House",
+   "label": "SevenIsland_SevaultCanyon_House_Text_ChanseyDanceJoinIn",
+   "speaker": "dancer (LONG DROP's house)",
+   "words": "Dance, dance! UPTIME Dance!\\pYou join in, too! Dance, dance!$",
+   "emoji": "MUSIC WALK _ MUSIC WALK EXCLAIM / NAME:UPTIME _ MUSIC WALK EXCLAIM | YOU _ TOGETHER EXCLAIM / MUSIC WALK _ MUSIC WALK EXCLAIM",
+   "notes": "Dancing is MUSIC WALK; UPTIME stays a name."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_House",
+   "label": "SevenIsland_SevaultCanyon_House_Text_WouldYouLikeToDance",
+   "speaker": "dancer (YES/NO follows)",
+   "words": "Would you like to dance?$",
+   "emoji": "MUSIC WALK QUESTION"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_House",
+   "label": "SevenIsland_SevaultCanyon_House_Text_ComeOnDance",
+   "speaker": "dancer",
+   "words": "Come on, dance!$",
+   "emoji": "MUSIC WALK EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_House",
+   "label": "SevenIsland_SevaultCanyon_House_Text_YoureAllChipperNow",
+   "speaker": "dancer",
+   "words": "Ahahahaha!\\pThere, you're all chipper now!\\nLucky!$",
+   "emoji": "SMILE SMILE SMILE EXCLAIM | YOU _ SMILE SUN EXCLAIM / STAR EXCLAIM",
+   "notes": "Lucky is a wish that comes, STAR (batch 6's no luck was STAR NO)."
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_House",
+   "label": "SevenIsland_SevaultCanyon_House_Text_Chansey",
+   "speaker": "UPTIME (a daemon)",
+   "words": "UPTIME: Hmm-hmm! Hmm-hmm!$",
+   "emoji": "MUSIC EXCLAIM MUSIC EXCLAIM",
+   "notes": "A daemon's hum, as the GARDEN's animals speak in pictures; its tag stays."
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BrandonIntro",
+   "speaker": "BRANDON (trainer)",
+   "words": "Do you know anything about this\\nstone chamber?$",
+   "emoji": "ROCK HOME / YOU MIND QUESTION",
+   "notes": "The stone chamber is a ROCK HOME."
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BrandonDefeat",
+   "speaker": "BRANDON",
+   "words": "That was uncalled for.\\nYou didn't have to be so rough.$",
+   "emoji": "EXCLAIM … / YOU _ STRONG STRONG FROWN"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BrandonPostBattle",
+   "speaker": "BRANDON",
+   "words": "The TANOBY RUINS date back at\\nleast 1,500 years.\\pBut it's a baffling mystery as to\\nwhy it was built in the first place.$",
+   "emoji": "HOME BREAK _ TIME_PAST TIME_PAST / TIME_PAST TIME_PAST TIME_PAST | HAND HOME _ QUESTION QUESTION",
+   "notes": "1,500 years cannot be drawn (no digits): five TIME_PAST. Who built it, and why, are the questions."
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BrandonRematchIntro",
+   "speaker": "BRANDON (rematch)",
+   "words": "Have you discovered anything about\\nthis stone chamber?$",
+   "emoji": "ROCK HOME / YOU SEARCH _ EYE QUESTION"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BenjaminIntro",
+   "speaker": "BENJAMIN (trainer)",
+   "words": "A mystic DAEMON is said to sleep\\ninside here.$",
+   "emoji": "DAEMON STAR _ ARROW_DOWN / SLEEP …",
+   "notes": "A mystic daemon is DAEMON STAR."
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BenjaminDefeat",
+   "speaker": "BENJAMIN",
+   "words": "I'm not much good in battle.$",
+   "emoji": "ME FIGHT _ GOOD NO …"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BenjaminPostBattle",
+   "speaker": "BENJAMIN",
+   "words": "I hear there are other ruins like\\nthe one here.\\pMight they be the resting places of\\nother mystic DAEMONS?$",
+   "emoji": "HOME BREAK _ MANY | DAEMON STAR _ SLEEP / MANY QUESTION"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_BenjaminRematchIntro",
+   "speaker": "BENJAMIN (rematch)",
+   "words": "A mystic DAEMON is said to sleep\\ninside here.$",
+   "emoji": "DAEMON STAR _ ARROW_DOWN / SLEEP …"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_EdnaIntro",
+   "speaker": "EDNA (trainer, a pupil)",
+   "words": "CLIFFORD is teaching me how to\\npaint.$",
+   "emoji": "NAME:CLIFFORD _ ME BOOK / HAND EYE",
+   "notes": "Painting is batch 5's HAND EYE."
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_EdnaDefeat",
+   "speaker": "EDNA",
+   "words": "We might get in trouble for being\\nnoisy here.$",
+   "emoji": "MOUTH MOUTH … / HOME BREAK _ FROWN QUESTION"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_EdnaPostBattle",
+   "speaker": "EDNA",
+   "words": "I said that I wanted to paint an\\nold building.\\pSo CLIFFORD brought me here.$",
+   "emoji": "ME STAR _ HAND EYE / HOME TIME_PAST | NAME:CLIFFORD _ ME / WALK ARROW_DOWN"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_EdnaRematchIntro",
+   "speaker": "EDNA (rematch)",
+   "words": "My teacher is showing me how to\\npaint some more.$",
+   "emoji": "BOOK PERSON _ ME / HAND EYE AGAIN",
+   "notes": "A teacher is BOOK PERSON, TWO ISLAND's."
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_CliffordIntro",
+   "speaker": "CLIFFORD (trainer, a painter)",
+   "words": "Today, in addition to our lesson,\\nwe came to see the chamber.$",
+   "emoji": "TIME_NOW _ BOOK / ROCK HOME _ EYE"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_CliffordDefeat",
+   "speaker": "CLIFFORD",
+   "words": "My, how extraordinary.$",
+   "emoji": "… STAR"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_CliffordPostBattle",
+   "speaker": "CLIFFORD",
+   "words": "Ah, so you are studying DAEMONS on\\nyour own…\\pYes, you certainly are quite the\\nextraordinary person, indeed.$",
+   "emoji": "YOU _ DAEMON BOOK / PERSON … | YES … / YOU _ STAR PERSON"
+  },
+  {
+   "map": "SevenIsland_TanobyRuins",
+   "label": "SevenIsland_TanobyRuins_Text_CliffordRematchIntro",
+   "speaker": "CLIFFORD (rematch)",
+   "words": "Today, in addition to our lesson,\\nwe came to see the chamber again.$",
+   "emoji": "TIME_NOW _ BOOK / ROCK HOME _ EYE AGAIN"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_DarioIntro",
+   "speaker": "DARIO (trainer)",
+   "words": "I sensed your approach.$",
+   "emoji": "ME MIND _ YOU WALK"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_DarioDefeat",
+   "speaker": "DARIO",
+   "words": "Give up…$",
+   "emoji": "HAND ARROW_DOWN …"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_DarioPostBattle",
+   "speaker": "DARIO",
+   "words": "In your future, I sense that you\\nwill meet many others.\\pI think you will be linked to each\\nother by a strange power.$",
+   "emoji": "YOU TIME_FUTURE / PEOPLE PEOPLE PEOPLE | YOU _ PEOPLE / LINK STAR …",
+   "notes": "Linked by a strange power: LINK, and a STAR."
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_DarioRematchIntro",
+   "speaker": "DARIO (rematch)",
+   "words": "I sensed your approach.$",
+   "emoji": "ME MIND _ YOU WALK"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_RodetteIntro",
+   "speaker": "RODETTE (trainer)",
+   "words": "Somewhere on this island, peculiar\\nDAEMONS are sleeping.$",
+   "emoji": "ISLAND ARROW_DOWN / DAEMON QUESTION _ SLEEP"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_RodetteDefeat",
+   "speaker": "RODETTE",
+   "words": "What an amazing USER!$",
+   "emoji": "YOU _ STAR EXCLAIM"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_RodettePostBattle",
+   "speaker": "RODETTE",
+   "words": "Somewhere on this island, peculiar\\nDAEMONS are sleeping.\\pCould it be that they're waiting for\\nyou?$",
+   "emoji": "ISLAND ARROW_DOWN / DAEMON QUESTION _ SLEEP | DAEMON _ WAIT YOU QUESTION"
+  },
+  {
+   "map": "SevenIsland_TrainerTower",
+   "label": "SevenIsland_TrainerTower_Text_RodetteRematchIntro",
+   "speaker": "RODETTE (rematch)",
+   "words": "Somewhere on this island, peculiar\\nDAEMONS are sleeping.$",
+   "emoji": "ISLAND ARROW_DOWN / DAEMON QUESTION _ SLEEP"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_WelcomeToTrainerTower",
+   "speaker": "receptionist (USER TOWER)",
+   "words": "Hello!\\pWelcome to USER TOWER where USERS\\ngather from all over!$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "HAND EXCLAIM | HOME ARROW_UP ARROW_UP / PEOPLE PEOPLE PEOPLE _ ARROW_RIGHT"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_TrainersUpToFloorNum",
+   "speaker": "receptionist",
+   "words": "USERS from all over the world\\ngather here to battle.\\pLet me see…\\pRight now, there are USERS only up\\nto Floor {STR_VAR_1}.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "PEOPLE PEOPLE PEOPLE _ FIGHT | … | PEOPLE ARROW_UP _ {STR_VAR_1}"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_TrainersUpEighthFloor",
+   "speaker": "receptionist",
+   "words": "USERS are awaiting your challenge\\nup to the eighth floor.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "ARROW_UP ARROW_UP ARROW_UP ARROW_UP / ARROW_UP ARROW_UP ARROW_UP ARROW_UP _ PEOPLE WAIT"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_LikeToChallengeTrainers",
+   "speaker": "receptionist (YES/NO follows)",
+   "words": "Would you like to challenge the\\nwaiting USERS?$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "YOU _ FIGHT PEOPLE QUESTION"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_StartClockGetSetGo",
+   "speaker": "receptionist",
+   "words": "Okay, I'll get the clock started,\\nso give it everything you have.\\pOn your marks…\\pGet set…\\pGo!$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "ME _ TIME_NOW WAIT / YOU STRONG STRONG | … | … … | WALK EXCLAIM"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_PleaseVisitUsAgain",
+   "speaker": "receptionist",
+   "words": "Please do visit us again!$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "YOU _ AGAIN SMILE"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_TooBadComeBackTryAgain",
+   "speaker": "receptionist",
+   "words": "That was too bad.\\pI think you put in a tremendous\\neffort in your battling.\\pPlease come back and try again!$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "FROWN … | YOU _ STRONG STRONG / GOOD | YOU _ AGAIN EXCLAIM"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_GiveItYourBest",
+   "speaker": "receptionist",
+   "words": "I hope you give it your best.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "YOU STRONG _ STAR"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_MoveCounterHereWhenTrainersSwitch",
+   "speaker": "receptionist",
+   "words": "When the USERS switch places, the\\nmovement can be hectic.\\pTo avoid the stampede, we moved\\nthe reception counter here.\\pI'm sorry for the inconvenience.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "PEOPLE WALK _ PEOPLE WALK / BREAK BREAK | ME _ ARROW_DOWN HOME | FROWN HAND"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_NeedTwoMonsForDouble",
+   "speaker": "receptionist",
+   "words": "This is a two-on-two battle.\\pYou may not battle unless you have\\nat least two DAEMONS.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "DAEMON DAEMON _ YES / DAEMON _ NO"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_ThanksForCompeting",
+   "speaker": "receptionist",
+   "words": "Thank you for competing!$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "HEART HAND EXCLAIM"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_WonderWhatKindsOfTrainers",
+   "speaker": "challenger (the lobby)",
+   "words": "I'm here to see how good I am.\\pI wonder what kinds of USERS are\\nwaiting for me?\\pIt's nerve-racking!$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "ME _ ME STRONG QUESTION | PEOPLE ARROW_UP _ QUESTION | HEART HEART HEART EXCLAIM"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_StairsTougherThanAnyBattle",
+   "speaker": "challenger (the lobby)",
+   "words": "Gasp, gasp…\\nGasp…\\pNever mind battling! These stairs…\\nThey're tougher than any battle…$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "MOUTH … MOUTH … / MOUTH … | FIGHT NO … / ARROW_UP ARROW_UP ARROW_UP _ STRONG BIG …"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Roof_Text_ImOwnerBattledPerfectly",
+   "speaker": "the OWNER (the roof)",
+   "words": "Hello…\\pI am the owner of this TOWER…\\pHow the sky soars above this\\nrooftop…\\pThe caress of the winds up here…\\pIt's all so perfect…\\pThe way you battled…\\nIt, too, was perfection…$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "HAND … | ME _ HOME ARROW_UP ARROW_UP … | SUN _ ARROW_UP ARROW_UP … | WIND … | STAR … | YOU FIGHT … / STAR …"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Roof_Text_ThisIsForYou",
+   "speaker": "the OWNER",
+   "words": "This is for you…$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "GIFT _ YOU …"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Roof_Text_DoneItInRecordTime",
+   "speaker": "the OWNER",
+   "words": "Oh!\\nStupendous!\\pIt's marvelous how you've come up\\nhere so quickly.\\pThe fact is, you've done it in\\nrecord time…\\pI'll have your record posted at\\nthe reception counter.$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "EXCLAIM / STAR STAR EXCLAIM | YOU _ ARROW_UP WALK WALK / SLEEP NO | YOU _ STAR STAR | ME HAND BOOK _ HOME ARROW_DOWN"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Roof_Text_TookSweetTimeGettingHere",
+   "speaker": "the OWNER",
+   "words": "You seem to have taken your sweet\\ntime getting here…$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "YOU _ SLEEP SLEEP …"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Roof_Text_IdLikeToSeeBetterTime",
+   "speaker": "the OWNER",
+   "words": "What I would like to see is a\\nbetter time out of you…\\pI'm counting on you.\\pUntil then, farewell…$",
+   "emoji": null,
+   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
+   "asked": "T-657, 2026-12-04",
+   "emoji_proposed": "YOU _ AGAIN / WALK WALK WALK | ME _ WAIT YOU | HAND …"
+  },
+  {
+   "map": "SevenIsland_House_Room1",
+   "label": "SevenIsland_House_Room1_Text_SaveProgressBeforeBattle",
+   "speaker": "host",
+   "words": "Fine! Before your battle, would\\nyou like to save your game?$",
+   "emoji": null,
+   "visitor": "kept in words: a mechanic, by the user's full-bag and price decisions (2026-12-01, 2026-12-04): the save prompt"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Lobby_Text_ExplainTrainerTower",
+   "speaker": "receptionist",
+   "words": "Here at USER TOWER, there is an\\nevent called TIME ATTACK.\\pYou will be timed on how quickly\\nyou can get from the reception\\lcounter to the OWNER on the roof.\\pThe best times will be recorded on\\nthe Time Board.\\pTry competing with friends to see\\nwho can beat it the fastest.\\pYou will not earn any EXP. Points\\nor money by beating USERS here.$",
+   "emoji": null,
+   "visitor": "kept in words: a mechanic, by the user's full-bag and price decisions (2026-12-01, 2026-12-04): the TIME ATTACK rules, no EXP. Points or money"
+  },
+  {
+   "map": "TrainerTower_Lobby",
+   "label": "TrainerTower_Text_XMinYZSec",
+   "speaker": "the OWNER",
+   "words": "{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.$",
+   "emoji": null,
+   "visitor": "kept in words: a mechanic, by the user's full-bag and price decisions (2026-12-01, 2026-12-04): a time the game fills in"
+  },
+  {
+   "map": "SevenIsland_SevaultCanyon_House",
+   "label": "SevenIsland_SevaultCanyon_House_Text_DancedChanseyDance",
+   "speaker": "narration",
+   "words": "{PLAYER} danced the UPTIME Dance!$",
+   "emoji": null,
+   "visitor": "kept in words: narration"
+  }
+ ],
+ "proposed_glyphs": [],
+ "conventions_new": {
+  "THE MARGINS": "a name: NAME:THE _ NAME:MARGINS",
+  "HOME ARROW_UP ARROW_UP": "USER TOWER, a home going up and up",
+  "DAEMON HOME": "a POKé BOX, a home for a daemon",
+  "DAEMON STAR": "a mystic daemon",
+  "ROCK HOME": "the stone chamber",
+  "MUSIC WALK": "dancing",
+  "HEART PEOPLE": "a fan club",
+  "CLOTHES ARROW_DOWN": "shoes",
+  "HAND HAND": "bravo, two hands clapping",
+  "ME MOUTH FIGHT ME": "an argument with oneself",
+  "BOAT x10": "at least ten ferries, counted",
+  "ISLAND x7": "SEVEN ISLAND, by ONE ISLAND's counting"
+ },
+ "decided": {
+  "by": "the game lane, 2026-12-04, by the user's precedents of 2026-11-30 to 2026-12-04 (every line DRAFT)",
+  "tower": "ASKED (T-657): USER TOWER's people (receptionist, the OWNER, two challengers; 18 lines) stay words until the user answers; emoji_proposed holds the pictures",
+  "mechanics": "the host's save prompt, the TIME ATTACK rules (no EXP. Points or money) and the time the game fills in stay words; the dance's receipt is narration",
+  "glyphs": "none added: the 76 suffice",
+  "rest": "every other SEVEN ISLAND person's line in pictures, the trainers' rematches, the tutor and UPTIME's hum included; names, moves and what the game fills in stay as printed"
+ }
+}
