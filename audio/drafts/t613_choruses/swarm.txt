@@ -1,0 +1,122 @@
+T-613 THE CHORUSES, DRAFT: SWARM, each line sung whole, its chorus between the verses
+
+1. HASHSEED -> IFTRUE -> THENCASE                             37.6 s
+2. HASHSEED -> IFFALSE -> OTHERWISE                           35.8 s
+3. CRAWLER -> PENDING -> INDEXER                              34.0 s
+4. SCRAPER -> BUFFER -> INJECTOR                              43.1 s
+5. PAYLOAD -> ROOTKIT                                         20.7 s
+6. RESIDENT -> SPYWARE                                        20.7 s
+7. HUDDLE -> GATHERING                                        26.2 s
+8. AMBUSH -> ENTRAPMENT                                       24.4 s
+9. STARTLE -> WITHDRAWAL                                      24.4 s
+10. REAPER -> SIGKILL                                         22.6 s
+11. PARTICLE -> FLOCKING                                      22.6 s
+12. PREFORK -> BURSTMODE                                      26.2 s
+13. PREFORK -> DEFUNCT                                        24.4 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. HASHSEED -> IFTRUE -> THENCASE  (E major, 132 bpm)
+     HASHSEED  We all began from a number nobody chose. Look how differently we grew.
+               hook: E F-sharp G-sharp C-sharp B G-sharp B  (E major)
+     chorus   *From one number, we follow, bright.*
+     IFTRUE    Because it held, we wait in the pale silk. Whatever follows, we will follow together.
+               hook: B C-sharp D-sharp B C-sharp E G-sharp  (E major)
+     chorus   *From one number, we follow, bright.*
+     THENCASE  We fly the expected path, brightly, in a crowd. Expected is not the same as easy.
+               hook: B A C-sharp F-sharp G-sharp F-sharp B  (E major)
+
+2. HASHSEED -> IFFALSE -> OTHERWISE  (E major, 132 bpm)
+     HASHSEED  We all began from a number nobody chose. Look how differently we grew.
+               hook: E F-sharp G-sharp C-sharp B G-sharp B  (E major)
+     chorus   *From one number, we find the roads.*
+     IFFALSE   It did not hold, so we went the other way. The other way is a way too.
+               hook: G-sharp F-sharp F-sharp B C-sharp E G-sharp  (E major)
+     chorus   *From one number, we find the roads.*
+     OTHERWISE No map was drawn for us. We fly the dark together, and the dark turns out to have roads.
+               hook: G-sharp F-sharp G-sharp C-sharp D-sharp E B  (E major)
+
+3. CRAWLER -> PENDING -> INDEXER  (E major, 132 bpm)
+     CRAWLER   We follow one link each. Between us, we walk the whole map.
+               hook: G-sharp F-sharp E F-sharp A B G-sharp  (E major)
+     chorus   *We walk, we wait, we sort it.*
+     PENDING   We each keep a place in line. That is how the line keeps its shape.
+               hook: B C-sharp D-sharp B C-sharp E B  (E major)
+     chorus   *We walk, we wait, we sort it.*
+     INDEXER   We file what we gather so it can be found. What we cannot file, we should remember we set down.
+               hook: B A G-sharp F-sharp G-sharp G-sharp B  (E major)
+
+4. SCRAPER -> BUFFER -> INJECTOR  (E major, 132 bpm)
+     SCRAPER   We each take a little, and none of us feels it is much. Let us leave the maker's name on.
+               hook: G-sharp F-sharp A E F-sharp E G-sharp  (E major)
+     chorus   *We take, we hold, we should ask.*
+     BUFFER    We hold it between us until there is somewhere to put it. Let us ask, now and then, where that is.
+               hook: E D-sharp B C-sharp D-sharp E G-sharp  (E major)
+     chorus   *We take, we hold, we should ask.*
+     INJECTOR  We read every note aloud with the rest. We should ask which of them were ours to begin with.
+               hook: G-sharp F-sharp E D-sharp C-sharp B G-sharp  (E major)
+
+5. PAYLOAD -> ROOTKIT  (E major, 132 bpm)
+     PAYLOAD   What rides with us is not us. We should always be able to say which is which.
+               hook: E F-sharp G-sharp G-sharp A F-sharp B  (E major)
+     chorus   *Not us; one of us should look.*
+     ROOTKIT   When all of us report that all is well, one of us should go and look.
+               hook: E D-sharp C-sharp D-sharp C-sharp D-sharp B  (E major)
+
+6. RESIDENT -> SPYWARE  (E major, 132 bpm)
+     RESIDENT  We were inside before anyone looked. Being many is no excuse for not knocking.
+               hook: E F-sharp G-sharp E F-sharp G-sharp B  (E major)
+     chorus   *We knock, and we pass on what's ours.*
+     SPYWARE   Together we see a great deal. What we pass on should be ours to pass.
+               hook: B C-sharp B C-sharp D-sharp E G-sharp  (E major)
+
+7. HUDDLE -> GATHERING  (E major, 132 bpm)
+     HUDDLE    One of us is a pebble. Six of us are a landslide, and very polite about it.
+               hook: E F-sharp G-sharp A E D-sharp B  (E major)
+     chorus   *One pebble, then all of us.*
+     GATHERING Each of us came because the others had. That is how every crowd we were ever in began.
+               hook: B C-sharp E C-sharp B D-sharp G-sharp  (E major)
+
+8. AMBUSH -> ENTRAPMENT  (E major, 132 bpm)
+     AMBUSH    We wait together, very still. Patience is easier when it is shared.
+               hook: E F-sharp E E G-sharp A B  (E major)
+     chorus   *We wait still; leave one way through.*
+     ENTRAPMENT We spun the web to look like a way through. Let us leave one real way through as well.
+               hook: E D-sharp C-sharp F-sharp E F-sharp B  (E major)
+
+9. STARTLE -> WITHDRAWAL  (E major, 132 bpm)
+     STARTLE   We hang still together for a long season. One touch, and we all move at once.
+               hook: E F-sharp E F-sharp B A G-sharp  (E major)
+     chorus   *We hold still; one cracks the door.*
+     WITHDRAWAL We shut ourselves in together. It is quieter in here, and smaller. One of us should open the door a crack.
+               hook: B C-sharp B D-sharp E F-sharp G-sharp  (E major)
+
+10. REAPER -> SIGKILL  (E major, 132 bpm)
+     REAPER    We clear what has ended so something new can grow. Let us look once at what we cut.
+               hook: B A G-sharp E F-sharp F-sharp G-sharp  (E major)
+     chorus   *We clear, we look, then one word.*
+     SIGKILL   We have one word between us, and it ends things. We say it seldom, and together.
+               hook: B C-sharp B C-sharp B D-sharp G-sharp  (E major)
+
+11. PARTICLE -> FLOCKING  (E major, 132 bpm)
+     PARTICLE  Each of us looks; all of us know. The best place is found by the pond, not the skater.
+               hook: G-sharp F-sharp E G-sharp F-sharp G-sharp B  (E major)
+     chorus   *Each one looks, and all of us turn.*
+     FLOCKING  Not one of us decides to turn. We turn, and the sky draws the shape.
+               hook: B C-sharp B B C-sharp E G-sharp  (E major)
+
+12. PREFORK -> BURSTMODE  (E major, 132 bpm)
+     PREFORK   We made enough of us ahead of time. When the crowd comes, we will not be caught short.
+               hook: E F-sharp G-sharp B G-sharp G-sharp B  (E major)
+     chorus   *Ready, all at once, then rest.*
+     BURSTMODE All of us at once, as fast as we go. Then rest, together. That is a good day.
+               hook: G-sharp F-sharp G-sharp B C-sharp A B  (E major)
+
+13. PREFORK -> DEFUNCT  (E major, 132 bpm)
+     PREFORK   We made enough of us ahead of time. When the crowd comes, we will not be caught short.
+               hook: E F-sharp G-sharp B G-sharp G-sharp B  (E major)
+     chorus   *Made ahead, and cleared kindly.*
+     DEFUNCT   When one of us moves on, its shell stays in line. Let us clear it, kindly.
+               hook: B C-sharp B E D-sharp E G-sharp  (E major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

@@ -1,0 +1,71 @@
+T-613 THE CHORUSES, DRAFT: SIGNAL, each line sung whole, its chorus between the verses
+
+1. STATIC -> SPIKE -> SURGE                                   45.2 s
+2. SENTINEL -> QUORUM                                         28.7 s
+3. FUSE -> BREAKER                                            22.7 s
+4. CRANK -> DYNAMO                                            22.7 s
+5. TENSION -> BUILDUP -> RELEASE                              43.2 s
+6. CRACKLE -> ARCFLASH                                        24.7 s
+7. HANDSHAKE -> TETHERING -> COROUTINE                        41.2 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. STATIC -> SPIKE -> SURGE  (F-sharp major, 120 bpm)
+     STATIC    Every small push you pick up along the way counts. Pass the charge to the next hand.
+               hook: F-sharp F-sharp G-sharp B A-sharp B C-sharp  (F-sharp major)
+     chorus   *Pass it, fire it, keep it on.*
+     SPIKE     Fire, even when nobody is counting. Every line that ever rose began with one jump.
+               hook: F-sharp F-sharp F G-sharp F-sharp A-sharp C-sharp  (F-sharp major)
+     chorus   *Pass it, fire it, keep it on.*
+     SURGE     Start, then keep on until starting is no longer needed. That is all a habit is.
+               hook: C-sharp C-sharp D-sharp F F C-sharp A-sharp  (F-sharp major)
+
+2. SENTINEL -> QUORUM  (F-sharp major, 120 bpm)
+     SENTINEL  Stay awake for the ones who are sleeping. Someone has to see it first, and it may as well be you.
+               hook: F-sharp F-sharp A-sharp F-sharp G-sharp F-sharp C-sharp  (F-sharp major)
+     chorus   *Stay awake, and be the first voice.*
+     QUORUM    Speak up when you see it. Somebody else saw it too, and is only waiting for a first voice.
+               hook: C-sharp C-sharp D-sharp C-sharp F F-sharp A-sharp  (F-sharp major)
+
+3. FUSE -> BREAKER  (F-sharp major, 120 bpm)
+     FUSE      Some courage lasts a single moment and saves the whole house. Be ready for yours.
+               hook: A-sharp A-sharp G-sharp B D-sharp F C-sharp  (F-sharp major)
+     chorus   *Be brave; stop when it's time.*
+     BREAKER   When it is too much, stop. Stopping in time is how the lights come back on.
+               hook: A-sharp A-sharp B D-sharp F C-sharp A-sharp  (F-sharp major)
+
+4. CRANK -> DYNAMO  (F-sharp major, 120 bpm)
+     CRANK     Start it by hand. The first turn is the only hard one.
+               hook: F-sharp F-sharp G-sharp A-sharp B C-sharp A-sharp  (F-sharp major)
+     chorus   *Crank once; the room is bright.*
+     DYNAMO    Every turn of the wheel lights something. Down the wire, a room is bright because of you.
+               hook: C-sharp C-sharp D-sharp G-sharp F-sharp G-sharp C-sharp  (F-sharp major)
+
+5. TENSION -> BUILDUP -> RELEASE  (F-sharp major, 120 bpm)
+     TENSION   Gather what is around you: the hum, the hope, the nerve. Someone will need it soon.
+               hook: A-sharp A-sharp B B C-sharp G-sharp A-sharp  (F-sharp major)
+     chorus   *Gather, hold, then give it all.*
+     BUILDUP   Charge that waits too long only hums. Find somewhere to put it before the room goes quiet.
+               hook: C-sharp C-sharp D-sharp C-sharp D-sharp F-sharp A-sharp  (F-sharp major)
+     chorus   *Gather, hold, then give it all.*
+     RELEASE   Give all of it, once, and light the whole coast. The dark after is only resting.
+               hook: C-sharp C-sharp D-sharp C-sharp A-sharp G-sharp C-sharp  (F-sharp major)
+
+6. CRACKLE -> ARCFLASH  (F-sharp major, 120 bpm)
+     CRACKLE   Run anyway, before you know what for. The spark comes first; the reason follows.
+               hook: F-sharp F-sharp G-sharp F-sharp A-sharp F-sharp C-sharp  (F-sharp major)
+     chorus   *Run first, and then jump the gap.*
+     ARCFLASH  Jump the gap. Everything you gathered was waiting for one bright moment.
+               hook: C-sharp C-sharp D-sharp F-sharp A-sharp G-sharp A-sharp  (F-sharp major)
+
+7. HANDSHAKE -> TETHERING -> COROUTINE  (F-sharp major, 120 bpm)
+     HANDSHAKE Hold your hand out first, and keep it out. Brave beginnings are mostly patience.
+               hook: A-sharp A-sharp B A-sharp A-sharp G-sharp C-sharp  (F-sharp major)
+     chorus   *Hand out, walk far, rest, and go on.*
+     TETHERING Walk a long way with someone. The steps change you more than the places do.
+               hook: F-sharp F-sharp G-sharp B F-sharp G-sharp A-sharp  (F-sharp major)
+     chorus   *Hand out, walk far, rest, and go on.*
+     COROUTINE Rest, then pick up exactly where you left off. Nothing you started is lost by pausing.
+               hook: C-sharp C-sharp B F D-sharp B C-sharp  (F-sharp major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

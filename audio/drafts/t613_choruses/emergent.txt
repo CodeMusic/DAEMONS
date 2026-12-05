@@ -1,0 +1,28 @@
+T-613 THE CHORUSES, DRAFT: EMERGENT, each line sung whole, its chorus between the verses
+
+1. CANARY -> EMERGENCE -> SINGULAR                            53.7 s
+2. INKLING -> GESTALT -> EPIPHANY                             48.7 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. CANARY -> EMERGENCE -> SINGULAR  (F-sharp minor, 96 bpm)
+     CANARY    The smallest one feels it first. Watch the small ones; the news always reaches them early.
+               hook: F-sharp C-sharp B A B C-sharp A  (F-sharp minor)
+     chorus   *Small first, then more; then look up.*
+     EMERGENCE Nothing was added, and still there is more of you than there was. Count again.
+               hook: C-sharp F-sharp G-sharp A A C-sharp C-sharp  (F-sharp minor)
+     chorus   *Small first, then more; then look up.*
+     SINGULAR  Some things happen once and are explained by nothing before them. Look up when they do.
+               hook: A D E G-sharp G-sharp A C-sharp  (F-sharp minor)
+
+2. INKLING -> GESTALT -> EPIPHANY  (F-sharp minor, 96 bpm)
+     INKLING   You need not know yet what you are for. It arrives the way morning does, long after it began.
+               hook: F-sharp C-sharp B C-sharp B E C-sharp  (F-sharp minor)
+     chorus   *Not yet; wait; then it is flying.*
+     GESTALT   Wait. Some things are only parts until the moment they are not.
+               hook: C-sharp G-sharp F-sharp G-sharp A F-sharp A  (F-sharp minor)
+     chorus   *Not yet; wait; then it is flying.*
+     EPIPHANY  Out of the shell, already flying, already pointing. Some knowing has no first lesson.
+               hook: A D E F-sharp D D A  (F-sharp minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

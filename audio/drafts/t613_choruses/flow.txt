@@ -1,0 +1,240 @@
+T-613 THE CHORUSES, DRAFT: FLOW, each line sung whole, its chorus between the verses
+
+1. FAULT -> HANDLER                                           29.6 s
+2. LOOP -> SPINLOCK -> MUTEX                                  43.5 s
+3. DRIFTNET -> DRAGNET                                        25.2 s
+4. LATENCY -> SHELL                                           31.9 s
+5. HEATSINK -> ARCHIVER                                       31.9 s
+6. CAPSULE -> COLDVAULT                                       34.1 s
+7. ACQUIRE -> LOCKUP                                          27.4 s
+8. SPAWN -> UPSTREAM                                          31.9 s
+9. BEACON -> CRON                                             27.4 s
+10. STUB -> ESCALATE                                          27.4 s
+11. LEARNRATE -> MOMENTUM -> STEEPEST                         47.9 s
+12. PILOT -> SOUNDING                                         36.3 s
+13. LOOP -> SPINLOCK -> SEMAPHORE                             47.9 s
+14. APATHY -> TORPOR                                          29.6 s
+15. LATENCY -> KERNEL                                         29.6 s
+16. ATTACHMENT -> CLINGING                                    34.1 s
+17. BOTTLENECK -> BACKPRESS -> TURBULENCE                     45.7 s
+18. RUNOFF -> ALLUVIUM -> DELTA                               47.9 s
+19. TEMPO -> CADENCE -> CYCLICAL                              39.0 s
+20. TANGENT -> JACOBIAN                                       29.6 s
+21. UNDERTOW -> RIPTIDE                                       31.9 s
+22. SEEPAGE -> AQUIFER                                        27.4 s
+23. BACKFLOW -> BLACKWATER                                    27.4 s
+24. SADDLE -> OPTIMUM                                         25.2 s
+25. BIFURCATE -> DEEPWELL                                     27.4 s
+26. BIFURCATE -> SHALLOWS                                     29.6 s
+27. MULTIMAL -> ILLUMINED                                     29.6 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. FAULT -> HANDLER  (A-flat major, 108 bpm)
+     FAULT     When what you need has not come, be still. The river waits for the rain without counting the days.
+               hook: C B-flat C F E-flat C E-flat  (A-flat major)
+     chorus   *Be still; go round the stone.*
+     HANDLER   Meet the same stone the same way each time, and the water goes round it calmly.
+               hook: E-flat F G E-flat G A-flat E-flat  (A-flat major)
+
+2. LOOP -> SPINLOCK -> MUTEX  (A-flat major, 108 bpm)
+     LOOP      Each time round, notice one new thing. That is how a circle becomes a spiral.
+               hook: A-flat B-flat A-flat B-flat D-flat E-flat C  (A-flat major)
+     chorus   *Round again, rest, let go.*
+     SPINLOCK  Asking again does not bring the tide any sooner. Rest, and it still comes.
+               hook: E-flat F B-flat A-flat G G C  (A-flat major)
+     chorus   *Round again, rest, let go.*
+     MUTEX     One boat through the narrows at a time. Let go of the oars when you are through.
+               hook: E-flat D-flat E-flat F G G E-flat  (A-flat major)
+
+3. DRIFTNET -> DRAGNET  (A-flat major, 108 bpm)
+     DRIFTNET  Choose your place in the current with care. After that, the river does the work.
+               hook: A-flat B-flat C B-flat D-flat C E-flat  (A-flat major)
+     chorus   *Pick a place, then cast it smaller.*
+     DRAGNET   Take the whole river and you must sort the whole river. Cast smaller.
+               hook: C B-flat C E-flat F D-flat C  (A-flat major)
+
+4. LATENCY -> SHELL  (A-flat major, 108 bpm)
+     LATENCY   The right water, arriving after the field has dried, is still the right water. Start it sooner.
+               hook: A-flat B-flat A-flat A-flat E-flat D-flat E-flat  (A-flat major)
+     chorus   *Start it sooner; carry less.*
+     SHELL     What clings to you becomes the bank others must cross to reach you. Choose what you carry.
+               hook: E-flat F E-flat G A-flat A-flat C  (A-flat major)
+
+5. HEATSINK -> ARCHIVER  (A-flat major, 108 bpm)
+     HEATSINK  Cool water takes the heat and asks nothing back. Let it warm a little; it has earned that.
+               hook: A-flat B-flat D-flat C B-flat C E-flat  (A-flat major)
+     chorus   *Cool water, still, and who drinks it?*
+     ARCHIVER  Some water is kept still so it can be kept at all. Ask now and then who is still drinking it.
+               hook: A-flat G E-flat F G G C  (A-flat major)
+
+6. CAPSULE -> COLDVAULT  (A-flat major, 108 bpm)
+     CAPSULE   A sealed jar keeps its water. One day someone must open it, or it is only a jar.
+               hook: A-flat B-flat A-flat C G F E-flat  (A-flat major)
+     chorus   *Sealed jar, still lake, still keeping.*
+     COLDVAULT Deep under the ice lies a lake nobody has drunk from. Still water keeps its own counsel.
+               hook: E-flat F E-flat G A-flat G E-flat  (A-flat major)
+
+7. ACQUIRE -> LOCKUP  (A-flat major, 108 bpm)
+     ACQUIRE   Hold what you need, and let it go when you are done. Water never grips.
+               hook: A-flat B-flat B-flat D-flat B-flat C E-flat  (A-flat major)
+     chorus   *Hold it, then open slowly.*
+     LOCKUP    A hand closed too hard on water holds none. Open slowly, and it comes back.
+               hook: E-flat F G B-flat D-flat C E-flat  (A-flat major)
+
+8. SPAWN -> UPSTREAM  (A-flat major, 108 bpm)
+     SPAWN     Begin against the current if you must. Every river is climbed by somebody small.
+               hook: A-flat B-flat D-flat C A-flat C E-flat  (A-flat major)
+     chorus   *Climb back up to the spring.*
+     UPSTREAM  Go back to where the water began. The ones who come after will start from there.
+               hook: E-flat F E-flat A-flat G A-flat E-flat  (A-flat major)
+
+9. BEACON -> CRON  (A-flat major, 108 bpm)
+     BEACON    A steady light on the shore asks nothing of the sea. It only stays.
+               hook: C B-flat B-flat D-flat F E-flat C  (A-flat major)
+     chorus   *The light stays; the tide keeps time.*
+     CRON      The tides keep time for everyone, and nobody thanks them. Notice the tide today.
+               hook: E-flat F E-flat B-flat A-flat A-flat C  (A-flat major)
+
+10. STUB -> ESCALATE  (A-flat major, 108 bpm)
+     STUB      A place kept in the stream for one who never came is still a place. Someone may yet.
+               hook: C B-flat C B-flat A-flat C E-flat  (A-flat major)
+     chorus   *Keep a place; close the door.*
+     ESCALATE  Water left alone finds every crack. Close the doors you open.
+               hook: E-flat F E-flat F F A-flat C  (A-flat major)
+
+11. LEARNRATE -> MOMENTUM -> STEEPEST  (A-flat major, 108 bpm)
+     LEARNRATE Too much rain floods the field, too little starves it. Learn the measure slowly.
+               hook: A-flat B-flat A-flat B-flat A-flat C E-flat  (A-flat major)
+     chorus   *Downhill is quick; climb a little.*
+     MOMENTUM  Water moving downhill rolls over the small dips. Keep moving, and small things stay small.
+               hook: E-flat F G C B-flat A-flat C  (A-flat major)
+     chorus   *Downhill is quick; climb a little.*
+     STEEPEST  The quickest way down finds the nearest low place, not the lowest. Sometimes climb a little first.
+               hook: E-flat D-flat B-flat C F E-flat C  (A-flat major)
+
+12. PILOT -> SOUNDING  (A-flat major, 108 bpm)
+     PILOT     Carry a small light into dark water. It does not show the bottom. It shows you are not alone.
+               hook: A-flat B-flat A-flat D-flat C F E-flat  (A-flat major)
+     chorus   *Small light, long line, listen.*
+     SOUNDING  Drop a line, wait, and listen. The deep answers slowly, and only as it was a moment ago.
+               hook: C B-flat A-flat C B-flat G E-flat  (A-flat major)
+
+13. LOOP -> SPINLOCK -> SEMAPHORE  (A-flat major, 108 bpm)
+     LOOP      Each time round, notice one new thing. That is how a circle becomes a spiral.
+               hook: A-flat B-flat A-flat B-flat D-flat E-flat C  (A-flat major)
+     chorus   *Round, rest, wait at the lock.*
+     SPINLOCK  Asking again does not bring the tide any sooner. Rest, and it still comes.
+               hook: E-flat F B-flat A-flat G G C  (A-flat major)
+     chorus   *Round, rest, wait at the lock.*
+     SEMAPHORE The lock lets so many through and no more. Being turned back is not the same as being wrong.
+               hook: E-flat D-flat C E-flat F C E-flat  (A-flat major)
+
+14. APATHY -> TORPOR  (A-flat major, 108 bpm)
+     APATHY    Still water at the bottom hears the whole river. One day it rises with the rest.
+               hook: E-flat D-flat E-flat F F E-flat C  (A-flat major)
+     chorus   *Rise up, and look at the banks.*
+     TORPOR    Carried far enough, anywhere feels like where you meant to go. Lift your head and look at the banks.
+               hook: A-flat G A-flat G F F C  (A-flat major)
+
+15. LATENCY -> KERNEL  (A-flat major, 108 bpm)
+     LATENCY   The right water, arriving after the field has dried, is still the right water. Start it sooner.
+               hook: A-flat B-flat A-flat A-flat E-flat D-flat E-flat  (A-flat major)
+     chorus   *Start it sooner, deep and quiet.*
+     KERNEL    The deepest current is the quietest. Everything on the surface moves by its leave.
+               hook: C B-flat A-flat G A-flat C E-flat  (A-flat major)
+
+16. ATTACHMENT -> CLINGING  (A-flat major, 108 bpm)
+     ATTACHMENT Hold on to the big one and you go where it goes. Let go once, and learn where you would go.
+               hook: A-flat B-flat A-flat C A-flat C E-flat  (A-flat major)
+     chorus   *Let go once; the river holds you up.*
+     CLINGING  Hold the rock and the river holds you still. Let go a little; the river holds you up.
+               hook: A-flat G A-flat A-flat G B-flat E-flat  (A-flat major)
+
+17. BOTTLENECK -> BACKPRESS -> TURBULENCE  (A-flat major, 108 bpm)
+     BOTTLENECK The river runs as fast as its narrowest place. Widen that, and leave the rest alone.
+               hook: C B-flat A-flat A-flat C F E-flat  (A-flat major)
+     chorus   *Widen it, then mind every stone.*
+     BACKPRESS When too much comes, slow it. A river that pushes back keeps its banks.
+               hook: A-flat G F A-flat B-flat C E-flat  (A-flat major)
+     chorus   *Widen it, then mind every stone.*
+     TURBULENCE A pebble upstream is a wave downstream. Mind the small stones.
+               hook: A-flat G G A-flat C D-flat E-flat  (A-flat major)
+
+18. RUNOFF -> ALLUVIUM -> DELTA  (A-flat major, 108 bpm)
+     RUNOFF    Rain takes a little of the hill each time it leaves. Plant something; roots keep the hill.
+               hook: A-flat B-flat C F E-flat D-flat C  (A-flat major)
+     chorus   *Hill, then the layers, then the sea.*
+     ALLUVIUM  Every flood leaves its layer. Read them from the bottom up, and the river tells its life.
+               hook: C B-flat A-flat G B-flat A-flat C  (A-flat major)
+     chorus   *Hill, then the layers, then the sea.*
+     DELTA     Near the sea the river splits into a hundred small corrections. That is how it finds the shore.
+               hook: C B-flat A-flat A-flat C C E-flat  (A-flat major)
+
+19. TEMPO -> CADENCE -> CYCLICAL  (A-flat major, 108 bpm)
+     TEMPO     One small stroke with each pulse of the tide. Nobody hurries water, and it arrives.
+               hook: A-flat B-flat D-flat E-flat F B-flat C  (A-flat major)
+     chorus   *Stroke, slow down, let it go.*
+     CADENCE   Slow down as you near what you want. Hurry is for open water.
+               hook: E-flat F G A-flat B-flat A-flat E-flat  (A-flat major)
+     chorus   *Stroke, slow down, let it go.*
+     CYCLICAL  The tide that goes out comes back changed. Let it go out.
+               hook: E-flat D-flat C C A-flat G E-flat  (A-flat major)
+
+20. TANGENT -> JACOBIAN  (A-flat major, 108 bpm)
+     TANGENT   Water does not know where the sea is. It knows which way is down from here, and that is enough.
+               hook: A-flat B-flat A-flat B-flat C A-flat E-flat  (A-flat major)
+     chorus   *Down from here, and then you choose.*
+     JACOBIAN  The river offers every direction at once. Which way to swim is still yours to choose.
+               hook: E-flat F E-flat G F F C  (A-flat major)
+
+21. UNDERTOW -> RIPTIDE  (A-flat major, 108 bpm)
+     UNDERTOW  Beneath the surface the water has its own way. Look up now and then to see where it took you.
+               hook: E-flat D-flat A-flat B-flat A-flat B-flat E-flat  (A-flat major)
+     chorus   *Look up, then swim along the shore.*
+     RIPTIDE   When the current pulls you straight out, do not fight it head on. Swim along the shore.
+               hook: E-flat F G A-flat E-flat F C  (A-flat major)
+
+22. SEEPAGE -> AQUIFER  (A-flat major, 108 bpm)
+     SEEPAGE   Water under the ground knows the ground before the ground knows itself. Listen low.
+               hook: C B-flat A-flat B-flat A-flat C E-flat  (A-flat major)
+     chorus   *Listen low; thank the unseen.*
+     AQUIFER   The deepest water feeds towns that never see it. Be grateful for what you cannot see.
+               hook: E-flat D-flat C D-flat A-flat B-flat C  (A-flat major)
+
+23. BACKFLOW -> BLACKWATER  (A-flat major, 108 bpm)
+     BACKFLOW  Swim against the current and you hold on to a great deal. Turn round once; it is lighter.
+               hook: C B-flat A-flat C B-flat D-flat E-flat  (A-flat major)
+     chorus   *Turn round; then shed it in the dark.*
+     BLACKWATER Dark water hides the growing. Shed the old shell where nobody watches.
+               hook: A-flat G A-flat F A-flat B-flat E-flat  (A-flat major)
+
+24. SADDLE -> OPTIMUM  (A-flat major, 108 bpm)
+     SADDLE    Still water on level ground is only waiting for a slope. Be patient with the level places.
+               hook: A-flat B-flat A-flat C D-flat C E-flat  (A-flat major)
+     chorus   *Be patient. The calm comes last.*
+     OPTIMUM   The calmest water is the lowest. It took the longest to find.
+               hook: E-flat F G A-flat C B-flat C  (A-flat major)
+
+25. BIFURCATE -> DEEPWELL  (A-flat major, 108 bpm)
+     BIFURCATE What you are given shapes which way you open. Be careful what you hand the shut ones.
+               hook: E-flat D-flat A-flat B-flat C D-flat C  (A-flat major)
+     chorus   *Mind well what you hand the deepest.*
+     DEEPWELL  The deepest hollow is the narrowest. One nudge and the water is gone from it.
+               hook: E-flat F F A-flat B-flat A-flat E-flat  (A-flat major)
+
+26. BIFURCATE -> SHALLOWS  (A-flat major, 108 bpm)
+     BIFURCATE What you are given shapes which way you open. Be careful what you hand the shut ones.
+               hook: E-flat D-flat A-flat B-flat C D-flat C  (A-flat major)
+     chorus   *Open wide; that is keeping too.*
+     SHALLOWS  A wide, gentle hollow holds its water through any wind. Depth is not the only kind of keeping.
+               hook: E-flat F G A-flat B-flat C E-flat  (A-flat major)
+
+27. MULTIMAL -> ILLUMINED  (A-flat major, 108 bpm)
+     MULTIMAL  The river could not carry every stone with it. It is still a river.
+               hook: A-flat B-flat A-flat C E-flat F E-flat  (A-flat major)
+     chorus   *Not every stone, and yet light.*
+     ILLUMINED The light was there the whole time, under the dark water. Dawn only showed it.
+               hook: E-flat F E-flat F A-flat G C  (A-flat major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

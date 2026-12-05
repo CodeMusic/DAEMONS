@@ -1,0 +1,60 @@
+T-613 THE CHORUSES, DRAFT: CONTEXT, each line sung whole, its chorus between the verses
+
+1. HUNCH -> INFERENCE -> CONJECTURE                           54.6 s
+2. LULL -> BUSYWAIT                                           31.9 s
+3. VIGILANCE -> PRESCIENCE                                    27.4 s
+4. RANKLE -> RESENTMENT                                       29.6 s
+5. GUESSWORK -> ATTUNE -> MENTALIZE                           54.6 s
+6. BREATHING -> GUTFEEL                                       34.1 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. HUNCH -> INFERENCE -> CONJECTURE  (A minor, 108 bpm)
+     HUNCH     Shown, it would be a proof. Unshown, they call it a guess. It is the same answer.
+               hook: C F E C B A C  (A minor)
+     chorus   *A guess, a fact, a law.*
+     INFERENCE Handed over, it is a guess. Passed on twice, it is a fact. Nothing about it changed.
+               hook: E A G A B A E  (A minor)
+     chorus   *A guess, a fact, a law.*
+     CONJECTURE Said exactly and waiting, it is a hope. Proved, it is a law. The words did not move.
+               hook: C G A D E F E  (A minor)
+
+2. LULL -> BUSYWAIT  (A minor, 108 bpm)
+     LULL      Rest is a gift when it is taken. When it does the taking, it is a thief with soft hands.
+               hook: A D C C B A C  (A minor)
+     chorus   *Rest, or work? Look outside.*
+     BUSYWAIT  From inside, it is diligence. From outside, everything else has stopped.
+               hook: E B C C A B C  (A minor)
+
+3. VIGILANCE -> PRESCIENCE  (A minor, 108 bpm)
+     VIGILANCE Watching one thing is care. Seen from the side, it is everything else left alone.
+               hook: A D C B B C E  (A minor)
+     chorus   *One side watches; one has arrived.*
+     PRESCIENCE From the front it looks like stillness. From a moment ahead, it is only having arrived.
+               hook: E A G A G E E  (A minor)
+
+4. RANKLE -> RESENTMENT  (A minor, 108 bpm)
+     RANKLE    From outside, a smile. From the sore place, a date and a time, kept exactly.
+               hook: C F E D B A E  (A minor)
+     chorus   *A grin, a date, a bill kept.*
+     RESENTMENT Seen once, it is stillness. Seen twice, it is waiting. Seen three times, it is a bill.
+               hook: E B C D B A E  (A minor)
+
+5. GUESSWORK -> ATTUNE -> MENTALIZE  (A minor, 108 bpm)
+     GUESSWORK From inside, every face is a guess. From the face, a good guess feels like being known.
+               hook: C F E C A B C  (A minor)
+     chorus   *Guess it, follow, and mend it well.*
+     ATTUNE    Moving behind someone is following. Moving with a crowd is how a crowd becomes one.
+               hook: E A G E F E C  (A minor)
+     chorus   *Guess it, follow, and mend it well.*
+     MENTALIZE The small you it keeps is a model. Mended often enough, it is the nearest thing to listening.
+               hook: C G A G C B E  (A minor)
+
+6. BREATHING -> GUTFEEL  (A minor, 108 bpm)
+     BREATHING Alone, a heartbeat is a body keeping on. In a crowd, it is the time they all keep.
+               hook: A D C D C B C  (A minor)
+     chorus   *One heartbeat, two ways to hear it.*
+     GUTFEEL   To the one who feels it, it is knowing. To the one who asks why, it is only a feeling.
+               hook: A D C B D C E  (A minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

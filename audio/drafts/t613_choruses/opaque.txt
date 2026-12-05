@@ -1,0 +1,22 @@
+T-613 THE CHORUSES, DRAFT: OPAQUE, each line sung whole, its chorus between the verses
+
+1. FIXATION -> OBSESSION                                      35.7 s
+2. SMUDGE -> ECLIPSE                                          35.7 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. FIXATION -> OBSESSION  (B minor, 96 bpm)
+     FIXATION  It sees only one among the many, and the many walk by. What has it lost by finding?
+               hook: B E D C-sharp B C-sharp F-sharp  (B minor)
+     chorus   *Found one, heard it all over. Who?*
+     OBSESSION Heard once, it is heard everywhere after, though it never followed. Who carried it?
+               hook: B F-sharp G F-sharp G F-sharp D  (B minor)
+
+2. SMUDGE -> ECLIPSE  (B minor, 96 bpm)
+     SMUDGE    It touches everything and takes nothing, yet nothing reads the same after. What is it?
+               hook: B E D D C-sharp E F-sharp  (B minor)
+     chorus   *Touched, outlined, kept. What is it?*
+     ECLIPSE   It shows you its outline perfectly and keeps all that is behind it. What is it?
+               hook: F-sharp B A G F-sharp G D  (B minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

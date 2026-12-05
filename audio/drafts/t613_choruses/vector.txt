@@ -1,0 +1,25 @@
+T-613 THE CHORUSES, DRAFT: VECTOR, each line sung whole, its chorus between the verses
+
+1. DOLPHIN -> PENPHIN                                         22.7 s
+2. CLUSTER -> LOCUS -> MANIFOLD                               43.2 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. DOLPHIN -> PENPHIN  (D-flat major, 120 bpm)
+     DOLPHIN   Pick your heading before the wave, not on it.
+               hook: A-flat D-flat C E-flat E-flat F A-flat  (D-flat major)
+     chorus   *Heading picked; both halves agree.*
+     PENPHIN   From outside, the waiting looks like doubt. From inside, it is two halves agreeing on a way.
+               hook: E B C D D C E  (A minor)
+
+2. CLUSTER -> LOCUS -> MANIFOLD  (D-flat major, 120 bpm)
+     CLUSTER   Near is not the same as alike. Before you group what is close, ask which way each is facing.
+               hook: D-flat F-sharp F F A-flat F-sharp F  (D-flat major)
+     chorus   *Facing, heading, then one shape.*
+     LOCUS     A rule that has held every morning is a good heading. Keep checking the sky anyway.
+               hook: A-flat E-flat F C D-flat D-flat F  (D-flat major)
+     chorus   *Facing, heading, then one shape.*
+     MANIFOLD  Scattered things are often one shape seen from too close. Step back and look for it.
+               hook: F C D-flat A-flat B-flat B-flat A-flat  (D-flat major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.
