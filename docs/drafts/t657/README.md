@@ -569,11 +569,11 @@ The last island: every island's people now speak in pictures.*
    ruins with other sleepers.
 6. **UPTIME's hum** is pictures with its tag (`UPTIME: MUSIC! MUSIC!`), as the GARDEN's animals speak.
 
-### Asked (T-657, 2026-12-04)
+### Asked (T-657, 2026-12-04) -- answered: words, as a place built from the mainland
 
 **USER TOWER's people** (the receptionist, the OWNER on the roof, two challengers in the lobby; 18 lines). The island's own
-sign calls it "a tower somebody built later", where USERS gather from all over. They stay in words until the user answers;
-`emoji_proposed` holds the pictures. *Recommended: words, as a place built from the mainland.* DARIO and RODETTE, the
+sign calls it "a tower somebody built later", where USERS gather from all over. They stay in words *(the user, 2026-12-04: "Words")*;
+`emoji_proposed` keeps the pictures that were offered. *Recommended: words, as a place built from the mainland.* DARIO and RODETTE, the
 trainers outside its door, are islanders and speak in pictures.
 
 Built: SEVEN ISLAND **110 lines in pictures** across 10 files (the town 6, the house 8, the mart 3, the Center 3, LONG DROP 27,
@@ -592,3 +592,9 @@ bravo `HAND HAND`; an argument with oneself `ME MOUTH FIGHT ME`; ten ferries ten
 2. **CHOLERIC's worst argument** (the black belt in LONG DROP, a Fame Checker fact): `ME MOUTH FIGHT ME / WIN … FROWN FROWN`.
 3. **DARIO's future**: `YOU TIME_FUTURE / PEOPLE PEOPLE PEOPLE | YOU _ PEOPLE / LINK STAR …`, linked to each other by a
    strange power.
+
+## T-657 done, 2026-12-04
+
+Every island's people speak in pictures: ONE to SEVEN ISLAND and the GARDEN OF ECHOES, 584 lines in all, every line
+DRAFT. Kept in words by the user's answers: the mainland's visitors (HOLT, the ROCKETs and CORPUS, GIOVANNI and SCORN, TY,
+AL, GIDEON, the bikers, PHLEGMATIC, the doctrine's scientist), USER TOWER's people, and the mechanics and narration.

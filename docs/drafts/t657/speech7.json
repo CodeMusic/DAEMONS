@@ -817,8 +817,7 @@
    "speaker": "receptionist (USER TOWER)",
    "words": "Hello!\\pWelcome to USER TOWER where USERS\\ngather from all over!$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "HAND EXCLAIM | HOME ARROW_UP ARROW_UP / PEOPLE PEOPLE PEOPLE _ ARROW_RIGHT"
   },
   {
@@ -827,8 +826,7 @@
    "speaker": "receptionist",
    "words": "USERS from all over the world\\ngather here to battle.\\pLet me see…\\pRight now, there are USERS only up\\nto Floor {STR_VAR_1}.$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "PEOPLE PEOPLE PEOPLE _ FIGHT | … | PEOPLE ARROW_UP _ {STR_VAR_1}"
   },
   {
@@ -837,8 +835,7 @@
    "speaker": "receptionist",
    "words": "USERS are awaiting your challenge\\nup to the eighth floor.$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "ARROW_UP ARROW_UP ARROW_UP ARROW_UP / ARROW_UP ARROW_UP ARROW_UP ARROW_UP _ PEOPLE WAIT"
   },
   {
@@ -847,8 +844,7 @@
    "speaker": "receptionist (YES/NO follows)",
    "words": "Would you like to challenge the\\nwaiting USERS?$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "YOU _ FIGHT PEOPLE QUESTION"
   },
   {
@@ -857,8 +853,7 @@
    "speaker": "receptionist",
    "words": "Okay, I'll get the clock started,\\nso give it everything you have.\\pOn your marks…\\pGet set…\\pGo!$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "ME _ TIME_NOW WAIT / YOU STRONG STRONG | … | … … | WALK EXCLAIM"
   },
   {
@@ -867,8 +862,7 @@
    "speaker": "receptionist",
    "words": "Please do visit us again!$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "YOU _ AGAIN SMILE"
   },
   {
@@ -877,8 +871,7 @@
    "speaker": "receptionist",
    "words": "That was too bad.\\pI think you put in a tremendous\\neffort in your battling.\\pPlease come back and try again!$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "FROWN … | YOU _ STRONG STRONG / GOOD | YOU _ AGAIN EXCLAIM"
   },
   {
@@ -887,8 +880,7 @@
    "speaker": "receptionist",
    "words": "I hope you give it your best.$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "YOU STRONG _ STAR"
   },
   {
@@ -897,8 +889,7 @@
    "speaker": "receptionist",
    "words": "When the USERS switch places, the\\nmovement can be hectic.\\pTo avoid the stampede, we moved\\nthe reception counter here.\\pI'm sorry for the inconvenience.$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "PEOPLE WALK _ PEOPLE WALK / BREAK BREAK | ME _ ARROW_DOWN HOME | FROWN HAND"
   },
   {
@@ -907,8 +898,7 @@
    "speaker": "receptionist",
    "words": "This is a two-on-two battle.\\pYou may not battle unless you have\\nat least two DAEMONS.$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "DAEMON DAEMON _ YES / DAEMON _ NO"
   },
   {
@@ -917,8 +907,7 @@
    "speaker": "receptionist",
    "words": "Thank you for competing!$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "HEART HAND EXCLAIM"
   },
   {
@@ -927,8 +916,7 @@
    "speaker": "challenger (the lobby)",
    "words": "I'm here to see how good I am.\\pI wonder what kinds of USERS are\\nwaiting for me?\\pIt's nerve-racking!$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "ME _ ME STRONG QUESTION | PEOPLE ARROW_UP _ QUESTION | HEART HEART HEART EXCLAIM"
   },
   {
@@ -937,8 +925,7 @@
    "speaker": "challenger (the lobby)",
    "words": "Gasp, gasp…\\nGasp…\\pNever mind battling! These stairs…\\nThey're tougher than any battle…$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "MOUTH … MOUTH … / MOUTH … | FIGHT NO … / ARROW_UP ARROW_UP ARROW_UP _ STRONG BIG …"
   },
   {
@@ -947,8 +934,7 @@
    "speaker": "the OWNER (the roof)",
    "words": "Hello…\\pI am the owner of this TOWER…\\pHow the sky soars above this\\nrooftop…\\pThe caress of the winds up here…\\pIt's all so perfect…\\pThe way you battled…\\nIt, too, was perfection…$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "HAND … | ME _ HOME ARROW_UP ARROW_UP … | SUN _ ARROW_UP ARROW_UP … | WIND … | STAR … | YOU FIGHT … / STAR …"
   },
   {
@@ -957,8 +943,7 @@
    "speaker": "the OWNER",
    "words": "This is for you…$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "GIFT _ YOU …"
   },
   {
@@ -967,8 +952,7 @@
    "speaker": "the OWNER",
    "words": "Oh!\\nStupendous!\\pIt's marvelous how you've come up\\nhere so quickly.\\pThe fact is, you've done it in\\nrecord time…\\pI'll have your record posted at\\nthe reception counter.$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "EXCLAIM / STAR STAR EXCLAIM | YOU _ ARROW_UP WALK WALK / SLEEP NO | YOU _ STAR STAR | ME HAND BOOK _ HOME ARROW_DOWN"
   },
   {
@@ -977,8 +961,7 @@
    "speaker": "the OWNER",
    "words": "You seem to have taken your sweet\\ntime getting here…$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "YOU _ SLEEP SLEEP …"
   },
   {
@@ -987,8 +970,7 @@
    "speaker": "the OWNER",
    "words": "What I would like to see is a\\nbetter time out of you…\\pI'm counting on you.\\pUntil then, farewell…$",
    "emoji": null,
-   "visitor": "asked (T-657, 2026-12-04): USER TOWER is 'a tower somebody built later' (SEVEN ISLAND's sign), where USERS gather from all over; words recommended, as a place built from the mainland. Its people's lines stay words until the user answers; emoji_proposed holds the pictures",
-   "asked": "T-657, 2026-12-04",
+   "visitor": "kept in words, as a place built from the mainland: the user's answer of 2026-12-04 (T-657, multiple choice: Words)",
    "emoji_proposed": "YOU _ AGAIN / WALK WALK WALK | ME _ WAIT YOU | HAND …"
   },
   {
@@ -1041,7 +1023,7 @@
  },
  "decided": {
   "by": "the game lane, 2026-12-04, by the user's precedents of 2026-11-30 to 2026-12-04 (every line DRAFT)",
-  "tower": "ASKED (T-657): USER TOWER's people (receptionist, the OWNER, two challengers; 18 lines) stay words until the user answers; emoji_proposed holds the pictures",
+  "tower": "ANSWERED (the user, 2026-12-04): words, as a place built from the mainland -- USER TOWER's receptionist, the OWNER and two challengers (18 lines); emoji_proposed keeps the pictures that were offered",
   "mechanics": "the host's save prompt, the TIME ATTACK rules (no EXP. Points or money) and the time the game fills in stay words; the dance's receipt is narration",
   "glyphs": "none added: the 76 suffice",
   "rest": "every other SEVEN ISLAND person's line in pictures, the trainers' rematches, the tutor and UPTIME's hum included; names, moves and what the game fills in stay as printed"
