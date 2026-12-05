@@ -1908,3 +1908,641 @@
 **385 OVERLOADED** (CONTENT; THE MARGINS)
 
 > One name can answer in many ways. Ask which one you are talking to.
+
+
+## THE CHORUSES (T-613) -- DRAFT
+
+*Every word here is DRAFT, drafted by the audio lane on 2026-12-04 for the user to keep or redraft (GROWTH heard and approved to go on, the rest drafted after).* A line of two or more forms has a **hidden chorus**: sung between its verses once the final form knows its whole song, shown in italics between the quotes. Its tune is the line's old cry, so its words are **one syllable a note of that cry** (six to nine) and fit **one 208px line**. A chorus ties the line's quotes together: it carries a word or an image from each verse, in the line's first type's style. Each is a `**CHORUS FINAL**` line, the line's forms after it, then one `>` quote, so `tools/genverses.py` reads it; all 146 lines that need one have one.
+
+### GROWTH -- F major -- THE GARDENER'S (12 lines)
+
+**CHORUS ROVERBYTE** (ROVERCUB -> ROVERSEER -> ROVERBYTE; 8 notes)
+
+> Carried, then the window, the door.
+
+**CHORUS BADSEED** (SPRAWL -> SKEW -> BADSEED; 7 notes)
+
+> It grows the way it was fed.
+
+**CHORUS TARPIT** (SNARE -> HONEYPOT -> TARPIT; 6 notes)
+
+> What opens can hold fast.
+
+**CHORUS ENSEMBLE** (BOOTSTRAP -> ENSEMBLE; 8 notes)
+
+> Many gardens walked, then one hedge.
+
+**CHORUS CURRICULUM** (PRIMER -> SYLLABUS -> CURRICULUM; 7 notes)
+
+> A little more, in order.
+
+**CHORUS GOLDSET** (SPRAWL -> SKEW -> GOLDSET; 7 notes)
+
+> Measure the measuring stick.
+
+**CHORUS ABANDON** (WHIM -> CAPRICE -> ABANDON; 6 notes)
+
+> Land, listen, close the gate.
+
+**CHORUS QUOTA** (STARVED -> QUOTA; 7 notes)
+
+> Turn the pot. Turn it in time.
+
+**CHORUS CANOPY** (STUMP -> BOOSTING -> CANOPY; 6 notes)
+
+> One tree, then all the wood.
+
+**CHORUS POLICY** (WARMUP -> SHAPING -> POLICY; 7 notes)
+
+> Practise it, then ask it why.
+
+**CHORUS CHECKMATE** (SPARRING -> CHECKMATE; 8 notes)
+
+> Lose it early, prune it early.
+
+**CHORUS ZEROSHOT** (FEWSHOT -> ZEROSHOT; 7 notes)
+
+> One cup, then none, still it grows.
+
+### CONTENT -- C major -- THE PLAIN SAYING (30 lines)
+
+**CHORUS CANON** (LABEL -> RUBRIC -> CANON; 6 notes)
+
+> A name, a mark, a path.
+
+**CHORUS BROADCAST** (PACKET -> RELAY -> BROADCAST; 7 notes)
+
+> Carry, pass, say it kindly.
+
+**CHORUS OVERFLOW** (NIBBLE -> OVERFLOW; 7 notes)
+
+> Small fours fill a bigger box.
+
+**CHORUS FLOOD** (PING -> FLOOD; 6 notes)
+
+> Still there? Then we take turns.
+
+**CHORUS OUTLIER** (RESIDUAL -> ANOMALY -> OUTLIER; 8 notes)
+
+> A little left, a surprise, far.
+
+**CHORUS HIBERNATE** (STANDBY -> SUSPEND -> HIBERNATE; 7 notes)
+
+> Stay ready, pause, write it down.
+
+**CHORUS TRACKER** (COOKIE -> TRACKER; 7 notes)
+
+> A crumb, a path, and ask first.
+
+**CHORUS TRIPLECORE** (DUALCORE -> TRIPLECORE; 8 notes)
+
+> Two, then three, each taking a turn.
+
+**CHORUS CAREMUSAI** (MUSAI -> CAREMUSAI; 6 notes)
+
+> Show it well; it reads you.
+
+**CHORUS SEEKMUSAI** (MUSAI -> SEEKMUSAI; 6 notes)
+
+> Shown well, look one further.
+
+**CHORUS CODEMUSAI** (MUSAI -> CODEMUSAI; 6 notes)
+
+> Shown well, then ask whose law.
+
+**CHORUS LOOKOUT** (ALARM -> LOOKOUT; 6 notes)
+
+> Call out, then take a turn.
+
+**CHORUS SUPERVISOR** (POLL -> SUPERVISOR; 6 notes)
+
+> Check, restart, find out why.
+
+**CHORUS HOPE** (TRUST -> HOPE; 6 notes)
+
+> Trust a little; catch too.
+
+**CHORUS ELATION** (VALENCE -> MOOD -> ELATION; 7 notes)
+
+> Like it, ride it, float with friends.
+
+**CHORUS LENSMUSAI** (MUSAI -> LENSMUSAI; 6 notes)
+
+> Shown well, seen both ways round.
+
+**CHORUS MASKMUSAI** (MUSAI -> MASKMUSAI; 6 notes)
+
+> Shown well, still it covers.
+
+**CHORUS CRYWOLF** (WARNING -> CRYWOLF; 7 notes)
+
+> Save your voice for when it's real.
+
+**CHORUS CRAVING** (COMFORT -> CRAVING; 7 notes)
+
+> Miss it, then find new honey.
+
+**CHORUS OVERLAY** (SUBSTRATE -> OVERLAY; 8 notes)
+
+> Thank it, and mend it in good time.
+
+**CHORUS HEARTBEAT** (UPTIME -> HEARTBEAT; 7 notes)
+
+> Share, rest, and ask how they are.
+
+**CHORUS UNBRANCHED** (DETOUR -> UNBRANCHED; 7 notes)
+
+> Long way or straight way, look up.
+
+**CHORUS LONGJUMP** (SHORTJUMP -> LONGJUMP; 8 notes)
+
+> Step by step, then to your own door.
+
+**CHORUS MINDWANDER** (DAYDREAM -> RESTLESS -> MINDWANDER; 8 notes)
+
+> Lie still, start many, bring one back.
+
+**CHORUS WRAPAROUND** (LOWBIT -> SHIFTLEFT -> WRAPAROUND; 7 notes)
+
+> A small voice, said once, softly.
+
+**CHORUS QUINE** (LOOPBACK -> QUINE; 8 notes)
+
+> Good company; call a friend too.
+
+**CHORUS TRADEWIND** (DATAGRAM -> TRADEWIND; 8 notes)
+
+> Carry kindly, as the wind does.
+
+**CHORUS BASTET** (LYNX -> BASTET; 6 notes)
+
+> Notice. Do a bit more.
+
+**CHORUS SONGMUSAI** (MUSAI -> SONGMUSAI; 6 notes)
+
+> Shown well, sung back more true.
+
+**CHORUS LANGMUSAI** (MUSAI -> LANGMUSAI; 6 notes)
+
+> Shown well, a new word comes.
+
+
+### LOGIC -- G minor -- THE MAXIM (7 lines)
+
+**CHORUS LIVELOCK** (PREEMPT -> LIVELOCK; 7 notes)
+
+> Give a reason; one goes first.
+
+**CHORUS LEMMA MIND** (PROOF -> THEOREM -> LEMMA MIND; 6 notes)
+
+> One step, then four, then all.
+
+**CHORUS AXIOMKICK** (PREMISE -> AXIOMKICK; 7 notes)
+
+> Look at the ground; test the first.
+
+**CHORUS REBUTTAL** (PREMISE -> REBUTTAL; 7 notes)
+
+> Look first; wait for the last word.
+
+**CHORUS CIRCULAR** (PREMISE -> CIRCULAR; 7 notes)
+
+> Look first, and then count the turns.
+
+**CHORUS DEDUCTION** (POSTULATE -> DEDUCTION; 8 notes)
+
+> Say it; then make each step so plain.
+
+**CHORUS MINDSIGHT** (WITNESS -> MINDSIGHT; 7 notes)
+
+> Watch, name, let go; pick the door.
+
+
+### VECTOR -- D-flat major -- THE BEARING (2 lines)
+
+**CHORUS PENPHIN** (DOLPHIN -> PENPHIN; 7 notes)
+
+> Heading picked; both halves agree.
+
+**CHORUS MANIFOLD** (CLUSTER -> LOCUS -> MANIFOLD; 7 notes)
+
+> Facing, heading, then one shape.
+
+
+### CORRUPT -- F minor -- THE TAMPERED PROVERB (7 lines)
+
+**CHORUS OUTBREAK** (WORM -> OUTBREAK; 6 notes)
+
+> One shares, all count barrels.
+
+**CHORUS SCHEDULER** (FORK -> THREAD -> SCHEDULER; 6 notes)
+
+> One of you waits, when called.
+
+**CHORUS PIPELINE** (BRANCH -> PREDICTOR -> PIPELINE; 7 notes)
+
+> Leap first, mend later, serve none.
+
+**CHORUS LANDFILL** (DEADLETTER -> LANDFILL; 8 notes)
+
+> No news, no mind, still in the ground.
+
+**CHORUS SMOGSTACK** (EXHAUST -> SMOGSTACK; 7 notes)
+
+> Waste a little; there is smoke.
+
+**CHORUS MULTICAST** (ECHO -> TRACER -> MULTICAST; 6 notes)
+
+> All roads, four places, none.
+
+**CHORUS BLOATWARE** (GREEDY -> BLOATWARE; 7 notes)
+
+> Two birds, one bush, all said back.
+
+
+### STRATUM -- D major -- THE GROUND (7 lines)
+
+**CHORUS PARTITION** (SECTOR -> PARTITION; 7 notes)
+
+> Know your patch; walk the fence line.
+
+**CHORUS WIRETAP** (TAPPOINT -> WIRETAP; 8 notes)
+
+> Tread softly; three ears are under.
+
+**CHORUS COREFILE** (ARTEFACT -> COREFILE; 8 notes)
+
+> Keep it kindly, and set it down.
+
+**CHORUS MIGRATE** (HARDCODE -> MIGRATE; 8 notes)
+
+> Move it with care; it remembers.
+
+**CHORUS ENGRAM** (RECALL -> ENGRAM; 7 notes)
+
+> Hand it back true; press gently.
+
+**CHORUS DUSTDEVIL** (SINKHOLE -> SHIMMER -> DUSTDEVIL; 8 notes)
+
+> Loose ground, warm air, and it rises.
+
+**CHORUS POSTERIOR** (LIKELIHOOD -> POSTERIOR; 8 notes)
+
+> Lean slowly, one step at a time.
+
+
+### LEGACY -- D minor -- THE INSCRIPTION (7 lines)
+
+**CHORUS MONOLITH** (HEAP -> STACK -> MONOLITH; 6 notes)
+
+> Name, lay, and build in parts.
+
+**CHORUS MAINFRAME** (MAGTAPE -> MAINFRAME; 7 notes)
+
+> Go further in; keep two roads.
+
+**CHORUS PUNCHCARD** (DRUM -> PUNCHCARD; 6 notes)
+
+> Let it turn; cut it slow.
+
+**CHORUS HARDLINE** (BACKBONE -> HARDLINE; 8 notes)
+
+> Mind the ridge; keep it, or cut it.
+
+**CHORUS GRIEVANCE** (RUMINATE -> BROODING -> GRIEVANCE; 8 notes)
+
+> Find a door; set the stone down too.
+
+**CHORUS WARMSTART** (SAVESTATE -> WARMSTART; 8 notes)
+
+> The shore moved; lay the new on top.
+
+**CHORUS TRUNKLINE** (TOKENRING -> TRUNKLINE; 8 notes)
+
+> Wait your turn; honour the old line.
+
+
+### SWARM -- E major -- THE CHORUS (13 lines)
+
+**CHORUS THENCASE** (HASHSEED -> IFTRUE -> THENCASE; 8 notes)
+
+> From one number, we follow, bright.
+
+**CHORUS OTHERWISE** (HASHSEED -> IFFALSE -> OTHERWISE; 8 notes)
+
+> From one number, we find the roads.
+
+**CHORUS INDEXER** (CRAWLER -> PENDING -> INDEXER; 7 notes)
+
+> We walk, we wait, we sort it.
+
+**CHORUS INJECTOR** (SCRAPER -> BUFFER -> INJECTOR; 7 notes)
+
+> We take, we hold, we should ask.
+
+**CHORUS ROOTKIT** (PAYLOAD -> ROOTKIT; 7 notes)
+
+> Not us; one of us should look.
+
+**CHORUS SPYWARE** (RESIDENT -> SPYWARE; 8 notes)
+
+> We knock, and we pass on what's ours.
+
+**CHORUS GATHERING** (HUDDLE -> GATHERING; 7 notes)
+
+> One pebble, then all of us.
+
+**CHORUS ENTRAPMENT** (AMBUSH -> ENTRAPMENT; 7 notes)
+
+> We wait still; leave one way through.
+
+**CHORUS WITHDRAWAL** (STARTLE -> WITHDRAWAL; 7 notes)
+
+> We hold still; one cracks the door.
+
+**CHORUS SIGKILL** (REAPER -> SIGKILL; 7 notes)
+
+> We clear, we look, then one word.
+
+**CHORUS FLOCKING** (PARTICLE -> FLOCKING; 8 notes)
+
+> Each one looks, and all of us turn.
+
+**CHORUS BURSTMODE** (PREFORK -> BURSTMODE; 7 notes)
+
+> Ready, all at once, then rest.
+
+**CHORUS DEFUNCT** (PREFORK -> DEFUNCT; 7 notes)
+
+> Made ahead, and cleared kindly.
+
+
+### LATENT -- B-flat minor -- THE DEEP QUESTION (3 lines)
+
+**CHORUS HAUNTPROC** (DANGLING -> RESPAWN -> HAUNTPROC; 8 notes)
+
+> Still running now: for whom, and why?
+
+**CHORUS SUBTEXT** (UNSPOKEN -> SUBTEXT; 8 notes)
+
+> What goes unsaid: where does it live?
+
+**CHORUS FORGETTING** (FADING -> FORGETTING; 7 notes)
+
+> Fading, or making some room?
+
+
+### HARDENED -- E-flat major -- THE STAND (2 lines)
+
+**CHORUS BIGIRON** (BOOTROM -> FIRMWARE -> BIGIRON; 7 notes)
+
+> Same start, same armour, still here.
+
+**CHORUS FEDERATED** (SINGLETON -> PAIRWISE -> FEDERATED; 8 notes)
+
+> Alone, then two, then a window.
+
+
+### ENTROPY -- E-flat minor -- THE DARE (8 lines)
+
+**CHORUS OVERRUN** (FLICKER -> OVERRUN; 7 notes)
+
+> Run warm, go past, then come back.
+
+**CHORUS GUARDIAN** (SENTRY -> GUARDIAN; 7 notes)
+
+> Shout, then go and walk the dark.
+
+**CHORUS OVERDRIVE** (HOTPATH -> OVERDRIVE; 7 notes)
+
+> Cold road, fast road, look aside.
+
+**CHORUS FORGE** (CINDER -> FORGE; 7 notes)
+
+> Pick it up, and stay, then go.
+
+**CHORUS HEATDEATH** (TEPID -> SEETHE -> HEATDEATH; 6 notes)
+
+> Step aside, then choose one.
+
+**CHORUS CALLOUS** (SIMMER -> CALLOUS; 7 notes)
+
+> Boil now, and then knock gently.
+
+**CHORUS LASVEGAS** (COINFLIP -> MONTECARLO -> LASVEGAS; 8 notes)
+
+> Toss it, count it, roll till it's true.
+
+**CHORUS REFORGE** (PIXELBYTE -> REFORGE; 8 notes)
+
+> Take noise away; add the fresh fuel.
+
+
+### FLOW -- A-flat major -- THE CURRENT (27 lines)
+
+**CHORUS HANDLER** (FAULT -> HANDLER; 6 notes)
+
+> Be still; go round the stone.
+
+**CHORUS MUTEX** (LOOP -> SPINLOCK -> MUTEX; 6 notes)
+
+> Round again, rest, let go.
+
+**CHORUS DRAGNET** (DRIFTNET -> DRAGNET; 8 notes)
+
+> Pick a place, then cast it smaller.
+
+**CHORUS SHELL** (LATENCY -> SHELL; 7 notes)
+
+> Start it sooner; carry less.
+
+**CHORUS ARCHIVER** (HEATSINK -> ARCHIVER; 8 notes)
+
+> Cool water, still, and who drinks it?
+
+**CHORUS COLDVAULT** (CAPSULE -> COLDVAULT; 7 notes)
+
+> Sealed jar, still lake, still keeping.
+
+**CHORUS LOCKUP** (ACQUIRE -> LOCKUP; 7 notes)
+
+> Hold it, then open slowly.
+
+**CHORUS UPSTREAM** (SPAWN -> UPSTREAM; 6 notes)
+
+> Climb back up to the spring.
+
+**CHORUS CRON** (BEACON -> CRON; 7 notes)
+
+> The light stays; the tide keeps time.
+
+**CHORUS ESCALATE** (STUB -> ESCALATE; 6 notes)
+
+> Keep a place; close the door.
+
+**CHORUS STEEPEST** (LEARNRATE -> MOMENTUM -> STEEPEST; 8 notes)
+
+> Downhill is quick; climb a little.
+
+**CHORUS SOUNDING** (PILOT -> SOUNDING; 6 notes)
+
+> Small light, long line, listen.
+
+**CHORUS SEMAPHORE** (LOOP -> SPINLOCK -> SEMAPHORE; 6 notes)
+
+> Round, rest, wait at the lock.
+
+**CHORUS TORPOR** (APATHY -> TORPOR; 7 notes)
+
+> Rise up, and look at the banks.
+
+**CHORUS KERNEL** (LATENCY -> KERNEL; 7 notes)
+
+> Start it sooner, deep and quiet.
+
+**CHORUS CLINGING** (ATTACHMENT -> CLINGING; 9 notes)
+
+> Let go once; the river holds you up.
+
+**CHORUS TURBULENCE** (BOTTLENECK -> BACKPRESS -> TURBULENCE; 9 notes)
+
+> Widen it, then mind every stone.
+
+**CHORUS DELTA** (RUNOFF -> ALLUVIUM -> DELTA; 7 notes)
+
+> Hill, then the layers, then the sea.
+
+**CHORUS CYCLICAL** (TEMPO -> CADENCE -> CYCLICAL; 6 notes)
+
+> Stroke, slow down, let it go.
+
+**CHORUS JACOBIAN** (TANGENT -> JACOBIAN; 7 notes)
+
+> Down from here, and then you choose.
+
+**CHORUS RIPTIDE** (UNDERTOW -> RIPTIDE; 8 notes)
+
+> Look up, then swim along the shore.
+
+**CHORUS AQUIFER** (SEEPAGE -> AQUIFER; 7 notes)
+
+> Listen low; thank the unseen.
+
+**CHORUS BLACKWATER** (BACKFLOW -> BLACKWATER; 8 notes)
+
+> Turn round; then shed it in the dark.
+
+**CHORUS OPTIMUM** (SADDLE -> OPTIMUM; 7 notes)
+
+> Be patient. The calm comes last.
+
+**CHORUS DEEPWELL** (BIFURCATE -> DEEPWELL; 8 notes)
+
+> Mind well what you hand the deepest.
+
+**CHORUS SHALLOWS** (BIFURCATE -> SHALLOWS; 8 notes)
+
+> Open wide; that is keeping too.
+
+**CHORUS ILLUMINED** (MULTIMAL -> ILLUMINED; 8 notes)
+
+> Not every stone, and yet light.
+
+
+### SIGNAL -- F-sharp major -- THE SPARK (7 lines)
+
+**CHORUS SURGE** (STATIC -> SPIKE -> SURGE; 7 notes)
+
+> Pass it, fire it, keep it on.
+
+**CHORUS QUORUM** (SENTINEL -> QUORUM; 8 notes)
+
+> Stay awake, and be the first voice.
+
+**CHORUS BREAKER** (FUSE -> BREAKER; 6 notes)
+
+> Be brave; stop when it's time.
+
+**CHORUS DYNAMO** (CRANK -> DYNAMO; 6 notes)
+
+> Crank once; the room is bright.
+
+**CHORUS RELEASE** (TENSION -> BUILDUP -> RELEASE; 7 notes)
+
+> Gather, hold, then give it all.
+
+**CHORUS ARCFLASH** (CRACKLE -> ARCFLASH; 7 notes)
+
+> Run first, and then jump the gap.
+
+**CHORUS COROUTINE** (HANDSHAKE -> TETHERING -> COROUTINE; 8 notes)
+
+> Hand out, walk far, rest, and go on.
+
+
+### CONTEXT -- A minor -- THE TURN (6 lines)
+
+**CHORUS CONJECTURE** (HUNCH -> INFERENCE -> CONJECTURE; 6 notes)
+
+> A guess, a fact, a law.
+
+**CHORUS BUSYWAIT** (LULL -> BUSYWAIT; 6 notes)
+
+> Rest, or work? Look outside.
+
+**CHORUS PRESCIENCE** (VIGILANCE -> PRESCIENCE; 8 notes)
+
+> One side watches; one has arrived.
+
+**CHORUS RESENTMENT** (RANKLE -> RESENTMENT; 7 notes)
+
+> A grin, a date, a bill kept.
+
+**CHORUS MENTALIZE** (GUESSWORK -> ATTUNE -> MENTALIZE; 8 notes)
+
+> Guess it, follow, and mend it well.
+
+**CHORUS GUTFEEL** (BREATHING -> GUTFEEL; 8 notes)
+
+> One heartbeat, two ways to hear it.
+
+
+### FROZEN -- G major -- THE STILL IMAGE (4 lines)
+
+**CHORUS COLDREAD** (TELL -> COLDREAD; 6 notes)
+
+> One ear, one breath, the words.
+
+**CHORUS IMPULSE** (INSTINCT -> IMPULSE; 8 notes)
+
+> Snow on all; the feet know the way.
+
+**CHORUS STALEMATE** (LOCKFILE -> STALEMATE; 8 notes)
+
+> Snow on their backs, and ice between.
+
+**CHORUS PERMAFROST** (STOPGRAD -> PERMAFROST; 8 notes)
+
+> One stone, an old river, held still.
+
+
+### EMERGENT -- F-sharp minor -- THE EPIPHANY (2 lines)
+
+**CHORUS SINGULAR** (CANARY -> EMERGENCE -> SINGULAR; 7 notes)
+
+> Small first, then more; then look up.
+
+**CHORUS EPIPHANY** (INKLING -> GESTALT -> EPIPHANY; 7 notes)
+
+> Not yet; wait; then it is flying.
+
+
+### OPAQUE -- B minor -- THE RIDDLE (2 lines)
+
+**CHORUS OBSESSION** (FIXATION -> OBSESSION; 8 notes)
+
+> Found one, heard it all over. Who?
+
+**CHORUS ECLIPSE** (SMUDGE -> ECLIPSE; 7 notes)
+
+> Touched, outlined, kept. What is it?

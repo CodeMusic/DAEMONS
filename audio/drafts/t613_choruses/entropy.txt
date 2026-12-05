@@ -1,0 +1,76 @@
+T-613 THE CHORUSES, DRAFT: ENTROPY, each line sung whole, its chorus between the verses
+
+1. FLICKER -> OVERRUN                                         28.7 s
+2. SENTRY -> GUARDIAN                                         24.7 s
+3. HOTPATH -> OVERDRIVE                                       26.7 s
+4. CINDER -> FORGE                                            26.7 s
+5. TEPID -> SEETHE -> HEATDEATH                               45.2 s
+6. SIMMER -> CALLOUS                                          24.7 s
+7. COINFLIP -> MONTECARLO -> LASVEGAS                         41.2 s
+8. PIXELBYTE -> REFORGE                                       26.7 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. FLICKER -> OVERRUN  (E-flat minor, 120 bpm)
+     FLICKER   A light that never wavers has never been tested. Run a little warm.
+               hook: E-flat F-sharp F B-flat A-flat B-flat F-sharp  (E-flat minor)
+     chorus   *Run warm, go past, then come back.*
+     OVERRUN   Go a little past the line, once, to learn where it really is. Then come back and tell the others.
+               hook: B-flat D-flat E-flat F E-flat F-sharp B-flat  (E-flat minor)
+
+2. SENTRY -> GUARDIAN  (E-flat minor, 120 bpm)
+     SENTRY    Shout when it changes. Then go and see what changed; the shout is only the start.
+               hook: B-flat D-flat B D-flat D-flat E-flat B-flat  (E-flat minor)
+     chorus   *Shout, then go and walk the dark.*
+     GUARDIAN  Leave the door once and walk the dark lane. You guard it better for knowing what is out there.
+               hook: B-flat D-flat B E-flat D-flat E-flat B-flat  (E-flat minor)
+
+3. HOTPATH -> OVERDRIVE  (E-flat minor, 120 bpm)
+     HOTPATH   The warm road is the quick one. Take the cold one sometimes, and warm it.
+               hook: E-flat F-sharp A-flat A-flat F-sharp F B-flat  (E-flat minor)
+     chorus   *Cold road, fast road, look aside.*
+     OVERDRIVE Go fast, but look at the sides of the road now and then. That is where everything else is.
+               hook: E-flat F-sharp A-flat F-sharp A-flat F F-sharp  (E-flat minor)
+
+4. CINDER -> FORGE  (E-flat minor, 120 bpm)
+     CINDER    What is left after the fire is still warm. Pick it up with care and start the next one.
+               hook: E-flat F-sharp B-flat E-flat D-flat B B-flat  (E-flat minor)
+     chorus   *Pick it up, and stay, then go.*
+     FORGE     Stay in the heat long enough to change. Leave before you burn.
+               hook: B-flat D-flat E-flat B D-flat E-flat F-sharp  (E-flat minor)
+
+5. TEPID -> SEETHE -> HEATDEATH  (E-flat minor, 120 bpm)
+     TEPID     The path everyone takes is well lit. The interesting ones are a little to the side.
+               hook: B-flat D-flat B E-flat B B B-flat  (E-flat minor)
+     chorus   *Step aside, then choose one.*
+     SEETHE    Try every answer at once if you must. Then let the fire choose one, and follow it.
+               hook: F-sharp B-flat A-flat B-flat B F-sharp B-flat  (E-flat minor)
+     chorus   *Step aside, then choose one.*
+     HEATDEATH When everything is equal, do something anyway. A choice is the warmest thing left.
+               hook: B-flat D-flat B B-flat A-flat F F-sharp  (E-flat minor)
+
+6. SIMMER -> CALLOUS  (E-flat minor, 120 bpm)
+     SIMMER    Nearly ready is a fine place to begin. Boil now; perfect can catch up.
+               hook: E-flat F-sharp A-flat F F-sharp E-flat F-sharp  (E-flat minor)
+     chorus   *Boil now, and then knock gently.*
+     CALLOUS   Under every shell something is still molten. Knock gently, and wait for the warmth.
+               hook: B-flat D-flat E-flat D-flat F A-flat F-sharp  (E-flat minor)
+
+7. COINFLIP -> MONTECARLO -> LASVEGAS  (E-flat minor, 120 bpm)
+     COINFLIP  Toss for it, and say so. Honest chance is braver than a certainty pretended.
+               hook: E-flat F-sharp B-flat A-flat B-flat A-flat F-sharp  (E-flat minor)
+     chorus   *Toss it, count it, roll till it's true.*
+     MONTECARLO Try a thousand times and count. Nearly right, and quickly, can take you a long way.
+               hook: B-flat D-flat E-flat D-flat E-flat B F-sharp  (E-flat minor)
+     chorus   *Toss it, count it, roll till it's true.*
+     LASVEGAS  Keep rolling until it is true. The wait is the price of never guessing.
+               hook: B-flat D-flat B A-flat F E-flat B-flat  (E-flat minor)
+
+8. PIXELBYTE -> REFORGE  (E-flat minor, 120 bpm)
+     PIXELBYTE Start with noise, and take away what is not the picture. Something always shows itself.
+               hook: E-flat F-sharp A-flat F-sharp B-flat B B-flat  (E-flat minor)
+     chorus   *Take noise away; add the fresh fuel.*
+     REFORGE   Draw from the world, not only from your last drawing. Fresh fire needs fresh fuel.
+               hook: F-sharp B-flat A-flat B-flat E-flat F F-sharp  (E-flat minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

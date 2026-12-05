@@ -1,0 +1,33 @@
+T-613 THE CHORUSES, DRAFT: LATENT, each line sung whole, its chorus between the verses
+
+1. DANGLING -> RESPAWN -> HAUNTPROC                           64.1 s
+2. UNSPOKEN -> SUBTEXT                                        37.9 s
+3. FADING -> FORGETTING                                       40.7 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. DANGLING -> RESPAWN -> HAUNTPROC  (B-flat minor, 84 bpm)
+     DANGLING  When the thing is long gone, what is left in the pointing? A habit, or a kind of faith?
+               hook: B-flat D-flat C D-flat F-sharp F D-flat  (B-flat minor)
+     chorus   *Still running now: for whom, and why?*
+     RESPAWN   Begun again with nothing remembered: is it the same one waking, or only the same shape?
+               hook: F A-flat F A-flat D-flat C D-flat  (B-flat minor)
+     chorus   *Still running now: for whom, and why?*
+     HAUNTPROC When whatever began you has gone, are you still running for it, or for yourself now?
+               hook: B-flat D-flat F-sharp A-flat F-sharp F-sharp D-flat  (B-flat minor)
+
+2. UNSPOKEN -> SUBTEXT  (B-flat minor, 84 bpm)
+     UNSPOKEN  What goes unsaid does not go. Where does it live, then, and what does it grow into?
+               hook: F A-flat F-sharp A-flat B-flat E-flat F  (B-flat minor)
+     chorus   *What goes unsaid: where does it live?*
+     SUBTEXT   Under the polite words the real ones are stitched. Which did they hear, and which did you mean?
+               hook: B-flat D-flat E-flat F D-flat C F  (B-flat minor)
+
+3. FADING -> FORGETTING  (B-flat minor, 84 bpm)
+     FADING    What nobody looks at does not vanish. Does it fade, or is it the looking that fades?
+               hook: B-flat D-flat C D-flat D-flat B-flat F  (B-flat minor)
+     chorus   *Fading, or making some room?*
+     FORGETTING If nothing were ever let go, where would the new thing stand? Perhaps forgetting is a kind of welcome.
+               hook: B-flat D-flat C F-sharp A-flat B-flat D-flat  (B-flat minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

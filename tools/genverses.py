@@ -5,6 +5,8 @@
     python3 tools/genverses.py --sampler [DIR]    # an .mp3 of each line, sampler.mp3, SAMPLER.txt and a sheet a line
                                                   # (default audio/drafts/t613_verses)
     python3 tools/genverses.py --hooks            # every form's hook, made from a stand-in text, checked unique
+    python3 tools/genverses.py --choruses TYPE [DIR]  # a type's drafted choruses: its lines sung whole, TYPE.mp3,
+                                                  # TYPE.txt and a sheet a line (default audio/drafts/t613_choruses)
 
 THE DESIGN is docs/song-verses-draft.md, with the user's decisions of 2026-11-23:
     a LINE      one key and one tempo, from its first form's first type (KEYS, BPM); each stage's voice lower. A line
@@ -23,8 +25,9 @@ THE DESIGN is docs/song-verses-draft.md, with the user's decisions of 2026-11-23
 
 The quotes: the forms with a quotation in docs/quotations.md (T-599's picked styles, a type's batch at a time, DRAFT)
 use it. Every other line is a
-PLACEHOLDER, written only so its tune has a rhythm to follow: T-599 writes the real ones. The chorus words are all
-placeholders.
+PLACEHOLDER, written only so its tune has a rhythm to follow: T-599 writes the real ones. The chorus words are read
+from docs/quotations.md's CHORUSES (a **CHORUS FINAL** line and its quote, a syllable a note of the line's cry), DRAFT;
+a line without one there keeps CHORUS's placeholder, or has no chorus yet.
 """
 import os, random, re, sys
 
@@ -52,13 +55,25 @@ PLACEHOLDER = {
     "OTHERWISE": "Not every road was written down. Some are only flown at night.",
     "FIRMWARE": "Wear a thing long enough and it becomes the shape of you.",
 }
-CHORUS = {                                                 # every one a placeholder
+CHORUS = {                                                 # placeholders; docs/quotations.md outranks them
     "ROVERBYTE": "From the arms, to the window, to the door.",
     "PENPHIN": "Count the waves, then count to two.",
     "THENCASE": "Pale silk, and what follows.",
     "OTHERWISE": "Dark silk, and what follows anyway.",
     "BIGIRON": "The same, the same, and running still.",
 }
+
+
+def chorus_quotes():
+    """T-613: the hidden choruses' words in docs/quotations.md, a **CHORUS FINAL** line and its quote, by final form."""
+    out = {}
+    for m in re.finditer(r"^\*\*CHORUS ([A-Z0-9 ]+)\*\*.*?\n\n((?:>.*\n)+)", open(QUOTES_MD).read(), re.M):
+        out[m.group(1).strip()] = m.group(2).splitlines()[0][1:].strip()
+    return out
+
+
+CHORUS_WRITTEN = chorus_quotes()                           # what the quotations hold outranks a placeholder
+CHORUS.update(CHORUS_WRITTEN)
 # The name's gesture (the user: "the daemons name itself defines a lot"): a contour the verse leans toward. For the
 # ~400 these come with the quotes (one word a daemon, from its name and INDEX entry); unset, a verse arches.
 GESTURE = {
@@ -699,7 +714,7 @@ def sheet(line, path, sp):
     d.text((20, im.height - 50), "T-613 DRAFT. A note's colour is its pitch (C red, D orange, E yellow, F green, G blue, "
            "A indigo, B violet; a black key split). The hook (white outline) is the cry and the summon.",
            fill=(130, 130, 150), font=font)
-    d.text((20, im.height - 30), "The chorus's words are placeholders; a verse's are T-599's draft where it has one.",
+    d.text((20, im.height - 30), "The chorus's words are a draft in docs/quotations.md where it has one, else placeholders.",
            fill=(130, 130, 150), font=font)
     im.save(path)
 
@@ -722,7 +737,8 @@ def text_of(lines, uniq):
                                                                                          line["segs"][0]["minor"]), line["bpm"]))
         for seg in line["segs"]:
             if seg.get("chorus"):
-                out.append("     chorus   *%s*  (placeholder)" % CHORUS.get(line["final"], ""))
+                out.append("     chorus   *%s*%s" % (CHORUS.get(line["final"], ""),
+                                                     "" if line["final"] in CHORUS_WRITTEN else "  (placeholder)"))
             else:
                 out.append("     %-9s %s%s" % (seg["name"], seg["text"], "  (placeholder)" if seg["placeholder"] else ""))
                 out.append("     %9s hook: %s  (%s)" % ("", " ".join(note_name(m, seg["tonic"], seg["minor"]) for m in midi_of(seg)[:HOOK]),
@@ -776,6 +792,30 @@ def main():
             f.write("T-613 THE VERSES, DRAFT: the sampler, in order\n\n" + "\n".join(listing) + "\n\n" + text_of(lines, uniq))
         print("genverses: %d lines, sampler.mp3, sheets and SAMPLER.txt in %s" % (len(lines), os.path.relpath(out, ROOT)))
         print("genverses: hooks %d given, %d different" % uniq)
+        return
+    if "--choruses" in args:                               # a type's drafted choruses, each line sung whole
+        i = args.index("--choruses")
+        ty = args[i + 1]
+        out = args[i + 2] if len(args) > i + 2 and not args[i + 2].startswith("--") else os.path.join(
+            ROOT, "audio", "drafts", "t613_choruses")
+        os.makedirs(os.path.join(out, "sheets"), exist_ok=True)
+        picked = [l for k, l in lines_all.items() if l["final"] in CHORUS_WRITTEN and len(l["forms"]) > 1
+                  and sp[paths[k][0]]["types"][0] == ty]
+        if not picked:
+            raise SystemExit("genverses: no drafted chorus for a %s line" % ty)
+        reel, listing = [], []
+        for n, line in enumerate(picked, 1):
+            y = render_line(line)
+            slug = "%s_%02d_%s" % (ty.lower(), n, line["final"].lower())
+            sheet(line, os.path.join(out, "sheets", slug + ".png"), sp)
+            reel += [y, np.zeros(int(1.5 * g.SR))]
+            listing.append("%-60s %5.1f s" % ("%d. %s" % (n, " -> ".join(line["forms"])), len(y) / g.SR))
+        g.mp3(os.path.join(out, ty.lower() + ".mp3"), np.concatenate(reel))
+        with open(os.path.join(out, ty.lower() + ".txt"), "w") as f:
+            f.write("T-613 THE CHORUSES, DRAFT: %s, each line sung whole, its chorus between the verses\n\n" % ty
+                    + "\n".join(listing) + "\n\n" + text_of(picked, (0, 0)))
+        print("genverses: %d %s lines with their choruses, %s.mp3 and sheets in %s"
+              % (len(picked), ty, ty.lower(), os.path.relpath(out, ROOT)))
         return
     if "--hooks" in args:
         print("genverses: hooks %d given, %d different" % all_hooks(lines_all))

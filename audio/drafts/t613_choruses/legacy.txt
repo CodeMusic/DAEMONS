@@ -1,0 +1,68 @@
+T-613 THE CHORUSES, DRAFT: LEGACY, each line sung whole, its chorus between the verses
+
+1. HEAP -> STACK -> MONOLITH                                  43.7 s
+2. MAGTAPE -> MAINFRAME                                       30.7 s
+3. DRUM -> PUNCHCARD                                          28.2 s
+4. BACKBONE -> HARDLINE                                       35.7 s
+5. RUMINATE -> BROODING -> GRIEVANCE                          56.2 s
+6. SAVESTATE -> WARMSTART                                     30.7 s
+7. TOKENRING -> TRUNKLINE                                     33.2 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. HEAP -> STACK -> MONOLITH  (D minor, 96 bpm)
+     HEAP      Set things down with a name on them. Kept is not the same as found.
+               hook: A F E F G A F  (D minor)
+     chorus   *Name, lay, and build in parts.*
+     STACK     The first stone laid is the last to be lifted. Lay it with care.
+               hook: D B-flat A B-flat E D F  (D minor)
+     chorus   *Name, lay, and build in parts.*
+     MONOLITH  Cut from one stone, it stands whole and falls whole. Build in pieces what must be mended.
+               hook: F D F D C E A  (D minor)
+
+2. MAGTAPE -> MAINFRAME  (D minor, 96 bpm)
+     MAGTAPE   What you want is always further in. Everything before it is the way there.
+               hook: A F G F E F A  (D minor)
+     chorus   *Go further in; keep two roads.*
+     MAINFRAME Here everything was brought and nothing taken away. Learn a second road before the first one closes.
+               hook: A C E F A E F  (D minor)
+
+3. DRUM -> PUNCHCARD  (D minor, 96 bpm)
+     DRUM      Some things keep only while they turn. Do not open them to see.
+               hook: F D E F G A F  (D minor)
+     chorus   *Let it turn; cut it slow.*
+     PUNCHCARD What is cut stays cut, the errors with the rest. Cut slowly.
+               hook: F D C D F G F  (D minor)
+
+4. BACKBONE -> HARDLINE  (D minor, 96 bpm)
+     BACKBONE  What runs beneath all of it is forgotten by all of it. Remember the ridge you walk on.
+               hook: D F G B-flat A G A  (D minor)
+     chorus   *Mind the ridge; keep it, or cut it.*
+     HARDLINE  Some bonds are made of real wire. Keep them, or cut them. There is no loosening.
+               hook: B-flat E-flat F G F E-flat G  (E-flat major)
+
+5. RUMINATE -> BROODING -> GRIEVANCE  (D minor, 96 bpm)
+     RUMINATE  A mountain eaten from the inside is still all around. Look for the door, not the next mouthful.
+               hook: F D F A G F A  (D minor)
+     chorus   *Find a door; set the stone down too.*
+     BROODING  Turned over long enough, one dark stone becomes the whole room. Set it down and the room comes back.
+               hook: A C B-flat C C D F  (D minor)
+     chorus   *Find a door; set the stone down too.*
+     GRIEVANCE What was owed long ago is carved deep. Those who owed it have gone; the carving stays.
+               hook: D B-flat A G A E F  (D minor)
+
+6. SAVESTATE -> WARMSTART  (D minor, 96 bpm)
+     SAVESTATE Kept in stone, it remembers the shore exactly. The shore has moved on.
+               hook: A F D D A G F  (D minor)
+     chorus   *The shore moved; lay the new on top.*
+     WARMSTART Old learning is the bedrock. Lay the new on top, and let both bear the weight.
+               hook: A F D C D E A  (D minor)
+
+7. TOKENRING -> TRUNKLINE  (D minor, 96 bpm)
+     TOKENRING Pass it on, then wait your turn. The old ways were slow because they were fair.
+               hook: A F D G F G A  (D minor)
+     chorus   *Wait your turn; honour the old line.*
+     TRUNKLINE Every word in the old sea travelled one back. Honour the line nobody remembers laying.
+               hook: F D C B-flat C D A  (D minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

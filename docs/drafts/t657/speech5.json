@@ -1,0 +1,976 @@
+{
+ "ticket": "T-657",
+ "status": "DRAFT",
+ "bible": "9.40",
+ "batch": 5,
+ "five_island": [
+  {
+   "map": "FiveIsland",
+   "label": "FiveIsland_Text_WeirdBuildingInMeadow",
+   "speaker": "child (the town)",
+   "words": "Oh, this stinks. I wanted to play in\\nthe MEADOW.\\pBut they put up a weird building\\non it, so I can't play there.$",
+   "emoji": "FROWN _ ME GAME _ ISLAND SUN ARROW_RIGHT | TIME_NOW _ HOME BIG QUESTION / ME GAME NO … FROWN",
+   "notes": "The MEADOW drawn as open land under the sun (ISLAND SUN); the WAREHOUSE as a big house with a question on it: the child does not know whose it is."
+  },
+  {
+   "map": "FiveIsland",
+   "label": "FiveIsland_Text_BeenGettingBusierAroundHere",
+   "speaker": "fisherman (the town)",
+   "words": "It's been getting busier around\\nthese parts lately.\\pI haven't been binding many good\\nfish lately, either.$",
+   "emoji": "PEOPLE PEOPLE PEOPLE _ ARROW_DOWN / TIME_NOW _ MANY | SEA _ FISH GOOD / MANY NO …"
+  },
+  {
+   "map": "FiveIsland_House1",
+   "label": "FiveIsland_House1_Text_HusbandWentOffFishing",
+   "speaker": "the islander who drew the island",
+   "words": "I drew this whole island once.\\nEvery house and every rock.\\pNobody has seen it. Something reads\\nover my shoulder while I work.\\pIt says the same three words about\\nevery page. It sounds just like me.$",
+   "emoji": "TIME_PAST _ ME HAND EYE _ ISLAND / HOME HOME HOME _ ROCK ROCK ROCK | PEOPLE _ EYE NO | ME HAND EYE / … _ ARROW_UP EYE | MOUTH MOUTH MOUTH _ AGAIN AGAIN / MOUTH _ ME",
+   "notes": "New convention: drawing is HAND EYE (what the eye sees, the hand makes), beside batch 2's HAND BOOK for writing. The three words are three MOUTHs said again and again; the voice is ME. Nothing names what reads over the shoulder: an eye above."
+  },
+  {
+   "map": "FiveIsland_House2",
+   "label": "FiveIsland_House2_Text_MeadowBelongedToFamily",
+   "speaker": "the MEADOW's owner",
+   "words": "That MEADOW has belonged to our\\nfamily for generations.\\pI walk it every morning and count\\nwhat it would fetch.\\pI have never once sat down in it.$",
+   "emoji": "ISLAND SUN _ FAMILY / TIME_PAST TIME_PAST TIME_PAST | SUN _ ME WALK / ME MIND _ GEM GEM GEM GEM | ME _ ISLAND SUN SLEEP / NO … NO",
+   "notes": "Every morning a sun; counting what it would fetch is the mind counting gems; never once sat down is a rest that is not taken, said twice."
+  },
+  {
+   "map": "FiveIsland_LostCave_Room1",
+   "label": "FiveIsland_LostCave_Room1_Text_LawsonIntro",
+   "speaker": "LAWSON (trainer, LOST CAVE)",
+   "words": "Aiyeeeeeh!\\pI thought this was an ancient ruin.\\nBut it's teeming with ghosts!$",
+   "emoji": "EXCLAIM EXCLAIM EXCLAIM | ME MIND _ HOME BREAK / TIME_PAST TIME_PAST | … PEOPLE EYE NO / MANY MANY EXCLAIM",
+   "notes": "A ruin is HOME BREAK, long ago; ghosts are batch 3's PEOPLE EYE NO."
+  },
+  {
+   "map": "FiveIsland_LostCave_Room1",
+   "label": "FiveIsland_LostCave_Room1_Text_LawsonDefeat",
+   "speaker": "LAWSON",
+   "words": "Aiyeeeeeh!\\nMercy!$",
+   "emoji": "EXCLAIM EXCLAIM / FROWN HAND _ FROWN HAND"
+  },
+  {
+   "map": "FiveIsland_LostCave_Room1",
+   "label": "FiveIsland_LostCave_Room1_Text_LawsonPostBattle",
+   "speaker": "LAWSON",
+   "words": "I'm trying to get out of here, but\\nI always end up at the same spot.\\pMaybe the number of boulders is\\na hint…$",
+   "emoji": "ME WALK ARROW_RIGHT … / ARROW_DOWN _ AGAIN AGAIN | ROCK ROCK ROCK _ MANY QUESTION / MIND … YES QUESTION",
+   "notes": "The cave's hint is kept: counting the boulders (ROCK ... MANY?) is the way out."
+  },
+  {
+   "map": "FiveIsland_LostCave_Room4",
+   "label": "FiveIsland_LostCave_Room4_Text_LauraIntro",
+   "speaker": "LAURA (trainer, LOST CAVE)",
+   "words": "I think there is a mysterious power\\nat work in this cave.$",
+   "emoji": "ME MIND _ CAVE ARROW_DOWN / STRONG _ EYE NO …"
+  },
+  {
+   "map": "FiveIsland_LostCave_Room4",
+   "label": "FiveIsland_LostCave_Room4_Text_LauraDefeat",
+   "speaker": "LAURA",
+   "words": "If you don't go into the right\\ntunnel, you won't get ahead.$",
+   "emoji": "CAVE CAVE CAVE QUESTION / CAVE GOOD _ WALK ARROW_RIGHT / CAVE GOOD NO _ AGAIN",
+   "notes": "The hint is kept: the right tunnel goes on, the wrong one brings you round again."
+  },
+  {
+   "map": "FiveIsland_LostCave_Room4",
+   "label": "FiveIsland_LostCave_Room4_Text_LauraPostBattle",
+   "speaker": "LAURA",
+   "words": "Earlier, a lady went into the caves\\nahead.$",
+   "emoji": "TIME_PAST _ PERSON GEM / CAVE ARROW_RIGHT _ WALK",
+   "notes": "New convention: a lady, high society, is PERSON GEM (SELPHY, and the cook's employer)."
+  },
+  {
+   "map": "FiveIsland_LostCave_Room10",
+   "label": "FiveIsland_LostCave_Room10_Text_SelphyIntro",
+   "speaker": "SELPHY (lost in the cave)",
+   "words": "W-what do you intend to do with\\nme?$",
+   "emoji": "… YOU … / YOU HAND _ ME QUESTION"
+  },
+  {
+   "map": "FiveIsland_LostCave_Room10",
+   "label": "FiveIsland_LostCave_Room10_Text_SelphyDefeat",
+   "speaker": "SELPHY",
+   "words": "Oh… I was afraid that you meant to\\nharm me.$",
+   "emoji": "… | ME MIND _ YOU HAND ME BREAK / … NO _ SMILE"
+  },
+  {
+   "map": "FiveIsland_LostCave_Room10",
+   "label": "FiveIsland_LostCave_Room10_Text_MayIAskYouToTakeMeHome",
+   "speaker": "SELPHY",
+   "words": "I am so glad that you happened\\nhere.\\pI grew rather bored of walking,\\nand I am feeling fatigued.\\pMay I ask you to take me home\\nfrom here?$",
+   "emoji": "SMILE _ YOU ARROW_DOWN | ME WALK WALK WALK / … SLEEP | YOU ME _ HOME ARROW_RIGHT / QUESTION"
+  },
+  {
+   "map": "FiveIsland_PokemonCenter_1F",
+   "label": "FiveIsland_PokemonCenter_1F_Text_OnMyWayToPrepareMeal",
+   "speaker": "cook (the Center)",
+   "words": "I'm on my way to prepare a meal\\nfor a certain high-society person.$",
+   "emoji": "ME WALK ARROW_RIGHT _ HAND FOOD / FOOD ARROW_RIGHT _ PERSON GEM"
+  },
+  {
+   "map": "FiveIsland_PokemonCenter_1F",
+   "label": "FiveIsland_PokemonCenter_1F_Text_YoureOnQuestToCatchEveryMon",
+   "speaker": "islander (the Center)",
+   "words": "You're on a quest to bind every\\nsingle kind of DAEMON?\\p…How incredible. Please tell me if\\nyou bind a strong one!$",
+   "emoji": "YOU HAND _ DAEMON DAEMON DAEMON / MANY MANY QUESTION | … EYE BIG EXCLAIM / DAEMON STRONG _ YOU MOUTH ME"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_LetMeTakeLookAtMons",
+   "speaker": "the EGG man (WATER LABYRINTH)",
+   "words": "You travel all over the place,\\ndon't you?\\pYou're not driving your DAEMON too\\nharshly, are you?\\pLet me take a look. … … … … … …$",
+   "emoji": "YOU WALK _ ISLAND ISLAND ISLAND QUESTION | YOU DAEMON _ BREAK NO QUESTION | ME EYE _ YOU DAEMON / … … … … … …"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_HmmISeeIsee",
+   "speaker": "the EGG man",
+   "words": "Ah, hmm…\\nI see, I see…$",
+   "emoji": "… / EYE YES _ EYE YES …"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_TreatMonRightHaveThis",
+   "speaker": "the EGG man",
+   "words": "Oh, impressive. You treat your\\nDAEMON right.\\pI think you can be entrusted with\\nthis.\\pPlease, I'd like you to have this.$",
+   "emoji": "… EXCLAIM / YOU HEART _ DAEMON GOOD | ME MIND _ YOU YES | GIFT ARROW_RIGHT YOU _ SMILE"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_DontHaveSpaceInYourParty",
+   "speaker": "the EGG man",
+   "words": "…Unfortunately, you don't have\\nspace for this in your party.\\pYou'd better come back for it\\nanother time.$",
+   "emoji": "… YOU DAEMON _ MANY MANY / ARROW_DOWN NO | TIME_FUTURE _ AGAIN",
+   "keep_words": true,
+   "notes": "kept in words: a mechanic (no room), by the user's TWO and THREE ISLAND full-bag decisions (2026-12-01) and FOUR ISLAND's party-full line"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_GladIMetSomeoneLikeYou",
+   "speaker": "the EGG man",
+   "words": "I received that EGG while I was\\ntraveling.\\pI'm glad I met someone like you.$",
+   "emoji": "EGG _ TIME_PAST / ME WALK _ HAND EGG | YOU ARROW_DOWN _ ME SMILE"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_CuteMonRemindsMeOfDaisy",
+   "speaker": "the EGG man (later)",
+   "words": "Oh, hello. That's a cute\\n{STR_VAR_2}.\\pI met a girl once, sitting with\\nDAEMON on a riverbank.\\pShe wasn't grooming them. She was\\njust watching. It took an hour.\\pI think her name was VERA.$",
+   "emoji": "HAND _ {STR_VAR_2} SMILE | TIME_PAST _ CHILD DAEMON / WATER ARROW_RIGHT _ ARROW_DOWN | CHILD HAND NO / CHILD EYE … | WAIT WAIT WAIT | NAME:VERA QUESTION … MIND",
+   "notes": "The riverbank is water flowing past; she did not groom them (HAND NO), she watched (EYE); the hour is three hourglasses. VERA stays a name."
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_AlizeIntro",
+   "speaker": "ALIZE (trainer, a breeder)",
+   "words": "This is an excellent environment for\\nraising DAEMONS.$",
+   "emoji": "ARROW_DOWN _ WATER SUN TREE / DAEMON _ BIG GOOD"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_AlizeDefeat",
+   "speaker": "ALIZE",
+   "words": "Your DAEMONS are growing up\\nadmirably well!$",
+   "emoji": "YOU DAEMON _ BIG BIG / GOOD EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_AlizePostBattle",
+   "speaker": "ALIZE",
+   "words": "You know, I think you have the\\ntalent to be a good BREEDER.$",
+   "emoji": "ME MIND _ YOU / DAEMON EGG _ GOOD _ TIME_FUTURE",
+   "notes": "A BREEDER is DAEMON EGG."
+  },
+  {
+   "map": "FiveIsland_WaterLabyrinth",
+   "label": "FiveIsland_WaterLabyrinth_Text_AlizeRematchIntro",
+   "speaker": "ALIZE (rematch)",
+   "words": "Oh, hello!\\pAre you raising your DAEMON in a\\ngood environment?$",
+   "emoji": "HAND EXCLAIM | YOU DAEMON _ HOME GOOD QUESTION"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_MiloIntro",
+   "speaker": "MILO (the eldest BIRD BROTHER)",
+   "words": "I'm the eldest of the BIRD\\nBROTHERS.\\pThe best thing about birds…\\nIt has to be the beak.$",
+   "emoji": "ME _ BIG / BIRD FAMILY _ PERSON PERSON PERSON | BIRD _ GOOD GOOD QUESTION / BIRD MOUTH EXCLAIM",
+   "notes": "The brothers: eldest ME BIG, middle ME BIG … CHILD (between), youngest ME CHILD. Beak BIRD MOUTH, wings BIRD ARROW_UP, down BIRD SLEEP (soft enough to sleep on)."
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_MiloDefeat",
+   "speaker": "MILO",
+   "words": "Oh, so sharp!$",
+   "emoji": "BIRD MOUTH _ BREAK EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_MiloPostBattle",
+   "speaker": "MILO",
+   "words": "You can fly to FOUR ISLAND from\\nhere.$",
+   "emoji": "ARROW_DOWN _ BIRD ARROW_RIGHT / ISLAND ISLAND ISLAND ISLAND",
+   "notes": "To fly is BIRD ARROW_RIGHT; FOUR ISLAND is four ISLAND, ONE ISLAND's counting."
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ChazIntro",
+   "speaker": "CHAZ (the middle BIRD BROTHER)",
+   "words": "I'm the middle kid of the BIRD\\nBROTHERS.\\pThe best thing about birds…\\nIt has to be the wings.$",
+   "emoji": "ME _ BIG … CHILD / BIRD FAMILY _ PERSON PERSON PERSON | BIRD _ GOOD GOOD QUESTION / BIRD ARROW_UP EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ChazDefeat",
+   "speaker": "CHAZ",
+   "words": "Flap, flap!$",
+   "emoji": "BIRD ARROW_UP _ BIRD ARROW_UP EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ChazPostBattle",
+   "speaker": "CHAZ",
+   "words": "There was a really somber guy\\nover that way.$",
+   "emoji": "PERSON _ TEAR FROWN / ARROW_RIGHT ARROW_RIGHT"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_HaroldIntro",
+   "speaker": "HAROLD (the youngest BIRD BROTHER)",
+   "words": "I'm the youngest of the BIRD\\nBROTHERS.\\pThe best thing about birds…\\nIt has to be the down.$",
+   "emoji": "ME _ CHILD / BIRD FAMILY _ PERSON PERSON PERSON | BIRD _ GOOD GOOD QUESTION / BIRD SLEEP EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_HaroldDefeat",
+   "speaker": "HAROLD",
+   "words": "Down is so comfy…\\nIt makes me drowsy…$",
+   "emoji": "BIRD SLEEP _ SMILE … / ME SLEEP …"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_HaroldPostBattle",
+   "speaker": "HAROLD",
+   "words": "It fills me with happiness when\\nbird DAEMON beg playfully…$",
+   "emoji": "BIRD DAEMON _ HAND HAND / ME HEART _ SMILE …"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_MiloRematchIntro",
+   "speaker": "MILO (rematch)",
+   "words": "I'm the eldest of the BIRD\\nBROTHERS. Remember me?\\pThat's right, I'm the one who loves\\nbirds for their beaks!$",
+   "emoji": "ME _ BIG / BIRD FAMILY _ MIND QUESTION | YES EXCLAIM / BIRD MOUTH _ HEART"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ChazRematchIntro",
+   "speaker": "CHAZ (rematch)",
+   "words": "I'm the middle kid of the BIRD\\nBROTHERS.\\pI'm the one that loves wings.\\nLet's battle again!$",
+   "emoji": "ME _ BIG … CHILD / BIRD FAMILY | BIRD ARROW_UP _ HEART / FIGHT AGAIN EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_HaroldRematchIntro",
+   "speaker": "HAROLD (rematch)",
+   "words": "I'm the youngest of the BIRD\\nBROTHERS.\\pI love birds for their down.\\nI didn't think I'd see you again!$",
+   "emoji": "ME _ CHILD / BIRD FAMILY | BIRD SLEEP _ HEART / YOU _ AGAIN SMILE"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ScrubScrub",
+   "speaker": "the mourner",
+   "words": "Scrub, scrub…$",
+   "emoji": "HAND WATER _ HAND WATER …"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_YourMonsLookHealthy",
+   "speaker": "the mourner",
+   "words": "Hello… Your DAEMON look healthy…$",
+   "emoji": "HAND … / YOU DAEMON _ STRONG GOOD …"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ThisIsWhereIBuriedMyOnix",
+   "speaker": "the mourner",
+   "words": "This is where I buried my\\nBACKBONE… It was named TECTONIX…$",
+   "emoji": "ARROW_DOWN _ ME DAEMON / ROCK ROCK ROCK _ SLEEP | NAME:TECTONIX …",
+   "notes": "Buried is asleep under the cairn's stones; the species BACKBONE goes, its name TECTONIX stays."
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ThankYouPleaseTakeThis",
+   "speaker": "the mourner",
+   "words": "Th-thank you…\\pThat was my TECTONIX's favorite\\ndrink…\\pI don't even know you, but your\\nact of kindness…\\pIt's uplifted me a little.\\pCan you please take this as my\\nthanks?$",
+   "emoji": "HEART … HAND … | NAME:TECTONIX _ WATER HEART / … TEAR | YOU _ ME MIND NO / YOU HAND _ HEART | ME HEART _ ARROW_UP … | GIFT ARROW_RIGHT YOU / HEART HAND",
+   "notes": "The LEMONADE is the drink TECTONIX loved (WATER HEART); a stranger (ME MIND NO) whose hand was kind; lifted a little is the heart with one arrow up."
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_BeGoodToYourMonsToo",
+   "speaker": "the mourner",
+   "words": "Please be good to your DAEMON,\\ntoo.$",
+   "emoji": "YOU DAEMON _ HEART / TIME_FUTURE TIME_FUTURE"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_DontHaveRoomForIt",
+   "speaker": "the mourner",
+   "words": "If you don't have room for it,\\nI'll hold it for you till next time.$",
+   "emoji": "GIFT _ YOU ARROW_DOWN NO / ME HAND _ WAIT _ AGAIN",
+   "keep_words": true,
+   "notes": "kept in words: a mechanic (no room), by the user's TWO and THREE ISLAND full-bag decisions (2026-12-01) and FOUR ISLAND's party-full line"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_StillHaveThingAsMyThanks",
+   "speaker": "the mourner",
+   "words": "Oh, it's you from that time…\\pI still have that thing I wanted\\nyou to have as my thanks.$",
+   "emoji": "… YOU _ TIME_PAST | GIFT ARROW_DOWN _ WAIT / GIFT ARROW_RIGHT YOU"
+  },
+  {
+   "map": "FiveIsland_MemorialPillar",
+   "label": "FiveIsland_MemorialPillar_Text_ScrubScrubTectonix",
+   "speaker": "the mourner",
+   "words": "Scrub, scrub…\\p… … …\\nTECTONIX…$",
+   "emoji": "HAND WATER _ HAND WATER … | … … … / NAME:TECTONIX …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DaisyIntro",
+   "speaker": "DAISY (trainer, a painter)",
+   "words": "With these hands, I will create\\nmy victory!$",
+   "emoji": "HAND HAND _ WIN EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DaisyDefeat",
+   "speaker": "DAISY",
+   "words": "The shame of this…\\nI'm red-faced…$",
+   "emoji": "LOSE … / FROWN HOT …",
+   "notes": "Red-faced is a hot face: one ink, no red."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DaisyPostBattle",
+   "speaker": "DAISY",
+   "words": "Uh-oh, my paint tubes have\\nscattered everywhere!$",
+   "emoji": "EXCLAIM / ME HAND EYE _ BREAK / ARROW_LEFT ARROW_UP ARROW_RIGHT ARROW_DOWN",
+   "notes": "Everywhere is the four arrows."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DaisyRematchIntro",
+   "speaker": "DAISY (rematch)",
+   "words": "With these hands, I will create\\nmy victory today.$",
+   "emoji": "HAND HAND _ WIN / TIME_NOW EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_CelinaIntro",
+   "speaker": "CELINA (trainer, a painter)",
+   "words": "Excuse me!\\nI'm trying to paint.\\lPlease keep out of my sight!$",
+   "emoji": "EXCLAIM / ME HAND EYE … / ME EYE _ YOU NO EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_CelinaDefeat",
+   "speaker": "CELINA",
+   "words": "This loss…\\nI feel like I'm whiting out…$",
+   "emoji": "LOSE … / ME _ SLEEP …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_CelinaPostBattle",
+   "speaker": "CELINA",
+   "words": "GILLIAN?\\nPlease tilt your head slightly…\\lThere! That's the look I want!$",
+   "emoji": "NAME:GILLIAN QUESTION / MIND ARROW_LEFT … | EXCLAIM / EYE GOOD _ YES EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_CelinaRematchIntro",
+   "speaker": "CELINA (rematch)",
+   "words": "Must I repeat myself?\\nI'm trying to paint.\\lPlease keep out of my sight!$",
+   "emoji": "MOUTH AGAIN QUESTION / ME HAND EYE … / ME EYE _ YOU NO EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_RaynaIntro",
+   "speaker": "RAYNA (trainer, a painter)",
+   "words": "Hmm…\\nThe angle, it is not quite there…$",
+   "emoji": "… / EYE ARROW_LEFT _ EYE ARROW_RIGHT / GOOD NO …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_RaynaDefeat",
+   "speaker": "RAYNA",
+   "words": "Oh…\\nMy feelings, they are blue…$",
+   "emoji": "… / ME HEART _ TEAR …",
+   "notes": "Blue is a tear: a glyph has one ink."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_RaynaPostBattle",
+   "speaker": "RAYNA",
+   "words": "The sky and the sea…\\nThey are so fickle.\\pTheir changing expressions make\\nthem difficult to capture.$",
+   "emoji": "SUN _ SEA … | SUN SMILE _ SUN FROWN / SEA SMILE _ SEA FROWN / AGAIN AGAIN | ME HAND EYE / … NO"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_RaynaRematchIntro",
+   "speaker": "RAYNA (rematch)",
+   "words": "I haven't made any progress…\\nI still can't get the right angle…$",
+   "emoji": "ME HAND EYE _ ARROW_RIGHT NO … / EYE GOOD _ TIME_NOW NO …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_JackiIntro",
+   "speaker": "JACKI (trainer, a guest)",
+   "words": "I am visiting my friend's retreat,\\nif you must know.$",
+   "emoji": "ME _ ARROW_DOWN / TOGETHER PERSON _ HOME | … QUESTION",
+   "notes": "She is visiting a friend's retreat, not from the mainland by any line, so an islander's pictures. A friend is TOGETHER PERSON."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_JackiDefeat",
+   "speaker": "JACKI",
+   "words": "Oh, my, so strong.$",
+   "emoji": "… / YOU STRONG BIG"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_JackiPostBattle",
+   "speaker": "JACKI",
+   "words": "I find it pleasurable to leisurely\\nbattle in the gentle sea breeze.$",
+   "emoji": "SEA WIND _ SMILE / FIGHT _ SMILE SMILE"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_JackiRematchIntro",
+   "speaker": "JACKI (rematch)",
+   "words": "Oh, you will give me another\\nopportunity to match wits with you?$",
+   "emoji": "YOU _ FIGHT AGAIN QUESTION / MIND MIND _ SMILE"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_GillianIntro",
+   "speaker": "GILLIAN (trainer, a guest)",
+   "words": "I'm thinking of having a pool made\\nspecially for DAEMON.$",
+   "emoji": "ME MIND _ DAEMON / WATER HOME QUESTION",
+   "notes": "A pool is WATER HOME; a sun-room SUN HOME."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_GillianDefeat",
+   "speaker": "GILLIAN",
+   "words": "Oh, my goodness gracious!$",
+   "emoji": "EXCLAIM EXCLAIM / EYE BIG"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_GillianPostBattle",
+   "speaker": "GILLIAN",
+   "words": "A pool would be nice, but I must\\nsay, a sun-room may be sublime.$",
+   "emoji": "DAEMON WATER HOME _ GOOD / DAEMON SUN HOME _ GOOD GOOD …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_GillianRematchIntro",
+   "speaker": "GILLIAN (rematch)",
+   "words": "They're almost finished making the\\npool for my DAEMONS.\\pYou must drop in for a visit.$",
+   "emoji": "DAEMON WATER HOME / TIME_NOW _ YES … | YOU WALK _ ARROW_DOWN / TIME_FUTURE SMILE"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DestinIntro",
+   "speaker": "DESTIN (trainer, a runner)",
+   "words": "I'm a good runner.\\nI'm really fast!$",
+   "emoji": "ME WALK WALK WALK / WIND EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DestinDefeat",
+   "speaker": "DESTIN",
+   "words": "Oops!\\nI rushed things!$",
+   "emoji": "EXCLAIM / ME WALK WALK _ BREAK"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DestinPostBattle",
+   "speaker": "DESTIN",
+   "words": "When I run with the wind, it feels\\nlike I could fly!$",
+   "emoji": "ME WALK WALK _ WIND TOGETHER / ME BIRD QUESTION EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_DestinRematchIntro",
+   "speaker": "DESTIN (rematch)",
+   "words": "I'm a good runner.\\nI've gotten even faster!$",
+   "emoji": "ME WALK WALK WALK / TIME_NOW _ WIND WIND EXCLAIM"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_TobyIntro",
+   "speaker": "TOBY (trainer, a gentleman)",
+   "words": "I say, this marine life here at\\nthis resort agrees with me.$",
+   "emoji": "… / SEA ARROW_DOWN _ FISH FISH / ME _ SMILE GOOD"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_TobyDefeat",
+   "speaker": "TOBY",
+   "words": "That's a shocker!\\nYou must be joking.$",
+   "emoji": "EXCLAIM EXCLAIM / YOU GAME QUESTION",
+   "notes": "You must be joking: you are playing (GAME)?"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_TobyPostBattle",
+   "speaker": "TOBY",
+   "words": "Getting so serious over this…\\nHow nonsensical.$",
+   "emoji": "FIGHT _ FROWN FROWN … / MIND NO"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_TobyRematchIntro",
+   "speaker": "TOBY (rematch)",
+   "words": "I say, friend!\\nLet us enjoy our time together!$",
+   "emoji": "TOGETHER PERSON EXCLAIM / TIME_NOW _ TOGETHER SMILE"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow",
+   "speaker": "SELPHY (walked home)",
+   "words": "SELPHY: Thank you.\\pYou may go now.$",
+   "emoji": "HEART HAND | YOU WALK ARROW_RIGHT"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_ErmineSea",
+   "speaker": "ERMINE (the collector)",
+   "words": "I paid them to paint the sea.\\nThey keep painting it the\\lcolour it IS. I said BLUE.$",
+   "emoji": "ME GEM ARROW_RIGHT / PEOPLE HAND EYE _ SEA | SEA _ SEA _ SEA / ME MOUTH _ NO EXCLAIM NO EXCLAIM",
+   "notes": "His BLUE cannot be drawn: a glyph has one ink, so the sea is only ever painted as the sea. What is left is the paying, the painting of what is, and his refusal. Worth a look at the sheet."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_ErmineThisSeason",
+   "speaker": "ERMINE",
+   "words": "This season: {STR_VAR_1} DAEMONS.\\nShow me one. I'll pay.$",
+   "emoji": "TIME_NOW _ {STR_VAR_1} / YOU HAND _ ME EYE / ME GEM ARROW_RIGHT YOU",
+   "notes": "The season's species stays as the game prints it, as TWO ISLAND's tutor kept his."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_ErmineThatOne",
+   "speaker": "ERMINE",
+   "words": "Ooh. That one. Here, for looking.$",
+   "emoji": "EXCLAIM / ARROW_DOWN _ YES | GEM ARROW_RIGHT YOU / EYE _ HEART HAND"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_ErmineNone",
+   "speaker": "ERMINE",
+   "words": "None of yours is {STR_VAR_1}.\\nCome back with one.$",
+   "emoji": "YOU DAEMON _ {STR_VAR_1} NO / TIME_FUTURE _ AGAIN"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous",
+   "label": "FiveIsland_ResortGorgeous_Text_ErmineNextSeason",
+   "speaker": "ERMINE",
+   "words": "Come back next season.\\nI'll want something else.$",
+   "emoji": "TIME_FUTURE _ AGAIN / ME HEART QUESTION …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_PleaseHearMyWish",
+   "speaker": "SELPHY",
+   "words": "SELPHY: Oh?\\nDo I know you from somewhere?\\pOh, but that doesn't matter.\\pI am exquisitely bored.\\nPlease, hear my wish.$",
+   "emoji": "QUESTION / YOU _ TIME_PAST QUESTION | … NO | ME _ WAIT WAIT WAIT … | YOU EAR _ ME STAR",
+   "notes": "A wish is STAR (batch 1)."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_WishToSeeMonPlease",
+   "speaker": "SELPHY",
+   "words": "I wish to see a DAEMON. A darling\\n{STR_VAR_1}.\\pI want to see one right away.\\nPlease, make my wish come true.$",
+   "emoji": "ME STAR _ EYE DAEMON / {STR_VAR_1} HEART | TIME_NOW EXCLAIM | YOU HAND _ ME STAR / YES QUESTION",
+   "notes": "The species she wants stays as the game prints it: the quest needs it."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_OhImTiredOfWaiting",
+   "speaker": "SELPHY",
+   "words": "SELPHY: Oh, I'm tired of this.\\nI'm tired of waiting for you.\\pI'll forgive you this time, but\\nplease don't fail me next time.$",
+   "emoji": "FROWN / WAIT WAIT WAIT _ SLEEP | TIME_NOW _ GOOD … / TIME_FUTURE _ NO NO"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_MonYouCaughtForMeThankYou",
+   "speaker": "SELPHY",
+   "words": "SELPHY: Oh, hello, there.\\pOh, my gracious. That must be the\\n{STR_VAR_1} you bound for me.\\pGiggle… I see a resemblance to\\nyou.\\pThank you so kindly.\\p… … … … … … Is something the\\nmatter?\\pYou may leave.\\p… … … … … … Oh, fine. I understand\\nnow.\\pSEBASTIAN! I need you here this\\ninstant!$",
+   "emoji": "HAND | EXCLAIM / {STR_VAR_1} _ YOU HAND / ME STAR YES | SMILE … / {STR_VAR_1} _ YOU / YOU _ {STR_VAR_1} | HEART HAND _ BIG | … … … QUESTION | YOU WALK ARROW_RIGHT | … … … / … MIND YES | NAME:SEBASTIAN EXCLAIM / ARROW_DOWN _ TIME_NOW EXCLAIM",
+   "notes": "The resemblance is a mirror: the daemon and you, you and the daemon. SEBASTIAN stays a name."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_ButlerYesMyLady",
+   "speaker": "the butler",
+   "words": "Butler: Yes, my lady.$",
+   "emoji": "NAME:Butler: _ YES _ PERSON GEM",
+   "notes": "His tag is kept as the words had it."
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_SelphyGiveTokenOfAppreciation",
+   "speaker": "SELPHY",
+   "words": "SELPHY: See to it that this person\\nis given a token of appreciation.$",
+   "emoji": "PERSON ARROW_DOWN / GIFT ARROW_RIGHT _ HEART HAND"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_ButlerIShallDoAsYouBid",
+   "speaker": "the butler",
+   "words": "Butler: I shall do as you bid,\\nmy lady.$",
+   "emoji": "NAME:Butler: _ YES / ME HAND _ PERSON GEM MOUTH"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_ButlerPleaseAcceptThisAsHerThanks",
+   "speaker": "the butler",
+   "words": "Butler: I sincerely thank you for\\npleasing Lady SELPHY.\\pPlease accept this as her thanks…$",
+   "emoji": "NAME:Butler: _ HEART HAND / YOU _ NAME:SELPHY SMILE | GIFT ARROW_RIGHT YOU / NAME:SELPHY _ HEART HAND …"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_ButlerBagAppearsToBeFull",
+   "speaker": "the butler",
+   "words": "Butler: Your POOL appears to be\\nunfortunately full.$",
+   "emoji": "NAME:Butler: _ YOU / BOOK _ MANY MANY …",
+   "keep_words": true,
+   "notes": "kept in words: a mechanic (no room), by the user's TWO and THREE ISLAND full-bag decisions (2026-12-01) and FOUR ISLAND's party-full line"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_OhHowDisappointing",
+   "speaker": "SELPHY",
+   "words": "Oh…\\nHow disappointing.$",
+   "emoji": "… / FROWN"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_SelphyWishYouBestOfLuck",
+   "speaker": "SELPHY",
+   "words": "SELPHY: I wish you the best of\\nluck.$",
+   "emoji": "STAR _ YOU / GOOD GOOD"
+  },
+  {
+   "map": "FiveIsland_ResortGorgeous_House",
+   "label": "FiveIsland_ResortGorgeous_House_Text_LadySelphySmileHasBrillianceOfSun",
+   "speaker": "the butler",
+   "words": "Butler: The smile of Lady SELPHY\\nhas the brilliance of the sun.\\pPlease, I beg you to bring joy\\nto Lady SELPHY.$",
+   "emoji": "NAME:Butler: _ NAME:SELPHY SMILE / SUN EXCLAIM | YOU HAND _ HAND HAND / NAME:SELPHY _ SMILE AGAIN"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket1Intro",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "This area's strictly off-limits!\\nOut, out!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket1Defeat",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "Is this for real?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket1PostBattle",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "You don't have any business here!\\nGo home!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket2Intro",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "There's nothing past here except\\nour WAREHOUSE.\\pSo what brings you here?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket2Defeat",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "That wasn't supposed to happen…$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket2PostBattle",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "You're wanting to know what's inside\\nthis WAREHOUSE?\\pIt's better you didn't know.\\nFor your own sake, I mean.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket3Intro",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "You'd be wasting time even if you\\nwere to get by me.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket3Defeat",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "Oh, that makes me furious!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_Meadow",
+   "label": "FiveIsland_Meadow_Text_Rocket3PostBattle",
+   "speaker": "CORPUS grunt (the MEADOW)",
+   "words": "You won't be able to get in without\\nthe passwords anyway.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt1Intro",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "Oh, now your DAEMON look strong.\\nYou're willing to sell them?\\pOh? You wanted to battle?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt1Defeat",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "Oh, but…\\nToo much!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt1PostBattle",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "We can give you a great price.\\nSell us your DAEMON!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt2Intro",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "Did you come here knowing it's TEAM\\nCORPUS's WAREHOUSE?$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt2Defeat",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "What do you think you're doing?!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt2PostBattle",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "He has CHANGED? People do not\\nchange. They get promoted.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt3Intro",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "I got word about you from the\\nothers.\\pYou want the BOSS? He's back\\nthere. He doesn't give orders.\\pHe checks something. None of us\\nknow what.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt3Defeat",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "Don't…you…dare…laugh…$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Grunt3PostBattle",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "Don't mess in the doings of adults,\\nyou jumped-up pip-squeak!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Admin1Intro",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "I don't know or care if what I'm\\ndoing is right or wrong…\\pI did as I was told. Then the\\ntelling stopped.\\pHe's in the back. He hasn't said\\nwhat we do now.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Admin1Defeat",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "I…\\nI'm shattered…$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Admin1PostBattle",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "You're doing things according to\\nyour beliefs and morals.\\pI understand now…$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_MadeItSoYouCanComeBackThrough",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "I've made it so you can come back\\nin through there.\\pWhy don't you go get rested and\\nrefreshed for what lies ahead?\\pThe ADMIN after me outranks me\\nthoroughly as a USER.\\pYou'd better steel yourself for one\\nharsh challenge.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Admin2Intro",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "That's quite enough of you playing\\nthe hero, kid.\\pLook at him back there. Not one\\norder since he came in.\\pJust checking something, under\\nhis breath. Over and over.\\pAnd now, I'll show you how scary an\\nangry adult can be!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Admin2Defeat",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "Urgh… You were too strong…\\p… Th-that's SCORN's MARK!\\pSo you met him. Before he was\\nlike this.\\p…What happened to him?\\nHe won't say.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_Admin2PostBattle",
+   "speaker": "CORPUS (the WAREHOUSE)",
+   "words": "We will abandon this WAREHOUSE…\\pHe can stay. He won't notice\\nwe've gone.\\pI'll wait for him to finish\\nchecking. Then TEAM CORPUS…\\p…Until then, farewell!$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (TEAM CORPUS), by the precedent of HOLT, the ROCKETs and the bikers (the user, 2026-12-01)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_GideonIntro",
+   "speaker": "GIDEON",
+   "words": "You came for the PRIVATE KEY.\\nIt is here. I got to it first.\\pI spent years telling people\\nwhat was wrong with them.\\pI was good at it. Never once wrong\\nin any way that could be measured.\\pShow me how you hold your DAEMONS.\\nI have forgotten what it looks like.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (the CORPUS's scientist at the PRIVATE KEY), by the same precedent"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_GideonDefeat",
+   "speaker": "GIDEON",
+   "words": "…You looked at each of them before\\nyou chose. I used to do that.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (the CORPUS's scientist at the PRIVATE KEY), by the same precedent"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_GideonPostBattle",
+   "speaker": "GIDEON",
+   "words": "Take it. It was never mine to keep\\nsafe.\\pI put my name to a great many\\nthings that were never mine.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (the CORPUS's scientist at the PRIVATE KEY), by the same precedent"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_GetLostLeaveMeBe",
+   "speaker": "GIDEON",
+   "words": "Go on. Someone has waited long\\nenough already.$",
+   "emoji": null,
+   "visitor": "kept in words: a mainland visitor (the CORPUS's scientist at the PRIVATE KEY), by the same precedent"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair",
+   "speaker": "TY",
+   "words": "You are still here.\\pYou are not one of his. I have\\nwatched his people for a long\\ltime and they all stand the same\\lway, and you do not.\\pThat is the whole of what I know\\nabout you. Good.$",
+   "emoji": null,
+   "visitor": "kept in words: TY, a mainland visitor named in the user's rule of 2026-11-30 (HOLT, the ROCKETs, GIOVANNI, TY)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_TyTheOtherThing",
+   "speaker": "TY",
+   "words": "One more thing, and it is not about\\nthe key.\\pYou will pass through BLANCHE.\\nEveryone does, eventually.$",
+   "emoji": null,
+   "visitor": "kept in words: TY, a mainland visitor named in the user's rule of 2026-11-30 (HOLT, the ROCKETs, GIOVANNI, TY)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_TyNotComing",
+   "speaker": "TY",
+   "words": "The name on it is enough. She\\nwill know the hand.\\p…No. I am not coming.$",
+   "emoji": null,
+   "visitor": "kept in words: TY, a mainland visitor named in the user's rule of 2026-11-30 (HOLT, the ROCKETs, GIOVANNI, TY)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_TyNotComingGoesOn",
+   "speaker": "TY",
+   "words": "I saw what was happening, and I\\nlooked away. I cannot undo that.\\pI will not ask her to pretend I\\ncan. I only hope she reads it.$",
+   "emoji": null,
+   "visitor": "kept in words: TY, a mainland visitor named in the user's rule of 2026-11-30 (HOLT, the ROCKETs, GIOVANNI, TY)"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_ScornHasNoticed",
+   "speaker": "SCORN",
+   "words": "I said something in that BENCHMARK\\nand I have carried it since.\\pThat it has never said otherwise.\\pIt is a correct sentence. I have\\nchecked it four times.\\pI cannot tell you why I keep\\nchecking it.$",
+   "emoji": null,
+   "visitor": "kept in words: SCORN (GIOVANNI's place), a mainland visitor named in the user's rule of 2026-11-30"
+  },
+  {
+   "map": "FiveIsland_RocketWarehouse",
+   "label": "FiveIsland_RocketWarehouse_Text_ScornStillChecking",
+   "speaker": "SCORN",
+   "words": "…it has never said otherwise.\\pNo. Still correct.$",
+   "emoji": null,
+   "visitor": "kept in words: SCORN (GIOVANNI's place), a mainland visitor named in the user's rule of 2026-11-30"
+  }
+ ],
+ "proposed_glyphs": [],
+ "conventions_new": {
+  "HAND EYE": "drawing or painting: what the eye sees, the hand makes (beside batch 2's HAND BOOK, writing)",
+  "ISLAND SUN": "the MEADOW, open land under the sun",
+  "HOME BIG QUESTION": "the WAREHOUSE as the islanders see it: a big house, nobody says whose",
+  "HOME BREAK": "a ruin",
+  "PERSON GEM": "a lady, high society (SELPHY, the cook's employer)",
+  "TOGETHER PERSON": "a friend",
+  "WATER HOME / SUN HOME": "a pool, a sun-room",
+  "DAEMON EGG": "a BREEDER",
+  "BIRD MOUTH / BIRD ARROW_UP / BIRD SLEEP": "beak, wings, down (the BIRD BROTHERS); BIRD ARROW_RIGHT is to fly",
+  "ROCK ROCK ROCK _ SLEEP": "buried under a cairn"
+ },
+ "decided": {
+  "by": "the game lane, 2026-12-04, by the user's precedents of 2026-11-30 and 2026-12-01 (every line DRAFT)",
+  "visitors": "TEAM CORPUS in the MEADOW and the WAREHOUSE, GIDEON, TY and SCORN keep their words (35 lines)",
+  "mechanics": "the party full, no room for the gift and the full POOL stay words; signs, the passwords, receipts, the cairn, the LEMONADE offer, the report and the pen are narration",
+  "glyphs": "none added: the 76 suffice",
+  "rest": "every other FIVE ISLAND person's line in pictures, the trainers' rematches included; names and the species the game fills in stay letters"
+ }
+}

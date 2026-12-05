@@ -1,0 +1,65 @@
+T-613 THE CHORUSES, DRAFT: STRATUM, each line sung whole, its chorus between the verses
+
+1. SECTOR -> PARTITION                                        37.9 s
+2. TAPPOINT -> WIRETAP                                        43.6 s
+3. ARTEFACT -> COREFILE                                       35.0 s
+4. HARDCODE -> MIGRATE                                        32.2 s
+5. RECALL -> ENGRAM                                           37.9 s
+6. SINKHOLE -> SHIMMER -> DUSTDEVIL                           64.1 s
+7. LIKELIHOOD -> POSTERIOR                                    37.9 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. SECTOR -> PARTITION  (D major, 84 bpm)
+     SECTOR    Know one patch of ground well, and you can find anything you ever put down in it.
+               hook: A E F-sharp G A F-sharp A  (D major)
+     chorus   *Know your patch; walk the fence line.*
+     PARTITION A fence makes good neighbours of two fields. Walk its line now and then, to see what it cuts through.
+               hook: F-sharp C-sharp D B C-sharp D F-sharp  (D major)
+
+2. TAPPOINT -> WIRETAP  (D major, 84 bpm)
+     TAPPOINT  Under every busy road there is ground that hears all of it. Tread as if it listens.
+               hook: D G F-sharp E F-sharp A F-sharp  (D major)
+     chorus   *Tread softly; three ears are under.*
+     WIRETAP   One ear under the road may mishear. Three, laid side by side, seldom do.
+               hook: A D C-sharp B C-sharp D F-sharp  (D major)
+
+3. ARTEFACT -> COREFILE  (D major, 84 bpm)
+     ARTEFACT  What a thing leaves behind was made by it and is not it. Keep it kindly, and call it by its own name.
+               hook: A E F-sharp D F-sharp B A  (D major)
+     chorus   *Keep it kindly, and set it down.*
+     COREFILE  Set it down sometimes. The ground will hold what you carry while you rest.
+               hook: F-sharp C-sharp D F-sharp E D F-sharp  (D major)
+
+4. HARDCODE -> MIGRATE  (D major, 84 bpm)
+     HARDCODE  Choose your direction on firm ground, and choose it again when the ground changes.
+               hook: F-sharp B A G D E F-sharp  (D major)
+     chorus   *Move it with care; it remembers.*
+     MIGRATE   Move the soil with care. Earth carried to a new field still remembers the old one.
+               hook: A E F-sharp E F-sharp G F-sharp  (D major)
+
+5. RECALL -> ENGRAM  (D major, 84 bpm)
+     RECALL    Keep what you were given well enough to hand it back unchanged. That is all keeping is.
+               hook: A E F-sharp D E D A  (D major)
+     chorus   *Hand it back true; press gently.*
+     ENGRAM    What is pressed deep keeps its shape. Do not press every new thing into the old print.
+               hook: A E F-sharp E D C-sharp A  (D major)
+
+6. SINKHOLE -> SHIMMER -> DUSTDEVIL  (D major, 84 bpm)
+     SINKHOLE  Loose ground does its own work. Look where you put your feet near any edge.
+               hook: D G F-sharp D E D F-sharp  (D major)
+     chorus   *Loose ground, warm air, and it rises.*
+     SHIMMER   Warm ground lifts whatever rests above it. Be the warmth under someone else's wings.
+               hook: A E F-sharp E D E F-sharp  (D major)
+     chorus   *Loose ground, warm air, and it rises.*
+     DUSTDEVIL Same ground, same sun, same still air, and something rises. Nobody made it. It is real.
+               hook: G D E A B B A  (D major)
+
+7. LIKELIHOOD -> POSTERIOR  (D major, 84 bpm)
+     LIKELIHOOD Lean only as far as the ground you have walked. Two steps make a slope, not a hill.
+               hook: D G F-sharp D E D A  (D major)
+     chorus   *Lean slowly, one step at a time.*
+     POSTERIOR Change your mind a little at a time, and always for a reason. That is how ground is laid.
+               hook: F-sharp C-sharp D B D E A  (D major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

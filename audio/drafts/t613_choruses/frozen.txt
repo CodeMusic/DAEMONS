@@ -1,0 +1,38 @@
+T-613 THE CHORUSES, DRAFT: FROZEN, each line sung whole, its chorus between the verses
+
+1. TELL -> COLDREAD                                           22.7 s
+2. INSTINCT -> IMPULSE                                        26.7 s
+3. LOCKFILE -> STALEMATE                                      26.7 s
+4. STOPGRAD -> PERMAFROST                                     28.7 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. TELL -> COLDREAD  (G major, 120 bpm)
+     TELL      Before the move, a twitch of one ear. The whole frozen pond sees it.
+               hook: B D A B C D B  (G major)
+     chorus   *One ear, one breath, the words.*
+     COLDREAD  A breath on the window. The words appear before they are written.
+               hook: G B B G A G D  (G major)
+
+2. INSTINCT -> IMPULSE  (G major, 120 bpm)
+     INSTINCT  Snow over everything. The feet already know where the path is.
+               hook: G B A B E D B  (G major)
+     chorus   *Snow on all; the feet know the way.*
+     IMPULSE   Hair over the eyes, snow over the field. The charge goes on, true, through the white.
+               hook: B D G A D C D  (G major)
+
+3. LOCKFILE -> STALEMATE  (G major, 120 bpm)
+     LOCKFILE  A small shape before a closed door. Snow on its back, and no footprints coming.
+               hook: B D E D D F-sharp D  (G major)
+     chorus   *Snow on their backs, and ice between.*
+     STALEMATE Two shapes on the ice, each waiting. The ice between them thickens.
+               hook: D F-sharp E F-sharp A G D  (G major)
+
+4. STOPGRAD -> PERMAFROST  (G major, 120 bpm)
+     STOPGRAD  Still water around one stone. Everything flows past; nothing flows back.
+               hook: G B C D B C B  (G major)
+     chorus   *One stone, an old river, held still.*
+     PERMAFROST Under the frost, an old river, held exactly. Its banks are somewhere else now.
+               hook: B D C D C F-sharp D  (G major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

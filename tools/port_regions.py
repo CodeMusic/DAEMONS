@@ -220,6 +220,11 @@ def main():
         raw = open(path, encoding="utf-8").read()
         if new in raw:
             print(f"  authored  {os.path.relpath(path, GBA)}  already written")
+        elif old not in raw and "SevenIsland_Text_IslandsMadeInSevenDays::" in raw and re.search(
+                r"T-657, DRAFT[^\n]*\nSevenIsland_Text_IslandsMadeInSevenDays::\n(?:[ \t]*\.string [^\n]*\n)*?[ \t]*\.string \"[^\n]*\{E_", raw):
+            #  Later work (T-657 batch 7, 2026-12-04): the old woman now speaks in pictures; THE MARGINS stays a
+            #  name in them, and the joke is drawn (DAEMONS docs/drafts/t657/speech7.json). Nothing to write.
+            print(f"  authored  {os.path.relpath(path, GBA)}  in pictures since (T-657), left")
         elif old not in raw:
             raise SystemExit(f"  ABORT: authored block not found in {path}")
         else:

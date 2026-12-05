@@ -441,3 +441,160 @@ For `port_t657.py` to write this batch:
 - add the twelve THREE ISLAND `text.inc` files to `FILES` (`data/text/trainers.inc` is already there).
 
 `emoji_with_spoon` needs SPOON in the vocabulary and the charmap (`genemojifont.py`) before it can replace `emoji`.
+
+## Batch 4: FOUR ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04 while the user was away, by the precedents the user set for batches 2
+and 3 on 2026-12-01. No new glyph: the 76 suffice. One question went to the user (below).*
+
+### Decided by precedent (the user's choices of 2026-12-01)
+
+1. **Visitors**: AL (the rival, on his EGG) and the CORPUS grunt in STILLFALL CAVE keep their words, 7 lines.
+2. **Mechanics stay words**: the DAY-CARE's no room for the EGG, money short, the party full, and the price before
+   YES/NO (`DayCare_Text_ItWillCostX`). The two receipts (`ReceivedEgg`, `TookBackMon`) are narration.
+3. **TULIKKO speaks in pictures**, as the GARDEN OF ECHOES' hare, magpie and mole do: an islander, and every person an
+   animal. Its sparks are `FIRE ARROW_UP`; the conjugate light's two colours are `FIRE TOGETHER FIRE`.
+4. **The DAY-CARE couple speak in pictures** (`data/text/day_care.inc`, printed only on FOUR ISLAND; Route 5's man
+   has his own words). The DAY-CARE is `DAEMON HOME`; a wife or husband `HEART PERSON`; the species and levels the
+   game fills in stay as printed. The one-daemon rule is drawn, as ONE ISLAND's MIK rule was.
+5. **The BLOCK WRITE tutor speaks in pictures** (his words live in the centre's file): the move is
+   `BIG ARROW_DOWN FIGHT`, a weight coming down; the party menu and YES/NO stay words, as TWO ISLAND's tutor.
+6. **CORPUS is kept as a name** (`NAME:CORPUS`), as names stay letters.
+
+### Asked (T-657, 2026-12-04) -- answered the same day: words, as a visitor
+
+**PHLEGMATIC** was born on FOUR ISLAND and sits on the REVIEW BOARD. Her 8 lines (her house, STILLFALL CAVE) stay in
+words until the user answers; `emoji_proposed` on each holds the pictures, ready to move into `emoji`. The
+recommendation is words: she has lived on the mainland, and the islanders around her answer in pictures. **The user
+chose "Words, as a visitor" (2026-12-04)**: her lines stay words, and `emoji_proposed` is kept as the draft not taken.
+
+Built: FOUR ISLAND **40 lines in pictures** across 5 files (the town 9, the tutor's house 1 and his 4 in the
+centre's file, the centre's 3 islanders, the mart 2, the DAY-CARE 21); **21 kept in words** (8 PHLEGMATIC's, asked;
+7 visitors'; 6 mechanics and narration). The widest built line is 150px. `speech4.json` carries the decisions.
+
+## Batch 5: FIVE ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04 (the session's second loop), by the precedents the user set on
+2026-11-30 and 2026-12-01. No new glyph: the 76 suffice. Nothing new was asked.*
+
+### Decided by precedent
+
+1. **Visitors keep their words** (35 lines): TEAM CORPUS in the MEADOW (three grunts) and in the WAREHOUSE (three
+   grunts and two admins), GIDEON at the PRIVATE KEY, TY and SCORN. They are 9.40's own list (HOLT, the ROCKETs,
+   GIOVANNI, TY) and batch 4's CORPUS grunt. The WAREHOUSE is the island's one place where nobody speaks in pictures.
+2. **The three no-room lines stay words**: the EGG man's party full, the mourner's "I'll hold it for you", the butler's
+   full POOL. Each carries its drafted pictures as the alternative.
+3. **Narration stays words**: the sign, both passwords at the door, the receipts, the cairn, the LEMONADE offer, the
+   pen and the report on the PORT monitor, ERMINE's ¥1000 and the hotel paper.
+4. **Names stay letters**: TECTONIX, VERA, GILLIAN, SELPHY, SEBASTIAN; the species the game fills in
+   (`{STR_VAR_1}`, `{STR_VAR_2}`) are kept, because SELPHY's and ERMINE's quests need them. The butler's `Butler:` tag
+   is kept as the words had it (the tool keeps only capital tags, so his is written `NAME:Butler:`).
+5. **JACKI** says she is visiting a friend's retreat, but no line says she is from the mainland, so she speaks in
+   pictures.
+
+Built: FIVE ISLAND **88 lines in pictures** across 12 files (the town 2, the two houses 2, the LOST CAVE 9, the
+Center 2, the WATER LABYRINTH 8, the MEMORIAL PILLAR 16, RESORT GORGEOUS 27, SELPHY's house 11, and 11 rematch intros
+in `data/text/trainers.inc`); **35 visitors' and 3 no-room lines in words**. The widest line is 104px. `speech5.json`
+carries every line, its decision and its notes.
+
+### New conventions
+
+`HAND EYE` is drawing or painting (beside batch 2's HAND BOOK, writing). The MEADOW is `ISLAND SUN`, and the WAREHOUSE,
+as the islanders see it, `HOME BIG QUESTION`. A ruin is `HOME BREAK`; a lady `PERSON GEM`; a friend `TOGETHER PERSON`;
+a pool `WATER HOME` and a sun-room `SUN HOME`; a BREEDER `DAEMON EGG`; the BIRD BROTHERS' beak, wings and down
+`BIRD MOUTH`, `BIRD ARROW_UP`, `BIRD SLEEP` (to fly is `BIRD ARROW_RIGHT`); buried `ROCK ROCK ROCK _ SLEEP`.
+
+### Kept by the pictures
+
+- **The LOST CAVE's two hints**: LAWSON's boulders are counted (`ROCK ROCK ROCK _ MANY?`), and LAURA's right tunnel
+  goes on while the wrong one brings you round again.
+- **FOUR ISLAND by flying** is four ISLAND, ONE ISLAND's counting.
+
+### See these first
+
+1. **The islander who drew the island** (House 1): `TIME_PAST _ ME HAND EYE _ ISLAND / HOME HOME HOME _ ROCK ROCK ROCK |
+   PEOPLE _ EYE NO | ME HAND EYE / … _ ARROW_UP EYE | MOUTH MOUTH MOUTH _ AGAIN AGAIN / MOUTH _ ME`. The three words
+   are three mouths, said again; the voice is ME.
+2. **ERMINE's sea**: `ME GEM ARROW_RIGHT / PEOPLE HAND EYE _ SEA | SEA _ SEA _ SEA / ME MOUTH _ NO! NO!`. His BLUE
+   cannot be drawn: a glyph has one ink, so the sea is only ever painted as the sea.
+3. **SELPHY's thanks**: the resemblance is a mirror, `{STR_VAR_1} _ YOU / YOU _ {STR_VAR_1}`.
+
+## Batch 6: SIX ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04, by the user's precedents. No new glyph. One question went to the user.*
+
+### Decided by precedent
+
+1. **Visitors keep their words** (6 lines): AL in the Center, the CORPUS grunt on OUTCAST ISLAND, GIDEON at the PRIVATE KEY.
+2. **The DRIVE girl's full POOL stays words.** Signs, the ruin door's dots and prompts, the WANTED notice, the blank chart and
+   the PRIVATE KEY's receipt are narration.
+3. **Names, types, moves and numbers the game fills in stay as printed**: MELANCHOLIC, MIA, YIELD, SWARM, DRIVE, and the
+   DRIVE girl's measurements (`{STR_VAR_2}`, `{STR_VAR_3}`; port_t657.py now measures `{STR_VAR_3}` as twelve W). The word
+   inches is gone. The neighbour's 67.0 inches cannot be drawn (no digits): what is left is the exactness and who measured it.
+4. **The hints are kept**: HECTOR's drawn door, LAYTON's places where the grass will not grow, the trade-with-an-item tip
+   (`DAEMON HAND GIFT / LINK _ BIG`).
+5. **JONAH's pun** ("appeal": an orange peel, a ringing bell) cannot be drawn; it becomes a word turned over, FOOD? MUSIC?
+
+### Asked (T-657, 2026-12-04) -- answered: words, as a visitor
+
+**The doctrine's scientist** on GREEN PATH (bible 4.33) came to SIX ISLAND for somewhere with nobody to check him. His 8
+steps stay in words *(the user, 2026-12-04: "Words, as a visitor")*; `emoji_proposed` keeps the pictures that were offered. *Recommended: words, as a visitor* -- he
+is allowed to say the whole doctrine at length (4.33), and pictures would turn his overshoot into the island's own voice.
+
+Built: SIX ISLAND **130 lines in pictures** across 12 files (the town 2, the house 1, the mart 2, the Center 2, GREEN PATH 3,
+OUTCAST ISLAND 17, RUIN VALLEY 17, THE SAME BUSH 36, WATER PATH 23, its two houses 9, and 18 rematch intros in
+`data/text/trainers.inc`); **14 in words** (6 visitors', 8 the doctrine's, asked) and 1 no-room line. The widest is 91px.
+
+New conventions: no luck is `STAR NO`; townies `MANY HOME PEOPLE`; a flashy hat `CLOTHES STAR`; a little brother
+`CHILD FAMILY`; evolving by trade `DAEMON LINK DAEMON _ BIG`; SIX ISLE PORT six ISLAND and a BOAT; JOANA's refrain
+"Am I the only girl like that?" is `ME … PEOPLE NO?`, the same page each time.
+
+## Batch 7: SEVEN ISLAND -- DRAFT, built 2026-12-04
+
+*Drafted and built by the game lane on 2026-12-04, by the user's precedents. No new glyph. One question went to the user.
+The last island: every island's people now speak in pictures.*
+
+### Decided by precedent
+
+1. **Mechanics stay words**: the host's save prompt before the hidden room's battle, the TIME ATTACK rules (no EXP. Points
+   or money) and the time the game fills in. The dance's receipt ("{PLAYER} danced the UPTIME Dance!"), the far rumble at
+   the TANOBY KEY and the draw in the hidden room are narration; the signs are signs.
+2. **The tutor speaks in pictures** (FOUR ISLAND's BLOCK WRITE tutor): SPIN UP stays a name, and the party menu and YES/NO
+   stay words.
+3. **Names, moves and what the game fills in stay as printed**: THE MARGINS, SPIN UP, SPIKE, CHOLERIC, NYA, LEX, EVE, JON,
+   CLIFFORD, UPTIME, and the visiting USER's name in the hidden room (`{STR_VAR_1}`).
+4. **The rules are carried by the pictures**: three daemons a side, because the room below is not strong
+   (`DAEMON DAEMON DAEMON / FIGHT / DAEMON DAEMON DAEMON _ YES?`); the two pairs' two-daemon rule, as ONE ISLAND's twins.
+5. **The hints are kept**: the Center's connections (`ISLAND _ LINK LINK`), RODETTE's sleeping daemons, BENJAMIN's other
+   ruins with other sleepers.
+6. **UPTIME's hum** is pictures with its tag (`UPTIME: MUSIC! MUSIC!`), as the GARDEN's animals speak.
+
+### Asked (T-657, 2026-12-04) -- answered: words, as a place built from the mainland
+
+**USER TOWER's people** (the receptionist, the OWNER on the roof, two challengers in the lobby; 18 lines). The island's own
+sign calls it "a tower somebody built later", where USERS gather from all over. They stay in words *(the user, 2026-12-04: "Words")*;
+`emoji_proposed` keeps the pictures that were offered. *Recommended: words, as a place built from the mainland.* DARIO and RODETTE, the
+trainers outside its door, are islanders and speak in pictures.
+
+Built: SEVEN ISLAND **110 lines in pictures** across 10 files (the town 6, the house 8, the mart 3, the Center 3, LONG DROP 27,
+its way in 20, its house 5, TANOBY RUINS 12, outside the tower 6, and 20 rematch intros in `data/text/trainers.inc`); **22 in
+words** (18 the tower's, asked; 3 mechanics; 1 narration). The widest is 116px.
+
+New conventions: THE MARGINS a name; USER TOWER `HOME ARROW_UP ARROW_UP`; a POKé BOX `DAEMON HOME`; a mystic daemon
+`DAEMON STAR`; the stone chamber `ROCK HOME`; dancing `MUSIC WALK`; a fan club `HEART PEOPLE`; shoes `CLOTHES ARROW_DOWN`;
+bravo `HAND HAND`; an argument with oneself `ME MOUTH FIGHT ME`; ten ferries ten BOAT; SEVEN ISLAND seven ISLAND.
+
+### See these first
+
+1. **Why THE MARGINS** (the old woman in the town): `THE MARGINS | ISLAND ISLAND _ BREAK … | … CHILD CHILD _ MIND YES |
+   NO NO … | MANY HOME _ HAND BOOK / BOOK BOOK _ BOOK NO | ISLAND ISLAND ISLAND / ISLAND _ BOOK NO`. The mainland wrote
+   until it ran out of paper, and there were still islands.
+2. **CHOLERIC's worst argument** (the black belt in LONG DROP, a Fame Checker fact): `ME MOUTH FIGHT ME / WIN … FROWN FROWN`.
+3. **DARIO's future**: `YOU TIME_FUTURE / PEOPLE PEOPLE PEOPLE | YOU _ PEOPLE / LINK STAR …`, linked to each other by a
+   strange power.
+
+## T-657 done, 2026-12-04
+
+Every island's people speak in pictures: ONE to SEVEN ISLAND and the GARDEN OF ECHOES, 584 lines in all, every line
+DRAFT. Kept in words by the user's answers: the mainland's visitors (HOLT, the ROCKETs and CORPUS, GIOVANNI and SCORN, TY,
+AL, GIDEON, the bikers, PHLEGMATIC, the doctrine's scientist), USER TOWER's people, and the mechanics and narration.

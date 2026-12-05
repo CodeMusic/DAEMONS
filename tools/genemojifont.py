@@ -47,6 +47,7 @@ if "--write" in sys.argv[1:-1] and not sys.argv[sys.argv.index("--write") + 1].s
 SPEECH = os.environ.get("T657_SPEECH") or os.path.join(ROOT, "docs", "drafts", "t657", "speech.json")
 SPEECH2 = os.environ.get("T657_SPEECH2") or os.path.join(os.path.dirname(SPEECH), "speech2.json")   # batch 2
 SPEECH3 = os.environ.get("T657_SPEECH3") or os.path.join(os.path.dirname(SPEECH), "speech3.json")   # batch 3
+SPEECH4 = os.environ.get("T657_SPEECH4") or os.path.join(os.path.dirname(SPEECH), "speech4.json")   # batch 4
 LATIN = os.path.join(GBA, "graphics", "fonts", "latin_normal.png")
 CHARMAP = os.path.join(GBA, "charmap.txt")
 STDPAL = os.path.join(GBA, "graphics", "text_window", "stdpal_0.pal")
@@ -1429,6 +1430,8 @@ def report():
         sections += [("GARDEN", d2["garden"]), ("TWO ISLAND", d2["two_island"])]
     if os.path.exists(SPEECH3):          # T-657 batch 3: THREE ISLAND
         sections += [("THREE ISLAND", json.load(open(SPEECH3))["three_island"])]
+    if os.path.exists(SPEECH4):          # T-657 batch 4: FOUR ISLAND
+        sections += [("FOUR ISLAND", json.load(open(SPEECH4))["four_island"])]
     for title, entries in sections:
         over, total = [], 0
         for e in entries:

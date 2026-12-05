@@ -1,0 +1,28 @@
+T-613 THE CHORUSES, DRAFT: HARDENED, each line sung whole, its chorus between the verses
+
+1. BOOTROM -> FIRMWARE -> BIGIRON                             45.7 s
+2. SINGLETON -> PAIRWISE -> FEDERATED                         36.8 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. BOOTROM -> FIRMWARE -> BIGIRON  (E-flat major, 108 bpm)
+     BOOTROM   Begin the same way every morning, and the rest of the day can be anything.
+               hook: E-flat B-flat A-flat G A-flat B-flat G  (E-flat major)
+     chorus   *Same start, same armour, still here.*
+     FIRMWARE  Armour worn long enough grows into the body. Change it while you still can.
+               hook: B-flat E-flat F E-flat D E-flat G  (E-flat major)
+     chorus   *Same start, same armour, still here.*
+     BIGIRON   Old is what we call a thing that has outlasted every reason to replace it.
+               hook: E-flat A-flat B-flat F G A-flat B-flat  (E-flat major)
+
+2. SINGLETON -> PAIRWISE -> FEDERATED  (E-flat major, 108 bpm)
+     SINGLETON Standing alone for everyone is a strength, and a weight. Let someone stand for you once.
+               hook: E-flat B-flat A-flat G A-flat A-flat B-flat  (E-flat major)
+     chorus   *Alone, then two, then a window.*
+     PAIRWISE  Two who check each other stand firmer than one who is sure.
+               hook: B-flat F E-flat F E-flat D G  (E-flat major)
+     chorus   *Alone, then two, then a window.*
+     FEDERATED Keep what you saw. Share what you learned. A wall can have a window in it.
+               hook: E-flat A-flat B-flat G B-flat A-flat G  (E-flat major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

@@ -1,0 +1,126 @@
+T-613 THE CHORUSES, DRAFT: GROWTH, each line sung whole, its chorus between the verses
+
+1. ROVERCUB -> ROVERSEER -> ROVERBYTE                         43.7 s
+2. SPRAWL -> SKEW -> BADSEED                                  48.7 s
+3. SNARE -> HONEYPOT -> TARPIT                                48.7 s
+4. BOOTSTRAP -> ENSEMBLE                                      33.2 s
+5. PRIMER -> SYLLABUS -> CURRICULUM                           56.2 s
+6. SPRAWL -> SKEW -> GOLDSET                                  48.7 s
+7. WHIM -> CAPRICE -> ABANDON                                 53.7 s
+8. STARVED -> QUOTA                                           30.7 s
+9. STUMP -> BOOSTING -> CANOPY                                46.2 s
+10. WARMUP -> SHAPING -> POLICY                               46.2 s
+11. SPARRING -> CHECKMATE                                     33.2 s
+12. FEWSHOT -> ZEROSHOT                                       33.2 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. ROVERCUB -> ROVERSEER -> ROVERBYTE  (F major, 96 bpm)
+     ROVERCUB  Mind what you carry the small ones past. They are keeping all of it.
+               hook: F G F A G A C  (F major)
+     chorus   *Carried, then the window, the door.*
+     ROVERSEER A thing kept indoors grows toward the window.
+               hook: C D D B-flat A C A  (F major)
+     chorus   *Carried, then the window, the door.*
+     ROVERBYTE Go outside and check. The things you were surest of are the first that need it.
+               hook: C D F E F G C  (F major)
+
+2. SPRAWL -> SKEW -> BADSEED  (F major, 96 bpm)
+     SPRAWL    Grow a little every night, wherever there is room. By summer it will look planned.
+               hook: F G F G B-flat A C  (F major)
+     chorus   *It grows the way it was fed.*
+     SKEW      Turn the pots now and then, or every seedling bends toward the one light.
+               hook: A B-flat C A G C A  (F major)
+     chorus   *It grows the way it was fed.*
+     BADSEED   Keep a note of what you fed it. One day you will want to know why it grew so.
+               hook: F G A F E F A  (F major)
+
+3. SNARE -> HONEYPOT -> TARPIT  (F major, 96 bpm)
+     SNARE     Not every open flower is offering. Look at what lies at its feet.
+               hook: F G A A B-flat A C  (F major)
+     chorus   *What opens can hold fast.*
+     HONEYPOT  A gate left open in a tidy garden was left open on purpose.
+               hook: C D E D E G A  (F major)
+     chorus   *What opens can hold fast.*
+     TARPIT    Some soil does not hold you up. It holds you. Step lightly where nothing has grown for years.
+               hook: F G F B-flat C C A  (F major)
+
+4. BOOTSTRAP -> ENSEMBLE  (F major, 96 bpm)
+     BOOTSTRAP Sow the same few seeds six times and you get six gardens. Walk all six before you trust one.
+               hook: F G B-flat A B-flat D C  (F major)
+     chorus   *Many gardens walked, then one hedge.*
+     ENSEMBLE  A hedge answers the wind better than any branch, and no branch can say which leaf did it.
+               hook: C D C E D E A  (F major)
+
+5. PRIMER -> SYLLABUS -> CURRICULUM  (F major, 96 bpm)
+     PRIMER    Start where it is easy, and make it a little harder each day. That is the whole of practice.
+               hook: F G F C B-flat A C  (F major)
+     chorus   *A little more, in order.*
+     SYLLABUS  Plant in rows and the rows are easy to tend. Leave one corner wild, for what nobody listed.
+               hook: C D C E F G C  (F major)
+     chorus   *A little more, in order.*
+     CURRICULUM Given the right things in the right order, almost anything can grow. The order was a gift.
+               hook: C D D E D E A  (F major)
+
+6. SPRAWL -> SKEW -> GOLDSET  (F major, 96 bpm)
+     SPRAWL    Grow a little every night, wherever there is room. By summer it will look planned.
+               hook: F G F G B-flat A C  (F major)
+     chorus   *Measure the measuring stick.*
+     SKEW      Turn the pots now and then, or every seedling bends toward the one light.
+               hook: A B-flat C A G C A  (F major)
+     chorus   *Measure the measuring stick.*
+     GOLDSET   Even the measuring stick was cut by somebody. Measure it too, once a season.
+               hook: C D B-flat B-flat G A C  (F major)
+
+7. WHIM -> CAPRICE -> ABANDON  (F major, 96 bpm)
+     WHIM      A seed on the wind lands where the wind lands. It still has to root there by itself.
+               hook: A B-flat A F F A C  (F major)
+     chorus   *Land, listen, close the gate.*
+     CAPRICE   A flower that opens with the sun is not fickle. It is listening. Learn what it listens to.
+               hook: C D E G B-flat G A  (F major)
+     chorus   *Land, listen, close the gate.*
+     ABANDON   Before you let go of the ground, close the gate behind you. Someone tends what you leave.
+               hook: C D C D C A C  (F major)
+
+8. STARVED -> QUOTA  (F major, 96 bpm)
+     STARVED   A seed in good soil can still go hungry for light. Turn the pot toward it.
+               hook: F G F B-flat A G C  (F major)
+     chorus   *Turn the pot. Turn it in time.*
+     QUOTA     Light given late still opens a flower. It cannot give back the weeks in the dark.
+               hook: F G A C C G A  (F major)
+
+9. STUMP -> BOOSTING -> CANOPY  (F major, 96 bpm)
+     STUMP     One small question, asked well, is a better start than many asked badly.
+               hook: A B-flat G F B-flat A C  (F major)
+     chorus   *One tree, then all the wood.*
+     BOOSTING  A tree learns most at the branch that broke. Look there first in spring.
+               hook: C D C E A G C  (F major)
+     chorus   *One tree, then all the wood.*
+     CANOPY    One tree is easy to mislead. A wood remembers more than any of its trees.
+               hook: C D D E B-flat C A  (F major)
+
+10. WARMUP -> SHAPING -> POLICY  (F major, 96 bpm)
+     WARMUP    Stretch before you reach. The long reach is made of many short mornings.
+               hook: F G B-flat B-flat C B-flat A  (F major)
+     chorus   *Practise it, then ask it why.*
+     SHAPING   Whatever you reward, you will get more of. Be very sure it was the thing you meant.
+               hook: F G A A B-flat C A  (F major)
+     chorus   *Practise it, then ask it why.*
+     POLICY    A habit is a lesson that stopped asking why. Prune it once a season.
+               hook: C D C C B-flat C A  (F major)
+
+11. SPARRING -> CHECKMATE  (F major, 96 bpm)
+     SPARRING  Lose often while it costs nothing. Every lost round puts down a root.
+               hook: F G F A G B-flat C  (F major)
+     chorus   *Lose it early, prune it early.*
+     CHECKMATE Prune early and a tree has few ways left to grow wrong. Late pruning is only a fight.
+               hook: C D F E F F A  (F major)
+
+12. FEWSHOT -> ZEROSHOT  (F major, 96 bpm)
+     FEWSHOT   A dry garden knows what one cup of water is worth. Do not drown it to be kind.
+               hook: F G A G D C A  (F major)
+     chorus   *One cup, then none, still it grows.*
+     ZEROSHOT  Some seeds know their flower without being shown. Ask them how, and the answer stays in the ground.
+               hook: F G F D G F A  (F major)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

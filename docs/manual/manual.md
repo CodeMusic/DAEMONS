@@ -535,11 +535,15 @@ stay; the new ones wait for the new part. People keep their colour. Some USERS' 
 Some places in DAEMONS are mentioned by no sign and no one. Finding them is the game. If you find one, please keep it
 out of bug reports, so the next player can find it too.
 
-## Pictures for words {#pictures}
+## Two ways of speaking {#speaking}
 
-Not everyone in the world speaks in words. Some people answer in small pictures instead, a few at a time, set apart
-like ideas rather than strung into sentences. Their signs, their menus and the INDEX stay in words, and nothing
-translates the pictures: read them as pictures. Where this happens, and why, is the game's to show.
+Not everyone you meet talks in words. Across the sea, people answer in **pictures**: small signs grouped as ideas and
+spaced apart, sometimes what was, what is and what will be side by side. Nothing in the game puts them back into
+words, and nobody explains them, so read them as pictures.
+
+What you need to play is always in words: names, signs, menus, the INDEX, prices, a POOL with no room left, a party
+that is full. Visitors from the mainland keep their own words wherever they go. Every picture is a DRAFT, like the
+game's words.
 
 ## Music {#music}
 
@@ -1103,7 +1107,7 @@ setting: **github.com/CodeMusic/daemons-companion/wiki**.
 | the date in the game is decades out (mGBA) | mGBA's clock in the save was never set. Back up the `.sav`, cut it to its first 131,072 bytes, and mGBA starts the clock again from your computer's |
 | the flash cart does not read an mGBA save | cut it to exactly 131,072 bytes (`head -c 131072 in.sav > out.sav`); back up both copies first |
 | the days do not follow the real date | no clock is being read: switch the cartridge's RTC on, and check with **TIME** at your bedroom's terminal |
-| someone answers in small pictures, not words | it is meant, not a fault: see [pictures for words](#pictures) |
+| someone answers in small pictures, not words | it is meant, not a fault: see [two ways of speaking](#speaking) |
 | my old *FireRed* save does not work | it is not meant to: start a new game, under the DAEMONS ROM's own name |
 
 ## Updating to a new release {#updating}

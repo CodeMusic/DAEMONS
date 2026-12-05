@@ -1,0 +1,71 @@
+T-613 THE CHORUSES, DRAFT: CORRUPT, each line sung whole, its chorus between the verses
+
+1. WORM -> OUTBREAK                                           25.7 s
+2. FORK -> THREAD -> SCHEDULER                                43.7 s
+3. BRANCH -> PREDICTOR -> PIPELINE                            53.7 s
+4. DEADLETTER -> LANDFILL                                     20.7 s
+5. EXHAUST -> SMOGSTACK                                       25.7 s
+6. ECHO -> TRACER -> MULTICAST                                46.2 s
+7. GREEDY -> BLOATWARE                                        28.2 s
+
+T-613 THE VERSES -- the sampler, DRAFT (tools/genverses.py)
+
+1. WORM -> OUTBREAK  (F minor, 96 bpm)
+     WORM      Sharing is carrying.
+               hook: F G A-flat A-flat D-flat C A-flat  (F minor)
+     chorus   *One shares, all count barrels.*
+     OUTBREAK  One bad apple spoils the barrel. After that, everyone only counts barrels.
+               hook: C D-flat F E-flat E-flat F A-flat  (F minor)
+
+2. FORK -> THREAD -> SCHEDULER  (F minor, 96 bpm)
+     FORK      There is only one of you. Ask the other one.
+               hook: F G G B-flat A-flat A-flat C  (F minor)
+     chorus   *One of you waits, when called.*
+     THREAD    Many hands make light work. Nobody can say whose hand moved the cup.
+               hook: F G A-flat B-flat A-flat C A-flat  (F minor)
+     chorus   *One of you waits, when called.*
+     SCHEDULER Everything comes to those who wait. Eventually. In order. When called.
+               hook: F G F C D-flat A-flat C  (F minor)
+
+3. BRANCH -> PREDICTOR -> PIPELINE  (F minor, 96 bpm)
+     BRANCH    Look before you leap, if there is time. There is never time.
+               hook: A-flat B-flat C G A-flat G C  (F minor)
+     chorus   *Leap first, mend later, serve none.*
+     PREDICTOR Measure twice, cut once, and if the cut was wrong, mend it before anyone looks.
+               hook: C D-flat F G A-flat G A-flat  (F minor)
+     chorus   *Leap first, mend later, serve none.*
+     PIPELINE  Too many cooks spoil the broth. Six cooks, six broths, and none of them served.
+               hook: F G A-flat E-flat F G C  (F minor)
+
+4. DEADLETTER -> LANDFILL  (F minor, 96 bpm)
+     DEADLETTER No news is good news, to the one who sent it.
+               hook: A-flat B-flat A-flat C A-flat D-flat C  (F minor)
+     chorus   *No news, no mind, still in the ground.*
+     LANDFILL  Out of sight, out of mind. Not out of the ground.
+               hook: A-flat B-flat A-flat G F A-flat C  (F minor)
+
+5. EXHAUST -> SMOGSTACK  (F minor, 96 bpm)
+     EXHAUST   Waste not, want not. Waste a little and you float.
+               hook: F G F F G D-flat C  (F minor)
+     chorus   *Waste a little; there is smoke.*
+     SMOGSTACK Where there is smoke, there is work. After long enough there is only smoke.
+               hook: C D-flat C E-flat F F A-flat  (F minor)
+
+6. ECHO -> TRACER -> MULTICAST  (F minor, 96 bpm)
+     ECHO      Silence is golden. It also leaves no mark on the map.
+               hook: F G F B-flat A-flat G C  (F minor)
+     chorus   *All roads, four places, none.*
+     TRACER    All roads lead somewhere: to whoever paved them, never to whoever walked them.
+               hook: F G F E-flat F F A-flat  (F minor)
+     chorus   *All roads, four places, none.*
+     MULTICAST Nobody can be in two places at once. Four is easier; nobody asks which one was meant.
+               hook: C D-flat E-flat F C D-flat C  (F minor)
+
+7. GREEDY -> BLOATWARE  (F minor, 96 bpm)
+     GREEDY    A bird in the hand is worth two in the bush. Nobody has looked in the bush.
+               hook: F G F G B-flat B-flat C  (F minor)
+     chorus   *Two birds, one bush, all said back.*
+     BLOATWARE Bite off more than you can chew, and you can still say all of it back.
+               hook: C D-flat E-flat C D-flat F A-flat  (F minor)
+
+HOOKS: 0 forms given a hook (T-599's drafts and the sampler's placeholders, every other form's INDEX entry standing in), 0 different -- every one unique in shape, none lengthened, none left out.

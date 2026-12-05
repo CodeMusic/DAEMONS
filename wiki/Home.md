@@ -78,8 +78,8 @@ follows the real calendar's holidays, and gives each edition an instrument to pl
 daemons have all been drawn again, in a style of their own.
 
 Releases come often, each one named for the version of the design bible it was built against
-(see [Releases](Releases)); the newest is **v11.422.3**, from 2026-12-01, and
-the newest thing in it that can be told about: on the islands people answer in pictures now, grouped as ideas and never put back into words, while visitors from the mainland keep their words, and a line is carved at each island grove's fir in letters that will not hold still (ONE, TWO and THREE ISLAND so far; DRAFT). Before it, every daemon's song is set to its own quotation now, and a daemon summoned by its song shows those words as it sings them; a note it has not learned yet sounds as a chord slightly out of tune. Before it, MUSAI grew into seven forms, SONGMUSAI and LANGMUSAI joining
+(see [Releases](Releases)); the newest is **v11.422.7**, from 2026-12-04, and
+the newest thing in it that can be told about: on the islands people answer in pictures now, grouped as ideas and never put back into words, while visitors from the mainland keep their words, and a line is carved at each island grove's fir in letters that will not hold still (all seven islands now; DRAFT). Before it, every daemon's song is set to its own quotation now, and a daemon summoned by its song shows those words as it sings them; a note it has not learned yet sounds as a chord slightly out of tune. Before it, MUSAI grew into seven forms, SONGMUSAI and LANGMUSAI joining
 the five, and both of them change with the seasons as the others do. Before it, after a trial of new drawings, six daemons went back to the art
 they had (LODESTAR, REFLECTION and BASTET their painted look, CANOPY its old tree, WIRETAP's and MONOLITH's backs)
 and twenty-two kept the new. Before it, every song a player hears became ours, the GAME CORNER's reels
