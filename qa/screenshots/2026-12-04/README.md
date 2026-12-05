@@ -193,3 +193,81 @@ T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box draw
 The player's manual, page 27: Two ways of speaking (T-657, written under T-756's rule). DRAFT.
 
 ![4Dec2026 - T756 - the manuals two ways of speaking - 32](4Dec2026%20-%20T756%20-%20the%20manuals%20two%20ways%20of%20speaking%20-%2032.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 33
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 33](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2033.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 34
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 34](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2034.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 35
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 35](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2035.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 36
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 36](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2036.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 37
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 37](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2037.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 38
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 38](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2038.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 39
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 39](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2039.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 40
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 40](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2040.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 41
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 41](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2041.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 42
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 42](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2042.png)
+
+### 4Dec2026 - T657 - SEVEN ISLAND in pictures - 43
+
+T-657 batch 7, DRAFT: SEVEN ISLAND in pictures, 110 lines drawn with the built font, each beside the words it replaces.
+
+![4Dec2026 - T657 - SEVEN ISLAND in pictures - 43](4Dec2026%20-%20T657%20-%20SEVEN%20ISLAND%20in%20pictures%20-%2043.png)
+
+### 4Dec2026 - T657 - USER TOWER asked - 44
+
+T-657 batch 7: USER TOWER's proposed pictures, asked on the dashboard; built in words for now.
+
+![4Dec2026 - T657 - USER TOWER asked - 44](4Dec2026%20-%20T657%20-%20USER%20TOWER%20asked%20-%2044.png)
+
+### 4Dec2026 - T657 - USER TOWER asked - 45
+
+T-657 batch 7: USER TOWER's proposed pictures, asked on the dashboard; built in words for now.
+
+![4Dec2026 - T657 - USER TOWER asked - 45](4Dec2026%20-%20T657%20-%20USER%20TOWER%20asked%20-%2045.png)
