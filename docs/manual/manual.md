@@ -513,6 +513,16 @@ stay; the new ones wait for the new part. People keep their colour. Some USERS' 
 Some places in DAEMONS are mentioned by no sign and no one. Finding them is the game. If you find one, please keep it
 out of bug reports, so the next player can find it too.
 
+## Two ways of speaking {#speaking}
+
+Not everyone you meet talks in words. Across the sea, people answer in **pictures**: small signs grouped as ideas and
+spaced apart, sometimes what was, what is and what will be side by side. Nothing in the game puts them back into
+words, and nobody explains them, so read them as pictures.
+
+What you need to play is always in words: names, signs, menus, the INDEX, prices, a POOL with no room left, a party
+that is full. Visitors from the mainland keep their own words wherever they go. Every picture is a DRAFT, like the
+game's words.
+
 ## Music {#music}
 
 Each town has its key. Four have themes of their own, and each hidden place has a loop of its own.

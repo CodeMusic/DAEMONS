@@ -384,7 +384,9 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
    `ghrelease.py --write`.
 5. **Bring the docs current from WHAT'S NEW** (T-544; "Releasing ROMs" below): `python3 tools/releasedocs.py --online`.
    Fix every STALE line it prints, judge every CANDIDATE (write it, or add a TODO row), commit by path, push, and
-   publish each wiki that changed. On a minor or major release, report its book-audio plan to the user, then run it.
+   publish each wiki that changed. **A player-facing feature is written into its books** (the user, 2026-12-04;
+   T-756): what a player meets goes in the manual and every book it belongs in; a CANDIDATE you do not write becomes a
+   ticket for the **docs** lane, which keeps the books current -- never just judged no. On a minor or major release, report its book-audio plan to the user, then run it.
 6. **Show it**: review sheets sent with SendUserFile and filed with `qashot.py` (above); a new `<li id="q-pushN">` at
    the top of `<ol class="asks">` on the private field-test page and its `<p class="build">` bumped -- read the live
    page first and build from the saved copy (its memory note has the details).
@@ -421,8 +423,8 @@ published with its `wiki/publish.sh` -- from HEAD when another session has wiki 
 PDFs (`tools/manual.py --book X --write`), the design bible's PDF, and the companion's SET UP pages (C-339).
 **STALE** is mechanical and always fixed in the same push: a "newest release" line naming an older release, a manual
 whose sources moved after it was printed, a wiki not published, a SET UP whose page does not name it. **CANDIDATE**
-is a judgement: an item routed by the files it touched to a page that does not name it -- write it, or add a TODO row;
-most tickets need no public word. *Nothing in docs/private/, none of the four things above, nothing personal.*
+is a judgement: an item routed by the files it touched to a page that does not name it -- write it, or open a ticket
+for the docs lane (T-756); most tickets need no public word, but anything a player meets in the game does. *Nothing in docs/private/, none of the four things above, nothing personal.*
 **Major, minor, patch**: a release is v<bible>.<n>; it is **major** when the bible's first number moved since the last
 release, **minor** when its second did (the first release of a new group, the one that seals), and a **patch**
 otherwise. The companion's TestFlight builds are patches; only its app.json version's first two numbers make one
