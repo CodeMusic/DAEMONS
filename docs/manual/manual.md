@@ -93,6 +93,7 @@ every one, and a save can move between most of them.
 | an iPhone or iPad | [Delta](#delta), or [the one app](#oneapp) (in testing) |
 | a GameSir Pocket Taco on an iPhone | [the one app](#controls), with real buttons (in testing) |
 | a Game Boy Advance | [a flash cartridge](#gba) |
+| a Cardputer Zero | [the game on the device](#zero) |
 | a browser, on a network someone runs it on | [the playground](#playground) |
 | the source, and a Mac or Linux machine | [build it yourself](#build), the [DEBUG builds](#debug) and the [classic Game Boy build](#classic) |
 | a phone, a watch or a board, alongside any of these | [the companion](#companion) |
@@ -178,6 +179,23 @@ patched `.gba` to its SD card.
   matched by **file name**. Copy it off first, then replace the `.gba` with the new one under the same name. The cart
   writes the save to the card when you next boot or reset into its menu, so do that before taking the card out.
 :::
+
+## A Cardputer Zero {#zero}
+
+::: way
+### The game on a pocket computer, the companion round it
+
+M5Stack's **Cardputer Zero** is a Raspberry Pi in a small computer's body, keys under the screen, and DAEMONS installs
+on it beside its own apps. It makes the game **on the device** from your own *FireRed* or *LeafGreen* -- it checks your
+ROM, fetches the matching patch from the newest release and applies it, leaving your original untouched -- and plays it
+at its own size, pixel for pixel, with the companion's strips either side. With the companion's hub, its save is
+[the companion's](#saving) too.
+:::
+
+Installing it takes a computer on the same network, for now. Every step is in **THE CARDPUTERS**
+(`DAEMONS-cardputer-manual.pdf`). The same program is written for other Raspberry Pi handhelds as well -- on the
+ClockworkPi **uConsole** it is to be the whole system the device starts into -- *but on those it is drawn and not yet
+seen on the device.*
 
 ## The one app, on an iPhone or iPad {#oneapp}
 
@@ -353,6 +371,10 @@ with the date when there is a real clock (a cartridge's or an emulator's), and p
 
 **SAVE** from the START menu writes one complete record. There is one save for each ROM, kept by your emulator or
 cartridge beside the ROM. Save often, and back the `.sav` file up before you update to a new release.
+
+Where the game is played inside the companion -- [the one app](#oneapp), or [a Cardputer Zero](#zero) linked to the
+hub -- the save is the companion's, one save wherever you play, and the hub keeps a copy each time it moves. **THE
+COMPANION** tells how to go back to one.
 
 ## CHECKPOINTS and THE REPO {#checkpoints}
 
@@ -750,7 +772,7 @@ start. It is told [below](#origin).
 
 And one is found where the story leaves it: **THE SPELL LEFT RUNNING**, a book of shadows -- an apprentice, a borrowed
 hat, brooms that would not stop, and the seven brooms of the week, each day's virtue over its shadow. It is a draft as
-well, and where it lies is the game's to show. The companion's LIBRARY does not hold it yet.
+well, and where it lies is the game's to show; once your save holds it, the companion's LIBRARY shelves it with the rest.
 
 Once your save holds a book, you read it from your POOL's key items, a page at a time -- and the companion's LIBRARY
 opens it too, as a book: its cover, its contents, then each page in turn, with READ ALOUD.
@@ -762,7 +784,7 @@ differently, and both are yours.
 
 | | THE GUIDE | THE SUBTLE LAYER |
 |----|----------|----------|
-| **what it is** | the mind as software, an engineer's manual | a USER's handbook of the layer under the solid world |
+| **what it is** | the mind read like software, an engineer's manual | a USER's handbook of the layer under the solid world |
 | **in the game** | POOL → key items, a page at a time | the same, with a picture on every page |
 | **in the LIBRARY** | its cover, its contents, each page, READ ALOUD | the same, and TWO VOICES |
 | **asked** | it answers as REASON would | it answers as INSTINCT would, and asks back |
@@ -772,11 +794,12 @@ differently, and both are yours.
 
 {{cover guide}}
 
-The mind treated as software, written as an engineer's manual: the brain is the hardware, and thoughts, feelings and
-habits are code that can be read, debugged and rewritten. Its tools come from NLP, CBT, mindfulness, hypnotherapy and
-journaling, each set out as a way of working on the system, in 28 chapters from *Understanding the Mind as Software*
-to *The Path Forward*. Its page on security sets out each day's **virtue over its shadow** -- the same pairs your
-MARKS print, and the ones in [the week](#week).
+The mind read *like* software, written as an engineer's manual: the brain like hardware, and thoughts, feelings and
+habits like code that can be read, debugged and rewritten. Its tools come from NLP, CBT, mindfulness, hypnotherapy and
+journaling, each set out as a way of working on the system, in 28 entries -- an introduction, nineteen chapters in six
+parts, a conclusion and appendices -- from *Understanding the Mind as Software* to *Further Reading and Resources*.
+Its page on security sets out each day's **virtue over its shadow** -- the same pairs your MARKS print, and the ones in
+[the week](#week).
 
 []{.clear}
 
@@ -1084,6 +1107,7 @@ setting: **github.com/CodeMusic/daemons-companion/wiki**.
 | the date in the game is decades out (mGBA) | mGBA's clock in the save was never set. Back up the `.sav`, cut it to its first 131,072 bytes, and mGBA starts the clock again from your computer's |
 | the flash cart does not read an mGBA save | cut it to exactly 131,072 bytes (`head -c 131072 in.sav > out.sav`); back up both copies first |
 | the days do not follow the real date | no clock is being read: switch the cartridge's RTC on, and check with **TIME** at your bedroom's terminal |
+| someone answers in small pictures, not words | it is meant, not a fault: see [two ways of speaking](#speaking) |
 | my old *FireRed* save does not work | it is not meant to: start a new game, under the DAEMONS ROM's own name |
 
 ## Updating to a new release {#updating}
