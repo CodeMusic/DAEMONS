@@ -187,3 +187,9 @@ T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box draw
 T-657 batch 6, DRAFT: SIX ISLAND's 130 islander lines in pictures, each box drawn with the built font beside the words it replaces (the town, OUTCAST ISLAND, RUIN VALLEY, THE SAME BUSH, WATER PATH, the girl who measures DRIVE); AL, a CORPUS grunt and GIDEON keep their words; the doctrine's scientist is asked
 
 ![4Dec2026 - T657 - SIX ISLAND in pictures - 31](4Dec2026%20-%20T657%20-%20SIX%20ISLAND%20in%20pictures%20-%2031.png)
+
+### 4Dec2026 - T756 - the manuals two ways of speaking - 32
+
+The player's manual, page 27: Two ways of speaking (T-657, written under T-756's rule). DRAFT.
+
+![4Dec2026 - T756 - the manuals two ways of speaking - 32](4Dec2026%20-%20T756%20-%20the%20manuals%20two%20ways%20of%20speaking%20-%2032.png)
