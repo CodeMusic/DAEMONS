@@ -610,5 +610,12 @@ then drawn all at once: the same story), the deck hand (a word is a passenger, n
 the sailor on the deck (every port a different tongue, and everyone laughs at the same moment). Nobody says islands,
 pictures, sides or why (craft rule 1). Every word DRAFT; the widest line 199px.
 
-Left on T-657: **PARALLAX**, 9.40's proposed routine name, "placed when the islands' speech is built" -- which routine
-carries it is the user's to choose.
+## PARALLAX, 2026-12-05
+
+The user picked, by multiple choice and the recommendation, **a new check** over renaming the picture printer, the
+conjugate light or the mended book. `Parallax_Held()` (engineGba `src/field_message_box.c`) is true once the player
+holds both ways of speaking: the field message box sets `FLAG_HEARD_WORDS` the first time it shows words alone and
+`FLAG_HEARD_PICTURES` the first time it shows an island picture (`DAEMONS_FLAGS_START + 0x330`, `+ 0x331`). The string
+is walked code by code, so a control code's argument is never read as a picture, and a quest log replay sets nothing.
+**Nothing reads it yet and nothing is shown**: a later understanding or reward may (craft rule 1). With it, T-657 is
+built.

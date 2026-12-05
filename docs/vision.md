@@ -9614,7 +9614,7 @@ of** -- *ports that seem to speak other languages and agree without knowing it, 
 it, and the parallel side has no need of it.* **The player who comes to hold both is the game's PARALLAX: two eyes,
 and no blind spot.** *It is echoed everywhere the game is already two -- the two editions, REASON and INSTINCT (0.7),
 the mainland's measuring and the islands' perspective (4.35), and the two books mended into one (4.40).*
-**PARALLAX is proposed as a routine's name, not yet placed.**
+**PARALLAX is the check that the player holds both** (*placed 2026-12-05, the user's pick by multiple choice, T-657*): `Parallax_Held()`, *true once a message box has spoken to the player in words alone and once in the islands' pictures. Nothing is shown; a later understanding or reward may read it.*
 
 ***What is sourced, and what is not.*** *Cohn, Engelen and Schilperoord (2019, "The grammar of emoji?", Cognitive
 Research: Principles and Implications) found that emoji written beside text mostly borrow their order from the text
@@ -9631,7 +9631,7 @@ way.* **Rule 3 is untouched**: *nothing here is a pathology.*
 signs, menus and the INDEX stay in words**, *so the game stays playable.* **Nothing ever puts it back into words**: *the
 pictures are read as pictures, which is craft rule 1 kept by the language itself.* **The islands' groves speak in the
 S.S. ANNE painting's mirror alphabet**, *the letters that will not hold still, already on DAVID's COMPASS -- one
-alphabet, met three times.* **PARALLAX stays a proposed routine's name, placed when the islands' speech is built.**
+alphabet, met three times.* **PARALLAX was placed once the islands' speech was built** (*2026-12-05*): *the check above, two flags kept by the field message box.*
 *Left for the build: how an emoji is drawn -- the GBA's font has none, so each is a glyph of our own in the manner of
 the follower's daemon-emoji (T-431), inside a message box's 208px.*
 
@@ -9884,7 +9884,7 @@ Kept here because the reasoning is worth more than the outcome.
 
 ### Open
 
-- ~~**How the two ways of speaking are built**~~ ***Decided 2026-11-30 by multiple choice, every recommendation*** (*T-657*): **the islands' people in emoji, their signs in words; never translated; the islands' groves in the mirror alphabet; PARALLAX placed later.** 9.40.
+- ~~**How the two ways of speaking are built**~~ ***Decided 2026-11-30 by multiple choice, every recommendation*** (*T-657*): **the islands' people in emoji, their signs in words; never translated; the islands' groves in the mirror alphabet; PARALLAX placed later.** 9.40. ***Placed 2026-12-05 by multiple choice, the recommendation***: *a new check, `Parallax_Held()`, both ways of speaking heard.*
 - **What DAEMONS EMBODIED still leaves open** (*T-617, after the user's review of 2026-11-24*): **the wake word itself** (*RoverByteOS used "hey rover"*); **the kit on the bench** (*the Zero's one USB port, the kit's power, how fast it hears and speaks, how much of a daemon fits in 128 to 256 tokens, where it sits under the fur*); **whether a daemon's speech also starts small on the phone and the watch**; **the second robot's name and API.** 9.38.
 - ~~**DAEMONS EMBODIED's twelve questions** (*T-617; the user's review, 2026-11-24 onward*). **The book's Part 15, each with a recommendation**: *braces with the old brackets still read; which PiDog kit and which Pi; the body keeps a learned action; it walks only with ROAM on; it never practises alone; what wakes it; a plain voice when alone; its own Redmine project and lane; THE BRAIN's interface moved to its own repository; the words (BODY, WRAPPER, SHEET, ACTION, BEAT, GATE, MANNER, ROAM, PRACTICE, SHOWN, TRIED, FOUND, EMBODY); a DESIGNS shelf in the LIBRARY and whether a design is read aloud; the second robot's name and API.* 9.38.~~ ***Answered 2026-11-24 by multiple choice; see Settled.***
 - **Is the player's balance shown, and how?** (*T-616; the user, 2026-11-23, to be asked again 2026-11-24 after a field test: "balance does represent intelligence (mark) and understanding (root) so we would miss the truth of balance if we hid that"*). **0.7's rule 2 keeps ROOTS uncounted**, *so for now the lean is only heard and seen.* 0.7. ***How it could be heard, from the user's own writing (read 2026-11-30, a note on T-616)***: *balance read from behaviour, never counted -- a mind leaning logical turns repetitive and brittle, the other way it sprawls (Language, Perception, 2025) -- so the battle-end song's loops could tighten as the lean goes REASON and wander the other way.*
