@@ -8,8 +8,8 @@
  "speed": 1.02,
  "sentence": 0.3,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "b5598d650644a0dd",
- "duration": 1280.85,
+ "sources": "b652a8fda43383e7",
+ "duration": 1380.35,
  "chapters": [
   {
    "kind": "section",
@@ -21,121 +21,133 @@
    "kind": "section",
    "title": "The site",
    "start": 12.89,
-   "end": 90.95
+   "end": 91.87
   },
   {
    "kind": "entry",
    "title": "What you need",
-   "start": 90.95,
-   "end": 132.18
+   "start": 91.87,
+   "end": 133.1
   },
   {
    "kind": "section",
    "title": "Signing in",
-   "start": 132.18,
-   "end": 208.87
+   "start": 133.1,
+   "end": 212.14
   },
   {
    "kind": "entry",
    "title": "ACCOUNTS",
-   "start": 208.87,
-   "end": 255.67
+   "start": 212.14,
+   "end": 258.93
   },
   {
    "kind": "section",
    "title": "THE DASHBOARD",
-   "start": 255.67,
-   "end": 291.14
+   "start": 258.93,
+   "end": 310.21
   },
   {
    "kind": "entry",
    "title": "A lane's page",
-   "start": 291.14,
-   "end": 333.44
+   "start": 310.21,
+   "end": 360.28
   },
   {
    "kind": "entry",
    "title": "WAITING ON YOU",
-   "start": 333.44,
-   "end": 381.74
+   "start": 360.28,
+   "end": 429.06
   },
   {
    "kind": "entry",
-   "title": "THE CHANGES and THE RELEASES",
-   "start": 381.74,
-   "end": 418.31
+   "title": "AGENTS TALKING",
+   "start": 429.06,
+   "end": 448.54
+  },
+  {
+   "kind": "entry",
+   "title": "THE CHANGES, THE MACHINES and THE RELEASES",
+   "start": 448.54,
+   "end": 498.28
   },
   {
    "kind": "section",
    "title": "THE SPACES",
-   "start": 418.31,
-   "end": 456.45
+   "start": 498.28,
+   "end": 537.02
   },
   {
    "kind": "entry",
    "title": "LIST, BOARD and ROADMAP",
-   "start": 456.45,
-   "end": 534.92
+   "start": 537.02,
+   "end": 616.75
   },
   {
    "kind": "entry",
    "title": "A ticket's page",
-   "start": 534.92,
-   "end": 569.88
+   "start": 616.75,
+   "end": 651.71
   },
   {
    "kind": "entry",
    "title": "A space of your own",
-   "start": 569.88,
-   "end": 659.57
+   "start": 651.71,
+   "end": 741.83
   },
   {
    "kind": "entry",
    "title": "THE FRONT DOOR",
-   "start": 659.57,
-   "end": 688.9
+   "start": 741.83,
+   "end": 770.15
+  },
+  {
+   "kind": "entry",
+   "title": "THE TYPES",
+   "start": 770.15,
+   "end": 799.94
   },
   {
    "kind": "section",
    "title": "PRAXIS: where the tickets live",
-   "start": 688.9,
-   "end": 787.78
+   "start": 799.94,
+   "end": 898.78
   },
   {
    "kind": "section",
    "title": "ARETE: what finishing earns",
-   "start": 787.78,
-   "end": 864.09
+   "start": 898.78,
+   "end": 975.01
   },
   {
    "kind": "section",
    "title": "WORKING MEMORY: what each lane has in mind",
-   "start": 864.09,
-   "end": 911.08
+   "start": 975.01,
+   "end": 1022.0
   },
   {
    "kind": "section",
    "title": "The agents",
-   "start": 911.08,
-   "end": 965.11
+   "start": 1022.0,
+   "end": 1076.02
   },
   {
    "kind": "section",
    "title": "THE TRIAL: before the cut-over",
-   "start": 965.11,
-   "end": 1148.06
+   "start": 1076.02,
+   "end": 1259.59
   },
   {
    "kind": "section",
    "title": "When something is wrong",
-   "start": 1148.06,
-   "end": 1229.04
+   "start": 1259.59,
+   "end": 1341.05
   },
   {
    "kind": "section",
    "title": "Still to come",
-   "start": 1229.04,
-   "end": 1280.85
+   "start": 1341.05,
+   "end": 1380.35
   }
  ]
 }

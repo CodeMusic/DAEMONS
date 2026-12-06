@@ -7,8 +7,8 @@
  },
  "speed": 1.0,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "c1152d524ffb376e",
- "duration": 1011.69,
+ "sources": "0b32db22a7238140",
+ "duration": 1047.53,
  "chapters": [
   {
    "kind": "section",
@@ -182,73 +182,73 @@
    "kind": "section",
    "title": "BATTLE",
    "start": 690.94,
-   "end": 747.0
+   "end": 774.43
   },
   {
    "kind": "section",
    "title": "Friends and dreams at home",
-   "start": 747.0,
-   "end": 750.55
+   "start": 774.43,
+   "end": 777.98
   },
   {
    "kind": "entry",
    "title": "Friends",
-   "start": 750.55,
-   "end": 762.74
+   "start": 777.98,
+   "end": 790.18
   },
   {
    "kind": "entry",
    "title": "Dreams shared",
-   "start": 762.74,
-   "end": 780.5
+   "start": 790.18,
+   "end": 807.93
   },
   {
    "kind": "section",
    "title": "Friends' homes: THE COMMONS",
-   "start": 780.5,
-   "end": 797.06
+   "start": 807.93,
+   "end": 824.5
   },
   {
    "kind": "entry",
    "title": "Linking your home",
-   "start": 797.06,
-   "end": 825.81
+   "start": 824.5,
+   "end": 853.25
   },
   {
    "kind": "entry",
    "title": "Trading with friends' homes",
-   "start": 825.81,
-   "end": 865.27
+   "start": 853.25,
+   "end": 892.71
   },
   {
    "kind": "section",
    "title": "For the keeper",
-   "start": 865.27,
-   "end": 873.71
+   "start": 892.71,
+   "end": 901.15
   },
   {
    "kind": "entry",
    "title": "The hub",
-   "start": 873.71,
-   "end": 905.23
+   "start": 901.15,
+   "end": 932.67
   },
   {
    "kind": "entry",
    "title": "The commons",
-   "start": 905.23,
-   "end": 928.84
+   "start": 932.67,
+   "end": 956.28
   },
   {
    "kind": "section",
    "title": "Under the hood",
-   "start": 928.84,
-   "end": 971.09
+   "start": 956.28,
+   "end": 998.53
   },
   {
    "kind": "section",
    "title": "Coming next",
-   "start": 971.09,
-   "end": 1011.69
+   "start": 998.53,
+   "end": 1047.53
   }
  ]
 }
