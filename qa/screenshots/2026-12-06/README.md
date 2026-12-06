@@ -1,0 +1,15 @@
+# QA screenshots, 2026-12-06
+
+In the order they were taken, each with the caption it was sent with. Every word in them is a DRAFT until approved.
+
+### 6Dec2026 - T761 - stage 14 drafts - 1
+
+T-761 stage 14 (DRAFT): fifteen later forms lifted from 10-15% to 15-25% of their own part on both sides, each a natural part recoloured into a colour already waiting on its new part
+
+![6Dec2026 - T761 - stage 14 drafts - 1](6Dec2026%20-%20T761%20-%20stage%2014%20drafts%20-%201.png)
+
+### 6Dec2026 - T761 - stage 14 drafts - 2
+
+T-761 stage 14 (DRAFT): fifteen later forms lifted from 10-15% to 15-25% of their own part on both sides, each a natural part recoloured into a colour already waiting on its new part
+
+![6Dec2026 - T761 - stage 14 drafts - 2](6Dec2026%20-%20T761%20-%20stage%2014%20drafts%20-%202.png)
