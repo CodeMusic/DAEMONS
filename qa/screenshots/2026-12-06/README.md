@@ -43,3 +43,33 @@ T-631 (v11.423.1): THE WIRE in the release ROM, at no cost in RAM. With a test h
 T-762: party icons greyed by song, at 0, 50 and 100% of each form's own part (a model of the engine's maths, not a screenshot from the game)
 
 ![6Dec2026 - T762 - party icons by song - 7](6Dec2026%20-%20T762%20-%20party%20icons%20by%20song%20-%207.png)
+
+### 6Dec2026 - T763 - followers by song 1 of 5 - 8
+
+T-763 (DRAFT, approved): later forms' followers reduced from their approved fronts, today and at 0, 50 and 100% of their part, sheet 1 of 5
+
+![6Dec2026 - T763 - followers by song 1 of 5 - 8](6Dec2026%20-%20T763%20-%20followers%20by%20song%201%20of%205%20-%208.png)
+
+### 6Dec2026 - T763 - followers by song 2 of 5 - 9
+
+T-763 (DRAFT, approved): later forms' followers reduced from their approved fronts, today and at 0, 50 and 100% of their part, sheet 2 of 5
+
+![6Dec2026 - T763 - followers by song 2 of 5 - 9](6Dec2026%20-%20T763%20-%20followers%20by%20song%202%20of%205%20-%209.png)
+
+### 6Dec2026 - T763 - followers by song 3 of 5 - 10
+
+T-763 (DRAFT, approved): later forms' followers reduced from their approved fronts, today and at 0, 50 and 100% of their part, sheet 3 of 5
+
+![6Dec2026 - T763 - followers by song 3 of 5 - 10](6Dec2026%20-%20T763%20-%20followers%20by%20song%203%20of%205%20-%2010.png)
+
+### 6Dec2026 - T763 - followers by song 4 of 5 - 11
+
+T-763 (DRAFT, approved): later forms' followers reduced from their approved fronts, today and at 0, 50 and 100% of their part, sheet 4 of 5
+
+![6Dec2026 - T763 - followers by song 4 of 5 - 11](6Dec2026%20-%20T763%20-%20followers%20by%20song%204%20of%205%20-%2011.png)
+
+### 6Dec2026 - T763 - followers by song 5 of 5 - 12
+
+T-763 (DRAFT, approved): later forms' followers reduced from their approved fronts, today and at 0, 50 and 100% of their part, sheet 5 of 5
+
+![6Dec2026 - T763 - followers by song 5 of 5 - 12](6Dec2026%20-%20T763%20-%20followers%20by%20song%205%20of%205%20-%2012.png)
