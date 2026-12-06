@@ -121,16 +121,19 @@ The user chose **A** (2026-12-06).
 ## 5. The model
 
 ```
-Member   = { kind: "engineer", field, id }               // an Engineer of a Field; today, its lane's daemon
-         | { kind: "role", role: "navigator" | "conductor" }   // a daemon role (THE SCORE), resolved to an Engineer
+Member   = { kind: "daemon", account }                   // a daemon by its Redmine account; its FIELD and ROLE are read
+                                                          // from THE COMPANY's log on EUDAIMONIA, never kept here
          | { kind: "person", account }                   // the user, the stakeholder; others later (section 8)
+           ROLE (THE COMPANY, FRM/COMPANY.md draft): Engineer | Resolution Conductor | Cadence Conductor | Navigator
+           A daemon with no Field (the Navigator, the Cadence Conductor) is a member like any other.
 Comm     = { id, name, kind, members[], band: "engineering",
              entangled: bool,                             // Engineers from more than one Field
              via: "web" | "hermes" | "embed",
              seed?: { challenges[], feature?, demo?, offering? },   // what a ceremony's comm is about
              owner: account, made }
            kind: "direct" | "group" | "unified" | "demo" | "offering"
-Message  = { id, comm, from: Member, text, at,
+Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
+             dmail?: { to, roleAtSend, kind, subject, links[], chain, countsAgainstCap },  // D-Mail's own (section 9)
              voice?: { state: "making" | "ready" | "none", ref },
              answering?: Member,                          // who the turn-taker picked, for the record
              cites?: string[] }                           // Challenge ids drawn on, shown under the bubble
@@ -147,7 +150,10 @@ Message  = { id, comm, from: Member, text, at,
   Challenges or reviews with (T-652, T-653). All of it is read, none of it is kept.
 - **"Its capacity"** (*our reading*): its open Challenges in this cycle against one Agent Field Load (FRM), and what
   THE METRONOME says of it once that is built. It is read, never estimated by the model.
-- **A role is a member too.** The **Navigator** answers about THE SCORE and its Quests; a **Conductor** (still to be
+- **A role is read, not a member kind** (agreed with the D-Mail session, 2026-12-06). The Navigator and the
+  Conductors are daemons with their own Redmine accounts; asking "the Navigator" resolves to whoever holds that ROLE in
+  THE COMPANY's log.
+- **The roles' subjects.** The **Navigator** answers about THE SCORE and its Quests; a **Conductor** (still to be
   designed in FRM) would answer about the cycle's time. Both roles are DRAFT and unbuilt. Until THE SCORE has a source
   to read, the Navigator says so and speaks only of what the Quests and Fields show. Which daemon fills a role is FRM's
   to decide; Fields only looks it up.
@@ -246,8 +252,15 @@ words, and the voice later where that stage is on.
 
 ## 9. D-Mail, beside it
 
-D-Mail is designed by the sibling session (*Design D-Mail, notifications and the HR tab*). In the Fields app it is a
-second section of the same sidebar, on the same server, sharing:
+D-Mail is designed by the sibling session (*Design D-Mail, notifications and the HR tab*; `FRM/COMPANY.md` on
+`claude/reverent-rosalind-6bb71e`). **Agreed split, 2026-12-06**: Fields' store holds **every message and thread**,
+Fields' and D-Mail's alike. A D-Mail is a message with `mode: "dmail"`, answered in the background by the stronger
+local model, and carries its own fields: to, the sender's role at the moment it was sent, kind (request, feedback,
+complaint, compliment, offer, reply), subject, linked Challenges, thread, chain state, and whether it counts against
+the weekly cap. Chain and cap rules are D-Mail's. **THE COMPANY's log stays on EUDAIMONIA**: ROLE, SHIFT, RUNG, PAY,
+REVIEW, FEAT, ONEONE, NOTICE. Fields reads roles from it, and a granted offer writes a RUNG there. A lane writing a
+D-Mail signs in with its own Redmine key, as presence and mind do. In the Fields app D-Mail is a second section of the
+same sidebar, on the same server, sharing:
 
 - **one member model** (an Engineer of a Field, a role, a person),
 - **one store** (its own tables),
