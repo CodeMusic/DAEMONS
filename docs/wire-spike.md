@@ -83,6 +83,23 @@ Lines it wrote, unedited:
 They are generic. The persona is two sentences and the model is old, so this proves the plumbing, not the
 writing. Writing them well is the "design fully later" the user asked for.
 
+**The Tiiny, measured (T-632, 2026-12-06).** `wire_bridge.py --measure 30`: thirty asks in a row as the game makes
+them, from roverbyteseer through its LiteLLM (`tiiny-35b`: Qwen3.6-35B-A3B, thinking off, no fallback).
+
+| | Mistral-7B, this Mac (the spike) | **Qwen3.6-35B-A3B, the Tiiny** |
+|---|---|---|
+| a line through the bridge, warm | 0.44 to 0.70 s | **0.75 to 1.30 s, median 1.06, 90% within 1.17** |
+| usable on the first try | 2 of 3 | **30 of 30** |
+| asked twice, or the written line | 1 of 3 | **none** |
+
+About half a second slower than the old model on the Mac, and never wrong. A second and a bit is about the time a
+message box takes to open and print a short line, so a player waits for nothing they would notice. The lines stay in
+the persona and on the subject (the PORT, the stillness, what it is like inside): *"Do the daemons in the PORT ever
+miss the wind?"*, *"Do daemons dream, or do they just watch the night pass in the PORT?"*. Most still begin with
+"Hello": that is the writing's job, not the plumbing's. **Qwen3.5-9B was not measured**: the Tiiny holds one model at
+a time and had the 35B loaded, so `tiiny-9b` answered 404 "not loaded". Swapping it would evict the model other lanes
+were using, so the 9B waits for a time it is loaded (T-774); the command above measures it with `--model tiiny-9b`.
+
 ### 1.1 In the running game
 
 **Proved 2026-12-06, in the release ROM** (v11.423.1's CONTENT, in the playground). The host was the page itself: it
@@ -280,5 +297,6 @@ where the setting lives (OPTIONS, mirrored in the app), **T-628** how the nights
 3. **E-22: the playground's host**: EmulatorJS's heap, the same handshake, `fetch` to the hub.
 4. **T-630: THE MAILBOX**: `ReadTrainerTowerAndValidate` returns FALSE, the inbox and outbox formats, the game's reader.
 5. **T-633: a Pi**: RetroArch's network commands as the host, the heartbeat as a counter, an on-device model measured.
-6. **T-632: the Tiiny measured against this Mac's number**: Qwen3.5-9B with thinking off, through chat completions
-   (engineAi's `mind.js` found thinking cost 15 to 73 s a line on the Responses API).
+6. **T-632: the Tiiny measured against this Mac's number**: done 2026-12-06 for the 35B (1 above: median 1.06 s,
+   30 of 30 usable first time); the 9B is T-774. Thinking off, through chat completions (engineAi's `mind.js` found
+   thinking cost 15 to 73 s a line on the Responses API).

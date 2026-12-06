@@ -4,6 +4,8 @@
     python3 tools/wire_bridge.py [--elf engineGba/daemonsContent_debug.elf] [--model daemons-npc-spike]
                                  [--ollama http://127.0.0.1:11434] [--openai URL --key-env NAME] [--log FILE]
     python3 tools/wire_bridge.py --dry "BLANCHE TOWN" 6       # one line, printed and encoded, no emulator
+    python3 tools/wire_bridge.py --measure 30 --openai http://127.0.0.1:4000/v1 --key-env LITELLM_MASTER_KEY \
+        --model tiiny-35b                                     # T-632: N asks; times, first-try rate, the lines
 
 It connects to tools/wire_host.lua in mGBA (127.0.0.1:8891), tells it where gDaemonsWire and gStringVar4 are in this
 build, and waits. When the game asks (a wired person was talked to), it reads the player's name out of RAM, asks the
@@ -172,6 +174,28 @@ def line_for(mind, enc, town, folder, speaker, name):
     return None, None, tries
 
 
+def measure(mind, enc, n):
+    """T-632: n asks as the game would make them, one after another; what a player waits, and how often it is usable."""
+    rows = []
+    for i in range(n):
+        t = time.time()
+        raw, text, tries = line_for(mind, enc, "BLANCHE TOWN", "PalletTown", 2, "RED")
+        rows.append({"s": round(time.time() - t, 2), "first": tries[0], "tries": len(tries), "text": text})
+        print("%2d  %5.2f s  %s  %s" % (i + 1, rows[-1]["s"], "first try" if tries[0].get("ok") else
+              ("second try" if text else "WRITTEN LINE"), text or tries[-1].get("error") or tries[-1].get("raw")))
+    one = sorted(r["first"]["s"] for r in rows if "error" not in r["first"])
+    waits = sorted(r["s"] for r in rows)
+    pct = lambda v, q: v[min(len(v) - 1, int(q * len(v)))] if v else None
+    print(json.dumps({"by": getattr(mind, "by", None), "asks": n,
+                      "first_try_usable": sum(1 for r in rows if r["first"].get("ok")),
+                      "usable": sum(1 for r in rows if r["text"]),
+                      "errors": sum(1 for r in rows if "error" in r["first"]),
+                      "one_ask_s": {"min": one[0] if one else None, "median": pct(one, .5), "p90": pct(one, .9),
+                                    "max": one[-1] if one else None},
+                      "player_waits_s": {"median": pct(waits, .5), "p90": pct(waits, .9), "max": waits[-1]}}, indent=1))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--elf", default=os.path.join(GBA, "daemonsContent_debug.elf"))
@@ -182,10 +206,14 @@ def main():
     ap.add_argument("--port", type=int, default=8891)
     ap.add_argument("--log", default=os.path.join(ROOT, ".theatre", "wire.log.jsonl"))
     ap.add_argument("--dry", nargs=2, metavar=("TOWN", "SPEAKER"), help="one line, no emulator")
+    ap.add_argument("--measure", type=int, metavar="N", help="T-632: N asks, no emulator; the times and the rates")
     a = ap.parse_args()
     if a.openai and "openrouter" in a.openai:
         sys.exit("wire_bridge: a local mind only -- never the paid one")
     enc, mind = Encoder(), Mind(a)
+
+    if a.measure:
+        return measure(mind, enc, a.measure)
 
     if a.dry:
         t = time.time()
