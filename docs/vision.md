@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.422**
+**A total conversion — the living design bible, v11.423**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -9638,6 +9638,8 @@ the follower's daemon-emoji (T-431), inside a message box's 208px.*
 ## 10. DECISION LOG
 
 ### Settled
+
+- **THE METRONOME, two-week cycles and THE SCORE (2026-12-06)** — the user, by multiple choice (T-758, 4-6 December): **the FRM runs by itself where no judgement is needed.** A scheduled task on roverbyteseer wakes a lane when its work is Ready or a question it asked is answered; the lane builds, tests and opens a PR, and **the user answers and merges** (E-38's limits unchanged: a merge, money, publishing and a workflow going live always wait for the user; STOP outside any model). What wakes whom is decided by a plain script, `tools/metronome.py`, never a model. Two settings on THE DASHBOARD: which lanes may be woken with nobody watching (desk lanes only by default) and what follows a merge (ops builds and the user releases by default; **Earned responsibility**, experimental, this install's choice: the daemons offer by D-Mail to take on builds and releases and keep what the user's feedback grants). *Designed as THE CONDUCTOR; renamed when Conductor became a daemon role.* **Cycles become two weeks**, so a Revolution is half a quarter and a quarter is reviewed at its midpoint. **THE SCORE** is the year's roadmap, set by the user as stakeholder with the **Navigators** and **Conductors** (daemon roles, DRAFT), its larger pieces **Quests**; a Product Manifold may join later. 1:1s begin in text. *`FRM/README.md` holds the design; T-764 to T-772 build it, a spike first.*
 
 - **Three models govern every part, where they make sense (2026-11-30)** — the user: *"in any and every part of daemons or the site, companions or project management we want it to follow the FRM where it makes sense (terms too), and it follows the CFM ... the AFM."* **The FRM is how the project works** (`FRM/README.md`: one-week cycles, Revolutions, a demo after every cycle and a retro after every Horizon, a ticket's way, and its terms in every plan); **the CFM is how a daemon works inside** (0.3 in the game, never named; in the companion a daemon's mind is the loop -- an event its content, its memory, feelings and expectations its context, the strongest push its attention, its expectations moving its feedback); **the AFM is the ground** (awareness, the capacity to register and adapt, comes first; consciousness is awareness reflecting on itself; the folds give the order) -- *placed in the game as structure only: EMERGENT, S.T.A.R.R., the FOLDS page and the GREEN PATH scientist, never said (craft rule 1).* **Ten of the user's SeeingSharp posts were read again the same day** (T-678; `docs/lineage.md` 4.8-4.12): *their thought experiments become parables found as LOOSE PAGES and gathered as one book (T-675), their mechanisms become mechanics and the companion's mind (T-676, T-677, C-653, C-654), and the essays stay out of the game.*
 

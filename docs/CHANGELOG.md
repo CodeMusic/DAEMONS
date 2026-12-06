@@ -5,6 +5,13 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.423 — 2026-12-06
+
+- **THE METRONOME** (T-758; the user, 4-6 December, by multiple choice, the design approved as it stands): a scheduled task wakes lanes, lanes open PRs, the user merges; `tools/metronome.py` decides with no model; two dashboard settings (lanes woken unattended; after a merge, with Earned responsibility as the experimental choice). Designed as THE CONDUCTOR and renamed when Conductor became a daemon role. Design in `FRM/README.md`; T-764 to T-769, E-57 and E-58 build it.
+- **Cycles become two weeks** (T-771): a Revolution is half a quarter.
+- **THE SCORE** (T-772, DRAFT): the year's roadmap, the user its stakeholder with the Navigators and Conductors; Quests its larger pieces; 1:1s in text first.
+- Section 10: one Settled entry.
+
 ## v11.422 — 2026-11-30
 
 - **Three models govern every part, where they make sense** (the user, 2026-11-30): the FRM for how the project works, the CFM for how a daemon works inside, the AFM as the ground. The AFM goes into the game as structure only (EMERGENT, S.T.A.R.R., FOLDS, the GREEN PATH scientist), never said; lineage 11.7's *not in the game, deliberately* is reversed.
