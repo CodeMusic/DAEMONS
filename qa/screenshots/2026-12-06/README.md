@@ -31,3 +31,15 @@ T-761 stage 15 (DRAFT): the last sixteen of the 10-15% group lifted over 15% on 
 T-761 stage 15 (DRAFT): the last sixteen of the 10-15% group lifted over 15% on both sides; REFORGE left as approved in stage 1
 
 ![6Dec2026 - T761 - stage 15 drafts - 5](6Dec2026%20-%20T761%20-%20stage%2015%20drafts%20-%205.png)
+
+### 6Dec2026 - T631 - THE WIRE in a release build - 6
+
+T-631 (v11.423.1): THE WIRE in the release ROM, at no cost in RAM. With a test host in the playground's page, BLANCHE's man by the road says the host's line. With the host gone, he says his written line. The host's line is fixed, not a model's. DRAFT.
+
+![6Dec2026 - T631 - THE WIRE in a release build - 6](6Dec2026%20-%20T631%20-%20THE%20WIRE%20in%20a%20release%20build%20-%206.png)
+
+### 6Dec2026 - T762 - party icons by song - 7
+
+T-762: party icons greyed by song, at 0, 50 and 100% of each form's own part (a model of the engine's maths, not a screenshot from the game)
+
+![6Dec2026 - T762 - party icons by song - 7](6Dec2026%20-%20T762%20-%20party%20icons%20by%20song%20-%207.png)

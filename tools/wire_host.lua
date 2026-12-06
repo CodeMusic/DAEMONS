@@ -8,7 +8,7 @@
 -- With no bridge connected it writes nothing, and the game says its written line at once -- as on a cartridge.
 --
 -- The addresses come from the bridge (HELLO wire str4), which reads them out of the .elf it was given: they move with
--- every build, and the release build has no gDaemonsWire at all.
+-- every build. Since T-631 gDaemonsWire is the unused footer of gSaveDataBuffer in every build, release included.
 
 local PORT = 8891
 local MAGIC = 0x45524957

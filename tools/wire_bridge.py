@@ -43,6 +43,9 @@ SYSTEM = ("You are {persona} You live in {town}. It is {when}. Someone called {n
 BANNED = re.compile(r"pok[eé]mon|\bdemons?\b|\bAI\b|\bgames?\b|\bplayers?\b|\bNintendo\b|\bmodel\b", re.I)
 
 
+WIRE_FOOTER = 3968   # offsetof(struct SaveSector, unused): SECTOR_DATA_SIZE (include/save.h)
+
+
 def symbols(elf):
     out = subprocess.run(["arm-none-eabi-nm", elf], capture_output=True, text=True, check=True).stdout
     sym = {}
@@ -182,8 +185,12 @@ def main():
         return
 
     sym, maps = symbols(a.elf), map_names()
+    #  T-631: gDaemonsWire is the unused footer of gSaveDataBuffer in every build (daemons_wire.h); an older DEBUG .elf
+    #  still names its own
     if "gDaemonsWire" not in sym:
-        sys.exit("wire_bridge: %s has no gDaemonsWire -- THE WIRE is in the DEBUG build only" % a.elf)
+        if "gSaveDataBuffer" not in sym:
+            sys.exit("wire_bridge: %s has neither gDaemonsWire nor gSaveDataBuffer" % a.elf)
+        sym["gDaemonsWire"] = sym["gSaveDataBuffer"] + WIRE_FOOTER
     os.makedirs(os.path.dirname(a.log), exist_ok=True)
     s = socket.create_connection(("127.0.0.1", a.port))
     f = s.makefile("rw", newline="\n")
