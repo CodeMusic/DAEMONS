@@ -672,6 +672,18 @@ Or tap **FROM A VOICE MEMO**: in Voice Memos, choose **•••**, **Save to Fi
 
 If the phone cannot reach the hub, the recording is kept on the phone. **SEND THEM NOW** sends what is waiting.
 
+## On an Omi {#omi}
+
+An **Omi** pendant can be your daemon's ears instead of the phone. It links to one app at a time, so close Omi's own app
+first. Then, under **AN OMI**:
+
+1. Wake the Omi, keep it close, and tap **LINK AN OMI**. Its name and battery show.
+2. Tap **RECORD ON THE OMI**. It keeps listening with the screen locked, and **heard so far** counts what has arrived.
+3. Tap **STOP AND WRITE IT UP**. It is written up like any other, marked *on an Omi*.
+
+If it says the Omi is **muted**, double-tap the pendant so it can hear. What it hears goes to your hub, never to Omi's
+cloud. If the watch heard the same meeting too, it is one meeting, and the other is folded under it as **ALSO HEARD**.
+
 ## The write-up {#writeup}
 
 The hub hears it a part at a time (*Listening to it…*), then writes it up (*Writing it up…*):
