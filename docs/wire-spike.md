@@ -85,7 +85,25 @@ writing. Writing them well is the "design fully later" the user asked for.
 
 ### 1.1 In the running game
 
-*(filled in from the DEBUG proof run: see the end of this file)*
+**Proved 2026-12-06, in the release ROM** (v11.423.1's CONTENT, in the playground). The host was the page itself: it
+found EWRAM in EmulatorJS's wasm heap, wrote the heartbeat into `gSaveDataBuffer + 3968` every 4 ms, and on an ask
+`fetch`ed a line from a small local server that called `wire_bridge.line_for` with **the Tiiny's Qwen3.6-35B-A3B**
+(`tiiny-35b`, through LiteLLM on this Mac, thinking off), then wrote the checked bytes into `gStringVar4`. The man by
+the road in BLANCHE said, unedited, wrapped across two boxes by the bridge:
+
+> *Evening. Wonder what it feels like, trapped in the PORT like them daemons.*
+
+| | time |
+|---|---|
+| the Tiiny's line through the bridge's checks, first try good (2 of 2) | 0.96 s, 1.30 s |
+| **in the game**: the ask, to his box opening with the model's line | about 1.3 s |
+
+The fixed-line run before it showed the other half: with no host, a stale heartbeat costs one short wait and then he
+says his written line. Three things the run taught the bridge, now in it: LiteLLM's `tiiny-*` models fall back, at
+the end of their chain, to a paid mind, so the bridge sends `disable_fallbacks` and refuses an answer from one; the
+Tiiny's Qwen spends its tokens thinking unless `enable_thinking` is off; and a busy or absent mind (the Tiiny holds one
+model at a time, and answered "not loaded" for the 9B) is a written line, never a crash. *Picture:
+`qa/screenshots/2026-12-06/`, T-621, 13.*
 
 ### Where each player is, and what the host would be
 
@@ -256,7 +274,7 @@ where the setting lives (OPTIONS, mirrored in the app), **T-628** how the nights
    waits half a second for it to return, once. BLANCHE's man by the road is wired in every build. **Proved in the
    release ROM** in the playground: a host in the page (found EWRAM in the core's heap from a known line in
    `gStringVar4`, wrote the heartbeat every 4 ms, answered the ask) put its line in his mouth; with the host gone he
-   said his written line. That host is E-22's first sketch; the line was fixed, not a model's, so T-621's proof waits.
+   said his written line. That host is E-22's first sketch; its second run fetched a model's line from the Tiiny and proved T-621 (1.1).
 2. **C-569: the hub's `POST /api/wire/line` and the nightly job**, with the shared checker and the persona table
    moved out of the bridge.
 3. **E-22: the playground's host**: EmulatorJS's heap, the same handshake, `fetch` to the hub.

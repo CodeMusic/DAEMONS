@@ -127,12 +127,18 @@ class Mind:
 
     def ask(self, system, prompt):
         if self.a.openai:
-            body = {"model": self.a.model, "max_tokens": 60, "temperature": 0.8,
+            #  disable_fallbacks: LiteLLM's tiiny-9b and tiiny-35b fall back, at the end of the chain, to OpenRouter -- a
+            #  paid mind. The bridge asks one local mind and takes no other (CLAUDE.md); other servers ignore the field.
+            body = {"model": self.a.model, "max_tokens": 60, "temperature": 0.8, "disable_fallbacks": True,
+                    "chat_template_kwargs": {"enable_thinking": False},   # T-632: the Tiiny's Qwen thinks away its tokens otherwise
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}
             req = urllib.request.Request(self.a.openai.rstrip("/") + "/chat/completions", json.dumps(body).encode(),
                                          {"Content-Type": "application/json",
                                           "Authorization": "Bearer " + os.environ.get(self.a.key_env, "")})
             r = json.load(urllib.request.urlopen(req, timeout=60))
+            if "openrouter" in str(r.get("model", "")).lower():
+                raise RuntimeError("answered by a paid mind (%s): refused" % r.get("model"))
+            self.by = r.get("model")
             return r["choices"][0]["message"]["content"]
         body = {"model": self.a.model, "system": system, "prompt": prompt, "stream": False, "keep_alive": "10m",
                 "options": {"num_predict": 60, "temperature": 0.8}}
@@ -153,7 +159,11 @@ def line_for(mind, enc, town, folder, speaker, name):
     tries = []
     for attempt in range(2):
         t = time.time()
-        raw = mind.ask(system, "They say hello. What do you say?")
+        try:
+            raw = mind.ask(system, "They say hello. What do you say?")
+        except Exception as e:      # a busy or absent mind: give up, and the game says its written line
+            tries.append({"error": str(e)[:120], "ok": False, "s": round(time.time() - t, 2)})
+            break
         text = enc.clean(raw.split("\n")[0])
         boxes = None if BANNED.search(text) else enc.wrap(text)
         tries.append({"raw": raw.strip(), "text": text, "ok": bool(boxes), "s": round(time.time() - t, 2)})
@@ -180,7 +190,7 @@ def main():
     if a.dry:
         t = time.time()
         raw, text, tries = line_for(mind, enc, a.dry[0], "PalletTown", int(a.dry[1]), "RED")
-        print(json.dumps({"text": text, "bytes": raw.hex() if raw else None, "tries": tries,
+        print(json.dumps({"text": text, "bytes": raw.hex() if raw else None, "by": getattr(mind, "by", None), "tries": tries,
                           "s": round(time.time() - t, 2)}, indent=1))
         return
 

@@ -73,3 +73,9 @@ T-763 (DRAFT, approved): later forms' followers reduced from their approved fron
 T-763 (DRAFT, approved): later forms' followers reduced from their approved fronts, today and at 0, 50 and 100% of their part, sheet 5 of 5
 
 ![6Dec2026 - T763 - followers by song 5 of 5 - 12](6Dec2026%20-%20T763%20-%20followers%20by%20song%205%20of%205%20-%2012.png)
+
+### 6Dec2026 - T621 - a models line in the release ROM - 13
+
+T-621: THE WIRE proved -- the man by the road in BLANCHE says a line the Tiiny's Qwen3.6-35B wrote (through wire_bridge's checks, about 1.3 s), in the v11.423.1 release ROM, the playground's page acting as the host. DRAFT words, the model's own.
+
+![6Dec2026 - T621 - a models line in the release ROM - 13](6Dec2026%20-%20T621%20-%20a%20models%20line%20in%20the%20release%20ROM%20-%2013.png)
