@@ -17,6 +17,26 @@ Work runs in **cycles** of **one week** (the user's pick, 2026-11-25), Monday to
 by a **Horizon** cycle: polish, bugs, documentation and tech debt first (new features allowed, refinement the focus).
 The three together are a **Revolution**.
 
+**Cycles become two weeks** (the user, 2026-12-06, by multiple choice): a Revolution is then six weeks, **half a
+quarter**, so two Revolutions make a quarter with a review at its midpoint (THE SCORE, below). Forward, Forward,
+Horizon stay. From which cycle the change takes hold, and what the thirteenth week of a quarter is, are open: the
+ticket that makes the change asks the user. Until it lands, the one-week dates above stand.
+
+## THE SCORE (DRAFT -- the user, 2026-12-06; nothing built)
+
+**THE SCORE** is the year's roadmap: the music the Field resonates to for the year, its Revolutions the movements. The
+user is its **stakeholder**, and sets it with the **Navigators** and the **Conductors** -- daemon roles, DRAFT, still
+to be designed (RoverByte perhaps a Navigator). A Product Manifold may join later without changing the ceremony. Each
+quarter is two Revolutions, and the quarter is reviewed at its midpoint, between them. The larger pieces of THE SCORE
+are **Quests** (the user's word).
+
+**Talking to the daemons.** Through Hermes, the user can ask a Navigator about THE SCORE or a Quest, or ask to speak
+with a daemon and hold a **1:1** there: what it is working on, how its capacity is. It starts with one daemon. 1:1s
+begin in **text**; audio comes first to the other ceremonies, then to 1:1s, with the sprite of the daemon being
+spoken to. The same talk reaches the user two other ways, each designed in its own session: **D-Mail**, a background
+request run locally on a stronger model because it need not answer at once, and **Fields**, nearer real time, an
+answer in a reasonable time; both also have a minimal version in the companion app.
+
 | Long name | Short |
 |---|---|
 | Revolution 1, Cycle 1 (Forward) | R1C1F |
@@ -165,6 +185,129 @@ An OFFERING **looks different wherever a ticket is shown**: dazzling, not merely
 **Not yet decided** (questions for the user, in the tickets): what a cycle is when F + H is less than N; whether an
 LATENT cycle takes a slot in its Revolution or is added beside it; its letter in the short name (**L** is the
 DRAFT: R2C4L).
+
+## THE METRONOME (DRAFT -- T-758; nothing built)
+
+*Designed as THE CONDUCTOR; renamed by the user on 2026-12-06, when Conductor became a daemon role (THE SCORE, below):
+the metronome only keeps time and wakes the lanes on the beat.*
+
+**Why.** Today every lane is a session the user starts by hand. The FRM is meant to run by itself: a lane wakes when
+it has work, does it, and stops where the user's word is needed. The user's time goes to answering, approving and
+merging, never to starting things.
+
+**Decided by the user** (by multiple choice, 4-6 December 2026):
+
+| | |
+|---|---|
+| How much the lanes do alone | **Wake and work, the user approves.** A lane wakes when its work is ready or a question it asked is answered; it builds, tests, commits to a branch, opens a PR and waits in WAITING ON YOU. The user answers and merges. |
+| What a woken lane runs on | **Subscription sessions**: desktop Claude Code sessions on roverbyteseer, under the subscription. Not the API sandbox (E-16's reviewer keeps it), not the Tiiny. |
+| How a lane is woken | **A scheduled task in the desktop app** (not launchd with headless `claude -p`, which would hide the lanes from the sidebar; not one long-running session, which grows and folds) |
+
+E-38's limits hold unchanged: money, publishing, writing to a real website, a workflow going live and **a merge**
+always wait for the user; STOP lives outside any model.
+
+**Goals.** A lane with Ready work or an answered question is working within half an hour, without the user. Every
+change reaches the user as a PR on a ticket, reviewed by two lanes. Nothing waits on the user that a script could do.
+**Non-goals.** Releasing (the push routine stays a session the user or the ops lane starts; T-640 to T-644 come
+later); grooming's choices (the user still picks); QA lanes (T-646). **Anti-goals** -- a failure even if it works:
+the metronome merges, pushes to `main` or releases; the user's subscription is spent out by idle checks or by lanes
+piling up work faster than the user can review it; two sessions edit one checkout; a lane runs while STOP is on.
+
+### The three parts
+
+**1. `tools/metronome.py`: the decision, with no model.** Everything the metronome decides, a script decides, so it
+is cheap, testable and the same every time. It reads Redmine through `tickets.py`'s own functions.
+
+- `metronome.py due [--usage-5h P --usage-week P]` prints, as JSON, the lanes to wake and why (the ticket, and
+  whether it is an answered question, a review asked of the lane, or Ready work), and every lane skipped and why.
+- **A lane is due** when, in this order: a question it asked has been answered since its last run; a review or
+  question from another lane waits on it (`asked`); a ticket of its own is Ready for Development in this cycle. One
+  ticket per wake. Backlog and Revolution Backlog never wake anyone.
+- **A lane is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that lane); it is already running; it has two PRs
+  or more waiting on the user (back-pressure: the lanes never outrun the user's review); the day's cap is reached;
+  or the subscription is too full. **Defaults (DRAFT, the builder's to tune):** at most two lane sessions at once,
+  eight a day, none while the 5-hour use is above 60% or the week's above 70%.
+- **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
+  running lane may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
+- `metronome.py tidy` moves what needs no thinking: a merged PR whose ticket is reviewed is closed with its commits;
+  a PR closed unmerged sends its ticket back to In progress with a note; a lock whose session is gone is cleared.
+- **Running** is known from a lock each lane session writes, `~/.daemons/metronome/<lane>.json` (its session id,
+  its ticket, a heartbeat), cross-checked with E-48's presence; a lock without a heartbeat for an hour is stale.
+
+**2. The scheduled task `daemons-metronome`.** Every 20 minutes on roverbyteseer, in the DAEMONS checkout, in auto
+mode. Each run is one short session that: runs `metronome.py tidy`; reads the plan's use (`get_usage`); runs
+`metronome.py due` with it; starts one fresh session per due lane, each in its own worktree, titled
+`Lane <lane>: <ticket> <title>`, with the lane brief; and ends. With nothing due it ends after one turn. On a cycle's
+Monday its first run also does grooming's apply (`groom.py apply`, the picks read from the page as today).
+**To be proved first (a spike):** that a scheduled run may start sessions -- the app refuses starts on some turns
+that no person began. **If it may not**, the fallback is one scheduled task per lane, each run being the lane's own
+session, which asks `metronome.py due --lane L` first and ends at once when nothing is due.
+
+**3. The lane brief** (`tools/metronome_brief.md`, filled in per wake). A woken session works as its lane, on one ticket:
+
+1. Check STOP; write the lock; remake the engine symlinks absolutely if its ticket touches an engine.
+2. `tickets.py mine --lane L`; read the ticket, its notes and its answer; `claim` it on its branch.
+3. Do the work. Run that repo's checks and tests (the push routine's checks for the game; `npm test` for a site or
+   server); fail them and it fixes or asks, never commits past them.
+4. Commit on its branch, push the branch, open a PR whose title starts with the ticket's id; `tickets.py review`
+   (two other lanes, `--user` where the ticket asks the user's eyes).
+5. If it needs the user, `tickets.py ask` and stop: the answer wakes the lane again.
+6. Hold its `mind` (in flight, waiting, next), release the lock, end.
+
+It never merges, never pushes to `main` or `context-content`, never releases, never edits `docs/private/`, and
+follows CLAUDE.md's standing rules as any session does. A review asked of the lane is the same brief with step 3
+replaced by reading the diff and answering Approve or Changes needed.
+
+### Settings (the user, 2026-12-06)
+
+Both are choices on THE DASHBOARD's Settings page (the admin-only page the LATENT cycle also uses), stored by
+EUDAIMONIA and read by `metronome.py` from the site; with the site unreachable it uses the last values it read, or
+the defaults.
+
+| Setting | Default for a new install | Allowed |
+|---|---|---|
+| **Lanes woken with nobody watching** | **Desk lanes only**: game, story, audio, art, docs, ops, playground, hub -- never esp32, pi-zero, body or app until each can be tested without the user's hands | **Every lane** (a hardware lane does what it can at the desk and asks for the rest), or **Manual**: only tickets the user opts in, in any lane |
+| **After a merge** | **Ops builds, the user releases**: the ops lane is woken to build all four ROMs, run the checks and send review sheets; releasing (the GitHub release, the wikis) waits for the user's go in WAITING ON YOU | **The push routine as today** (merged work waits for a push started by hand); **Ops runs it all** (the whole push routine, release included, with no stop); **Earned responsibility** (experimental, below) |
+
+**Earned responsibility** (experimental; the user's own choice for this install). The ops lane starts with the least:
+the push routine as today. The Navigator and the daemons offer to take on more -- lane builds, then releases -- by
+D-Mail; each step taken is followed by a notification with the release's context and how it went, and the user's
+feedback decides whether the daemon keeps it. The first steps lead to *ops builds, the user releases*; later ones
+toward *ops runs it all*; when things go wrong the user takes responsibility back. It needs D-Mail and notifications,
+designed in their own session, and is built after them.
+
+### How the work moves (calls made in this design, for the user to check)
+
+- **Only woken lanes use PRs.** Sessions the user starts by hand keep working as today. A lane's PR is one per repo,
+  titled with the ticket's id; a ticket that touches the engine opens the engine's PR too, merged first. PRs merge
+  with a merge commit, so the commits `tidy` closes the ticket with are the commits on the branch.
+- **roverbyteseer holds what a lane needs**: the DAEMONS checkout with `docs/private/`, agbcc, every lane's key in
+  `~/.redmine.env`, and GitHub signed in as the user's account (repo scope). Lanes push and open PRs as that account.
+- **An engine is never switched under anyone.** A lane whose ticket touches an engine works in its own git worktree
+  of that engine (its build tools linked in), never moving the shared checkout's branch; the one-at-a-time rule above
+  still holds, for the build machine's sake.
+- **What wakes a lane again**: *Changes needed* on its review counts as an answer and wakes it; a session that died
+  mid-ticket (a stale lock) is woken once more, and a second failure asks the user instead. **A PR the user closes
+  unmerged is a rejection, never retried**: `tidy` moves its ticket to Awaiting Feedback and asks what should change.
+- **Reserved tickets are never woken**: a ticket whose text says it waits on the user's decision, or that the user
+  reserved, is skipped and listed in `due`'s report.
+
+### STOP
+
+Two files, outside any model: `~/.daemons/STOP` stops everything, `~/.daemons/STOP-<lane>` one lane. The metronome
+reads them before waking anyone and the lane brief before every commit and push. Running sessions are not killed by
+STOP; they finish the step they are on and end. E-38's STOP buttons on THE DASHBOARD will write the same files.
+
+### What the user sees
+
+The lanes in the sidebar as they work. WAITING ON YOU: the questions (as today) and the PRs reviewed and waiting to
+merge. Each lane's mind on its page. Nothing else changes about how the user works.
+
+### Build, in order
+
+The spike; `metronome.py` with its tests; the brief and the lock; the scheduled task; the Settings page's two
+metronome settings; STOP on the dashboard and PRs to merge in WAITING ON YOU; the after-a-merge modes; Earned
+responsibility last, after D-Mail and notifications. Their tickets are opened once this design is approved.
 
 ## Words (the user, 2026-12-04)
 
