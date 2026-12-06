@@ -13,3 +13,9 @@ T-761 stage 14 (DRAFT): fifteen later forms lifted from 10-15% to 15-25% of thei
 T-761 stage 14 (DRAFT): fifteen later forms lifted from 10-15% to 15-25% of their own part on both sides, each a natural part recoloured into a colour already waiting on its new part
 
 ![6Dec2026 - T761 - stage 14 drafts - 2](6Dec2026%20-%20T761%20-%20stage%2014%20drafts%20-%202.png)
+
+### 6Dec2026 - T628 - THE TELEPHONE and THE MAILBOX - 3
+
+T-628, T-630: THE TELEPHONE on the table at home, played in the built DEBUG ROM -- no tone with the WIRE off; two messages from the mailbox, each with its night; the ack and the call written to the outbox (read back, checksums good); nothing new; hung up. DRAFT.
+
+![6Dec2026 - T628 - THE TELEPHONE and THE MAILBOX - 3](6Dec2026%20-%20T628%20-%20THE%20TELEPHONE%20and%20THE%20MAILBOX%20-%203.png)
