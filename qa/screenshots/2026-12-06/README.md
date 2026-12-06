@@ -79,3 +79,9 @@ T-763 (DRAFT, approved): later forms' followers reduced from their approved fron
 T-621: THE WIRE proved -- the man by the road in BLANCHE says a line the Tiiny's Qwen3.6-35B wrote (through wire_bridge's checks, about 1.3 s), in the v11.423.1 release ROM, the playground's page acting as the host. DRAFT words, the model's own.
 
 ![6Dec2026 - T621 - a models line in the release ROM - 13](6Dec2026%20-%20T621%20-%20a%20models%20line%20in%20the%20release%20ROM%20-%2013.png)
+
+### 6Dec2026 - T696 - the certificate signed AL CLEAR - 14
+
+T-696: the INDEX's certificate, signed AL CLEAR in place of GAME FREAK (the user's pick, 2026-12-04), in this build's CONTENT, opened directly in the playground. DRAFT. Its art is still vanilla's (a ball and two of vanilla's creatures): T-775.
+
+![6Dec2026 - T696 - the certificate signed AL CLEAR - 14](6Dec2026%20-%20T696%20-%20the%20certificate%20signed%20AL%20CLEAR%20-%2014.png)
