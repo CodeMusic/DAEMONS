@@ -371,6 +371,11 @@ The **WIRE** is off until you turn it on, here or when someone in the game offer
 something outside the game is listening, some people can answer you in their own words. Where nothing listens, on a
 cartridge for instance, they say what they always say. Nothing in a released game listens yet.
 
+With the **WIRE** on, the **telephone** on the table at home is live too. Pick it up and it plays any messages that
+came for you while you were away, each with the night it came from, and then asks if you want to call out down the
+line. A call is heard the next time you save. Messages come from a companion that has your save, so on its own the
+line is quiet. With the WIRE off there is no tone at all.
+
 ## Saving {#saving}
 
 **SAVE** from the START menu writes one complete record. There is one save for each ROM, kept by your emulator or

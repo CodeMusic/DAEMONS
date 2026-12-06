@@ -675,10 +675,11 @@ def colour_row_free(body, n, ev):
 
 GEOM_16x32 = dict(size=256, w=16, h=32, tiles=(2, 4), oam="16x32", tracks="TRACKS_FOOT")
 GEOM_32x32 = dict(size=512, w=32, h=32, tiles=(4, 4), oam="32x32", tracks="TRACKS_BIKE_TIRE")
+GEOM_16x16 = dict(size=128, w=16, h=16, tiles=(2, 2), oam="16x16", tracks="TRACKS_NONE")    # T-628: a thing, not a person
 
 
 def register_one(edit, const, cname, fname, tag_name, note, frames=9, slot="PALSLOT_NPC_SPECIAL",
-                 geom=None, stand_in=None):
+                 geom=None, stand_in=None, inanimate=False):
     """one graphics id: the constant, the sheet, its frame table, its info and its pointer
 
     SLOT is not free. The engine patches the palette named by the tag INTO the slot named here, so
@@ -693,6 +694,8 @@ def register_one(edit, const, cname, fname, tag_name, note, frames=9, slot="PALS
     STAND_IN (T-461) is the narrow OBJ_EVENT_GFX_* the recap replays in this sprite's place if it is given a wide id
     (256 and up: the quest log keeps a u8). Pick a like-shaped one; left None, the recap shows
     OBJ_EVENT_GFX_QL_STAND_IN, a generic person.
+
+    INANIMATE (T-628) is a thing on a table, as vanilla's clipboard: one frame, sAnimTable_Inanimate, a small shadow.
     """
     geom = geom or GEOM_16x32
     def constants(s):
@@ -726,10 +729,12 @@ def register_one(edit, const, cname, fname, tag_name, note, frames=9, slot="PALS
         return s.rstrip("\n") + "\n\n// %s\n" % note + (
             "const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_%s = {\n    .tileTag = TAG_NONE,\n    .paletteTag = %s,\n"
             "    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = %d,\n    .width = %d,\n    .height = %d,\n    .paletteSlot = %s,\n"
-            "    .shadowSize = SHADOW_SIZE_M,\n    .inanimate = FALSE,\n    .disableReflectionPaletteLoad = FALSE,\n    .tracks = %s,\n"
-            "    .oam = &gObjectEventBaseOam_%s,\n    .subspriteTables = gObjectEventSpriteOamTables_%s,\n    .anims = sAnimTable_Standard,\n"
+            "    .shadowSize = %s,\n    .inanimate = %s,\n    .disableReflectionPaletteLoad = FALSE,\n    .tracks = %s,\n"
+            "    .oam = &gObjectEventBaseOam_%s,\n    .subspriteTables = gObjectEventSpriteOamTables_%s,\n    .anims = %s,\n"
             "    .images = sPicTable_%s,\n    .affineAnims = gDummySpriteAffineAnimTable,\n};\n") % (
-                cname, tag_name, geom["size"], geom["w"], geom["h"], slot, geom["tracks"], geom["oam"], geom["oam"], cname)
+                cname, tag_name, geom["size"], geom["w"], geom["h"], slot,
+                "SHADOW_SIZE_S" if inanimate else "SHADOW_SIZE_M", "TRUE" if inanimate else "FALSE", geom["tracks"],
+                geom["oam"], geom["oam"], "sAnimTable_Inanimate" if inanimate else "sAnimTable_Standard", cname)
     edit("src/data/object_events/object_event_graphics_info.h", info)
 
     def pointers(s):
