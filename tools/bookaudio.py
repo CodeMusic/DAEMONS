@@ -88,7 +88,7 @@ FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-a
         "shadow": "the-spell-left-running", "site": "the-site", "embodied": "embodied"}
 #  a book with no voice on purpose; --check names any other book that has none (T-543: a new book is never left silent)
 UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf"}
-RATE = {"textbook": "48k"}       # a long book a little lighter, under GitHub's 50 MB; the rest 64k
+RATE = {"textbook": "48k", "companion": "48k"}   # long books a little lighter, under GitHub's 50 MB; the rest 64k
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back
 SEAL_INSIDE = "sealed"            # the names a closed zip shows (sealed.mp3, sealed.chapters.json): they say nothing
