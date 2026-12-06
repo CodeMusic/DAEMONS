@@ -364,8 +364,12 @@ with the date when there is a real clock (a cartridge's or an emulator's), and p
 | **POOL** | your bag: items, key items, PLUGINS and more, in pockets |
 | *your name* | your USER card: your MARKS, the day and the clock |
 | **SAVE** | a complete record of your progress |
-| **OPTION** | text speed, sound, the battle style, and **FOLLOWER** on or off |
+| **OPTION** | text speed, sound, the battle style, and **FOLLOWER** and the **WIRE**, each on or off |
 | **HELP** | how to play, and how to do things (L and R open it too) |
+
+The **WIRE** is off until you turn it on, here or when someone in the game offers to connect it. When it is on and
+something outside the game is listening, some people can answer you in their own words. Where nothing listens, on a
+cartridge for instance, they say what they always say. Nothing in a released game listens yet.
 
 ## Saving {#saving}
 
