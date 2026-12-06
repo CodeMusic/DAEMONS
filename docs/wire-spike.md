@@ -149,6 +149,33 @@ SYNC and never sends a thing to a game that has it OFF. Where the setting lives,
 stats and the progress from the save on every SYNC (`server/src/game/save/`). It can diff two SYNCs to learn what
 changed. The outbox carries only what leaves no trace in the save.
 
+### As built (T-630, T-628; 2026-12-06)
+
+**THE MAILBOX is in the game, format 1, in every build** (`src/daemons_mailbox.c`, no new RAM: it reads and writes
+through `gSaveDataBuffer`). The layout is the one proposed above, with these details fixed:
+
+- **The inbox's checksum** is the sum, mod 2^32, of the body's little-endian u32 words, the last one zero-padded. The
+  **outbox's** is the same sum over its kept events, folded to 16 bits as `save.c` folds its own (`sum + (sum >> 16)`).
+- **The outbox's `count`** is every event ever written (capped at 65,535). The ring holds the last 494, event *i* at
+  slot `i % 494`. Its `mapId` is `mapGroup << 8 | mapNum`. Events: **1 LISTENED** (arg: how many were played), **2
+  CALLED OUT**.
+- **What the telephone says**: kinds 1 to 3 (LINE, RUMOUR, PAGE) are played as words. A GIFT is passed over until a
+  ticket gives it something to do. An entry whose words hold any control code but a new line, a new box or a scroll
+  is refused whole, so a mailbox cannot play a sound, change a colour or expand a placeholder.
+- **"New"** means the inbox's `batch` differs from the outbox's `batchRead`. Heard once, a batch is not played again.
+- **The e-Reader** can no longer write sectors 30 and 31 (`CEReaderTool_SaveTrainerTower` refuses), and
+  `ReadTrainerTowerAndValidate` already answered FALSE, so the Trainer Tower uses the ROM's floors as before.
+
+**THE TELEPHONE** (the user's choice, 2026-11-30) is a black desk telephone on the table in the player's house in
+BLANCHE. With THE WIRE off it has no tone. On, it plays every new message ("From last night:", "From 4 nights ago:",
+then the words), writes the ack, and asks *Call out down the line?* YES writes CALLED OUT to the outbox, sets
+`FLAG_WIRE_CALLING` (DAEMONS 0x334) for the companion's SYNC to see and clear, and offers to save.
+
+**`tools/wire_mailbox.py`** writes an inbox into a copy of a save and reads both sectors back: the reference for the
+hub's SYNC (C-569) and the field test's way of putting messages on the line without a companion. Played in the
+built DEBUG ROM in the browser playground: no tone, two messages, the ack and the call in the outbox (read back with
+the tool, both checksums good), nothing new, and hanging up.
+
 ### How it enters the game
 
 Two options, both on the mailbox. The user chooses which (tickets below):
