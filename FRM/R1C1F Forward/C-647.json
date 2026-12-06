@@ -1,0 +1,82 @@
+{
+ "draft": true,
+ "feature": "A hedged write drops the second mind's answer when the first fails after the hedge",
+ "name": "a fix that keeps the second mind's answer",
+ "tickets": [
+  "C-647"
+ ],
+ "lane": "app",
+ "lead": "ROVERCUB",
+ "with": [],
+ "audio": "C-647.mp3",
+ "duration": 32.21,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 5.54,
+   "speaker": "ROVERCUB",
+   "text": "Hi, I'm Rovercub, I handled the app lane and will be presenting a fix that keeps the second mind's answer."
+  },
+  {
+   "start": 5.99,
+   "end": 13.04,
+   "speaker": "ROVERCUB",
+   "text": "When something needs writing, the house asks one mind. If that one is slow, it asks a second as well."
+  },
+  {
+   "start": 13.49,
+   "end": 19.04,
+   "speaker": "ROVERCUB",
+   "text": "But if the first one then failed, the house gave up on both, and threw the second one's answer away."
+  },
+  {
+   "start": 19.49,
+   "end": 23.29,
+   "speaker": "ROVERCUB",
+   "text": "Now it waits for the second mind, which was already working on it."
+  },
+  {
+   "start": 23.74,
+   "end": 27.19,
+   "speaker": "ROVERCUB",
+   "text": "It only asks someone new if that one fails too."
+  },
+  {
+   "start": 27.64,
+   "end": 32.21,
+   "speaker": "ROVERCUB",
+   "text": "I like that. I go where I am carried, and nothing gets left behind."
+  }
+ ],
+ "slides": [
+  [
+   "Two minds, one answer",
+   "The second is waited for"
+  ],
+  [
+   "Before",
+   "A good answer was thrown away"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "a fix that keeps the second mind's answer",
+   "points": []
+  },
+  {
+   "at": 5.54,
+   "title": "Two minds, one answer",
+   "points": [
+    "The second is waited for"
+   ]
+  },
+  {
+   "at": 18.87,
+   "title": "Before",
+   "points": [
+    "A good answer was thrown away"
+   ]
+  }
+ ]
+}

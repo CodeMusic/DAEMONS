@@ -1,0 +1,82 @@
+{
+ "draft": true,
+ "feature": "FRM cycles in Redmine: a version per cycle (R1C1F...), one week each, every ticket carrying its cycle",
+ "name": "our weekly cycles, kept in Redmine",
+ "tickets": [
+  "T-647"
+ ],
+ "lane": "ops",
+ "lead": "UPTIME",
+ "with": [],
+ "audio": "T-647.mp3",
+ "duration": 41.13,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 7.05,
+   "speaker": "UPTIME",
+   "text": "Hi, I'm Uptime, I handled the ops lane and will be presenting our weekly cycles, kept in Redmine."
+  },
+  {
+   "start": 7.5,
+   "end": 13.94,
+   "speaker": "UPTIME",
+   "text": "Our work now runs in cycles, one week each, and every ticket can say which week it belongs to."
+  },
+  {
+   "start": 14.39,
+   "end": 24.61,
+   "speaker": "UPTIME",
+   "text": "This one is Revolution One, Cycle One. It began on the thirtieth of November and ends on the sixth of December."
+  },
+  {
+   "start": 25.06,
+   "end": 33.12,
+   "speaker": "UPTIME",
+   "text": "Two cycles look forward, and the third looks back. Then it starts again."
+  },
+  {
+   "start": 33.57,
+   "end": 35.98,
+   "speaker": "UPTIME",
+   "text": "It is how this demo knew what to show you."
+  },
+  {
+   "start": 36.43,
+   "end": 41.13,
+   "speaker": "UPTIME",
+   "text": "I have not stopped yet. Neither has the calendar."
+  }
+ ],
+ "slides": [
+  [
+   "One week, one cycle",
+   "Every ticket knows its week"
+  ],
+  [
+   "Forward, Forward, Horizon",
+   "Then it starts again"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "our weekly cycles, kept in Redmine",
+   "points": []
+  },
+  {
+   "at": 7.05,
+   "title": "One week, one cycle",
+   "points": [
+    "Every ticket knows its week"
+   ]
+  },
+  {
+   "at": 24.09,
+   "title": "Forward, Forward, Horizon",
+   "points": [
+    "Then it starts again"
+   ]
+  }
+ ]
+}

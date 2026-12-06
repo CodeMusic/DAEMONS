@@ -1,0 +1,117 @@
+{
+ "draft": true,
+ "feature": "THE VERSES: a line's song as one song in verses, a hidden chorus, a quote a verse -- every song redrawn",
+ "name": "THE VERSES",
+ "tickets": [
+  "T-613"
+ ],
+ "lane": "audio",
+ "lead": "SONGMUSAI",
+ "with": [],
+ "audio": "T-613.mp3",
+ "duration": 42.01,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 6.43,
+   "speaker": "SONGMUSAI",
+   "text": "Hi, I'm Songmusai, I handled the audio lane and will be presenting THE VERSES."
+  },
+  {
+   "start": 6.88,
+   "end": 15.08,
+   "speaker": "SONGMUSAI",
+   "text": "A daemon's song used to be separate little parts. Now each form sings a verse, and a whole line makes one song."
+  },
+  {
+   "start": 15.53,
+   "end": 20.62,
+   "speaker": "SONGMUSAI",
+   "text": "Its words are the daemon's own quotation, a note for every syllable."
+  },
+  {
+   "start": 21.07,
+   "end": 30.1,
+   "speaker": "SONGMUSAI",
+   "text": "Every form opens with seven notes nobody else has, and that is its cry."
+  },
+  {
+   "start": 30.55,
+   "end": 39.23,
+   "speaker": "SONGMUSAI",
+   "text": "And there is a secret. Learn the whole song, and a hidden chorus appears between the verses."
+  },
+  {
+   "start": 39.68,
+   "end": 42.01,
+   "speaker": "SONGMUSAI",
+   "text": "Hum it once, and you will have it too."
+  }
+ ],
+ "slides": [
+  [
+   "One song, in verses",
+   "A verse for each form"
+  ],
+  [
+   "Seven notes of its own",
+   "Its hook, and its cry"
+  ],
+  [
+   "The hidden chorus",
+   "Heard when the song is whole"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "THE VERSES",
+   "points": []
+  },
+  {
+   "at": 6.43,
+   "image": "qa/screenshots/2026-11-23/23Nov2026 - T613 - the verses sampler sheets - 29.png"
+  },
+  {
+   "at": 10.38,
+   "image": "qa/screenshots/2026-11-23/23Nov2026 - T613 - the verses sampler sheets - 30.png"
+  },
+  {
+   "at": 14.34,
+   "image": "qa/screenshots/2026-11-23/23Nov2026 - T613 - the verses sampler sheets - 31.png"
+  },
+  {
+   "at": 18.29,
+   "image": "qa/screenshots/2026-11-23/23Nov2026 - T613 - the verses sampler sheets - 32.png"
+  },
+  {
+   "at": 22.24,
+   "image": "qa/screenshots/2026-11-23/23Nov2026 - T613 - a stand-in line in the game - 43.png"
+  },
+  {
+   "at": 26.2,
+   "image": "qa/screenshots/2026-12-04/4Dec2026 - T613 - GROWTHs choruses, the ROVERCUB line - 19.png"
+  },
+  {
+   "at": 30.15,
+   "title": "One song, in verses",
+   "points": [
+    "A verse for each form"
+   ]
+  },
+  {
+   "at": 34.1,
+   "title": "Seven notes of its own",
+   "points": [
+    "Its hook, and its cry"
+   ]
+  },
+  {
+   "at": 38.06,
+   "title": "The hidden chorus",
+   "points": [
+    "Heard when the song is whole"
+   ]
+  }
+ ]
+}

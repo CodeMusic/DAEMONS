@@ -1,0 +1,86 @@
+{
+ "draft": true,
+ "feature": "THE WIRE spike: can a local model write what an NPC says, passed into the running game? (EWRAM handshake, mGBA Lua host, DEBUG proof, report)",
+ "name": "THE WIRE, a first experiment",
+ "tickets": [
+  "T-621"
+ ],
+ "lane": "game",
+ "lead": "BOOTROM",
+ "with": [],
+ "audio": "T-621.mp3",
+ "duration": 40.29,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 6.15,
+   "speaker": "BOOTROM",
+   "text": "Hi, I'm Bootrom, I handled the game lane and will be presenting THE WIRE, a first experiment."
+  },
+  {
+   "start": 6.6,
+   "end": 13.98,
+   "speaker": "BOOTROM",
+   "text": "We asked a question. Could a model on your own computer write what somebody in the game says, while you play?"
+  },
+  {
+   "start": 14.43,
+   "end": 24.47,
+   "speaker": "BOOTROM",
+   "text": "It can. There is a man by the road who belongs to BLANCHE. Talk to him, and the game asks for a line, and he says it."
+  },
+  {
+   "start": 24.92,
+   "end": 30.53,
+   "speaker": "BOOTROM",
+   "text": "If nothing is listening, as on a real cartridge, he says the line we wrote for him."
+  },
+  {
+   "start": 30.98,
+   "end": 38.08,
+   "speaker": "BOOTROM",
+   "text": "It was an experiment, with one man on one road, and it worked in a running release."
+  },
+  {
+   "start": 38.53,
+   "end": 40.29,
+   "speaker": "BOOTROM",
+   "text": "Everything else may begin."
+  }
+ ],
+ "slides": [
+  [
+   "THE WIRE",
+   "A model writes a line, live"
+  ],
+  [
+   "Nothing listening?",
+   "He says his own written line"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "THE WIRE, a first experiment",
+   "points": []
+  },
+  {
+   "at": 6.15,
+   "image": "qa/screenshots/2026-12-06/6Dec2026 - T621 - a models line in the release ROM - 13.png"
+  },
+  {
+   "at": 17.53,
+   "title": "THE WIRE",
+   "points": [
+    "A model writes a line, live"
+   ]
+  },
+  {
+   "at": 28.91,
+   "title": "Nothing listening?",
+   "points": [
+    "He says his own written line"
+   ]
+  }
+ ]
+}

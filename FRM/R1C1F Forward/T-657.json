@@ -1,0 +1,121 @@
+{
+ "draft": true,
+ "feature": "Two ways of speaking: words on the mainland, emoji on the islands, reversed in the groves",
+ "name": "two ways of speaking",
+ "tickets": [
+  "T-657"
+ ],
+ "lane": "game",
+ "lead": "BOOTROM",
+ "with": [
+  {
+   "lane": "app",
+   "daemon": "ROVERCUB"
+  },
+  {
+   "lane": "story",
+   "daemon": "ORPHEUS"
+  }
+ ],
+ "audio": "T-657.mp3",
+ "duration": 50.15,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 5.12,
+   "speaker": "BOOTROM",
+   "text": "Hi, I'm Bootrom, I handled the game lane and will be presenting two ways of speaking."
+  },
+  {
+   "start": 5.57,
+   "end": 11.22,
+   "speaker": "BOOTROM",
+   "text": "Cross the sea, and people stop answering you in words. They answer in pictures."
+  },
+  {
+   "start": 11.67,
+   "end": 20.85,
+   "speaker": "BOOTROM",
+   "text": "Small signs, grouped into ideas. Sometimes what was, what is and what will be, side by side."
+  },
+  {
+   "start": 21.65,
+   "end": 29.94,
+   "speaker": "ORPHEUS",
+   "text": "Nothing in the game translates them, and nobody explains. On the ship across, you may hear it spoken of."
+  },
+  {
+   "start": 30.74,
+   "end": 34.94,
+   "speaker": "ROVERCUB",
+   "text": "Visitors from the mainland keep their own words, wherever they go."
+  },
+  {
+   "start": 35.74,
+   "end": 43.87,
+   "speaker": "BOOTROM",
+   "text": "What you need to play is always in words: signs, menus, prices, names."
+  },
+  {
+   "start": 44.32,
+   "end": 50.15,
+   "speaker": "BOOTROM",
+   "text": "All seven islands speak this way now, nearly six hundred lines of it."
+  }
+ ],
+ "slides": [
+  [
+   "Words on the mainland",
+   "Pictures across the sea"
+  ],
+  [
+   "Never translated",
+   "What you need stays in words"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "two ways of speaking",
+   "points": []
+  },
+  {
+   "at": 5.12,
+   "image": "qa/screenshots/2026-12-01/1Dec2026 - T657 - the garden and TWO ISLAND in pictures - 6.png"
+  },
+  {
+   "at": 10.75,
+   "image": "qa/screenshots/2026-12-01/1Dec2026 - T657 - THREE ISLAND in pictures - 22.png"
+  },
+  {
+   "at": 16.38,
+   "image": "qa/screenshots/2026-12-04/4Dec2026 - T657 - FIVE ISLAND in pictures - 12.png"
+  },
+  {
+   "at": 22.01,
+   "image": "qa/screenshots/2026-12-04/4Dec2026 - T657 - SIX ISLAND in pictures - 23.png"
+  },
+  {
+   "at": 27.64,
+   "image": "qa/screenshots/2026-12-04/4Dec2026 - T657 - SEVEN ISLAND in pictures - 35.png"
+  },
+  {
+   "at": 33.26,
+   "image": "qa/screenshots/2026-12-04/4Dec2026 - T657 - the S.S. ANNE speaks of it - 46.png"
+  },
+  {
+   "at": 38.89,
+   "title": "Words on the mainland",
+   "points": [
+    "Pictures across the sea"
+   ]
+  },
+  {
+   "at": 44.52,
+   "title": "Never translated",
+   "points": [
+    "What you need stays in words"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "draft": true,
+ "feature": "The EUDAIMONIA dashboard on the Pi devices: PRAXIS's tickets and WAITING ON YOU, answered from the device",
+ "name": "the dashboard on the Pi devices",
+ "tickets": [
+  "C-511"
+ ],
+ "lane": "pi-zero",
+ "lead": "ROVERSEER",
+ "with": [],
+ "audio": "C-511.mp3",
+ "duration": 26.67,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 6.12,
+   "speaker": "ROVERSEER",
+   "text": "Hi, I'm Roverseer, I handled the pi-zero lane and will be presenting the dashboard on the Pi devices."
+  },
+  {
+   "start": 6.57,
+   "end": 10.45,
+   "speaker": "ROVERSEER",
+   "text": "This is EUDAIMONIA's dashboard, running as an app on a Pi device."
+  },
+  {
+   "start": 10.9,
+   "end": 15.24,
+   "speaker": "ROVERSEER",
+   "text": "It shows what is waiting on you, what each lane is doing, and every project."
+  },
+  {
+   "start": 15.69,
+   "end": 20.84,
+   "speaker": "ROVERSEER",
+   "text": "You can open a ticket, and once you sign in, answer its question right there on the keys."
+  },
+  {
+   "start": 21.29,
+   "end": 23.23,
+   "speaker": "ROVERSEER",
+   "text": "It remembers you for thirty days."
+  },
+  {
+   "start": 23.68,
+   "end": 26.67,
+   "speaker": "ROVERSEER",
+   "text": "So a question can find you without a browser in sight."
+  }
+ ],
+ "slides": [
+  [
+   "The dashboard, in hand",
+   "Waiting, lanes and projects"
+  ],
+  [
+   "Answer on the keys",
+   "Sign in once, for thirty days"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "the dashboard on the Pi devices",
+   "points": []
+  },
+  {
+   "at": 6.12,
+   "image": "qa/screenshots/2026-11-24/24Nov2026 - C511 - DASHBOARD on the Zero - 10.png"
+  },
+  {
+   "at": 10.23,
+   "image": "qa/screenshots/2026-11-24/24Nov2026 - C511 - DASHBOARD on the Zero - 11.png"
+  },
+  {
+   "at": 14.34,
+   "image": "qa/screenshots/2026-11-30/30Nov2026 - C511 - THE DASHBOARD on the Cardputer Zero - 44.png"
+  },
+  {
+   "at": 18.45,
+   "title": "The dashboard, in hand",
+   "points": [
+    "Waiting, lanes and projects"
+   ]
+  },
+  {
+   "at": 22.56,
+   "title": "Answer on the keys",
+   "points": [
+    "Sign in once, for thirty days"
+   ]
+  }
+ ]
+}
