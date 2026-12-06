@@ -445,8 +445,12 @@ def book_audio():
         m = re.match(r"\s+(\w+): NO VOICE", line)
         if m:
             voiceless.append(m.group(1))
-    if r.returncode not in (0, 1):
-        return None, None, (r.stderr or r.stdout)[-600:]
+    # A crash exits 1 too, the code --check uses for "some are behind": read alone, a check that could not run (no
+    # numpy or soundfile on this Mac) printed no book and passed as "every recording is current". Every book --check
+    # knows prints a line, so a run that printed none, or died in a traceback, failed.
+    read = re.findall(r"^\s+\w+: (?:\w+, sources \w+;|NO VOICE)", r.stdout, re.M)
+    if r.returncode not in (0, 1) or not read or "Traceback" in r.stderr:
+        return None, None, (r.stderr or r.stdout or "no output")[-600:]
     return behind, voiceless, None
 
 
@@ -532,8 +536,9 @@ def main():
     if stale["wikis"] is None:
         print("  (wikis not compared with GitHub: pass --online)")
     print("\nBOOK AUDIO")
-    print("\n".join(audio_plan(kind, behind or [], voiceless or [])) if not err else "  bookaudio --check failed: " + err)
-    n += len(voiceless or []) + (len(behind or []) if kind in ("major", "minor") else 0)
+    print("\n".join(audio_plan(kind, behind or [], voiceless or [])) if not err else "  bookaudio --check could not run here, so the recordings are NOT known to be current; run it where numpy,"
+          " soundfile and kokoro are installed:\n" + err)
+    n += len(voiceless or []) + (len(behind or []) if kind in ("major", "minor") else 0) + (1 if err else 0)
     print("\n%d stale; %d candidate(s) to judge" % (n, sum(bool(r["candidates"]) for r in rows)))
     return 0
 
