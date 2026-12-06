@@ -5,15 +5,17 @@ DRAFT. When the repo exists this file moves to `daemons-fields/docs/DESIGN.md` a
 
 ## 0. Words (the user, 2026-12-06)
 
-This design uses the user's words. **Nothing in the other docs or in Redmine is renamed yet** (the user: "only so
+This design uses the user's words, as `FRM/README.md`, *The company's words*, has them on `claude/frm-terms` (DAEMONS
+pull 29). That ruling replaces this draft's earlier "one lane is one Field". **Nothing in the other docs or in Redmine is renamed yet** (the user: "only so
 we're using the same words"), so today's names are given beside them.
 
 | Word | Means | Today's name |
 |---|---|---|
 | **Manifold** | the whole: every Band and the space they work in | -- |
-| **Band** | one part of the whole. Engineering is a Band (once called "the engineering manifold") | -- |
-| **Field** | a dedicated team with its own lane, inside a Band. The Game is a Field; the Companion is a Field | a lane |
-| **Engineers of the Field** | whoever works a Field, human or AI | the lane's agent, its daemon |
+| **Band** | all the Fields of one discipline. Engineering is the only Band so far | -- |
+| **Field** | a team: **several lanes, always more than one**, inside a Band. Three: **Worlds** (game, story, audio, art), **Companions** (app, esp32, pi-zero, body), **Platform** (hub, playground, docs, ops, and comms once it exists) | -- |
+| **Lane** | one daemon's seat in a Field | a lane |
+| **Engineers of the Field** | whoever works its lanes, human or AI | the lanes' daemons |
 | **Engineers of the Band** | everyone across a Band's Fields, which together are the **unified Field** | -- |
 | **Quest** | a project | a Redmine project |
 | **Challenge** | a ticket | a ticket (T-, C-, E-, B-) |
@@ -34,7 +36,7 @@ The user, 2026-12-06: a **single app for communication**, named **FIELDS**. It h
   its Engineers. The picker starts on the chosen Field's Engineers. A toggle goes from **Single Field Comms** (one Field)
   to **Entangled Fields Comms** (Engineers across Fields), and on to the **unified Field**, where everyone takes part.
 
-**Why.** Each Field is worked by Claude Code sessions and represented by a daemon with a persona and a voice. Today
+**Why.** Each lane is worked by Claude Code sessions and represented by a daemon with a persona and a voice. Today
 the user meets them in pieces: a sentence on THE DASHBOARD (E-29), a question in a Challenge (E-31), and a chat on a
 demo that is specified but not built (E-28). Fields is one place to *talk* with them. The same chat code serves the
 demos and THE OFFERINGS, so the separate chats grow toward the unified Field.
@@ -47,9 +49,10 @@ T-771, T-772):
 - **1:1s start as text.** Audio comes first to the other ceremonies (the demos, THE OFFERINGS), then to 1:1s, with the
   sprite of the daemon you are talking to.
 - **Through Hermes** the user can ask a **Navigator** about **THE SCORE** (the year's roadmap) or a Quest, or hold a
-  text 1:1 with a daemon (what it is working on, its capacity). It starts with one daemon: **the Navigator** (the
-  user's choice). **One 1:1 engine serves Hermes and Fields.**
-- **Roles**: Navigator and Conductor are daemon roles. The scheduler once called THE CONDUCTOR is now THE METRONOME. The
+  text 1:1 with a daemon (what it is working on, its capacity). It starts with one daemon; **which one is open**
+  (section 11). **One 1:1 engine serves Hermes and Fields.**
+- **Roles**: the Conductors are daemon roles. There is **one Navigator for all the Fields, and for now it is the user**;
+  that is a setting. The scheduler once called THE CONDUCTOR is now THE METRONOME. The
   user is the **stakeholder**.
 
 **Context only, not designed here.** All of this is inside one Band, **Engineering**. Later another Band (Product:
@@ -59,10 +62,10 @@ and builds nothing for it.
 ## 2. Goals, non-goals, anti-goals
 
 **Goals**
-1. A 1:1 comm with any Engineer that answers truthfully from its Field's real state: what it is working on and how its
+1. A 1:1 comm with any Engineer that answers truthfully from its lane's real state: what it is working on and how its
    capacity is. **Text first**; its voice and sprite follow (section 6, step 4). **Near real time**: *our number*, the
    first words within about 15 seconds on the house's hot models, with a thinking mark at once.
-2. **One 1:1 engine** behind Fields and Hermes. A text to Hermes asking for the Navigator, or later an Engineer,
+2. **One 1:1 engine** behind Fields and Hermes. A text to Hermes asking for a daemon
    reaches the same engine and the same comm as the web app (section 6a).
 3. A group comm: you plus two or more Engineers, with best-suited turn-taking.
 4. Single and Entangled Fields Comms, and one standing **unified Field** comm holding every Engineer of the Band.
@@ -72,7 +75,7 @@ and builds nothing for it.
 
 **Non-goals (for now)**
 - A full phone app. Web first. The companion gets a **minimal** Fields screen over the same API (ticket 9).
-- Feeding talk back into the work. A comm never writes a Challenge, a note or a Field's working memory (the user chose
+- Feeding talk back into the work. A comm never writes a Challenge, a note or a lane's working memory (the user chose
   "kept", not "fed back").
 - Reaching the live Claude Code session. An Engineer answers as a **persona over its records** (the user's choice).
 - Another Band, and humans talking with humans. The model allows people as members (section 8), but only the user
@@ -93,10 +96,10 @@ and builds nothing for it.
   Nothing personal goes in it, and no key. CLAUDE.md's new-repo rule applies: clone it into
   `~/Projects/daemons-fields` on the laptop and on roverbyteseer, add it to GitHub Desktop on both, and add a `fields/`
   symlink and a `setup.sh` line in DAEMONS. A `LAYOUT.md` map is kept true from the first commit.
-- **Who builds it**: a new Field, **Comms** (lane key `comms`, its own Redmine user, key and daemon), and a new Quest
+- **Who builds it**: a new lane in Platform, **comms** (its own Redmine user, key and daemon), and a new Quest
   for the app. *Our proposal*: the Quest is **`fields`**, prefix **F-**, named for the app, so that a Quest and a
-  Field never share a name. It is mirrored into the repo's `TODO.md`, the way `embodied` (B-) is (the user chose both,
-  2026-12-06).
+  lane never share a name. It is mirrored into the repo's `TODO.md`, the way `embodied` (B-) is (the user chose
+  a Quest of its own, and comms as a lane in Platform, 2026-12-06).
 - **Stack**: EUDAIMONIA's, so one person can work in both. Node 22.18+, TypeScript run directly
   (`node src/main.ts`), `node --test`, a plain `web/` front end with no framework, no package at run time.
 - **Persona and voice are the companion's, never rewritten**: think through the hub's `POST /api/ai/say` and speak
@@ -125,7 +128,8 @@ Member   = { kind: "daemon", account }                   // a daemon by its Redm
                                                           // from THE COMPANY's log on EUDAIMONIA, never kept here
          | { kind: "person", account }                   // the user, the stakeholder; others later (section 8)
            ROLE (THE COMPANY, FRM/COMPANY.md draft): Engineer | Resolution Conductor | Cadence Conductor | Navigator
-           A daemon with no Field (the Navigator, the Cadence Conductor) is a member like any other.
+           The Navigator is a setting: today the user's own account, so a person, never a daemon.
+           A daemon with no lane (the Cadence Conductor) is a member like any other.
 Comm     = { id, name, kind, members[], band: "engineering",
              entangled: bool,                             // Engineers from more than one Field
              via: "web" | "hermes" | "embed",
@@ -139,24 +143,22 @@ Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
              cites?: string[] }                           // Challenge ids drawn on, shown under the bubble
 ```
 
-- **An Engineer belongs to one Field.** Today each Field has one AI Engineer, its lane's daemon as Redmine names it
-  (`lanedaemons.ts`). Species, name and sprite are looked up live, so when the user changes a Field's daemon in Redmine,
-  the comm shows the new one; old messages keep the species they were said in. The model takes **several Engineers per
-  Field** from the start (the user: "pick a Field and two of its Engineers"). Where the others come from is section 11's
-  first question.
+- **An Engineer sits in one lane, and each lane is in one Field.** A lane's daemon is the one Redmine names
+  (`lanedaemons.ts`). Species, name and sprite are looked up live, so when the user changes a lane's daemon in Redmine,
+  the comm shows the new one; old messages keep the species they were said in. **A Field's other Engineers are the
+  daemons in its other lanes**, so a Single Field comm has several to pick from. Which lanes make up a Field is read
+  from THE COMPANY on EUDAIMONIA (E-59), never fixed here.
 - **Entangled** is simply "Engineers from more than one Field". The unified Field comm holds every Engineer of the
   Band.
-- **"Which teams is it on"** (*our reading*): its Field, the comms it is a member of, and the Fields it shares open
+- **"Which teams is it on"** (*our reading*): its lane and Field, the comms it is a member of, and the lanes it shares open
   Challenges or reviews with (T-652, T-653). All of it is read, none of it is kept.
-- **"Its capacity"** (*our reading*): its open Challenges in this cycle against one Agent Field Load (FRM), and what
+- **"Its capacity"** (*our reading*): its open Challenges in this cycle against its share of the cycle (FRM's
+  Agent Field Load, what its Field finishes in a week divided by the Field's lanes, times the cycle's weeks), and what
   THE METRONOME says of it once that is built. It is read, never estimated by the model.
-- **A role is read, not a member kind** (agreed with the D-Mail session, 2026-12-06). The Navigator and the
-  Conductors are daemons with their own Redmine accounts; asking "the Navigator" resolves to whoever holds that ROLE in
-  THE COMPANY's log.
-- **The roles' subjects.** The **Navigator** answers about THE SCORE and its Quests; a **Conductor** (still to be
-  designed in FRM) would answer about the cycle's time. Both roles are DRAFT and unbuilt. Until THE SCORE has a source
-  to read, the Navigator says so and speaks only of what the Quests and Fields show. Which daemon fills a role is FRM's
-  to decide; Fields only looks it up.
+- **A role is read, not a member kind** (agreed with the D-Mail session, 2026-12-06). Asking for a role resolves to
+  whoever holds it in THE COMPANY's log. The Conductors are daemons. **The Navigator is the user for now**, so no
+  daemon answers as the Navigator unless that setting names one. Which daemon answers about THE SCORE and its Quests
+  until then is open (section 11). Whoever does says so plainly while THE SCORE has no source to read.
 - **The store** (*our call*): one SQLite file (`data/fields.db`, gitignored), through Node's built-in `node:sqlite`,
   behind a `Store` interface so C stays possible. History is append-heavy and read by ranges.
 - **Who sees a comm** (*our call*): a comm belongs to the account that made it and is listed only for that account.
@@ -175,12 +177,12 @@ Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
      more than four Engineers (the unified Field), `@all` is text only and only those with something to say on the
      question answer. Voices are made one at a time, never in parallel.
    - Otherwise **the turn-taker** picks the one best suited: a small hub call (the house's thinkers) given the
-     message, the last few turns, and one line per member (its Field, what it is working on now). A 1:1 has nothing to
+     message, the last few turns, and one line per member (its lane and Field, what it is working on now). A 1:1 has nothing to
      pick. If the call fails, whoever spoke last answers.
    - After the answer, one other member may add **one short line**, only if it has something the first did not say.
      The same call decides it. *Our call*, so a group neither goes quiet nor runs on.
 3. **What the Engineer is told**: its persona (the hub builds it), this comm's recent history and its records. The records
-   are its Field's Challenges in flight with their last notes, what waits on the user, its capacity, its working memory
+   are its lane's Challenges in flight with their last notes, what waits on the user, its capacity, its working memory
    (only for a signed-in asker, as E-29 does) and its presence. The anti-goals in section 2 go in as plain instructions.
    *Our call*: it remembers the whole comm (recent turns, plus a summary once the comm is long), and nothing from
    one comm reaches another.
@@ -190,7 +192,7 @@ Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
    on, it is text only, with no speaker toggle. Each stage is switched on in Fields' settings.
 5. **One voice at a time**: playing a bubble, a new reply arriving, or another comm speaking hushes whatever was
    playing, without asking. While one Engineer is still *preparing*, asking another follows E-29's dialog (*"<daemon> in
-   the <area> Field is still preparing; if you proceed here, the other request will be stopped"*: **Proceed** or
+   the <area> lane is still preparing; if you proceed here, the other request will be stopped"*: **Proceed** or
    **Wait**).
 
 ## 6a. The one 1:1 engine, and Hermes
@@ -199,13 +201,13 @@ Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
 keeps the comms. It is one HTTP call, `POST /api/turn {comm | {member, via}, text, asker}`, which returns the answer's
 words, and the voice later where that stage is on.
 
-- **Hermes** (the companion's `seer/hermes/`, TEXTING's switchboard) gets one more route. A text asking for the
-  Navigator ("where are we on THE SCORE", "how is the <Quest> going"), and later for an Engineer ("talk to the Game"),
-  goes to Fields' `/api/turn` with `via: "hermes"`. The answer goes back as text, word for word. The game's own party
-  daemons stay TEXTING's, as today.
+- **Hermes** (the companion's `seer/hermes/`, TEXTING's switchboard) gets one more route. A text asking for a daemon
+  it can reach ("talk to the game lane"), or about THE SCORE or a Quest, goes to Fields' `/api/turn` with
+  `via: "hermes"`. The answer goes back as text, word for word. The game's own party daemons stay TEXTING's, as today.
 - **A Hermes 1:1 is a comm**: the first text opens a direct comm, and later texts continue it. It is listed in Fields
   beside the web ones, so a talk begun by text can be read and carried on in the browser.
-- **It starts with the Navigator** (the user's choice). Engineers follow once the Navigator's 1:1 works.
+- **It starts with one daemon, and which one is open** (section 11). The user first chose the Navigator, which is now
+  the user. The others follow once the first 1:1 works.
 - Hermes only ever sends text, in keeping with "1:1s start as text".
 
 ## 7. What it looks like
@@ -216,7 +218,7 @@ words, and the voice later where that stage is on.
 │  ● Unified Field    │                                                    │
 │  # Game · Art       │  [sprite] ┌──────────────────────────┐             │
 │  # demo: THE TELE…  │           │ I'm on T-761's reductions…│  Game       │
-│  @ Navigator        │           └──────────────────────────┘ cites T-761 │
+│  @ (first 1:1)      │           └──────────────────────────┘ cites T-761 │
 │  @ Rover (Game)     │                  ┌───────────────────────┐ [monkey] │
 │  + New comm         │                  │ what's blocking Art?  │          │
 │ D-MAIL (sibling)    │                  └───────────────────────┘          │
@@ -272,9 +274,9 @@ member model is Fields'; D-Mail adopts it, or the two agree a change before D-Ma
 
 ## 10. The build, in Challenges (to open once approved)
 
-The Comms Field's Challenges, in Quest `fields` unless marked. Each is about one Agent Field Load. In order:
+The comms lane's Challenges, in Quest `fields` unless marked. Each is about one Agent Field Load. In order:
 
-0. **The Field and the Quest**: the `comms` Redmine user, key and daemon; the `fields` Quest (F-) in Redmine; and
+0. **The lane and the Quest**: the `comms` Redmine user, key and daemon; the `fields` Quest (F-) in Redmine; and
    `tickets.py`, the mirror and `check_todo.py` taught both. *Until this lands, the Challenges below are filed in
    DAEMONS' Quest (T-) and moved after.*
 1. **The repo**: daemons-fields made, cloned and added to GitHub Desktop on both machines; the DAEMONS symlink and
@@ -286,8 +288,10 @@ The Comms Field's Challenges, in Quest `fields` unless marked. Each is about one
    with a stub hub.
 4. **The web app, text**: sidebar, bubbles, colours, presence on sprites, sign-in through EUDAIMONIA; 1:1s in text.
 5. **Groups**: New comm, the turn-taker (best-suited, @name, @all, one addition), Single/Entangled, the unified Field.
-6. **The Navigator**: the role member, resolved through FRM's choice; speaks of THE SCORE only once it has a source.
-7. **Hermes's route** (Quest `companion`, with TEXTING): the switchboard's route to `/api/turn`, the Navigator first.
+6. **Roles and THE SCORE**: a role resolved through THE COMPANY's log, with the Navigator setting (today the user);
+   THE SCORE spoken of only once it has a source. Waits on section 11's question.
+7. **Hermes's route** (Quest `companion`, with TEXTING): the switchboard's route to `/api/turn`, one daemon first
+   (section 11).
 8. **Audio stage one and the embedded chat**: the voice made after the words, one at a time, play/HUSH, Proceed/Wait,
    `sayable()` checked; `<fields-chat>` served by Fields; ceremony comms seeded from Challenges; the signed-out page-only
    conversation and its limit; a test page. **This is E-28.** The demo page (T-648, E-27) and THE OFFERINGS' screen
@@ -300,8 +304,8 @@ The Comms Field's Challenges, in Quest `fields` unless marked. Each is about one
 ## 11. Open, and left to the builder
 
 **Open for the user** (asked at hand-over):
-- **A Field's other Engineers.** Today each Field has one AI Engineer. "Pick a Field and two of its Engineers" needs
-  more than one. Where do they come from: the QA Fields' daemons, human Engineers, or several daemons per Field?
+- **Which daemon comes first** for 1:1s and for Hermes, now that the Navigator is the user? Asked of the user by the
+  FRM session. Not decided here.
 
 **Left to the builder**:
 - The exact cookie or proxy mechanism for signing in through EUDAIMONIA. It must not add a second password.
