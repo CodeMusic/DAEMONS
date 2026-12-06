@@ -558,6 +558,7 @@ And every voice says DAEMONS as it is said: **DAY-mons**.
 - **Typed**: SETTINGS, THE MIND, **TRY IT** -- type a line and **SAY IT**, and the daemon answers as if you had held TALK.
 - **The books** that answer -- THE GUIDE and THE SUBTLE LAYER -- have their own **ASK** ([The books found](#found)).
 - **From the lock screen**, as below.
+- **By text message**, where the house has set it up ([texting your daemon](#texting)).
 
 ## Talking from the lock screen {#talk-lock}
 
@@ -581,6 +582,36 @@ unlocking, and the lock screen shows *listening*, *thinking*, then the answer's 
 
 Anything else is talk, and so is a first word with nothing after it. Something asked for on the lock screen is done
 when the app next opens.
+
+## Texting your daemon {#texting}
+
+**A house can give its daemon a number to text.** Where whoever looks after your hub has set it up, you text that
+number from your phone's messages as you would a friend, and **ROVERBYTE** answers. It talks, and it makes things for
+you: a song about the dog, a picture, a music video, a story set to music. Whatever it makes comes back in the same chat.
+
+**It answers only people it knows.** Whoever looks after the hub adds each person at a level, and the level says what
+it remembers of you:
+
+| level | it remembers |
+|---|---|
+| **Family** | what the household has told it, together |
+| **Friend** | your own chats with it, kept for you alone |
+| **Acquaintance** | nothing: every chat starts fresh |
+
+Every level can talk and have things made; a level may have a limit on how many things are made in a day. A **group
+chat** gets the level of the least-known person in it.
+
+**A stranger's first text is held, not answered.** It waits for whoever looks after the hub to add them or turn them
+away; until then they hear nothing back, or one polite line.
+
+::: safe
+**Nothing anyone texts can reach the house.** A text cannot run anything on a computer, open a file, write a ticket or
+read anyone else's chats, and nothing made for a text costs money. If the hub cannot be reached, only the person who
+runs it is answered.
+:::
+
+Setting it up takes a Mac with its own Messages account and the hub: `seer/hermes/README.md` in the companion's
+repository has the steps.
 
 # Nights and dreams {#nights .t-OPAQUE}
 
