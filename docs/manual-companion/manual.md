@@ -145,11 +145,45 @@ The quickest way to look after your daemon is on the iPhone's home screen, witho
 3. It says *Looking for your companion...* for a moment, then shows your daemon in its den.
 4. Choose which daemon it hosts in **PLACES**, **YOUR DEVICES**: it is listed as **This phone's widget**.
 
-Its buttons are **FEED**, **DRINK**, then one that follows the day: **TRAIN** in the daytime, **SLEEP** from dusk, and
-**WAKE** while it sleeps. The last button, **JOURNEY**, opens the app on your goals.
+Its buttons are **FEED**, **DRINK**, then one that follows the day: **TRAIN** in the daytime, **SLEEP** from six in
+the evening (or the hour you choose), and **WAKE** while it sleeps. The fourth button is **JOURNEY** unless you choose
+another place for it, and opens the app there.
 
 A press answers at once: the button lights, the daemon hops, and a phrase of music plays. If the hub cannot be
 reached, the widget says *Kept until home answers.* and sends it later. Nothing is lost.
+
+## SITES on the widget {#widget-sites}
+
+**SITES**, at the top of the widget, turns its four buttons into four sites, each drawn as a small pixel icon; it then
+reads **CARE**, which turns them back. The sites to choose from are **THE GATE** (the game's front door), **THE
+DASHBOARD**, **EUDAIMONIA**, **THE ENGINE ROOM** and **THE HOARD**; the last two need the hub.
+
+A site opens as if it were its own app, nearly full screen, under a thin header: a **home** button at the left, the
+site's name, and **✕** at the right. **✕** puts the app away, as the phone's home button does, and leaves the widget
+on SITES, so the next site is one tap away. Leave any other way and the widget goes back to CARE.
+
+## WIDGET SETTINGS {#widget-settings}
+
+The gear above your daemon, on the DAEMON tab, opens **WIDGET SETTINGS**:
+
+| | |
+|---|---|
+| **TRAIN TURNS TO SLEEP AT** | the hour the widget's TRAIN becomes SLEEP |
+| **THE FOURTH KEY** | JOURNEY, or any other place in the app |
+| **SITES** | the four sites, **SITE 1** to **SITE 4**. One site, one key: a site already chosen is not offered again |
+| **A SITE'S HOME BUTTON GOES TO** | the page the header's home button opens |
+| **THE LOCK SCREEN** | what the **FIRST LOCK KEY** and the **SECOND LOCK KEY** open: a page, a site or NONE |
+| **TALK ON THE LOCK SCREEN (BETA)** | **OPEN THE APP**, or **STAY ON THE LOCK SCREEN** (iOS 18 and later) |
+| **SOUND EFFECTS** | the short jingles for the sites and buttons, **ON** or **OFF** |
+
+SOUND EFFECTS is in SETTINGS as well; it is one setting. It never quiets your daemon's own phrases, the music or its
+voice: to hear none of those, mute the phone.
+
+## The lock screen {#lockscreen}
+
+Long-press the lock screen, **Customize**, **Lock Screen**, and add DAEMONS' **first** and **second key**: each opens
+what WIDGET SETTINGS chose for it. On iOS 18, tap a bottom corner in the same view and choose DAEMONS' **TALK**
+control ([talking from the lock screen](#talk-lock)).
 
 # TODAY {#today .t-GROWTH}
 
@@ -307,7 +341,8 @@ shows it asleep. The app looks again whenever you bring it to the front, and eve
 
 ## How it is, and how it has been {#feelings}
 
-The card shows how your daemon is as a row of bars, each filled in the day's colour, with a word beside it:
+The card shows how your daemon is as a row of bars, each filled in the day's colour, with a word beside it. They are
+folded each time you open the page: **SHOW** opens them, **HIDE** folds them again.
 
 | bar | it tells | its words |
 |---|---|---|
@@ -522,6 +557,61 @@ And every voice says DAEMONS as it is said: **DAY-mons**.
 - **On a watch or a handheld**: hold the dial, the ball or the face button a beat, as each device's own page says.
 - **Typed**: SETTINGS, THE MIND, **TRY IT** -- type a line and **SAY IT**, and the daemon answers as if you had held TALK.
 - **The books** that answer -- THE GUIDE and THE SUBTLE LAYER -- have their own **ASK** ([The books found](#found)).
+- **From the lock screen**, as below.
+- **By text message**, where the house has set it up ([texting your daemon](#texting)).
+
+## Talking from the lock screen {#talk-lock}
+
+The **TALK** control on the lock screen ([adding it](#lockscreen)) opens the app on a full-screen **wave** that is
+listening already. Speak; a breath of quiet ends your turn, your daemon answers aloud, and the wave listens again,
+keeping the thread. **✕**, or a long silence, ends it.
+
+With **TALK ON THE LOCK SCREEN (BETA)** set to **STAY ON THE LOCK SCREEN**, it listens and answers right there, without
+unlocking, and the lock screen shows *listening*, *thinking*, then the answer's words. It needs the hub.
+
+**The first word can ask for something** instead of talking:
+
+| say | and it |
+|---|---|
+| **paint** or **draw** ... | paints the rest on THE EASEL |
+| **sing about** ... | makes a song about the rest, as IT SINGS does |
+| **sing along**, or **sing your song** | sings its own song, as far as it knows it |
+| **sing your song about** ... | sings its own song's tune with new words about the rest |
+| **open** ... | opens that site or page, by its name |
+| **dream** ... | drifts about the rest, as REVERIE does |
+
+Anything else is talk, and so is a first word with nothing after it. Something asked for on the lock screen is done
+when the app next opens.
+
+## Texting your daemon {#texting}
+
+**A house can give its daemon a number to text.** Where whoever looks after your hub has set it up, you text that
+number from your phone's messages as you would a friend, and **ROVERBYTE** answers. It talks, and it makes things for
+you: a song about the dog, a picture, a music video, a story set to music. Whatever it makes comes back in the same chat.
+
+**It answers only people it knows.** Whoever looks after the hub adds each person at a level, and the level says what
+it remembers of you:
+
+| level | it remembers |
+|---|---|
+| **Family** | what the household has told it, together |
+| **Friend** | your own chats with it, kept for you alone |
+| **Acquaintance** | nothing: every chat starts fresh |
+
+Every level can talk and have things made; a level may have a limit on how many things are made in a day. A **group
+chat** gets the level of the least-known person in it.
+
+**A stranger's first text is held, not answered.** It waits for whoever looks after the hub to add them or turn them
+away; until then they hear nothing back, or one polite line.
+
+::: safe
+**Nothing anyone texts can reach the house.** A text cannot run anything on a computer, open a file, write a ticket or
+read anyone else's chats, and nothing made for a text costs money. If the hub cannot be reached, only the person who
+runs it is answered.
+:::
+
+Setting it up takes a Mac with its own Messages account and the hub: `seer/hermes/README.md` in the companion's
+repository has the steps.
 
 # Nights and dreams {#nights .t-OPAQUE}
 

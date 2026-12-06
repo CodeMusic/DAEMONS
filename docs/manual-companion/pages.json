@@ -86,7 +86,8 @@
   "damagotchi/Synesthesia.tsx": "synesthesia",
   "damagotchi/ReverieDoor.tsx": "sleepsounds",
   "damagotchi/ReverieMake.tsx": "sleepsounds",
-  "damagotchi/Devices.tsx": "driftgoes"
+  "damagotchi/Devices.tsx": "driftgoes",
+  "damagotchi/WidgetSettings.tsx": "widget-settings"
  },
  "not for players": [
   "screens/dev/Dev.tsx"
