@@ -28,11 +28,12 @@ hex address, `g` or `l` for global or local, hex size, name. nm reports type as
 a letter whose CASE carries the binding -- B is a global in .bss, b a local one
 -- so the case is the only part of that letter this needs.
 """
-import os, subprocess, sys
+import hashlib, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GBA  = os.path.join(ROOT, "engineGba")
 ELF  = os.path.join(GBA, "daemonsContent.elf")
+ROM  = os.path.join(GBA, "daemonsContent.gba")
 NM   = "arm-none-eabi-nm"
 OUT  = os.path.join(ROOT, "ai", "pokefirered.sym")
 
@@ -99,6 +100,17 @@ def main():
         for addr, kind, size, name in sorted(syms):
             f.write("%08x %s %08x %s\n" % (addr, kind, size, name))
     print("\n  written %s" % dst)
+    #  T-770: WHICH ROM THESE ADDRESSES ARE FOR, beside them. Code moves with every build, and a .sym two days old
+    #  put CB2_NamingScreen 0xF0 bytes wrong: the bridge never saw a naming screen and said nothing. The harness's
+    #  tools/headless_run.sh compares this with the ROM it is about to play and refuses a mismatch.
+    if os.path.isfile(ROM) and os.path.getmtime(ROM) >= os.path.getmtime(ELF) - 5:
+        with open(ROM, "rb") as f:
+            sha = hashlib.sha1(f.read()).hexdigest()
+        with open(dst + ".rom.sha1", "w") as f:
+            f.write("%s  %s\n" % (sha, os.path.basename(ROM)))
+        print("  written %s (%s)" % (dst + ".rom.sha1", sha[:12]))
+    else:
+        print("  !! %s missing or older than the ELF: no .rom.sha1 written, so the harness cannot check" % ROM)
 
 
 if __name__ == "__main__":

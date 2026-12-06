@@ -71,6 +71,11 @@ a symbol or move a struct and the table follows on the next build.
 `FIRERED_BRIDGE_STRICT_SYMBOLS=1` is set so a missing symbol fails loudly
 instead of reading zeroes.
 
+*It cannot drift only if it is run* (T-770). A `.sym` made two days before a run put `CB2_NamingScreen` 0xF0 bytes
+wrong, and the bridge never saw the naming screen. So `gbasym.py --write` also writes `pokefirered.sym.rom.sha1`, the
+SHA-1 of the ROM it was made from, and engineAi's `tools/headless_run.sh` refuses to play a ROM whose SHA-1 is not
+that one (`SYM_UNCHECKED=1` plays anyway).
+
 *What did not shift, checked:* `CONSENSUS` is **appended** after
 `MOVE_PSYCHO_BOOST` rather than inserted, and `PERSPECTIVE` is a renamed string
 on `MOVE_TRANSFORM` rather than a new constant. Move IDs are vanilla.
