@@ -1602,6 +1602,107 @@ FORMS13 = {
 }
 
 
+#  STAGE 14 (the user, 2026-12-06, by multiple choice: lift the 10-15% group): the fifteen lowest of the ~30 later forms
+#  whose own part sits at 10-15% on a side, each lifted toward the 15-25% the ticket asked, on the APPROVED art (the
+#  engine's tip). Every region recolours a natural part into a slot that ALREADY waits on the form's new part, so no
+#  palette entry moves and nothing is newly CARRIED. Left out on purpose: the eight under 10% (STEEPEST, the five
+#  cocoons, TETHERING, COROUTINE), HOPE (the user's "wing tips and tail feather only") and MONOLITH (its back went
+#  back to the art it had). DRAFT.
+BASE14_COMMIT = "bfbc582f5"
+FORMS14 = {
+    "PENPHIN": dict(
+        why="DOLPHIN line: 11.4/10.1% waits -- only the body's magenta and the beak and feet wait",
+        region="the fish TAIL's mid pink deepened to the body's magenta, both sides",
+        colour="the body's own ramp, slot 3 (its part's KEY)", base=(176, 86, 158),
+        front=R((35, 33, 54, 56)), back=R((8, 33, 25, 56)),
+        slotmap={2: 3}, ramp="cols", cols={}),
+    "OUTBREAK": dict(
+        why="WORM line, stage 4 (approved): 12.8/10.2% waits",
+        region="the EARS' dark and the tail's WHIP in the band's magenta in front; behind, the TAIL's curl magenta",
+        colour="Bb, a note its part sings (the band's magenta)", base=(150, 70, 150),
+        front=R((2, 24, 16, 46), (49, 24, 62, 46), (3, 50, 20, 58)), back=R((39, 30, 53, 55)),
+        slotmap={4: 10, 3: 10, 2: 10}, slotmap_back={2: 10, 1: 10}, ramp="cols", cols={}),
+    "GUARDIAN": dict(
+        why="SENTRY line, stage 3 (approved): 15.9/10.7% waits -- the tail's orange is mostly in front",
+        region="behind, the big TAIL fluff orange and russet",
+        colour="C#, a note its part sings (the tail's orange)", base=(232, 120, 70),
+        front=R(), back=R((7, 23, 20, 57)),
+        slotmap={2: 7, 3: 9}, ramp="cols", cols={}),
+    "INFERENCE": dict(
+        why="HUNCH line, stage 4 (approved): 17.0/10.8% waits -- the gold is at the ears and feet only behind",
+        region="behind, the HIPS and LEGS gold down to the gold feet",
+        colour="E, a note its part sings (the ears' gold)", base=(215, 170, 60),
+        front=R(), back=R((24, 36, 43, 49)),
+        slotmap={2: 9, 3: 9}, ramp="cols", cols={}),
+    "SONGMUSAI": dict(
+        why="MUSAI line: 11.0/19.2% waits -- the front shows little of the body's teal",
+        region="in front, the TAIL and the antennae's tips in the body's deeper teal",
+        colour="the body's own ramp, slot 3 (its part's KEY)", base=(86, 190, 190),
+        front=R((38, 36, 51, 53), (15, 9, 22, 15), (38, 9, 45, 15)), back=R(),
+        slotmap={1: 3, 2: 3}, ramp="cols", cols={}),
+    "BUILDUP": dict(
+        why="TENSION line, stage 6 (approved): 11.5/11.3% waits",
+        region="the TAIL yellow up to its yellow ball, both sides",
+        colour="Eb, a note its part sings (the crown's and the ball's yellow)", base=(250, 215, 110),
+        front=R((41, 33, 54, 46)), back=R((6, 33, 21, 46)),
+        slotmap={1: 8, 2: 8, 3: 10}, ramp="cols", cols={}),
+    "OBSESSION": dict(
+        why="FIXATION line, stage 6 (approved): 25.7/11.4% waits -- the face's orange is in front only",
+        region="behind, the side of the FACE orange as it is in front",
+        colour="D, a note its part sings (the face's orange)", base=(215, 120, 30),
+        front=R(), back=R((9, 16, 27, 32)),
+        slotmap={3: 9}, ramp="cols", cols={}),
+    "CODEMUSAI": dict(
+        why="MUSAI line: 11.5/12.2% waits",
+        region="the TAIL's rings and the EARS in the body's deeper blue, both sides",
+        colour="the body's own ramp, slot 3 (its part's KEY)", base=(96, 122, 158),
+        front=R((38, 35, 50, 52), (14, 10, 22, 18), (34, 8, 44, 18)), back=R((20, 38, 46, 54)),
+        slotmap={1: 3, 2: 3}, slotmap_back={2: 3}, ramp="cols", cols={}),
+    "DYNAMO": dict(
+        why="CRANK line, stage 6 (approved): 11.6/17.3% waits",
+        region="in front, the HANDS and the EARS' rims in the belly's periwinkle",
+        colour="Ab, a note its part sings (the belly's periwinkle)", base=(140, 165, 240),
+        front=R((11, 38, 21, 52), (43, 38, 53, 52), (15, 10, 25, 20), (38, 8, 50, 20)), back=R(),
+        slotmap={2: 10, 3: 10}, ramp="cols", cols={}),
+    "DRAGNET": dict(
+        why="DRIFTNET line, stage 4 (approved): 21.7/12.3% waits -- the bell's lavender is thinner behind",
+        region="behind, the bell's lower FRILL lavender and purple",
+        colour="Bb, a note its part sings (the bell's lavender)", base=(190, 135, 230),
+        front=R(), back=R((13, 22, 47, 26)),
+        slotmap={2: 7, 3: 10}, ramp="cols", cols={}),
+    "GOLDSET": dict(
+        why="SKEW line (never drafted by T-604): 13.8/12.5% waits",
+        region="the flower's DISC in the seeds' ochre, both sides (its mid green in front, its shade behind)",
+        colour="D, a note its part sings (the petals' ochre)", base=(176, 112, 16),
+        front=R((22, 8, 38, 25)), back=R((24, 8, 41, 25)),
+        slotmap={2: 8}, slotmap_back={3: 8}, ramp="cols", cols={}),
+    "SOUNDING": dict(
+        why="PILOT line, stage 6 (approved): 13.4/12.6% waits",
+        region="the hull's lower FRINGE aqua as the lanterns are, both sides",
+        colour="F, a note its part sings (the lanterns' aqua)", base=(130, 225, 210),
+        front=R((15, 37, 38, 45)), back=R((18, 37, 44, 45)),
+        slotmap={1: 6, 2: 6}, ramp="cols", cols={}),
+    "TRADEWIND": dict(
+        why="DATAGRAM line: 12.9/12.7% waits",
+        region="the SPINES along the wing's ridge orange-tipped, both sides",
+        colour="C#, a note its part sings (the feet's orange)", base=(198, 70, 19),
+        front=R((33, 2, 53, 14)), back=R((10, 2, 31, 14)),
+        slotmap={1: 8, 2: 8}, ramp="cols", cols={}),
+    "QUOTA": dict(
+        why="STARVED line: 14.4/13.1% waits",
+        region="the green PETALS at the sides yellow as the rest, both sides, and the top petals' green behind",
+        colour="E, a note its part sings (the petals' yellow)", base=(222, 160, 34),
+        front=R((2, 14, 14, 40), (44, 14, 56, 40)), back=R((2, 14, 14, 40), (44, 14, 56, 40), (10, 4, 50, 14)),
+        slotmap={1: 6, 2: 8}, slotmap_back={1: 6, 2: 8, 3: 10}, ramp="cols", cols={}),
+    "LIVELOCK": dict(
+        why="PREEMPT line, stage 4 (approved): 13.3/15.2% waits",
+        region="in front, the curled HORNS violet as the trousers are",
+        colour="Bb, a note its part sings (the trousers' violet)", base=(125, 85, 200),
+        front=R((1, 3, 13, 24), (47, 3, 59, 24)), back=R(),
+        slotmap={3: 9, 4: 9}, ramp="cols", cols={}),
+}
+
+
 def pal_of(w, k):
     return [tuple(c) for c in w.palette(k)]
 
@@ -1717,7 +1818,7 @@ def file_base(w):
             open(os.path.join(d, f), "wb").write(data)
         print("t604: base %s from %s" % (n, BASE_COMMIT))
         orig = os.path.join(OUT, n, "base")
-        if STAGE == 13 and not os.path.exists(os.path.join(orig, "normal.pal")):
+        if STAGE >= 13 and not os.path.exists(os.path.join(orig, "normal.pal")):
             os.makedirs(orig, exist_ok=True)       # stage 13: a form T-604 never drafted gets its clean drawing too
             for f in ("front.png", "back.png", "normal.pal", "shiny.pal"):
                 data = subprocess.run(["git", "-C", g.GBA, "show", "%s:%s/%s" % (BASE0_COMMIT, rel, f)],
@@ -1772,7 +1873,7 @@ def report(w):
 
 def sheet(w, outdir):
     global ORDER
-    if STAGE == 13:     # sixteen rows is too tall for one sheet: two of eight
+    if STAGE in (13, 14):     # fifteen or sixteen rows is too tall for one sheet: two
         allf = ORDER
         try:
             for part, sl in (("a", allf[:8]), ("b", allf[8:])):
@@ -1906,6 +2007,9 @@ def main():
     if "--stage" in sys.argv and sys.argv[sys.argv.index("--stage") + 1] == "13":
         FORMS, ORDER, STAGE, BASE_COMMIT = FORMS13, list(FORMS13), 13, BASE13_COMMIT
         Base.SUB = "approved"       # the backs start from the approved art (the engine's tip), as stage 12's did
+    if "--stage" in sys.argv and sys.argv[sys.argv.index("--stage") + 1] == "14":
+        FORMS, ORDER, STAGE, BASE_COMMIT = FORMS14, list(FORMS14), 14, BASE14_COMMIT
+        Base.SUB = "approved"       # stage 14 lifts the 10-15% group from the approved art (the engine's tip)
     w = g.World()
     if "--base" in sys.argv:
         return file_base(w)
