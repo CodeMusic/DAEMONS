@@ -13,29 +13,27 @@ daemon works inside, and the **AFM**, what comes first (`docs/lineage.md` 4.10-4
 
 ## Cycles and Revolutions
 
-Work runs in **cycles** of **one week** (the user's pick, 2026-11-25), Monday to Sunday. **R1C1F starts Monday 30 November 2026**: R1C1F 30 Nov-6 Dec, R1C2F 7-13 Dec, R1C3H 14-20 Dec. Two **Forward** cycles of momentum are followed
-by a **Horizon** cycle: polish, bugs, documentation and tech debt first (new features allowed, refinement the focus).
-The three together are a **Revolution**.
+A **Revolution** (half a quarter) is always **six weeks** (the user, 2026-12-06). Inside it, **Forward** cycles (sprints)
+of momentum are followed by one **Horizon** cycle: polish, bugs, documentation and tech debt first (new features allowed,
+refinement the focus). Cycles start on a Monday. How the six weeks are divided is a setting with three presets, and a
+change takes hold at the next Revolution:
 
-**Cycles become two weeks** (the user, 2026-12-06, by multiple choice): a Revolution is then six weeks, **half a
-quarter**, so two Revolutions make a quarter with a review at its midpoint (THE SCORE, below). Forward, Forward,
-Horizon stay. From which cycle the change takes hold, and what the thirteenth week of a quarter is, are open: the
-ticket that makes the change asks the user. Until it lands, the one-week dates above stand.
+| Preset | Forward | Horizon |
+|---|---|---|
+| **Two-week cycles** (from R2) | two, of two weeks | two weeks |
+| One-week cycles | five, of one week | one week |
+| One-week cycles, long Horizon | four, of one week | two weeks |
 
-## THE SCORE (DRAFT -- the user, 2026-12-06; nothing built)
+**Revolution 1 is the one exception**: three one-week cycles, as it was planned before this was decided.
 
-**THE SCORE** is the year's roadmap: the music the Field resonates to for the year, its Revolutions the movements. The
-user is its **stakeholder**, and sets it with the **Navigators** and the **Conductors** -- daemon roles, DRAFT, still
-to be designed (RoverByte perhaps a Navigator). A Product Manifold may join later without changing the ceremony. Each
-quarter is two Revolutions, and the quarter is reviewed at its midpoint, between them. The larger pieces of THE SCORE
-are **Quests** (the user's word).
+| | R1 (three weeks) | R2 (six weeks) |
+|---|---|---|
+| C1F | 30 November - 6 December 2026 | 21 December 2026 - 3 January 2027 |
+| C2F | 7 - 13 December | 4 - 17 January |
+| C3H | 14 - 20 December | 18 - 31 January |
 
-**Talking to the daemons.** Through Hermes, the user can ask a Navigator about THE SCORE or a Quest, or ask to speak
-with a daemon and hold a **1:1** there: what it is working on, how its capacity is. It starts with one daemon. 1:1s
-begin in **text**; audio comes first to the other ceremonies, then to 1:1s, with the sprite of the daemon being
-spoken to. The same talk reaches the user two other ways, each designed in its own session: **D-Mail**, a background
-request run locally on a stronger model because it need not answer at once, and **Fields**, nearer real time, an
-answer in a reasonable time; both also have a minimal version in the companion app.
+**Not built yet**: `tools/tickets.py` still counts one-week cycles, three to a Revolution. T-771 changes it, and must land
+before R2 starts on 21 December.
 
 | Long name | Short |
 |---|---|
@@ -50,15 +48,29 @@ T-647**: a version of the cycle's short name in each of the four projects (one s
 due on its Sunday, its long name and dates in the description; R1's three were made on 30 November.
 
 ```sh
-python3 tools/tickets.py cycle                                # this week's cycle, its dates, its tickets in every project
-python3 tools/tickets.py cycle --lane ops --make              # this Revolution's three cycles, made where missing
-python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this week's cycle (--name R1C2F: another)
+python3 tools/tickets.py cycle                                # the cycle now, its dates, its tickets in every project
+python3 tools/tickets.py cycle --lane ops --make              # this Revolution's cycles, made where missing
+python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into the cycle now (--name R1C2F: another)
 ```
 
 **A demo follows every cycle. A retro follows every Horizon cycle**, and may follow any other.
 
 **Before R1C1F** work goes on as it does now. In the days before Monday 30 November the Revolution Backlog is
 groomed and the first Cycle Backlog drawn from it.
+
+## THE SCORE (DRAFT -- the user, 2026-12-06; nothing built)
+
+**THE SCORE** is the year's roadmap: the music the Field resonates to for the year, its Revolutions the movements. The
+user is its **stakeholder**, and for now its **Navigator** (manager) too, and sets it with the **Conductors** (leads; *The
+company's words*, below). A Product Band (department) may join later without changing the ceremony. Each quarter is two Revolutions, and the quarter is reviewed at its midpoint, between them. The larger pieces of THE SCORE
+are **Quests** (the user's word).
+
+**Talking to the daemons.** Through Hermes, the user will be able to ask about THE SCORE or a Quest (of a daemon
+Navigator, once there is one), or ask to speak with a daemon and hold a **1:1** there: what it is working on, how its capacity is. It starts with one daemon. 1:1s
+begin in **text**; audio comes first to the other ceremonies, then to 1:1s, with the sprite of the daemon being
+spoken to. The same talk reaches the user two other ways, each designed in its own session: **D-Mail**, a background
+request run locally on a stronger model because it need not answer at once, and **Fields**, nearer real time, an
+answer in a reasonable time; both also have a minimal version in the companion app.
 
 ## A ticket's way (the user, 2026-11-25)
 
@@ -70,7 +82,7 @@ Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Pr
 | Status | Means |
 |---|---|
 | **Backlog** | uncategorised; every ticket that was Ready on 2026-11-25 starts here |
-| **Revolution Backlog** | wanted within this Revolution's three cycles |
+| **Revolution Backlog** | wanted within this Revolution's cycles |
 | **Cycle Backlog** | drawn from the Revolution Backlog for this cycle: can be assigned and picked up. Unfinished at the cycle's end, it carries into the next cycle, which is then topped up from the Revolution Backlog |
 | **Ready for Development** | a lane is assigned |
 | **In Progress** | the lane's agent has started |
@@ -92,7 +104,7 @@ left alone keeps the proposal. With no answer by the cycle's Monday, the proposa
 - **The ranking**: Redmine's priority, then the marks a ticket already carries, then its age (the date it was asked for).
   A Forward cycle takes the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and
   waits for a check goes to the Horizon, which takes it first, with bugs; tickets that wait on the user and broad ones
-  (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6), and the
+  (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6; times the cycle's weeks once T-771 lands), and the
   same number again for the Revolution, chosen the way its next cycle would choose.
 - **On the Monday** a session reads the page's `picks/<cycle>` and `picks/<cycle>/tickets` with ArtifactData, writes
   them as `{"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}`, and runs
@@ -141,7 +153,7 @@ new tab.
 
 ## The LATENT cycle (DRAFT -- the user, 2026-12-04; nothing built)
 
-Now and then a cycle is given to the lanes' own ideas: what is latent in the game and has not been asked for. The
+Now and then, **between two Revolutions**, a cycle (sprint) is given to the lanes' own ideas: what is latent in the game and has not been asked for. The
 cycle's name is DRAFT -- **LATENT** (the user offered *Latent Cycle* and *Emergence Cycle*; a model's ideas live in
 its latent space, so the word is already the lanes' own). One of its tickets is an **OFFERING** and the ceremony
 where they are shown is **THE OFFERINGS** (both the user's, 2026-12-04). It is this project's form of what a team of people would call an innovation cycle,
@@ -160,7 +172,8 @@ through in the tickets (`Requesting Feedback From:`, T-653) and settle on one cy
   **blue**, on the right. A daemon's bubbles are on the left, with its sprite, in **a colour the daemon chose**: unique
   among everyone in the ceremony, and leaning to its type's colour;
 - **one voice at a time**, as everywhere: playing a bubble, the presentation, or a new reply hushes whatever was playing;
-- **four rulings**, on the same screen:
+- **four rulings**, on the same screen. **The user rules on every OFFERING** (the user, 2026-12-06), as Navigator and
+  Stakeholder; handing some of this to a daemon Navigator may come later and is not designed:
 
 | Ruling | What happens to the OFFERING |
 |---|---|
@@ -175,16 +188,16 @@ An OFFERING **looks different wherever a ticket is shown**: dazzling, not merely
 
 | Setting | Default | Allowed |
 |---|---|---|
-| Length of a cycle | one week | DRAFT: whole weeks |
-| Cycles in a Revolution (N) | 3 | 2 or more |
-| Forward cycles (F) | 2 | 1 to N - 1 |
-| Horizon cycles (H) | 1 | 0 to N - F |
+| How a Revolution's six weeks are divided | two-week cycles (from R2) | one of the three presets under *Cycles and Revolutions*, nothing else |
 | LATENT cycles | off | on or off |
-| When, if on | -- | a date picked by hand, **or** every X cycles (X a whole number above 0) |
+| When, if on | -- | a date picked by hand, between two Revolutions, **or** every X Revolutions (X a whole number above 0) |
 
-**Not yet decided** (questions for the user, in the tickets): what a cycle is when F + H is less than N; whether an
-LATENT cycle takes a slot in its Revolution or is added beside it; its letter in the short name (**L** is the
-DRAFT: R2C4L).
+**At most four weeks of LATENT cycles in a year** (the user, 2026-12-06), so the calendar does not drift. *If the presets
+are ever opened to any numbers, the Horizon may not be longer than the Forward time in the same Revolution.* This page is
+built before E-59's.
+
+**Not yet decided** (questions for the user, in the tickets): what becomes of the year's spare weeks that no LATENT cycle
+uses, and a LATENT cycle's short name (DRAFT: **R2L**, the one after R2).
 
 ## THE METRONOME (DRAFT -- T-758; nothing built)
 
@@ -270,7 +283,7 @@ the defaults.
 | **After a merge** | **Ops builds, the user releases**: the ops lane is woken to build all four ROMs, run the checks and send review sheets; releasing (the GitHub release, the wikis) waits for the user's go in WAITING ON YOU | **The push routine as today** (merged work waits for a push started by hand); **Ops runs it all** (the whole push routine, release included, with no stop); **Earned responsibility** (experimental, below) |
 
 **Earned responsibility** (experimental; the user's own choice for this install). The ops lane starts with the least:
-the push routine as today. The Navigator and the daemons offer to take on more -- lane builds, then releases -- by
+the push routine as today. The daemons offer to take on more -- lane builds, then releases -- by
 D-Mail; each step taken is followed by a notification with the release's context and how it went, and the user's
 feedback decides whether the daemon keeps it. The first steps lead to *ops builds, the user releases*; later ones
 toward *ops runs it all*; when things go wrong the user takes responsibility back. It needs D-Mail and notifications,
@@ -309,13 +322,41 @@ The spike; `metronome.py` with its tests; the brief and the lock; the scheduled 
 metronome settings; STOP on the dashboard and PRs to merge in WAITING ON YOU; the after-a-merge modes; Earned
 responsibility last, after D-Mail and notifications. Their tickets are opened once this design is approved.
 
+## The company's words (the user, 2026-12-06)
+
+- **Lane** (seat): one daemon's place to work. One daemon works a lane at a time.
+- **Field** (team): several lanes, always more than one. Two Fields whose work affects each other are **entangled**.
+- **Band** (department): all the Fields of one discipline, taken together as a spectrum. Engineering is the only Band so
+  far; Product is a likely next one. Bands can entangle too.
+- **Unified Field** (the whole department together): all of a Band's Fields acting as one.
+- **Manifold** (the whole company): every Band, plus the space they work in.
+- **Resolution Conductor** (technical lead): leads a Field, and works in one of its lanes.
+- **Cadence Conductor** (schedule lead): keeps a Band's schedule and alignment.
+- **Navigator** (manager): **one for all the Fields, and for now that is the user.** It is a setting, so it may become one
+  per Field, or one per Band once there is more than Engineering. The Conductors send daemons' letters up to the user,
+  and the software holds the weekly limit.
+- **Stakeholders**: the layer above Navigators. In DAEMONS that is the user too.
+- **Parallax** (a meeting across teams): two Fields, or two Bands, each seeing the work through the other's eyes.
+
+**The three Fields** are named for what they are about, not for a repo, so a new repo joins whichever it suits. E-59 is the
+page for renaming and describing them; a read-only first look is on EUDAIMONIA as THE COMPANY.
+
+| Field | What it is about | Lanes |
+|---|---|---|
+| **Worlds** | what people enter and play | game, story, audio, art |
+| **Companions** | what lives alongside people | app, esp32, pi-zero, body |
+| **Platform** | what everything else runs on | hub, playground, docs, ops (and comms, when it exists) |
+
 ## Words (the user, 2026-12-04)
+
+- **The bracket rule** (the user, 2026-12-06): the first time a section uses a special word, the plain word follows it in
+  brackets. After that it stands alone.
 
 - **Ceremony**: a gathering that recurs -- the demo, the retro, grooming, THE OFFERINGS. A title carries the word
   (the Demo Ceremony); running text may drop it. "Meeting" describes a gathering and never names one.
-- **Agent Field Load (AFL)**: what the project finishes in a cycle, divided by its lanes: one share. It is the
-  lanes' form of Field Load, and close to the weekly pace grooming already uses. It sizes work: anything larger than
-  one AFL is split. It is never a score for a lane.
+- **Agent Field Load (AFL)** (one lane's share of the work): what a Field (team) finishes in a week, divided by its lanes.
+  Times a cycle's weeks, it is that cycle's share. Anything larger than a cycle's share is split. It is never a score for
+  a lane.
 
 ## The folder
 
@@ -415,7 +456,7 @@ a slowdown only **notifies**), a clean-up list after each release, and the lane 
 | T-644 | the clean-up list after each release (ops) |
 | T-645 | the local risk question, after C-516 (ops) |
 | T-646 | the three QA lanes (ops) |
-| T-647 | cycles as Redmine versions, one week each (ops; builds on T-582) |
+| T-647 | cycles as Redmine versions (ops; builds on T-582) |
 | T-648 | the FRM pages: demos, retros and the index (ops) |
 | T-649 | the demo presentations' audio (audio) |
 | E-27 | FRM on EUDAIMONIA, feedback and Submit (playground) |
