@@ -277,3 +277,21 @@ T-657 batch 7: USER TOWER's proposed pictures, asked on the dashboard; built in 
 T-657, DRAFT: the S.S. ANNE's five new lines (bible 9.40), each page a box, with the words they replace at right.
 
 ![4Dec2026 - T657 - the S.S. ANNE speaks of it - 46](4Dec2026%20-%20T657%20-%20the%20S.S.%20ANNE%20speaks%20of%20it%20-%2046.png)
+
+### 4Dec2026 - T50 - the runs last frame, Route 1 at the ledge row - 47
+
+T-50, 4 December run: turn 300, on Route 1 below the ledge row, still looking for the way north
+
+![4Dec2026 - T50 - the runs last frame, Route 1 at the ledge row - 47](4Dec2026%20-%20T50%20-%20the%20runs%20last%20frame%2C%20Route%201%20at%20the%20ledge%20row%20-%2047.png)
+
+### 4Dec2026 - T50 - Blanche Town, the lab door above its fence - 48
+
+Blanche Town as built: CRYSTAL's lab door above the LAB fence and its sign, where the run spent about 20 turns
+
+![4Dec2026 - T50 - Blanche Town, the lab door above its fence - 48](4Dec2026%20-%20T50%20-%20Blanche%20Town%2C%20the%20lab%20door%20above%20its%20fence%20-%2048.png)
+
+### 4Dec2026 - T50 - Route 1, the way north - 49
+
+Route 1 as built: the way north runs round the pond and up the grass on the east side
+
+![4Dec2026 - T50 - Route 1, the way north - 49](4Dec2026%20-%20T50%20-%20Route%201%2C%20the%20way%20north%20-%2049.png)
