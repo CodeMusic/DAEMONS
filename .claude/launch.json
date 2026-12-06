@@ -81,6 +81,15 @@
         "cd /Users/christopherhicks/Projects/daemons-server && PATH=/opt/homebrew/opt/node@22/bin:$PATH exec node src/main.ts"
       ],
       "port": 4770
+    },
+    {
+      "name": "playground-build",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/roverbyte/Projects/daemons-eudaimonia && exec python3 server/playground.py --build --port 4750 --no-companion --no-inplay"
+      ],
+      "port": 4750
     }
   ]
 }
