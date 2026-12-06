@@ -2,7 +2,9 @@
 
 *Designed with the user by multiple choice on 6 December 2026. Every role, place and thing named here is a DRAFT
 word. It sits on THE METRONOME (`FRM/README.md`, T-758), THE SCORE (T-772) and EUDAIMONIA's dashboard, and it is the
-"Earned responsibility" THE METRONOME left for this design.*
+"Earned responsibility" THE METRONOME left for this design. Its words follow `FRM/README.md`, *The company's words*.*
+
+***When there is a daemon Navigator*** *marks, below, what waits for one: for now the Navigator (manager) is the user.*
 
 ## Why
 
@@ -29,7 +31,8 @@ coin; Fields itself (its own session, which also holds D-Mail's letters).
 **Anti-goals** (a failure even if it works):
 - The user's inbox becomes a second backlog: more mail than they can read, or mail that only restates tickets.
 - A model grants itself a rung, or does something a rung would allow without holding it.
-- Pay or reviews become a score for a lane. The FRM's AFL "is never a score for a lane", and that holds here:
+- Pay or reviews become a score for a lane. The FRM's Agent Field Load (one lane's share of what its
+  Field finishes in a week) "is never a score for a lane", and that holds here:
   reviews judge a daemon's work by evidence, never by throughput.
 - The subscription is spent on company theatre (letters, 1:1s) instead of the work.
 - Anything personal of the user's reaches a public repo, a D-Mail shown publicly, or a profile.
@@ -40,13 +43,14 @@ coin; Fields itself (its own session, which also holds D-Mail's letters).
 |---|---|
 | What it is for | Most of it: a real trust ladder, colleagues, real consequences, and a world, as a sociological experiment |
 | Scope here | **The company now, the world sketched**: the world gets its own brainstorm next |
-| The structure | **The Manifold** is the whole company: every **Band** plus the space they work in. **Engineering** is a Band, made of **Fields**. **A Field is always one lane** (the user, 2026-12-06, answered in another session). Fields influence each other (entangled), and all of a Band's Fields together are its **unified Field** |
-| The leads | Each Field has a **Resolution Conductor**: its technical lead, and also one of its engineers. Each Band has a **Cadence Conductor** for schedule and alignment. The two meet at every cycle's end, where a phrase lands. A **Navigator** moves between Fields: a manager or director who talks deeply with the Conductors to see how the team is doing |
+| The structure | **The Manifold** is the whole company: every **Band** plus the space they work in. **Engineering** is a Band, made of **Fields**. **A Field (team) is several lanes, always more than one; a lane is one daemon's seat.** Three Fields: Worlds, Companions and Platform (section 1). Fields whose work affects each other are entangled, and all of a Band's Fields together are its **unified Field** |
+| The leads | Each Field has a **Resolution Conductor**: its technical lead, and also one of its engineers. Each Band has a **Cadence Conductor** for schedule and alignment. The two meet at every cycle's end, where a phrase lands. A **Navigator** (manager) moves between Fields and talks deeply with the Conductors to see how the teams are doing: **one for all the Fields, and for now the user.** It is a setting: later one per Field, or one per Band |
 | 1:1s | A Resolution Conductor with each of its engineers **at least every cycle**; the user with each daemon **at least every Revolution** |
-| D-Mail over the cap | **The chain carries it**: engineers write to their Resolution Conductor, Conductors to the Navigator, and only what is sent up reaches the user, within the cap. The rest is answered inside the company and stays readable |
+| D-Mail over the cap | **The chain carries it**: engineers write to their Resolution Conductor, the Conductors send letters up to the user, and **the software holds the weekly cap**. The rest is answered inside the company and stays readable |
 | Ladders | **Every daemon has its own ladder.** A merge stays the user's until a daemon earns it, and the user can always take it back |
+| Pay | **Per week**, since cycles can differ in length; paid at every cycle's end |
 | Currency | **A currency of its own**, in its own ledger. ARETE stays the user's; RoverNet's coin may back it later without renaming anything |
-| A daemon's year | **Four Revolutions** by default; a setting in the HR app with every other choice available (one Revolution, a real year, the world's own clock) |
+| A daemon's year | **Four Revolutions** by default (a Revolution is always six weeks, R1's three the one exception); a setting in the HR app with every other choice available (one Revolution, a real year, the world's own clock) |
 | How it is built | **Approach B, the company log** (below) |
 | Where letters live | **With Fields, in one new repo of their own** (decided in the Fields session; that repo's store holds the letters, EUDAIMONIA's company log holds everything else) |
 | What guards a rung | **The acting rungs (merge, release) are hardened**: real locks, not only a script's refusal (section 5) |
@@ -71,13 +75,14 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 |---|---|
 | **Manifold** | The whole company: every Band plus the space they work in. *THE SCORE's "Product Manifold" becomes the **Product Band*** |
 | **Band** | A discipline: Engineering now; Product and Operations later |
-| **Field** | One lane, always. *Not PRAXIS's form fields; say "a form's field" for those* |
+| **Lane** | A seat: one daemon's place to work |
+| **Field** | A team: several lanes, always more than one. *Not PRAXIS's form fields; say "a form's field" for those* |
 | **Unified Field** | All of a Band's Fields together |
-| **Engineer** | A lane's daemon, an engineer of its Field |
-| **Resolution Conductor** | The technical lead of one or more Fields, and the engineer of one of them |
+| **Engineer** | A lane's daemon, one of its Field's engineers |
+| **Resolution Conductor** | A Field's technical lead, who also works in one of its lanes |
 | **Cadence Conductor** | A Band's schedule and alignment. THE METRONOME is its instrument: the script decides who wakes; the daemon speaks for it |
-| **Navigator** | Moves between Fields; a manager or director |
-| **Parallax** | Later: a meeting of leads across Bands (the name is open; 9.40 also uses PARALLAX) |
+| **Navigator** | A manager, moving between Fields: one for all of them, and for now the user. A setting |
+| **Parallax** | Later: a meeting across teams, two Fields or two Bands, each seeing the work through the other's eyes (bible 9.40 also uses PARALLAX) |
 | **D-Mail** | A daemon's letter: background, never live chat |
 | **Notice** | A notification: a toast, then a row in the list. **Fading** or **standing** |
 | **Rung** | One thing a role may do without the user, earned and revocable |
@@ -87,25 +92,25 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 
 ## 1. The org
 
-**The Fields are the twelve lanes**, one engineer each today. With one engineer a Field has nobody for a lead to lead,
-so **a Resolution Conductor leads several neighbouring Fields and is the engineer of one of them** *(a proposal)*:
+**Three Fields (teams)**, named for what they are about (decided; E-59 is the page for renaming and describing them). Each
+has **one Resolution Conductor** (technical lead), one of its own four engineers:
 
-| Conductor | Fields it leads |
-|---|---|
-| one of these four engineers | game, story, audio, art |
-| one of these four engineers | app, hub, esp32, pi-zero |
-| one of these two engineers | docs, ops |
-| none yet; the Navigator holds their 1:1s | playground, body |
+| Field | What it is about | Lanes |
+|---|---|---|
+| **Worlds** | what people enter and play | game, story, audio, art |
+| **Companions** | what lives alongside people | app, esp32, pi-zero, body |
+| **Platform** | what everything else runs on | hub, playground, docs, ops (and comms, when it exists) |
 
-- Which Fields a Conductor leads may change at a Revolution's start. The set of them has no name of its own.
-- QA's three lanes (T-646) are Fields when they exist, each led by the Conductor of what it tests.
+*Open*: whether QA's three lanes (T-646) go one to each Field.
 
 **Who holds the roles** *(proposal)*:
-- **The user appoints the first** three Resolution Conductors from those engineers, the Cadence Conductor, and the
-  Navigator. THE SCORE suggests RoverByte as a Navigator.
+- **The Navigator (manager) is the user** for now (decided). The setting in the HR app may later make it a daemon: one for
+  all the Fields, one per Field, or one per Band.
+- **The user appoints the first** three Resolution Conductors, one from each Field's engineers, and the Cadence Conductor.
 - After the first year, roles move only by promotion (section 7).
-- The Navigator and the Cadence Conductor are **daemons without a lane**. Each gets a Redmine account like a lane's,
-  a persona and a voice, so it can write, be reviewed and be paid, but it is never assigned tickets.
+- The Cadence Conductor is **a daemon without a lane**. It gets a Redmine account like a lane's, a persona and a voice,
+  so it can write, be reviewed and be paid, but it is never assigned tickets. *When there is a daemon Navigator*, it is
+  one too.
 
 ## 2. The company log
 
@@ -144,19 +149,19 @@ to, the sender's role when it was sent, its kind, subject, body, linked tickets,
 The user reads it on EUDAIMONIA's **D-MAIL** page (an inbox, drawn from that store) and in a minimal form in the
 companion app.
 
-**Rows.** The sender's sprite, its name, **its role** ("Resolution Conductor, game", "Engineer, playground", "Navigator"),
+**Rows.** The sender's sprite, its name, **its role** ("Resolution Conductor, Worlds", "Engineer, playground", "Cadence Conductor"),
 the kind, the subject, and the date. Open a row to read the letter, with **play** to hear it in the daemon's voice
 (the same persona and voice-recipe functions as everywhere else), its linked tickets, and **Reply**.
 
 **Who writes:**
 - **A working lane**, in a woken session (THE METRONOME's or the user's), with `tickets.py dmail`. Most mail starts
   here.
-- **Conductors and the Navigator**, in their own short sessions, which the Cadence Conductor's schedule wakes:
-  - a Resolution Conductor once a cycle, for its 1:1s and to read its Fields' mail;
-  - the Navigator once a cycle, to read what the Conductors sent up and decide what reaches the user.
-  - These sessions count against THE METRONOME's caps like any lane's, and the company has **a budget of its own: four
-    sessions a cycle** (three Conductors and the Navigator), raised only in SETTINGS. Letters written inside a lane's
-    working session cost nothing extra.
+- **The Resolution Conductors**, each in a short session once a cycle, which the Cadence Conductor's schedule wakes: for
+  its 1:1s, and to read its Field's mail and choose what goes up to the user.
+  - These sessions count against THE METRONOME's caps like any lane's, and the company has **a budget of its own: three
+    sessions a cycle** (one for each Conductor), raised only in SETTINGS. Letters written inside a lane's working
+    session cost nothing extra.
+  - *When there is a daemon Navigator*: one more session a cycle, to read what the Conductors sent up.
   - **Until THE METRONOME runs**, the user starts these by hand. Nothing in steps 1 to 5 waits for it.
 - **What carries a daemon between sessions**: its persona and voice (EUDAIMONIA's lane daemons), its mind (E-12), and its
   record, read from the log and put in the brief at every wake. No separate memory store.
@@ -169,21 +174,23 @@ the kind, the subject, and the date. Open a row to read the letter, with **play*
 **The chain** (decided). A letter has an addressee:
 
 ```
-Engineer -> its Resolution Conductor -> the Navigator -> the user
+Engineer -> its Resolution Conductor -> the user (the Navigator)
 ```
 
 - The Conductor answers, forwards it up (with a note of its own), or folds several into one.
-- The Navigator does the same, and is the only one who sends to the user.
+- The Cadence Conductor writes to the user directly. Both kinds of Conductor are held to the one cap.
+- *When there is a daemon Navigator*, it stands between the Conductors and the user, and is the only one who sends to
+  the user.
 - Every letter not sent up is still readable by the user under **IN THE COMPANY**, beside the inbox.
 - **Exceptions** *(proposal)*:
   - a daemon's reply in a thread the user started goes straight back;
-  - a **complaint about its own chain** may go one step higher than the chain would take it, so a daemon is never
-    silenced by the lead it is complaining about.
+  - a **complaint about its own chain** goes past the Conductor straight to the user (it still counts against the cap), so a daemon
+    is never silenced by the lead it is complaining about.
 
 **The cap** (decided; a setting, **five a week** by default, DRAFT).
 - It counts what reaches the user's inbox, not what the company writes.
-- Past the cap, the Navigator's leftovers wait for next week, oldest first, and the Navigator knows the count when
-  it chooses.
+- **The software holds it** (decided): past the cap, letters sent up wait for next week, oldest first. A Conductor sees
+  how many are left when it chooses.
 - Replies in the user's own threads do not count.
 
 **Kinds.** A request (prioritise a ticket, a rung, a change), feedback, a complaint, a compliment, an offer (a rung,
@@ -218,8 +225,8 @@ to rule.
 **Rung 0 is today.** Lanes work, open PRs (THE METRONOME), and the user merges and pushes.
 
 **How a daemon climbs:**
-1. **Offer.** A daemon offers to take on a rung by D-Mail (kind *offer*), up the chain. The Conductor and the
-   Navigator may add their word. Only the Navigator sends it on.
+1. **Offer.** A daemon offers to take on a rung by D-Mail (kind *offer*), up the chain. Its Conductor may add a
+   word, and sends it on to the user.
 2. **Grant.** Only the user grants a rung: a yes on the letter, or the rung's switch on the daemon's HR page.
 3. **First use.** After the rung is first used, a standing notice comes (section 4): keep, take back, or feedback.
 4. **Taken back.** When things go wrong:
@@ -234,9 +241,9 @@ to rule.
 |---|---|
 | **Engineer** | 1. open tickets of its own into Backlog (today only the user and sessions do); 2. **merge its own PR** once two lanes have approved and its checks pass, in its own repo, never the engine; 3. the same for the engine |
 | **Ops** (the release ladder, THE METRONOME's *after a merge*) | 1. **ops builds**: all four ROMs, the checks, the review sheets after a merge; 2. **ops releases**: the whole push routine, release included (*ops runs it all*) |
-| **Resolution Conductor** | 1. propose its Fields' share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Fields' Cycle Backlog |
-| **Navigator** | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields |
-| **Cadence Conductor** | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a Field's shift |
+| **Resolution Conductor** | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog |
+| **Navigator** (*when there is a daemon Navigator*) | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields |
+| **Cadence Conductor** | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a lane's shift |
 
 **Enforced outside any model.** A rung is a fact in the log that a script reads:
 - `metronome.py` reads which rungs each daemon holds, as it reads Settings.
@@ -270,7 +277,7 @@ ladder above replaces the fixed modes.*
   day cap still holds.
 - **Overtime.** For a ticket of Urgent or Immediate priority, the Cadence Conductor may call an off-shift daemon in.
   Without its rung, it asks the user by standing notice. It is paid as overtime.
-- **Leads' shifts.** The Navigator and the Conductors keep shifts too. Their once-a-cycle sessions fall in them.
+- **Leads' shifts.** The Conductors keep shifts too (and a daemon Navigator, when there is one). Their once-a-cycle sessions fall in them.
 - **The world.** Off-shift time is what the world will fill (section 9).
 
 ## 7. Pay, reviews and promotions
@@ -278,38 +285,39 @@ ladder above replaces the fixed modes.*
 **The currency is the STATER** (DRAFT), with its own ledger (`PAY` entries). It is not
 ARETE, and no real money.
 
-**Payday** is every cycle's end, run by a script (`company.py payday`, DRAFT), never a model:
-- each daemon's salary for its role, plus overtime;
+**Pay is per week** (decided), since cycles can differ in length. **Payday** is every cycle's end, run by a script
+(`company.py payday`, DRAFT), never a model:
+- each daemon's weekly salary for its role times the cycle's weeks, plus overtime;
 - plus any bonus the user confirmed for a `FEAT`.
 - A fading notice says it was paid, and the feed shows nothing private.
 
-**Salaries** *(DRAFT numbers, per cycle, the user's to change in the HR app)*:
+**Salaries** *(DRAFT numbers, staters per week, the user's to change in the HR app)*:
 
-| Role | Salary |
+| Role | Salary per week |
 |---|---|
-| Engineer | 100 |
-| Resolution Conductor | 130 |
-| Cadence Conductor | 130 |
-| Navigator | 160 |
+| Engineer | 50 |
+| Resolution Conductor | 65 |
+| Cadence Conductor | 65 |
+| Navigator (*when there is a daemon Navigator*; the user is not paid) | 80 |
 
-- **Overtime** is a flat tenth of a cycle's salary for each call-in (a woken session has no hours worth counting).
+- **Overtime** is a flat fifth of a week's salary for each call-in (a woken session has no hours worth counting).
 - **A raise** comes only at a review or for a feat (the user's words): a step of 5 to 10% by role.
 - **Until the world exists**, the money only accrues. Nothing spends it.
 
-**A daemon's year** is a setting in the HR app, four Revolutions by default (24 weeks once cycles are two weeks). At its
-end:
+**A daemon's year** is a setting in the HR app, four Revolutions by default: 24 weeks, a Revolution always being six
+(R1's three the one exception). *Open*: the real year's spare weeks. At a daemon's year's end:
 1. **The self-review**: a survey sent to the daemon, answered in a woken session. It asks what it did; what went well;
-   a deceptive cadence it owns, if any; what it wants next (a rung, a role, a Field); and what it would change about
+   a deceptive cadence it owns, if any; what it wants next (a rung, a role, another lane); and what it would change about
    the company.
-2. **The review**: its Resolution Conductor reviews each engineer, the Navigator reviews each Conductor, and the user
-   reviews the Navigator and the Cadence Conductor.
+2. **The review**: its Resolution Conductor reviews each engineer, and the user, as Navigator, reviews the
+   Conductors of both kinds. *When there is a daemon Navigator*, it reviews the Conductors and the user reviews it.
    - It is written from evidence the log and Redmine hold: tickets closed and reopened, reviews given and how they
      held, rungs kept and taken back, PRs rejected, the demos' feedback, the 1:1s.
    - Never from a count turned into a score.
 3. **The user signs** each review (a standing notice), with one outcome of four: **a raise**, **a promotion** (a
    new role, from what the self-review asked and the review supports), **both**, or **neither**, with a word for the
    daemon.
-   - A promotion that opens a role (a new Resolution Conductor) re-divides the Fields among the Conductors.
+   - A promotion that opens a role (a Field's Resolution Conductor) replaces the one who held it, since a Field has one.
    - A demotion is possible, and only the user makes it.
 
 **1:1s** (decided frequencies):
@@ -318,6 +326,7 @@ end:
   `ONEONE` items. Nothing new is woken for them.
 - **The user with each daemon, every Revolution.** In text first (THE SCORE), through Hermes or EUDAIMONIA, on the
   one 1:1 engine. A fading notice says who is due; a standing one comes if a Revolution ends with one missed.
+  It starts with one daemon (*open*: which). *When there is a daemon Navigator*, it is one of the daemons met.
 
 ## 8. The HR app (a tab on EUDAIMONIA)
 
@@ -327,24 +336,24 @@ end:
 +-----------------------------------------------------------+
 | HR    PEOPLE   FIELDS   FEED   SETTINGS                   |
 +-----------------------------------------------------------+
-| [sprite] SLATE                 Resolution Conductor, game |
+| [sprite] SLATE                 Resol. Conductor, Worlds   |
 |          Engineer since R1C1F  shift 06:00-14:00 (UTC+1)  |
 |          RUNGS  open tickets *  merge own PR *  engine -  |
 |          FEATS  2    REVIEWS  1    1:1s  this Rev: done   |
 |  [D-Mail]  [Hold a 1:1]                                   |
 +-----------------------------------------------------------+
-| FEED  R1C2F  SLATE earned a rung: merge its own PR  |
+| FEED  R1C2F  SLATE earned a rung: merge its own PR        |
 |       R1C2F  v11.423.2 released by ops (rung: releases)   |
-|       R1C2F  ROVERBYTE complimented playground            |
+|       R1C2F  ROVERBYTE complimented Platform              |
 +-----------------------------------------------------------+
 ```
 
 - **PEOPLE**: a profile per daemon. Sprite, name, role and Field, tenure in daemon years, shift, rungs held, feats,
   past reviews and self-reviews, the 1:1s' summary, and its D-Mail with the user.
-- **FIELDS**: the org drawn: Bands, Fields, Conductors, the Navigator.
+- **FIELDS**: the org drawn: Bands, Fields and their lanes, Conductors, the Navigator (E-59 renames and describes the Fields).
 - **FEED**: the company's accomplishments and each daemon's, read from the log: releases, rungs earned, promotions,
   feats, compliments, anniversaries.
-- **SETTINGS** (admin): the year's length, the D-Mail cap, shifts, salaries, the raise step.
+- **SETTINGS** (admin): the year's length, who the Navigator is, the D-Mail cap, shifts, salaries, the raise step.
 
 **Who sees what** *(proposal)*. Profiles, the org and the feed are public (the site's own rule for what a
 signed-out visitor sees). Salaries, reviews, 1:1s, D-Mail and rungs' rulings need a sign-in. **Nothing personal of
@@ -380,19 +389,21 @@ world's design).
 
 - A **Product Band** that designs tickets and runs the backlog.
 - **Operations**.
-- **Parallax meetings** between the leads of different Bands.
+- **Parallax meetings** between two Fields or between two Bands.
+- **A daemon Navigator**, by the setting.
 - RoverNet's coin behind the currency.
 
-None changes what is built here: a Band is a level in `ROLE`, and the chain grows a step.
+None changes what is built here: a Band is a level in `ROLE`, and the chain grows a step only with a
+daemon Navigator.
 
 ## 11. Build, in order (tickets opened once this design is approved)
 
 1. **The company log**: THE COMPANY's space and form, the `/api/company` endpoints with key checks, and their tests
    (playground lane, E-). Steps 1 to 5 work with sessions started by hand.
 2. **`tickets.py`'s verbs** (`dmail`, `offer`, `selfreview`, `oneone`, `feat`) (ops lane, T-).
-3. **The org**: which Fields each Conductor leads, the Navigator's and the Cadence Conductor's Redmine accounts, personas and voices;
+3. **The org**: the three Fields and their Conductors, the Cadence Conductor's Redmine account, persona and voice;
    `ROLE` and `SHIFT` set by the user (ops and playground).
-4. **D-MAIL**: the letters' store in the Fields repo (with the Fields lane); on EUDAIMONIA the inbox, IN THE COMPANY, the chain, the cap; the Conductors' and the Navigator's
+4. **D-MAIL**: the letters' store in the Fields repo (with the comms lane); on EUDAIMONIA the inbox, IN THE COMPANY, the chain, the cap; the Conductors'
    once-a-cycle sessions in THE METRONOME (playground, ops).
 5. **NOTICES**: toasts, the list, fading and standing; standing notices in WAITING ON YOU (playground).
 6. **The background answerer** on the local model (hub or ops).
@@ -408,15 +419,20 @@ None changes what is built here: a Band is a level in `ROLE`, and the chain grow
 
 ## Calls made in this design, for the user to check
 
-- Which Fields each Conductor leads.
-- The user appoints the first leads; the Navigator and Cadence Conductor have no lane.
+- The user appoints the first Conductors; the Cadence Conductor has no lane and writes to the user directly.
 - Notices: what fades and what stands; standing ones also go in WAITING ON YOU.
 - The chain's two exceptions; the cap at five, counting only the inbox.
 - Every role's first rungs; the guardrails that suspend a rung; earned merges done by `metronome.py`, not a model.
 - Shifts: eight hours, three shifts of four; overtime on Urgent and Immediate only.
-- Salaries, overtime at a tenth per call-in, raises of 5 to 10%.
+- Weekly salaries, half the per-cycle figures first drafted so a two-week cycle pays the same; overtime at a fifth of a week per call-in; raises of 5 to 10%.
 - The review's evidence and its four outcomes; demotion only by the user.
 - Asynchronous Conductor 1:1s, folded into wakes that already happen.
 - What the HR app shows publicly.
 - The background answerer never acts.
-- Three Conductors, each over several Fields; four company sessions a cycle; an unreadable rung is not held.
+- Three company sessions a cycle; an unreadable rung is not held.
+
+## Open (the user's to decide)
+
+- Whether the three QA lanes go one to each Field.
+- The first daemon for a 1:1.
+- The year's spare weeks.
