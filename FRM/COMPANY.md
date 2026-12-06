@@ -40,7 +40,7 @@ coin; Fields itself (its own session, which also holds D-Mail's letters).
 |---|---|
 | What it is for | Most of it: a real trust ladder, colleagues, real consequences, and a world, as a sociological experiment |
 | Scope here | **The company now, the world sketched**: the world gets its own brainstorm next |
-| The structure | **The Manifold** is the whole company: every **Band** plus the space they work in. **Engineering** is a Band, made of **Fields**. A Field is a team, and organic: a lane is a Field, a team of lanes is a Field, and Fields influence each other (entangled) |
+| The structure | **The Manifold** is the whole company: every **Band** plus the space they work in. **Engineering** is a Band, made of **Fields**. **A Field is always one lane** (the user, 2026-12-06, answered in another session). Fields influence each other (entangled), and all of a Band's Fields together are its **unified Field** |
 | The leads | Each Field has a **Resolution Conductor**: its technical lead, and also one of its engineers. Each Band has a **Cadence Conductor** for schedule and alignment. The two meet at every cycle's end, where a phrase lands. A **Navigator** moves between Fields: a manager or director who talks deeply with the Conductors to see how the team is doing |
 | 1:1s | A Resolution Conductor with each of its engineers **at least every cycle**; the user with each daemon **at least every Revolution** |
 | D-Mail over the cap | **The chain carries it**: engineers write to their Resolution Conductor, Conductors to the Navigator, and only what is sent up reaches the user, within the cap. The rest is answered inside the company and stays readable |
@@ -71,9 +71,10 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 |---|---|
 | **Manifold** | The whole company: every Band plus the space they work in. *THE SCORE's "Product Manifold" becomes the **Product Band*** |
 | **Band** | A discipline: Engineering now; Product and Operations later |
-| **Field** | A team: a lane, or lanes working together. *Not PRAXIS's form fields; say "a form's field" for those* |
+| **Field** | One lane, always. *Not PRAXIS's form fields; say "a form's field" for those* |
+| **Unified Field** | All of a Band's Fields together |
 | **Engineer** | A lane's daemon, an engineer of its Field |
-| **Resolution Conductor** | A Field's technical lead, and one of its engineers |
+| **Resolution Conductor** | The technical lead of one or more Fields, and the engineer of one of them |
 | **Cadence Conductor** | A Band's schedule and alignment. THE METRONOME is its instrument: the script decides who wakes; the daemon speaks for it |
 | **Navigator** | Moves between Fields; a manager or director |
 | **Parallax** | Later: a meeting of leads across Bands (the name is open; 9.40 also uses PARALLAX) |
@@ -86,23 +87,21 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 
 ## 1. The org
 
-**The first Fields** *(a proposal; Fields are organic and may re-form at a Revolution's start)*:
+**The Fields are the twelve lanes**, one engineer each today. With one engineer a Field has nobody for a lead to lead,
+so **a Resolution Conductor leads several neighbouring Fields and is the engineer of one of them** *(a proposal)*:
 
-| Field | Lanes |
+| Conductor | Fields it leads |
 |---|---|
-| Game | game, story, audio, art |
-| Companion | app, hub, esp32, pi-zero |
-| Site | playground (EUDAIMONIA) |
-| Body | body |
-| Keepers | docs, ops |
+| one of these four engineers | game, story, audio, art |
+| one of these four engineers | app, hub, esp32, pi-zero |
+| one of these two engineers | docs, ops |
+| none yet; the Navigator holds their 1:1s | playground, body |
 
-- Every lane is also a Field of one.
-- **Only a team Field of two or more lanes has a Resolution Conductor** (Game, Companion and Keepers today: three). The
-  Site's and Body's engineers report to the Navigator, who holds their 1:1s, until their Fields grow.
-- QA's three lanes (T-646) join the Field they test when they exist.
+- Which Fields a Conductor leads may change at a Revolution's start. The set of them has no name of its own.
+- QA's three lanes (T-646) are Fields when they exist, each led by the Conductor of what it tests.
 
 **Who holds the roles** *(proposal)*:
-- **The user appoints the first** Resolution Conductors from the team Fields' engineers, the Cadence Conductor, and the
+- **The user appoints the first** three Resolution Conductors from those engineers, the Cadence Conductor, and the
   Navigator. THE SCORE suggests RoverByte as a Navigator.
 - After the first year, roles move only by promotion (section 7).
 - The Navigator and the Cadence Conductor are **daemons without a lane**. Each gets a Redmine account like a lane's,
@@ -145,7 +144,7 @@ to, the sender's role when it was sent, its kind, subject, body, linked tickets,
 The user reads it on EUDAIMONIA's **D-MAIL** page (an inbox, drawn from that store) and in a minimal form in the
 companion app.
 
-**Rows.** The sender's sprite, its name, **its role** ("Resolution Conductor, Game", "Engineer, Site", "Navigator"),
+**Rows.** The sender's sprite, its name, **its role** ("Resolution Conductor, game", "Engineer, playground", "Navigator"),
 the kind, the subject, and the date. Open a row to read the letter, with **play** to hear it in the daemon's voice
 (the same persona and voice-recipe functions as everywhere else), its linked tickets, and **Reply**.
 
@@ -153,7 +152,7 @@ the kind, the subject, and the date. Open a row to read the letter, with **play*
 - **A working lane**, in a woken session (THE METRONOME's or the user's), with `tickets.py dmail`. Most mail starts
   here.
 - **Conductors and the Navigator**, in their own short sessions, which the Cadence Conductor's schedule wakes:
-  - a Resolution Conductor once a cycle, for its 1:1s and to read its Field's mail;
+  - a Resolution Conductor once a cycle, for its 1:1s and to read its Fields' mail;
   - the Navigator once a cycle, to read what the Conductors sent up and decide what reaches the user.
   - These sessions count against THE METRONOME's caps like any lane's, and the company has **a budget of its own: four
     sessions a cycle** (three Conductors and the Navigator), raised only in SETTINGS. Letters written inside a lane's
@@ -235,7 +234,7 @@ to rule.
 |---|---|
 | **Engineer** | 1. open tickets of its own into Backlog (today only the user and sessions do); 2. **merge its own PR** once two lanes have approved and its checks pass, in its own repo, never the engine; 3. the same for the engine |
 | **Ops** (the release ladder, THE METRONOME's *after a merge*) | 1. **ops builds**: all four ROMs, the checks, the review sheets after a merge; 2. **ops releases**: the whole push routine, release included (*ops runs it all*) |
-| **Resolution Conductor** | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog |
+| **Resolution Conductor** | 1. propose its Fields' share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Fields' Cycle Backlog |
 | **Navigator** | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields |
 | **Cadence Conductor** | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a Field's shift |
 
@@ -310,7 +309,7 @@ end:
 3. **The user signs** each review (a standing notice), with one outcome of four: **a raise**, **a promotion** (a
    new role, from what the self-review asked and the review supports), **both**, or **neither**, with a word for the
    daemon.
-   - A promotion that opens a role (a new Resolution Conductor) re-forms the Field.
+   - A promotion that opens a role (a new Resolution Conductor) re-divides the Fields among the Conductors.
    - A demotion is possible, and only the user makes it.
 
 **1:1s** (decided frequencies):
@@ -328,7 +327,7 @@ end:
 +-----------------------------------------------------------+
 | HR    PEOPLE   FIELDS   FEED   SETTINGS                   |
 +-----------------------------------------------------------+
-| [sprite] SLATE                 Resolution Conductor, Game |
+| [sprite] SLATE                 Resolution Conductor, game |
 |          Engineer since R1C1F  shift 06:00-14:00 (UTC+1)  |
 |          RUNGS  open tickets *  merge own PR *  engine -  |
 |          FEATS  2    REVIEWS  1    1:1s  this Rev: done   |
@@ -336,7 +335,7 @@ end:
 +-----------------------------------------------------------+
 | FEED  R1C2F  SLATE earned a rung: merge its own PR  |
 |       R1C2F  v11.423.2 released by ops (rung: releases)   |
-|       R1C2F  ROVERBYTE complimented the Site Field        |
+|       R1C2F  ROVERBYTE complimented playground            |
 +-----------------------------------------------------------+
 ```
 
@@ -391,7 +390,7 @@ None changes what is built here: a Band is a level in `ROLE`, and the chain grow
 1. **The company log**: THE COMPANY's space and form, the `/api/company` endpoints with key checks, and their tests
    (playground lane, E-). Steps 1 to 5 work with sessions started by hand.
 2. **`tickets.py`'s verbs** (`dmail`, `offer`, `selfreview`, `oneone`, `feat`) (ops lane, T-).
-3. **The org**: the first Fields, the Navigator's and the Cadence Conductor's Redmine accounts, personas and voices;
+3. **The org**: which Fields each Conductor leads, the Navigator's and the Cadence Conductor's Redmine accounts, personas and voices;
    `ROLE` and `SHIFT` set by the user (ops and playground).
 4. **D-MAIL**: the letters' store in the Fields repo (with the Fields lane); on EUDAIMONIA the inbox, IN THE COMPANY, the chain, the cap; the Conductors' and the Navigator's
    once-a-cycle sessions in THE METRONOME (playground, ops).
@@ -409,7 +408,7 @@ None changes what is built here: a Band is a level in `ROLE`, and the chain grow
 
 ## Calls made in this design, for the user to check
 
-- The first five Fields.
+- Which Fields each Conductor leads.
 - The user appoints the first leads; the Navigator and Cadence Conductor have no lane.
 - Notices: what fades and what stands; standing ones also go in WAITING ON YOU.
 - The chain's two exceptions; the cap at five, counting only the inbox.
@@ -420,4 +419,4 @@ None changes what is built here: a Band is a level in `ROLE`, and the chain grow
 - Asynchronous Conductor 1:1s, folded into wakes that already happen.
 - What the HR app shows publicly.
 - The background answerer never acts.
-- Only team Fields have Conductors; four company sessions a cycle; an unreadable rung is not held.
+- Three Conductors, each over several Fields; four company sessions a cycle; an unreadable rung is not held.
