@@ -86,10 +86,11 @@ def remap(shared, front):
 
 
 def drawn_species():
-    """The icon species whose follower.png is drawn in its own palette (T-534) -- gbafollower.drawn()'s keys."""
+    """The icon species whose follower.png is drawn in its own palette: the MUSAI branch's drawn followers (T-534)
+    and every later form's, reduced from its front (T-763)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import gbafollower
-    return set(gbafollower.drawn())
+    return set(gbafollower.drawn()) | set(gbafollower.song_forms())
 
 
 def build():
@@ -138,6 +139,16 @@ def render(entries, shinies):
     out += ["    %s," % sp for sp, _ in differ]
     out += ["};", "", "static const u16 sFollowerShinyPalettes[][16] = {"]
     out += ["    {%s},   // %s" % (", ".join("0x%04X" % to15(c) for c in pal), sp) for sp, pal in differ]
+    out.append("};")
+    #  T-763: the later forms whose follower is its approved front reduced in its own palette, index for index, so
+    #  daemons_follower.c greys it slot by slot with the battle sprite's keeps. Sorted by species, for a binary search.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gbafollower
+    order = {sp: i for i, (sp, _) in enumerate(entries)}
+    sung = sorted((sp for sp in gbafollower.song_forms() if sp in order), key=order.get)
+    out += ["", "//  T-763: followers in their own palette, greyed slot by slot by their song (sorted by species).",
+            "static const u16 sFollowerSungSpecies[] = {"]
+    out += ["    %s," % sp for sp in sung]
     out.append("};")
     return "\n".join(out) + "\n"
 

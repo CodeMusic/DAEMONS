@@ -25,6 +25,12 @@ are tools/gbafollowerpal.py's remap of that palette -- so nothing about its colo
 here falls back to its icon's first frame (daemons_follower.c FollowerPic). tools/gbasprite.py calls this after it
 writes the icons, so a redrawn daemon's follower is never staler than its icon.
 
+    5. SONG      (T-763, the user 2026-12-06: "Redraw from approved art") every later form whose colours wait on its
+                 song: its approved front (graphics/pokemon/<x>/front.png, its regions in place) reduced by majority
+                 vote, index for index in its OWN palette, so daemons_follower.c greys it slot by slot with the
+                 battle sprite's keeps (Saturation_MonToBuffer) rather than one keep over a remapped icon. The MUSAI
+                 branch keeps its drawn followers (4). DRAFT.
+
     4. DRAWN     (T-534, the user 2026-11-11: "Yes, draw them") the MUSAI branch, all six in all four seasons -- the 18
                  seasonal ids and the six species' own (summer) -- walk as a follower DRAWN from their finals:
                  gfx/drafts/t532_musai_seasons/followers/<name>_<season>_follower.png (RGBA, in the form's own colours;
@@ -108,6 +114,38 @@ def from_drawn(path, pal):
                 continue
             out[y][x] = min(range(1, 16), key=lambda i: (sum((c - d) ** 2 for c, d in zip((r, g, b), pal[i])), i))
     return out
+
+
+def song_forms():
+    """{SPECIES_X: its folder under graphics/pokemon} for every later form whose palette waits on its song (T-763):
+    the forms tools/gencolourbysong.py finds a slot of, below a whole keep at nothing learned."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gencolourbysong as gc
+    w = gc.World()
+    hand = drawn()                  # the MUSAI branch keeps the followers drawn for it (T-534)
+    out = {}
+    for k, sp in w.sp.items():
+        if not w.has_art(k) or len(w.paths[k]) < 2:
+            continue
+        _, t = gc.ties(w, k, "A")
+        if any(gc.slot_keep(t[i], 0) < 256 for i in range(16)):
+            s = "SPECIES_" + sp["constant"].upper()
+            if s not in hand:
+                out[s] = os.path.relpath(w.folder(k), GBA)
+    return out
+
+
+def from_front(folder, pal):
+    """T-763: the form's approved front (graphics/pokemon/<x>/front.png, its regions in place) reduced to the
+    follower's size by majority vote, index for index in its OWN palette, so the follower greys slot by slot as the
+    battle sprite does."""
+    im = Image.open(os.path.join(GBA, folder, "front.png"))
+    if im.mode != "P":
+        raise SystemExit("%s/front.png: not an indexed PNG" % folder)
+    px = im.load()
+    W, H = im.size
+    g = [[px[x, y] for x in range(W)] for y in range(min(H, W))]   # the first frame
+    return voted(g, pal)
 
 
 def species_names():
@@ -240,6 +278,7 @@ def plan():
     import genmusaiseasons                   # T-532: the MUSAI branch's seasonal forms meet us in gMonIconTable
     seasonal = genmusaiseasons.form_species()
     hand = drawn()                           # T-534: the branch's followers, drawn from the finals
+    sung = song_forms()                      # T-763: the later forms, reduced from their approved fronts
     for sp, icon, pi in icon_rows():
         p = os.path.join(GBA, icon)
         if not os.path.exists(p):
@@ -247,6 +286,10 @@ def plan():
         if sp in hand:
             pal = own_pal(icon)
             out[sp] = (os.path.dirname(icon), from_drawn(hand[sp], pal), "drawn", pal)
+            continue
+        if sp in sung and os.path.exists(os.path.join(GBA, os.path.dirname(icon), "front.png")):
+            pal = own_pal(icon)
+            out[sp] = (os.path.dirname(icon), from_front(os.path.dirname(icon), pal), "song", pal)
             continue
         if sp in seasonal:
             #  T-532: a form with no final drawing is a copy of its species' picture, so its follower is its species'
