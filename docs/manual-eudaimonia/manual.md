@@ -1,7 +1,7 @@
 # The site {#site .t-CONTEXT}
 
 **EUDAIMONIA is a web site**: the place where the work on DAEMONS is kept and seen. Every ticket of the game, the
-companion and the site itself; the daemons doing them, one for each **lane** of the work; what waits on you to decide;
+companion, the site itself and the daemon's robot body; the daemons doing them, one for each **lane** of the work; what waits on you to decide;
 and spaces of your own, for anything else with tickets in it. This book is its manual.
 
 Two words run through it:
@@ -39,7 +39,7 @@ spaces in them are made up to show the pages.
 
 # Signing in {#signin .t-GROWTH}
 
-Anyone who reaches the site sees **THE DASHBOARD** and every ticket of the three projects. Signing in adds what is
+Anyone who reaches the site sees **THE DASHBOARD** and every ticket of the four projects. Signing in adds what is
 yours: **your own spaces**, what each lane has **in mind**, and, for an admin, **answering** what waits on you.
 
 {{pictures signin | SIGN IN, at the top right. Every word DRAFT.}}
@@ -55,7 +55,7 @@ yours: **your own spaces**, what each lane has **in mind**, and, for an admin, *
 network or the tailnet, with nothing between -- and only to choose a new password at once.
 
 **YOUR ACCOUNT**, under your name at the top right, is where you choose **your daemon** -- its sprite is your picture
-everywhere on the site -- and change your password. **Eight wrong passwords from one place** and the site will not take
+everywhere on the site -- and **your player**, REASON or INSTINCT ([WAITING ON YOU](#waiting)), and change your password. **Eight wrong passwords from one place** and the site will not take
 another from there for a quarter of an hour.
 
 ## ACCOUNTS {#accounts}
@@ -80,8 +80,12 @@ LANES**.
 {{pictures front | THE DASHBOARD, signed out: each project's progress, and THE LANES, each lane's daemon at its keyboard or asleep. On a test site.}}
 
 **A lane** is one kind of the work -- the game, its story, its sound, its art, the app, the hub, the boards, the
-site, the docs, the house -- and **its daemon** does it. While it has a ticket **in progress**, its daemon is drawn at a
+site, the body, the docs, the house -- and **its daemon** does it. While it has a ticket **in progress**, its daemon is drawn at a
 keyboard, with the ticket under it; with none, asleep, with what waits for it. A lane with no daemon yet shows **?**.
+
+**A lane's daemon speaks.** Hover it, and **▶** asks it to say what it is at, in its own voice: a sentence on THE
+DASHBOARD, a paragraph on its page, a few in FULL VIEW, each telling what the last did not. While it thinks the button
+is **STOP**, while it speaks **HUSH**; one daemon speaks at a time.
 
 ## A lane's page {#lane}
 
@@ -92,27 +96,37 @@ Open a lane, and its daemon's page opens.
 - **WHERE IT WORKS**: each project it has tickets in, and how far it is.
 - **ITS ARETE**: what it has earned, this week's share, and the tickets that paid it ([ARETE](#arete)).
 - **IN MIND**, to someone signed in: what its daemon is holding now ([WORKING MEMORY](#mind)).
-- **AT WORK**, **NEXT** (its Ready tickets, in their order), **WAITING** (blocked, deferred or waiting on you) and
-  **LATELY DONE**.
+- **AT WORK** (in progress, or in Code Review), **NEXT** (its tickets waiting to be taken up, the nearest first --
+  Ready for Development, then Cycle Backlog, Revolution Backlog and Backlog -- each in its order), **WAITING** (blocked,
+  deferred or waiting on you) and **LATELY DONE**.
 - **ITS HISTORY**: every note it wrote lately, newest first.
 
 ## WAITING ON YOU {#waiting}
 
-**WAITING ON YOU** is drawn with the player, the monkey: every ticket that needs **your** decision before its lane can
-go on.
+**WAITING ON YOU** is drawn with the player, the monkey -- the one chosen in the household's game, else the one chosen
+in YOUR ACCOUNT, else REASON: every ticket that needs **your** decision before its lane can go on, **Awaiting
+Feedback** or blocked on you. A question one lane puts only to another is not yours, and is not here ([AGENTS
+TALKING](#talking)). Above them, a chip for each kind -- **TO DECIDE**, **BLOCKED ON YOU** -- and each project narrows
+the list.
 
 {{pictures waiting | WAITING ON YOU: two tickets need a decision. On a test site.}}
 
-Open one, signed in as an admin, and it can be **answered where it stands**. A lane that asks gives its choices, and
-they are drawn as buttons:
+Open one, and **THE QUESTION** is there for anyone to read; signed in as an admin, it can be **answered where it
+stands**. A lane that asks gives its choices, and they are drawn as buttons, with **OTHER** beside them:
 
 {{pictures answer | A ticket waiting on you, opened by an admin: YOUR ANSWER, its choices as buttons, your own words if you like, and ANSWER. On a test site; every word DRAFT.}}
 
 Choose one, or write your answer in your own words, or both, and **ANSWER**. The answer is written on the ticket as a
-note, in the project's way of quoting you, and the ticket goes **back to Ready for its lane**. Tick **It still waits on
+note, in the project's way of quoting you, and the ticket goes **back to its lane, In progress**. Tick **It still waits on
 me** to leave a note only, and keep it waiting.
 
-## THE CHANGES and THE RELEASES {#changes}
+## AGENTS TALKING {#talking}
+
+**AGENTS TALKING** counts the questions one lane's daemon has put to another's, in a ticket, still waiting for an
+answer. Open it: each question beside the daemon that asked it, the answer beside the daemon that gave it, the
+ticket's number a link to it in Redmine -- **ACTIVE**, the ones still waiting, or **ALL**.
+
+## THE CHANGES, THE MACHINES and THE RELEASES {#changes}
 
 **THE CHANGES** is what was pushed lately in each of the project's public repositories, and the **pull requests** open
 on GitHub. Each pull request names a ticket, and so a lane: **that lane's daemon reviews it** and THE CHANGES shows its
@@ -120,6 +134,9 @@ verdict -- **LOOKS RIGHT**, **NEEDS CHANGES** or **QUESTIONS** -- with a link to
 **DRAFT**: a person decides.
 
 **THE RELEASES** lists every release of the game, newest first; each opens its notes.
+
+**THE MACHINES** shows how hard each of the house's machines is working -- its processor, memory and disk, the
+house's server first, and what is too much for one marked -- and, to someone signed in, the sessions at work on each.
 
 **FULL VIEW**, on any lane, ticket, space or release, opens it alone in a new tab, with its own address to keep or send:
 `/#lane=game`, `/#ticket=T-104`, `/#space=T&view=board`.
@@ -129,10 +146,10 @@ verdict -- **LOOKS RIGHT**, **NEEDS CHANGES** or **QUESTIONS** -- with a link to
 **A space** is a project, a part of your life -- anything with tickets in it. THE SPACES, on the front page, lists every
 one: how many are closed, open and at work, and three ways to open it.
 
-{{pictures spaces | THE SPACES, signed in: the three mirrored projects, a space of the site's own (PRIVATE) and one made public. On a test site.}}
+{{pictures spaces | THE SPACES, signed in: the mirrored projects, a space of the site's own (PRIVATE) and one made public. On a test site.}}
 
-**The three projects' spaces are mirrored**: DAEMONS' tickets (**T-**), THE COMPANION's (**C-**) and EUDAIMONIA's
-(**E-**) are copied in from **Redmine**, where they are still written ([PRAXIS](#praxis)). Anyone can read them here;
+**The four projects' spaces are mirrored**: DAEMONS' tickets (**T-**), THE COMPANION's (**C-**), EUDAIMONIA's
+(**E-**) and DAEMONS EMBODIED's (**B-**) are copied in from **Redmine**, where they are still written ([PRAXIS](#praxis)). Anyone can read them here;
 they change in Redmine **until the cut-over** ([THE TRIAL](#trial)). **Your own spaces** are made and changed here.
 
 ## LIST, BOARD and ROADMAP {#views}
@@ -140,7 +157,7 @@ they change in Redmine **until the cut-over** ([THE TRIAL](#trial)). **Your own 
 A space opens three ways:
 
 - **LIST**: every open ticket, a line each, in its order.
-- **BOARD**: a column for each state, from Ready to Closed.
+- **BOARD**: a column for each state, in the space's own order, the closed last.
 - **ROADMAP**: at work, then **NEXT, LANE BY LANE** in each lane's order, then waiting, then lately done -- what is
   coming, and in what order.
 
@@ -177,8 +194,8 @@ Signed in, **+ A SPACE OF YOUR OWN**, under THE SPACES, makes one.
 {{pictures new_space | A SPACE OF YOUR OWN: its name, its prefix, and whether it is public. Every word DRAFT.}}
 
 - **Its name**, as you like.
-- **Its prefix**: two to six capitals, and its tickets' ids begin with it -- **HOME-1**, **HOME-2**. **T**, **C** and
-  **E** are the projects', and every prefix is taken once.
+- **Its prefix**: two to six capitals, and its tickets' ids begin with it -- **HOME-1**, **HOME-2**. **T**, **C**,
+  **E** and **B** are the projects', and every prefix is taken once.
 - **Public**: whether anyone who reaches the site can read it ([THE FRONT DOOR](#public)). Off, unless you tick it.
 
 Then, open it, and **+ A TICKET**:
@@ -209,6 +226,13 @@ the signed-in's again.
 
 THE DASHBOARD is **the front door**: what anyone who arrives sees, with SIGN IN beside it.
 
+## THE TYPES {#types}
+
+**THE TYPES**, signed in, is where a space's shape is made before the space. **A type** says what its item is called
+(a Recipe, say), its states -- taken from those already in use, or written new -- its levels, its run mode (all human,
+hybrid, all AI) and the parts it switches on. **A tenancy** is made from a type: a tree of spaces, a level at a time,
+and any level may call things by its own words or run in its own mode, for itself and every level under it.
+
 # PRAXIS: where the tickets live {#praxis .t-SIGNAL}
 
 **PRAXIS keeps every change as an event** -- *who* did *what*, and *when* -- in order, and a ticket is what its events
@@ -219,7 +243,7 @@ other what the other lacks, and come out the same.
 
 {{diagram replicas | Where the tickets live, until the cut-over.}}
 
-- **Redmine** is where the three projects' tickets are still **written**: by the lanes' sessions, with their tools, and
+- **Redmine** is where the four projects' tickets are still **written**: by the lanes' sessions, with their tools, and
   by you there.
 - **The mirror** reads Redmine **every two minutes** and brings what changed into PRAXIS: each project a space, each
   ticket an item that **keeps its id** (T-104 is T-104), each note with **its own time and author**, each relation a
@@ -237,7 +261,7 @@ they are not mirrored. The cut-over decides what they become.
 
 # ARETE: what finishing earns {#arete .t-HARDENED}
 
-**When a ticket is finished, ARETE is paid, once**, by its kind: in the three projects' spaces **to the lane** the ticket
+**When a ticket is finished, ARETE is paid, once**, by its kind: in the four projects' spaces **to the lane** the ticket
 was given to, and in a space of your own **to the account that finished it**.
 
 | a ticket of this kind | pays |
@@ -295,7 +319,7 @@ it back ([THE CHANGES](#changes)).
 
 # THE TRIAL: before the cut-over {#trial .t-GROWTH}
 
-Today the three projects' tickets are **written in Redmine and read here**. **The cut-over** turns that round: DAEMONS'
+Today the four projects' tickets are **written in Redmine and read here**. **The cut-over** turns that round: DAEMONS'
 ticket tool writes to **PRAXIS** instead, with the same commands and the same lanes' keys; the nightly TODO files are
 written from PRAXIS, so a fresh clone reads every ticket as before; and **Redmine is kept, read-only, as an archive**. It
 is **the user's call**, and comes only once the site has been **used, and seen to work**.
@@ -319,10 +343,10 @@ for the trial and closed after it; a mirrored ticket is never changed here.
    *You should see:* every change there, as you left it.
 8. **Make the space PUBLIC**, sign out, and look; then untick it, and look again.\
    *You should see:* signed out, you read it but cannot change it; unticked, it is gone from the signed-out page.
-9. **Try to change a mirrored ticket** -- a note on any T-, C- or E-.\
+9. **Try to change a mirrored ticket** -- a note on any T-, C-, E- or B-.\
    *You should see:* refused: it changes in Redmine until the cut-over.
 10. **Answer a ticket WAITING ON YOU** -- a real one, when one comes.\
-   *You should see:* your answer on it as a note, and the ticket back to Ready for its lane.
+   *You should see:* your answer on it as a note, and the ticket back with its lane, In progress.
 11. **Watch a lane finish a ticket** in Redmine.\
    *You should see:* within two minutes the ticket is Closed here, and its lane's ARETE has grown.
 12. **Read a lane's IN MIND** after one of its sessions has stopped.\
@@ -334,7 +358,7 @@ site reads it.
 
 **What stays the same at the cut-over**: every ticket and its id, its notes and history, the lanes and their keys, the
 commands, the TODO files each night, THE DASHBOARD. **What changes**: where a ticket is written -- here, as an event --
-and that the three projects' spaces can be changed on the site, as your own can today.
+and that the four projects' spaces can be changed on the site, as your own can today.
 
 # When something is wrong {#trouble .t-HARDENED}
 
@@ -347,7 +371,7 @@ and that the three projects' spaces can be changed on the site, as your own can 
 | **A mirrored ticket will not change** | it is Redmine's until the cut-over: change it there, or with DAEMONS' ticket tool |
 | **The tickets are marked as old** | the site has not reached the always-on replica for five minutes: they are as they stood at the last pull |
 | **Answering is off here** | the site has no Redmine key to answer with: answer the ticket in Redmine |
-| **A prefix is taken** | T, C and E are the projects', and each prefix is used once: choose another |
+| **A prefix is taken** | T, C, E and B are the projects', and each prefix is used once: choose another |
 | **T-183b, T-184a, T-185a are missing** | a letter in the number: they are not mirrored. Read them in Redmine |
 
 The site's own README, in **daemons-eudaimonia**, has every page and setting, for whoever runs it.
@@ -355,12 +379,10 @@ The site's own README, in **daemons-eudaimonia**, has every page and setting, fo
 # Still to come {#coming .t-SIGNAL}
 
 - **The cut-over**, once THE TRIAL has run ([THE TRIAL](#trial)).
-- **BODIES**: the body lane and its tickets (**B-**) on THE DASHBOARD, for DAEMONS EMBODIED.
-- **The machines**: how much work each of the house's machines is doing, and which lanes run where.
+- **Run modes at work**: a tenancy's mode deciding what its agents do alone, inside their walls, and what waits on
+  you.
 - **Private merges**: a mark on THE DASHBOARD when a private file changed on two machines at once, and a page, behind
   the password, to take one side, the other, or both.
-- **The daemons speak**: each lane's daemon saying what it is at, a sentence on THE DASHBOARD and more in its page --
-  one at a time, and HUSH to stop it.
 
 {{sprites CADENCE PIPELINE ARCHIVER}}
 
