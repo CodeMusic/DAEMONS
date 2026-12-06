@@ -249,6 +249,14 @@ where the setting lives (OPTIONS, mirrored in the app), **T-628** how the nights
 1. **T-631: the heartbeat in a release build.** The 12-byte struct fits in the 644 B of EWRAM left, but every byte
    there is contested. Better: put the handshake in a struct that already exists, for example a corner of
    `gStringVar4`'s 1,000 bytes, which nothing holds across a frame, or promote the debug struct when the feature ships.
+   **Built 2026-12-06**: `gDaemonsWire` is now the unused 116-byte footer of `gSaveDataBuffer` (`struct SaveSector
+   .unused`), in every build, at no cost: nothing reads it back, and a save zeroes it before writing it as padding.
+   A host finds it at `gSaveDataBuffer + 3968`, which `wire_bridge.py` works out when the .elf names no `gDaemonsWire`.
+   A load can bring back an old heartbeat from a save made while a host ran; the game clears it at the first ask and
+   waits half a second for it to return, once. BLANCHE's man by the road is wired in every build. **Proved in the
+   release ROM** in the playground: a host in the page (found EWRAM in the core's heap from a known line in
+   `gStringVar4`, wrote the heartbeat every 4 ms, answered the ask) put its line in his mouth; with the host gone he
+   said his written line. That host is E-22's first sketch; the line was fixed, not a model's, so T-621's proof waits.
 2. **C-569: the hub's `POST /api/wire/line` and the nightly job**, with the shared checker and the persona table
    moved out of the bridge.
 3. **E-22: the playground's host**: EmulatorJS's heap, the same handshake, `fetch` to the hub.
