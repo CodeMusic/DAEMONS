@@ -43,7 +43,7 @@ From **`CodeMusic/daemons-companion`** (public):
 | `server/src/damagotchi/dreams.ts` | the dream's three tellings |
 | `server/src/psyche/feelings.ts` | the feelings |
 | `server/src/psyche/synesthesia.ts` | the Synesthesia class |
-| `server/src/hoard/spells.ts` | the HOARD's conjurings (renamed from spells, C-624) |
+| `server/src/hoard/spells.ts` | the HOARD's SPEAK, RECITE, WEAVE and ASK -- called spells today, to become conjurings (C-624) |
 | `docs/PROJECTS.md` (section 14) | the two kinds of LINK: the tree and PARALLAX |
 
 From **`CodeMusic/DAEMONS`** (public):
