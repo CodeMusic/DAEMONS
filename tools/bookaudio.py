@@ -6,7 +6,9 @@ Needs kokoro-onnx, soundfile and ffmpeg (with rubberband), plus kokoro-v1.0.onnx
 (default ~/.cache/daemons/kokoro, from github.com/thewh1teagle/kokoro-onnx's releases).
 Writes <out_dir>/<file>.mp3 and <file>.chapters.json. A SEALED book goes into a zip the way tools/bookpdf.py seals the
 vault, and nothing of it is left open. Each paragraph is cached under BOOKAUDIO_CACHE (default ~/.cache/daemons/bookaudio)
-by its words and its voice, so a changed word or voice is rendered again and nothing else is.
+by its words and its voice, so a changed word or voice is rendered again and nothing else is. A line of kind "song"
+(T-614: the full book's recording "is not just the reading, but also the songs are played") is a daemon's whole song in
+its own voice over its music, made by tools/singsong.py at roverbyteseer's singing door and kept by what it is sung from.
 
 Each book has its own voice (T-518, the user 2026-11-01: "each voice for eachbook should be different -- reflecting the
 books essence"), picked by multiple choice from samples: a Kokoro voice or a blend of their style vectors, and a speed.
@@ -368,7 +370,8 @@ def manual_script(book):
 
 
 def script(book: str):
-    """[(kind, chapter_title_or_None, text)] in reading order."""
+    """[(kind, chapter_title_or_None, text)] in reading order. A line of kind "song" is a daemon's whole song, sung
+    (T-614): its text is the species' number, ":shiny" after it for a shiny's."""
     if book in MANUALS:
         return manual_script(book)
     d = json.load(open(f"{DATA}/{book}.json"))
@@ -388,9 +391,17 @@ def script(book: str):
     return lines
 
 
+def sung(text):
+    """A "song" line's text -- a species' number, ":shiny" after it for a shiny's -- as (species, shiny)."""
+    n, _, s = str(text).partition(":")
+    return int(n), s == "shiny"
+
+
 def sources(book, voice):
-    """What the recording is made of -- every word as spoken and the whole voice -- as a short hash."""
-    said = [(kind, title, speakable(text)) for kind, title, text in script(book)]
+    """What the recording is made of -- every word as spoken, every song as sung (tools/singsong.py) and the whole voice
+    -- as a short hash."""
+    import singsong
+    said = [(kind, title, singsong.ids(*sung(text)) if kind == "song" else speakable(text)) for kind, title, text in script(book)]
     return hashlib.sha256(json.dumps([said, VOICES[voice]], sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -447,6 +458,13 @@ def main(book, out_dir, voice):
             parts.append(silence(GAP[kind] * pause)); t += GAP[kind] * pause
         if title:
             chapters.append({"kind": kind, "title": title, "start": round(t, 2)})
+        if kind == "song":            # T-614: the daemon's whole song, sung in its own voice over its music (singsong.py)
+            import singsong
+            a = singsong.whole(*sung(text), sr=SR) * 0.8
+            parts.append(a); t += len(a) / SR
+            parts.append(silence(GAP["entry"] * pause)); t += GAP["entry"] * pause
+            print(f"{book} {i + 1}/{len(lines)} {t / 60:.1f} min (a song)", flush=True)
+            continue
         said = speakable(text)
         made = [said] + [v.get(x) for x in ("blend", "speed", "sentence", "clause")]
         wav = f"{clips}/{hashlib.sha1(json.dumps(made, sort_keys=True).encode()).hexdigest()[:20]}.wav"
