@@ -1703,6 +1703,62 @@ FORMS14 = {
 }
 
 
+#  STAGE 15 (T-761, the same pick): the rest of the 10-15% group, sixteen forms, each a natural part recoloured into
+#  a slot that already waits on its new part. REFORGE (14.6% behind) is left as the user approved it in stage 1. DRAFT.
+BASE15_COMMIT = "b715f4e57"
+FORMS15 = {
+    "THREAD": dict(why="FORK line, stage 5 (approved): 13.6/25.7% waits", region="in front, the EARS periwinkle all over and the SPROUT on the head green",
+        colour="Ab and F, notes its part sings (the ears' periwinkle, the eyes' green)", base=(125, 155, 240),
+        front=R((5, 6, 17, 24), (47, 6, 59, 38)), back=R(), slotmap={1: 10, 4: 9}, ramp="cols", cols={},
+        extra=[dict(front=R((26, 2, 38, 10)), back=R(), slotmap={1: 7, 3: 9, 4: 9})]),
+    "BREAKER": dict(why="FUSE line, stage 4 (approved): 19.8/13.6% waits", region="behind, the shell's RIM violet as the cap is",
+        colour="Bb, a note its part sings (the cap's violet)", base=(130, 90, 210),
+        front=R(), back=R((2, 36, 62, 45)), slotmap={2: 10, 3: 10}, ramp="cols", cols={}),
+    "HARDLINE": dict(why="BACKBONE line: 15.6/13.7% waits", region="behind, the HELMET's plates in the body's tan",
+        colour="the body's own ramp, slot 3 (its part's KEY)", base=(196, 170, 96),
+        front=R(), back=R((12, 6, 52, 22)), slotmap={2: 3}, ramp="cols", cols={}),
+    "COREFILE": dict(why="ARTEFACT line, stage 3 (approved): 16.0/13.7% waits", region="behind, the crown of the SKULL between the horns in their purple",
+        colour="B, a note its part sings (the horns' purple)", base=(72, 36, 96),
+        front=R(), back=R((13, 8, 48, 17)), slotmap={3: 9}, ramp="cols", cols={}),
+    "STACK": dict(why="HEAP line, stage 2 (approved): 13.7/14.1% waits", region="the FEET in the wheels' tan and brown, both sides",
+        colour="D, a note its part sings (the wheels' orange)", base=(201, 112, 46),
+        front=R((8, 50, 56, 60)), back=R((8, 48, 56, 63)), slotmap={4: 10, 1: 8}, slotmap_back={4: 10}, ramp="cols", cols={}),
+    "ARCHIVER": dict(why="HEATSINK line, stage 3 (approved): 13.7/14.0% waits", region="the cyan BAND of the head one row deeper, both sides",
+        colour="G, a note its part sings (the band's cyan)", base=(120, 210, 232),
+        front=R((14, 19, 46, 22)), back=R((22, 19, 56, 22)), slotmap={1: 7, 2: 7, 3: 9}, ramp="cols", cols={}),
+    "LOCKUP": dict(why="ACQUIRE line, stage 5 (approved): 13.8/23.5% waits", region="in front, the LEGS' shade in the claws' rust",
+        colour="C#, a note its part sings (the claws' rust)", base=(147, 60, 34),
+        front=R((4, 36, 60, 56)), back=R(), slotmap={4: 7}, ramp="cols", cols={}),
+    "TURBULENCE": dict(why="BACKPRESS line, stage 6 (approved): 13.9/16.9% waits", region="in front, the purple of the tail carried up the BACK",
+        colour="Ab, a note its part sings (the tail's violet)", base=(120, 90, 190),
+        front=R((24, 30, 40, 46)), back=R(), slotmap={3: 9, 2: 7}, ramp="cols", cols={}),
+    "WIRETAP": dict(why="TAPPOINT line, stage 6 (approved; its back the art it had): 14.2/24.6% waits", region="in front, the HAIR's shade orange",
+        colour="C#, a note its part sings (the hair's orange)", base=(195, 100, 55),
+        front=R((16, 6, 42, 20)), back=R(), slotmap={2: 7}, ramp="cols", cols={}),
+    "IMPULSE": dict(why="INSTINCT line, stage 6 (approved): 14.2/14.8% waits", region="the HOOVES brown, both sides",
+        colour="D, a note its part sings (the mane's brown)", base=(96, 70, 40),
+        front=R((10, 48, 56, 62)), back=R((8, 48, 58, 62)), slotmap={4: 10}, ramp="cols", cols={}),
+    "PARTITION": dict(why="SECTOR line, stage 4 (approved): 14.4/22.7% waits", region="in front, the FORELEGS rust as the shell's edges",
+        colour="D, a note its part sings (the shell's rust)", base=(170, 85, 40),
+        front=R((6, 44, 24, 60)), back=R(), slotmap={3: 10, 4: 10}, ramp="cols", cols={}),
+    "SKEW": dict(why="SPRAWL line: 17.7/14.5% waits", region="behind, the LEAVES at the top in the roots' magenta",
+        colour="Bb, a note its part sings (the roots' magenta)", base=(86, 0, 80),
+        front=R(), back=R((18, 0, 46, 16)), slotmap={3: 9}, ramp="cols", cols={}),
+    "OUTLIER": dict(why="ANOMALY line, stage 6 (approved): 19.5/14.6% waits", region="behind, the purple BASE one row higher",
+        colour="B, a note its part sings (the base's purple)", base=(138, 76, 174),
+        front=R(), back=R((4, 38, 60, 38)), slotmap={1: 6}, ramp="cols", cols={}),
+    "HAUNTPROC": dict(why="RESPAWN line, stage 3 (approved): 22.7/14.7% waits", region="behind, the ROBE's shadow in the tail's teal",
+        colour="F#, a note its part sings (the tail's teal)", base=(70, 170, 150),
+        front=R(), back=R((18, 36, 48, 52)), slotmap={4: 10}, ramp="cols", cols={}),
+    "MUTEX": dict(why="SPINLOCK line, stage 6 (approved): 14.9/14.8% waits", region="the HEAD's shade in the shorts' purple, both sides",
+        colour="Bb, a note its part sings (the shorts' purple)", base=(75, 30, 115),
+        front=R((8, 8, 56, 16)), back=R((4, 4, 60, 10)), slotmap={4: 10}, slotmap_back={3: 7}, ramp="cols", cols={}),
+    "QUORUM": dict(why="SENTINEL line, stage 6 (approved): 14.8/26.3% waits", region="in front, the SPHERES' shade gold as behind",
+        colour="Eb, a note its part sings (the spheres' gold)", base=(195, 150, 40),
+        front=R((0, 0, 63, 63)), back=R(), slotmap={3: 7}, ramp="cols", cols={}),
+}
+
+
 def pal_of(w, k):
     return [tuple(c) for c in w.palette(k)]
 
@@ -1873,7 +1929,7 @@ def report(w):
 
 def sheet(w, outdir):
     global ORDER
-    if STAGE in (13, 14):     # fifteen or sixteen rows is too tall for one sheet: two
+    if STAGE in (13, 14, 15):     # fifteen or sixteen rows is too tall for one sheet: two
         allf = ORDER
         try:
             for part, sl in (("a", allf[:8]), ("b", allf[8:])):
@@ -2010,6 +2066,9 @@ def main():
     if "--stage" in sys.argv and sys.argv[sys.argv.index("--stage") + 1] == "14":
         FORMS, ORDER, STAGE, BASE_COMMIT = FORMS14, list(FORMS14), 14, BASE14_COMMIT
         Base.SUB = "approved"       # stage 14 lifts the 10-15% group from the approved art (the engine's tip)
+    if "--stage" in sys.argv and sys.argv[sys.argv.index("--stage") + 1] == "15":
+        FORMS, ORDER, STAGE, BASE_COMMIT = FORMS15, list(FORMS15), 15, BASE15_COMMIT
+        Base.SUB = "approved"       # stage 15: the rest of the 10-15% group, from the approved art (the engine's tip)
     w = g.World()
     if "--base" in sys.argv:
         return file_base(w)
