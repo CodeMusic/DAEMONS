@@ -2,9 +2,14 @@
 """T-649: a cycle's DEMO, spoken -- one audio file per feature, led by its lane's daemon, with cues for the pictures.
 
     python3 tools/demoaudio.py R1C1F                    # the features, who leads each and who else speaks (asks nothing)
-    python3 tools/demoaudio.py R1C1F --write [T-613...] # their words, voices, audio and cues, into FRM/R1C1F Forward/
-    python3 tools/demoaudio.py R1C1F --words [T-613...] # the words alone, to read and correct before they are recorded
-    python3 tools/demoaudio.py R1C1F --write --again    # ... the words written afresh, even where they are kept
+    python3 tools/demoaudio.py R1C1F --words [T-613...]    # 1. the model's words, into FRM/R1C1F Forward/<ticket>.json
+                                                           #    (a feature that has its words keeps them, but for --again)
+    #                                                        2. read each against its ticket and commits; correct it there
+    python3 tools/demoaudio.py R1C1F --checked T-613...    # 3. say which were read (each by name)
+    python3 tools/demoaudio.py R1C1F --write [T-613...]    # 4. record them: one nobody has checked is refused
+
+The session checks the words before each demo is recorded (the user, 2026-12-06, by multiple choice: "Yes, check them").
+The model cannot be trusted unread: in the first demo it told a fix backwards and made things up.
 
 FRM/README.md, "A demo page". A feature is a ticket closed in the cycle. Its lane's daemon (Redmine's Daemon field, as
 EUDAIMONIA reads it) leads: "Hi, I'm <daemon>, I handled the <lane> lane and will be presenting <feature>." -- that line is
@@ -251,10 +256,15 @@ def pictures(ticket):
     return mine
 
 
-def save(f, folder, who, cues, slides, name_of, duration, shown):
+def digest(lines, slides, name_of):
+    """The words that were checked, as a short hash: change one, and they are to be checked again."""
+    return hashlib.sha256(json.dumps([[[c["speaker"], c["text"]] for c in lines], slides, name_of]).encode()).hexdigest()[:16]
+
+
+def save(f, folder, who, cues, slides, name_of, duration, shown, checked):
     json.dump({"draft": True, "feature": f["title"], "name": name_of, "tickets": [f["ticket"]], "lane": f["lead"],
                "lead": who[f["lead"]][0], "with": [{"lane": l, "daemon": who[l][0]} for l in f["others"]],
-               "audio": f["ticket"] + ".mp3", "duration": duration, "lines": cues, "slides": slides, "shows": shown},
+               "audio": f["ticket"] + ".mp3", "duration": duration, "checked": checked, "lines": cues, "slides": slides, "shows": shown},
               open(os.path.join(folder, f["ticket"] + ".json"), "w"), indent=1, ensure_ascii=False)
 
 
@@ -281,18 +291,31 @@ def record(f, folder, people, who, lines, slides, name_of):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-metadata", "title=%s (DRAFT)" % name_of,
                     "-c:a", "libmp3lame", "-b:a", "64k", mp3], check=True)
     os.unlink(wav)
-    save(f, folder, who, cues, slides, name_of, round(t, 2), shown)
+    save(f, folder, who, cues, slides, name_of, round(t, 2), shown, digest(cues, slides, name_of))
     return t
 
 
 def main():
     a = sys.argv[1:]
-    words, again = "--words" in a, "--again" in a
+    words, again, checked = "--words" in a, "--again" in a, "--checked" in a
     write = words or "--write" in a
     a = [x for x in a if not x.startswith("--")]
     if not a:
         raise SystemExit(__doc__)
     cy, only = tickets.frm_named(a[0]), set(a[1:])
+    folder = os.path.join(ROOT, "FRM", "%s %s" % (cy["name"], "Horizon" if cy["name"].endswith("H") else "Forward"))
+    if again and not words:
+        raise SystemExit("demoaudio: --again goes with --words: new words are read before they are recorded")
+    if checked:
+        if not only or write:
+            raise SystemExit("demoaudio: --checked names the tickets whose words were read, and goes alone")
+        for t in sorted(only):
+            path = os.path.join(folder, t + ".json")
+            d = json.load(open(path))
+            d["checked"] = digest(d["lines"], d["slides"], d["name"])
+            json.dump(d, open(path, "w"), indent=1, ensure_ascii=False)
+            print("%s: checked" % t)
+        return
     todo = []
     for f in features(cy):
         if only and f["ticket"] not in only:
@@ -307,18 +330,15 @@ def main():
         return
     who = {l: daemon_of(l) for f in todo for l in [f["lead"]] + f["others"]}
     people = personas(sorted({n for _, n in who.values()}))
-    folder = os.path.join(ROOT, "FRM", "%s %s" % (cy["name"], "Horizon" if cy["name"].endswith("H") else "Forward"))
     os.makedirs(folder, exist_ok=True)
     failed = []
     for f in todo:
         kept = os.path.join(folder, f["ticket"] + ".json")
         try:
-            if os.path.exists(kept) and not again:
-                d = json.load(open(kept))
-                lines, slides = [[c["speaker"], c["text"]] for c in d["lines"]], d["slides"]
-                name_of = d["name"]
-                f["lead"], f["others"] = d["lane"], [x["lane"] for x in d["with"]]
-            else:
+            if words:
+                if os.path.exists(kept) and not again:
+                    print("%s: has its words already (--again writes new ones)" % f["ticket"])
+                    continue
                 for tries in range(3):
                     try:
                         lines, slides, name_of = write_words(f, who, people)
@@ -326,10 +346,16 @@ def main():
                     except RuntimeError:
                         if tries == 2:
                             raise
-            if words:
-                save(f, folder, who, [{"speaker": n, "text": t} for n, t in lines], slides, name_of, None, [])
-                print("%s: written, %d words" % (f["ticket"], sum(len(t.split()) for _, t in lines)), flush=True)
+                save(f, folder, who, [{"speaker": n, "text": t} for n, t in lines], slides, name_of, None, [], None)
+                print("%s: written, %d words, to be checked" % (f["ticket"], sum(len(t.split()) for _, t in lines)), flush=True)
                 continue
+            if not os.path.exists(kept):
+                raise RuntimeError("it has no words yet (--words)")
+            d = json.load(open(kept))
+            if d.get("checked") != digest(d["lines"], d["slides"], d["name"]):
+                raise RuntimeError("its words have not been checked, or changed since (--checked)")
+            lines, slides, name_of = [[c["speaker"], c["text"]] for c in d["lines"]], d["slides"], d["name"]
+            f["lead"], f["others"] = d["lane"], [x["lane"] for x in d["with"]]
             print("%s: %.0f s" % (f["ticket"], record(f, folder, people, who, lines, slides, name_of)), flush=True)
         except (OSError, RuntimeError, KeyError, ValueError) as e:
             failed.append(f["ticket"])

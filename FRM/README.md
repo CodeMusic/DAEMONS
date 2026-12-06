@@ -332,7 +332,8 @@ Each cycle's folder also holds the demo's screenshots, slides and one audio file
 
 *The pages are T-648's and not built yet: today the folder holds this README, `grooming.html`,
 `R1C2F Forward/grooming.json` (`tools/groom.py`) and R1C1F's presentations, an .mp3 and a .json a feature: what is said
-and when, and when each picture or slide shows (`tools/demoaudio.py`, T-649; read its words before recording them).*
+and when, and when each picture or slide shows (`tools/demoaudio.py`, T-649; the model's words are checked
+by a session before each demo is recorded, and the tool refuses any that were not).*
 
 ## A demo page
 
