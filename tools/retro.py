@@ -72,7 +72,10 @@ def secret_patterns():
         lines = (MAIN / "docs/private/secrets_patterns.txt").read_text(encoding="utf-8").splitlines()
     except OSError:
         raise Trouble("docs/private/secrets_patterns.txt is not here, so nothing can be checked before it is public")
-    return [re.compile(s) for s in map(str.strip, lines) if s and not s.startswith("#")]
+    found = [re.compile(s) for s in map(str.strip, lines) if s and not s.startswith("#")]
+    if not found:
+        raise Trouble("docs/private/secrets_patterns.txt holds no pattern")
+    return found
 
 
 # ---- what it asks of others ----------------------------------------------------------------------------------------
@@ -185,6 +188,20 @@ def name_of(st):
     return "Fine-Tuning" if st["kind"] == "finetuning" else "LevelUp++"
 
 
+def ticket_for(st):
+    """The retro's ticket: the one a run that died had already opened, or a new one."""
+    title = f"{name_of(st)} for {st['cycle']}: the daemons' retro"
+    for i in tk.Redmine("ops").issues("daemons"):
+        key = tk.cf(i).get("Ticket") or ""
+        if re.fullmatch(r"T-\d+", key) and i["status"]["name"] != "Superseded" and (i.get("description") or "").startswith(f"**{title}**"):
+            return key
+    out = tickets_py("new", "--lane", "ops", "--project", "daemons", "--title", title, "--body",
+                     "tools/retro.py does this until its last question here lists the action items. Woken before that, change nothing and "
+                     "ask nothing. After it, the user's answer names the ones to take up: open each as a ticket for its lane, then close this one.",
+                     "--where", "FRM/README.md", "--from", "tools/retro.py, " + datetime.date.today().isoformat())
+    return re.match(r"(T-\d+): opened", out).group(1)
+
+
 def open_retro(cy, st, site, now):
     secret, work, daemons = secret_patterns(), cycle_work(cy), site.daemons()
     st = st or {"cycle": cy["name"], "kind": "finetuning" if cy["name"].endswith("H") else "levelup", "began": now, "rooms": {}}
@@ -216,10 +233,7 @@ def open_retro(cy, st, site, now):
         st["finished"] = now
         return save(st)
     if not st.get("ticket"):
-        out = tickets_py("new", "--lane", "ops", "--project", "daemons", "--title", f"{name_of(st)} for {cy['name']}: the daemons' retro",
-                         "--body", "The user's answer names the action items to take up: open each as a ticket for its lane, then close this one.",
-                         "--where", "FRM/README.md", "--from", "tools/retro.py, " + datetime.date.today().isoformat())
-        st["ticket"] = re.match(r"(T-\d+): opened", out).group(1)
+        st["ticket"] = ticket_for(st)
         save(st)
     if not st.get("links"):
         links = {}
@@ -332,13 +346,15 @@ def run(*args, cwd=None):
 
 
 def pull_request(cy, st, secret):
-    branch, tree = f"lane/ops/{st['ticket']}", KEPT / f"{st['cycle']}-tree"
+    # never lane/ops/<ticket>: THE METRONOME closes a ticket when the PR of such a branch is merged, and lane ops may work on it
+    branch, tree = f"retro/{st['cycle']}", KEPT / f"{st['cycle']}-tree"
     words = page(cy, st)
     if any(p.search(line) for p in secret for line in words.split("\n")):
         raise Trouble("the page states a secret, so it is not published")
     run("git", "fetch", "-q", "origin", cwd=MAIN)
     if tree.exists():
-        run("git", "worktree", "remove", "--force", str(tree), cwd=MAIN)
+        run("git", "worktree", "remove", "--force", "--force", str(tree), cwd=MAIN)
+    run("git", "worktree", "prune", cwd=MAIN)
     run("git", "worktree", "add", "-q", "-B", branch, str(tree), "origin/main", cwd=MAIN)
     try:
         at = tree / "FRM" / f"{cy['name']} {'Horizon' if cy['name'].endswith('H') else 'Forward'}"

@@ -57,6 +57,34 @@ class Words(unittest.TestCase):
         finally:
             r.MAIN = was
 
+    def test_an_empty_patterns_file_is_none(self):
+        was, r.MAIN = r.MAIN, Path(tempfile.mkdtemp())
+        (r.MAIN / "docs/private").mkdir(parents=True)
+        (r.MAIN / "docs/private/secrets_patterns.txt").write_text("# none\n## SECRETS 1\n")
+        try:
+            self.assertRaises(r.Trouble, r.secret_patterns)
+        finally:
+            r.MAIN = was
+
+    def test_a_ticket_already_opened_is_taken_up(self):
+        class RM:
+            def __init__(self, lane):
+                pass
+
+            def issues(self, project):
+                field = lambda k: [{"name": "Ticket", "value": k}]  # noqa: E731
+                says = "**LevelUp++ for R1C2F: the daemons' retro** (*tools/retro.py*)"
+                return [{"status": {"name": "Superseded"}, "description": says, "custom_fields": field("T-900-clash-1")},
+                        {"status": {"name": "Backlog"}, "description": says, "custom_fields": field("T-901")}]
+        was, r.tk.Redmine, asked, py = r.tk.Redmine, RM, [], r.tickets_py
+        r.tickets_py = lambda *a: asked.append(a) or "T-902: opened, x"
+        try:
+            self.assertEqual(r.ticket_for({"cycle": "R1C2F", "kind": "levelup"}), "T-901")
+            self.assertEqual(asked, [])
+            self.assertEqual(r.ticket_for({"cycle": "R2C1F", "kind": "levelup"}), "T-902")
+        finally:
+            r.tk.Redmine, r.tickets_py = was, py
+
     def test_the_page_escapes(self):
         cy = r.tk.frm_named("R1C2F")
         st = {"kind": "levelup", "boards": {"Worlds": {"todo": ["<b>x</b>"], "entries": [{"column": "keep", "text": "<script>", "hearts": 2, "by": "A&B"}]}, "Platform": None}}
