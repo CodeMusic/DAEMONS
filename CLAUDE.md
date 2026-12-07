@@ -382,7 +382,8 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
 3. **Commit per ticket** in both repos -- engine first -- and push; then **close the ticket in Redmine with those
    commits** (`tickets.py close T-n --lane L --commit engineGba@sha --commit DAEMONS@sha`) and commit the mirror
    (`tickets.py mirror --from-redmine --write`, then `git commit -- docs/TODO.md`).
-4. **Release**: `check_fresh_clone.py`, then `romrelease.py --write`, commit "ROM release vX: ...", push, then
+4. **Release**: `check_fresh_clone.py`, then `romrelease.py --write` (after the builds it runs `node tools/smoketest.mjs`,
+   T-643: both editions boot, start a game, save and reload it, or nothing is filed), commit "ROM release vX: ...", push, then
    `ghrelease.py --write`.
 5. **Bring the docs current from WHAT'S NEW** (T-544; "Releasing ROMs" below): `python3 tools/releasedocs.py --online`.
    Fix every STALE line it prints, judge every CANDIDATE (write it, or add a TODO row), commit by path, push, and

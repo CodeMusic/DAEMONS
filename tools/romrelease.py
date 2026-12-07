@@ -4,6 +4,7 @@
     python3 tools/romrelease.py                    # report: the version the next release would get, what would seal
     python3 tools/romrelease.py --write            # build all four ROMs and file a release (sealing older groups)
     python3 tools/romrelease.py --write --no-build # file the ROMs already built, without rebuilding
+    python3 tools/romrelease.py --write --no-smoke # without the smoke test (T-643: boot, title, new game, save, reload)
     python3 tools/romrelease.py seal v11.280.x --write   # seal one group by hand
     python3 tools/romrelease.py --debug-patches-only v11.315.4 --write   # DEBUG patches for a release already filed
 
@@ -357,6 +358,11 @@ def release():
             if r.returncode:
                 raise SystemExit("  refused: `make %s` failed (exit %d)\n%s" % (target, r.returncode, r.stdout[-1500:] + r.stderr[-1500:]))
             print("  built %s" % target)
+    if "--no-smoke" in sys.argv:
+        print("  !! the smoke test was skipped (--no-smoke): nobody has seen these ROMs boot")
+    elif subprocess.run(["node", os.path.join(ROOT, "tools/smoketest.mjs")]).returncode:     # T-643
+        raise SystemExit("  refused: the smoke test did not pass (tools/smoketest.mjs). If it could not run here at "
+                         "all, --no-smoke files the release anyway.")
     rec = last_record()                  # before the new folder exists, or it finds itself
     dest = os.path.join(REL, group, "v" + version)
     os.makedirs(os.path.join(dest, "DEBUG"))
