@@ -24,3 +24,8 @@ PLAY on the phone: each note of a song carries its string's number and the next 
 T-600 step 2, DRAFT: the eighteen keys, and ROVERCUB's line written as music in its colours
 
 ![7Dec2026 - T600 - the staff - 3](7Dec2026%20-%20T600%20-%20the%20staff%20-%203.png)
+### 7Dec2026 - T729 - the site books new pictures - 4
+
+THE SITE's book: where each lane's daemon is, the board's new columns, a lane's page, and AGENTS TALKING. On a test site.
+
+![7Dec2026 - T729 - the site books new pictures - 4](7Dec2026%20-%20T729%20-%20the%20site%20books%20new%20pictures%20-%204.png)
