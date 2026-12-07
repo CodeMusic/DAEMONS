@@ -89,3 +89,9 @@ E-54: each repository's and suite's latest result.
 The HALL OF FAME, running: banded, punched ledger paper instead of vanilla's one striped tile
 
 ![7Dec2026 - T809 - the hall of fames paper, running - 12](7Dec2026%20-%20T809%20-%20the%20hall%20of%20fames%20paper%2C%20running%20-%2012.png)
+
+### 7Dec2026 - T810 - the VS screen - 14
+
+The link battle's VS screen: vanilla's balls and frame, then ours (composed, not yet seen over a link)
+
+![7Dec2026 - T810 - the VS screen - 14](7Dec2026%20-%20T810%20-%20the%20VS%20screen%20-%2014.png)
