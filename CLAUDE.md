@@ -384,7 +384,8 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
    (`tickets.py mirror --from-redmine --write`, then `git commit -- docs/TODO.md`).
 4. **Release**: `check_fresh_clone.py`, then `romrelease.py --write` (after the builds it runs `node tools/smoketest.mjs`,
    T-643: both editions boot, start a game, save and reload it, or nothing is filed), commit "ROM release vX: ...", push, then
-   `ghrelease.py --write`.
+   `ghrelease.py --write`. Then
+   `cleanup.py --drift --ticket` opens what could now be tidied as one ticket (T-644).
 5. **Bring the docs current from WHAT'S NEW** (T-544; "Releasing ROMs" below): `python3 tools/releasedocs.py --online`.
    Fix every STALE line it prints, judge every CANDIDATE (write it, or add a TODO row), commit by path, push, and
    publish each wiki that changed. **A player-facing feature is written into its books** (the user, 2026-12-04;
