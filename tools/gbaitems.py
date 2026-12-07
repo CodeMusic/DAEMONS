@@ -94,11 +94,11 @@ WHY = {
  # identical controls with different labels is the argument, and the group
  # blurb carries it.
  "ITEM_WHITE_HERB":   "You revert a value to what it was. <em>Restores a lowered stat, once</em> — and the word is the operation, not a medicine.",
- "ITEM_MENTAL_HERB":  "A binding formed without being asked for is the thing the item drops. <strong>UNPAIR is the undo of the routine that caused it</strong>, and both are one word.",
+ "ITEM_MENTAL_HERB":  "A pairing formed without being asked for is the thing the item drops. <strong>UNPAIR is the undo of the routine that caused it</strong>, and both are one word.",
  "ITEM_MACHO_BRACE":  "<strong>The best of the twenty-five.</strong> A debug build is instrumented at every step, so it <em>learns faster and runs slower</em> — which is both halves of the item, in a phrase every programmer already owns.",
  "ITEM_EXP_SHARE":    "Weight sharing is two models trained as one: what teaches the first teaches the second. <em>Vanilla's item is a mystery; ours is a technique.</em>",
  "ITEM_QUICK_CLAW":   "Priority is scheduling, and sometimes the scheduler takes you out of turn. Sits beside PRIORITY and GAUGE's whole benchmark without pointing at either.",
- "ITEM_SOOTHE_BELL":  "Processor affinity binds a process to one host and keeps it there. <strong>Affinity is also plain fondness</strong>, which is the double duty this lexicon is built on.",
+ "ITEM_SOOTHE_BELL":  "Processor affinity pins a process to one host and keeps it there. <strong>Affinity is also plain fondness</strong>, which is the double duty this lexicon is built on.",
  "ITEM_SMOKE_BALL":   "A way out that is always open. <em>It stopped being a BALL, which freed it from the guard that had been holding the name.</em>",
  "ITEM_EVERSTONE":    "You pin a dependency to a version so it never moves. The holder does not evolve, and nothing about the name is a metaphor.",
  "ITEM_FOCUS_BAND":   "The thing that catches you when everything else already failed. One HP is exactly what a failsafe leaves you.",
