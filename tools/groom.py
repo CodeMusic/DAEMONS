@@ -21,7 +21,7 @@ choose; the rest waits. A ticket with no lane gets a suggested one from its word
 THE RANKING reads the marks a ticket already carries (its State and description), then its age. A FORWARD cycle takes
 the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and waits for a check is
 saved for the HORIZON, which takes it first, with bugs. Last in both: tickets that wait on the user, and BROAD ones
-(a short name with no task in it, like "The Pi Zero device": an area, not a week's work). Within a mark, oldest first:
+(a short name with no task in it, like "The Pi Zero device": an area, not a job). Within a mark, oldest first:
 the date in its From field or the start of its description (most tickets moved from the TODO files on 2026-11-17, so
 Redmine's own created date says nothing about them), then its number. Redmine's priority comes before all of it, and
 inside a Revolution what the user put in its Revolution Backlog at the last grooming comes before that.
@@ -40,7 +40,7 @@ import tickets as tk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PACE_FROM = datetime.date(2026, 11, 18)   # the day after the cut-over's mass closes (T-581)
-CYCLE_MOST = 6
+CYCLE_MOST = 6                            # a lane's new tickets, for each of the cycle's weeks
 # FRM/statuses.json (T-757): the backlogs grooming sorts, and the statuses that carry over from the cycle before
 OPEN_PLACES = tuple(s["name"] for s in reversed(tk.STATUSES) if s.get("groom") == "place")
 CARRIED = tuple(s["name"] for s in tk.STATUSES if s.get("groom") == "carry")
@@ -188,7 +188,7 @@ def propose(cycle_name, out=None, today=None):
     kind = HORIZON if cy["name"].endswith("H") else FORWARD
     # Inside a Revolution, what the user put in its Revolution Backlog at the last grooming comes first; at a new
     # Revolution's first cycle the old one's leftovers are ranked like everything else.
-    mid = cy["n"] % 3 != 0
+    mid = cy["place"] > 1
     picked = lambda t: not (mid and t["status"] == "Revolution Backlog")
     by = lambda order: (lambda t: (t["blocked"], picked(t), PRIORITY.get(t["priority"], 2),
                                    mark_rank(t["marks"], order), t["from"], t["project"], number(t)))
@@ -198,7 +198,7 @@ def propose(cycle_name, out=None, today=None):
     summary = []
     for lane in lanes:
         per_week = pace.get(lane, 0) / weeks
-        n_cycle = max(1, min(CYCLE_MOST, round(per_week / 2)))
+        n_cycle = max(1, min(CYCLE_MOST * cy["weeks"], round(per_week / 2 * cy["weeks"])))
         its = [t for t in ticket_list if t["lane"] == lane]
         ready = [t for t in its if not t["blocked"]]
         for t in its:
@@ -209,7 +209,7 @@ def propose(cycle_name, out=None, today=None):
                 t["place"] = "cycle"
         # the Revolution: what its next cycle would take, ranked its way (a Forward cycle's next is often the Horizon)
         nxt = tk.frm_cycle(cy["n"] + 1)
-        if nxt["name"].split("C")[0] == cy["name"].split("C")[0]:
+        if nxt["revolution"] == cy["revolution"]:
             for t in sorted([t for t in ready if t["place"] == "later"],
                             key=by(HORIZON if nxt["name"].endswith("H") else FORWARD))[:n_cycle]:
                 t["place"] = "revolution"
@@ -224,7 +224,7 @@ def propose(cycle_name, out=None, today=None):
         "revolution": cy["name"].split("C")[0],
         "made": datetime.datetime.now().astimezone().isoformat(timespec="minutes"),
         "deadline": f"{cy['start'].isoformat()}T08:00",
-        "paceFrom": PACE_FROM.isoformat(), "weeks": round(weeks, 2), "cycleMost": CYCLE_MOST,
+        "paceFrom": PACE_FROM.isoformat(), "weeks": round(weeks, 2), "cycleMost": CYCLE_MOST * cy["weeks"], "cycleWeeks": cy["weeks"],
         "redmine": rm.url, "lanes": summary, "tickets": ticket_list,
         "unlaned": sum(t["suggested"] for t in ticket_list),
     }

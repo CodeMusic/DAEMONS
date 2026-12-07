@@ -285,7 +285,7 @@ input[type="search"] { width: 15em; max-width: 100%; }
     const when = isNaN(dl) ? P.deadline : dl.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
     const lede = $("lede");
     lede.append(document.createTextNode(" With nothing ticked by " + when + ", the proposal goes in as it stands."));
-    $("how-pace").textContent = "Each lane's pace is what it closed since " + day(P.paceFrom) + ", per week. Half of that pace comes into the cycle as new tickets (at least 1, at most " + P.cycleMost + "); the other half is left for what it already has in progress. The same number again is proposed for the Revolution, the way its Horizon would choose.";
+    $("how-pace").textContent = "Each lane's pace is what it closed since " + day(P.paceFrom) + ", per week. Half of that pace" + (P.cycleWeeks > 1 ? ", times the cycle's " + P.cycleWeeks + " weeks," : "") + " comes into the cycle as new tickets (at least 1, at most " + P.cycleMost + "); the other half is left for what it already has in progress. The same number again is proposed for the Revolution, the way its Horizon would choose.";
     const lf = $("lane-filter");
     const byLane = new Map(P.lanes.map((l) => [l.lane, l]));
     const lanes = LANE_ORDER.filter((l) => byLane.has(l)).concat(P.lanes.map((l) => l.lane).filter((l) => !LANE_ORDER.includes(l)));
