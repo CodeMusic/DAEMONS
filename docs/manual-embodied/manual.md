@@ -276,7 +276,7 @@ can report where it is: `none`, `position` or `current`. It decides which kinds 
 
 ## The driver {#driver}
 
-The driver is a Python class with ten calls. A body implements the ones it has.
+The driver is a Python class with eleven calls. A body implements the ones it has.
 
 | Call | What it does | Needed |
 |------------------------|------------------------------------------------|------------------------|
