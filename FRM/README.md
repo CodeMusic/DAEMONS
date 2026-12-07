@@ -384,10 +384,11 @@ FRM/
 
 Each cycle's folder also holds the demo's screenshots, slides and one audio file per feature.
 
-*The pages are T-648's and not built yet: today the folder holds this README, `grooming.html`,
-`R1C2F Forward/grooming.json` (`tools/groom.py`) and R1C1F's presentations, an .mp3 and a .json a feature: what is said
-and when, and when each picture or slide shows (`tools/demoaudio.py`, T-649; the model's words are checked
-by a session before each demo is recorded, and the tool refuses any that were not).*
+*`python3 tools/demopage.py --write` makes `index.html` and each cycle's `demo.html` (T-648) from that cycle's
+presentations, an .mp3 and a .json a feature: what is said and when, and when each picture or slide shows
+(`tools/demoaudio.py`, T-649; the model's words are checked by a session before each demo is recorded, and the tool
+refuses any that were not). `--bundle R1C1F OUT` copies a demo and everything it shows into one folder, to send. The
+retro is `tools/retro.py`'s.*
 
 ## A demo page
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The FRM</title>
+<style>
+:root{--paper:#f6f3ea;--ink:#23262b;--dim:#6b6a63;--line:#d8d2c0;--card:#fffdf6;--mark:#2f6f62;--stage:#1d2126;--stage-ink:#f3efe2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#16191d;--ink:#e9e5d8;--dim:#9a988d;--line:#31363c;--card:#1e2227;--mark:#7fc4b2;--stage:#0d0f12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Iowan Old Style",serif}
+main{max-width:60rem;margin:0 auto;padding:2.5rem 1.1rem 5rem}
+h1{font-size:2rem;line-height:1.15;margin:0}
+h2{font-size:1.35rem;line-height:1.25;margin:0}
+.dates,.dim,small{color:var(--dim)}
+.dates{margin:.35rem 0 0}
+a{color:var(--mark)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:1.6rem 0 0}
+.feature{margin:2.6rem 0 0;padding:1.3rem;background:var(--card);border:1px solid var(--line);border-radius:10px;scroll-margin-top:1rem}
+.head{display:flex;gap:1rem;align-items:center}
+.who{display:flex;flex:none}
+img.sprite{width:64px;height:64px;image-rendering:pixelated;object-fit:contain}
+img.sprite.speaking{animation:nod .5s steps(2) infinite}
+@keyframes nod{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){img.sprite.speaking{animation:none;outline:2px solid var(--mark)}}
+.meta{margin:.2rem 0 0;font-size:.9rem;color:var(--dim)}
+.desc{margin:.9rem 0}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border-radius:8px;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.stage>div{position:absolute;inset:0;display:none;place-items:center;padding:1.2rem;text-align:center}
+.stage>div.on{display:grid}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}
+.stage .slide{align-content:center;gap:.5rem}
+.stage strong{font-size:clamp(1.2rem,4vw,2rem);font-weight:normal}
+.stage ul{margin:.6rem 0 0;padding:0;list-style:none;font-size:clamp(1rem,2.6vw,1.25rem);opacity:.85}
+audio{width:100%;margin:.8rem 0 0;display:block}
+.said{margin:.9rem 0 0;padding:0;list-style:none}
+.said button{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:.2rem .6rem;border-left:3px solid transparent}
+.said button:focus-visible{outline:2px solid var(--mark)}
+.said .on{border-color:var(--mark)}
+.said b{font:600 .72rem/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--dim);margin-right:.5rem}
+.cycle{display:block;margin:1rem 0 0;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.cycle p{margin:.3rem 0 0}
+section.rev{margin-top:2.4rem}
+</style>
+</head>
+<body>
+<main>
+<h1>The FRM</h1>
+<p class="dates">Every Revolution and its cycles: what each did, shown by the daemons who did it.</p>
+<section class="rev"><h2>Revolution 1</h2>
+<div class="cycle"><b>Revolution 1, Cycle 1 (Forward)</b> <small>30 November - 6 December 2026</small><p>9 features: colour by song, for the later forms, THE VERSES, THE WIRE, a first experiment, our weekly cycles, kept in Redmine, two ways of speaking, the Engine Room on the Pi devices, the dashboard on the Pi devices, accounts and THE COMMONS on the Pi devices, a fix that keeps the second mind&#x27;s answer.</p><p><a href="R1C1F%20Forward/demo.html">The demo</a></p></div>
+</section>
+</main>
+</body>
+</html>
