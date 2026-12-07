@@ -594,6 +594,25 @@ when the app next opens.
 number from your phone's messages as you would a friend, and **ROVERBYTE** answers. It talks, and it makes things for
 you: a song about the dog, a picture, a music video, a story set to music. Whatever it makes comes back in the same chat.
 
+**ROVERBYTE knows PERSPECTIVE**: it can take the form of any daemon you have sent to the companion, and talk as it, in
+its voice, with its picture and its song. What it can make and what it remembers stay ROVERBYTE's. It comes back when
+you ask, when a chat starts anew, or after half an hour without a text. In another form, it says that daemon's name first.
+
+| text | and it |
+|---|---|
+| **which daemons** | names the daemons it can become |
+| **become** *a name*, or **call** *a name* | takes that daemon's form |
+| **back to RoverByte**, or **go home** | is itself again |
+| **@***name***:** and a message | answers that one message as that daemon, then is itself again |
+| **what do you look like** | sends the daemon's picture |
+| **sing your song** | sends the daemon's own song, as much of it as it has learned |
+| **speak** and some words | says them in the daemon's voice |
+| **speak {***a question***}** | answers what is in the braces, aloud |
+| **help** | says what you can text |
+
+**When a new daemon comes through** from the game, it can text you, with the daemon's picture. Text **stop new
+daemons** to turn that off.
+
 **It answers only people it knows.** Whoever looks after the hub adds each person at a level, and the level says what
 it remembers of you:
 
@@ -607,7 +626,8 @@ Every level can talk and have things made; a level may have a limit on how many 
 chat** gets the level of the least-known person in it.
 
 **A stranger's first text is held, not answered.** It waits for whoever looks after the hub to add them or turn them
-away; until then they hear nothing back, or one polite line.
+away; until then they hear nothing back, or one polite line. Whoever runs the hub can do it by text, from their own chat:
+**who's waiting** lists them, and **approve 1 as family** lets the first one in.
 
 ::: safe
 **Nothing anyone texts can reach the house.** A text cannot run anything on a computer, open a file, write a ticket or
