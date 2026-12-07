@@ -106,3 +106,9 @@ E-63: the notices list, on made-up rows.
 The wireless games: vanilla's Dodrio and Venusaur above, our TRIPLECORE and ROVERBYTE below (composed, not yet seen running)
 
 ![7Dec2026 - T811 - the wireless games - 15](7Dec2026%20-%20T811%20-%20the%20wireless%20games%20-%2015.png)
+
+### 7Dec2026 - E65 - HR - 16
+
+E-65: HR's PEOPLE, signed out.
+
+![7Dec2026 - E65 - HR - 16](7Dec2026%20-%20E65%20-%20HR%20-%2016.png)
