@@ -106,6 +106,11 @@ class Decide(unittest.TestCase):
         for k in ({"stop_lanes": ["ops"]}, {"busy": ["ops"]}, {"locks": {"ops": {"ticket": "T-9"}}}, {"prs": {"ops": 2}}):
             self.assertEqual(self.lanes([ready("ops")], **k), [], k)
 
+    def test_off_shift(self):
+        wake, skip, _ = m.decide([ready("ops")], LANES, {}, set(), False, set(), {}, {}, state(), {"week": 10}, NOW,
+                                 {"ops": "off shift"})
+        self.assertEqual((wake, skip["ops"]), ([], "off shift"))
+
     def test_two_prs_hold_back_new_work_only(self):
         c = m.candidate("question", "ops", issue("T-1"), "q")
         self.assertEqual(self.lanes([c], prs={"ops": 2}), ["ops"])

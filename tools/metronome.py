@@ -74,6 +74,11 @@ def load_state(now):
     return s
 
 
+def away_lanes():
+    """{lane: why} for each lane off shift or away. Everyone is on until EUDAIMONIA's company log says (T-780, E-61)."""
+    return {}
+
+
 def stopped(lane=None):
     return (HOME / "STOP").exists() or bool(lane and (HOME / f"STOP-{lane}").exists())
 
@@ -163,7 +168,7 @@ def candidates(issues, full, waiting, by_user, cycle, state):
     return out, reserved
 
 
-def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now):
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice)."""
     skip, gave_up, order = {}, [], []
     wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
@@ -186,6 +191,8 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
             skip[lane] = f"running: {locks[lane]['ticket']}"
         elif lane in busy:
             skip[lane] = "a session of this lane is already at work"
+        elif lane in (away or {}):
+            skip[lane] = away[lane]
         elif mode == "desk" and lane not in DESK:
             skip[lane] = "not a desk lane"
         if lane in skip:
@@ -294,7 +301,7 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, read(kept("settings"), {}), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h}, now)
+        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes())
     if args.take:
         wake = wake[:1]
         for c in wake:
