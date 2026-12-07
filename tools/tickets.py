@@ -1246,7 +1246,8 @@ def main():
                                     " (T-672)")
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
                       ("assign", "give a ticket to a lane"), ("claim", "take a ticket: In progress, yours, a branch"),
-                      ("close", "close a ticket with the commit that closed it"),
+                      ("close", "close a ticket with the commit that closed it (or --no-commit --reason)"),
+                      ("supersede", "close a ticket another one replaces: Superseded, --by T-n"),
                       ("ask", "put a question to the user, or with --to to a lane's agent: Awaiting Feedback"),
                       ("asked", "the questions waiting on a lane, and those it asked that still wait (T-653)"),
                       ("answer", "answer a question put to a lane: back to In progress once none waits (T-653)"),
@@ -1263,14 +1264,19 @@ def main():
         if name == "claim":
             x.add_argument("--branch", required=True)
         if name in ("close", "review"):
-            x.add_argument("--commit", required=True, action="append", help="repo@sha; more than once for several")
+            x.add_argument("--commit", required=name == "review", action="append", default=[] if name == "close" else None,
+                           help="repo@sha; more than once for several")
+        if name == "supersede":
+            x.add_argument("--by", required=True, help="the ticket that replaces it")
         if name == "close":
+            x.add_argument("--no-commit", action="store_true", help="nothing was committed for it: --reason says why (T-750)")
+            x.add_argument("--reason", default="", help="with --no-commit: why it closes without one")
             x.add_argument("--unreviewed", action="store_true",
                            help="close a ticket in Code Review before its reviewers have answered (say why in --note)")
         if name == "review":
             x.add_argument("--to", action="append", default=[], help="a reviewer lane (else chosen); at most two")
             x.add_argument("--user", action="store_true", help="ask for the user's own eyes too")
-        if name in ("assign", "claim", "close"):
+        if name in ("assign", "claim", "close", "supersede"):
             x.add_argument("--note", default="")
         if name == "ask":
             x.add_argument("--to", action="append", default=[],
@@ -1313,8 +1319,8 @@ def main():
     if a.cmd in ("rung", "selfreview", "oneone", "feat"):
         return company(Redmine(a.lane), a)
 
-    if a.cmd in ("show", "mine", "assign", "claim", "close", "ask", "asked", "answer", "review"):
-        if a.cmd in ("mine", "claim", "close", "ask", "asked", "answer", "review") and not a.lane:
+    if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "ask", "asked", "answer", "review"):
+        if a.cmd in ("mine", "claim", "close", "supersede", "ask", "asked", "answer", "review") and not a.lane:
             ap.error(f"{a.cmd} needs --lane (whose tickets, who is working)")
         rm = Redmine(a.lane)
         if a.cmd == "mine":
@@ -1338,6 +1344,19 @@ def main():
         if i["status"]["name"] == "Superseded":
             raise SystemExit(f"{key} is Superseded ({cf(i).get('State') or 'see its last note'}): "
                              f"claim or close the ticket that replaced it")
+        if a.cmd == "supersede":   # T-750
+            by = norm_key(a.by)
+            if by == key:
+                raise SystemExit(f"{key} cannot replace itself")
+            find(rm, by)   # it has to be there
+            update(rm, key, {"status_id": statuses["Superseded"]},
+                   f"Superseded by {by}." + (f" {a.note}" if a.note else ""))
+            print(f"{key}: Superseded by {by}")
+            return
+        if a.cmd == "close" and bool(a.commit) == a.no_commit:
+            raise SystemExit("close: --commit repo@sha, or --no-commit with --reason; one or the other")
+        if a.cmd == "close" and a.no_commit and not a.reason:
+            raise SystemExit("close --no-commit: say why with --reason")
         if a.cmd == "claim":
             if i["status"]["name"] == "In progress" and (i.get("assigned_to") or {}).get("id") != me["id"]:
                 raise SystemExit(f"{key} is already In progress for {i['assigned_to']['name']}")
@@ -1449,8 +1468,9 @@ def main():
         update(rm, key, {"status_id": statuses["Closed"],
                          "custom_fields": [{"id": p["fields"]["Commits"], "value": "\n".join(commits)},
                                            {"id": p["fields"]["Branch"], "value": ""}]},
-               a.note or f"Closed by {me['login']}: {', '.join(a.commit)}.")
-        print(f"{key}: Closed ({', '.join(a.commit)})")
+               " ".join(x for x in (f"Closed by {me['login']} without a commit: {a.reason}" if a.no_commit else "", a.note) if x)
+               or f"Closed by {me['login']}: {', '.join(a.commit)}.")
+        print(f"{key}: Closed ({', '.join(a.commit) or a.reason})")
         return
     if a.cmd == "export":
         export(a.out, a.reuse)
