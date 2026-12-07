@@ -2,8 +2,8 @@
 # tickets_nightly.sh -- the tickets, mirrored to GitHub every night (T-581; the user, 2026-11-17: "we have nightly
 # backups, and mirror the content (and include the back up) to github").
 #
-# Runs on the author's Mac from launchd (ca.codemusic.tickets-nightly, 04:45, after roverbyteseer's 03:30 backup and the
-# 04:30 pull of it). It works in its OWN slim clones under ~/.local/share/daemons-tickets, never the shared checkout,
+# Runs on roverbyteseer from launchd since 2026-12-07 (T-795; ca.codemusic.tickets-nightly, 04:45, after its 03:30 backup);
+# on the author's laptop before that. It works in its OWN slim clones under ~/.local/share/daemons-tickets, never the shared checkout,
 # so it cannot take another session's work into its commit.
 #
 #   truth = files    (until the cut-over): files -> Redmine (`sync`), then prove Redmine rebuilds the files exactly.
@@ -81,9 +81,10 @@ setup() {   # first run only: slim clones, and the links tickets.py and check_se
   mkdir -p "$BASE"
   if [ ! -d "$D/.git" ]; then
     git clone -q --depth 1 --filter=blob:none --sparse https://github.com/CodeMusic/DAEMONS.git "$D" || return 1
-    git -C "$D" sparse-checkout set --no-cone /.gitignore /docs/TODO.md /docs/tickets/ /tools/tickets.py \
-      /tools/tickets_nightly.sh /tools/check_secrets.py || return 1
   fi
+  # set on every run, so a file tickets.py comes to need reaches a clone made before it (T-795: FRM/statuses.json)
+  git -C "$D" sparse-checkout set --no-cone /.gitignore /docs/TODO.md /docs/tickets/ /tools/tickets.py \
+    /tools/tickets_nightly.sh /tools/check_secrets.py /FRM/statuses.json || return 1
   [ -d "$C/.git" ] || git clone -q --depth 1 https://github.com/CodeMusic/daemons-companion.git "$C" || return 1
   if [ ! -d "$E/.git" ]; then
     git clone -q --depth 1 --filter=blob:none --sparse https://github.com/CodeMusic/daemons-eudaimonia.git "$E" || return 1
