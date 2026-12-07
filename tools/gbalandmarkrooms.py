@@ -4907,9 +4907,9 @@ def report6():
         print("    gbatowns.LANDMARKS holds the five LEAGUE rooms and the HALL: its write keeps every tile they draw")
     print("    gbafieldfx: the RECORD's monitor sprite (hof_monitor) -- a sprite, not these tiles; the six lights are "
           "kept where FLDEFF_HALL_OF_FAME_RECORD sets the balls; the statues in I's corridor are primary/building's")
-    #  genstorymusic names MUS_HALL_OF_FAME, a song, not these tiles (T-565 batch 8)
+    #  genstorymusic names MUS_HALL_OF_FAME, a song, not these tiles (T-565 batch 8); genhof draws the HALL OF FAME's screen, not its room (T-809)
     known = {"gbatowns.py", "gbafieldfx.py", "port_dialogue.py", "port_hearsay.py", "check_generators.py",
-             "genstorymusic.py"}
+             "genstorymusic.py", "genhof.py"}
     found = set()
     me = os.path.basename(__file__)
     for f in sorted(glob.glob(os.path.join(ROOT, "tools", "*.py"))):
