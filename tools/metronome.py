@@ -74,9 +74,14 @@ def load_state(now):
     return s
 
 
-def away_lanes():
-    """{lane: why} for each lane off shift or away. Everyone is on until EUDAIMONIA's company log says (T-780, E-61)."""
-    return {}
+def away_lanes(rm):
+    """{lane: why} for each lane off shift or away, from EUDAIMONIA's company log (T-780, E-61), which never says which of
+    the two. Everyone is on if it cannot be read: hours are kept for the daemons' sake, and are no safety rule."""
+    try:
+        lanes = tk.site(rm, tk.EUDAIMONIA, "/api/company/available", timeout=5)["lanes"]
+        return {lane: "off shift or away" for lane, v in lanes.items() if v["on"] is False}
+    except (SystemExit, KeyError, TypeError, AttributeError):
+        return {}
 
 
 def stopped(lane=None):
@@ -301,7 +306,7 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, read(kept("settings"), {}), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes())
+        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes(rm))
     if args.take:
         wake = wake[:1]
         for c in wake:
