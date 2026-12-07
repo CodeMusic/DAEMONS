@@ -49,6 +49,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
   python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
+  python3 tools/tickets.py dmail --lane game                # D-Mail (T-776; FRM/COMPANY.md 3): the letters waiting on your lane
   python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes (T-652)
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below

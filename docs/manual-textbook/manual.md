@@ -65,7 +65,7 @@ Each chapter has the same parts, so that a reader always knows where to look.
   what the school's examination covers.* The text that follows the board explains it; the board itself is what to
   study.
 - **Key terms** are printed in **bold** where they are defined, and listed at the end of each chapter with the section
-  in which each appears. The most important of them are defined again in the Glossary.
+  in which each appears. Every one is defined again in the Glossary.
 - **Research Spotlight** boxes describe a single landmark study in detail: who did it, what they did, what they
   found, and why it mattered.
 - **Try It** boxes give a short exercise you can do with a pencil or a friend, so that you experience a finding
@@ -1540,19 +1540,38 @@ potential crosses threshold. (5.3)
 
 **ad hominem** A fallacy that attacks the person making an argument instead of the argument. (6.5)
 
+**aftereffect** An error in the opposite direction, seen when the conditions that a movement was corrected for are
+removed. (7.3)
+
 **agent** The thematic role of the one who performs an action. (1.3)
+
+**all-or-none** Occurring at full size or not at all, as an action potential does. (5.3)
+
+**alphabetic principle** The idea that letters stand for the sounds of speech. (1.5)
 
 **anchoring** The pull of an initial value on subsequent numerical estimates. (6.2)
 
+**appeal to common practice** A fallacy that takes something to be acceptable because many people do it. (6.5)
+
+**appeal to popularity** A fallacy that takes something to be true because many people believe it. (6.5)
+
 **arbitrariness** The absence of any natural resemblance between a word's form and its meaning. (1.1)
+
+**associative stage** The second stage of acquiring a skill, in which errors fall and the steps join together. (5.2)
 
 **attention** The processes by which some information is selected for further processing at the expense of other
 information. (Ch. 2)
 
 **attenuation** Treisman's proposal that unattended input is weakened rather than blocked. (2.1)
 
+**autonomous stage** The third stage of acquiring a skill, in which it runs with little attention. (5.2)
+
+**axon** The fibre along which a neuron sends its signal to other cells. (5.1)
+
 **basic level** The level of a taxonomy (e.g., chair) at which categories are most informative for the least effort.
 (4.4)
+
+**benefit** The speeding of responses after a valid cue, compared with a neutral one. (2.2)
 
 **bias blind spot** The tendency to see biases in others more readily than in oneself. (6.5)
 
@@ -1562,23 +1581,66 @@ information. (Ch. 2)
 
 **bottleneck** A processing stage that can serve only one task at a time. (2.4)
 
+**bounded rationality** Simon's account of human reasoning as working within limits of time, information and attention.
+(Ch. 6)
+
+**bound morpheme** A morpheme that cannot stand alone as a word, such as *un-* or *-able*. (1.2)
+
 **calibration** The match between a person's confidence and their accuracy. (7.5)
+
+**capacity** The limited pool of mental resources that can be allocated among tasks. (2.1)
+
+**case** A system that marks a noun's role in a sentence by its form, often its ending. (1.3)
+
+**categorise** To treat different things as equivalent for some purpose. (Ch. 4)
+
+**cell assembly** Hebb's term for a group of neurons that act together because their connections have been
+strengthened. (5.2)
 
 **change blindness** The failure to notice a change to a scene, especially across an interruption. (2.5)
 
+**change blindness blindness** Misplaced confidence that one would notice a change to a scene. (2.5)
+
+**classical view** The account, traceable to Aristotle, on which a category is defined by necessary and sufficient
+conditions. (Ch. 4)
+
+**cocktail party problem** The question of how a listener follows one conversation among many. (2.1)
+
 **cognitive bias** A systematic departure from the judgment that the evidence warrants. (Ch. 6)
+
+**cognitive stage** The first stage of acquiring a skill, in which the learner thinks through each step. (5.2)
 
 **confirmation bias** The tendency to seek, interpret and remember information in ways that support existing beliefs.
 (6.3)
 
 **conjunction search** Search for a target defined by a combination of features; time grows with set size. (2.3)
 
+**consider the opposite** A corrective for bias: listing the ways things could have gone differently before
+concluding. (6.4)
+
+**cost** The slowing of responses after an invalid cue, compared with a neutral one. (2.2)
+
+**creeping determinism** Fischhoff's term for the way knowledge of an outcome makes it seem to have been inevitable.
+(6.4)
+
 **cross-modal priming** A method in which a spoken word's effect on recognition of a visually presented word is
 measured. (1.4)
 
+**deep orthography** A writing system in which the mapping between letters and sounds is inconsistent, such as
+English's. (1.5)
+
 **deliberate practice** Practice designed to improve specific weaknesses, with immediate feedback. (5.4)
 
+**dendrite** One of the branches through which a neuron receives signals. (5.1)
+
+**derivational morpheme** A bound morpheme that builds a new word, often of a new category, such as *-ness*. (1.2)
+
 **desirable difficulties** Conditions, such as spacing, that make learning feel harder but make it last longer. (3.5)
+
+**dichotic listening** A method in which a different message is played to each ear. (2.1)
+
+**duality of patterning** The building of meaningful units out of meaningless ones, such as words out of sounds. (Ch.
+1)
 
 **encoding** Taking information in and transforming it into a form that can be stored. (Ch. 3)
 
@@ -1586,6 +1648,10 @@ measured. (1.4)
 
 **error-related negativity** An electrical brain signal that follows an erroneous response within about 100
 milliseconds. (7.4)
+
+**excitability** How readily a neuron fires in response to its inputs. (5.3)
+
+**excitatory synapse** A synapse whose signal pushes the receiving cell toward firing. (5.1)
 
 **exemplar theory** The view that a category is represented by stored individual examples. (4.1)
 
@@ -1598,14 +1664,29 @@ milliseconds. (7.4)
 **family resemblance** A pattern of overlapping similarities among category members, with no feature shared by all.
 (Ch. 4)
 
+**feature integration theory** Treisman's theory that simple features are registered in parallel, but binding them
+into an object requires attention. (2.3)
+
 **feature search** Search for a target differing from distractors in a single feature; it pops out. (2.3)
+
+**filter** In Broadbent's theory, the mechanism that selects one channel early, by its physical features, and blocks
+the rest. (2.1)
 
 **forgetting curve** The relation between time since learning and amount retained: steep at first, then levelling.
 (3.2)
 
+**formal fallacy** An error in an argument's logical structure. (6.5)
+
 **framing effect** Different choices produced by logically equivalent descriptions of the same options. (6.1)
 
+**free morpheme** A morpheme that can stand alone as a word, such as *read*. (1.2)
+
+**garden-path sentence** A sentence whose early words invite one structure and whose later words require another.
+(1.3)
+
 **generation effect** Better memory for information produced by the learner than for information read. (7.4)
+
+**Great Vowel Shift** The change in the pronunciation of English vowels between about 1400 and 1700. (1.5)
 
 **Hebb's postulate** The proposal that a connection strengthens when one cell repeatedly takes part in firing another.
 (5.2)
@@ -1614,16 +1695,37 @@ milliseconds. (7.4)
 
 **hindsight bias** Seeing an outcome, once known, as more predictable than it was. (6.4)
 
+**homonymy** Unrelated meanings that share a single word form. (1.4)
+
 **hypercorrection effect** The finding that high-confidence errors, once corrected, are especially well corrected.
 (7.5)
 
 **inattentional blindness** Failure to notice a visible but unexpected object while attending elsewhere. (2.5)
 
+**inflectional morpheme** A bound morpheme that marks grammatical information without changing a word's basic
+category, such as *-ed*. (1.2)
+
+**informal fallacy** An error in an argument's content or relevance. (6.5)
+
+**inhibitory synapse** A synapse whose signal holds the receiving cell back from firing. (5.1)
+
+**insufficient adjustment** Moving away from an anchor but stopping too soon. (6.2)
+
 **interference** Impairment of memory by other learning; proactive (old on new) or retroactive (new on old). (3.3)
+
+**intrinsic plasticity** Change, with experience, in how readily a neuron fires. (5.3)
+
+**invalid cue** A cue that points away from where the target will appear. (2.2)
 
 **law of effect** Thorndike's principle that responses followed by satisfying outcomes become more likely. (5.4)
 
+**learning** A relatively lasting change in behaviour or knowledge that results from experience. (Ch. 5)
+
 **levels of processing** The proposal that deeper, meaning-based processing produces better memory. (3.1)
+
+**lexical ambiguity** More than one meaning carried by a single word form. (1.4)
+
+**long-term memory** The durable store of facts, events and skills. (Ch. 3)
 
 **long-term potentiation** A lasting increase in synaptic strength following intense activity. (5.2)
 
@@ -1635,11 +1737,36 @@ milliseconds. (7.4)
 
 **morpheme** The smallest unit of language that carries meaning. (1.2)
 
+**motivated scepticism** Requiring more evidence for an unwelcome conclusion than for a welcome one. (6.3)
+
+**necessary and sufficient conditions** Features that every member of a category has, and that only its members have
+together. (Ch. 4)
+
+**neuromodulator** A chemical, such as noradrenaline, that changes how readily whole populations of neurons respond.
+(5.3)
+
 **neuron** A nerve cell; the discrete unit of the nervous system. (5.1)
+
+**neuron doctrine** The principle that the nervous system is made of discrete cells. (5.1)
+
+**neurotransmitter** A chemical messenger released at a synapse that alters the electrical state of the receiving
+cell. (5.1)
+
+**nonsense syllables** Meaningless syllables, such as *DAX*, used to study memory without the influence of meaning.
+(3.2)
+
+**oddball paradigm** A method in which a regular sequence of identical stimuli is interrupted occasionally by a
+different one. (7.1)
+
+**onomatopoeia** A word whose sound resembles what it names, such as *buzz*. (1.1)
 
 **orthographic depth** The consistency with which a writing system maps sounds to letters. (1.5)
 
+**outcome bias** Judging a decision by how it turned out instead of by how well it was made. (6.4)
+
 **overconfidence** Confidence that exceeds accuracy. (7.5)
+
+**patient** The thematic role of the one who undergoes an action. (1.3)
 
 **permastore** Bahrick's term for knowledge that survives for decades after initial decline. (3.2)
 
@@ -1649,6 +1776,15 @@ milliseconds. (7.4)
 
 **prediction error** The difference between what was expected and what occurred. (Ch. 7)
 
+**predictive processing** The view that the brain continually predicts its input and passes forward chiefly the error.
+(7.1)
+
+**pretesting** Attempting an answer before studying it. (7.4)
+
+**prism adaptation** The gradual correction of pointing while wearing prisms that shift the visual field. (7.3)
+
+**proactive interference** Impairment of memory for newer material by older learning. (3.3)
+
 **productivity** The capacity of language to produce and understand new expressions from known parts. (1.2)
 
 **prospect theory** Kahneman and Tversky's account of choice in terms of gains and losses from a reference point.
@@ -1656,28 +1792,86 @@ milliseconds. (7.4)
 
 **prototype** A summary representation of a category's central tendency. (4.1)
 
+**prototype theory** The view that a category is represented by a summary of its central tendency, its prototype.
+(4.1)
+
+**psycholinguistics** The scientific study of language and the mind. (Ch. 1)
+
+**psychological refractory period** The delay in responding to the second of two stimuli that arrive in quick
+succession. (2.4)
+
+**puzzle box** Thorndike's cage, from which an animal could escape only by operating a latch. (5.4)
+
 **reconsolidation** The restabilising of a memory after retrieval, during which it can be modified. (3.4)
 
 **reconstructive memory** The view that remembering rebuilds an event from stored materials. (3.1)
 
+**reference** The object a name picks out. (1.1)
+
 **regression to the mean** The tendency of an extreme outcome to be followed by a less extreme one. (7.3)
+
+**release from proactive interference** The recovery of recall when the material to be learned changes to a different
+kind. (3.3)
 
 **Rescorla-Wagner rule** The principle that associative learning on each trial is proportional to prediction error.
 (7.2)
 
 **residual category** A category for what fits no other, such as *other* or *miscellaneous*. (4.5)
 
+**resting potential** The electrical charge across the membrane of a neuron at rest, about -70 millivolts. (5.3)
+
 **retrieval** Bringing stored information back into use. (Ch. 3)
+
+**retroactive interference** Impairment of memory for older material by newer learning. (3.3)
+
+**reward prediction error** The difference between the reward expected and the reward received. (7.2)
+
+**savings** Ebbinghaus's measure of memory: how much less time relearning takes than the first learning did. (3.2)
 
 **schema** An organised body of knowledge used to interpret and reconstruct experience. (3.1)
 
+**selection task** Wason's problem, in which people choose which cards to turn over to test a rule. (6.3)
+
+**selective accessibility** The bringing to mind of information consistent with an anchor, once it has been
+considered. (6.2)
+
+**sense** The way a name presents the object it picks out. (1.1)
+
 **sensitive period** A period in development during which experience has an especially strong effect. (5.5)
+
+**set size** The number of items in a visual search display. (2.3)
+
+**shadowing** Repeating a message aloud as it is heard. (2.1)
+
+**shallow orthography** A writing system in which letters map to sounds consistently, such as Finnish's. (1.5)
 
 **shaping** Building a behaviour by reinforcing successive approximations to it. (7.3)
 
+**signified** In Saussure's account of the sign, the concept that a form calls up. (1.1)
+
+**signifier** In Saussure's account of the sign, the sound or written form. (1.1)
+
 **spacing effect** Better long-term retention from study distributed over time than from massed study. (3.5)
 
+**spatial cueing paradigm** Posner's method of measuring how a cue to a location speeds or slows the response to a
+target. (2.2)
+
+**spatial summation** The adding up of signals that arrive at different synapses at the same moment. (5.3)
+
+**storage** The keeping of encoded information over time. (Ch. 3)
+
+**structural ambiguity** More than one meaning arising from the different ways a sentence's words can be grouped.
+(1.4)
+
+**subordinate level** The level of a taxonomy below the basic level (e.g., kitchen chair), whose categories differ
+only slightly from their neighbours. (4.4)
+
+**successive approximation** One of a series of small steps, each closer to a goal behaviour. (7.3)
+
 **summation** The adding up of inputs to a neuron, across time (temporal) or across synapses (spatial). (5.3)
+
+**superordinate level** The level of a taxonomy above the basic level (e.g., furniture), whose members share few
+features. (4.4)
 
 **switch cost** The extra time required when changing from one task to another. (2.4)
 
@@ -1689,13 +1883,25 @@ milliseconds. (7.4)
 
 **syntax** The rules by which words combine into phrases and sentences. (1.3)
 
+**taxonomy** A hierarchy of categories in which each includes those below it. (4.4)
+
+**temporal summation** The adding up of signals that arrive at one synapse in quick succession. (5.3)
+
 **testing effect** Better retention from practising recall than from re-studying. (3.5)
+
+**thematic role** The part a noun plays in the event a sentence describes, such as agent or patient. (1.3)
+
+**theory-based categorisation** Grouping things by background knowledge of why their features go together. (4.3)
 
 **threshold** The membrane potential at which a neuron fires an action potential. (5.3)
 
 **typicality** How good an example of its category an item is judged to be. (4.1)
 
 **unconscious inference** Helmholtz's term for the interpretation of sensations by drawing on past experience. (7.1)
+
+**valid cue** A cue that points to where the target will appear. (2.2)
+
+**visual search** Looking for a target among distractors. (2.3)
 :::
 
 

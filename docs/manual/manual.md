@@ -22,7 +22,8 @@ and Blue, and FireRed and LeafGreen, always were.
 Both tell the same story in the same towns, and every daemon exists in both. They differ in which daemons you meet,
 in what the INDEX says about them, in the year they keep and in what you play. **The type chart is the same,
 byte for byte, in both** -- that never changes. And because each edition cannot bind some daemons, finishing the
-INDEX takes someone else's game: another player's context, over a link cable.
+INDEX takes someone else's game: another player's context, over a link cable. Watch closely the first time the two
+editions meet there. It is shown once.
 
 ## A few words you will meet {#words}
 
@@ -542,7 +543,8 @@ and ink, routes like a score, and the sea a shuffle of bits and notes.
 Every daemon has its own song, and learns its part of it as it grows: each battle teaches it a little, and so does a TRAIN in the companion.
 Each of its colours belongs to one note of that part and comes in as the note is learned, so a daemon starts nearly
 grey and is in its whole colour once its part is whole, whatever its form. When it evolves, the colours it already had
-stay; the new ones wait for the new part. People keep their colour. Some USERS' daemons never warm to anyone.
+stay; the new ones wait for the new part. Its small picture in your party, and the daemon walking behind you, colour
+in with it. People keep their colour. Some USERS' daemons never warm to anyone.
 
 ## Places the game never points to {#hidden}
 
