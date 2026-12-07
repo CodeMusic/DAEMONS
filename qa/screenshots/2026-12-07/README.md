@@ -53,3 +53,9 @@ The colosseum, the record corner and the trade room: vanilla's beside ours (DRAF
 The crossing between the islands: vanilla's beside ours (DRAFT)
 
 ![7Dec2026 - T805 - the ferry crossing - 8](7Dec2026%20-%20T805%20-%20the%20ferry%20crossing%20-%208.png)
+
+### 7Dec2026 - T806 - the museums two CORES - 9
+
+What SLATE's museum shows when a CORE's case is read: vanilla's skeletons beside ours (DRAFT)
+
+![7Dec2026 - T806 - the museums two CORES - 9](7Dec2026%20-%20T806%20-%20the%20museums%20two%20CORES%20-%209.png)
