@@ -122,12 +122,38 @@ Tiiny's Qwen spends its tokens thinking unless `enable_thinking` is off; and a b
 model at a time, and answered "not loaded" for the 9B) is a written line, never a crash. *Picture:
 `qa/screenshots/2026-12-06/`, T-621, 13.*
 
+### 1.2 The playground's host, as built (E-22, 2026-12-07)
+
+`eudaimonia/site/wire.js`, loaded by the playground's page, with nothing to configure for a build:
+
+- **Where the game's memory is.** The game's own heap begins EWRAM (`gHeap`, `ld_script.ld`), and `InitHeap` writes a
+  block header there that nothing else looks like: the 0xA3A3 mark, a `prev` that is 0x02000000 itself, a `next` that
+  is the block after it. The page looks through the core's heap for that, with 256 KB of room after it. Found at the
+  third look, about two seconds after the game starts, in v11.423.2's CONTENT. Two matches (a copy, while a save state
+  is written) and it waits.
+- **Where this build keeps the handshake.** A release has no symbols beside it, so the page reads them out of the ROM:
+  `daemons_wire.c`'s two functions hold `WIRE_HOST_MAGIC` in their literal pools beside the addresses they use.
+  `gDaemonsWire` is the one EWRAM address the ROM names nowhere else (twice, each just before the magic). `gStringVar4`
+  is named by the asking function alone, as is `gSpecialVar_LastTalked`; the host tells them apart at the ask, when the
+  game has just written EOS into the first. Not certain, and it says `WIRE_FAILED` and writes nothing. All four of
+  v11.423.2's ROMs read this way, and a test reads the newest release's each time.
+- **The line.** The page posts who and where to its own server (`POST /wire/line`), which names the map as the hub
+  wants it (the folder, and the town's name as the game prints it, from `engineGba` at that moment) and carries the ask
+  to the hub's `POST /api/wire/line` (C-569) with the key the machine keeps. The page writes only glyphs, new lines and
+  new boxes, and only while the game is still waiting on that same ask: a line that comes late is dropped.
+- **When no line can be had** (no hub, the hub away, a refusal) the page says `WIRE_FAILED` and stops the heartbeat for
+  a minute, so the next person answers at once with their written line, as on a cartridge.
+
+*Checked in the browser, in the release ROM, against a stand-in for the hub, the game's ask made by hand:* the line was
+in `gStringVar4` and the state `WIRE_ANSWERED` 0.32 s after the ask (0.3 s of it the stand-in's own wait). **Not yet
+played to the man by the road against the real hub from this host**: that is the field test's.
+
 ### Where each player is, and what the host would be
 
 | where the game runs | host | how | state |
 |---|---|---|---|
 | mGBA on a Mac or PC (0.10, 0.11) | `wire_host.lua` | Lua: `emu:write8`, sockets, a frame callback | **proved here** |
-| the playground (`eudaimonia/`, EmulatorJS's mGBA core) | the page's JS | EWRAM is reachable in the core's wasm heap (the audio harness read `gMPlayInfo_BGM` there, 2026-11-18); the page does what the Lua does and `fetch`es the line from the hub | next step |
+| the playground (`eudaimonia/`, EmulatorJS's mGBA core) | the page's JS (`site/wire.js`) | EWRAM is in the core's wasm heap; the page does what the Lua does and `fetch`es the line from the hub through its own server | **built** (E-22, 1.2 below) |
 | RetroArch on a Pi (Game Hat, DAEMICOM) | a small Python daemon | RetroArch's network commands, `READ_CORE_MEMORY` / `WRITE_CORE_MEMORY` over UDP 55355 (`network_cmd_enable`). It cannot write every frame, so the heartbeat should become a counter that must *change* within N frames, not a magic value that must be *there* | to try on the device |
 | mGBA on a Pi | `wire_host.lua` unchanged | mGBA's Lua builds on Linux too | to try on the device |
 | a real GBA, EZ-Flash, Delta | **none** | no host can reach the RAM | the written line, after one frame, as today |
@@ -294,7 +320,8 @@ where the setting lives (OPTIONS, mirrored in the app), **T-628** how the nights
    said his written line. That host is E-22's first sketch; its second run fetched a model's line from the Tiiny and proved T-621 (1.1).
 2. **C-569: the hub's `POST /api/wire/line` and the nightly job**, with the shared checker and the persona table
    moved out of the bridge.
-3. **E-22: the playground's host**: EmulatorJS's heap, the same handshake, `fetch` to the hub.
+3. **E-22: the playground's host**: EmulatorJS's heap, the same handshake, `fetch` to the hub. **Built 2026-12-07**
+   (1.2 above).
 4. **T-630: THE MAILBOX**: `ReadTrainerTowerAndValidate` returns FALSE, the inbox and outbox formats, the game's reader.
 5. **T-633: a Pi**: RetroArch's network commands as the host, the heartbeat as a counter, an on-device model measured.
 6. **T-632: the Tiiny measured against this Mac's number**: done 2026-12-06 for the 35B (1 above: median 1.06 s,
