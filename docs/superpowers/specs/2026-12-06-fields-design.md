@@ -1,7 +1,9 @@
 # FIELDS: talking with the Engineers of the Band -- design
 
 *DRAFT, 2026-12-06. Designed with the user in one session (brainstorming). **Built so far**: the text app (Challenges 2 to 5), in `~/Projects/daemons-fields`,
-local only (T-788); its daemons answer through the hub. Every in-app word is
+running on roverbyteseer, port 4743 (T-788): its daemons answer through the hub, remember a long comm as a summary, and know
+their role from THE COMPANY's log (T-791; THE SCORE waits for a source). D-Mail and its real email run there too (T-793). **Not
+built**: the embedded chat and voices (E-28, then T-792), which wait for the demo page (E-27, T-648); Hermes's route (C-767); the companion screen (C-768). Every in-app word is
 DRAFT. When the repo exists this file moves to `daemons-fields/docs/DESIGN.md` and this copy points there.*
 
 ## 0. Words (the user, 2026-12-06)
