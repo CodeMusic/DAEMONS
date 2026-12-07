@@ -6,7 +6,7 @@ until the user has read it.*
 
 **What it keeps**: the lore book's four rules, as `docs/book-of-familiars.md` does. **Its theme is the power of
 language, and it is never said**: a mark that calls, words that are kept, words that go where they are pointed. **Each
-section opens with the fable and ends with a plain entry, IN THE PAW**, which holds only what 9.39 and the prompt fix.
+section opens with the fable and ends with a plain entry, IN THE PAW** (the last is fable only), which holds only what 9.39 and the prompt fix.
 *The button that leaves the SANCTUM and the steps that pair a TALISMAN are not chosen yet: `(to come)` marks each place.*
 
 *Format: as `docs/origin-of-a-daemon.md` -- `## KEY | LABEL | heading` opens a section, `### SHORT | Full title` an
@@ -56,13 +56,15 @@ Each button on a SIGIL is a mark, and pressing it is how you act in an EVOCATION
 
 You will read the marks at first. Later you will not need to look.
 
-A SIGIL connects by USB or by Bluetooth, to the DAEMICOM or to a FAMILIAR. Each more SIGIL is one more player.
+A SIGIL connects to the DAEMICOM or to a FAMILIAR, by USB or by Bluetooth. By USB, plug it in. By Bluetooth, pair it the first time. (The steps: to come.)
+
+Each SIGIL you add is one more player.
 
 ## QUILL | QUILL | The Words That Are Kept
 
 ### THE VOLE'S FEATHER | Exactly
 
-The vole asked the mirror for *a light*, and wrote it *alight*, and the mirror began politely to set fire to the curtains.
+The vole asked the mirror for "a light", and wrote it "alight", and the mirror began politely to set fire to the curtains.
 
 When that had been seen to, the badger gave her the feather back.
 
@@ -76,7 +78,7 @@ The vole thought about this. She dipped the feather, and put in the space, and t
 
 Nobody reads an old list. The vole was only looking for the back of one, to write on.
 
-It was in her own paw, from a year ago. *Seeds. Mend gate. Ask Mole what is wrong.* She had mended the gate. The seeds had come up and been eaten. She read the last line twice.
+It was in her own paw, from a year ago. "Seeds. Mend gate. Ask Mole what is wrong." She had mended the gate. The seeds had come up and been eaten. She read the last line twice.
 
 She had known, then. She'd seen it a whole year ago and caught it on paper, and the feather had held it for her, and never said a word.
 
@@ -84,7 +86,7 @@ She did not write on the back. She put her coat on.
 
 ### IN THE PAW | The Quill and the Litany
 
-The QUILL is the keyboard. Its place is the LITANY, in the SANCTUM.
+The QUILL is the keyboard. Its place is the LITANY, in the SANCTUM. Connect it to the DAEMICOM or to a FAMILIAR. (How: to come.)
 
 You write a line; the mirror writes one back. Each line you write is an INCANTATION, and it works only when it is written exactly.
 
@@ -94,7 +96,7 @@ Written wrong, it does nothing, or something else. Read a line once before you s
 
 ### THE SHREW'S STICK | Pointing
 
-The shrew was too small to be heard. At supper she said *salt* for an entire evening and ate her turnip without.
+The shrew was too small to be heard. At supper she said "salt" for an entire evening and ate her turnip without.
 
 The badger lent her the stick.
 
@@ -110,6 +112,8 @@ The WAND is the mouse. Its place is the SANCTUM: there it points, opens, and arr
 
 It carries no words of its own. It says which one.
 
+Connect it to the DAEMICOM or to a FAMILIAR. (How: to come.)
+
 ## TOGETHER | TOGETHER | Feather and Stick
 
 ### THE WORKROOM | What the Vole and the Shrew Made
@@ -118,11 +122,11 @@ The vole could write anything and had papers up to her chin. The shrew could fin
 
 By the second evening the vole was writing and the shrew was pointing, and neither had asked the other to.
 
-*This*, wrote the feather. *There*, said the stick. On the dark stone a lamp went on, and then a desk under it, and on the desk a letter, and at the bottom of the letter room for a name.
+"This," wrote the feather. "There," said the stick. On the dark stone a lamp went on, and then a desk under it, and on the desk a letter, and at the bottom of the letter room for a name.
 
 Outside it had begun to snow. In the stone, they noticed, somebody had left a window open, and it was snowing on the desk.
 
-The shrew pointed at the window. The vole wrote *shut*.
+The shrew pointed at the window. The vole wrote "shut".
 
 It was some time before either of them thought to wonder which window, because both were.
 
@@ -148,10 +152,10 @@ Across the fire the hedgehog, who had sat down on something, said that for some 
 
 Look in this order.
 
-1. Has it power? Charge it, or change its cells.
+1. Has it power?
 2. Is it near? Bring it into the CIRCLE.
-3. Is it joined to another FAMILIAR? A TALISMAN answers one at a time. Let go of it there.
-4. Join it by USB, if it can be. If it works on the cord, it's well, and only the pairing was lost: pair it again. (The steps: to come.)
+3. Is it paired somewhere else? (How to tell, and to undo it: to come.)
+4. Join it by USB, if it can be. If it works on the cord, pair it again. (The steps: to come.)
 
 If it's still silent on the cord, it is the cord or the TALISMAN. Try another cord first.
 
@@ -173,7 +177,7 @@ She held it and leaned. The whole room slid off, like a cloth off a table, and t
 
 ### IN THE PAW | Getting Out, and Leaving
 
-If you are stuck in the SANCTUM, a SIGIL or a FAMILIAR can take you out: there is one press that always goes back to the THRESHOLD. (Which: to come.) It needs no WAND and no QUILL.
+If you are stuck in the SANCTUM, a button combination takes you out. (Which buttons: to come.)
 
 When you have finished, DEPART. It leaves for the plain desktop, and the room is ordinary again.
 
@@ -183,7 +187,7 @@ When you have finished, DEPART. It leaves for the plain desktop, and the room is
 
 The badger wiped the seal, and the feather, and the stick, and laid them in the drawer.
 
-"So they *aren't* magic," said the smallest mouse.
+"So they aren't magic," said the smallest mouse.
 
 The badger took out the feather again. She wrote one word on a scrap, folded it, and pointed with the stick at the mouse's bed. "It's on your pillow when you get there. Don't run."
 

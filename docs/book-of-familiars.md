@@ -6,7 +6,7 @@ until the user has read it.*
 
 **What it keeps**: the lore book's four rules (never the thesis; never SPELL, never the frightening word; fable only,
 every character an animal; CIRCLE and BINDING the console's and the game's). **Each section opens with the fable and
-ends with a plain entry, IN THE PAW**, which says only what 9.39 and the prompt fix. *Nothing is built yet (9.39), so no
+ends with a plain entry, IN THE PAW** (the last is fable only), which says only what 9.39 and the prompt fix. *Nothing is built yet (9.39), so no
 button is named here: where one will be, the entry says what happens and leaves the press out.*
 
 *Format: as `docs/origin-of-a-daemon.md` -- `## KEY | LABEL | heading` opens a section, `### SHORT | Full title` an
@@ -22,7 +22,7 @@ It was no bigger than a paw. She tried it back in its place and it fitted, and i
 
 "It doesn't want to be kept in," said the magpie.
 
-"It doesn't want to be kept *out*, either," said the badger. "It comes in every night. Who do you think has been leaving mud on my bench?"
+"It doesn't want to be kept out, either," said the badger. "It comes in every night. Who do you think has been leaving mud on my bench?"
 
 ### THE COAT | A Coat for It
 
@@ -168,7 +168,7 @@ The SHEWSTONE is only borrowed. Everything on it is in your paw, and leaves with
 
 ### THE HERON'S SEAT | The Heron Watches
 
-The heron liked to watch, but not from the ring. He had long legs, and people tripped over them.
+The heron liked to watch, but not from the ring. He had long legs, and everyone tripped over them.
 
 So the badger gave him a FAMILIAR and he stood with it in the reeds, one foot up, and saw in the small glass what the others saw in the great one. Once he saw something behind the mole that the mole had not. He did not call out. He only drew his neck in.
 
