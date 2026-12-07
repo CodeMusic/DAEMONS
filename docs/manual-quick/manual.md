@@ -103,8 +103,9 @@ Whoever runs the DAEMONS **playground** for you can give you an address to open 
 
 1. Open the address they gave you.
 2. Choose an edition: **CONTENT** or **CONTEXT**.
-3. Leave the save empty, for a new game, and press **PLAY**.
-4. On a tablet or a phone, tap **TAP TO PLAY**. On a computer, use these keys:
+3. Under **Your cart**, choose your game file: *FireRed* for CONTENT, *LeafGreen* for CONTEXT. Once is enough.
+4. Leave the save empty, and press **NEW GAME**.
+5. On a tablet or a phone, tap **TAP TO PLAY**. On a computer, use these keys:
 
 | key | is the button |
 |------|------|

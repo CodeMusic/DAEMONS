@@ -45,8 +45,8 @@ WALLED GARDEN, and its WARDEN its GATEKEEPER. Each release on GitHub carries fou
 *LeafGreen* 1.0 and Rev 1 — and the [**wiki**](https://github.com/CodeMusic/DAEMONS/wiki) walks through playing,
 building and the two editions.
 
-**In a browser:** the playground in [daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) serves the game from a DAEMONS
-checkout to the people on your own network, with the companion in a tab beside it. **On an iPhone or iPad:** the
+**In a browser:** the playground in [daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) makes your own
+*FireRed* or *LeafGreen* file into DAEMONS in the browser, for the people on your own network, with the companion in a tab beside it. **On an iPhone or iPad:** the
 companion's [one app](https://github.com/CodeMusic/daemons-companion/wiki/The-one-app) takes your own *FireRed* or
 *LeafGreen*, applies the patch on the device and plays it beside the companion (internal and in testing; a Mac
 version is coming).

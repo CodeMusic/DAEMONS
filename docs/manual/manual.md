@@ -232,12 +232,13 @@ tried with a Taco in hand, so which of its buttons does what may still change.*
 ::: way
 ### The game in a browser, for demos and beta tests
 
-**The playground** (in daemons-eudaimonia) plays DAEMONS in a browser from one address: choose an edition (or its DEBUG build), start a new
-game or continue from a `.sav`, and play -- with the keyboard on a computer, or buttons on the screen on a phone. Beside
+**The playground** (in daemons-eudaimonia) plays DAEMONS in a browser from one address: choose an edition, choose
+your own cartridge's game file, start a new game or continue from a `.sav`, and play -- with the keyboard on a computer, or buttons on the screen on a phone. Beside
 the game, in tabs: a companion of its own for the daemons you SEND, each release's notes, and help.
 
-It is never a public site. Whoever runs it serves the ROMs they built themselves, and it answers only their own
-machine, their private network and their tailnet. If someone runs one for you, open the address they give you.
+It is never a public site. It sends no game: your own file, *FireRed* for CONTENT or *LeafGreen* for CONTEXT, is made
+into DAEMONS in your browser, and kept there for next time. Nothing of it is sent anywhere. It answers only the machine it
+runs on, a private network and a tailnet. If someone runs one for you, open the address they give you.
 :::
 
 | on a computer | |
@@ -275,7 +276,8 @@ so testing never touches a playthrough. A new game starts as a normal one does; 
   watch) forces dawn, day, dusk or night. **SOUND** plays any song or sound. **HEAL** and **MART** do what they say.
 - Hold **B** to walk through tall grass without meeting anything.
 
-The testing builds are not published with the releases. Build one yourself (below), or play it in the playground.
+The testing builds are not published with the releases. Build one yourself (below). The playground plays it too: tick
+DEBUG and choose the file you built.
 
 ## Build it yourself {#build}
 
