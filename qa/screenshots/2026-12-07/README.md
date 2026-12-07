@@ -112,3 +112,9 @@ The wireless games: vanilla's Dodrio and Venusaur above, our TRIPLECORE and ROVE
 E-65: HR's PEOPLE, signed out.
 
 ![7Dec2026 - E65 - HR - 16](7Dec2026%20-%20E65%20-%20HR%20-%2016.png)
+
+### 7Dec2026 - T812 - the rubber duck - 17
+
+SUBSTITUTE's doll: vanilla's above, our rubber duck below (DRAFT)
+
+![7Dec2026 - T812 - the rubber duck - 17](7Dec2026%20-%20T812%20-%20the%20rubber%20duck%20-%2017.png)
