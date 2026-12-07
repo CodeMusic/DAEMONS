@@ -59,3 +59,9 @@ The crossing between the islands: vanilla's beside ours (DRAFT)
 What SLATE's museum shows when a CORE's case is read: vanilla's skeletons beside ours (DRAFT)
 
 ![7Dec2026 - T806 - the museums two CORES - 9](7Dec2026%20-%20T806%20-%20the%20museums%20two%20CORES%20-%209.png)
+
+### 7Dec2026 - T807 - the three letters - 10
+
+RETRO, DREAM and FAB MAIL: vanilla's above, ours below (DRAFT)
+
+![7Dec2026 - T807 - the three letters - 10](7Dec2026%20-%20T807%20-%20the%20three%20letters%20-%2010.png)
