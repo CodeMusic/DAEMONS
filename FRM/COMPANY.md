@@ -1,6 +1,6 @@
-# THE COMPANY (DRAFT -- the user, 2026-12-06; nothing built)
+# THE COMPANY (approved by the user, 2026-12-06; nothing built; every word DRAFT)
 
-*Designed with the user by multiple choice on 6 December 2026. Every role, place and thing named here is a DRAFT
+*Designed with the user by multiple choice and approved on 6 December 2026, to follow the FRM as it stands. Every role, place and thing named here is a DRAFT
 word. It sits on THE METRONOME (`FRM/README.md`, T-758), THE SCORE (T-772) and EUDAIMONIA's dashboard, and it is the
 "Earned responsibility" THE METRONOME left for this design. Its words follow `FRM/README.md`, *The company's words*.*
 
@@ -25,14 +25,14 @@ what the daemons build, believe and write when nobody hands them a ticket.
 - Each daemon has a record: its role, its pay, its reviews, its feats. The user and the daemons can read it.
 - Every piece writes to one log the daemons' world can read later.
 
-**Non-goals (now).** The world itself; the Product and Operations Bands; Parallax meetings; real money or RoverNet's
+**Non-goals (now).** The world itself; the Product and Operations Bands (departments); Parallax meetings; real money or RoverNet's
 coin; Fields itself (its own session, which also holds D-Mail's letters).
 
 **Anti-goals** (a failure even if it works):
 - The user's inbox becomes a second backlog: more mail than they can read, or mail that only restates tickets.
 - A model grants itself a rung, or does something a rung would allow without holding it.
 - Pay or reviews become a score for a lane. The FRM's Agent Field Load (one lane's share of what its
-  Field finishes in a week) "is never a score for a lane", and that holds here:
+  Field (team) finishes in a week) "is never a score for a lane", and that holds here:
   reviews judge a daemon's work by evidence, never by throughput.
 - The subscription is spent on company theatre (letters, 1:1s) instead of the work.
 - Anything personal of the user's reaches a public repo, a D-Mail shown publicly, or a profile.
@@ -43,9 +43,9 @@ coin; Fields itself (its own session, which also holds D-Mail's letters).
 |---|---|
 | What it is for | Most of it: a real trust ladder, colleagues, real consequences, and a world, as a sociological experiment |
 | Scope here | **The company now, the world sketched**: the world gets its own brainstorm next |
-| The structure | **The Manifold** is the whole company: every **Band** plus the space they work in. **Engineering** is a Band, made of **Fields**. **A Field (team) is several lanes, always more than one; a lane is one daemon's seat.** Three Fields: Worlds, Companions and Platform (section 1). Fields whose work affects each other are entangled, and all of a Band's Fields together are its **unified Field** |
-| The leads | Each Field has a **Resolution Conductor**: its technical lead, and also one of its engineers. Each Band has a **Cadence Conductor** for schedule and alignment. The two meet at every cycle's end, where a phrase lands. A **Navigator** (manager) moves between Fields and talks deeply with the Conductors to see how the teams are doing: **one for all the Fields, and for now the user.** It is a setting: later one per Field, or one per Band |
-| 1:1s | A Resolution Conductor with each of its engineers **at least every cycle**; the user with each daemon **at least every Revolution** |
+| The structure | **The Manifold** is the whole company: every **Band** (department) plus the space they work in. **Engineering** is a Band, made of **Fields** (teams). **A Field (team) is several lanes, always more than one; a lane is one daemon's seat.** Three Fields: Worlds, Companions and Platform (section 1). Fields whose work affects each other are entangled, and all of a Band's Fields together are its **unified Field** |
+| The leads | Each Field has a **Resolution Conductor**: its technical lead, and also one of its engineers. Each Band has a **Cadence Conductor** (schedule lead) for schedule and alignment. The two meet at every cycle's end, where a phrase lands. A **Navigator** (manager) moves between Fields and talks deeply with the Conductors to see how the teams are doing: **one for all the Fields, and for now the user.** It is a setting: later one per Field, or one per Band |
+| 1:1s | A Resolution Conductor with each of its engineers **at least every cycle**; the user with each daemon **at least every Revolution** (half a quarter) |
 | D-Mail over the cap | **The chain carries it**: engineers write to their Resolution Conductor, the Conductors send letters up to the user, and **the software holds the weekly cap**. The rest is answered inside the company and stays readable |
 | Ladders | **Every daemon has its own ladder.** A merge stays the user's until a daemon earns it, and the user can always take it back |
 | Pay | **Per week**, since cycles can differ in length; paid at every cycle's end |
@@ -82,6 +82,8 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 | **Resolution Conductor** | A Field's technical lead, who also works in one of its lanes |
 | **Cadence Conductor** | A Band's schedule and alignment. THE METRONOME is its instrument: the script decides who wakes; the daemon speaks for it |
 | **Navigator** | A manager, moving between Fields: one for all of them, and for now the user. A setting |
+| **Stakeholders** | The layer above Navigators: the user too |
+| **LATENT cycle**, **OFFERING** | A cycle between two Revolutions for the lanes' own ideas, and one of its tickets (`FRM/README.md`). *An OFFERING is never a rung request* |
 | **Parallax** | Later: a meeting across teams, two Fields or two Bands, each seeing the work through the other's eyes (bible 9.40 also uses PARALLAX) |
 | **D-Mail** | A daemon's letter: background, never live chat |
 | **Notice** | A notification: a toast, then a row in the list. **Fading** or **standing** |
@@ -104,9 +106,9 @@ has **one Resolution Conductor** (technical lead), one of its own four engineers
 *Open*: whether QA's three lanes (T-646) go one to each Field.
 
 **Who holds the roles** *(proposal)*:
-- **The Navigator (manager) is the user** for now (decided). The setting in the HR app may later make it a daemon: one for
-  all the Fields, one per Field, or one per Band.
-- **The user appoints the first** three Resolution Conductors, one from each Field's engineers, and the Cadence Conductor.
+- **The Navigator (manager) is the user** for now (decided). The setting (on THE COMPANY page) may later make it a daemon: one for
+  all the Fields, one per Field, or one per Band (department).
+- **The user appoints the first** three Resolution Conductors, one from each Field's engineers, and the Cadence Conductor (schedule lead).
 - After the first year, roles move only by promotion (section 7).
 - The Cadence Conductor is **a daemon without a lane**. It gets a Redmine account like a lane's, a persona and a voice,
   so it can write, be reviewed and be paid, but it is never assigned tickets. *When there is a daemon Navigator*, it is
@@ -114,13 +116,14 @@ has **one Resolution Conductor** (technical lead), one of its own four engineers
 
 ## 2. The company log
 
-**One PRAXIS space on EUDAIMONIA, THE COMPANY**, made from a form like any space on the site (E-10). Every event is an
+**One PRAXIS space on EUDAIMONIA, the company log** (not **THE COMPANY**, which is EUDAIMONIA's admin page, E-59 and
+E-60), made from a form like any space on the site (E-10). Every event is an
 item or an entry in it, so it syncs, replays and is read the same way everywhere. Its kinds (DRAFT):
 
 | Kind | Holds |
 |---|---|
 | `NOTICE` | who it is for, fading or standing, what it is about (a link to a DMAIL, rung, review or ticket), its ruling once given |
-| `RUNG` | a role's rung for a daemon: offered, granted, used, kept, suspended, taken back; each step an entry with its reason |
+| `RUNG` | a role's rung for a daemon: requested, granted, used, kept, suspended, taken back; each step an entry with its reason |
 | `ROLE` | a daemon's role and Field over time (appointments, promotions) |
 | `SHIFT` | a daemon's timezone and hours over time |
 | `PAY` | the currency's ledger: salary, overtime, bonus and (later) spending. Built like ARETE's ledger, idempotent by key (`payday:R1C2F:game`), never below zero |
@@ -131,7 +134,7 @@ item or an entry in it, so it syncs, replays and is read the same way everywhere
 - **Writing to it.** Lanes write through EUDAIMONIA's API with their own Redmine key, as presence and mind do today
   (`POST /api/company/...`, the key in `X-Redmine-Key`).
 - **Letters are not in this log.** They are in the Fields repo's store (section 3); a `NOTICE`, `RUNG` or `FEAT` links one.
-- **New `tickets.py` verbs** (DRAFT): `dmail` (write or reply), `offer` (ask for a rung), `selfreview`, `oneone`, `feat`.
+- **New `tickets.py` verbs** (DRAFT): `dmail` (write or reply), `rung` (ask for a rung; not *offer*, which is the LATENT cycle's word), `selfreview`, `oneone`, `feat`.
 - **Off the tailnet** they write nothing and say so, like the rest of `tickets.py`.
 - **Redmine keeps only the work.** A D-Mail links a ticket and never becomes one. A request to prioritise a ticket is a
   D-Mail; the user's yes moves the ticket in Redmine.
@@ -193,8 +196,8 @@ Engineer -> its Resolution Conductor -> the user (the Navigator)
   how many are left when it chooses.
 - Replies in the user's own threads do not count.
 
-**Kinds.** A request (prioritise a ticket, a rung, a change), feedback, a complaint, a compliment, an offer (a rung,
-section 5), a reply. *A compliment may go to another daemon; the feed shows it.*
+**Kinds.** A request (prioritise a ticket, a change), feedback, a complaint, a compliment, a rung request
+(section 5), a reply. *A compliment may go to another daemon; the feed shows it.*
 
 **With Fields.** Fields is near real time; D-Mail is not, and a letter is never made from a chat automatically. **One
 1:1 engine** serves Hermes and Fields (THE SCORE); `ONEONE` items are where its notes land.
@@ -209,7 +212,7 @@ section 5), a reply. *A compliment may go to another daemon; the feed shows it.*
 |---|---|---|
 | Is | Information | A ruling the user owes |
 | Leaves the list | Once read, or after one cycle | Only when ruled on |
-| Examples | Payday; a ticket closed; a shift changed; a daemon's anniversary; a D-Mail arrived | A rung's first use; a review to sign; a promotion to confirm; a rung suspended by a guardrail; the cap reached with letters waiting |
+| Examples | Payday; a ticket closed; a shift changed; a daemon's anniversary; a D-Mail arrived | A rung's first use; a review to sign; a promotion to confirm; a rung suspended by a guardrail; the cap reached with letters waiting; a daemon's time off to approve; THE OFFERINGS ready to rule on |
 
 **Standing notices also appear in WAITING ON YOU**, beside the questions and the PRs to merge, so there is one place
 to rule.
@@ -225,7 +228,7 @@ to rule.
 **Rung 0 is today.** Lanes work, open PRs (THE METRONOME), and the user merges and pushes.
 
 **How a daemon climbs:**
-1. **Offer.** A daemon offers to take on a rung by D-Mail (kind *offer*), up the chain. Its Conductor may add a
+1. **Request.** A daemon asks to take on a rung by D-Mail (kind *rung request*), up the chain. Its Conductor may add a
    word, and sends it on to the user.
 2. **Grant.** Only the user grants a rung: a yes on the letter, or the rung's switch on the daemon's HR page.
 3. **First use.** After the rung is first used, a standing notice comes (section 4): keep, take back, or feedback.
@@ -241,9 +244,9 @@ to rule.
 |---|---|
 | **Engineer** | 1. open tickets of its own into Backlog (today only the user and sessions do); 2. **merge its own PR** once two lanes have approved and its checks pass, in its own repo, never the engine; 3. the same for the engine |
 | **Ops** (the release ladder, THE METRONOME's *after a merge*) | 1. **ops builds**: all four ROMs, the checks, the review sheets after a merge; 2. **ops releases**: the whole push routine, release included (*ops runs it all*) |
-| **Resolution Conductor** | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog |
-| **Navigator** (*when there is a daemon Navigator*) | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields |
-| **Cadence Conductor** | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a lane's shift |
+| **Resolution Conductor** (technical lead) | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog |
+| **Navigator** (*when there is a daemon Navigator*) | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields (teams) |
+| **Cadence Conductor** (schedule lead) | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a lane's shift |
 
 **Enforced outside any model.** A rung is a fact in the log that a script reads:
 - `metronome.py` reads which rungs each daemon holds, as it reads Settings.
@@ -275,9 +278,11 @@ ladder above replaces the fixed modes.*
   asked of an off-shift lane wait too.
 - **The rest of the company keeps moving.** Woken lanes still work round the clock; only who works when changes. The
   day cap still holds.
-- **Overtime.** For a ticket of Urgent or Immediate priority, the Cadence Conductor may call an off-shift daemon in.
+- **Overtime.** For a ticket of Urgent or Immediate priority, the Cadence Conductor (schedule lead) may call an off-shift daemon in.
   Without its rung, it asks the user by standing notice. It is paid as overtime.
 - **Leads' shifts.** The Conductors keep shifts too (and a daemon Navigator, when there is one). Their once-a-cycle sessions fall in them.
+- **Set on THE COMPANY page** (E-60; the user): working hours; overtime, offered or asked for, and recorded; sick days; time
+  off. A daemon away is not woken, and its tickets wait or move. `SHIFT` holds each absence. *Open*: who approves time off, what makes a daemon sick.
 - **The world.** Off-shift time is what the world will fill (section 9).
 
 ## 7. Pay, reviews and promotions
@@ -291,13 +296,16 @@ ARETE, and no real money.
 - plus any bonus the user confirmed for a `FEAT`.
 - A fading notice says it was paid, and the feed shows nothing private.
 
+**A LATENT cycle is paid like any other**, by its weeks, and is no part of a Revolution (half a quarter), so it adds nothing to a daemon's
+year. An approved OFFERING, once built, can be a `FEAT`.
+
 **Salaries** *(DRAFT numbers, staters per week, the user's to change in the HR app)*:
 
 | Role | Salary per week |
 |---|---|
 | Engineer | 50 |
-| Resolution Conductor | 65 |
-| Cadence Conductor | 65 |
+| Resolution Conductor (technical lead) | 65 |
+| Cadence Conductor (schedule lead) | 65 |
 | Navigator (*when there is a daemon Navigator*; the user is not paid) | 80 |
 
 - **Overtime** is a flat fifth of a week's salary for each call-in (a woken session has no hours worth counting).
@@ -305,7 +313,7 @@ ARETE, and no real money.
 - **Until the world exists**, the money only accrues. Nothing spends it.
 
 **A daemon's year** is a setting in the HR app, four Revolutions by default: 24 weeks, a Revolution always being six
-(R1's three the one exception). *Open*: the real year's spare weeks. At a daemon's year's end:
+(R1's three the one exception). At a daemon's year's end:
 1. **The self-review**: a survey sent to the daemon, answered in a woken session. It asks what it did; what went well;
    a deceptive cadence it owns, if any; what it wants next (a rung, a role, another lane); and what it would change about
    the company.
@@ -317,14 +325,14 @@ ARETE, and no real money.
 3. **The user signs** each review (a standing notice), with one outcome of four: **a raise**, **a promotion** (a
    new role, from what the self-review asked and the review supports), **both**, or **neither**, with a word for the
    daemon.
-   - A promotion that opens a role (a Field's Resolution Conductor) replaces the one who held it, since a Field has one.
+   - A promotion that opens a role (a Field's Resolution Conductor) replaces the one who held it, since a Field (team) has one.
    - A demotion is possible, and only the user makes it.
 
 **1:1s** (decided frequencies):
 - **A Resolution Conductor with each engineer, every cycle.** Asynchronous, in text: the Conductor's session writes
   each engineer what it sees and asks, and the engineer answers in its next woken session. The pair's notes land as
   `ONEONE` items. Nothing new is woken for them.
-- **The user with each daemon, every Revolution.** In text first (THE SCORE), through Hermes or EUDAIMONIA, on the
+- **The user with each daemon, every Revolution** (a LATENT cycle between two belongs to neither). In text first (THE SCORE), through Hermes or EUDAIMONIA, on the
   one 1:1 engine. A fading notice says who is due; a standing one comes if a Revolution ends with one missed.
   It starts with one daemon (*open*: which). *When there is a daemon Navigator*, it is one of the daemons met.
 
@@ -350,10 +358,11 @@ ARETE, and no real money.
 
 - **PEOPLE**: a profile per daemon. Sprite, name, role and Field, tenure in daemon years, shift, rungs held, feats,
   past reviews and self-reviews, the 1:1s' summary, and its D-Mail with the user.
-- **FIELDS**: the org drawn: Bands, Fields and their lanes, Conductors, the Navigator (E-59 renames and describes the Fields).
+- **FIELDS**: the org drawn: Bands (departments), Fields (teams) and their lanes, Conductors, the Navigator (E-59 renames and describes the Fields).
 - **FEED**: the company's accomplishments and each daemon's, read from the log: releases, rungs earned, promotions,
   feats, compliments, anniversaries.
-- **SETTINGS** (admin): the year's length, who the Navigator is, the D-Mail cap, shifts, salaries, the raise step.
+- **SETTINGS** (admin): the year's length, the D-Mail cap, salaries, the raise step. Who the Navigator is, the Fields and
+  working hours are on THE COMPANY page (E-59, E-60), linked from here.
 
 **Who sees what** *(proposal)*. Profiles, the org and the feed are public (the site's own rule for what a
 signed-out visitor sees). Salaries, reviews, 1:1s, D-Mail and rungs' rulings need a sign-in. **Nothing personal of
@@ -387,39 +396,36 @@ world's design).
 
 ## 10. Later (context only)
 
-- A **Product Band** that designs tickets and runs the backlog.
+- A **Product Band** (department) that designs tickets and runs the backlog.
 - **Operations**.
-- **Parallax meetings** between two Fields or between two Bands.
+- **Parallax meetings** between two Fields (teams) or between two Bands.
 - **A daemon Navigator**, by the setting.
 - RoverNet's coin behind the currency.
 
 None changes what is built here: a Band is a level in `ROLE`, and the chain grows a step only with a
 daemon Navigator.
 
-## 11. Build, in order (tickets opened once this design is approved)
+## 11. Build, in order (tickets opened 2026-12-06, all in Backlog)
 
-1. **The company log**: THE COMPANY's space and form, the `/api/company` endpoints with key checks, and their tests
-   (playground lane, E-). Steps 1 to 5 work with sessions started by hand.
-2. **`tickets.py`'s verbs** (`dmail`, `offer`, `selfreview`, `oneone`, `feat`) (ops lane, T-).
-3. **The org**: the three Fields and their Conductors, the Cadence Conductor's Redmine account, persona and voice;
-   `ROLE` and `SHIFT` set by the user (ops and playground).
-4. **D-MAIL**: the letters' store in the Fields repo (with the comms lane); on EUDAIMONIA the inbox, IN THE COMPANY, the chain, the cap; the Conductors'
-   once-a-cycle sessions in THE METRONOME (playground, ops).
-5. **NOTICES**: toasts, the list, fading and standing; standing notices in WAITING ON YOU (playground).
-6. **The background answerer** on the local model (hub or ops).
-7. **Shifts** in THE METRONOME, with overtime (ops).
-8. **The locks** (the bot account, branch protection, the split credentials), then **ladders**: `RUNG`, offers, grants, first-use notices, guardrail suspensions; `metronome.py tidy`'s earned merge;
-   the release tools' refusal; *Earned responsibility* as THE METRONOME's fourth choice (ops, playground).
-9. **Pay**: the currency, `company.py payday`, salaries, feats and raises (ops, playground).
-10. **The HR app**: PEOPLE, FIELDS, FEED and SETTINGS (playground).
-11. **The year**: self-reviews, reviews, signing, promotions; 1:1s on the one engine with Hermes (ops, playground,
-    hub).
-12. **The companion's minimal D-Mail and NOTICES** (app).
-13. **The world's brainstorm** (a design ticket, not a build).
+| | What | Ticket |
+|---|---|---|
+| 1 | **The company log**, and `/api/company`. The steps before THE METRONOME runs work with sessions started by hand | E-61 |
+| 2 | **`tickets.py`'s verbs** (`dmail`, `rung`, `selfreview`, `oneone`, `feat`) | T-776 |
+| 3 | **The org**: the Conductors appointed, the Cadence Conductor made; its pages are E-59 and E-60 | T-777 |
+| 4 | **D-Mail**: the letters' store in the Fields repo, the D-MAIL page, the Conductors' sessions | T-778, E-62, T-779 |
+| 5 | **NOTICES** | E-63 |
+| 6 | **The background answerer** | C-763 |
+| 7 | **Shifts** in THE METRONOME | T-780 (the page: E-60) |
+| 8 | **The locks**, then **ladders** | T-781, then T-769 (scripts) and E-64 (the site) |
+| 9 | **Pay** | T-782 |
+| 10 | **The HR app** | E-65 |
+| 11 | **The year**, and the 1:1s on one engine with Hermes | T-783 (the engine: C-756) |
+| 12 | **The companion's** minimal D-Mail and NOTICES | C-764 |
+| 13 | **The world's** brainstorm | T-784 |
 
-## Calls made in this design, for the user to check
+## Calls made in this design (approved with it, 2026-12-06)
 
-- The user appoints the first Conductors; the Cadence Conductor has no lane and writes to the user directly.
+- The user appoints the first Conductors; the Cadence Conductor (schedule lead) has no lane and writes to the user directly.
 - Notices: what fades and what stands; standing ones also go in WAITING ON YOU.
 - The chain's two exceptions; the cap at five, counting only the inbox.
 - Every role's first rungs; the guardrails that suspend a rung; earned merges done by `metronome.py`, not a model.
@@ -430,9 +436,12 @@ daemon Navigator.
 - What the HR app shows publicly.
 - The background answerer never acts.
 - Three company sessions a cycle; an unreadable rung is not held.
+- A LATENT cycle is paid, and is not part of a daemon's year; asking for a rung is a *rung request*, never an offer.
 
 ## Open (the user's to decide)
 
-- Whether the three QA lanes go one to each Field.
+- Whether the three QA lanes go one to each Field (team).
 - The first daemon for a 1:1.
-- The year's spare weeks.
+- Who approves time off, and what makes a daemon sick (E-60).
+
+*The year's spare weeks are T-771's question, not this design's.*
