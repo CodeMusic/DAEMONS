@@ -83,3 +83,9 @@ A demo's Ask about this feature: BOOTROM answers in a bubble and speaks; the mod
 E-54: each repository's and suite's latest result.
 
 ![7Dec2026 - E54 - THE TESTS on the dashboard - 13](7Dec2026%20-%20E54%20-%20THE%20TESTS%20on%20the%20dashboard%20-%2013.png)
+
+### 7Dec2026 - T809 - the hall of fames paper, running - 12
+
+The HALL OF FAME, running: banded, punched ledger paper instead of vanilla's one striped tile
+
+![7Dec2026 - T809 - the hall of fames paper, running - 12](7Dec2026%20-%20T809%20-%20the%20hall%20of%20fames%20paper%2C%20running%20-%2012.png)
