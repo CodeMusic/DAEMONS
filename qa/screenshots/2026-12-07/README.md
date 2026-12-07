@@ -71,3 +71,9 @@ RETRO, DREAM and FAB MAIL: vanilla's above, ours below (DRAFT)
 The machine in the trade scene: vanilla's beside ours (DRAFT)
 
 ![7Dec2026 - T808 - the trade scene - 11](7Dec2026%20-%20T808%20-%20the%20trade%20scene%20-%2011.png)
+
+### 7Dec2026 - E28 - ask about this feature - 12
+
+A demo's Ask about this feature: BOOTROM answers in a bubble and speaks; the model here is a stand-in.
+
+![7Dec2026 - E28 - ask about this feature - 12](7Dec2026%20-%20E28%20-%20ask%20about%20this%20feature%20-%2012.jpg)
