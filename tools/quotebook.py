@@ -119,6 +119,7 @@ def book(only=None):
         by[t].sort(key=lambda k: (int(sp[paths[k][0]]["national"]), int(sp[k]["national"])))
     printed = {f for t in by for k in by[t] for f in paths[k]}
     lost = [sp[f]["name"] for f in sp if f not in printed]
+    lost += [sp[f]["name"] + "'s picture (is the engine built?)" for f in sorted(printed) if not score.sprite(f, sp)]
     absent = [t for t in hands_.TYPES if t not in sections]
     if lost or absent:
         raise SystemExit("quotebook: left out of the book: %s" % ", ".join(lost + absent))

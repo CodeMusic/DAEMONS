@@ -347,10 +347,16 @@ def sprite(k, sp):
     """The daemon as the build draws it, in its own colours, as a data URL; none before the engine is built."""
     import base64, io
     import manual
-    path = os.path.join(ROOT, "engineGba/graphics/pokemon", sp[k]["constant"].lower())
-    try:
-        im = manual.gba_picture(os.path.join(path, "front.4bpp"), manual.gba_pal(os.path.join(path, "normal.gbapal")))
-    except OSError:
+    base, name = os.path.join(ROOT, "engineGba/graphics/pokemon"), sp[k]["constant"].lower()
+    home = "nexus_" + sp[k]["name"].lower()                                  # a NEXUS resident's; UNOWN's is its A
+    for front, pal in ((name, name), (home, home), (name + "/a", name)):
+        try:
+            im = manual.gba_picture(os.path.join(base, front, "front.4bpp"),
+                                    manual.gba_pal(os.path.join(base, pal, "normal.gbapal")))
+            break
+        except OSError:
+            continue
+    else:
         return ""
     buf = io.BytesIO()
     im.save(buf, "PNG")
