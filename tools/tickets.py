@@ -607,6 +607,13 @@ def export(out, reuse=None):
             for a in x.get("attachments", []):
                 a.pop("content_url", None)
                 a.pop("thumbnail_url", None)
+            # T-739: an edit's long before and after are left out -- the field holds the words it has now, and words
+            # reworded out of a public ticket must not stay readable here as what they used to be
+            for j in x.get("journals", []):
+                for d in j.get("details", []):
+                    for k in ("old_value", "new_value"):
+                        if isinstance(d.get(k), str) and len(d[k]) > 120:
+                            d[k] = f"({len(d[k])} characters: in Redmine)"
             issues.append(x)
         issues.sort(key=lambda x: x["id"])
         versions = sorted(rm.call("GET", f"/projects/{project}/versions.json")["versions"], key=lambda v: v["id"])
