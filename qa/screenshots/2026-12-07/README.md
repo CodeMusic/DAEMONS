@@ -29,3 +29,21 @@ T-600 step 2, DRAFT: the eighteen keys, and ROVERCUB's line written as music in 
 THE SITE's book: where each lane's daemon is, the board's new columns, a lane's page, and AGENTS TALKING. On a test site.
 
 ![7Dec2026 - T729 - the site books new pictures - 4](7Dec2026%20-%20T729%20-%20the%20site%20books%20new%20pictures%20-%204.png)
+
+### 7Dec2026 - T449 - DOLDRUM CAVE three directions - 5
+
+DOLDRUM CAVE once it can be seen: today beside three drafts, not in the engine
+
+![7Dec2026 - T449 - DOLDRUM CAVE three directions - 5](7Dec2026%20-%20T449%20-%20DOLDRUM%20CAVE%20three%20directions%20-%205.png)
+
+### 7Dec2026 - T449 - DOLDRUM CAVE three directions - 6
+
+DOLDRUM CAVE once it can be seen: today beside three drafts, not in the engine
+
+![7Dec2026 - T449 - DOLDRUM CAVE three directions - 6](7Dec2026%20-%20T449%20-%20DOLDRUM%20CAVE%20three%20directions%20-%206.png)
+
+### 7Dec2026 - T449 - the link rooms - 7
+
+The colosseum, the record corner and the trade room: vanilla's beside ours (DRAFT)
+
+![7Dec2026 - T449 - the link rooms - 7](7Dec2026%20-%20T449%20-%20the%20link%20rooms%20-%207.png)
