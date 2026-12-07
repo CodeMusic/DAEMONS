@@ -378,7 +378,7 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
    own voice -- a new book gets one chosen with the user from samples, T-543 -- and, on a major or minor release only,
    a current recording, T-544), `check_secrets.py` (no tracked file states any of the four secrets; its patterns are
    in docs/private/, T-555) and `check_todo.py` (ticket ids unique, no gaps, reservations honoured, T-558) -- both added
-   by the user, 2026-11-14 -- then `check_generators.py` on a quiet tree (edit neither repo while it runs).
+   by the user, 2026-11-14 -- and `check_statuses.py` (Redmine's statuses are FRM/statuses.json's, T-757), then `check_generators.py` on a quiet tree (edit neither repo while it runs).
 3. **Commit per ticket** in both repos -- engine first -- and push; then **close the ticket in Redmine with those
    commits** (`tickets.py close T-n --lane L --commit engineGba@sha --commit DAEMONS@sha`) and commit the mirror
    (`tickets.py mirror --from-redmine --write`, then `git commit -- docs/TODO.md`).

@@ -74,9 +74,16 @@ STATUS = [("Ready", "Ready"), ("Blocked", "Blocked"), ("Wants a decision", "Need
 # T-650 (FRM/README.md, "A ticket's way"): Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development ->
 # In progress -> (Code Review) -> Closed, and Awaiting Feedback for a question. Ready and Needs decision are the old
 # names, used only where Redmine has not got the new ones yet.
-QUEUED = ("Ready for Development", "Cycle Backlog", "Ready", "Revolution Backlog", "Backlog")
-WORK_ORDER = ["In progress", "Code Review", "Ready for Development", "Cycle Backlog", "Awaiting Feedback", "Blocked",
-              "Ready", "Revolution Backlog", "Backlog", "Needs decision", "Deferred"]
+# The list itself is FRM/statuses.json (T-757), in the order a lane works them.
+STATUSES = json.loads((ROOT / "FRM" / "statuses.json").read_text(encoding="utf-8"))["statuses"]
+
+
+def grouped(*groups):
+    return tuple(s["name"] for s in STATUSES if s["group"] in groups)
+
+
+QUEUED, CLOSED, WAITING = grouped("queued"), grouped("closed"), grouped("waiting")
+WORK_ORDER = [s["name"] for s in STATUSES if s["group"] != "closed"]
 
 
 def status_of(statuses, new, old):
@@ -373,7 +380,7 @@ def redmine_payload(t, p, statuses, version_id=None):
     status (struck through when Closed), so a status change in Redmine moves the strike in the mirror."""
     f = t["fields"]
     key = f["Ticket"]
-    closed = t["status"] in ("Closed", "Superseded")
+    closed = t["status"] in CLOSED
     shown = f.get("Shown as") or canonical_id_cell(key, t["struck"])
     vals = {"Ticket": key, "Run": str(f["Run"]), "Order": str(f["Order"]),
             "Shown as": shown if shown != canonical_id_cell(key, closed) else "",
@@ -504,7 +511,7 @@ def from_redmine(rm, project, d, statuses_by_id):
         if not c.get("Ticket") or "-clash-" in c["Ticket"]:
             continue  # an id clash that `new` set aside is not a row
         run = int(c["Run"])
-        closed = statuses_by_id[i["status"]["id"]] in ("Closed", "Superseded")
+        closed = statuses_by_id[i["status"]["id"]] in CLOSED
         f = {"Ticket": c["Ticket"], "Run": run, "Order": int(c["Order"])}
         if c.get("Shown as"):
             f["Shown as"] = c["Shown as"]
@@ -755,7 +762,7 @@ def waiting_questions(rm, statuses=None):
     lanes = lane_ids(rm)
     by_user = {v: k for k, v in lanes.items()}
     out = []
-    for name in ("Awaiting Feedback", "Needs decision", "Code Review"):
+    for name in WAITING + ("Code Review",):
         if name not in statuses:
             continue
         offset = 0
@@ -1365,7 +1372,7 @@ def main():
             if review and choice == "Changes needed":
                 back, move = True, "back to In progress: changes needed"
             else:
-                back = not others and i["status"]["name"] in ("Awaiting Feedback", "Needs decision")
+                back = not others and i["status"]["name"] in WAITING
                 move = "back to In progress" if back else (f"still waits on {', '.join(others)}" if others
                                                            else f"stays {i['status']['name']}")
                 if review and not others:

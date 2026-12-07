@@ -41,7 +41,9 @@ import tickets as tk  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PACE_FROM = datetime.date(2026, 11, 18)   # the day after the cut-over's mass closes (T-581)
 CYCLE_MOST = 6
-OPEN_PLACES = ("Backlog", "Revolution Backlog", "Cycle Backlog")
+# FRM/statuses.json (T-757): the backlogs grooming sorts, and the statuses that carry over from the cycle before
+OPEN_PLACES = tuple(s["name"] for s in reversed(tk.STATUSES) if s.get("groom") == "place")
+CARRIED = tuple(s["name"] for s in tk.STATUSES if s.get("groom") == "carry")
 PRIORITY = {"Urgent": 0, "High": 1, "Normal": 2, "Low": 3}
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
 
@@ -158,7 +160,7 @@ def propose(cycle_name, out=None, today=None):
         if lane and i["status"]["name"] == "Closed":
             pace[lane] = pace.get(lane, 0) + 1
 
-    working = [i for name in ("In progress", "Ready for Development", "Code Review", "Awaiting Feedback")
+    working = [i for name in CARRIED
                if name in st for i in all_issues(rm, f"status_id={st[name]}")]
     carry = {}
     for i in working:
@@ -260,7 +262,7 @@ def apply(cycle_name, picks_path, write, early=False):
     picks = given.get("picks", {})
     rm = tk.Redmine("ops")
     st, lanes = rm.statuses(), tk.lane_ids(rm)
-    for want in ("Ready for Development", "Cycle Backlog", "Revolution Backlog", "Backlog"):
+    for want in ("Ready for Development",) + OPEN_PLACES:
         if want not in st:
             raise SystemExit(f"Redmine has no status {want!r}: T-650's statuses first (tools/redmine_setup_tickets.rb)")
     versions = {p: rm.versions(p) for p in tk.PROJECT_OF.values()}

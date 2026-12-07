@@ -348,7 +348,7 @@ def tidy(args):
         _, issue = tk.find(rm, key)
         rejected = [p for p in new if p["state"] == "CLOSED"]
         ok = True
-        if issue["status"].get("is_closed") or issue["status"]["name"] in ("Closed", "Superseded"):
+        if issue["status"].get("is_closed") or issue["status"]["name"] in tk.CLOSED:
             pass
         elif rejected:
             print(f"{key}: {rejected[0]['url']} was closed without merging: the user is asked what should change")
