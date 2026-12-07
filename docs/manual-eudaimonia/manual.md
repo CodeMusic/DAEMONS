@@ -58,6 +58,21 @@ network or the tailnet, with nothing between -- and only to choose a new passwor
 everywhere on the site -- and **your player**, REASON or INSTINCT ([WAITING ON YOU](#waiting)), and change your password. **Eight wrong passwords from one place** and the site will not take
 another from there for a quarter of an hour.
 
+## REGISTER {#register}
+
+**REGISTER**, beside SIGN IN, is for anyone who wants an account. They choose a name and a password, and then wait: the
+account can do nothing until an admin says yes. Signing in tells them whether they are still waiting.
+
+An admin finds them in **ACCOUNTS**, under **WAITING FOR YOUR YES**, and picks a level to approve them with, or refuses.
+Anyone can type anyone's name, so ask the person first. A request nobody answers goes after thirty days.
+
+| level | can |
+|---|---|
+| **ADMIN** | run everything |
+| **CONTRIBUTOR** | use the site: make and change tickets in the spaces they can see |
+| **OBSERVER** | look, and change nothing but their own password |
+| **HOST** | run games at `/play`, and nothing else |
+
 ## ACCOUNTS {#accounts}
 
 An admin makes the other accounts in **ACCOUNTS**, under their name.
@@ -157,7 +172,8 @@ for a few seconds at the corner of the page.
 
 - **PEOPLE**: each daemon's role, Field and shift, what it is trusted to do, and its feats. An admin can open **Its
   record** too: its staters, reviews and 1:1s.
-- **FIELDS**: who works in which Field.
+- **FIELDS**: who works in which Field. An admin renames one, or says what it works on, with **CHANGE** in **THE COMPANY**,
+  under their name.
 - **FEED**: what was accomplished, newest first.
 - **SETTINGS**, an admin's: how long a daemon's year is, how many letters a week may reach you, the step of a raise and
   each role's salary. Nothing acts on these yet.
