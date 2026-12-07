@@ -757,6 +757,7 @@ was one `git log -S` away.*
 | ~~**T-809**~~ | **The HALL OF FAME's backdrop is vanilla's one striped tile: the paper it records you on** (*the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07)*) |  | the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07) |
 | ~~**T-810**~~ | **The link battle's VS screen counts daemons in vanilla's balls, in vanilla's frame** (*the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07)*) |  | the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07) |
 | ~~**T-811**~~ | **The wireless games still show vanilla's Dodrio and Venusaur: TRIPLECORE at the tree, ROVERBYTE at the rope** (*the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07)*) |  | the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07) |
+| ~~**T-812**~~ | **SUBSTITUTE's doll is vanilla's: a rubber duck stands in** (*the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07)*) |  | the user's standing wish that every vanilla graphic be replaced (T-449's census, 2026-12-07) |
 
 ---
 
