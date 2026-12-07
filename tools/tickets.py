@@ -1031,7 +1031,7 @@ def mind(rm, hold=None, about=None, source=None, let_go=None):
 
 
 # ---- T-776: the company's verbs (FRM/COMPANY.md). Each writes as its lane, whose key says which it is. ----
-FIELDS = os.environ.get("FIELDS_URL", "http://127.0.0.1:4743")   # D-Mail's letters (T-778)
+FIELDS = os.environ.get("FIELDS_URL", "http://roverbyteseer:4743")   # D-Mail's letters (T-778)
 LETTERS = ("request", "feedback", "complaint", "compliment", "rung-request")
 
 
