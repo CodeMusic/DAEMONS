@@ -32,6 +32,11 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py cycle                          # FRM (T-647): this week's cycle, its dates and tickets
     python3 tools/tickets.py cycle --lane ops --make        # this Revolution's cycles as versions, in every project
     python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this cycle (--name R1C2F for another)
+    python3 tools/tickets.py dmail --lane game              # T-776: the letters waiting on a lane, and those it wrote
+    python3 tools/tickets.py dmail --lane game --kind request --subject "..." --body "..."   # up the chain (--to LANE)
+    python3 tools/tickets.py dmail --lane game --reply 4 --body "..."   # (or --forward 4, or --fold 4 5); --body - is stdin
+    python3 tools/tickets.py rung --lane game               # what it may do; rung open-tickets --why "..." asks for one
+    python3 tools/tickets.py selfreview | oneone --with LANE | feat --title "..."   # each --lane L --words "..."
 
 Redmine's address and key come from ~/.redmine.env (0600, outside every repo); the key is never printed. The Redmine
 side is set up by tools/redmine_setup_tickets.rb (statuses, trackers, priorities, fields, projects, membership).
@@ -279,6 +284,7 @@ def round_trip(data):
 # error message has it removed before it is shown.
 import time
 import http.client
+import socket
 import urllib.request
 import urllib.error
 
@@ -848,6 +854,12 @@ def mine(rm, project=None):
         for i in issues:
             cycle = f", {i['fixed_version']['name']}" if i.get("fixed_version") else ""
             print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']})")
+    try:   # T-776: and its letters, if D-Mail answers; a lane's tickets never wait on it for long
+        n = len(site(rm, FIELDS, "/api/dmail", timeout=5)["waiting"])
+    except (SystemExit, KeyError):
+        return
+    if n:
+        print(f"{n} letter(s) wait on lane {rm.lane}: python3 tools/tickets.py dmail --lane {rm.lane}")
 
 
 def needs_cutover(what):
@@ -1018,6 +1030,112 @@ def mind(rm, hold=None, about=None, source=None, let_go=None):
         print(f"  [{h['about'][:24]}] {h['words']}")
 
 
+# ---- T-776: the company's verbs (FRM/COMPANY.md). Each writes as its lane, whose key says which it is. ----
+FIELDS = os.environ.get("FIELDS_URL", "http://127.0.0.1:4743")   # D-Mail's letters (T-778)
+LETTERS = ("request", "feedback", "complaint", "compliment", "rung-request")
+
+
+def site(rm, base, path, body=None, timeout=30):
+    """One request to a site of ours, as the lane. A refusal is said in the site's words; unreachable exits 3."""
+    req = urllib.request.Request(base.rstrip("/") + path, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"X-Redmine-Key": rm._key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            return json.loads(raw) if raw.strip() else {}
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace").replace(rm._key, "<key>")
+        try:
+            msg = json.loads(msg)["error"]
+        except (ValueError, KeyError, TypeError):
+            pass
+        raise SystemExit(f"{base}{path}: {e.code} {str(msg)[:300]}")
+    except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as e:
+        # refused or not found: it never arrived. Anything later (a timeout, a cut-off answer) may have
+        never = isinstance(getattr(e, "reason", None), (ConnectionRefusedError, socket.gaierror))
+        print(f"{base} unreachable ({getattr(e, 'reason', e)})."
+              + ("" if body is None else " Nothing was written." if never else " It may have been written: look before sending again."),
+              file=sys.stderr)
+        sys.exit(3)
+
+
+def said(words):
+    return sys.stdin.read() if words == "-" else words
+
+
+def dmail(rm, a):
+    acts = [n for n, v in (("--kind", a.kind), ("--reply", a.reply), ("--forward", a.forward), ("--fold", a.fold)) if v is not None]
+    takes = {"--kind": {"subject", "body", "to", "ticket", "past_conductor"}, "--reply": {"body"}, "--forward": {"note"},
+             "--fold": {"subject", "body"}}.get(acts[0], set()) if acts else set()
+    given = {n for n in ("subject", "body", "to", "ticket", "past_conductor", "note") if getattr(a, n)}
+    if len(acts) > 1:
+        raise SystemExit(f"dmail: one of {', '.join(acts)} at a time")
+    if given - takes:   # never read a mailbox when a letter was meant, nor drop words someone wrote
+        raise SystemExit(f"dmail {acts[0] if acts else ''}: does not take "
+                         f"{', '.join('--' + n.replace('_', '-') for n in sorted(given - takes))}"
+                         + ("" if acts else f" without --kind ({', '.join(LETTERS)}), --reply, --forward or --fold"))
+    missing = (takes & {"subject", "body"}) - given
+    if missing:
+        raise SystemExit(f"dmail {acts[0]}: needs {', '.join('--' + n for n in sorted(missing))}")
+    if a.past_conductor and (a.kind != "complaint" or a.to):
+        raise SystemExit("dmail --past-conductor: only a complaint about the chain, sent up, goes past the Conductor")
+    if not acts:
+        box = site(rm, FIELDS, "/api/dmail")
+        print(f"{len(box['waiting'])} letter(s) wait on lane {rm.lane}; {box['left']} more may reach the user this week")
+        for l in box["waiting"]:
+            print(f"\n  {l['id']}  {l['kind']} from {l['from'] or 'the user'}, {l['at'][:10]}: {l['subject']}"
+                  + (f"  ({', '.join(l['tickets'])})" if l["tickets"] else "")
+                  + ("  [sent up: --reply, --forward or --fold]" if l["up"] else ""))
+            print("\n".join("      " + x for x in l["body"].splitlines()))
+        if box["sent"]:
+            print("\nIt wrote:")
+        where = {"queued": "waiting for the week's cap", "inbox": "reached the user"}
+        for l in box["sent"]:
+            to = l["to"] or ("its Conductor" if l["up"] else "the user")
+            print(f"  {l['id']}  {l['at'][:10]} to {to}: {l['subject']}  ({where.get(l['status'], l['status'])})")
+        return
+    if a.kind:
+        body = {"do": "send", "kind": a.kind, "subject": a.subject, "body": said(a.body), "tickets": [norm_key(t) for t in a.ticket],
+                **({"to": a.to} if a.to else {}), **({"chain": True} if a.past_conductor else {})}
+    elif a.reply is not None:
+        body = {"do": "reply", "id": a.reply, "body": said(a.body)}
+    elif a.forward is not None:
+        body = {"do": "forward", "id": a.forward, "note": said(a.note)}
+    else:
+        body = {"do": "fold", "ids": a.fold, "subject": a.subject, "body": said(a.body)}
+    if a.dry_run:
+        print(f"would send as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        return
+    got = site(rm, FIELDS, "/api/dmail", body)
+    print(f"letter {got.get('id', a.forward)}: {'forwarded to the user' if a.forward is not None else 'sent'}, as lane {rm.lane}")
+
+
+def company(rm, a):
+    """rung, selfreview, oneone, feat: the company log (E-61). A lane only asks; the user rules, on EUDAIMONIA."""
+    if a.cmd == "rung":
+        if not a.rung:
+            if a.why or a.used:
+                raise SystemExit("rung: which one?")
+            log = site(rm, EUDAIMONIA, "/api/company/log")
+            me = next(d for d in log["daemons"] if d["lane"] == log["you"])
+            print(f"lane {me['lane']}, {me['role']}:")
+            for r in me["rungs"]:
+                print(f"  {'+' if r['held'] else '·'} {r['rung']}  ({'not asked for' if r['state'] == 'none' else r['state']}"
+                      + (", not granted until the locks are in: T-781" if r["acting"] else "") + ")")
+            return
+        if bool(a.why) == bool(a.used):
+            raise SystemExit("rung: --why to ask for it, or --used to say what was first done with it")
+        body = {"do": "request-rung", "rung": a.rung, "why": said(a.why)} if a.why else {"do": "used-rung", "rung": a.rung, "what": said(a.used)}
+    else:
+        body = {"do": a.cmd, "words": said(a.words), **({"with": getattr(a, "with_")} if a.cmd == "oneone" else {}),
+                **({"title": a.title} if a.cmd == "feat" else {})}
+    if a.dry_run:
+        print(f"would write as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        return
+    site(rm, EUDAIMONIA, "/api/company/log", body)
+    print(f"{a.cmd}: in the company log, as lane {rm.lane}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
@@ -1056,6 +1174,31 @@ def main():
     cy.add_argument("--name", help="another cycle than this week's: R1C2F, R1C3H, R2C1F ...")
     cy.add_argument("--make", action="store_true", help="make this Revolution's three cycles as versions in every project")
     cy.add_argument("--add", nargs="+", default=[], metavar="TICKET", help="put these tickets into the cycle")
+    dm = sub.add_parser("dmail", help="T-776: D-Mail -- a lane's letters; with --kind, --reply, --forward or --fold, write one")
+    dm.add_argument("--kind", choices=LETTERS, help="write a letter of this kind")
+    dm.add_argument("--to", help="the lane it is to (default: up the chain, to its Conductor or the user)")
+    dm.add_argument("--subject")
+    dm.add_argument("--body", help="its words; - reads them from stdin")
+    dm.add_argument("--ticket", action="append", default=[], help="a ticket it is about; again for each")
+    dm.add_argument("--past-conductor", action="store_true", help="a complaint about its own chain: straight to the user")
+    dm.add_argument("--reply", type=int, metavar="ID", help="answer a letter waiting on the lane (--body)")
+    dm.add_argument("--forward", type=int, metavar="ID", help="a Conductor: send an engineer's letter on to the user")
+    dm.add_argument("--note", default="", help="a word of its own, with --forward")
+    dm.add_argument("--fold", type=int, nargs="+", metavar="ID", help="a Conductor: several letters up as one (--subject, --body)")
+    ru = sub.add_parser("rung", help="T-776: the lane's rungs; with one and --why, ask the user for it")
+    ru.add_argument("rung", nargs="?")
+    ru.add_argument("--why", help="ask for it, and why")
+    ru.add_argument("--used", help="say what was first done with it")
+    sr = sub.add_parser("selfreview", help="T-776: the lane's own review of itself")
+    oo = sub.add_parser("oneone", help="T-776: what was said in a 1:1")
+    oo.add_argument("--with", dest="with_", required=True, help="a lane, or user")
+    ft = sub.add_parser("feat", help="T-776: put a feat to the user to confirm")
+    ft.add_argument("--title", required=True)
+    for x in (dm, ru, sr, oo, ft):
+        x.add_argument("--lane", required=True)
+        x.add_argument("--dry-run", action="store_true", help="print what would be written; write nothing")
+    for x in (sr, oo, ft):
+        x.add_argument("--words", required=True, help="- reads them from stdin")
     ex = sub.add_parser("export", help="Redmine -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
     ex.add_argument("--reuse", help="an earlier export: a ticket unchanged since it is copied, not asked for again"
@@ -1122,6 +1265,12 @@ def main():
 
     if a.cmd == "mind":
         return mind(Redmine(a.lane), a.hold, a.about, a.source, a.let_go)
+
+    if a.cmd == "dmail":
+        return dmail(Redmine(a.lane), a)
+
+    if a.cmd in ("rung", "selfreview", "oneone", "feat"):
+        return company(Redmine(a.lane), a)
 
     if a.cmd in ("show", "mine", "assign", "claim", "close", "ask", "asked", "answer", "review"):
         if a.cmd in ("mine", "claim", "close", "ask", "asked", "answer", "review") and not a.lane:
