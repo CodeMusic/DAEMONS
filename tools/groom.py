@@ -120,6 +120,8 @@ def marks(issue):
         found.add("bug")
     if re.search(r"the user's call|waits? on the user|waiting on the user|for the user to |asks? the user", text, re.I):
         found.add("user")
+    if tk.held_for_grooming(issue):
+        found.add("hermes")
     if ":" not in title and len(title.split()) <= 5:
         found.add("broad")
     return sorted(found)
@@ -181,7 +183,7 @@ def propose(cycle_name, out=None, today=None):
         ticket_list.append({
             "id": key, "issue": i["id"], "project": project, "title": strip_id(i["subject"]),
             "lane": lane or suggest(i, project), "suggested": lane is None, "from": age(i),
-            "status": i["status"]["name"], "priority": i["priority"]["name"], "blocked": blocked,
+            "status": i["status"]["name"], "priority": i["priority"]["name"], "blocked": blocked or tk.held_for_grooming(i),   # T-719: never in by default, only by the user's pick
             "version": (i.get("fixed_version") or {}).get("name"), "marks": marks(i),
         })
     number = lambda t: int(re.sub(r"\D", "", t["id"]) or 0)

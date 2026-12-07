@@ -858,6 +858,12 @@ def asked_of(rm, lane):
                   f"{q['words'][:150]}")
 
 
+def held_for_grooming(issue):
+    """T-719: Hermes opens tickets from texts and transcripts, words nobody here wrote, so one is not decided work until
+    the user or grooming moves it out of Backlog."""
+    return issue["status"]["name"] == "Backlog" and issue["author"]["name"] == "Lane hermes"
+
+
 def mine(rm, project=None):
     me = rm.call("GET", "/users/current.json")["user"]
     waiting = [w for w in waiting_questions(rm) if w[2]["to"] == rm.lane]
@@ -870,7 +876,10 @@ def mine(rm, project=None):
         # T-651: a lane's cycle first -- what it is doing, then what is ready for it, then the backlogs
         issues.sort(key=lambda i: WORK_ORDER.index(i["status"]["name"]) if i["status"]["name"] in WORK_ORDER
                     else len(WORK_ORDER))
-        print(f"{proj}: {len(issues)} open for {me['login']}")
+        held = [i for i in issues if held_for_grooming(i)]
+        issues = [i for i in issues if i not in held]
+        print(f"{proj}: {len(issues)} open for {me['login']}"
+              + (f" ({len(held)} more that Hermes opened, held until the user or grooming moves them)" if held else ""))
         for i in issues:
             cycle = f", {i['fixed_version']['name']}" if i.get("fixed_version") else ""
             print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']})")
@@ -1108,6 +1117,22 @@ def said(words):
     return sys.stdin.read() if words == "-" else words
 
 
+def unattended(lane):
+    """Does THE METRONOME hold this lane's lock (tools/metronome.py), an hour from its last beat? Then nobody is watching."""
+    lock = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons") / "metronome" / f"{lane}.json"
+    try:
+        return time.time() - json.loads(lock.read_text())["at"] < 3600
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError, TypeError, KeyError):
+        return True   # a lock that cannot be read is a lock
+
+
+def outside(letter):
+    """From a person outside, at their own address (T-793)."""
+    return "@" in (letter["from"] or "")
+
+
 def dmail(rm, a):
     acts = [n for n, v in (("--kind", a.kind), ("--reply", a.reply), ("--forward", a.forward), ("--fold", a.fold)) if v is not None]
     takes = {"--kind": {"subject", "body", "to", "ticket", "past_conductor"}, "--reply": {"body", "all"}, "--forward": {"note"},
@@ -1124,8 +1149,21 @@ def dmail(rm, a):
         raise SystemExit(f"dmail {acts[0]}: needs {', '.join('--' + n for n in sorted(missing))}")
     if a.past_conductor and (a.kind != "complaint" or a.to):
         raise SystemExit("dmail --past-conductor: only a complaint about the chain, sent up, goes past the Conductor")
+    woken = unattended(rm.lane)
+    if woken and acts:   # T-797: nothing a woken lane writes may reach a person's address
+        if a.all or "@" in (a.to or ""):
+            raise SystemExit(f"dmail: THE METRONOME woke lane {rm.lane}, and nobody is watching: no --all, nor a letter to an address")
+        if a.reply is not None:
+            it = next((l for l in site(rm, FIELDS, "/api/dmail")["waiting"] if l["id"] == a.reply), None)
+            if not it or outside(it):
+                raise SystemExit(f"dmail --reply {a.reply}: not a letter from a lane that waits on lane {rm.lane}, and nobody is watching")
     if not acts:
         box = site(rm, FIELDS, "/api/dmail")
+        if woken:
+            kept = [l for l in box["waiting"] if outside(l)]
+            box["waiting"] = [l for l in box["waiting"] if l not in kept]
+            if kept:
+                print(f"{len(kept)} letter(s) from people outside are not shown to a woken lane (T-797): the user reads them")
         print(f"{len(box['waiting'])} letter(s) wait on lane {rm.lane}; {box['left']} more may reach the user this week")
         for l in box["waiting"]:
             print(f"\n  {l['id']}  {l['kind']} from {l['from'] or 'the user'}, {l['at'][:10]}: {l['subject']}"
