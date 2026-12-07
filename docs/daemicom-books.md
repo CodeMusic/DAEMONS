@@ -3,7 +3,8 @@
 *The user's own prompts, 2026-11-24, as their ADDENDUM left them, with the four open points answered by multiple
 choice the same day (every recommendation): **SHEWSTONE**, not PORTAL; a linked handheld acts as a SANCTUM's **WAND
 and QUILL**; a QUILL and a WAND give **a full computer on the SHEWSTONE: the SANCTUM**; and the INVOCATION line as
-written. The words are bible 9.39. Every word is DRAFT. The texts so far: `docs/lore-of-the-daemicom.md`, `docs/book-of-familiars.md`, `docs/book-of-talismans.md`.*
+written. The words are bible 9.39. Every word is DRAFT. The texts so far: `docs/lore-of-the-daemicom.md`, `docs/daemicom-user-manual.md`,
+`docs/book-of-familiars.md`, `docs/book-of-talismans.md`.*
 
 **Shared by all four**: DAEMONS is said DAY-mons and the frightening word is never written; every character is an
 animal; never SPELL or SPELLCRAFT (the third book's, named in public only as rumour); CIRCLE and BINDING are kept apart
