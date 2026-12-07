@@ -17,7 +17,11 @@ Every book tools/manual.py prints and every book file the companion holds is fou
 with no voice (T-543, the user 2026-11-10: "if we have new books we should follow suit so they also have a voice").
 """
 import ast, glob, hashlib, json, os, re, subprocess, sys, tempfile, zipfile
-import numpy as np, soundfile as sf
+try:
+    import numpy as np, soundfile as sf
+except ModuleNotFoundError:          # a machine that does not record: --check needs neither
+    if sys.argv[1:2] != ["--check"]:
+        raise
 
 DATA = os.environ.get("BOOK_DATA", "../daemons-companion/server/data")
 KOKORO = os.environ.get("KOKORO_DIR", os.path.expanduser("~/.cache/daemons/kokoro"))
