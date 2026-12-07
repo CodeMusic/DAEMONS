@@ -5,6 +5,11 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.424 — 2026-12-06
+
+- **THE COMPANY** (the user, 6 December, by multiple choice; the design approved): D-Mail, notices, earned responsibility as every daemon's own ladder, shifts, pay in staters, yearly reviews and HR, over the FRM's Fields, Conductors and Navigator. Design in `FRM/COMPANY.md`; T-776 to T-784, E-61 to E-65, C-763 and C-764 build it. Nothing built; every word DRAFT.
+- Section 10: one Settled entry, two Open (the daemons' world; what the design leaves open).
+
 ## v11.423 — 2026-12-06
 
 - **THE METRONOME** (T-758; the user, 4-6 December, by multiple choice, the design approved as it stands): a scheduled task wakes lanes, lanes open PRs, the user merges; `tools/metronome.py` decides with no model; two dashboard settings (lanes woken unattended; after a merge, with Earned responsibility as the experimental choice). Designed as THE CONDUCTOR and renamed when Conductor became a daemon role. Design in `FRM/README.md`; T-764 to T-769, E-57 and E-58 build it.

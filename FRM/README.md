@@ -339,6 +339,9 @@ responsibility last, after D-Mail and notifications. Their tickets are opened on
 - **Stakeholders**: the layer above Navigators. In DAEMONS that is the user too.
 - **Parallax** (a meeting across teams): two Fields, or two Bands, each seeing the work through the other's eyes.
 
+**How the company works** -- D-Mail, notices, earned responsibility, shifts, pay, reviews and HR -- is designed in
+[`COMPANY.md`](COMPANY.md) (approved by the user, 2026-12-06; nothing built).
+
 **The three Fields** are named for what they are about, not for a repo, so a new repo joins whichever it suits. E-59 is the
 page for renaming and describing them; a read-only first look is on EUDAIMONIA as THE COMPANY.
 
