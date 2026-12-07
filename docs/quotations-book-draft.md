@@ -220,5 +220,6 @@ and only a thing that never changes can stop it.
    before promising anything there.
 2. The staff on each daemon's page and each section's opener: clef, key signature and notes, in their colours. The
    LINE layout (T-613): the forms side by side, each verse's music and quote, then the whole song with the chorus.
+   *Drafted 2026-12-07: `tools/genscore.py`, its sheet `docs/drafts/t600/staff/staff.html`.*
 3. `tools/manual.py --book quotations`, then the companion's LIBRARY, then the game, with the size measured first.
 4. A voice for the recording, chosen with the user from samples (T-543).
