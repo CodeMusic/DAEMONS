@@ -100,13 +100,13 @@ class Board:
     def __init__(self):
         self.entries = [{"id": "a", "by": "game", "column": "start", "text": "Test first every time"}, {"id": "b", "by": "art", "column": "keep", "text": "The picture sheets"},
                         {"id": "u", "by": "user", "column": "stop", "text": "my private thing"}]
-        self.loves, self.actions, self.ended, self.phase, self.runner = {}, [], None, "write", None
+        self.loves, self.actions, self.ended, self.phase, self.runner, self.signed = {}, [], None, "write", None, True
 
     def call(self, lane, path, body=None, cookie=""):
         if path.endswith("/view"):
             es = [{**e, "mine": cookie == e["by"], "under": None, "loved": e["id"] in self.loves.get(cookie, []),
                    "hearts": sum(e["id"] in v for v in self.loves.values()) if self.phase == "talk" else None} for e in self.entries]
-            people = [{"id": n, "name": n, "host": n == "ops", "runner": n == self.runner} for n in ("ops", "GAME", "ART", "user")]
+            people = [{"id": n, "name": n, "host": n == "ops", "runner": n == self.runner, "signed": n == "user" and self.signed} for n in ("ops", "GAME", "ART", "user")]
             return {"ended": self.ended, "people": people, "file": "all of it", "retro": {"entries": es, "left": 3 - len(self.loves.get(cookie, [])), "actions": self.actions}}, ""
         do = body["do"]
         if do == "phase":
@@ -147,10 +147,31 @@ class Finish(unittest.TestCase):
         finally:
             r.say = was
 
-    def test_the_first_person_may_run_it(self):
+    def test_the_first_person_signed_in_may_run_it(self):
         site = Board()
         r.welcome({"rooms": {"Worlds": self.room}}, site)
         self.assertEqual(site.runner, "user")
+
+    def test_a_stranger_with_the_link_may_not(self):
+        site = Board()
+        site.signed = False
+        r.welcome({"rooms": {"Worlds": self.room}}, site)
+        self.assertIsNone(site.runner)
+
+
+class Stop(unittest.TestCase):
+    def test_stop_stops_every_post(self):
+        for f in ("STOP", "STOP-ops"):
+            at_ = r.KEPT.parent / f
+            at_.touch()
+            try:
+                with self.assertRaises(r.Trouble):
+                    r.Site().call("ops", "/api/play", {"kind": "levelup"})
+                with self.assertRaises(r.Trouble):
+                    r.tickets_py("ask", "T-1")
+            finally:
+                at_.unlink()
+        r.go_on()
 
 
 if __name__ == "__main__":

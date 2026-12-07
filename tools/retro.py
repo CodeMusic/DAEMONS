@@ -7,7 +7,7 @@ after a Horizon, in EUDAIMONIA's /play.
 
 Once a cycle ends it opens a room for each Field, which the lanes that had tickets in the cycle join as their daemons. Each
 writes what the hub's persona says of its own tickets, and nothing where the hub says nothing. The user is told in
-WAITING ON YOU, and the first person to come in may run the room. KEEP_OPEN later it finishes: the daemons give their
+WAITING ON YOU, and the first person to come in signed in, who may start a session there, may run the room (T-801). KEEP_OPEN later it finishes: the daemons give their
 hearts, the most loved become action items, and the board becomes FRM/<cycle>/retro.html in a pull request. The user is
 then asked which action items to take up. Nothing is changed by a daemon.
 
@@ -48,6 +48,12 @@ PLAIN = {"start": "Start doing", "keep": "Keep doing", "stop": "Stop doing", "di
 
 class Trouble(Exception):
     """Said, and tried again at the next run."""
+
+
+def go_on():
+    """STOP is the user's, and lane ops's own (THE METRONOME's files): nothing is posted or pushed while it is on (T-801)."""
+    if any((KEPT.parent / f).exists() for f in ("STOP", "STOP-ops")):
+        raise Trouble("STOP is on")
 
 
 # ---- what it keeps -------------------------------------------------------------------------------------------------
@@ -91,6 +97,8 @@ class Site:
     """EUDAIMONIA's /play, as a lane."""
 
     def call(self, lane, path, body=None, cookie=""):
+        if body is not None:
+            go_on()
         key = tk.Redmine(lane)._key
         try:
             return fetch(tk.EUDAIMONIA.rstrip("/") + path, body, {"X-Redmine-Key": key, **({"Cookie": cookie} if cookie else {})})
@@ -121,6 +129,7 @@ def say(daemon, how, about, tokens=250):
 
 
 def tickets_py(*args):
+    go_on()
     r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "tickets.py"), *args], capture_output=True, text=True)
     if r.returncode:
         raise Trouble(f"tickets.py {args[0]}: {(r.stderr or r.stdout).strip()[-200:]}")
@@ -254,14 +263,15 @@ def open_retro(cy, st, site, now):
 
 
 def welcome(st, site):
-    """The first person in, not a daemon, may run the room."""
+    """The first person in who is signed in and may start a session there may run the room (T-801): anyone with the link
+    may come in, and whoever runs it can take back a daemon's entry."""
     for room in st["rooms"].values():
         at = f"/api/play/{room['code']}"
         v = site.call("ops", at + "/view", None, room["cookie"])[0]
         if not v or v["ended"] or any(p["runner"] for p in v["people"]):
             continue
         names = {d["name"] for d in room["lanes"].values()}
-        person = next((p for p in v["people"] if not p["host"] and p["name"] not in names), None)
+        person = next((p for p in v["people"] if p.get("signed") and not p["host"] and p["name"] not in names), None)
         if person:
             site.call("ops", at + "/do", {"do": "run", "id": person["id"]}, room["cookie"])
 
@@ -362,6 +372,7 @@ def pull_request(cy, st, secret):
         (at / "retro.html").write_text(words, encoding="utf-8")
         run("git", "add", "--", str(at / "retro.html"), cwd=tree)
         run("git", "commit", "-qm", f"{st['ticket']}: {name_of(st)} for {cy['name']}, the daemons' retro", cwd=tree)
+        go_on()
         run("git", "push", "-q", "--force-with-lease", "-u", "origin", branch, cwd=tree)
         old = json.loads(run("gh", "pr", "list", "--head", branch, "--state", "all", "--json", "url", cwd=tree) or "[]")
         return old[0]["url"] if old else run("gh", "pr", "create", "--head", branch, "--title", f"{st['ticket']}: {name_of(st)} for {cy['name']}",
@@ -424,6 +435,12 @@ def main():
     ap.add_argument("--act", action="store_true", help="do what is due")
     a = ap.parse_args()
     what, cy, st = due(time.time())
+    if a.act:
+        try:
+            go_on()
+        except Trouble as e:
+            print(f"{e}: nothing done")
+            return
     if not a.act or what == "nothing":
         print(f"{what}{': ' + cy['name'] if cy and what != 'nothing' else ''}")
         return
