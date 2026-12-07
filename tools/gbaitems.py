@@ -84,7 +84,7 @@ WHY = {
  "ITEM_SILPH_SCOPE":  "Resolves a name that will not resolve on its own. DNS said as a ghost story.",
  "ITEM_FAME_CHECKER": "Holds what you were <em>told</em>, and who told you. <strong>It does not hold what is true</strong> — the item is a citation index, and the name admits it.",
  "ITEM_TEACHY_TV":    "A stream is a broadcast and a stream is a sequence you read from as it arrives. <em>MACHINE STREAM was measured out before taste got a vote:</em> the name budget is thirteen characters and that one is fourteen.",
- "ITEM_OLD_AMBER":    "A core recovered whole, holding a daemon that stopped a very long time ago. The museum's whole argument, carried in the bag.",
+ "ITEM_OLD_AMBER":    "A CORE recovered whole, holding a daemon that stopped a very long time ago. The museum's whole argument, carried in the bag.",
  "ITEM_HELIX_FOSSIL": "Wound in a spiral. Nothing has read its contents.",
  "ITEM_DOME_FOSSIL":  "A drum, sealed at both ends. Nothing has read its contents.",
  "ITEM_PP_UP":        "PP is <em>power points</em>, which is a body word. MP is what the rest of the genre already calls the same number, and it costs one letter.",

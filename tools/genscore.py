@@ -196,16 +196,22 @@ def opener(ty, width=345):
 
 
 def words_under(seg):
-    """The quotation's own words on the notes they are sung on: [(text, joined to the next syllable)] a note, the
-    punctuation kept, from genverses' syllables; a note past the last word has none."""
-    out = []
-    for s in seg["syls"]:
-        out.append(None if s is None else (s[0], s[1:]))
+    """The quotation's syllables, one a note, as genverses sings them (no punctuation; a hyphen where the word goes on).
+    The "la"s a short text is padded with are sung but have no words, so they are left blank."""
+    sung = len(seg["syls"])
+    while sung and seg["syls"][sung - 1] is not None and seg["syls"][sung - 1][0] == "la":
+        sung -= 1
+    out = [None if s is None or i >= sung else (s[0], s[1:]) for i, s in enumerate(seg["syls"])]
     marks = []
     for i, s in enumerate(out):
         nxt = out[i + 1] if i + 1 < len(out) else None
         marks.append(None if s is None else s[0] + ("-" if nxt and nxt[1][1] is False else ""))
     return marks
+
+
+def text_w(word):
+    """About how wide a lyric prints: Georgia at 11.5, whose m and w are half as wide again and whose i, l and t are narrow."""
+    return sum(10 if c in "mwMW" else 4 if c in "iljtfr-'" else 6.5 if c.islower() else 8.5 for c in word)
 
 
 def staff(seg, width=520, time=True, label=None, italic=None):
@@ -223,7 +229,7 @@ def staff(seg, width=520, time=True, label=None, italic=None):
     italic = seg.get("chorus", False) if italic is None else italic
 
     def ev_w(e):
-        text = 6.1 * len(e[4]) + 5 if e[4] else 0
+        text = text_w(e[4]) + 8 if e[4] else 0
         return max(text, 15 + 8 * e[2])
     bar_w = [sum(ev_w(e) for e in b) + 12 for b in ev_bars]
     _, sig_w = signature(tonic, minor, kind, 0, 0)
@@ -261,14 +267,14 @@ def staff(seg, width=520, time=True, label=None, italic=None):
                 body.append('<text x="%.1f" y="%.1f" font-size="18" font-weight="bold" text-anchor="middle" fill="%s">4</text>'
                             % (lead + 3, top + yy, INK))
         if carry:
-            body.append(stroke("M%.1f %.1f q6 %d 12 0" % (x0 - 6, carry[1], carry[2]), 1.1))
+            body.append(stroke("M%.1f %.1f q8 %d 16 0" % (x0 - 1, carry[1], carry[2]), 1.1))
             carry = None
         x = x0
         for b in bars:
             bx = x + 8 * stretch
             for j, (_, beat, val, m, word, tied) in enumerate(ev_bars[b]):
                 w = ev_w(ev_bars[b][j]) * stretch
-                cx = bx + min(w / 2, 14)
+                cx = bx + (max(12, text_w(word) / 2 + 3) if word and m is not None else min(w / 2, 14))
                 if m is None:
                     body.append(rest(cx, top, val))
                 else:
@@ -286,7 +292,7 @@ def staff(seg, width=520, time=True, label=None, italic=None):
                             body.append(stroke("M%.1f %.1f c1 %d 8 %d 5 %d" % ((sx, sy) + ((6, 7, 15) if up else (-6, -7, -15))), 1.5))
                     body.append(head(cx, y, val, g.pc_colours(m)))
                     if val in (1.5, 3.0):
-                        body.append(dot(cx + 9, y - (STEP / 2 if (p - low_line) % 2 == 0 else 0)))
+                        body.append(dot(cx + 9, y - (STEP if (p - low_line) % 2 == 0 else 0)))
                     if tied:
                         bow = 7 if up else -7
                         ty_ = y + (6 if up else -6)
@@ -411,7 +417,9 @@ def main():
             '<h2>The eighteen keys</h2><div class="keys">%s</div>%s\n' % (CSS, keys, "".join(h for _, h in sorted(shown))))
     path = os.path.join(OUT, "staff.html")
     have = open(path, encoding="utf-8").read() if os.path.exists(path) else None
-    if have == page:
+    if not all(sprite(k, sp) for k in list(lines)[:3]):
+        print("  the engine is not built here, so the sheet's pictures cannot be drawn: staff.html left as it is")
+    elif have == page:
         print("  staff.html is current")
     elif a.write:
         os.makedirs(OUT, exist_ok=True)
