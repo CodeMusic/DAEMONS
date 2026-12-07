@@ -2,14 +2,16 @@
 """metronome.py -- THE METRONOME's decisions, made by a script and no model (T-765, T-766; FRM/README.md).
 
     python3 tools/metronome.py due --usage-week 50            # who would be woken, who not, and why (changes nothing)
-    python3 tools/metronome.py due --usage-week 50 --take     # the same, and takes each lane's lock: start its session now
-    python3 tools/metronome.py tidy [--write]                 # merged PRs close their tickets; rejected ones ask the user
+    python3 tools/metronome.py due --usage-week 50 --take     # the same, and takes the first lane's lock: be its session now
+    python3 tools/metronome.py tidy [--act]                   # merged PRs close their tickets; rejected ones ask the user
     python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
-    python3 tools/metronome.py release LANE [--not-started]   # the session is done (or the app would not start it)
+    python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
+    python3 tools/metronome.py groomed R1C2F                  # grooming's apply has been run for this cycle
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a question or
 review another lane put to it, its own woken ticket left In progress (its session died), a ticket Ready for Development
-in this cycle. One ticket a wake. A wake is tried twice; after that the user is asked.
+in this cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
+lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
 
 Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (optional:
 {"lanes": "desk" | "every" | "manual", "tickets": ["T-1"]}, until E-57 serves it). STOP is ~/.daemons/STOP, or
@@ -17,6 +19,7 @@ Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.jso
 """
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import re
@@ -260,7 +263,17 @@ def ask_user(lane, key, question):
     return r.returncode == 0
 
 
+def to_groom(cycle, state):
+    """The cycle whose grooming waits to be applied, if any: it has begun, and it was proposed."""
+    if cycle and cycle not in state.get("groomed", ()) and (groom.cycle_folder(tk.frm_named(cycle)) / "grooming.json").exists():
+        return cycle
+
+
 def due(args):
+    if args.take:   # two runs at the same moment never take the same lane; let go when the process ends
+        (HOME / "metronome").mkdir(parents=True, exist_ok=True)
+        args.held = open(HOME / "metronome" / "taking", "w")
+        fcntl.flock(args.held, fcntl.LOCK_EX)
     now = time.time()
     state, beats = load_state(now), presence(now)
     locks = live_locks(now, beats)
@@ -283,6 +296,7 @@ def due(args):
         {l for l in lanes if stopped(l)}, read(kept("settings"), {}), prs, state,
         {"week": args.usage_week, "5h": args.usage_5h}, now)
     if args.take:
+        wake = wake[:1]
         for c in wake:
             write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}})
             state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
@@ -291,7 +305,7 @@ def due(args):
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
                       "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": brief(c)}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
@@ -305,8 +319,8 @@ def tidy(args):
     live = live_locks(now, beats)
     for f in (HOME / "metronome").glob("*.json"):
         if f.stem not in ("state", "settings") and f.stem not in live:
-            print(f"lane {f.stem}: its lock is stale" + (", cleared" if args.write else ""))
-            if args.write:
+            print(f"lane {f.stem}: its lock is stale" + (", cleared" if args.act else ""))
+            if args.act:
                 f.unlink()
     by_ticket = {}
     for p in lane_prs("all"):
@@ -325,7 +339,7 @@ def tidy(args):
             pass
         elif rejected:
             print(f"{key}: {rejected[0]['url']} was closed without merging: the user is asked what should change")
-            ok = args.write and ask_user(lane, key, f"You closed {rejected[0]['url']} without merging it. What should change?")
+            ok = args.act and ask_user(lane, key, f"You closed {rejected[0]['url']} without merging it. What should change?")
         else:
             lanes = tk.lane_ids(rm)
             unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes) if not q["answer"]]
@@ -334,15 +348,15 @@ def tidy(args):
                 continue
             commits = [c for p in prs if p["state"] == "MERGED" for c in pr_commits(p)]
             print(f"{key}: merged, so closed with {', '.join(commits)}")
-            if args.write:
+            if args.act:
                 tool = str(Path(__file__).resolve().parent / "tickets.py")
                 cmd = [sys.executable, tool, "close", key, "--lane", lane]
                 for c in commits:
                     cmd += ["--commit", c]
                 ok = subprocess.run(cmd).returncode == 0
-        if args.write and ok:
+        if args.act and ok:
             state["handled"] += [p["url"] for p in new]
-    if args.write:
+    if args.act:
         write(kept("state"), state)
 
 
@@ -363,13 +377,20 @@ def release(args):
     lock = read(kept(args.lane), None)
     if lock:
         kept(args.lane).unlink()
-    if lock and args.not_started:   # the app would not start it: not a try, and not one of the day's
+    if lock and args.not_started:   # it could not begin: not a try, and not one of the day's
         state = load_state(time.time())
         mine = [w for w in state["wakes"] if w["lane"] == args.lane and w["key"] == lock["key"]]
         if mine:
             state["wakes"].remove(mine[-1])
             write(kept("state"), state)
     print(f"lane {args.lane}: released" if lock else f"lane {args.lane} held no lock")
+
+
+def groomed(args):
+    state = load_state(time.time())
+    state["groomed"] = sorted({*state.get("groomed", ()), tk.frm_named(args.cycle)["name"]})
+    write(kept("state"), state)
+    print(f"{args.cycle}: groomed")
 
 
 def main():
@@ -380,15 +401,16 @@ def main():
     d.add_argument("--usage-5h", type=float, help="percent of the 5-hour window used, where the plan has one")
     d.add_argument("--take", action="store_true", help="take the lock of each lane to wake")
     t = sub.add_parser("tidy")
-    t.add_argument("--write", action="store_true")
+    t.add_argument("--act", action="store_true")
     for name in ("beat", "release"):
         x = sub.add_parser(name)
         x.add_argument("lane", type=lambda l: l if re.fullmatch(r"[a-z0-9-]+", l) and l not in ("state", "settings")
                        else ap.error(f"not a lane: {l!r}"))
         if name == "release":
             x.add_argument("--not-started", action="store_true")
+    sub.add_parser("groomed").add_argument("cycle")
     a = ap.parse_args()
-    {"due": due, "tidy": tidy, "beat": beat, "release": release}[a.cmd](a)
+    {"due": due, "tidy": tidy, "beat": beat, "release": release, "groomed": groomed}[a.cmd](a)
 
 
 if __name__ == "__main__":

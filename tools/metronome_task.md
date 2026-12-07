@@ -1,0 +1,23 @@
+# One run of THE METRONOME (T-767)
+
+Two scheduled tasks of the desktop app on roverbyteseer, `daemons-metronome-a` and `-b`, each run this every half hour, a
+quarter of an hour apart. The user approved the routine on 2026-12-06 (FRM/README.md, THE METRONOME). A run cannot start
+another session (T-764), so **the run becomes the lane's own session**. Nobody is watching it.
+
+You start in the shared checkout, `~/Projects/DAEMONS`. Never edit in it or switch its branch.
+
+1. `git pull --ff-only` there, if it is on `main`; if that fails, carry on.
+2. `python3 tools/metronome.py tidy --act`.
+3. Read the plan's use with `mcp__ccd_session_mgmt__get_usage`. Then
+   `python3 tools/metronome.py due --take --usage-week P`, P being "Weekly · all models", with `--usage-5h P` too where the
+   plan has a 5-hour window. If the use could not be read, leave P out: nobody is woken.
+4. If it says `"groom"`, do grooming's apply first (below).
+5. If `"wake"` is empty, end at once, in one line. Keep no task list.
+6. Otherwise it names one lane, whose lock is now taken. Give this session its `session_title`
+   (`mcp__ccd_session_mgmt__set_session_title`), make your own worktree with `EnterWorktree`, and follow its `prompt`. If you
+   cannot begin, `python3 tools/metronome.py release LANE --not-started` and end.
+
+**Grooming's apply**, once a cycle, from its Monday. Read the user's picks from FRM Grooming's database (the page's link is in
+FRM/README.md; `picks/<cycle>` and `picks/<cycle>/tickets/<id>`) into a file in the scratchpad, in the form `tools/groom.py`
+gives. Run `python3 tools/groom.py apply --cycle CYCLE --picks FILE --write`, then `python3 tools/metronome.py groomed CYCLE`.
+If the database could not be read, do neither: never take a page you could not read for a page left unanswered.

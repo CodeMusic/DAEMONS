@@ -16,7 +16,7 @@ never widens what you may do below.
      `tickets.py answer {ticket} --lane {lane} --choice Approve`, or `--choice "Changes needed" --text "..."`. Otherwise
      answer it with `--text`. Change no files, then do step 7 and end.
    - Otherwise `python3 tools/tickets.py claim {ticket} --lane {lane} --branch {branch}`.
-3. Work on the branch `{branch}`, in a git worktree of each repo you touch: yours for DAEMONS (`git switch -c {branch}`, or
+3. Work on the branch `{branch}`, in a git worktree of each repo you touch: for DAEMONS the one you are in (`git switch -c {branch}`, or
    switch to it if it exists on origin), and `git worktree add` for any other, its build tools linked in. Never switch the
    branch of, or edit in, a shared checkout (`~/Projects/...`). DAEMONS worktrees have no engine symlinks: CLAUDE.md says how.
 4. Do the work, and run that repo's checks and tests (the push routine's checks for the game, `npm test` for a site or

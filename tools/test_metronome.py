@@ -149,6 +149,11 @@ class Kept(unittest.TestCase):
         self.assertIn("hub", m.live_locks(NOW, {"hub": (NOW - 5, 0)}))
         m.kept("hub").unlink()
 
+    def test_grooming_waits_once(self):
+        self.assertEqual(m.to_groom("R1C2F", state()), "R1C2F")
+        self.assertIsNone(m.to_groom("R1C2F", {**state(), "groomed": ["R1C2F"]}))
+        self.assertIsNone(m.to_groom("R9C1F", state()))
+
     def test_the_brief_fills_in(self):
         for kind in m.KINDS:
             b = m.brief(m.candidate(kind, "ops", issue("T-1"), "k"))
