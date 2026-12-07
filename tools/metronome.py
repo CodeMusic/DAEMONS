@@ -13,8 +13,8 @@ review another lane put to it, its own woken ticket left In progress (its sessio
 in this cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
 lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
 
-Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (optional:
-{"lanes": "desk" | "every" | "manual", "tickets": ["T-1"]}, until E-57 serves it). STOP is ~/.daemons/STOP, or
+Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (the
+user's choices, as EUDAIMONIA's SETTINGS last gave them: {"lanes": "desk" | "every" | "manual", "tickets": ["T-1"]}, E-57). STOP is ~/.daemons/STOP, or
 ~/.daemons/STOP-<lane>.
 """
 import argparse
@@ -83,6 +83,20 @@ def away_lanes(rm):
         return {lane: "off shift or away" for lane, v in lanes.items() if v["on"] is False}
     except (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError, AttributeError):
         return {}
+
+
+def settings(rm, keep=False):
+    """The user's choices, from EUDAIMONIA (E-57); the last ones read when it can't be, and the desk lanes before any were."""
+    try:
+        s = tk.site(rm, tk.EUDAIMONIA, "/api/metronome", timeout=5)
+        if s["lanes"] in ("desk", "every", "manual") and isinstance(s["tickets"], list):
+            s = {"lanes": s["lanes"], "tickets": s["tickets"], "after": s.get("after")}
+            if keep:
+                write(kept("settings"), s)
+            return s
+    except (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError, AttributeError):
+        pass
+    return read(kept("settings"), {})
 
 
 def stopped(lane=None):
@@ -306,7 +320,7 @@ def due(args):
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
-        {l for l in lanes if stopped(l)}, read(kept("settings"), {}), prs, state,
+        {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
         {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes(rm))
     if args.take:
         wake = wake[:1]

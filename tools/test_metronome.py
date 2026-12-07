@@ -169,6 +169,28 @@ class Kept(unittest.TestCase):
             self.assertIn("lane/ops/T-1", b)
             self.assertNotIn("{", b)
 
+    def test_choices_come_from_the_site_and_the_last_ones_are_kept(self):
+        was, home = m.tk.site, m.HOME
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                m.HOME = Path(d)
+
+                def gone(*a, **k):
+                    raise SystemExit(3)
+                m.tk.site = gone
+                self.assertEqual(m.settings(None, True), {})
+                m.tk.site = lambda *a, **k: {"lanes": "manual", "tickets": ["T-1"], "after": "earned"}
+                self.assertEqual(m.settings(None)["lanes"], "manual")
+                m.tk.site = gone
+                self.assertEqual(m.settings(None), {})   # only looking keeps nothing
+                m.tk.site = lambda *a, **k: {"lanes": "manual", "tickets": ["T-1"], "after": "earned"}
+                m.settings(None, True)
+                for bad in (gone, lambda *a, **k: {"lanes": "all", "tickets": []}, lambda *a, **k: []):
+                    m.tk.site = bad
+                    self.assertEqual(m.settings(None, True)["tickets"], ["T-1"])
+            finally:
+                m.tk.site, m.HOME = was, home
+
     def test_hours_come_from_the_company_log_and_everyone_is_on_without_it(self):
         was = m.tk.site
         try:
