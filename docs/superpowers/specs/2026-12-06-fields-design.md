@@ -1,7 +1,7 @@
 # FIELDS: talking with the Engineers of the Band -- design
 
 *DRAFT, 2026-12-06. Designed with the user in one session (brainstorming). **Built so far**: the text app (Challenges 2 to 5), in `~/Projects/daemons-fields`,
-local only; its daemons cannot answer until it has a key to the hub. Every in-app word is
+local only (T-788); its daemons answer through the hub. Every in-app word is
 DRAFT. When the repo exists this file moves to `daemons-fields/docs/DESIGN.md` and this copy points there.*
 
 ## 0. Words (the user, 2026-12-06)
@@ -267,8 +267,8 @@ same sidebar, on the same server, sharing:
 - **one store** (its own tables),
 - **one voice rule** (one at a time across both).
 
-**Proposed to that session, not yet answered**: the user reads D-Mail inside Fields (a single app, in the user's words)
-and EUDAIMONIA links to it; a 1:1's notes go in THE COMPANY's log as `ONEONE`, when the user asks for them to be kept.
+**Decided by the user, 2026-12-06** (asked by the D-Mail session): D-Mail is read in Fields; EUDAIMONIA shows the unread
+count and links there. A 1:1's notes go in THE COMPANY's log as `ONEONE`, when the user asks for them to be kept.
 
 *To agree with that session*: whether a D-Mail can be sent from a comm ("send this as a D-Mail"), and whether a comm's
 replies use its notification design. The shared-folder note carries this. **D-Mail does not hold up ticket 2**: the
