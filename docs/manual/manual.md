@@ -427,6 +427,11 @@ With a clock (an emulator's, or a cartridge's switched on) the game follows the 
 the clock: each part of the day lasts fifteen minutes of play, so an hour of play is a day. Your USER card says which
 clock you are on.
 
+::: note
+**The small hours need a real clock.** A few things happen only deep in a real night, or just before its dawn. On play
+time those hours never come, and nothing in the game says so. If you can give it a clock, do.
+:::
+
 | | hours |
 |---|---|
 | **dawn** | 5 to 7 |

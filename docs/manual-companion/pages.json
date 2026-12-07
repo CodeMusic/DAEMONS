@@ -87,9 +87,19 @@
   "damagotchi/ReverieDoor.tsx": "sleepsounds",
   "damagotchi/ReverieMake.tsx": "sleepsounds",
   "damagotchi/Devices.tsx": "driftgoes",
-  "damagotchi/WidgetSettings.tsx": "widget-settings"
+  "damagotchi/WidgetSettings.tsx": "widget-settings",
+  "lifemanagement/Arete.tsx": "arete",
+  "lifemanagement/Learning.tsx": "learning",
+  "lifemanagement/Mine.tsx": "mine",
+  "lifemanagement/Notes.tsx": "notes",
+  "lifemanagement/Progression.tsx": "progress",
+  "lifemanagement/Recipes.tsx": "recipes",
+  "lifemanagement/Research.tsx": "research",
+  "lifemanagement/Tongue.tsx": "tongue",
+  "damagotchi/Meals.tsx": "care"
  },
  "not for players": [
-  "screens/dev/Dev.tsx"
+  "screens/dev/Dev.tsx",
+  "shared/pages/PaletteWindow.tsx"
  ]
 }

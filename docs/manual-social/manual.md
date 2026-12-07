@@ -286,6 +286,8 @@ battle is fought for the result alone. Nobody's health is kept: a battle costs n
 
 Players at the same hub can be **friends**: one asks, the other asks back. Friends can make offers to friends only.
 
+*THE AETHER's FRIENDS, made with an invite code for sharing files, are a list of their own: see THE COMPANION's manual.*
+
 {{pictures friends | FRIENDS: KIT has asked; ACCEPT, and you are friends.}}
 
 ## Dreams shared {#dreams}

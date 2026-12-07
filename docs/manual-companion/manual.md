@@ -45,7 +45,7 @@ does it scroll, and a **›** at the right shows there are more.
 | **TODAY** | the day, the one thing to do next, and a glance at everything else |
 | **GAME** | DAEMONS itself, played in the app (iPhone, iPad and Mac only) |
 | **DAEMON** | your daemon away: its care, its talk, SYNC, NEARBY; your party, the INDEX, the CASINO, SOUNDINGS, DREAMS, MEETINGS |
-| **JOURNEY** | your GOALS and your JOURNAL |
+| **JOURNEY** | your own life: GOALS, PROGRESS, the JOURNAL, NOTES, RESEARCH, RECIPES, LEARNING, MINE and ARETE |
 | **LIBRARY** | a bookcase: the books found in the game, the manuals, CALLOW SCHOOL, the DREAM-BOOKS, the NOTEBOOK and the SONGBOOK |
 | **YOU** | you as the game draws you: MARKS, ROOTS, the maps, the story so far, THE ROAD AHEAD, TRADE |
 | **PLACES** | your devices, the hub, the glasses, the house's lights and the TV |
@@ -319,6 +319,11 @@ Under the den are four keys, large enough to find without looking:
 
 When you feed it, a piece of fruit sits beside it and is eaten in bites; when it drinks, a small glass empties. While
 it sleeps, the card says **ASLEEP** plainly and shows one key, **Wake**.
+
+**Hold Feed or Drink to choose the meal.** The day's three open, by the hour: breakfast, lunch or dinner, with
+**DESSERT** beside them; or a drink for the morning, the day or the evening. Each says what it gives -- **HEALTH**,
+**ENERGY** and **MANA** -- and what it will cost later, as coffee does. They are the same three on every device that day.
+A plain tap still just feeds it.
 
 **Train sings.** Every daemon has a **song** of its own, in its type's key, that it learns as it grows; a TRAIN is a
 lesson in it. It sings the part it is learning, and each note leaves its mouth in its pitch's colour -- C red, D orange,
@@ -797,7 +802,9 @@ your house.
 
 # JOURNEY {#journey .t-LOGIC}
 
-**JOURNEY** holds two things: **GOALS** and the **JOURNAL**. Tap either at the top.
+**JOURNEY** is for your own life, beside your daemon's. Its sections run along the top: **GOALS**, **PROGRESS**,
+**JOURNAL**, **NOTES**, **RESEARCH**, **RECIPES**, **LEARNING**, **MINE** and **ARETE**. Use the ones you like; none of
+them minds being left alone.
 
 ## GOALS {#goals}
 
@@ -873,6 +880,96 @@ With no mind in the house, or on a phone on its own, the signs come from the boo
 ::: note
 **The JOURNAL is always written at home.** Your entries go to your own hub's mind, and to nothing outside the house.
 :::
+
+## Words, or EMOJI ALONE {#tongue}
+
+A journal entry or a note can be written two ways, and a switch above it chooses: **WORDS**, or **EMOJI ALONE** for
+what you have no words for yet. A few emoji make one idea; a space starts the next. The odd word is welcome.
+
+A pad of emoji sits under the box, a row at a time. **NEXT IDEA** makes the space, **IDEA** with its arrow takes the
+last idea back, and your phone's own emoji keyboard works too.
+
+## NOTES {#notes}
+
+**NOTES** is for shopping, packing and what to remember. They are yours, not the game's: your daemon's NOTEBOOK stays
+in the LIBRARY.
+
+- **NEW NOTE** is words. **NEW LIST** is one thing a line, each with a box to tick.
+- **PIN** keeps a note at the top. **Edit** and **Remove** are under it.
+- **BRING IN FROM THE PHONE** takes text files you pick, or words you copied and paste in. They are marked **FROM THE
+  PHONE**.
+- **KEEP IN THE HOARD**, on your own hub, puts a copy there as a text file. It is yours alone until you share it, and it
+  is written again whenever the note changes.
+
+Your notes reach every phone you have paired. They earn nothing: they are a place to put things down.
+
+## PROGRESS {#progress}
+
+**PROGRESS** shows everything else on JOURNEY as if it were a game. There is nothing to fill in.
+
+- **THE JOURNEY** is your level and its rank, from all the ARETE you have earned, and the days in a row you have
+  finished something.
+- **MAIN QUESTS** are your goals. Each milestone is a chapter.
+- **SIDE QUESTS** are the rest: your journals, recipes, courses, studies, lists and forms.
+- **THE LOG** is what you finished lately, and what it earned.
+
+## ARETE, and THE REWARD SHELF {#arete}
+
+**ARETE** is what you earn by finishing things: a step, a goal, a journal entry, a dream written down, a meal, a lesson.
+Nothing is taken for a day missed. The **ARETE** section shows what you hold, and what came today and this week.
+
+Below it is **THE REWARD SHELF**, and you stock it yourself: an episode, a coffee out, an hour of DAEMONS.
+
+1. Under **Stock a reward**, type what it is and its price in ARETE, and choose whether it can be taken once or any
+   number of times.
+2. When you have enough, spend it. Your daemon is glad with you. If you have not, it says how many more.
+3. Spent by mistake? You can take it back until the day is over.
+
+## RECIPES {#recipes}
+
+Tap **A NEW RECIPE**. Paste a recipe page's link and your hub reads its ingredients and steps for you to check, or type
+them in.
+
+When you have cooked one, say so: it is 3 ARETE, and your daemon eats with you. A meal logged by mistake can be taken
+back that day.
+
+## LEARNING {#learning}
+
+Name something you would like to learn -- *Spanish, knots, the night sky* -- and **THE TUTOR**, your household's mind,
+proposes a course: modules, lessons and cards. **TAKE** what you want, change it first if you like, or say **NO**.
+
+- **A lesson** is written when you first open it. **DONE** is 3 ARETE.
+- **REVIEW** brings back the cards that are due. Say **AGAIN**, **GOOD** or **EASY**, and it decides when you see each
+  next. A card is 1 ARETE.
+- **A quiz** is passed at two thirds, as many tries as you like, and pays 5 ARETE the first time.
+
+With no mind in the house, you build the course by hand.
+
+## RESEARCH {#research}
+
+A **study** tests one sentence you are not sure of. Tap **A NEW STUDY** and give it a name, a field and a hypothesis. An
+**expert** in that field is written from them -- not your daemon -- and you can read it and change it.
+
+- **SOURCES** is what it works from: text you paste, a link, or a file.
+- **IT MAY READ** lists things of your own, such as your journal, your dreams and your GOALS. **All of it is off until
+  you tick it**, and every answer says what it read.
+- **THE TALK** is where you ask. An answer can take a few minutes.
+- **FINDINGS** are yours, or the expert's for you to keep or decline. A finding kept is 2 ARETE. *A hypothesis not
+  supported is a finding too.*
+
+The expert answers through your hub at home, so a phone on its own cannot ask it.
+
+## MINE {#mine}
+
+**MINE** is for anything JOURNEY has no section for: a garden, the books you read, your runs. You make the form.
+
+1. Tap **A NEW FORM**. Name it, and name the kinds of thing it keeps: *Plant*, *Book*, *Run*.
+2. Give each kind its **fields**: text, a number, a date, a rating, a choice.
+3. Under **ITS STATES**, name the steps it goes through -- *Idea, Planted, Picked* -- or leave it at to do, then done.
+4. Say what finishing one earns, and how many a day count. **KEEP IT**.
+5. Tap **MAKE A SPACE**, and start adding to it.
+
+**SHARE** puts a form on THE COMMONS for your friends' homes: the empty form only, never what you keep in it.
 
 # The LIBRARY {#library .t-LEGACY}
 
@@ -1743,6 +1840,10 @@ listed here.
 - **ENTER A FRIEND'S CODE** -- type the code a friend gave you, and **ENTER IT**.
 - **YOUR FRIENDS** -- each friend, since when, and whether they are from outside the household. **REVOKE** (then **TAP
   AGAIN TO REVOKE**) ends it, and closes everything shared with them by name.
+
+**These are not the FRIENDS you trade with.** There are three kinds, and one never makes another: a friend **here** may
+see files you share with them; a friend on **TRADE** is another player at your own hub; and a friend's **home** is
+another household you trade with over THE COMMONS. The last two are in *PLAYING TOGETHER*.
 
 A file of your own is shared with friends from its page: **WHO IT IS SHARED WITH**, then **FRIENDS**. A friend from
 outside the household enters your code on THE AETHER's own site and makes a passkey there; signed in with it, they see
