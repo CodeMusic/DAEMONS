@@ -32,8 +32,8 @@ change takes hold at the next Revolution:
 | C2F | 7 - 13 December | 4 - 17 January |
 | C3H | 14 - 20 December | 18 - 31 January |
 
-**Not built yet**: `tools/tickets.py` still counts one-week cycles, three to a Revolution. T-771 changes it, and must land
-before R2 starts on 21 December.
+`tools/tickets.py` counts them (T-771): `FRM_DIVIDED` says from which Revolution each preset holds, until the Settings page
+does. It does not know LATENT cycles yet.
 
 | Long name | Short |
 |---|---|
@@ -111,7 +111,7 @@ left alone keeps the proposal. With no answer by the cycle's Monday, the proposa
 - **The ranking**: Redmine's priority, then the marks a ticket already carries, then its age (the date it was asked for).
   A Forward cycle takes the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and
   waits for a check goes to the Horizon, which takes it first, with bugs; tickets that wait on the user and broad ones
-  (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6; times the cycle's weeks once T-771 lands), and the
+  (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6, times the cycle's weeks), and the
   same number again for the Revolution, chosen the way its next cycle would choose.
 - **On the Monday** a session reads the page's `picks/<cycle>` and `picks/<cycle>/tickets` with ArtifactData, writes
   them as `{"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}`, and runs

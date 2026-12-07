@@ -935,35 +935,61 @@ def new_ticket(a):
     raise SystemExit("could not get an id after five tries")
 
 
-# FRM (FRM/README.md, T-647; the user, 2026-11-25): one-week cycles, Monday to Sunday, from R1C1F on Monday 30
-# November 2026; Forward, Forward, Horizon make a Revolution. Each cycle is a Redmine version of its short name in every
-# project (a version shared across projects needs an admin, and the lanes are not), due on its Sunday, its long name
+# FRM (FRM/README.md, T-647, T-771; the user, 2026-11-25 and 2026-12-06): cycles from R1C1F on Monday 30 November 2026,
+# each from a Monday to a Sunday, the last of a Revolution its Horizon. Each cycle is a Redmine version of its short name in
+# every project (a version shared across projects needs an admin, and the lanes are not), due on its Sunday, its long name
 # and dates in the description, so the roadmap of each project shows it and every ticket can carry its cycle.
 import datetime
 
 FRM_START = datetime.date(2026, 11, 30)
+# How a Revolution is divided: each cycle's weeks, the last the Horizon's. R1 is the exception; after it, six weeks always.
+FRM_PRESETS = {"two-week": (2, 2, 2), "one-week": (1, 1, 1, 1, 1, 1), "long-horizon": (1, 1, 1, 1, 2)}
+# By the first Revolution divided so, and every one after it until the next here: a change is only ever added, never made
+# to a Revolution that has begun, or the cycles already run would be renamed.
+FRM_DIVIDED = {1: (1, 1, 1), 2: FRM_PRESETS["two-week"]}
+
+
+def frm_cycles():
+    """Every cycle, from R1C1F (n = 0) on and without end: its short name, long name, dates, weeks, and its Revolution and
+    place in it."""
+    n, start, rev = 0, FRM_START, 0
+    while True:
+        rev += 1
+        divided = FRM_DIVIDED[max(r for r in FRM_DIVIDED if r <= rev)]
+        for c, weeks in enumerate(divided, 1):
+            kind = "Horizon" if c == len(divided) else "Forward"
+            end = start + datetime.timedelta(weeks=weeks, days=-1)
+            yield {"n": n, "name": f"R{rev}C{c}{kind[0]}", "long": f"Revolution {rev}, Cycle {c} ({kind})",
+                   "start": start, "end": end, "weeks": weeks, "revolution": rev, "place": c}
+            n, start = n + 1, end + datetime.timedelta(days=1)
 
 
 def frm_cycle(n):
-    """The n-th cycle (0 = R1C1F): its short name, long name and dates."""
-    rev, c = divmod(n, 3)
-    kind = "Horizon" if c == 2 else "Forward"
-    start = FRM_START + datetime.timedelta(weeks=n)
-    end = start + datetime.timedelta(days=6)
-    return {"n": n, "name": f"R{rev + 1}C{c + 1}{kind[0]}", "long": f"Revolution {rev + 1}, Cycle {c + 1} ({kind})",
-            "start": start, "end": end}
+    """The n-th cycle (0 = R1C1F)."""
+    return next(cy for cy in frm_cycles() if cy["n"] == n)
 
 
 def frm_cycle_on(day=None):
-    n = ((day or datetime.date.today()) - FRM_START).days // 7
-    return frm_cycle(n) if n >= 0 else None
+    day = day or datetime.date.today()
+    return next(cy for cy in frm_cycles() if cy["end"] >= day) if day >= FRM_START else None
+
+
+def frm_revolution(rev):
+    """Its cycles."""
+    out = []
+    for cy in frm_cycles():
+        if cy["revolution"] > rev:
+            return out
+        if cy["revolution"] == rev:
+            out.append(cy)
 
 
 def frm_named(name):
-    m = re.fullmatch(r"R(\d+)C([123])([FH])", name or "")
-    if not m or (m.group(2) == "3") != (m.group(3) == "H"):
-        raise SystemExit(f"no cycle {name!r}: R<n>C1F, R<n>C2F or R<n>C3H")
-    return frm_cycle((int(m.group(1)) - 1) * 3 + int(m.group(2)) - 1)
+    m = re.fullmatch(r"R([1-9]\d{0,3})C[1-9][FH]", name or "")
+    names = {cy["name"]: cy for cy in frm_revolution(int(m.group(1)))} if m else {}
+    if name not in names:
+        raise SystemExit(f"no cycle {name!r}: " + (f"R{m.group(1)} has {', '.join(names)}" if m else "R1C1F, R2C3H ..."))
+    return names[name]
 
 
 def frm_dates(cy):
@@ -977,8 +1003,7 @@ def cycle(rm, name=None, make=False, add=()):
     if cy is None:
         raise SystemExit(f"FRM starts {FRM_START}; before it there is no cycle (name one with --name R1C1F)")
     if make:   # every cycle of this one's Revolution, in every project; never changes one already there
-        first = cy["n"] - cy["n"] % 3
-        for x in map(frm_cycle, range(first, first + 3)):
+        for x in frm_revolution(cy["revolution"]):
             for proj in PROJECT_OF.values():
                 if x["name"] in rm.versions(proj):
                     print(f"  {proj}: {x['name']} already there")
@@ -1178,10 +1203,10 @@ def main():
     mi.add_argument("--about", help="what it is about: in-flight, waiting, next, or a ticket id (default: its words)")
     mi.add_argument("--from", dest="source", default="handoff", help="where it came from (default: handoff)")
     mi.add_argument("--let-go", nargs="?", const="", help="let go of what is held --about this, or (bare) of everything")
-    cy = sub.add_parser("cycle", help="FRM (T-647): this week's cycle, its versions, and tickets into it")
+    cy = sub.add_parser("cycle", help="FRM (T-647): the cycle now, its versions, and tickets into it")
     cy.add_argument("--lane", help="work as this lane (needed for --make and --add)")
-    cy.add_argument("--name", help="another cycle than this week's: R1C2F, R1C3H, R2C1F ...")
-    cy.add_argument("--make", action="store_true", help="make this Revolution's three cycles as versions in every project")
+    cy.add_argument("--name", help="another cycle than the one now: R1C2F, R1C3H, R2C1F ...")
+    cy.add_argument("--make", action="store_true", help="make this Revolution's cycles as versions in every project")
     cy.add_argument("--add", nargs="+", default=[], metavar="TICKET", help="put these tickets into the cycle")
     dm = sub.add_parser("dmail", help="T-776: D-Mail -- a lane's letters; with --kind, --reply, --forward or --fold, write one")
     dm.add_argument("--kind", choices=LETTERS, help="write a letter of this kind")

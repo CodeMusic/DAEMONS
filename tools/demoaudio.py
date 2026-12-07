@@ -52,7 +52,7 @@ for (const n of process.argv.slice(2)) {
 console.log(JSON.stringify(out));
 """
 
-HOW = """You are presenting finished work at your team's weekly demo, out loud, to people who have not seen it. You have
+HOW = """You are presenting finished work at your team's demo, out loud, to people who have not seen it. You have
 already said hello and named the feature, so do not greet them again. Speak as yourself, with your own warmth and turn of
 phrase, but do NOT recite what you say of yourself above. In this order: what it is, in everyday words; what someone
 using it will see or hear, with one real example from the notes; why that is good to have; and one closing sentence.
