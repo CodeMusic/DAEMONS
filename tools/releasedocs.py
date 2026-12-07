@@ -258,10 +258,15 @@ def companion_since():
 
 # ---------------------------------------------------------------- the surfaces
 
-def manual_books():
+def manual_const(name):
+    """A table out of tools/manual.py, read without importing it."""
     tree = ast.parse(open(os.path.join(ROOT, "tools/manual.py"), encoding="utf-8").read())
     return next(ast.literal_eval(n.value) for n in tree.body
-                if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "BOOKS")
+                if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == name)
+
+
+def manual_books():
+    return manual_const("BOOKS")
 
 
 def surfaces():
@@ -282,9 +287,13 @@ def surfaces():
 
 
 def mentions(text, names):
-    """The names a text holds: a ticket as a word, a name in any case (SLEEP SOUNDS is told as "sleep sounds" too)."""
-    low = text.lower()
-    return [n for n in names if (n.lower() in low if not TICKET.match(n) else re.search(r"\b%s\b" % re.escape(n), text))]
+    """The names a text holds: a ticket or a name as whole words, as written (T-727: in any case, BRAIN and GO BACK were
+    in every book's plain English), or a name in any case in a heading (SLEEP SOUNDS is told under "Sleep sounds")."""
+    heads = "\n".join(re.findall(r"^#+ .*", text, re.M))
+    def has(n):
+        word = r"(?<!\w)%s(?!\w)" % re.escape(n)
+        return re.search(word, text) or (not TICKET.match(n) and re.search(word, heads, re.I))
+    return [n for n in names if has(n)]
 
 
 def routed(it):
@@ -358,12 +367,12 @@ def manuals():
         out.append({"book": name, "pdf": pdf, "state": state,
                     "fix": "python3 tools/manual.py%s --write" % ("" if name == "main" else " --book " + name)})
     # an app page no chapter covers (manual.py's app_pages, C-321): write of it, or name it in pages.json
-    listed, screens = os.path.join(ROOT, "docs/manual-companion/pages.json"), os.path.join(REPOS["companion"], "app/screens")
-    if os.path.exists(listed) and os.path.isdir(screens):
+    listed, app = os.path.join(ROOT, "docs/manual-companion/pages.json"), os.path.join(REPOS["companion"], "app")
+    if os.path.exists(listed) and os.path.isdir(app):
         known = json.load(open(listed, encoding="utf-8"))
         said = set(known.get("covered", {})) | set(known.get("not for players", []))
-        new = sorted(os.path.relpath(os.path.join(d, f), os.path.dirname(screens))
-                     for d, _, fs in os.walk(screens) for f in fs if f.endswith(".tsx"))
+        new = sorted(os.path.relpath(os.path.join(d, f), app) for p in manual_const("PAGE_DIRS")
+                     for d, _, fs in os.walk(os.path.join(app, p)) for f in fs if f.endswith(".tsx"))
         new = [f for f in new if f not in said]
         if new:
             out.append({"book": "companion", "pdf": "docs/manual-companion/pages.json",

@@ -726,17 +726,22 @@ def refresh_frames():
     print("  %d of %d frames copied from .theatre/routes/" % (got, len(frames)))
 
 
+# where the companion app keeps its pages (C-428 moved some out of screens/; T-728): its LAYOUT.md says what is in each.
+# releasedocs.py reads this too.
+PAGE_DIRS = ("screens", "damagotchi", "lifemanagement", "shared/pages")
+
+
 def app_pages():
-    """C-321: every page of the companion app (its app/screens/**/*.tsx) that pages.json neither gives a chapter nor
+    """C-321: every page of the companion app (a .tsx under app/ in one of PAGE_DIRS) that pages.json neither gives a chapter nor
     calls not for players -- so a page added to the app is named the next time the book is printed."""
-    screens = os.path.join(ROOT, "companion", "app", "screens")
+    app = os.path.join(ROOT, "companion", "app")
     listed = os.path.join(SRC, "pages.json")
-    if not os.path.isdir(screens) or not os.path.exists(listed):
+    if not os.path.isdir(app) or not os.path.exists(listed):
         return []
     known = json.load(open(listed, encoding="utf-8"))
     said = set(known.get("covered", {})) | set(known.get("not for players", []))
-    found = sorted(os.path.relpath(os.path.join(d, f), os.path.dirname(screens))
-                   for d, _, fs in os.walk(screens) for f in fs if f.endswith(".tsx"))
+    found = sorted(os.path.relpath(os.path.join(d, f), app)
+                   for p in PAGE_DIRS for d, _, fs in os.walk(os.path.join(app, p)) for f in fs if f.endswith(".tsx"))
     return [f for f in found if f not in said]
 
 
