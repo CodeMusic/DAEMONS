@@ -118,3 +118,9 @@ E-65: HR's PEOPLE, signed out.
 SUBSTITUTE's doll: vanilla's above, our rubber duck below (DRAFT)
 
 ![7Dec2026 - T812 - the rubber duck - 17](7Dec2026%20-%20T812%20-%20the%20rubber%20duck%20-%2017.png)
+
+### 7Dec2026 - E59 - THE COMPANY, a Field being renamed - 18
+
+THE COMPANY on a test site: a Field's name and what it works on, being changed
+
+![7Dec2026 - E59 - THE COMPANY, a Field being renamed - 18](7Dec2026%20-%20E59%20-%20THE%20COMPANY%2C%20a%20Field%20being%20renamed%20-%2018.jpg)
