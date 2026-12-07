@@ -21,8 +21,8 @@ ask whoever gave you this to set it up.** Then:
 
 - **On an iPad or an iPhone**, open the DAEMONS app. On an iPad turned on its side, the game is on the left; on an
   iPhone, tap **GAME**. Touch the buttons drawn on the screen.
-- **In a web browser**, open the playground address you were given, choose **CONTENT** or **CONTEXT**,
-  choose your game file if it asks for one, and press the big button. On a computer the arrow keys walk, [X]{.btn .key} is A, [Z]{.btn .key} is B and [Enter]{.btn .key} is
+- **In a web browser**, open the playground address you were given, choose **CONTENT** or **CONTEXT** and
+  your game file, and start. On a computer the arrow keys walk, [X]{.btn .key} is A, [Z]{.btn .key} is B and [Enter]{.btn .key} is
   START.
 
 
