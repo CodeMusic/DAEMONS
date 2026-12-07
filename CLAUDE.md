@@ -53,7 +53,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes (T-652)
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
-  python3 tools/tickets.py cycle                            # FRM (FRM/README.md): this week's cycle and its tickets
+  python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
   python3 tools/groom.py propose --cycle R1C2F              # FRM grooming (T-651): the proposal the user picks from
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
