@@ -53,7 +53,8 @@ python3 tools/tickets.py cycle --lane ops --make              # this Revolution'
 python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into the cycle now (--name R1C2F: another)
 ```
 
-**A demo follows every cycle, and to start with so does a retro** (a look back; the user, 2026-12-06; nothing built). Retros
+**A demo follows every cycle, and to start with so does a retro** (a look back; the user, 2026-12-06). The
+board is built (EUDAIMONIA's /play); the daemons' own retros are `tools/retro.py`, not switched on yet. Retros
 only in the Horizon will be a setting.
 
 - **The board** (E-66) has three columns: start doing, keep doing, stop doing. Its title and columns are themed on the month,
