@@ -272,17 +272,19 @@ ladder above replaces the fixed modes.*
 
 - **The shift pattern.** Each daemon has a home timezone and an **eight-hour shift**. Twelve lanes in three shifts of
   four cover the day.
-- **Who sets them.** The user sets the first shifts in the HR app. A daemon may ask to change its own by D-Mail, and
+- **Who sets them.** The user sets the first shifts on THE COMPANY page. A daemon may ask to change its own by D-Mail, and
   the Cadence Conductor's rung 2 later moves them.
 - **THE METRONOME wakes only daemons on shift.** A lane's Ready ticket waits for its shift. Questions and reviews
   asked of an off-shift lane wait too.
 - **The rest of the company keeps moving.** Woken lanes still work round the clock; only who works when changes. The
   day cap still holds.
-- **Overtime.** For a ticket of Urgent or Immediate priority, the Cadence Conductor (schedule lead) may call an off-shift daemon in.
-  Without its rung, it asks the user by standing notice. It is paid as overtime.
+- **Overtime** (the user: worked by choice or asked for, and kept track of). A daemon may choose to work past its shift, or be
+  asked to. Each time is recorded in `SHIFT`, with which it was, and paid. *Proposal*: only the Cadence Conductor (schedule
+  lead) asks, and only for a ticket of Urgent or Immediate priority; without its rung, it asks the user by standing notice.
+  THE METRONOME's caps hold either way.
 - **Leads' shifts.** The Conductors keep shifts too (and a daemon Navigator, when there is one). Their once-a-cycle sessions fall in them.
-- **Set on THE COMPANY page** (E-60; the user): working hours; overtime, offered or asked for, and recorded; sick days; time
-  off. A daemon away is not woken, and its tickets wait or move. `SHIFT` holds each absence. *Open*: who approves time off, what makes a daemon sick.
+- **Set on THE COMPANY page** (E-60; the user): working hours, sick days and time off; some daemons call in sick, some ask
+  for time off. A daemon away is not woken, and its tickets wait or move. `SHIFT` holds each absence. *Open*: who approves time off, what makes a daemon sick.
 - **The world.** Off-shift time is what the world will fill (section 9).
 
 ## 7. Pay, reviews and promotions
@@ -308,7 +310,7 @@ year. An approved OFFERING, once built, can be a `FEAT`.
 | Cadence Conductor (schedule lead) | 65 |
 | Navigator (*when there is a daemon Navigator*; the user is not paid) | 80 |
 
-- **Overtime** is a flat fifth of a week's salary for each call-in (a woken session has no hours worth counting).
+- **Overtime** is a flat fifth of a week's salary each time, chosen or asked for (a woken session has no hours worth counting).
 - **A raise** comes only at a review or for a feat (the user's words): a step of 5 to 10% by role.
 - **Until the world exists**, the money only accrues. Nothing spends it.
 
@@ -429,8 +431,8 @@ daemon Navigator.
 - Notices: what fades and what stands; standing ones also go in WAITING ON YOU.
 - The chain's two exceptions; the cap at five, counting only the inbox.
 - Every role's first rungs; the guardrails that suspend a rung; earned merges done by `metronome.py`, not a model.
-- Shifts: eight hours, three shifts of four; overtime on Urgent and Immediate only.
-- Weekly salaries, half the per-cycle figures first drafted so a two-week cycle pays the same; overtime at a fifth of a week per call-in; raises of 5 to 10%.
+- Shifts: eight hours, three shifts of four; overtime asked for on Urgent and Immediate only.
+- Weekly salaries, half the per-cycle figures first drafted so a two-week cycle pays the same; overtime at a fifth of a week each time; raises of 5 to 10%.
 - The review's evidence and its four outcomes; demotion only by the user.
 - Asynchronous Conductor 1:1s, folded into wakes that already happen.
 - What the HR app shows publicly.
@@ -442,6 +444,7 @@ daemon Navigator.
 
 - Whether the three QA lanes go one to each Field (team).
 - The first daemon for a 1:1.
-- Who approves time off, and what makes a daemon sick (E-60).
+- Who approves time off (E-60). *Suggested*: its Resolution Conductor, and the user for a Conductor's own.
+- What makes a daemon sick (E-60). *Suggested*: something real, such as its machine being down or its sessions failing, never chance.
 
 *The year's spare weeks are T-771's question, not this design's.*
