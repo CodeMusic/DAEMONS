@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""python3 tools/test_metronome.py -- THE METRONOME's decisions, on fixtures: no Redmine, no GitHub (T-765)."""
+import os
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import metronome as m  # noqa: E402
+
+NOW = time.time()
+LANES = ["app", "art", "audio", "docs", "game", "hub", "ops"]
+BY_USER = {n: l for n, l in enumerate(LANES, 1)}
+USER = 99
+
+
+def issue(key, lane="ops", status="Ready for Development", cycle="R1C2F", n=1, desc="", where="", journals=(), prio="Normal"):
+    return {"id": n, "subject": f"{key} A thing to do: now", "status": {"name": status}, "description": desc,
+            "priority": {"name": prio}, "assigned_to": {"name": f"Lane {lane}"}, "fixed_version": {"name": cycle},
+            "custom_fields": [{"name": "Ticket", "value": key}, {"name": "Where", "value": where}],
+            "journals": list(journals)}
+
+
+def note(lane, text, at):
+    uid = USER if lane == "user" else LANES.index(lane) + 1
+    return {"user": {"id": uid, "name": lane}, "created_on": f"2026-12-07T{at}:00Z", "notes": text}
+
+
+def state(*wakes, since=0):
+    return {"since": since, "wakes": list(wakes), "handled": [], "gave_up": []}
+
+
+def cands(issues, waiting=(), st=None):
+    return m.candidates(issues, {i["id"]: i for i in issues}, waiting, BY_USER, "R1C2F", st or state())
+
+
+def woke(lane, key, ticket="T-1", kind="ready", at=NOW):
+    return {"at": at, "lane": lane, "ticket": ticket, "kind": kind, "key": key}
+
+
+def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None):
+    return m.decide(cs, LANES, locks or {}, set(busy), stop, set(stop_lanes), settings or {}, prs or {}, st or state(),
+                    {"week": 10} if usage is None else usage, NOW)
+
+
+def ready(lane, n=1, where=""):
+    return m.candidate("ready", lane, issue(f"T-{n}", lane, n=n, where=where), f"ready:T-{n}:R1C2F")
+
+
+class Candidates(unittest.TestCase):
+    def test_ready_in_this_cycle_only(self):
+        cs, _ = cands([issue("T-1"), issue("T-2", cycle="R1C3H", n=2), issue("T-3", status="Cycle Backlog", n=3)])
+        self.assertEqual([c["ticket"] for c in cs], ["T-1"])
+
+    def test_reserved_for_the_user(self):
+        cs, reserved = cands([issue("T-1", desc="Waits on the user.")])
+        self.assertEqual((cs, reserved), ([], ["T-1"]))
+
+    ASK = note("ops", "**Requesting Feedback From: @admin**\nWhich?", "01:00")
+
+    def test_an_answer_wakes_the_asker(self):
+        cs, _ = cands([issue("T-1", status="In progress", journals=[self.ASK, note("user", "The red one", "02:00")])])
+        self.assertEqual([(c["kind"], c["lane"]) for c in cs], [("answer", "ops")])
+
+    def test_not_once_the_lane_has_been_back(self):
+        cs, _ = cands([issue("T-1", status="In progress", journals=[
+            self.ASK, note("user", "The red one", "02:00"), note("ops", "Thanks", "03:00")])])
+        self.assertEqual(cs, [])
+
+    def test_not_from_before_the_metronome(self):
+        i = issue("T-1", status="In progress", journals=[self.ASK, note("user", "The red one", "02:00")])
+        self.assertEqual(cands([i], st=state(since=m.stamp("2026-12-07T02:30:00Z")))[0], [])
+
+    def test_changes_needed_wakes_and_approve_does_not(self):
+        ask = note("ops", "**Requesting Feedback From: @lane-hub**\nCode review\n\nChoices:\n- Approve\n- Changes needed", "01:00")
+        for text, want in (("**Changes needed** -- the test", 1), ("**Approve**", 0)):
+            cs, _ = cands([issue("T-1", status="In progress", journals=[ask, note("hub", text, "02:00")])])
+            self.assertEqual(len(cs), want, text)
+
+    def test_a_question_wakes_the_lane_asked(self):
+        i = issue("T-1", "ops", status="Code Review")
+        cs, _ = cands([i], [("T-1", i, {"to": "hub", "at": "x"}), ("T-1", i, {"to": "user", "at": "x"})])
+        self.assertEqual([(c["kind"], c["lane"]) for c in cs], [("question", "hub")])
+
+    def test_in_progress_by_hand_wakes_nobody_and_a_dead_wake_does(self):
+        i = issue("T-1", status="In progress")
+        self.assertEqual(cands([i])[0], [])
+        self.assertEqual([c["kind"] for c in cands([i], st=state(woke("ops", "k")))[0]], ["unfinished"])
+
+
+class Decide(unittest.TestCase):
+    def lanes(self, *a, **k):
+        return [c["lane"] for c in decide(*a, **k)[0]]
+
+    def test_wakes(self):
+        self.assertEqual(self.lanes([ready("ops")]), ["ops"])
+
+    def test_everyone_held(self):
+        for k in ({"stop": True}, {"usage": {}}, {"usage": {"week": 71}}, {"usage": {"week": 10, "5h": 61}}):
+            self.assertEqual(self.lanes([ready("ops")], **k), [], k)
+
+    def test_one_lane_held(self):
+        for k in ({"stop_lanes": ["ops"]}, {"busy": ["ops"]}, {"locks": {"ops": {"ticket": "T-9"}}}, {"prs": {"ops": 2}}):
+            self.assertEqual(self.lanes([ready("ops")], **k), [], k)
+
+    def test_off_shift(self):
+        wake, skip, _ = m.decide([ready("ops")], LANES, {}, set(), False, set(), {}, {}, state(), {"week": 10}, NOW,
+                                 {"ops": "off shift"})
+        self.assertEqual((wake, skip["ops"]), ([], "off shift"))
+
+    def test_two_prs_hold_back_new_work_only(self):
+        c = m.candidate("question", "ops", issue("T-1"), "q")
+        self.assertEqual(self.lanes([c], prs={"ops": 2}), ["ops"])
+
+    def test_settings(self):
+        c = ready("app")
+        self.assertEqual(self.lanes([c]), [])
+        self.assertEqual(self.lanes([c], settings={"lanes": "every"}), ["app"])
+        self.assertEqual(self.lanes([c], settings={"lanes": "manual"}), [])
+        self.assertEqual(self.lanes([c], settings={"lanes": "manual", "tickets": ["T-1"]}), ["app"])
+
+    def test_two_at_once_counting_what_runs(self):
+        cs = [ready("docs", 1), ready("hub", 2), ready("ops", 3)]
+        self.assertEqual(len(self.lanes(cs)), 2)
+        self.assertEqual(len(self.lanes(cs, locks={"art": {"ticket": "T-9"}})), 1)
+
+    def test_eight_a_day_and_yesterday_does_not_count(self):
+        self.assertEqual(self.lanes([ready("ops")], st=state(*[woke("hub", f"k{n}") for n in range(8)])), [])
+        self.assertEqual(self.lanes([ready("ops")], st=state(*[woke("hub", f"k{n}", at=NOW - 2 * 86400) for n in range(8)])), ["ops"])
+
+    def test_one_lane_at_the_engine(self):
+        self.assertEqual(self.lanes([ready("art", 1), ready("game", 2)]), ["art"])
+        self.assertEqual(self.lanes([ready("ops", 1, "engineGba/src")], locks={"game": {"ticket": "T-9", "engine": True}}), [])
+
+    def test_an_answer_goes_first(self):
+        cs = [ready("ops", 1), m.candidate("answer", "ops", issue("T-2", n=2), "a")]
+        self.assertEqual([c["ticket"] for c in decide(cs)[0]], ["T-2"])
+
+    def test_twice_and_no_more(self):
+        c = ready("ops")
+        st = state(woke("ops", c["key"]), woke("ops", c["key"]))
+        wake, skip, gave_up = decide([c], st=st)
+        self.assertEqual((wake, gave_up), ([], [c]))
+        self.assertIn("tried twice", skip["ops"])
+
+
+class Kept(unittest.TestCase):
+    def test_a_lock_goes_stale_unless_it_beats(self):
+        m.write(m.kept("hub"), {"ticket": "T-1", "at": NOW - m.STALE - 1})
+        self.assertEqual(m.live_locks(NOW, {}), {})
+        self.assertIn("hub", m.live_locks(NOW, {"hub": (NOW - 5, 0)}))
+        m.kept("hub").unlink()
+
+    def test_grooming_waits_once(self):
+        self.assertEqual(m.to_groom("R1C2F", state()), "R1C2F")
+        self.assertIsNone(m.to_groom("R1C2F", {**state(), "groomed": ["R1C2F"]}))
+        self.assertIsNone(m.to_groom("R9C1F", state()))
+
+    def test_the_brief_fills_in(self):
+        for kind in m.KINDS:
+            b = m.brief(m.candidate(kind, "ops", issue("T-1"), "k"))
+            self.assertIn("lane/ops/T-1", b)
+            self.assertNotIn("{", b)
+
+
+if __name__ == "__main__":
+    unittest.main()

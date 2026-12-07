@@ -199,7 +199,7 @@ built before E-59's.
 **Not yet decided** (questions for the user, in the tickets): what becomes of the year's spare weeks that no LATENT cycle
 uses, and a LATENT cycle's short name (DRAFT: **R2L**, the one after R2).
 
-## THE METRONOME (DRAFT -- T-758; nothing built)
+## THE METRONOME (DRAFT -- T-758; built, T-764 to T-766; switched on by T-767)
 
 *Designed as THE CONDUCTOR; renamed by the user on 2026-12-06, when Conductor became a daemon role (THE SCORE, below):
 the metronome only keeps time and wakes the lanes on the beat.*
@@ -237,7 +237,8 @@ is cheap, testable and the same every time. It reads Redmine through `tickets.py
   question from another lane waits on it (`asked`); a ticket of its own is Ready for Development in this cycle. One
   ticket per wake. Backlog and Revolution Backlog never wake anyone.
 - **A lane is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that lane); it is already running; it has two PRs
-  or more waiting on the user (back-pressure: the lanes never outrun the user's review); the day's cap is reached;
+  or more waiting on the user (back-pressure: the lanes never outrun the user's review; new work only, since an answer or a
+  review is how those PRs get finished); the day's cap is reached;
   or the subscription is too full. **Defaults (DRAFT, the builder's to tune):** at most two lane sessions at once,
   eight a day, none while the 5-hour use is above 60% or the week's above 70%.
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
@@ -247,14 +248,14 @@ is cheap, testable and the same every time. It reads Redmine through `tickets.py
 - **Running** is known from a lock each lane session writes, `~/.daemons/metronome/<lane>.json` (its session id,
   its ticket, a heartbeat), cross-checked with E-48's presence; a lock without a heartbeat for an hour is stale.
 
-**2. The scheduled task `daemons-metronome`.** Every 20 minutes on roverbyteseer, in the DAEMONS checkout, in auto
-mode. Each run is one short session that: runs `metronome.py tidy`; reads the plan's use (`get_usage`); runs
-`metronome.py due` with it; starts one fresh session per due lane, each in its own worktree, titled
-`Lane <lane>: <ticket> <title>`, with the lane brief; and ends. With nothing due it ends after one turn. On a cycle's
-Monday its first run also does grooming's apply (`groom.py apply`, the picks read from the page as today).
-**To be proved first (a spike):** that a scheduled run may start sessions -- the app refuses starts on some turns
-that no person began. **If it may not**, the fallback is one scheduled task per lane, each run being the lane's own
-session, which asks `metronome.py due --lane L` first and ends at once when nothing is due.
+**2. The scheduled tasks.** Two on roverbyteseer, `daemons-metronome-a` and `-b`, each every half hour and a quarter of an
+hour apart, following `tools/metronome_task.md`: `metronome.py tidy`; the plan's use (`get_usage`); `metronome.py due
+--take`, which gives the run one lane and takes its lock; and then **the run itself becomes that lane's session**, in its own
+worktree, titled `Lane <lane>: <ticket> <title>`, with the lane brief. With nothing due it ends. On a cycle's Monday the
+first run also does grooming's apply (`groom.py apply`, the picks read from the page as today).
+*The spike (T-764, 2026-12-06)*: a scheduled run is not offered the tool that starts sessions. The design's fallback was a
+task per lane, but eight lanes every 20 minutes would be 576 sessions a day, nearly all of them with nothing to do; two tasks
+that each take whichever lane is due are 96, and two is the most that may run at once anyway.
 
 **3. The lane brief** (`tools/metronome_brief.md`, filled in per wake). A woken session works as its lane, on one ticket:
 
