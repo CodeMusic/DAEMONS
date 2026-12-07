@@ -165,6 +165,22 @@ class Kept(unittest.TestCase):
             self.assertIn("lane/ops/T-1", b)
             self.assertNotIn("{", b)
 
+    def test_hours_come_from_the_company_log_and_everyone_is_on_without_it(self):
+        was = m.tk.site
+        try:
+            m.tk.site = lambda *a, **k: {"lanes": {"ops": {"on": True}, "art": {"on": False}}}
+            self.assertEqual(list(m.away_lanes(None)), ["art"])
+            for bad in ({}, {"lanes": None}, {"lanes": {"ops": None}}, []):
+                m.tk.site = lambda *a, **k: bad
+                self.assertEqual(m.away_lanes(None), {})
+
+            def gone(*a, **k):
+                raise SystemExit(3)
+            m.tk.site = gone
+            self.assertEqual(m.away_lanes(None), {})
+        finally:
+            m.tk.site = was
+
 
 if __name__ == "__main__":
     unittest.main()
