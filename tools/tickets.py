@@ -619,6 +619,7 @@ def export(out, reuse=None):
         versions = sorted(rm.call("GET", f"/projects/{project}/versions.json")["versions"], key=lambda v: v["id"])
         doc["projects"][project] = {"versions": versions, "issues": issues}
     text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    text = re.sub(r"\b(?:10\.0\.0|192\.168\.\d{1,3})\.\d{1,3}\b", "(a home address)", text)   # T-742: this file is public
     if rm.url in text:
         raise SystemExit("export: Redmine's address is in the export; refusing to write it")
     Path(out).parent.mkdir(parents=True, exist_ok=True)

@@ -7920,7 +7920,7 @@
        "value": ""
       }
      ],
-     "description": "**DAEMONS AI on n8n** (*the user, 2026-10-07*): two workflows in the shape of Dexter's (`Dexter/n8n/RealDex-dex-ask.json` + `realdex-public-relays/public-dex-ask-relay.json`) -- **a public relay** on n8n.codemusic.ca that the internet reaches, passing to **the full workflow on roverbyteseer** (`http://10.0.0.136:5678`, internal, twice the RAM). The full one talks to **a local LLM or OpenRouter**, chosen per request -- the user will test both, and may use OpenRouter only when the local machine is busy with another request. A shared secret header, as Dexter's. Endpoints: **ask** (text -> LLM -> spoken answer), **speech to text**, and **text to speech through Chatterbox** on roverbyteseer in **the INDEX voice**. All devices use them.",
+     "description": "**DAEMONS AI on n8n** (*the user, 2026-10-07*): two workflows in the shape of Dexter's (`Dexter/n8n/RealDex-dex-ask.json` + `realdex-public-relays/public-dex-ask-relay.json`) -- **a public relay** on n8n.codemusic.ca that the internet reaches, passing to **the full workflow on roverbyteseer** (`http://(a home address):5678`, internal, twice the RAM). The full one talks to **a local LLM or OpenRouter**, chosen per request -- the user will test both, and may use OpenRouter only when the local machine is busy with another request. A shared secret header, as Dexter's. Endpoints: **ask** (text -> LLM -> spoken answer), **speech to text**, and **text to speech through Chatterbox** on roverbyteseer in **the INDEX voice**. All devices use them.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -9884,7 +9884,7 @@
        "created_on": "2026-11-24T05:50:30Z",
        "details": [],
        "id": 441,
-       "notes": "2026-11-24: flashed on the Tab5 again (m5-tab5-fb02fe, 60:55:F9:FB:02:FE) from origin/main plus companion b9e10572: it joins its Wi-Fi in about 30 s and the hub answers at home (10.0.0.69:4730, daemons-hearth); the relay is still n8n's (api.daemons.codemusic.ca does not resolve yet). PAIR now offers daemons-hearth.local:4730, a NET line on the cable, shot.py --wait-home. Pictures: qa private 24Nov2026 C77 1-2.",
+       "notes": "2026-11-24: flashed on the Tab5 again (m5-tab5-fb02fe, 60:55:F9:FB:02:FE) from origin/main plus companion b9e10572: it joins its Wi-Fi in about 30 s and the hub answers at home ((a home address):4730, daemons-hearth); the relay is still n8n's (api.daemons.codemusic.ca does not resolve yet). PAIR now offers daemons-hearth.local:4730, a NET line on the cable, shot.py --wait-home. Pictures: qa private 24Nov2026 C77 1-2.",
        "private_notes": false,
        "updated_on": "2026-11-24T05:50:30Z",
        "user": {
@@ -12917,7 +12917,7 @@
       {
        "id": 12,
        "name": "State",
-       "value": "***PARTLY DONE 2026-10-08***: *`talk.url` by roverbyteseer's Tailscale name (voices from anywhere, checked); the server says an unreachable voice server in seconds (test); the DEVICE tab no longer hammers the relay away. **Waits on the user**: Tailscale on the public n8n's machine (10.0.0.150) and the relay's Forward to the Mac's Tailscale name -- or the server on roverbyteseer (C-82); at home, a DHCP reservation for 10.0.0.100 (docs/REMOTE.md). ***2026-10-11 (the user: \"change the relay to .197 for now\")***: *the Mac had come home as 10.0.0.197, so the relay timed out even at home; the live Forward now says 10.0.0.197 (by the n8n API, nothing else touched), and a test through the public webhook got the companion's own 401 in 0.5 s. Still the stopgap: the address moves again unless reserved, or Tailscale on 10.0.0.150.*"
+       "value": "***PARTLY DONE 2026-10-08***: *`talk.url` by roverbyteseer's Tailscale name (voices from anywhere, checked); the server says an unreachable voice server in seconds (test); the DEVICE tab no longer hammers the relay away. **Waits on the user**: Tailscale on the public n8n's machine ((a home address)) and the relay's Forward to the Mac's Tailscale name -- or the server on roverbyteseer (C-82); at home, a DHCP reservation for (a home address) (docs/REMOTE.md). ***2026-10-11 (the user: \"change the relay to .197 for now\")***: *the Mac had come home as (a home address), so the relay timed out even at home; the live Forward now says (a home address) (by the n8n API, nothing else touched), and a test through the public webhook got the companion's own 401 in 0.5 s. Still the stopgap: the address moves again unless reserved, or Tailscale on (a home address).*"
       },
       {
        "id": 13,
@@ -12935,7 +12935,7 @@
        "value": ""
       }
      ],
-     "description": "**The relay reaches the companion wherever the Mac is** (*the user, 2026-10-08: \"tts was called only in the morning ... it is something else, can u check why\"*). Found: the companion relay forwards to the Mac at 10.0.0.100 on the home network -- refused all day on 8 Oct, and out of reach that evening with the Mac on another network; the voice server was named by its home address too.",
+     "description": "**The relay reaches the companion wherever the Mac is** (*the user, 2026-10-08: \"tts was called only in the morning ... it is something else, can u check why\"*). Found: the companion relay forwards to the Mac at (a home address) on the home network -- refused all day on 8 Oct, and out of reach that evening with the Mac on another network; the voice server was named by its home address too.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -14050,7 +14050,7 @@
        "value": ""
       }
      ],
-     "description": "**At home, the widget's FEED was \"kept until home answers\", and the app's choice of a daemon for it never arrived** (*the user, 2026-10-11, re-paired by `<the computer>.local:4730` after the Mac's address moved off 10.0.0.100*). Home is asked for 2.5 s before the relay; a slow answer (the .local name looked up) lost that race, and the relay, still pointed at 10.0.0.100, could not reach the companion either -- reads fell back to what the phone kept and looked fine, writes were kept or lost.",
+     "description": "**At home, the widget's FEED was \"kept until home answers\", and the app's choice of a daemon for it never arrived** (*the user, 2026-10-11, re-paired by `<the computer>.local:4730` after the Mac's address moved off (a home address)*). Home is asked for 2.5 s before the relay; a slow answer (the .local name looked up) lost that race, and the relay, still pointed at (a home address), could not reach the companion either -- reads fell back to what the phone kept and looked fine, writes were kept or lost.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -18231,7 +18231,7 @@
       {
        "id": 12,
        "name": "State",
-       "value": "***BUILT 2026-10-16***: *`firmware/box3/daemon-box3.yaml` -- ESPHome's own BOX-3 voice assistant (esphome/wake-word-voice-assistants a159d9a, Apache 2.0) with the screen made the daemon's face: GET /api/device/face (its revision, the daemon's name, the den) every 20 s, the fourteen pictures /art/face/<phase>-<0/1>.png fetched again only when it changes (server/src/face.ts draws them: the den, the daemon sized to the screen in its expression, a blink, the phase's mark, a speech bubble), ESPHome's casita as each one's placeholder; what was said on the floor; a tap asks without the wake word; HA gains \"Companion address\" and \"Daemon\". Its device picture in DEVICES (Espressif). `box3.sh` builds with its own PlatformIO and ESPHome venv. Validated and compiled with ESPHome 2026.9.1. ***FLASHED 2026-10-16*** *by cable over ESPHome's factory firmware (2025.5.0, no API key): it kept its saved Wi-Fi (10.0.0.191) and the companion lists it as esp32-s3-box-3-52af30 -- with no daemon yet, as all eight away are in other devices, so it shows ESPHome's own pictures until one is chosen on DEVICES. Seen on the box: a whole frame is ~280 ms, so it holds still while listening and asks after its face only while idle (703ad6b). Home Assistant's reconnection not yet seen. 2026-10-16 evening: SEEKMUSAI moved into it from the T-Embed (unseen since 10-09); the companion's pictures now say their length (d8889c5: online_image never finished a chunked one) and all fourteen arrive, ~4.5 KB in under half a second each. Another session flashed the companion's Cardputer build onto it by mistake (four times); restored with box3.sh upload, its saved Wi-Fi intact. MACs are in the memory note board-macs-on-the-cable.* Mouths: `server/tools/mouths.ts` suggests one for 43 of the 44 daemons with checked eyes (data/mouths.suggested.json); none drawn until checked into faces.json. ***24 checked 2026-10-16*** (by Claude on the user's go-ahead, \"keep it going\", from the named sheet in DAEMONS qa 16Oct2026 C138 13): archiver, backdoor, bootrom, breathing, crackle, crank, deadlock, dread, echo, glidepath, hashcode, lilendian, mood, pending, pilot, premise, release, residual, sparring, unbranched, witness, and the visor faces caremusai, codemusai, lensmusai (a light bar, the eye's own colour). The rest -- artsai, axiomkick, cathode, cunning, daydream, delta, emergence, hunch, learnrate, primer, relay, respawn, rovercub, seekmusai, shell, shiftleft, torpor, unspoken, warmup; lookout has no suggestion -- speak with a speech bubble.*"
+       "value": "***BUILT 2026-10-16***: *`firmware/box3/daemon-box3.yaml` -- ESPHome's own BOX-3 voice assistant (esphome/wake-word-voice-assistants a159d9a, Apache 2.0) with the screen made the daemon's face: GET /api/device/face (its revision, the daemon's name, the den) every 20 s, the fourteen pictures /art/face/<phase>-<0/1>.png fetched again only when it changes (server/src/face.ts draws them: the den, the daemon sized to the screen in its expression, a blink, the phase's mark, a speech bubble), ESPHome's casita as each one's placeholder; what was said on the floor; a tap asks without the wake word; HA gains \"Companion address\" and \"Daemon\". Its device picture in DEVICES (Espressif). `box3.sh` builds with its own PlatformIO and ESPHome venv. Validated and compiled with ESPHome 2026.9.1. ***FLASHED 2026-10-16*** *by cable over ESPHome's factory firmware (2025.5.0, no API key): it kept its saved Wi-Fi ((a home address)) and the companion lists it as esp32-s3-box-3-52af30 -- with no daemon yet, as all eight away are in other devices, so it shows ESPHome's own pictures until one is chosen on DEVICES. Seen on the box: a whole frame is ~280 ms, so it holds still while listening and asks after its face only while idle (703ad6b). Home Assistant's reconnection not yet seen. 2026-10-16 evening: SEEKMUSAI moved into it from the T-Embed (unseen since 10-09); the companion's pictures now say their length (d8889c5: online_image never finished a chunked one) and all fourteen arrive, ~4.5 KB in under half a second each. Another session flashed the companion's Cardputer build onto it by mistake (four times); restored with box3.sh upload, its saved Wi-Fi intact. MACs are in the memory note board-macs-on-the-cable.* Mouths: `server/tools/mouths.ts` suggests one for 43 of the 44 daemons with checked eyes (data/mouths.suggested.json); none drawn until checked into faces.json. ***24 checked 2026-10-16*** (by Claude on the user's go-ahead, \"keep it going\", from the named sheet in DAEMONS qa 16Oct2026 C138 13): archiver, backdoor, bootrom, breathing, crackle, crank, deadlock, dread, echo, glidepath, hashcode, lilendian, mood, pending, pilot, premise, release, residual, sparring, unbranched, witness, and the visor faces caremusai, codemusai, lensmusai (a light bar, the eye's own colour). The rest -- artsai, axiomkick, cathode, cunning, daydream, delta, emergence, hunch, learnrate, primer, relay, respawn, rovercub, seekmusai, shell, shiftleft, torpor, unspoken, warmup; lookout has no suggestion -- speak with a speech bubble.*"
       },
       {
        "id": 13,
@@ -21961,7 +21961,7 @@
       {
        "id": 12,
        "name": "State",
-       "value": "***DONE 2026-10-22*** -- the screen (hub/screen.py, aa783b3, 00db395) shows the companions, their daemons and a held-for pairing code with the address and the tailnet name; the hub serves the site (controller session e86ebcc, 5c259bd; syncCompanion.sh site and deploy.sh, e4c27cd), and a browser at 10.0.0.69:4730, CoreMP135.local:4730 or coremp135:4730 on the tailnet pairs once with the screen's code (the user paired one, 2026-10-22). **Left**: the touch calibrated (taps by place); a QR code beside the digits. ***The QR, the app's half, 2026-11-11***: *PairScreen reads `daemons://pair?server=<encoded>&code=<six digits>` (the camera's link, the initial URL or the url event), only unpaired on the phone; fills both boxes and pairs at once (`pairLink`: http(s) addresses only, six digits only). Not yet scanned on a device.*"
+       "value": "***DONE 2026-10-22*** -- the screen (hub/screen.py, aa783b3, 00db395) shows the companions, their daemons and a held-for pairing code with the address and the tailnet name; the hub serves the site (controller session e86ebcc, 5c259bd; syncCompanion.sh site and deploy.sh, e4c27cd), and a browser at (a home address):4730, CoreMP135.local:4730 or coremp135:4730 on the tailnet pairs once with the screen's code (the user paired one, 2026-10-22). **Left**: the touch calibrated (taps by place); a QR code beside the digits. ***The QR, the app's half, 2026-11-11***: *PairScreen reads `daemons://pair?server=<encoded>&code=<six digits>` (the camera's link, the initial URL or the url event), only unpaired on the phone; fills both boxes and pairs at once (`pairLink`: http(s) addresses only, six digits only). Not yet scanned on a device.*"
       },
       {
        "id": 13,
@@ -23882,7 +23882,7 @@
        "value": ""
       }
      ],
-     "description": "**Talk that never makes a device wait, ready for the hub's Module LLM** (*the user, 2026-10-22: \"have we added the ax630 ai board support to the hub -- and allowed the devices to use it? maybe we need to plan since many boards connect to this device and we need it to be as quick as possible for replies to not lag the device ui\"; \"yes write the plan and start on the async flow\"*): docs/HUB.md Phase 5 holds the plan (six points). First: a talk answered at once with an id and fetched when ready -- the server's queue, the app and the Tab5; the one-request form kept for the boards until the hardware lane moves them. Then the written lines for care and greetings; then the module as a provider with its deadline (the hardware lane: the module, its models, the measurements). **The house provider (2026-10-27; the user: \"lets also get the ax630 voice recognize, tts, and llm for the daemons and optionally index (driven by a global setting)\", and the standalone AX630 board too)**: `server/src/ai/house.ts` -- every module in the store's `ai.modules` is a worker, one talk at a time each; hearing, thinking and voice on the module; LATE (none free, or no first words in 2 s) goes to n8n, and with n8n unreachable the module is waited on. `talk.provider` \"module\" (the default once a module is known) and one global `index.voice` (\"n8n\", the cloned voice, by default; or \"module\"), both in SETTINGS. `setModules(store, list)` keeps only modules whose /v1/models answers -- the hardware lane's discovery (`ai/discover.ts`: the hub's link at 192.168.50.2, the board by the address the user gives) calls it; `POST /api/ai/modules` does it by hand. A WAV reaches the boards as 16 kHz PCM in plain TS (`ai/wav.ts`), no ffmpeg. **Written lines built** (45c0974): a care (feed, water, train, sleep, wake) answered at once with `said` from /api/device/interact, a hello from GET /api/device/greet -- by mood band and the day, 36 characters at most, DRAFT, no model (server/src/lines.ts); the boards showing `said` is the hardware lane's. Still to come: a live run once the Mate is cabled.",
+     "description": "**Talk that never makes a device wait, ready for the hub's Module LLM** (*the user, 2026-10-22: \"have we added the ax630 ai board support to the hub -- and allowed the devices to use it? maybe we need to plan since many boards connect to this device and we need it to be as quick as possible for replies to not lag the device ui\"; \"yes write the plan and start on the async flow\"*): docs/HUB.md Phase 5 holds the plan (six points). First: a talk answered at once with an id and fetched when ready -- the server's queue, the app and the Tab5; the one-request form kept for the boards until the hardware lane moves them. Then the written lines for care and greetings; then the module as a provider with its deadline (the hardware lane: the module, its models, the measurements). **The house provider (2026-10-27; the user: \"lets also get the ax630 voice recognize, tts, and llm for the daemons and optionally index (driven by a global setting)\", and the standalone AX630 board too)**: `server/src/ai/house.ts` -- every module in the store's `ai.modules` is a worker, one talk at a time each; hearing, thinking and voice on the module; LATE (none free, or no first words in 2 s) goes to n8n, and with n8n unreachable the module is waited on. `talk.provider` \"module\" (the default once a module is known) and one global `index.voice` (\"n8n\", the cloned voice, by default; or \"module\"), both in SETTINGS. `setModules(store, list)` keeps only modules whose /v1/models answers -- the hardware lane's discovery (`ai/discover.ts`: the hub's link at (a home address), the board by the address the user gives) calls it; `POST /api/ai/modules` does it by hand. A WAV reaches the boards as 16 kHz PCM in plain TS (`ai/wav.ts`), no ffmpeg. **Written lines built** (45c0974): a care (feed, water, train, sleep, wake) answered at once with `said` from /api/device/interact, a hello from GET /api/device/greet -- by mood band and the day, 36 characters at most, DRAFT, no model (server/src/lines.ts); the boards showing `said` is the hardware lane's. Still to come: a live run once the Mate is cabled.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -24692,7 +24692,7 @@
        "value": ""
       }
      ],
-     "description": "**One app: the game, the companion, the LIBRARY and the NOTEBOOK -- iPad first, then the phone** (*the user, 2026-10-24, through the game session: \"the iPad should be the ultimate app ... it should contain the game itself, the companion widgets, all from the iPad app ... first an iOS app -> tablet >> phone ... even just by getting the app you can plan the game, bring companions into your world, train/level them up\"; \"one iOS app that combines the game / the companion / library / notebook ... so people can play, set the companion, without going too deep -- this self-contained system\"; \"full INDEX cards with margins (coloured by understanding gleaned)\"*). The user decided: daemons-companion's app grows into it (no new app); the game is never bundled -- the player gives their own FireRed or LeafGreen once, the app applies our BPS patch on the device (the releases' four, checked by SHA-1) and plays it with an mGBA core (the playground's EmulatorJS in a webview, or native); the companion's server logic runs in the app, so no hub or Mac is needed, and the hub and boards pair with it as extras. Where it starts: hosting alone (C-111, local.ts) already runs server/src/routes.ts on the device. Then (the user, 2026-10-25, through the Subtle Layer session: \"in both the iphone or ios app... i want the game integrated, so u can play and use devices... this way we me or my mom can use all the routines and features of the game and companion and site, AI and assistant -- all from the one iphone/ios APP including the library, the subtle layer, and book and guide\"): the iPhone as well as the iPad; the boards driven from the app (routines, remotes, the casino); talking with the daemon and the assistant (C-65, C-66, Home Assistant, the hub's Module LLM, C-180); everything the site does; THE SUBTLE LAYER and the GUIDE; and simple enough for their mom. The game lane's half is DAEMONS T-453 (the patches and hashes as data, full INDEX cards with OPUS margins and the understandings' colours, save layouts, the planner's maps and routes).",
+     "description": "**One app: the game, the companion, the LIBRARY and the NOTEBOOK -- iPad first, then the phone** (*the user, 2026-10-24, through the game session: \"the iPad should be the ultimate app ... it should contain the game itself, the companion widgets, all from the iPad app ... first an iOS app -> tablet >> phone ... even just by getting the app you can plan the game, bring companions into your world, train/level them up\"; \"one iOS app that combines the game / the companion / library / notebook ... so people can play, set the companion, without going too deep -- this self-contained system\"; \"full INDEX cards with margins (coloured by understanding gleaned)\"*). The user decided: daemons-companion's app grows into it (no new app); the game is never bundled -- the player gives their own FireRed or LeafGreen once, the app applies our BPS patch on the device (the releases' four, checked by SHA-1) and plays it with an mGBA core (the playground's EmulatorJS in a webview, or native); the companion's server logic runs in the app, so no hub or Mac is needed, and the hub and boards pair with it as extras. Where it starts: hosting alone (C-111, local.ts) already runs server/src/routes.ts on the device. Then (the user, 2026-10-25, through the Subtle Layer session: \"in both the iphone or ios app... i want the game integrated, so u can play and use devices... this way we can use all the routines and features of the game and companion and site, AI and assistant -- all from the one iphone/ios APP including the library, the subtle layer, and book and guide\"): the iPhone as well as the iPad; the boards driven from the app (routines, remotes, the casino); talking with the daemon and the assistant (C-65, C-66, Home Assistant, the hub's Module LLM, C-180); everything the site does; THE SUBTLE LAYER and the GUIDE; and simple enough for anyone. The game lane's half is DAEMONS T-453 (the patches and hashes as data, full INDEX cards with OPUS margins and the understandings' colours, save layouts, the planner's maps and routes).",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -24713,6 +24713,25 @@
        "notes": "",
        "private_notes": false,
        "updated_on": "2026-12-01T01:54:12Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-07T20:40:02Z",
+       "details": [
+        {
+         "name": "description",
+         "new_value": "(2030 characters: in Redmine)",
+         "old_value": "(2046 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2023,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:02Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -24739,7 +24758,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:54:12Z",
+     "updated_on": "2026-12-07T20:40:02Z",
      "watchers": []
     },
     {
@@ -52503,7 +52522,7 @@
        "value": ""
       }
      ],
-     "description": "**Away on Tailscale, the phone reaches home on the tailnet before the relay** (*the user, 2026-11-16, away on another Wi-Fi with Tailscale on: some INDEX voices did not play and the talk answered in the iPhone's own voice -- \"the built-in voice only when home truly can't be reached\"*). Found: the phone holds one home address, the one paired with (the hub's QR gives `10.0.0.69`); no node on the tailnet routes the home network, so away the phone went straight to the relay, and a voice streamed from the hub was then fetched at `10.0.0.69` too.",
+     "description": "**Away on Tailscale, the phone reaches home on the tailnet before the relay** (*the user, 2026-11-16, away on another Wi-Fi with Tailscale on: some INDEX voices did not play and the talk answered in the iPhone's own voice -- \"the built-in voice only when home truly can't be reached\"*). Found: the phone holds one home address, the one paired with (the hub's QR gives `(a home address)`); no node on the tailnet routes the home network, so away the phone went straight to the relay, and a voice streamed from the hub was then fetched at `(a home address)` too.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -55509,7 +55528,7 @@
        "value": null
       }
      ],
-     "description": "**THE ROVERBYTESEER NETWORK: project subdomains under daemons.codemusic.ca** (*the user, 2026-11-18: \"we will add new subdomains for the roverbyte seer network -- including n8n, redmine access, a future redmine-dashboard\"; Apache chosen over a tunnel, webhooks only for now*): the Mac Mini Server's Apache (10.0.0.150, which the router sends 80/443 to) proxies new names to roverbyteseer (10.0.0.136): n8n.daemons.codemusic.ca (webhooks only, for now -- it retires the public relay on n8n.codemusic.ca, which stays im1ac's), projects.daemons.codemusic.ca (Redmine; its admin password changed first), dashboard.daemons.codemusic.ca (the agentic dashboard), later api.daemons.codemusic.ca (C-278's exchange, revised from a Cloudflare Tunnel: the domain's DNS is at WHC). A DNS record at WHC per name (the user), the vhosts and one Let's Encrypt certificate for them (by ssh, once the user turns on Remote Login). im1ac keeps its n8n and Musai.",
+     "description": "**THE ROVERBYTESEER NETWORK: project subdomains under daemons.codemusic.ca** (*the user, 2026-11-18: \"we will add new subdomains for the roverbyte seer network -- including n8n, redmine access, a future redmine-dashboard\"; Apache chosen over a tunnel, webhooks only for now*): the Mac Mini Server's Apache ((a home address), which the router sends 80/443 to) proxies new names to roverbyteseer ((a home address)): n8n.daemons.codemusic.ca (webhooks only, for now -- it retires the public relay on n8n.codemusic.ca, which stays im1ac's), projects.daemons.codemusic.ca (Redmine; its admin password changed first), dashboard.daemons.codemusic.ca (the agentic dashboard), later api.daemons.codemusic.ca (C-278's exchange, revised from a Cloudflare Tunnel: the domain's DNS is at WHC). A DNS record at WHC per name (the user), the vhosts and one Let's Encrypt certificate for them (by ssh, once the user turns on Remote Login). im1ac keeps its n8n and Musai.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -55527,7 +55546,7 @@
         }
        ],
        "id": 369,
-       "notes": "**Step 1 done, 2026-11-23** (ops lane): three vhosts on the Mac mini (ssh codemusic@10.0.0.150), dropped into /etc/apache2/other/ (already globbed in; httpd.conf untouched), apachectl -t then graceful:\n- daemons-n8n.conf: **n8n.daemons.codemusic.ca** -> roverbyteseer 10.0.0.136:5678, **/webhook/ only** (the user, 2026-11-18); every other path is 404, so the editor and API stay on the tailnet.\n- daemons-projects.conf: **projects.daemons.codemusic.ca** -> Redmine 10.0.0.136:3333, public behind Redmine's own sign-in (the user, 2026-11-23). admin/admin was already refused.\n- daemons-dashboard.conf: **dashboard.daemons.codemusic.ca** answers 503 until EUDAIMONIA runs on roverbyteseer (the user, 2026-11-23: wait for roverbyteseer).\nChecked on the Mac mini by Host: codemusic.ca and projects.codemusic.ca still 200; projects.daemons 200; n8n.daemons /webhook/x reaches n8n's own 404, /rest/login is Apache's 404. (n8n.codemusic.ca, the iMac's, times out as before.)\n**Next:** the user adds three CNAMEs at WHC (n8n.daemons, projects.daemons, dashboard.daemons -> codemusic.ca); then `certbot certonly --webroot -w /var/www/letsencrypt --cert-name codemusic.ca --expand` with the lineage's 16 names plus the three, and a graceful. Until then HTTPS on the new names shows codemusic.ca's certificate.",
+       "notes": "**Step 1 done, 2026-11-23** (ops lane): three vhosts on the Mac mini (ssh codemusic@(a home address)), dropped into /etc/apache2/other/ (already globbed in; httpd.conf untouched), apachectl -t then graceful:\n- daemons-n8n.conf: **n8n.daemons.codemusic.ca** -> roverbyteseer (a home address):5678, **/webhook/ only** (the user, 2026-11-18); every other path is 404, so the editor and API stay on the tailnet.\n- daemons-projects.conf: **projects.daemons.codemusic.ca** -> Redmine (a home address):3333, public behind Redmine's own sign-in (the user, 2026-11-23). admin/admin was already refused.\n- daemons-dashboard.conf: **dashboard.daemons.codemusic.ca** answers 503 until EUDAIMONIA runs on roverbyteseer (the user, 2026-11-23: wait for roverbyteseer).\nChecked on the Mac mini by Host: codemusic.ca and projects.codemusic.ca still 200; projects.daemons 200; n8n.daemons /webhook/x reaches n8n's own 404, /rest/login is Apache's 404. (n8n.codemusic.ca, the iMac's, times out as before.)\n**Next:** the user adds three CNAMEs at WHC (n8n.daemons, projects.daemons, dashboard.daemons -> codemusic.ca); then `certbot certonly --webroot -w /var/www/letsencrypt --cert-name codemusic.ca --expand` with the lineage's 16 names plus the three, and a graceful. Until then HTTPS on the new names shows codemusic.ca's certificate.",
        "private_notes": false,
        "updated_on": "2026-11-24T00:16:33Z",
        "user": {
@@ -61917,7 +61936,7 @@
        "created_on": "2026-11-22T14:41:48Z",
        "details": [],
        "id": 260,
-       "notes": "Flashed bcca8524 to t-watch-ultra-f351d4 (HELLO and MAC checked) 2026-11-22. The freeze, read on the cable: away from the hub's network (the watch on BELL310, the hub at 10.0.0.69), every call goes through the relay (n8n, then home) and takes 3-9 s -- state 8.8 s, battle, remotes, listen, beacon ~4 s each -- even with the phone linked, because the phone forwards only TICK/UNTICK and a few lines, not general requests. Off the cable the loop defers to the outbox task, on it (usbLive) it does not. The clock: waits on a day's wear to see whether it still slips.",
+       "notes": "Flashed bcca8524 to t-watch-ultra-f351d4 (HELLO and MAC checked) 2026-11-22. The freeze, read on the cable: away from the hub's network (the watch on BELL310, the hub at (a home address)), every call goes through the relay (n8n, then home) and takes 3-9 s -- state 8.8 s, battle, remotes, listen, beacon ~4 s each -- even with the phone linked, because the phone forwards only TICK/UNTICK and a few lines, not general requests. Off the cable the loop defers to the outbox task, on it (usbLive) it does not. The clock: waits on a day's wear to see whether it still slips.",
        "private_notes": false,
        "updated_on": "2026-11-22T14:41:48Z",
        "user": {
@@ -73069,7 +73088,7 @@
        "value": null
       }
      ],
-     "description": "**engine.daemons.codemusic.ca on the Mac mini: THE ENGINE ROOM from outside, behind the Apache password** (*the user, 2026-11-23 (C-499)*): C-499's hub half is live (companion d8182da9): the hub takes the public name engine.daemons.codemusic.ca only with a proxy's X-Forwarded-For, and from there opens nothing but the page, its pictures and pairing without a paired key. Once the user adds CNAME engine.daemons -> codemusic.ca at WHC: on the Mac mini, /etc/apache2/other/daemons-engine.conf proxying to the hub over the home network, http://10.0.0.69:4730 (daemons-hearth; never the tailnet), Host preserved (ProxyPreserveHost On), the same Apache password in front as dashboard.daemons (E-18), certbot's codemusic.ca lineage expanded to the name (a dry run first). Check: 401 without the password over a valid certificate; with it, /admin/ 200 and /api/games 401 until the browser is paired (KEYS makes a code)",
+     "description": "**engine.daemons.codemusic.ca on the Mac mini: THE ENGINE ROOM from outside, behind the Apache password** (*the user, 2026-11-23 (C-499)*): C-499's hub half is live (companion d8182da9): the hub takes the public name engine.daemons.codemusic.ca only with a proxy's X-Forwarded-For, and from there opens nothing but the page, its pictures and pairing without a paired key. Once the user adds CNAME engine.daemons -> codemusic.ca at WHC: on the Mac mini, /etc/apache2/other/daemons-engine.conf proxying to the hub over the home network, http://(a home address):4730 (daemons-hearth; never the tailnet), Host preserved (ProxyPreserveHost On), the same Apache password in front as dashboard.daemons (E-18), certbot's codemusic.ca lineage expanded to the name (a dry run first). Check: 401 without the password over a valid certificate; with it, /admin/ 200 and /api/games 401 until the browser is paired (KEYS makes a code)",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -73124,7 +73143,7 @@
         }
        ],
        "id": 457,
-       "notes": "**Live, 2026-11-24** (ops lane). On the Mac mini (no repository change; the hub half is companion d8182da9):\n- **/etc/apache2/other/daemons-engine.conf**, modelled on daemons-play.conf: :80 redirects to https (ACME webroot kept open); :443 proxies to the hub over the home network, **http://10.0.0.69:4730** (daemons-hearth, never the tailnet), ProxyPreserveHost On, X-Forwarded-Proto https, a WebSocket rule, behind the **dashboard's Apache password** (AuthUserFile /private/etc/apache2/dashboard.htpasswd, untouched). Logs: engine_daemons_{error,access}.log.\n- certbot's **codemusic.ca** lineage expanded to 21 names with engine.daemons.codemusic.ca (webroot /var/www/letsencrypt; dry run first, passed). Runs to 2027-02-22. apachectl -t, graceful.\n- **Checked** (by the public name against 10.0.0.150; DNS resolves to 174.116.92.58): the certificate verifies and names engine.daemons; /admin/ and /api/games answer **401 without the password**; dashboard. and play. still 401, codemusic.ca still 200. The hub, asked from the Mac mini exactly as the proxy asks (Host engine.daemons, X-Forwarded-For): /admin/ **200**, /api/games **401** (wants a paired key), and **403** without the hops.\n- **Not checked by me:** the round trip *with* the Apache password, which only the user holds. Open https://engine.daemons.codemusic.ca/admin/ once, sign in with the dashboard's password, then pair the browser (KEYS makes a code).",
+       "notes": "**Live, 2026-11-24** (ops lane). On the Mac mini (no repository change; the hub half is companion d8182da9):\n- **/etc/apache2/other/daemons-engine.conf**, modelled on daemons-play.conf: :80 redirects to https (ACME webroot kept open); :443 proxies to the hub over the home network, **http://(a home address):4730** (daemons-hearth, never the tailnet), ProxyPreserveHost On, X-Forwarded-Proto https, a WebSocket rule, behind the **dashboard's Apache password** (AuthUserFile /private/etc/apache2/dashboard.htpasswd, untouched). Logs: engine_daemons_{error,access}.log.\n- certbot's **codemusic.ca** lineage expanded to 21 names with engine.daemons.codemusic.ca (webroot /var/www/letsencrypt; dry run first, passed). Runs to 2027-02-22. apachectl -t, graceful.\n- **Checked** (by the public name against (a home address); DNS resolves to 174.116.92.58): the certificate verifies and names engine.daemons; /admin/ and /api/games answer **401 without the password**; dashboard. and play. still 401, codemusic.ca still 200. The hub, asked from the Mac mini exactly as the proxy asks (Host engine.daemons, X-Forwarded-For): /admin/ **200**, /api/games **401** (wants a paired key), and **403** without the hops.\n- **Not checked by me:** the round trip *with* the Apache password, which only the user holds. Open https://engine.daemons.codemusic.ca/admin/ once, sign in with the dashboard's password, then pair the browser (KEYS makes a code).",
        "private_notes": false,
        "updated_on": "2026-11-24T06:22:42Z",
        "user": {
@@ -86461,7 +86480,7 @@
        "value": null
       }
      ],
-     "description": "**The daemon looks asleep (a Z) when it is not, and care from another device is not seen** (*the user, 2026-11-26*): On the iPhone and iPad (and the widgets) the daemon showed a Z just after waking; mom said she had cared for it but it said she had not. Check the sleep state and the shared care log on every device.",
+     "description": "**The daemon looks asleep (a Z) when it is not, and care from another device is not seen** (*the user, 2026-11-26*): On the iPhone and iPad (and the widgets) the daemon showed a Z just after waking; someone who had cared for it on another device was told they had not. Check the sleep state and the shared care log on every device.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -86484,7 +86503,7 @@
        "created_on": "2026-11-30T20:17:36Z",
        "details": [],
        "id": 622,
-       "notes": "The user's choice, 2026-11-30 (multiple choice): move the relay to roverbyteseer; the iMac's n8n and its older projects stay as they are. Done: the relay workflow (n8n/companion relay.json, filled in privately) is active on roverbyteseer's n8n, forwarding to the hub at 10.0.0.69:4730; public at https://n8n.daemons.codemusic.ca/webhook/companion (the Mac mini's existing proxy; only /webhook/daemon/ is gated by its shared secret). Tested end to end: an unpaired key gets the hub's own 401. The hub's relay.url now names it. Each phone learns it the next time its app opens at home (or over Tailscale) -- mom's phone needs one open on the home Wi-Fi, then her care reaches the hub from anywhere. Waiting on the user's look that the Z and her care are right after that.",
+       "notes": "The user's choice, 2026-11-30 (multiple choice): move the relay to roverbyteseer; the iMac's n8n and its older projects stay as they are. Done: the relay workflow (n8n/companion relay.json, filled in privately) is active on roverbyteseer's n8n, forwarding to the hub at (a home address):4730; public at https://n8n.daemons.codemusic.ca/webhook/companion (the Mac mini's existing proxy; only /webhook/daemon/ is gated by its shared secret). Tested end to end: an unpaired key gets the hub's own 401. The hub's relay.url now names it. Each phone learns it the next time its app opens at home (or over Tailscale) -- mom's phone needs one open on the home Wi-Fi, then her care reaches the hub from anywhere. Waiting on the user's look that the Z and her care are right after that.",
        "private_notes": false,
        "updated_on": "2026-11-30T20:17:36Z",
        "user": {
@@ -86566,6 +86585,25 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:40:03Z",
+       "details": [
+        {
+         "name": "description",
+         "new_value": "(331 characters: in Redmine)",
+         "old_value": "(316 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2024,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:03Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -86588,7 +86626,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T17:36:51Z",
+     "updated_on": "2026-12-07T20:40:03Z",
      "watchers": []
     },
     {
@@ -97426,7 +97464,7 @@
        "created_on": "2026-12-01T04:14:29Z",
        "details": [],
        "id": 1360,
-       "notes": "THE AETHER is live on its public name (the user added the CNAMEs, 2026-11-30):\n- Mac mini: /etc/apache2/other/daemons-aether.conf -- aether.daemons.codemusic.ca proxies to the hub (10.0.0.69:4730), no Apache password; ether.daemons.codemusic.ca 301s to it (http and https). The codemusic.ca certificate expanded to both names (dry run first; 28 names, to 2027-02-28).\n- Checked over https: / and /admin/ and /api/status 302 to /hoard/ (the hub answers only the gallery there); the sign-in's rpId is aether.daemons.codemusic.ca; a throwaway member made a passkey with its code, signed out, signed in again with it, signed out (401 after), and was removed.\n- Found and fixed while checking: every sign-out left its key's line in the hoard's people behind. Hoard.prunePeople() on sign-out and member removal (companion 546a2b2e, deployed; 208 test files pass).\nNext: the household's own members, made in THE ENGINE ROOM's ITS MEMBERS.",
+       "notes": "THE AETHER is live on its public name (the user added the CNAMEs, 2026-11-30):\n- Mac mini: /etc/apache2/other/daemons-aether.conf -- aether.daemons.codemusic.ca proxies to the hub ((a home address):4730), no Apache password; ether.daemons.codemusic.ca 301s to it (http and https). The codemusic.ca certificate expanded to both names (dry run first; 28 names, to 2027-02-28).\n- Checked over https: / and /admin/ and /api/status 302 to /hoard/ (the hub answers only the gallery there); the sign-in's rpId is aether.daemons.codemusic.ca; a throwaway member made a passkey with its code, signed out, signed in again with it, signed out (401 after), and was removed.\n- Found and fixed while checking: every sign-out left its key's line in the hoard's people behind. Hoard.prunePeople() on sign-out and member removal (companion 546a2b2e, deployed; 208 test files pass).\nNext: the household's own members, made in THE ENGINE ROOM's ITS MEMBERS.",
        "private_notes": false,
        "updated_on": "2026-12-01T04:14:29Z",
        "user": {
@@ -122850,7 +122888,7 @@
        "value": ""
       }
      ],
-     "description": "~~**Every daemon sprite is remade for the GBA** (*planned 2026-09-17*). **The 33 drawn so far were made for the Game Boy engine and ALL are remade — 31 are 4-tone art centred at native size, and even PING and DEADLOCK, drawn to 9.4's amended spec, predate the decisions below.** ***Scope, measured***: *about 190–200 species a player can meet or evolve into* (**145 met directly — wild, gift, static, trade, and the parties of trainers who can actually be battled — plus what they evolve into; the count is approximate because the starters, the MUSAI line and ARTSAI are given by paths the `givemon` scan does not see**); **everything else in `trainers.h` keeps vanilla's under the portraits' cut-off.** ***Per species, two drawings***: *a front and a back, in neutral greys*; **`gbasprite.py` applies colour and DERIVES the party icon and the overworld sprite** (*icons cannot carry the type colour — vanilla has three icon palettes*). ***Decided 2026-09-17***: **the rich 64px standard for all; a contact sheet per batch of about ten, approved before it is built; waves in the order a player meets them** — *Routes 1–4, Viridian Forest and the CALLOW and SLATE rosters first, THE MARGINS last in their own register.* ***Each batch***: *draft → contact sheet → greyscale cleanup → `gbasprite.py --write` → four ROMs → decode check (at the sprite's real geometry) and bytes in ROM → census.* ***BLOCKED on two things***: ~~**(1) a generator this session can reach**~~ — ***resolved 2026-09-17: ComfyUI at `roverbyteseer.local:8008` with `pixelArtDiffusionXL_spriteShaper`, driven by `tools/spriteforge.py` (see `ai/README.md`)*** — *`daemon/sprite`'s backends are Bonsai (local) and Gemini via OpenRouter; pixelbyte is a local ComfyUI running `pixelArtDiffusionXL_spriteShaper`; on 2026-09-17 the n8n relay (10.0.0.136:5678), ComfyUI (:8008) and Bonsai (:8000) all refused connections from this Mac, and pixelbyte's scripts are not installed here — so the comparison the user asked for (`daemon/sprite` against pixelbyte on the same species) waits on one of them;* ~~**(2) the STREAK colour rule**~~ — ***decided 2026-09-17 and written as 9.4's amendment (v11.209)***: *the streaks are the types of the moves a daemon KNOWS, one per move slot; the body keeps its own type; species-only views show them blank.* **So each drawing now also marks four streak regions, and the engine half is T-132.** ***The recipe, settled on NIBBLE 2026-09-17*** (*`ai/README.md`, `tools/cleandraft.py`*): **512² — the model's 8px grid makes that the 64px frame, ~23 s a view; one seed, and two mirrored prompts, \"front view, facing the viewer\" and \"rear view, facing away\"; a MID-grey body asked for by name; `cleandraft.py` takes the background by flood fill, writes transparency and paints the four streak markers.** *NIBBLE's contact sheet (Index blank, wild, four taught types, back) was the recipe's test, not batch 1's approval — the drafts are not in the game.* ***BATCH 1 BUILT 2026-09-17*** (*sheets approved the same day; `gfx/drafts/batch1/`*): **ROVERCUB, LABEL, CLUSTER, PACKET, NIBBLE, CRAWLER, SCRAPER, PENDING, BUFFER, SPIKE** — *front, back, palette and icon in all four ROMs byte for byte, both views decoding to the source at 64×64, the ten icon palette indices set from `gbasprite.py`'s fit, `streaks.h` marking exactly these ten.* ***Drawn from their approved concepts, not from prompts alone***: *`tools/prepconcept.py` sets each old drawing on a chroma-green key and `spriteforge.py i2i` redraws it at 512 and denoise 0.55; `tools/contactsheet.py` draws the sheet through `gbasprite.py`'s own colouring.* ***Found on the way***: **`gbasprite.py` read the Game Boy build's frozen names, so LABEL and CLUSTER would have been built from the old art** (*`GBA_NAME` now maps LABL and CLUSTR*); **PACKET's and SPIKE's overworld objects have no palette slot to go to — T-133.** ***The in-battle acceptance test PASSED 2026-09-17 in the T-136 theatre*** — *a wild ROVERCUB taught four routines of four types took their streak colours in battle, and the Index drew it blank grey.* ***BATCH 2 BUILT 2026-09-18*** (engine `f3e6c10fe`; *sheets `gfx/drafts/batch2/sheet_a.png` and `sheet_b.png`, approved the same day*): **HEAP, BACKBONE, SECTOR, WORM, PREEMPT, FORK, BRANCH, PING, SUSPEND** — *SLATE's benchmark, Camper Liam and Youngster Ben, and Route 3's wild table.* ***Seven had no concept*** *and vanilla's sprites are never fed in, so they were drawn from words with the NIBBLE recipe, the body kept recognisable and the detail from the name and Index entry;* **the model draws a rear view as a front for serpents and will not draw a horn on the rabbits, so FORK and BRANCH have none, and several views took three passes and several seeds** (*`PICKS.txt` records which draft each view is; `fix.py` clears SECTOR's drawn box and the grass, and desaturates PREEMPT, which came back painted blue and orange and would have been turned red by `gbasprite.py`'s accent shift*). **PING was drawn from its concept's hummingbird, perched attempts rejected.** *Built as batch 1 was — all eighteen views decode to their drawings at 64×64 and are in all four ROMs byte for byte, with their palettes; nine icon palette indices set from the fit; `streaks.h` flags nineteen.* ***Found building it***: **`gbasprite.py` only knew the Game Boy build's 66 renames, so a species renamed only on the GBA (seven of these nine) was never looked at** — *it now adds any GBA-renamed species with art in `gfx/daemons/`;* **JIGGLYPUFF's and both NIDORANs' overworld objects join PIDGEY and PIKACHU in `OW_DEFERRED` until T-133's census** (*they stand in six maps, including Lorelei's house*). *Also found: `roverbyteseer.local` does not resolve off the home Wi-Fi; `SPRITEFORGE_HOST=http://100.67.234.4:8008` reaches it over Tailscale.* ***Noted, not decided***: *`PIXELBYTE` was suggested as a daemon name.* ***BATCH 3 BUILT 2026-09-18*** (engine `1a929ff44`; *sheets `gfx/drafts/batch3/sheet_a.png` and `sheet_b.png`, approved the same day; all eighteen views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags twenty-eight; CLEFAIRY's and PSYDUCK's overworld objects join `OW_DEFERRED` for T-133; daemon fronts 49 of 386 in `docs/sprites.md`*) ***BATCH 4 BUILT 2026-09-18*** (engine `0a489413f`; *sheets approved the same day; all twenty-two views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags thirty-nine; VOLTORB's overworld object joins `OW_DEFERRED`; daemon fronts 60 of 386*) ***BATCH 5 BUILT 2026-09-18*** (engine `41ebfa7ba`; *sheets approved the same day; all twenty-two views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags fifty; MACHOP's and MEOWTH's overworld objects join `OW_DEFERRED`, ten in all waiting on T-133; daemon fronts 65 of 386*) ***BATCH 6 BUILT 2026-09-18*** (engine `1fddaaeea`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags sixty-two; CUBONE's, FEAROW's, PIDGEOT's, SLOWPOKE's and WIGGLYTUFF's overworld objects join `OW_DEFERRED`, fifteen in all waiting on T-133; daemon fronts 72 of 386; `gfx/front/` has no concept left undrawn* — ***wrong, corrected in batch 9***) ***BATCH 7 BUILT 2026-09-18*** (engine `ee61a717c`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags seventy-four; DODUO's overworld object joins `OW_DEFERRED`, sixteen in all waiting on T-133; daemon fronts 84 of 386*) ***BATCH 8 BUILT 2026-09-18*** (engine `45c6dfd61`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags eighty-six; CHANSEY's and KANGASKHAN's overworld objects join `OW_DEFERRED`, eighteen in all waiting on T-133; daemon fronts 96 of 386*) ***BATCH 9 BUILT 2026-09-18*** (engine `8c77b10da`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags ninety-eight; MEW's, MEWTWO's and NIDORINO's overworld objects join `OW_DEFERRED`, twenty-one in all waiting on T-133; daemon fronts 99 of 386; every concept in `gfx/front/` now built, checked by name against `gfx/daemons/`*) ***BATCH 10 BUILT 2026-09-18*** (engine `e8b7a77e0`; *sheets approved the same day, HANDLER included as drawn; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 110; MACHOKE's and SEEL's overworld objects join `OW_DEFERRED`, twenty-three in all waiting on T-133; daemon fronts 111 of 386*) ***BATCH 11 BUILT 2026-09-18*** (engine `196673c67`; *sheets approved the same day; all twenty-two views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 121; SLOWBRO's overworld object joins `OW_DEFERRED`, twenty-four in all waiting on T-133; daemon fronts 122 of 386*) ***BATCH 12 BUILT 2026-09-18*** (engine `d2aed6b71`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 133; LAPRAS's overworld object joins `OW_DEFERRED`, twenty-five in all waiting on T-133; daemon fronts 134 of 386; `gbasprite.py` now reads a type from the GBA's `species_info.h` when the Game Boy has no base_stats for the species — RESENTMENT, the first beyond Kanto's 151, was skipped until it did*) ***BATCH 13 BUILT 2026-09-19*** (engine `db6b409b9`; *sheets approved the same day; all twenty views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 143; no new overworld objects; daemon fronts 144 of 386 — the start of the game through the League is redrawn but for MISSINGNO (T-163), and THE MARGINS remain*) ***BATCH 14 BUILT 2026-09-19*** (engine `4bb3707ab`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 155; no new overworld objects; daemon fronts 156 of 386; thirteen of THE MARGINS remain*) ***BATCH 15 BUILT 2026-09-19*** (engine `0e704bf90`; *sheets approved the same day; all twenty-six views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 168; daemon fronts 169 of 386*) ***EVERY DAEMON A PLAYER CAN MEET IS REDRAWN*** — **batches 1–15, 168 species with streaks, from the first route through the League and THE MARGINS.** *Left under this ticket: MISSINGNO (T-163), the backs that face forward (T-166, twenty-five), the twenty-five overworld objects (T-133), and the species the player can never meet, which keep vanilla's art by the scope written above.*: **THE MARGINS end — VIGILANCE, RUMINATE, PERIPHERY, COMFORT, GRASP, HOARDING, ILLUSION, IMITATION, STARTLE, INSTINCT, CALLOUS, REPAY, ARMOURING.** *ILLUSION took the most work: seed 42's back lost its head and antlers to the fill, seed 1917 was drawn inside a picture frame that `keep_largest` kept (the frame IS the largest shape), and the dark redraw is side-on — on T-166's list. PERIPHERY's and STARTLE's boxes cleared; four coloured drafts greyed after cleaning.*: **THE MARGINS begin — TENSION, APATHY, BLINDSPOT, WHIM, AMBUSH, HUDDLE, ALARM, RECALL, FIXATION, SIMMER, OMEN, BRISTLE**, *the first twelve of the islands' twenty-five, all from words, every view cleaned with no hand-placed box.* ***Open, for the user***: **0.6 and 8.2b give the islands their own SUBJECT and TONE (mind, where Kanto is machinery) but no visual register was ever decided**, *so they are drawn as Kanto's are. APATHY sits in a mud pool, as its entry says, and the mud keeps a brown ground under it.*: **LEMMA MIND, BULLDOZER, SINGULAR, IMPULSE, DREAD, HARDLINE, MULTICAST, TURBULENCE, DRIVE, GRIEVANCE** — *the last of the League and the champion's teams. LEMMA MIND's space is an underscore in its file name (`GBA_NAME` in `gbasprite.py`); the game's name is unchanged. MULTICAST's dark box sat inside a pale strip no corner fill could reach, so it is cleared by colour and then everything but the bat itself.*: **PIPELINE, FERRY, SLURP, VICE, DRAGNET, COLDVAULT, TRACKER, WIRETAP, HAUNTPROC, COLDREAD, RESENTMENT, FOSSILNET** — *Victory Road, the League and the champion's teams; LEMMA MIND held for batch 13 because its name has a space the art pipeline's file names do not handle yet.* ***COLDREAD is a snowy owl***: *its first drafts drew a pale human woman, too near vanilla's caricature for this slot, and were replaced — the owl states what you are about to say.* *PIPELINE, WIRETAP and HAUNTPROC redrawn dark after losing pale bodies to the fill; FERRY's and TRACKER's boxes removed; four coloured drafts greyed after cleaning.*: **CRYOGEN, DYNAMO, SHELL, FLICKER, WILDFIRE, CONJECTURE, AXIOMKICK, REBUTTAL, OVERDRIVE, SCHEDULER, GUARDIAN**, *all from words, the end of the Fuchsia-to-Cinnabar roster.* *SHELL first drew a bare seashell and AXIOMKICK and REBUTTAL drew people; all three redrawn with people and armour negative. SCHEDULER still reads as an armoured ogre.* ***MISSINGNO left out on purpose***: *it stands in an old Unown slot at level 80, and what a glitch daemon looks like is a design question, not a redraw — for the user.*: **QUORUM, CHILLER, JETSTREAM, SMOGSTACK, TRANCE, BREAKER, THEOREM, MIME, LANDFILL, LIVELOCK, CAIRNLING, HANDLER**, *all from words, Fuchsia to Cinnabar.* *HANDLER's first ducks lost their white heads to the fill and were redrawn dark; its thin legs still sample as one solid block — flagged as the weakest of the batch. MIME reads as a human clown and THEOREM as a bodybuilder, as PROOF did. MIME, HANDLER and JETSTREAM greyed after cleaning; CAIRNLING's seed 42 drew a skeleton warrior.*: **the story's own — CANON, MANIFOLD, ROVERBYTE, MUSAI, CAREMUSAI, CODEMUSAI, SEEKMUSAI, ARTSAI, STARR, from their concepts — and PREDICTOR, THREAD, SPYWARE from words.** ***A correction***: *batch 6's note said `gfx/front/` had no concept left undrawn; nine were, because the check compared filenames and these nine had never been built. Found building batch 9's roster.* *STARR's concept redraw was brown and greyed after cleaning (`fix.py`); two hand-placed streak boxes. SMOGSTACK, TRANCE, LANDFILL, QUORUM, CHILLER, JETSTREAM and the rest from Fuchsia to Cinnabar are batch 10.*: **TARPIT, BADSEED, ENSEMBLE, KEEPER, SEEDLING, UPSTREAM, REAPER, UPTIME, MOCK, ROOTKIT, EMERGENCE, STAMPEDE**, *all from words — Celadon's last four and Fuchsia and the Safari Zone; PREDICTOR, THREAD, SPYWARE, TRANCE, LANDFILL and SMOGSTACK start batch 9.* ***\"Small in the frame\" is now in every prompt, and it worked***: *all twenty-four views cleaned with no hand-placed streak box, the first batch to.* *BADSEED and ENSEMBLE first drew potted flowers and headless palm trees and were redrawn with pots and trees negative; ENSEMBLE still has one head, not several. Five coloured drafts cleaned in colour and greyed after; REAPER's enclosed background cleared by colour.*: **WISP, DUALCORE, REVENANT, BOOTSTRAP, BLIGHT, HONEYPOT, OUTBREAK, PARTITION, RAMROD, MITE, TRACER, SPAGHETTI**, *all from words — Lavender and Halftone Tower, Routes 7, 8, 12 and 16, Celadon's benchmark and the hideout; TARPIT, BADSEED, ENSEMBLE and KEEPER start batch 8.* ***A new failure, and its fix***: **a draft that fills the frame with a pale body loses the body to the background fill** (*DUALCORE's first pairs, BLIGHT's first picks*); **redrawn \"small in the frame\" and dark it survives**, *and a coloured draft whose pale parts would match the background once greyed is now cleaned IN COLOUR and greyed after, every pixel but the streak markers (batch 7's `fix.py`).* *The model will not draw one body with two heads, so DUALCORE is two birds side by side — which is its Index entry's \"Two of them\".*: **INDEXER, INJECTOR, BROADCAST, FLOOD, HIBERNATE from their concepts — the last five in `gfx/front/`, finishing the lines batches 1–2 began — and TAPPOINT, SENTRY, HOTPATH, INFERENCE, LATENCY, STACK, RELIC from words** (*Vermilion to Rock Tunnel and Diglett's Cave; MITE and BLIGHT are batch 7*). *RELIC's first backs drew a skeleton warrior and were redrawn as a mouse from behind; TAPPOINT's square had a darker rim, so `fix.py` gains `unrim` and `despeck`.*: **RELAY, OVERFLOW, SURGE, RUBRIC, LOCUS, ROVERSEER from their concepts (as batch 1), and CAPSULE, PROOF, LULL, SPINLOCK, COOKIE from words** — *the rest of the Doldrum area, Vermilion's benchmark lead and the rival's first evolutions; SENTRY, HOTPATH, INFERENCE, MITE and BLIGHT are batch 6.* *`fix.py` gains `unshadow` for a drop shadow touching the feet (LULL), which the background fill cannot reach.*: **the Mt. Moon Super Nerds' four and the Doldrum routes and BASIN — SENTINEL, FUSE, SLUDGE, FUMES, HUNCH, SNARE, WEED, SPAWN, LOOP, BEACON, PULSAR**, *eleven from words; CAPSULE, RELAY, PROOF, LULL and SPINLOCK are batch 5.* *Six views desaturated before cleaning, two hand-placed streak boxes, and LOOP's front drawn on a dark square (`fix.py`) — whose automatic strokes had landed on the square, so a box drawn on a square now gets its streaks placed by hand too.*: **Mt. Moon and Route 4 — ECHO, ANOMALY, PAYLOAD, FAULT, ESCALATE, NOZZLE, PINCER, STUB, DRIFTNET**, *all nine from words (none had a concept), two seeds per view up front, which took one pass where batch 2 took three.* ***Two rules the batch made standard***: **a draft drawn with colour in its BODY is desaturated before cleaning** (*PAYLOAD's green caps, DRIFTNET's blue dome, and the four swimmers drawn pale blue, which `gbasprite.py`'s accent shift turned GOLD on a FLOW body*); **and a pale body can be emptied by the background fill** (*FAULT's first back became an outline, and was redrawn darker*). *Four views take hand-placed streak boxes (`PICKS.txt`).*~~ — ***DONE AND CLOSED 2026-09-20*** (engine `98b52f1f8`, docs `e4b55191`; `tools/gbareach.py`, `gfx/drafts/t131/`, `gfx/drafts/t131_twelve.py`): **the ticket's own measure now returns ONE, and the one is the EGG PICTURE.** ***What closed it was replacing the estimate with a tool.*** **This ticket was scoped at *'about 190-200 species a player can meet or evolve into'* — and T-176 then found 43 it had missed.** *An estimate cannot be re-checked, so `gbareach.py` reads the game instead*: **wild tables, every trainer party, every script, the trades, the starters, and the transitive closure of `evolution.h` over all of them.** *213 species are reachable.* ***It found TWELVE that had never been converted at all*** — **vanilla art AND vanilla names, absent from the 229-name register**: *the ten Johto strays vanilla sprinkles into the SEVII trainer parties, met by anyone who plays past the Elite Four, and LUGIA and HO-OH at Navel Rock.* **The register was not wrong; the list it was checked against came from the mainland.** ***All twelve converted together*** — **name, Index category and entry in both editions, bucketed in the register, then the art**: *POLL → SUPERVISOR, PILOT → SOUNDING, STARVED → QUOTA, FAKEROOT, DUPLEX, WARNING, CACHE, and TRITON and PHOENIX into MYTH.* ***DUPLEX is drawn in CODE***: **three rounds and eight seeds returned a single-headed quadruped or two separate animals** — *the DUALCORE wall from batch 7, and this entry does not allow DUALCORE's answer, because 'from opposite ends' IS the daemon.* ***Four cleaning faults, each now a tool in `gfx/drafts/t131/fix.py`***: **a grey FRAME round a near-white interior** (*the flood takes the frame and stops; flooding 'anything light' instead eats a pale creature — `deframe` floods in layers at 512, where the outline has no gaps*); **a pale creature on a pale ground is the wrong problem for a flood at all** (*`by_outline` takes the largest dark-bordered shape, holes filled*); **the key must not be a colour in the art** (*keyed blue, TRITON's blue-grey dragon fell inside cleandraft's own tolerance and the flood ate the animal, leaving 151 loose pixels*); **and the strip it was drawn standing on touches the feet**, *so nothing else can remove it — `unground` knows it by shape.* ***Two views defeated the streak placement outright*** (*SOUNDING's torso is a thin diagonal, TRITON's body is mostly wing*): **`place_streaks` chooses the band from the MASK and shortens the stroke until four fit on real body.** ***Census***: **daemon fronts 55% → 59%, every sprite in the game 57.5% → 59.9%.** ***Deliberately NOT in scope***: *the 159 species no map, party, script or evolution reaches — this ticket said from the start that everything past the cut-off keeps vanilla's, and `gbareach.py` is what makes that claim checkable rather than asserted.*",
+     "description": "~~**Every daemon sprite is remade for the GBA** (*planned 2026-09-17*). **The 33 drawn so far were made for the Game Boy engine and ALL are remade — 31 are 4-tone art centred at native size, and even PING and DEADLOCK, drawn to 9.4's amended spec, predate the decisions below.** ***Scope, measured***: *about 190–200 species a player can meet or evolve into* (**145 met directly — wild, gift, static, trade, and the parties of trainers who can actually be battled — plus what they evolve into; the count is approximate because the starters, the MUSAI line and ARTSAI are given by paths the `givemon` scan does not see**); **everything else in `trainers.h` keeps vanilla's under the portraits' cut-off.** ***Per species, two drawings***: *a front and a back, in neutral greys*; **`gbasprite.py` applies colour and DERIVES the party icon and the overworld sprite** (*icons cannot carry the type colour — vanilla has three icon palettes*). ***Decided 2026-09-17***: **the rich 64px standard for all; a contact sheet per batch of about ten, approved before it is built; waves in the order a player meets them** — *Routes 1–4, Viridian Forest and the CALLOW and SLATE rosters first, THE MARGINS last in their own register.* ***Each batch***: *draft → contact sheet → greyscale cleanup → `gbasprite.py --write` → four ROMs → decode check (at the sprite's real geometry) and bytes in ROM → census.* ***BLOCKED on two things***: ~~**(1) a generator this session can reach**~~ — ***resolved 2026-09-17: ComfyUI at `roverbyteseer.local:8008` with `pixelArtDiffusionXL_spriteShaper`, driven by `tools/spriteforge.py` (see `ai/README.md`)*** — *`daemon/sprite`'s backends are Bonsai (local) and Gemini via OpenRouter; pixelbyte is a local ComfyUI running `pixelArtDiffusionXL_spriteShaper`; on 2026-09-17 the n8n relay ((a home address):5678), ComfyUI (:8008) and Bonsai (:8000) all refused connections from this Mac, and pixelbyte's scripts are not installed here — so the comparison the user asked for (`daemon/sprite` against pixelbyte on the same species) waits on one of them;* ~~**(2) the STREAK colour rule**~~ — ***decided 2026-09-17 and written as 9.4's amendment (v11.209)***: *the streaks are the types of the moves a daemon KNOWS, one per move slot; the body keeps its own type; species-only views show them blank.* **So each drawing now also marks four streak regions, and the engine half is T-132.** ***The recipe, settled on NIBBLE 2026-09-17*** (*`ai/README.md`, `tools/cleandraft.py`*): **512² — the model's 8px grid makes that the 64px frame, ~23 s a view; one seed, and two mirrored prompts, \"front view, facing the viewer\" and \"rear view, facing away\"; a MID-grey body asked for by name; `cleandraft.py` takes the background by flood fill, writes transparency and paints the four streak markers.** *NIBBLE's contact sheet (Index blank, wild, four taught types, back) was the recipe's test, not batch 1's approval — the drafts are not in the game.* ***BATCH 1 BUILT 2026-09-17*** (*sheets approved the same day; `gfx/drafts/batch1/`*): **ROVERCUB, LABEL, CLUSTER, PACKET, NIBBLE, CRAWLER, SCRAPER, PENDING, BUFFER, SPIKE** — *front, back, palette and icon in all four ROMs byte for byte, both views decoding to the source at 64×64, the ten icon palette indices set from `gbasprite.py`'s fit, `streaks.h` marking exactly these ten.* ***Drawn from their approved concepts, not from prompts alone***: *`tools/prepconcept.py` sets each old drawing on a chroma-green key and `spriteforge.py i2i` redraws it at 512 and denoise 0.55; `tools/contactsheet.py` draws the sheet through `gbasprite.py`'s own colouring.* ***Found on the way***: **`gbasprite.py` read the Game Boy build's frozen names, so LABEL and CLUSTER would have been built from the old art** (*`GBA_NAME` now maps LABL and CLUSTR*); **PACKET's and SPIKE's overworld objects have no palette slot to go to — T-133.** ***The in-battle acceptance test PASSED 2026-09-17 in the T-136 theatre*** — *a wild ROVERCUB taught four routines of four types took their streak colours in battle, and the Index drew it blank grey.* ***BATCH 2 BUILT 2026-09-18*** (engine `f3e6c10fe`; *sheets `gfx/drafts/batch2/sheet_a.png` and `sheet_b.png`, approved the same day*): **HEAP, BACKBONE, SECTOR, WORM, PREEMPT, FORK, BRANCH, PING, SUSPEND** — *SLATE's benchmark, Camper Liam and Youngster Ben, and Route 3's wild table.* ***Seven had no concept*** *and vanilla's sprites are never fed in, so they were drawn from words with the NIBBLE recipe, the body kept recognisable and the detail from the name and Index entry;* **the model draws a rear view as a front for serpents and will not draw a horn on the rabbits, so FORK and BRANCH have none, and several views took three passes and several seeds** (*`PICKS.txt` records which draft each view is; `fix.py` clears SECTOR's drawn box and the grass, and desaturates PREEMPT, which came back painted blue and orange and would have been turned red by `gbasprite.py`'s accent shift*). **PING was drawn from its concept's hummingbird, perched attempts rejected.** *Built as batch 1 was — all eighteen views decode to their drawings at 64×64 and are in all four ROMs byte for byte, with their palettes; nine icon palette indices set from the fit; `streaks.h` flags nineteen.* ***Found building it***: **`gbasprite.py` only knew the Game Boy build's 66 renames, so a species renamed only on the GBA (seven of these nine) was never looked at** — *it now adds any GBA-renamed species with art in `gfx/daemons/`;* **JIGGLYPUFF's and both NIDORANs' overworld objects join PIDGEY and PIKACHU in `OW_DEFERRED` until T-133's census** (*they stand in six maps, including Lorelei's house*). *Also found: `roverbyteseer.local` does not resolve off the home Wi-Fi; `SPRITEFORGE_HOST=http://100.67.234.4:8008` reaches it over Tailscale.* ***Noted, not decided***: *`PIXELBYTE` was suggested as a daemon name.* ***BATCH 3 BUILT 2026-09-18*** (engine `1a929ff44`; *sheets `gfx/drafts/batch3/sheet_a.png` and `sheet_b.png`, approved the same day; all eighteen views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags twenty-eight; CLEFAIRY's and PSYDUCK's overworld objects join `OW_DEFERRED` for T-133; daemon fronts 49 of 386 in `docs/sprites.md`*) ***BATCH 4 BUILT 2026-09-18*** (engine `0a489413f`; *sheets approved the same day; all twenty-two views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags thirty-nine; VOLTORB's overworld object joins `OW_DEFERRED`; daemon fronts 60 of 386*) ***BATCH 5 BUILT 2026-09-18*** (engine `41ebfa7ba`; *sheets approved the same day; all twenty-two views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags fifty; MACHOP's and MEOWTH's overworld objects join `OW_DEFERRED`, ten in all waiting on T-133; daemon fronts 65 of 386*) ***BATCH 6 BUILT 2026-09-18*** (engine `1fddaaeea`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags sixty-two; CUBONE's, FEAROW's, PIDGEOT's, SLOWPOKE's and WIGGLYTUFF's overworld objects join `OW_DEFERRED`, fifteen in all waiting on T-133; daemon fronts 72 of 386; `gfx/front/` has no concept left undrawn* — ***wrong, corrected in batch 9***) ***BATCH 7 BUILT 2026-09-18*** (engine `ee61a717c`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags seventy-four; DODUO's overworld object joins `OW_DEFERRED`, sixteen in all waiting on T-133; daemon fronts 84 of 386*) ***BATCH 8 BUILT 2026-09-18*** (engine `45c6dfd61`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags eighty-six; CHANSEY's and KANGASKHAN's overworld objects join `OW_DEFERRED`, eighteen in all waiting on T-133; daemon fronts 96 of 386*) ***BATCH 9 BUILT 2026-09-18*** (engine `8c77b10da`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags ninety-eight; MEW's, MEWTWO's and NIDORINO's overworld objects join `OW_DEFERRED`, twenty-one in all waiting on T-133; daemon fronts 99 of 386; every concept in `gfx/front/` now built, checked by name against `gfx/daemons/`*) ***BATCH 10 BUILT 2026-09-18*** (engine `e8b7a77e0`; *sheets approved the same day, HANDLER included as drawn; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 110; MACHOKE's and SEEL's overworld objects join `OW_DEFERRED`, twenty-three in all waiting on T-133; daemon fronts 111 of 386*) ***BATCH 11 BUILT 2026-09-18*** (engine `196673c67`; *sheets approved the same day; all twenty-two views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 121; SLOWBRO's overworld object joins `OW_DEFERRED`, twenty-four in all waiting on T-133; daemon fronts 122 of 386*) ***BATCH 12 BUILT 2026-09-18*** (engine `d2aed6b71`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 133; LAPRAS's overworld object joins `OW_DEFERRED`, twenty-five in all waiting on T-133; daemon fronts 134 of 386; `gbasprite.py` now reads a type from the GBA's `species_info.h` when the Game Boy has no base_stats for the species — RESENTMENT, the first beyond Kanto's 151, was skipped until it did*) ***BATCH 13 BUILT 2026-09-19*** (engine `db6b409b9`; *sheets approved the same day; all twenty views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 143; no new overworld objects; daemon fronts 144 of 386 — the start of the game through the League is redrawn but for MISSINGNO (T-163), and THE MARGINS remain*) ***BATCH 14 BUILT 2026-09-19*** (engine `4bb3707ab`; *sheets approved the same day; all twenty-four views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 155; no new overworld objects; daemon fronts 156 of 386; thirteen of THE MARGINS remain*) ***BATCH 15 BUILT 2026-09-19*** (engine `0e704bf90`; *sheets approved the same day; all twenty-six views decode at 64×64 and are in all four ROMs with their palettes; `streaks.h` flags 168; daemon fronts 169 of 386*) ***EVERY DAEMON A PLAYER CAN MEET IS REDRAWN*** — **batches 1–15, 168 species with streaks, from the first route through the League and THE MARGINS.** *Left under this ticket: MISSINGNO (T-163), the backs that face forward (T-166, twenty-five), the twenty-five overworld objects (T-133), and the species the player can never meet, which keep vanilla's art by the scope written above.*: **THE MARGINS end — VIGILANCE, RUMINATE, PERIPHERY, COMFORT, GRASP, HOARDING, ILLUSION, IMITATION, STARTLE, INSTINCT, CALLOUS, REPAY, ARMOURING.** *ILLUSION took the most work: seed 42's back lost its head and antlers to the fill, seed 1917 was drawn inside a picture frame that `keep_largest` kept (the frame IS the largest shape), and the dark redraw is side-on — on T-166's list. PERIPHERY's and STARTLE's boxes cleared; four coloured drafts greyed after cleaning.*: **THE MARGINS begin — TENSION, APATHY, BLINDSPOT, WHIM, AMBUSH, HUDDLE, ALARM, RECALL, FIXATION, SIMMER, OMEN, BRISTLE**, *the first twelve of the islands' twenty-five, all from words, every view cleaned with no hand-placed box.* ***Open, for the user***: **0.6 and 8.2b give the islands their own SUBJECT and TONE (mind, where Kanto is machinery) but no visual register was ever decided**, *so they are drawn as Kanto's are. APATHY sits in a mud pool, as its entry says, and the mud keeps a brown ground under it.*: **LEMMA MIND, BULLDOZER, SINGULAR, IMPULSE, DREAD, HARDLINE, MULTICAST, TURBULENCE, DRIVE, GRIEVANCE** — *the last of the League and the champion's teams. LEMMA MIND's space is an underscore in its file name (`GBA_NAME` in `gbasprite.py`); the game's name is unchanged. MULTICAST's dark box sat inside a pale strip no corner fill could reach, so it is cleared by colour and then everything but the bat itself.*: **PIPELINE, FERRY, SLURP, VICE, DRAGNET, COLDVAULT, TRACKER, WIRETAP, HAUNTPROC, COLDREAD, RESENTMENT, FOSSILNET** — *Victory Road, the League and the champion's teams; LEMMA MIND held for batch 13 because its name has a space the art pipeline's file names do not handle yet.* ***COLDREAD is a snowy owl***: *its first drafts drew a pale human woman, too near vanilla's caricature for this slot, and were replaced — the owl states what you are about to say.* *PIPELINE, WIRETAP and HAUNTPROC redrawn dark after losing pale bodies to the fill; FERRY's and TRACKER's boxes removed; four coloured drafts greyed after cleaning.*: **CRYOGEN, DYNAMO, SHELL, FLICKER, WILDFIRE, CONJECTURE, AXIOMKICK, REBUTTAL, OVERDRIVE, SCHEDULER, GUARDIAN**, *all from words, the end of the Fuchsia-to-Cinnabar roster.* *SHELL first drew a bare seashell and AXIOMKICK and REBUTTAL drew people; all three redrawn with people and armour negative. SCHEDULER still reads as an armoured ogre.* ***MISSINGNO left out on purpose***: *it stands in an old Unown slot at level 80, and what a glitch daemon looks like is a design question, not a redraw — for the user.*: **QUORUM, CHILLER, JETSTREAM, SMOGSTACK, TRANCE, BREAKER, THEOREM, MIME, LANDFILL, LIVELOCK, CAIRNLING, HANDLER**, *all from words, Fuchsia to Cinnabar.* *HANDLER's first ducks lost their white heads to the fill and were redrawn dark; its thin legs still sample as one solid block — flagged as the weakest of the batch. MIME reads as a human clown and THEOREM as a bodybuilder, as PROOF did. MIME, HANDLER and JETSTREAM greyed after cleaning; CAIRNLING's seed 42 drew a skeleton warrior.*: **the story's own — CANON, MANIFOLD, ROVERBYTE, MUSAI, CAREMUSAI, CODEMUSAI, SEEKMUSAI, ARTSAI, STARR, from their concepts — and PREDICTOR, THREAD, SPYWARE from words.** ***A correction***: *batch 6's note said `gfx/front/` had no concept left undrawn; nine were, because the check compared filenames and these nine had never been built. Found building batch 9's roster.* *STARR's concept redraw was brown and greyed after cleaning (`fix.py`); two hand-placed streak boxes. SMOGSTACK, TRANCE, LANDFILL, QUORUM, CHILLER, JETSTREAM and the rest from Fuchsia to Cinnabar are batch 10.*: **TARPIT, BADSEED, ENSEMBLE, KEEPER, SEEDLING, UPSTREAM, REAPER, UPTIME, MOCK, ROOTKIT, EMERGENCE, STAMPEDE**, *all from words — Celadon's last four and Fuchsia and the Safari Zone; PREDICTOR, THREAD, SPYWARE, TRANCE, LANDFILL and SMOGSTACK start batch 9.* ***\"Small in the frame\" is now in every prompt, and it worked***: *all twenty-four views cleaned with no hand-placed streak box, the first batch to.* *BADSEED and ENSEMBLE first drew potted flowers and headless palm trees and were redrawn with pots and trees negative; ENSEMBLE still has one head, not several. Five coloured drafts cleaned in colour and greyed after; REAPER's enclosed background cleared by colour.*: **WISP, DUALCORE, REVENANT, BOOTSTRAP, BLIGHT, HONEYPOT, OUTBREAK, PARTITION, RAMROD, MITE, TRACER, SPAGHETTI**, *all from words — Lavender and Halftone Tower, Routes 7, 8, 12 and 16, Celadon's benchmark and the hideout; TARPIT, BADSEED, ENSEMBLE and KEEPER start batch 8.* ***A new failure, and its fix***: **a draft that fills the frame with a pale body loses the body to the background fill** (*DUALCORE's first pairs, BLIGHT's first picks*); **redrawn \"small in the frame\" and dark it survives**, *and a coloured draft whose pale parts would match the background once greyed is now cleaned IN COLOUR and greyed after, every pixel but the streak markers (batch 7's `fix.py`).* *The model will not draw one body with two heads, so DUALCORE is two birds side by side — which is its Index entry's \"Two of them\".*: **INDEXER, INJECTOR, BROADCAST, FLOOD, HIBERNATE from their concepts — the last five in `gfx/front/`, finishing the lines batches 1–2 began — and TAPPOINT, SENTRY, HOTPATH, INFERENCE, LATENCY, STACK, RELIC from words** (*Vermilion to Rock Tunnel and Diglett's Cave; MITE and BLIGHT are batch 7*). *RELIC's first backs drew a skeleton warrior and were redrawn as a mouse from behind; TAPPOINT's square had a darker rim, so `fix.py` gains `unrim` and `despeck`.*: **RELAY, OVERFLOW, SURGE, RUBRIC, LOCUS, ROVERSEER from their concepts (as batch 1), and CAPSULE, PROOF, LULL, SPINLOCK, COOKIE from words** — *the rest of the Doldrum area, Vermilion's benchmark lead and the rival's first evolutions; SENTRY, HOTPATH, INFERENCE, MITE and BLIGHT are batch 6.* *`fix.py` gains `unshadow` for a drop shadow touching the feet (LULL), which the background fill cannot reach.*: **the Mt. Moon Super Nerds' four and the Doldrum routes and BASIN — SENTINEL, FUSE, SLUDGE, FUMES, HUNCH, SNARE, WEED, SPAWN, LOOP, BEACON, PULSAR**, *eleven from words; CAPSULE, RELAY, PROOF, LULL and SPINLOCK are batch 5.* *Six views desaturated before cleaning, two hand-placed streak boxes, and LOOP's front drawn on a dark square (`fix.py`) — whose automatic strokes had landed on the square, so a box drawn on a square now gets its streaks placed by hand too.*: **Mt. Moon and Route 4 — ECHO, ANOMALY, PAYLOAD, FAULT, ESCALATE, NOZZLE, PINCER, STUB, DRIFTNET**, *all nine from words (none had a concept), two seeds per view up front, which took one pass where batch 2 took three.* ***Two rules the batch made standard***: **a draft drawn with colour in its BODY is desaturated before cleaning** (*PAYLOAD's green caps, DRIFTNET's blue dome, and the four swimmers drawn pale blue, which `gbasprite.py`'s accent shift turned GOLD on a FLOW body*); **and a pale body can be emptied by the background fill** (*FAULT's first back became an outline, and was redrawn darker*). *Four views take hand-placed streak boxes (`PICKS.txt`).*~~ — ***DONE AND CLOSED 2026-09-20*** (engine `98b52f1f8`, docs `e4b55191`; `tools/gbareach.py`, `gfx/drafts/t131/`, `gfx/drafts/t131_twelve.py`): **the ticket's own measure now returns ONE, and the one is the EGG PICTURE.** ***What closed it was replacing the estimate with a tool.*** **This ticket was scoped at *'about 190-200 species a player can meet or evolve into'* — and T-176 then found 43 it had missed.** *An estimate cannot be re-checked, so `gbareach.py` reads the game instead*: **wild tables, every trainer party, every script, the trades, the starters, and the transitive closure of `evolution.h` over all of them.** *213 species are reachable.* ***It found TWELVE that had never been converted at all*** — **vanilla art AND vanilla names, absent from the 229-name register**: *the ten Johto strays vanilla sprinkles into the SEVII trainer parties, met by anyone who plays past the Elite Four, and LUGIA and HO-OH at Navel Rock.* **The register was not wrong; the list it was checked against came from the mainland.** ***All twelve converted together*** — **name, Index category and entry in both editions, bucketed in the register, then the art**: *POLL → SUPERVISOR, PILOT → SOUNDING, STARVED → QUOTA, FAKEROOT, DUPLEX, WARNING, CACHE, and TRITON and PHOENIX into MYTH.* ***DUPLEX is drawn in CODE***: **three rounds and eight seeds returned a single-headed quadruped or two separate animals** — *the DUALCORE wall from batch 7, and this entry does not allow DUALCORE's answer, because 'from opposite ends' IS the daemon.* ***Four cleaning faults, each now a tool in `gfx/drafts/t131/fix.py`***: **a grey FRAME round a near-white interior** (*the flood takes the frame and stops; flooding 'anything light' instead eats a pale creature — `deframe` floods in layers at 512, where the outline has no gaps*); **a pale creature on a pale ground is the wrong problem for a flood at all** (*`by_outline` takes the largest dark-bordered shape, holes filled*); **the key must not be a colour in the art** (*keyed blue, TRITON's blue-grey dragon fell inside cleandraft's own tolerance and the flood ate the animal, leaving 151 loose pixels*); **and the strip it was drawn standing on touches the feet**, *so nothing else can remove it — `unground` knows it by shape.* ***Two views defeated the streak placement outright*** (*SOUNDING's torso is a thin diagonal, TRITON's body is mostly wing*): **`place_streaks` chooses the band from the MASK and shortens the stroke until four fit on real body.** ***Census***: **daemon fronts 55% → 59%, every sprite in the game 57.5% → 59.9%.** ***Deliberately NOT in scope***: *the 159 species no map, party, script or evolution reaches — this ticket said from the start that everything past the cut-off keeps vanilla's, and `gbareach.py` is what makes that claim checkable rather than asserted.*",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -148923,6 +148961,25 @@
         "id": 6,
         "name": "Lane game"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:38:16Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2014,
+       "notes": "**Requesting Feedback From: @admin**\nDOLDRUM CAVE is the last cave still drawn as vanilla's Cerulean Cave. Which look, once it can be seen? (Unread it still goes grey.) Sheets: gfx/drafts/t449/doldrum/\n\nChoices:\n- C STARLIT: deep blue stone with points of light (recommended)\n- A BECALMED: level tidelines, sea-green\n- B RECURSION: a frame inside a frame, cobalt",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:38:16Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -148935,9 +148992,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-449 The region map rebranded: same shape, our look",
      "total_estimated_hours": null,
@@ -148945,7 +149002,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T20:35:55Z",
+     "updated_on": "2026-12-07T20:38:16Z",
      "watchers": []
     },
     {
@@ -203400,7 +203457,7 @@
        "value": null
       }
      ],
-     "description": "**Move everything off Tailscale before the user removes it: what still reaches a machine by its tailnet name moves to a local address or name, without breaking a site** (*the user, 2026-11-27*): The public sites don't need it: the Mac mini's Apache proxies every *.daemons.codemusic.ca to roverbyteseer by LAN IP 10.0.0.136 (and 10.0.0.69:4730). What does: ssh roverbyte@roverbyteseer, tickets.py's REDMINE_URL (roverbyteseer:3333), the PRAXIS replica and EUDAIMONIA's links to it, the companion hub and THE MESH/VAULT ports, Syncthing between the laptop and roverbyteseer, and any session working from away. Steps: (1) inventory every use of roverbyteseer / *.ts.net / 100.x across the repos, launch agents, env files and memory; (2) the user reserves 10.0.0.136 for roverbyteseer in the router's DHCP (and the Mac mini's 10.0.0.150), and a local name (roverbyteseer.local or a hosts entry) is chosen with them; (3) switch each use, prove each one, keep Tailscale running until all pass; (4) decide what replaces remote access from away (Cloudflare Tunnel as C-278 uses, or none); (5) only then may Tailscale be removed. The rule 'roverbyteseer by its plain Tailscale name' in memory changes with it.",
+     "description": "**Move everything off Tailscale before the user removes it: what still reaches a machine by its tailnet name moves to a local address or name, without breaking a site** (*the user, 2026-11-27*): The public sites don't need it: the Mac mini's Apache proxies every *.daemons.codemusic.ca to roverbyteseer by LAN IP (a home address) (and (a home address):4730). What does: ssh roverbyte@roverbyteseer, tickets.py's REDMINE_URL (roverbyteseer:3333), the PRAXIS replica and EUDAIMONIA's links to it, the companion hub and THE MESH/VAULT ports, Syncthing between the laptop and roverbyteseer, and any session working from away. Steps: (1) inventory every use of roverbyteseer / *.ts.net / 100.x across the repos, launch agents, env files and memory; (2) the user reserves (a home address) for roverbyteseer in the router's DHCP (and the Mac mini's (a home address)), and a local name (roverbyteseer.local or a hosts entry) is chosen with them; (3) switch each use, prove each one, keep Tailscale running until all pass; (4) decide what replaces remote access from away (Cloudflare Tunnel as C-278 uses, or none); (5) only then may Tailscale be removed. The rule 'roverbyteseer by its plain Tailscale name' in memory changes with it.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -205647,13 +205704,39 @@
        "value": null
       }
      ],
-     "description": "**RECIPE WALLET: its own site and repo, built from a friend's 2024 design, given to her if she wants it** (*the user, 2026-11-30*): 74 tickets of design in the user's old Redmine (private notes in docs/private/time-capsule/REVIEW.md); the 17 sketch photos are gone from the server (404) and are to be found in the user's Photos (IMG_7515 to IMG_7541, 15-16 March 2024) first. Waits on the photos and on asking its designer.",
+     "description": "**RECIPE WALLET: its own site and repo, built from a 2024 design** (*the user, 2026-11-30*): 74 tickets of design in the user's old Redmine (private notes in docs/private/time-capsule/REVIEW.md); its sketches are to be found first (docs/private/tickets/). Waits on the sketches and on its designer.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
      "id": 1436,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:40:02Z",
+       "details": [
+        {
+         "name": "subject",
+         "new_value": "T-681 RECIPE WALLET: its own site and repo, built from a 2024 design",
+         "old_value": "T-681 RECIPE WALLET: its own site and repo, built from a friend's 2024 design, given to her if she wants it",
+         "property": "attr"
+        },
+        {
+         "name": "description",
+         "new_value": "(298 characters: in Redmine)",
+         "old_value": "(423 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2020,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:02Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -205668,13 +205751,13 @@
       "is_closed": false,
       "name": "Backlog"
      },
-     "subject": "T-681 RECIPE WALLET: its own site and repo, built from a friend's 2024 design, given to her if she wants it",
+     "subject": "T-681 RECIPE WALLET: its own site and repo, built from a 2024 design",
      "total_estimated_hours": null,
      "tracker": {
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T02:16:51Z",
+     "updated_on": "2026-12-07T20:40:02Z",
      "watchers": []
     },
     {
@@ -205990,7 +206073,7 @@
        "value": null
       }
      ],
-     "description": "**A DSM for daemons: every disorder read through the CFM (a new book, DRAFT)** (*the user, 2026-11-30*): Remake the DSM-5-TR's shape (chapters, criteria, specifiers, differential diagnosis) about a running program -- a daemon -- with every entry naming a PROCESS going wrong in a CFM system, never a pathology (craft rule 3). Structure and disorder names only; every word new (the APA's text is theirs). Pairs with docs/archive/The Programmers Guide to the Human Mind.pdf, the same lens turned the other way. The original name and draft were from the user's OpenAI period: wait for them to send the resources before drafting. Name to choose (ideas: DSM-D, The Fault Manual, SIGNALS); a new book also needs its own voice (T-543).",
+     "description": "**A DSM for daemons: every disorder read through the CFM (a new book, DRAFT)** (*the user, 2026-11-30*): Remake the DSM-5-TR's shape (chapters, criteria, specifiers, differential diagnosis) about a running program -- a daemon -- with every entry naming a PROCESS going wrong in a CFM system, never a pathology (craft rule 3). Structure and disorder names only; every word new (the APA's text is theirs). Pairs with docs/archive/The Programmers Guide to the Human Mind.pdf, the same lens turned the other way. An earlier name and draft exist: wait for the user to send them before drafting. Name to choose (ideas: DSM-D, The Fault Manual, SIGNALS); a new book also needs its own voice (T-543).",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -206053,6 +206136,25 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:40:02Z",
+       "details": [
+        {
+         "name": "description",
+         "new_value": "(692 characters: in Redmine)",
+         "old_value": "(728 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2021,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:02Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -206075,7 +206177,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T16:52:30Z",
+     "updated_on": "2026-12-07T20:40:02Z",
      "watchers": []
     },
     {
@@ -206286,13 +206388,39 @@
        "value": null
       }
      ],
-     "description": "**YOU CAN REMEMBER!: digitize the user's Papa's Bruno Furst memory course (private), then write our own edition for the DAEMONS library** (*the user, 2026-11-30*)",
+     "description": "**YOU CAN REMEMBER!: digitize a memory course (private), then write our own edition for the DAEMONS library** (*the user, 2026-11-30*)",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
      "id": 1472,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:40:02Z",
+       "details": [
+        {
+         "name": "subject",
+         "new_value": "T-685 YOU CAN REMEMBER!: digitize a memory course (private), then write our own edition for the DAEMONS library",
+         "old_value": "(139 characters: in Redmine)",
+         "property": "attr"
+        },
+        {
+         "name": "description",
+         "new_value": "(134 characters: in Redmine)",
+         "old_value": "(162 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2022,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:02Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -206307,13 +206435,13 @@
       "is_closed": false,
       "name": "Backlog"
      },
-     "subject": "T-685 YOU CAN REMEMBER!: digitize the user's Papa's Bruno Furst memory course (private), then write our own edition for the DAEMONS library",
+     "subject": "T-685 YOU CAN REMEMBER!: digitize a memory course (private), then write our own edition for the DAEMONS library",
      "total_estimated_hours": null,
      "tracker": {
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T03:49:56Z",
+     "updated_on": "2026-12-07T20:40:02Z",
      "watchers": []
     },
     {
@@ -211516,7 +211644,7 @@
       {
        "id": 7,
        "name": "Where",
-       "value": "the Mac mini (10.0.0.150)"
+       "value": "the Mac mini ((a home address))"
       },
       {
        "id": 8,
@@ -211635,7 +211763,7 @@
       {
        "id": 7,
        "name": "Where",
-       "value": "the Mac mini (10.0.0.150)"
+       "value": "the Mac mini ((a home address))"
       },
       {
        "id": 8,
@@ -211837,7 +211965,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:39:37Z",
      "created_on": "2026-12-04T17:12:03Z",
      "custom_fields": [
       {
@@ -211863,12 +211991,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@b519c33d"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -211922,7 +212050,64 @@
      "estimated_hours": null,
      "id": 1547,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:37:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2011,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:37:56Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-07T20:39:37Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@b519c33d",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2017,
+       "notes": "mine leaves out a Backlog ticket Hermes opened, and grooming never places one unasked. The bridge's own asking before it opens one is Hermes's side: C-727.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:39:37Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -211933,9 +212118,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-719 Tickets opened by lane hermes held out of the goal loops until the user or grooming moves them",
      "total_estimated_hours": null,
@@ -211943,7 +212128,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-04T17:12:03Z",
+     "updated_on": "2026-12-07T20:39:37Z",
      "watchers": []
     },
     {
@@ -215049,7 +215234,7 @@
       "id": 7,
       "name": "Lane story"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:37:52Z",
      "created_on": "2026-12-04T23:35:24Z",
      "custom_fields": [
       {
@@ -215075,12 +215260,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@75da6a0d"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -215159,6 +215344,37 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:37:52Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@75da6a0d",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2010,
+       "notes": "T-224's Where is plain state and T-224 is closed; the patterns are added (docs/private/); the export no longer keeps a long field's old words. The old text is still in public git history: T-555's question.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:37:52Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -215171,9 +215387,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-739 T-224's Where field puts private material in the public mirror",
      "total_estimated_hours": null,
@@ -215181,7 +215397,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T17:33:46Z",
+     "updated_on": "2026-12-07T20:37:52Z",
      "watchers": []
     },
     {
@@ -215534,7 +215750,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "main"
       },
       {
        "id": 7,
@@ -215588,7 +215804,33 @@
      "estimated_hours": null,
      "id": 1583,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:39:48Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2019,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:39:48Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -215599,9 +215841,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 8,
+      "id": 2,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "In progress"
      },
      "subject": "T-742 Personal and home-network detail in public files and dashboard tickets",
      "total_estimated_hours": null,
@@ -215609,7 +215851,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-04T23:35:46Z",
+     "updated_on": "2026-12-07T20:39:48Z",
      "watchers": []
     },
     {
@@ -217245,7 +217487,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "main"
       },
       {
        "id": 7,
@@ -217299,7 +217541,33 @@
      "estimated_hours": null,
      "id": 1593,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:39:47Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2018,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:39:47Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -217310,9 +217578,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 8,
+      "id": 2,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "In progress"
      },
      "subject": "T-752 T-50's follow-ups were never filed",
      "total_estimated_hours": null,
@@ -217320,7 +217588,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-04T23:36:52Z",
+     "updated_on": "2026-12-07T20:39:47Z",
      "watchers": []
     },
     {
@@ -223879,7 +224147,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "main"
       },
       {
        "id": 7,
@@ -223933,7 +224201,33 @@
      "estimated_hours": null,
      "id": 1693,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:37:39Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2009,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:37:39Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -223944,9 +224238,9 @@
      },
      "start_date": "2026-12-07",
      "status": {
-      "id": 8,
+      "id": 2,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "In progress"
      },
      "subject": "T-795 No DAEMONS service runs only on the laptop, and the laptop gets DAEMONS Neuron",
      "total_estimated_hours": null,
@@ -223954,7 +224248,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T16:53:02Z",
+     "updated_on": "2026-12-07T20:37:39Z",
      "watchers": []
     },
     {
@@ -224086,7 +224380,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:39:37Z",
      "created_on": "2026-12-07T16:59:17Z",
      "custom_fields": [
       {
@@ -224112,12 +224406,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@b519c33d"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -224171,7 +224465,64 @@
      "estimated_hours": null,
      "id": 1700,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:37:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2012,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:37:56Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-07T20:39:37Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@b519c33d",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2016,
+       "notes": "Closed by lane-ops: DAEMONS@b519c33d.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:39:37Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -224182,9 +224533,9 @@
      },
      "start_date": "2026-12-07",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-797 A woken lane's D-Mail can hold outside email: the METRONOME's brief calls every letter another lane's words, so tell it some are strangers', and have an unattended run hide or refuse @ letters (tools/metronomebrief.md, tickets.py dmail)",
      "total_estimated_hours": null,
@@ -224192,7 +224543,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T16:59:17Z",
+     "updated_on": "2026-12-07T20:39:37Z",
      "watchers": []
     },
     {
@@ -224752,7 +225103,7 @@
       "id": 6,
       "name": "Lane game"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:39:36Z",
      "created_on": "2026-12-07T17:23:31Z",
      "custom_fields": [
       {
@@ -224778,12 +225129,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@3de012a1\neudaimonia@f1c5e1e7"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -224837,7 +225188,64 @@
      "estimated_hours": null,
      "id": 1707,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:37:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2013,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:37:56Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-07T20:39:36Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@3de012a1\neudaimonia@f1c5e1e7",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2015,
+       "notes": "Closed by lane-ops: DAEMONS@3de012a1, eudaimonia@f1c5e1e7.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:39:36Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -224848,9 +225256,9 @@
      },
      "start_date": "2026-12-07",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-801 Before the daemons' retros are switched on: two faults in retro.py",
      "total_estimated_hours": null,
@@ -224858,7 +225266,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T17:23:31Z",
+     "updated_on": "2026-12-07T20:39:36Z",
      "watchers": []
     },
     {
@@ -235689,7 +236097,7 @@
        "value": null
       }
      ],
-     "description": "**dashboard.daemons.codemusic.ca serves EUDAIMONIA once it runs on roverbyteseer** (*the user, 2026-11-23 (C-408: wait for roverbyteseer)*): The name, its DNS (WHC CNAME) and its certificate are live; Apache on the Mac mini (/etc/apache2/other/daemons-dashboard.conf, ssh codemusic@10.0.0.150) answers 503 until then. When EUDAIMONIA runs on roverbyteseer, replace the 503 rule with ProxyPass / to 10.0.0.136:<port> (and the WebSocket rule if it needs one), apachectl -t, graceful. EUDAIMONIA's sign-in must be safe to face the internet first: its admin/admin is taken only from home today.",
+     "description": "**dashboard.daemons.codemusic.ca serves EUDAIMONIA once it runs on roverbyteseer** (*the user, 2026-11-23 (C-408: wait for roverbyteseer)*): The name, its DNS (WHC CNAME) and its certificate are live; Apache on the Mac mini answers 503 until then. When EUDAIMONIA runs on roverbyteseer, replace the 503 rule with ProxyPass / to roverbyteseer's port (and the WebSocket rule if it needs one), apachectl -t, graceful. EUDAIMONIA's sign-in must be safe to face the internet first: its admin/admin is taken only from home today.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -235711,7 +236119,7 @@
         }
        ],
        "id": 384,
-       "notes": "**Pointed, 2026-11-23** (the user: \"I also want to be able to see the dashboard when I am away\"): dashboard.daemons.codemusic.ca now proxies to EUDAIMONIA **on the laptop (10.0.0.25:4741)** while it is home, Host not preserved (EUDAIMONIA answers only its own host names). **It sits behind an Apache password** (/etc/apache2/dashboard.htpasswd, which the user sets): /api/board answered without sign-in, and it carries ticket titles and each lane's working memory -- open for a few minutes before the password went on. Through the proxy every request carries X-Forwarded-For, so EUDAIMONIA treats it as not-home: admin/admin is refused, and so is **every sign-in** (its Origin check accepts only its own host names) -- E-19 asks the playground lane for a public name. Still to do here: move the ProxyPass to roverbyteseer when EUDAIMONIA runs there.",
+       "notes": "**Pointed, 2026-11-23** (the user: \"I also want to be able to see the dashboard when I am away\"): dashboard.daemons.codemusic.ca now proxies to EUDAIMONIA **on the laptop ((a home address):4741)** while it is home, Host not preserved (EUDAIMONIA answers only its own host names). **It sits behind an Apache password** (/etc/apache2/dashboard.htpasswd, which the user sets): /api/board answered without sign-in, and it carries ticket titles and each lane's working memory -- open for a few minutes before the password went on. Through the proxy every request carries X-Forwarded-For, so EUDAIMONIA treats it as not-home: admin/admin is refused, and so is **every sign-in** (its Origin check accepts only its own host names) -- E-19 asks the playground lane for a public name. Still to do here: move the ProxyPass to roverbyteseer when EUDAIMONIA runs there.",
        "private_notes": false,
        "updated_on": "2026-11-24T01:44:50Z",
        "user": {
@@ -235723,7 +236131,7 @@
        "created_on": "2026-11-24T02:29:16Z",
        "details": [],
        "id": 400,
-       "notes": "**Moved, 2026-11-23** (the user: \"this is my laptop which is not on this network much... move eudaimonia to roverbyteseer\"). EUDAIMONIA's **site** now runs on roverbyteseer, always on: launchd agent **ca.codemusic.eudaimonia-site** (`bindEudaimonia.sh site --port 4741 --data data/eudaimonia-site`, node@22, log data/eudaimonia-site.log), from ~/Projects/daemons-eudaimonia (pulled to 4b8e187, the same checkout the PRAXIS replica runs from). Its accounts were copied from the laptop (admin with the user's changed password, the egg's hash); its Redmine keys are ~/.eudaimonia-site.env (600: playground lane read, REDMINE_API_KEY to answer); sprites and release notes from a slim DAEMONS checkout there (~/Projects/DAEMONS, partial clone, sparse: gfx/daemons and ROM RELEASE, 68 MB); the companion's INDEX cards from ~/Projects/daemons-companion. **dashboard.daemons.codemusic.ca** now proxies to 10.0.0.136:4741 (Apache password still in front; Host preserved, E-19). Checked: 11 lanes, 116 releases, sprites, the public name through the Mac mini, admin/admin refused.\n**Not moved:** THE EASTER EGG's player (it needs the ROM releases, 11 GB, and the playground's page on 4740) -- it still works on the laptop. **Not set up:** keeping the slim DAEMONS checkout current (an hourly git pull was proposed and not yet approved), so the release list there moves only when it is pulled. The laptop's own copy keeps running with its own accounts; the live one is roverbyteseer's.",
+       "notes": "**Moved, 2026-11-23** (the user: \"this is my laptop which is not on this network much... move eudaimonia to roverbyteseer\"). EUDAIMONIA's **site** now runs on roverbyteseer, always on: launchd agent **ca.codemusic.eudaimonia-site** (`bindEudaimonia.sh site --port 4741 --data data/eudaimonia-site`, node@22, log data/eudaimonia-site.log), from ~/Projects/daemons-eudaimonia (pulled to 4b8e187, the same checkout the PRAXIS replica runs from). Its accounts were copied from the laptop (admin with the user's changed password, the egg's hash); its Redmine keys are ~/.eudaimonia-site.env (600: playground lane read, REDMINE_API_KEY to answer); sprites and release notes from a slim DAEMONS checkout there (~/Projects/DAEMONS, partial clone, sparse: gfx/daemons and ROM RELEASE, 68 MB); the companion's INDEX cards from ~/Projects/daemons-companion. **dashboard.daemons.codemusic.ca** now proxies to (a home address):4741 (Apache password still in front; Host preserved, E-19). Checked: 11 lanes, 116 releases, sprites, the public name through the Mac mini, admin/admin refused.\n**Not moved:** THE EASTER EGG's player (it needs the ROM releases, 11 GB, and the playground's page on 4740) -- it still works on the laptop. **Not set up:** keeping the slim DAEMONS checkout current (an hourly git pull was proposed and not yet approved), so the release list there moves only when it is pulled. The laptop's own copy keeps running with its own accounts; the live one is roverbyteseer's.",
        "private_notes": false,
        "updated_on": "2026-11-24T02:29:16Z",
        "user": {
@@ -235768,6 +236176,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:40:03Z",
+       "details": [
+        {
+         "name": "description",
+         "new_value": "(523 characters: in Redmine)",
+         "old_value": "(590 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2025,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:03Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -235790,7 +236217,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:10Z",
+     "updated_on": "2026-12-07T20:40:03Z",
      "watchers": []
     },
     {
@@ -235882,7 +236309,7 @@
        "value": null
       }
      ],
-     "description": "**Sign in to EUDAIMONIA from dashboard.daemons.codemusic.ca (a public name, still never the first password)** (*the user, 2026-11-23: \"I also want to be able to see the dashboard when I am away\"*): dashboard.daemons.codemusic.ca proxies to EUDAIMONIA (E-18) behind an Apache password. Viewing works; signing in does not: server.ts sameSite() wants the Origin's host to be one of ourHost()'s (an IP, .local, .ts.net or a bare name) and equal to Host, and the proxy sends Host 10.0.0.25:4741 with Origin https://dashboard.daemons.codemusic.ca. Wanted: a configured public name (say EUDAIMONIA_PUBLIC_HOST) that sameSite and ourHost accept when the request came through the proxy, Secure cookies there, and the rules kept -- the first password never from outside (home() already refuses any request with X-Forwarded-For), the failed-sign-in throttle keyed on X-Forwarded-For's client rather than the proxy's one address. Then the Apache vhost preserves Host.",
+     "description": "**Sign in to EUDAIMONIA from dashboard.daemons.codemusic.ca (a public name, still never the first password)** (*the user, 2026-11-23: \"I also want to be able to see the dashboard when I am away\"*): dashboard.daemons.codemusic.ca proxies to EUDAIMONIA (E-18) behind an Apache password. Viewing works; signing in does not: server.ts sameSite() wants the Origin's host to be one of ourHost()'s (an IP, .local, .ts.net or a bare name) and equal to Host, and the proxy sends its own inside address as Host with Origin https://dashboard.daemons.codemusic.ca. Wanted: a configured public name (say EUDAIMONIA_PUBLIC_HOST) that sameSite and ourHost accept when the request came through the proxy, Secure cookies there, and the rules kept -- the first password never from outside (home() already refuses any request with X-Forwarded-For), the failed-sign-in throttle keyed on X-Forwarded-For's client rather than the proxy's one address. Then the Apache vhost preserves Host.",
      "done_ratio": 0,
      "due_date": null,
      "estimated_hours": null,
@@ -235913,6 +236340,25 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:40:03Z",
+       "details": [
+        {
+         "name": "description",
+         "new_value": "(966 characters: in Redmine)",
+         "old_value": "(955 characters: in Redmine)",
+         "property": "attr"
+        }
+       ],
+       "id": 2026,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:03Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -235935,7 +236381,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-11-24T02:18:14Z",
+     "updated_on": "2026-12-07T20:40:03Z",
      "watchers": []
     },
     {
@@ -236057,7 +236503,7 @@
        "created_on": "2026-11-24T02:52:37Z",
        "details": [],
        "id": 424,
-       "notes": "**Public, 2026-11-23**: the user added CNAME play.daemons; the Mac mini has /etc/apache2/other/daemons-play.conf (-> 10.0.0.136:4740, Host preserved, WebSockets, **the dashboard's Apache password in front**); certbot's codemusic.ca lineage expanded to 20 names (dry run first). Checked: play. and dashboard. answer 401 without the password over a verified certificate; codemusic.ca unchanged. A browser asks for the password once per name, so open https://play.daemons.codemusic.ca once before the egg's frame can load it. **Left on this ticket:** each new release's ROMs and PATCHES reach roverbyteseer only when copied (v11.413.3 is there).",
+       "notes": "**Public, 2026-11-23**: the user added CNAME play.daemons; the Mac mini has /etc/apache2/other/daemons-play.conf (-> (a home address):4740, Host preserved, WebSockets, **the dashboard's Apache password in front**); certbot's codemusic.ca lineage expanded to 20 names (dry run first). Checked: play. and dashboard. answer 401 without the password over a verified certificate; codemusic.ca unchanged. A browser asks for the password once per name, so open https://play.daemons.codemusic.ca once before the egg's frame can load it. **Left on this ticket:** each new release's ROMs and PATCHES reach roverbyteseer only when copied (v11.413.3 is there).",
        "private_notes": false,
        "updated_on": "2026-11-24T02:52:37Z",
        "user": {
