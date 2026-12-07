@@ -95,3 +95,8 @@ The HALL OF FAME, running: banded, punched ledger paper instead of vanilla's one
 The link battle's VS screen: vanilla's balls and frame, then ours (composed, not yet seen over a link)
 
 ![7Dec2026 - T810 - the VS screen - 14](7Dec2026%20-%20T810%20-%20the%20VS%20screen%20-%2014.png)
+### 7Dec2026 - E63 - NOTICES - 14
+
+E-63: the notices list, on made-up rows.
+
+![7Dec2026 - E63 - NOTICES - 14](7Dec2026%20-%20E63%20-%20NOTICES%20-%2014.png)
