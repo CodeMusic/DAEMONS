@@ -53,7 +53,13 @@ python3 tools/tickets.py cycle --lane ops --make              # this Revolution'
 python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into the cycle now (--name R1C2F: another)
 ```
 
-**A demo follows every cycle. A retro follows every Horizon cycle**, and may follow any other.
+**A demo follows every cycle, and to start with so does a retro** (a look back; the user, 2026-12-06; nothing built). Retros
+only in the Horizon will be a setting.
+
+- **The board** (E-66) has three columns: start doing, keep doing, stop doing. Its title and columns are themed on the month,
+  the day, the season and any holiday near. Each Field's (team's) members add entries.
+- **After a Forward cycle** the retro reflects on that cycle only.
+- **After a Horizon cycle** it may also make tiny changes to the process. Which settings it may change is T-786.
 
 **Before R1C1F** work goes on as it does now. In the days before Monday 30 November the Revolution Backlog is
 groomed and the first Cycle Backlog drawn from it.
@@ -364,7 +370,9 @@ page for renaming and describing them; a read-only first look is on EUDAIMONIA a
 FRM/
   index.html                  every Revolution, its cycles grouped, a line on what each achieved; demos and retros linked
   R1C1F Forward/demo.html
+  R1C1F Forward/retro.html
   R1C2F Forward/demo.html
+  R1C2F Forward/retro.html
   R1C3H Horizon/demo.html
   R1C3H Horizon/retro.html
 ```
