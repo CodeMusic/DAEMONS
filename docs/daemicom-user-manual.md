@@ -50,20 +50,22 @@ Today the game plays on the small screen. On the SHEWSTONE: (to come).
 ### TOUCH AND SIGIL | Two Ways to Choose
 
 By touch, on the small screen:
-A tap opens.
 A swipe moves the choice.
+A tap, anywhere, opens what is chosen.
 A hold, of about a second, goes back.
 
 By SIGIL:
 The d-pad moves the choice.
 A opens. B goes back.
 
+If a SIGIL's d-pad does nothing, use touch. Not every SIGIL's is read yet.
+
 ### NETWORK | Joining Your Network
 
 1. On THE THRESHOLD, choose THE SANCTUM.
 2. Choose NETWORK.
 3. Choose your network and open it.
-4. If it wants a passphrase, a panel of letters comes up. Tap them; or, with a SIGIL, move with the d-pad, press A for each letter, and START when it is done.
+4. If it wants a passphrase, a panel of letters comes up. Tap them; or, with a SIGIL, move with the d-pad, press A for each letter, and START when it is done. By touch, finish with ENTER on the panel.
 
 L and R on the SIGIL change the letters to other ones. Y takes one back.
 
@@ -104,11 +106,11 @@ She kept the sandwiches on her lap, though, in case.
 
 Join your network first.
 
-1. Put your own FireRed or LeafGreen (the USA one, a .gba file) on a USB stick, and plug it in.
+1. Put your own FireRed or LeafGreen (the USA one, a .gba file) on a USB stick, not inside a folder, and plug it in.
 2. On THE THRESHOLD, choose EVOCATION. With no game here yet, it opens on GAMES.
 3. Choose CONTENT (made from FireRed) or CONTEXT (made from LeafGreen).
 
-It is made here. Your copy is never sent anywhere. If it was not seen, SELECT on the SIGIL looks again.
+When it is made, A plays it. Your copy is never sent anywhere. If it was not seen, SELECT on the SIGIL looks again.
 
 ### PLAYING | Playing
 
@@ -157,7 +159,7 @@ HUB: the household computer your daemon is kept on.
 PROGRAM: the build you have, and taking a newer one.
 POWER: start again, restart, or turn off.
 SOUND: left is softer, right is louder.
-THE SCREEN: left is dimmer, right is brighter.
+THE SCREEN: left is dimmer, right is brighter, where the screen allows it.
 THE MIND: where each part of your daemon's mind is running.
 
 ### THE WORKBENCH | The Workbench
@@ -224,7 +226,11 @@ Plug a SIGIL into the DAEMICOM by USB, or pair it by Bluetooth (the steps: to co
 
 To join a FAMILIAR to a DAEMICOM, as its second screen and a SIGIL: (to come).
 
-Both can be linked to the same hub today. On each, open THE SANCTUM, then HUB, and type the code the hub shows. Then both carry on the same save.
+Both can be linked to the same hub today. On each, open THE SANCTUM, then HUB. See that it names your hub, type the code the hub shows, and press ENTER. Then both carry on the same save.
+
+### JOINING THEM | A Wand and a Quill
+
+To join a WAND and a QUILL to a DAEMICOM: (to come).
 
 ### WAND AND QUILL | Pointing and Typing from Anywhere
 
@@ -249,9 +255,11 @@ Keep some air around it.
 
 ### SAVES | Your Save
 
+Your save and your games are kept on the DAEMICOM's own drive, and stay there when it is off.
+
 There is one save, and every game on the DAEMICOM plays it.
 
-When it is linked to a hub, the save goes there a moment after you save in the game: the screen says SAVED, then SENT. HERE means that it stayed on the DAEMICOM. It is safe, but it's the only one.
+When it is linked to a hub, the save goes there a moment after you save in the game. If the hub is out of reach, it stays on the DAEMICOM.
 
 If it isn't linked to a hub, there is no other copy.
 
@@ -262,7 +270,7 @@ If it isn't linked to a hub, there is no other copy.
 3. If there is a newer build, choose TAKE IT.
 4. Choose START DAEMONS AGAIN.
 
-If you like the old one better, GO BACK ONE is on the same page.
+If you like the old one better, choose GO BACK ONE on the same page, then START DAEMONS AGAIN.
 
 ### RUNNING | It Is Still On
 
