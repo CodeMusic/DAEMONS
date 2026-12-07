@@ -58,8 +58,8 @@ only in the Horizon will be a setting.
 
 - **The board** (E-66) has three columns: start doing, keep doing, stop doing. Its title and columns are themed on the month,
   the day, the season and any holiday near. Each Field's (team's) members add entries.
-- **After a Forward cycle** the retro reflects on that cycle only.
-- **After a Horizon cycle** it may also make tiny changes to the process. Which settings it may change is T-786.
+- **After a Forward cycle** it is **🕹️ LevelUp++**, and reflects on that cycle only.
+- **After a Horizon cycle** it is **🪉 Fine-Tuning**, and may also make tiny changes to the process. Which settings it may change is T-786.
 
 **Before R1C1F** work goes on as it does now. In the days before Monday 30 November the Revolution Backlog is
 groomed and the first Cycle Backlog drawn from it.
