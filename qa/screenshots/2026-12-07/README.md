@@ -136,3 +136,9 @@ The playground sends no game: it asks for your own cart.
 PRIVATE MERGES, tried on a made-up file.
 
 ![7Dec2026 - E24 - a merge tried on a made-up file - 20](7Dec2026%20-%20E24%20-%20a%20merge%20tried%20on%20a%20made-up%20file%20-%2020.jpg)
+
+### 7Dec2026 - T775 - the certificate in our own art - 21
+
+T-775 (DRAFT): the INDEX's certificate, played in the browser from a test build that opens it: for the GAMUT INDEX, its notes open, and for the GLOBAL one, its notes filled in the seventeen types' colours
+
+![7Dec2026 - T775 - the certificate in our own art - 21](7Dec2026%20-%20T775%20-%20the%20certificate%20in%20our%20own%20art%20-%2021.png)
