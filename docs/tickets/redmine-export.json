@@ -146713,6 +146713,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "8",
+         "property": "attr"
+        }
+       ],
+       "id": 2031,
+       "notes": "**Requesting Feedback From: @admin**\nThe fourteen grove loops wait on your ear against your recordings (DEBUG > SOUND plays them). How do they sit?\n\nChoices:\n- Good: keep them all\n- Rework the six the tool calls weakest (HUSH, SEED, WEATHER, COMPASS, DRIFT, MECHA)\n- Not listened yet",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:06Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -146725,9 +146744,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 8,
+      "id": 13,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-419 The grove arrangements, by ear",
      "total_estimated_hours": null,
@@ -146735,7 +146754,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T01:53:40Z",
+     "updated_on": "2026-12-07T20:41:06Z",
      "watchers": []
     },
     {
@@ -194137,6 +194156,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:05Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "8",
+         "property": "attr"
+        }
+       ],
+       "id": 2030,
+       "notes": "**Requesting Feedback From: @admin**\nThe player's balance (MARKS held against understandings held) is only heard and seen today, never a number. After your field test, should it be shown?\n\nChoices:\n- Keep it hidden: heard and seen only\n- Show it as a picture, never a number\n- Show the number\n- Not field-tested yet: ask me later",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:05Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -194149,9 +194187,9 @@
      },
      "start_date": "2026-11-24",
      "status": {
-      "id": 8,
+      "id": 13,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-616 Whether the player's balance is ever shown: ask the user on 2026-11-24, after a field test",
      "total_estimated_hours": null,
@@ -194159,7 +194197,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T02:11:29Z",
+     "updated_on": "2026-12-07T20:41:05Z",
      "watchers": []
     },
     {
@@ -198516,7 +198554,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "main"
       },
       {
        "id": 7,
@@ -198608,6 +198646,31 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:22Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "9",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2034,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:22Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -198620,9 +198683,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 9,
+      "id": 2,
       "is_closed": false,
-      "name": "Revolution Backlog"
+      "name": "In progress"
      },
      "subject": "T-640 The push routine as a plan: tools/pushplan.json and push.py (status, resume)",
      "total_estimated_hours": null,
@@ -198630,7 +198693,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:17Z",
+     "updated_on": "2026-12-07T20:41:22Z",
      "watchers": []
     },
     {
@@ -198674,7 +198737,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "main"
       },
       {
        "id": 7,
@@ -198766,6 +198829,31 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:22Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "9",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2035,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:22Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -198778,9 +198866,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 9,
+      "id": 2,
       "is_closed": false,
-      "name": "Revolution Backlog"
+      "name": "In progress"
      },
      "subject": "T-641 Risk-scored gates: the files a ticket touched decide its checks",
      "total_estimated_hours": null,
@@ -198788,7 +198876,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:17Z",
+     "updated_on": "2026-12-07T20:41:22Z",
      "watchers": []
     },
     {
@@ -215719,7 +215807,7 @@
       "id": 7,
       "name": "Lane story"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:40:49Z",
      "created_on": "2026-12-04T23:35:46Z",
      "custom_fields": [
       {
@@ -215745,12 +215833,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@036c11f8\ncompanion@46e4b6b5"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -215829,6 +215917,37 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:40:49Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@036c11f8\ncompanion@46e4b6b5",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2027,
+       "notes": "Done in the files and in T-681, T-683, T-685, C-186, C-584, E-18 and E-19; the photo names are in docs/private/tickets/. Older notes are unedited (Redmine keeps them); the public export now masks home addresses. The words' past is in git history: T-555's question.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:40:49Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -215841,9 +215960,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-742 Personal and home-network detail in public files and dashboard tickets",
      "total_estimated_hours": null,
@@ -215851,7 +215970,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T20:39:48Z",
+     "updated_on": "2026-12-07T20:40:49Z",
      "watchers": []
     },
     {
@@ -217566,6 +217685,37 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:05Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2028,
+       "notes": "**Requesting Feedback From: @admin**\nIn the playtester's first run the bedroom's code terminal (on the rug) was taken for the PC in the corner. Should anything change?\n\nChoices:\n- No: a person will look harder\n- One plain word when the PC is first used\n- Look at where the terminal stands when the room is next drawn",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:05Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-07T20:41:05Z",
+       "details": [],
+       "id": 2029,
+       "notes": "**Requesting Feedback From: @admin**\nThe same run mixed up POOL, PORT and BOXES on the first menus. Are the three words too close?\n\nChoices:\n- No: keep all three\n- Suggest other words for me to pick from",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:05Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -217578,9 +217728,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-752 T-50's follow-ups were never filed",
      "total_estimated_hours": null,
@@ -217588,7 +217738,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T20:39:47Z",
+     "updated_on": "2026-12-07T20:41:05Z",
      "watchers": []
     },
     {
@@ -217941,7 +218091,7 @@
       "id": 7,
       "name": "Lane story"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:41:06Z",
      "created_on": "2026-12-04T23:37:14Z",
      "custom_fields": [
       {
@@ -217967,12 +218117,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": ""
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -218026,7 +218176,58 @@
      "estimated_hours": null,
      "id": 1596,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-07T20:41:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2032,
+       "notes": "Claimed by lane-ops on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:06Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-07T20:41:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2033,
+       "notes": "Closed by lane-ops without a commit: asked: T-616, T-419, and T-752's two questions. T-707 was asked today. T-623 to T-625 are in hand with lane story. Left unasked: T-265 (needs the EZ-Flash in hand), T-534 (drafts to read together), T-615 (after the field test) and T-336 (a review with the user).",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:06Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -218037,9 +218238,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-755 Ask the questions sitting in Backlog",
      "total_estimated_hours": null,
@@ -218047,7 +218248,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-04T23:37:14Z",
+     "updated_on": "2026-12-07T20:41:06Z",
      "watchers": []
     },
     {
@@ -227032,7 +227233,7 @@
       "id": 17,
       "name": "Lane body"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:41:32Z",
      "created_on": "2026-11-25T05:53:19Z",
      "custom_fields": [
       {
@@ -227058,12 +227259,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "embodied@42fd6a6\nembodied@34daecf"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -227173,6 +227374,37 @@
         "id": 17,
         "name": "Lane body"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:32Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "embodied@42fd6a6\nembodied@34daecf",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2036,
+       "notes": "The user, 2026-12-07: values approved (quiet hours 22:00-07:00, room 0.30 m, a hold of 1.5 s, the questions' words). STOP in mid-line carried on with the rest of the line; now it ends it. A pat answers ASK FIRST. Left to their own tickets: the stop word (B-16), the dog (B-12), a walk and what comes near (B-46). Nothing yet lets a person switch ROAM on: the app's page or the voice.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:32Z",
+       "user": {
+        "id": 17,
+        "name": "Lane body"
+       }
       }
      ],
      "priority": {
@@ -227185,9 +227417,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "B-8 B: the gate, and STOP",
      "total_estimated_hours": null,
@@ -227195,7 +227427,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T02:26:22Z",
+     "updated_on": "2026-12-07T20:41:32Z",
      "watchers": []
     },
     {
@@ -227349,6 +227581,18 @@
         "id": 17,
         "name": "Lane body"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:35Z",
+       "details": [],
+       "id": 2038,
+       "notes": "embodied@2daa33d: the idle layer now runs, off unless the service has --idle. Left for the dog: its movement values (joints together, stagger, breath, sway, glance).",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:35Z",
+       "user": {
+        "id": 17,
+        "name": "Lane body"
+       }
       }
      ],
      "priority": {
@@ -227371,7 +227615,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T02:26:23Z",
+     "updated_on": "2026-12-07T20:41:35Z",
      "watchers": []
     },
     {
@@ -227513,6 +227757,18 @@
         "id": 17,
         "name": "Lane body"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:36Z",
+       "details": [],
+       "id": 2039,
+       "notes": "Port 4780 approved (the user, 2026-12-07). Left: run on the dog.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:36Z",
+       "user": {
+        "id": 17,
+        "name": "Lane body"
+       }
       }
      ],
      "priority": {
@@ -227535,7 +227791,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T15:58:21Z",
+     "updated_on": "2026-12-07T20:41:36Z",
      "watchers": []
     },
     {
@@ -227548,7 +227804,7 @@
       "id": 17,
       "name": "Lane body"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-07T20:41:33Z",
      "created_on": "2026-11-25T05:53:24Z",
      "custom_fields": [
       {
@@ -227574,12 +227830,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "embodied@010f3b3\nembodied@34daecf"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": ""
       },
       {
        "id": 7,
@@ -227689,6 +227945,37 @@
         "id": 17,
         "name": "Lane body"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:33Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "embodied@010f3b3\nembodied@34daecf",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2037,
+       "notes": "The user, 2026-12-07: the moods and backchannel words approved. The voice and ears are B-16 and B-17.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:33Z",
+       "user": {
+        "id": 17,
+        "name": "Lane body"
+       }
       }
      ],
      "priority": {
@@ -227701,9 +227988,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "B-11 B: performing an answer",
      "total_estimated_hours": null,
@@ -227711,7 +227998,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T02:26:25Z",
+     "updated_on": "2026-12-07T20:41:33Z",
      "watchers": []
     },
     {
@@ -231620,6 +231907,18 @@
         "id": 17,
         "name": "Lane body"
        }
+      },
+      {
+       "created_on": "2026-12-07T20:41:37Z",
+       "details": [],
+       "id": 2040,
+       "notes": "The user, 2026-12-07: keep. Left: run it on the dog.",
+       "private_notes": false,
+       "updated_on": "2026-12-07T20:41:37Z",
+       "user": {
+        "id": 17,
+        "name": "Lane body"
+       }
       }
      ],
      "priority": {
@@ -231642,7 +231941,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-02T01:59:03Z",
+     "updated_on": "2026-12-07T20:41:37Z",
      "watchers": []
     },
     {

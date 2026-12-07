@@ -1,0 +1,35 @@
+{
+ "about": "T-640: the push routine (CLAUDE.md, 'The push routine') as data, run by tools/push.py. A step has `run` (a command from the repo root, passing on exit 0) or `hand` (what whoever is pushing does, then push.py done ID). `if`: the kinds of change that need it (T-641, push.py risk); none given is always. `release`: only with --release, which runs everything. `asks`: goes out to the world, so push.py run stops before it and wants --yes. Edit this and CLAUDE.md's routine together.",
+ "steps": [
+  {"id": "build", "part": 1, "run": "for t in firered leafgreen firered_debug leafgreen_debug; do make -C engineGba $t -j8 >/dev/null 2>&1 || { echo \"$t failed\"; exit 1; }; done", "if": ["engine"]},
+  {"id": "chart", "part": 2, "run": "python3 tools/push.py chart", "if": ["engine"]},
+  {"id": "lexicon", "part": 2, "run": "python3 tools/check_lexicon.py", "if": ["engine"]},
+  {"id": "reach", "part": 2, "run": "python3 tools/check_reach.py", "if": ["engine"]},
+  {"id": "vocab", "part": 2, "run": "python3 tools/check_agent_vocab.py", "if": ["engine", "tools"]},
+  {"id": "companion", "part": 2, "run": "python3 tools/companion_export.py --check", "if": ["engine", "tools"]},
+  {"id": "guardrails", "part": 2, "run": "python3 tools/guardrails.py", "if": ["save"]},
+  {"id": "smoke", "part": 2, "run": "node tools/smoketest.mjs", "if": ["save"]},
+  {"id": "audio", "part": 2, "run": "python3 tools/releasedocs.py --audio-gate", "if": ["books"]},
+  {"id": "secrets", "part": 2, "run": "python3 tools/check_secrets.py"},
+  {"id": "todo", "part": 2, "run": "python3 tools/check_todo.py"},
+  {"id": "statuses", "part": 2, "run": "python3 tools/check_statuses.py"},
+  {"id": "generators", "part": 2, "run": "python3 tools/check_generators.py", "if": ["engine", "tools"]},
+  {"id": "pushed", "part": 3, "run": "python3 tools/push.py pushed", "hand": "commit per ticket (the engine first), push both, close each ticket in Redmine, commit the mirror"},
+  {"id": "clone", "part": 4, "run": "python3 tools/check_fresh_clone.py", "release": true},
+  {"id": "rom", "part": 4, "run": "python3 tools/romrelease.py --write", "release": true, "asks": true},
+  {"id": "rom-commit", "part": 4, "hand": "commit what romrelease.py wrote (\"ROM release vX: ...\") and push", "release": true},
+  {"id": "github", "part": 4, "run": "python3 tools/ghrelease.py --write", "release": true, "asks": true},
+  {"id": "tidy", "part": 4, "run": "python3 tools/cleanup.py --drift --ticket", "release": true, "asks": true},
+  {"id": "docs", "part": 5, "hand": "python3 tools/releasedocs.py --online: fix every STALE, judge every CANDIDATE, commit, push, publish each wiki that changed; on a minor or major release report its book audio to the user first", "release": true},
+  {"id": "sheets", "part": 6, "hand": "send the user picture sheets of what changed (a map sheet for each map), file them with qashot.py, and add the push to the private field-test page", "if": ["engine"]},
+  {"id": "handoff", "part": 7, "hand": "rewrite docs/private/HANDOFF.md, hold the lane's mind; dream, if the session folded"}
+ ],
+ "kinds": [
+  {"kind": "save", "score": 4, "why": "what a save holds", "repo": "engineGba", "match": "^(include/(global|save|pokemon_storage_system|pokemon)\\.h|src/(save|load_save|new_game)\\.c|include/constants/(flags|vars|species|items)\\.h)$"},
+  {"kind": "chart", "score": 5, "why": "near the type chart", "repo": "engineGba", "match": "^(src/battle_main\\.c|include/constants/pokemon\\.h)$"},
+  {"kind": "map", "score": 2, "why": "a map or its script", "repo": "engineGba", "match": "^data/(maps|scripts|layouts|event_scripts)"},
+  {"kind": "engine", "score": 1, "why": "the engine", "repo": "engineGba", "match": "."},
+  {"kind": "tools", "score": 1, "why": "a tool, or what one reads", "repo": "DAEMONS", "match": "^(tools|gfx|audio|patches|ai)/"},
+  {"kind": "books", "score": 1, "why": "a book", "repo": "DAEMONS", "match": "^docs/(manual|.*book|school|.*layer)"}
+ ]
+}
