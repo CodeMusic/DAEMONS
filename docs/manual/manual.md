@@ -429,7 +429,7 @@ clock you are on.
 
 ::: note
 **The small hours need a real clock.** A few things happen only deep in a real night, or just before its dawn. On play
-time those hours never come, and nothing in the game says so. If you can give it a clock, do.
+time those hours never come, and the back of your USER card says so. If you can give it a clock, do.
 :::
 
 | | hours |
