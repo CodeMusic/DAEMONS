@@ -22,7 +22,8 @@ import datetime, glob, hashlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DREAMS = os.path.join(ROOT, "docs", "private", "dreams")
 MEMORY = os.path.join(DREAMS, "_Full Memory.md")
-PROJECT = os.path.join(os.path.expanduser("~/.claude/projects"), "-" + ROOT.strip("/").replace("/", "-"))
+#  Claude Code names a project's folder for its path with every mark made a dash, the dot of .claude/worktrees among them
+PROJECT = os.path.join(os.path.expanduser("~/.claude/projects"), re.sub(r"[^A-Za-z0-9]", "-", ROOT))
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec")
 HEADER = """# Full Memory
 
