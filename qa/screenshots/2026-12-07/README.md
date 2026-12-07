@@ -100,3 +100,9 @@ The link battle's VS screen: vanilla's balls and frame, then ours (composed, not
 E-63: the notices list, on made-up rows.
 
 ![7Dec2026 - E63 - NOTICES - 14](7Dec2026%20-%20E63%20-%20NOTICES%20-%2014.png)
+
+### 7Dec2026 - T811 - the wireless games - 15
+
+The wireless games: vanilla's Dodrio and Venusaur above, our TRIPLECORE and ROVERBYTE below (composed, not yet seen running)
+
+![7Dec2026 - T811 - the wireless games - 15](7Dec2026%20-%20T811%20-%20the%20wireless%20games%20-%2015.png)
