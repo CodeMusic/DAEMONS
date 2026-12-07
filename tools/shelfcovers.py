@@ -5,6 +5,7 @@ books cover is enough").
 
     python3 tools/shelfcovers.py            report what would change
     python3 tools/shelfcovers.py --write    write companion/server/data/art/books/<book>.png
+    python3 tools/shelfcovers.py --write --redraw   write every cover, even one that looks the same (T-734)
 
 Every cover is 320 pixels tall; its width is the book's own, so the shelf stands books of different shapes side by side.
 
@@ -24,7 +25,7 @@ WHERE EACH COMES FROM -- nothing is drawn by hand, so a book reprinted or a cove
 Only the picture is published, never a font. Nothing of Nintendo's: the game's font never letters a cover.
 """
 import io, json, os, random, sys
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "companion", "server", "data")
@@ -283,6 +284,14 @@ def png(im):
     return b.getvalue()
 
 
+def same(path, im):
+    """Is the cover on the shelf already this one, to the eye? Two Macs draw the same page a little differently, and a
+    reprint changes only its release line (T-734): an average of under half a level in 255 is the same cover. A cover
+    redrawn differs far more; --redraw writes them whatever the difference."""
+    old, new = Image.open(path).convert("RGB"), im.convert("RGB")
+    return old.size == new.size and max(ImageStat.Stat(ImageChops.difference(old, new)).mean) < 0.5
+
+
 def main(only=None):
     write = "--write" in sys.argv
     changed = []
@@ -291,7 +300,7 @@ def main(only=None):
             continue
         path = os.path.join(OUT, f"{name}.png")
         body = png(im)
-        if not os.path.exists(path) or open(path, "rb").read() != body:
+        if not os.path.exists(path) or ("--redraw" in sys.argv or not same(path, im)):
             changed.append(f"{name} ({im.width}x{im.height})")
             if write:
                 os.makedirs(OUT, exist_ok=True)
