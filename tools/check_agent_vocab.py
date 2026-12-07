@@ -405,8 +405,17 @@ def authored_text():
     return "\n".join(out)
 
 
+def struct_check():
+    """T-319: a struct the bridge reads by fixed offset that has changed since the bridge was made to match it."""
+    import agent_structs
+    changed, missing = agent_structs.changed()
+    return [("the bridge's offsets", k, "re-read in engineAi, then tools/agent_structs.py --write",
+             "the engine's declaration changed; the bridge may read the wrong bytes") for k in changed + missing]
+
+
 def main():
     hits = []
+    hits += struct_check()
     live_hits = []
     hits += derived_table_check()
     hits += stale_ours_check()
