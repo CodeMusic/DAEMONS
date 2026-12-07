@@ -11,7 +11,7 @@
   {"id": "smoke", "part": 2, "run": "node tools/smoketest.mjs", "if": ["save"]},
   {"id": "audio", "part": 2, "run": "python3 tools/releasedocs.py --audio-gate", "if": ["books"]},
   {"id": "secrets", "part": 2, "run": "python3 tools/check_secrets.py"},
-  {"id": "todo", "part": 2, "run": "python3 tools/check_todo.py"},
+  {"id": "todo", "part": 2, "run": "python3 tools/tickets.py mirror --from-redmine --write >/dev/null; python3 tools/check_todo.py"},
   {"id": "statuses", "part": 2, "run": "python3 tools/check_statuses.py"},
   {"id": "generators", "part": 2, "run": "python3 tools/check_generators.py", "if": ["engine", "tools"]},
   {"id": "pushed", "part": 3, "run": "python3 tools/push.py pushed", "hand": "commit per ticket (the engine first), push both, close each ticket in Redmine, commit the mirror"},
