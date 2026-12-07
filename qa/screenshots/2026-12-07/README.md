@@ -65,3 +65,9 @@ What SLATE's museum shows when a CORE's case is read: vanilla's skeletons beside
 RETRO, DREAM and FAB MAIL: vanilla's above, ours below (DRAFT)
 
 ![7Dec2026 - T807 - the three letters - 10](7Dec2026%20-%20T807%20-%20the%20three%20letters%20-%2010.png)
+
+### 7Dec2026 - T808 - the trade scene - 11
+
+The machine in the trade scene: vanilla's beside ours (DRAFT)
+
+![7Dec2026 - T808 - the trade scene - 11](7Dec2026%20-%20T808%20-%20the%20trade%20scene%20-%2011.png)
