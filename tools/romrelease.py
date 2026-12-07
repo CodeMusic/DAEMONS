@@ -90,6 +90,7 @@ DEBUG_PATCHES = [("DEBUG/" + ours.replace(".gba", "_debug.gba"), name.replace(" 
 DEBUG_MANIFEST = "debug_patches.json"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bps
+import guardrails
 
 
 def git(repo, *args):
@@ -358,6 +359,8 @@ def release():
             if r.returncode:
                 raise SystemExit("  refused: `make %s` failed (exit %d)\n%s" % (target, r.returncode, r.stdout[-1500:] + r.stderr[-1500:]))
             print("  built %s" % target)
+    if subprocess.run([sys.executable, os.path.join(ROOT, "tools/guardrails.py"), "--ticket"]).returncode:   # T-642
+        raise SystemExit("  refused: a guardrail said HALT (tools/guardrails.py), and opened a ticket with it")
     if "--no-smoke" in sys.argv:
         print("  !! the smoke test was skipped (--no-smoke): nobody has seen these ROMs boot")
     elif subprocess.run(["node", os.path.join(ROOT, "tools/smoketest.mjs")]).returncode:     # T-643
@@ -377,6 +380,7 @@ def release():
     open(os.path.join(dest, "RELEASE_NOTES.md"), "w", encoding="utf-8").write(
         notes(version, bible, rec, engine, docs, roms) + "\n" + patch_notes(rows))
     json.dump({"version": version, "bible": bible, "engine": engine, "docs": docs,
+               "budget": guardrails.budget(),              # T-642: the next release's guardrails read it
                "made": datetime.datetime.now().isoformat(timespec="seconds")},
               open(os.path.join(dest, ".release.json"), "w"), indent=1)
     make_debug_patches(dest, version)      # T-466: private; after .release.json, which its manifest reads
