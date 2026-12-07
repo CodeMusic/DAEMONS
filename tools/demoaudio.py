@@ -132,7 +132,7 @@ def features(cy):
         vid = rm.versions(proj).get(cy["name"])
         if not vid:
             continue
-        for i in rm.call("GET", "/issues.json?project_id=%s&fixed_version_id=%s&status_id=*&limit=100" % (proj, vid))["issues"]:
+        for i in rm.in_version(vid):
             if i["status"]["name"] != "Closed":
                 continue
             i = rm.call("GET", "/issues/%d.json?include=journals" % i["id"])["issue"]

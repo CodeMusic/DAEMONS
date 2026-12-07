@@ -134,7 +134,7 @@ def cycle_work(cy):
         vid = rm.versions(project).get(cy["name"])
         if not vid:
             continue
-        for i in rm.call("GET", f"/issues.json?project_id={project}&fixed_version_id={vid}&status_id=*&limit=100")["issues"]:
+        for i in rm.in_version(vid):
             who = (i.get("assigned_to") or {}).get("name", "")
             if not who.startswith("Lane "):
                 continue

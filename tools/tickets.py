@@ -29,7 +29,7 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py asked --lane audio             # the questions waiting on a lane, and those it asked
     python3 tools/tickets.py answer T-581 --lane audio --text "D minor"   # back to In progress once none waits
     python3 tools/tickets.py review T-581 --lane ops --commit DAEMONS@973a33ea   # Code Review by two lanes (T-652)
-    python3 tools/tickets.py cycle                          # FRM (T-647): this week's cycle, its dates and tickets
+    python3 tools/tickets.py cycle                          # FRM (T-647): the cycle now, its dates and tickets
     python3 tools/tickets.py cycle --lane ops --make        # this Revolution's cycles as versions, in every project
     python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into this cycle (--name R1C2F for another)
     python3 tools/tickets.py dmail --lane game              # T-776: the letters waiting on a lane, and those it wrote
@@ -357,11 +357,17 @@ class Redmine:
     def statuses(self):
         return {s["name"]: s["id"] for s in self.call("GET", "/issue_statuses.json")["issue_statuses"]}
 
+    def in_version(self, vid):
+        """Every ticket in a version, open or not."""
+        return self.pages(f"fixed_version_id={vid}&status_id=*")
+
     def issues(self, ident):
+        return self.pages(f"project_id={ident}&subproject_id=!*&status_id=*")
+
+    def pages(self, query):
         out, offset = [], 0
         while True:
-            page = self.call("GET", f"/issues.json?project_id={ident}&subproject_id=!*&status_id=*"
-                                    f"&sort=id&limit=100&offset={offset}")
+            page = self.call("GET", f"/issues.json?{query}&sort=id&limit=100&offset={offset}")
             out += page["issues"]
             offset += 100
             if offset >= page["total_count"]:
@@ -1026,7 +1032,7 @@ def cycle(rm, name=None, make=False, add=()):
         if not vid:
             print(f"  {proj}: no version {cy['name']} yet")
             continue
-        issues = rm.call("GET", f"/issues.json?project_id={proj}&fixed_version_id={vid}&status_id=*&limit=100")["issues"]
+        issues = rm.in_version(vid)
         for i in issues:
             print(f"  {cf(i).get('Ticket') or i['id']}  {i['status']['name']:<12} "
                   f"{(i.get('assigned_to') or {}).get('name', ''):<16} {i['subject'][:80]}")
