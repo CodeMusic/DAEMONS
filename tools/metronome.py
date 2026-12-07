@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""metronome.py -- THE METRONOME's decisions, made by a script and no model (T-765, T-766; FRM/README.md).
+
+    python3 tools/metronome.py due --usage-week 50            # who would be woken, who not, and why (changes nothing)
+    python3 tools/metronome.py due --usage-week 50 --take     # the same, and takes each lane's lock: start its session now
+    python3 tools/metronome.py tidy [--write]                 # merged PRs close their tickets; rejected ones ask the user
+    python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
+    python3 tools/metronome.py release LANE [--not-started]   # the session is done (or the app would not start it)
+
+A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a question or
+review another lane put to it, its own woken ticket left In progress (its session died), a ticket Ready for Development
+in this cycle. One ticket a wake. A wake is tried twice; after that the user is asked.
+
+Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (optional:
+{"lanes": "desk" | "every" | "manual", "tickets": ["T-1"]}, until E-57 serves it). STOP is ~/.daemons/STOP, or
+~/.daemons/STOP-<lane>.
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import groom  # noqa: E402
+import tickets as tk  # noqa: E402
+
+HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
+PRESENCE = Path.home() / ".cache" / "daemons" / "presence"   # tools/presence_beat.py's, for sessions on this machine
+BRIEF = Path(__file__).resolve().parent / "metronome_brief.md"
+DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub")
+ENGINE_LANES = ("game", "story", "audio", "art")
+ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
+# DRAFT, the builder's to tune (FRM/README.md)
+AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 70, 2, 2
+STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
+KINDS = ("answer", "question", "unfinished", "ready")
+REPOS = {"DAEMONS": "DAEMONS", "engineGba": "pokefirered-daemons", "engineAi": "gpt-play-pokemon-firered-daemons",
+         "companion": "daemons-companion", "eudaimonia": "daemons-eudaimonia", "embodied": "daemons-embodied",
+         "praxis": "daemons-praxis"}
+BRANCH = re.compile(r"lane/([a-z0-9-]+)/([TCEB]-\d+[a-z]?)$")
+
+
+# ---- what it keeps -------------------------------------------------------------------------------------------------
+def read(path, default):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=1))
+    tmp.replace(path)
+
+
+def kept(name):
+    return HOME / "metronome" / f"{name}.json"
+
+
+def load_state(now):
+    # "since": an answer from before the metronome first ran wakes nobody
+    s = read(kept("state"), None) or {"since": now, "wakes": [], "handled": [], "gave_up": []}
+    s["wakes"] = [w for w in s["wakes"] if now - w["at"] < 60 * 86400]
+    return s
+
+
+def stopped(lane=None):
+    return (HOME / "STOP").exists() or bool(lane and (HOME / f"STOP-{lane}").exists())
+
+
+def presence(now):
+    """{lane: (last beat of any kind, last "working" beat)} from this machine's sessions."""
+    out = {}
+    for f in PRESENCE.glob("*.json"):
+        p = read(f, {})
+        if p.get("lane"):
+            seen, working = out.get(p["lane"], (0, 0))
+            at = p.get("at", 0)
+            out[p["lane"]] = (max(seen, at), max(working, at) if p.get("beat") == "working" else working)
+    return out
+
+
+def live_locks(now, beats):
+    out = {}
+    for f in (HOME / "metronome").glob("*.json"):
+        lock = read(f, {})
+        if f.stem in ("state", "settings") or "ticket" not in lock:
+            continue
+        # alive by its own beats, or by presence_beat.py's for any session of the lane on this machine
+        if now - max(lock["at"], beats.get(f.stem, (0, 0))[0]) < STALE:
+            out[f.stem] = lock
+    return out
+
+
+# ---- what is due ---------------------------------------------------------------------------------------------------
+def stamp(iso):
+    return datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp()
+
+
+def key_of(issue):
+    return tk.cf(issue).get("Ticket") or ""
+
+
+def is_ticket(issue):
+    return bool(re.fullmatch(r"[TCEB]-\d+[a-z]?", key_of(issue)))
+
+
+def candidate(kind, lane, issue, key):
+    text = " ".join(str(tk.cf(issue).get(n) or "") for n in ("Where", "See"))
+    engine = kind != "question" and (lane in ENGINE_LANES or bool(ENGINE.search(text)))
+    title = groom.strip_id(issue["subject"])
+    return {"kind": kind, "lane": lane, "ticket": key_of(issue), "title": title, "key": key, "engine": engine,
+            "issue": issue["id"]}
+
+
+def candidates(issues, full, waiting, by_user, cycle, state):
+    """Everything each lane could be woken for, and the Ready tickets reserved for the user.
+    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions()."""
+    out, reserved = [], []
+    lanes = {l: u for u, l in by_user.items()}
+    for i in issues:
+        f = full.get(i["id"])
+        if not f or i["status"]["name"] != "In progress" or not is_ticket(i):
+            continue
+        for q in tk.questions(f, by_user, lanes):
+            a, lane = q["answer"], q["from"]
+            if not a or not lane or stamp(a["at"]) <= state["since"]:
+                continue
+            if q["choices"] == tk.REVIEW_CHOICES and not re.match(r"\W*changes needed", a["text"], re.I):
+                continue   # an approval asks nothing more of the lane
+            if any(by_user.get(j["user"]["id"]) == lane and j["created_on"] > a["at"] for j in f.get("journals", [])):
+                continue   # the lane has been back since
+            out.append(candidate("answer", lane, i, f"answer:{key_of(i)}:{a['at']}"))
+    for _, i, q in waiting:
+        if q["to"] in lanes and is_ticket(i):
+            out.append(candidate("question", q["to"], i, f"question:{key_of(i)}:{q['to']}:{q['at']}"))
+    last = {}
+    for w in state["wakes"]:
+        if w["kind"] != "question":
+            last[w["lane"]] = w
+    for i in issues:
+        lane, name = groom.lane_of(i), i["status"]["name"]
+        if not lane or not is_ticket(i):
+            continue
+        if name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
+            out.append(candidate("unfinished", lane, i, last[lane]["key"]))
+        elif name == "Ready for Development" and (i.get("fixed_version") or {}).get("name") == cycle:
+            if "user" in groom.marks(i):
+                reserved.append(key_of(i))
+            else:
+                out.append(candidate("ready", lane, i, f"ready:{key_of(i)}:{cycle}"))
+                out[-1]["rank"] = (groom.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
+    return out, reserved
+
+
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now):
+    """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice)."""
+    skip, gave_up, order = {}, [], []
+    wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
+    every = None
+    if stop:
+        every = "STOP is on"
+    elif usage.get("week") is None:
+        every = "the plan's use is not known"
+    elif usage["week"] > USE_WEEK:
+        every = f"the week's use is {usage['week']:g}%, over {USE_WEEK}%"
+    elif (usage.get("5h") or 0) > USE_5H:
+        every = f"the 5-hour use is {usage['5h']:g}%, over {USE_5H}%"
+    mode = settings.get("lanes", "desk")
+    for lane in lanes:
+        if every:
+            skip[lane] = every
+        elif lane in stop_lanes:
+            skip[lane] = "STOP is on for this lane"
+        elif lane in locks:
+            skip[lane] = f"running: {locks[lane]['ticket']}"
+        elif lane in busy:
+            skip[lane] = "a session of this lane is already at work"
+        elif mode == "desk" and lane not in DESK:
+            skip[lane] = "not a desk lane"
+        if lane in skip:
+            continue
+        theirs = [c for c in cands if c["lane"] == lane]
+        if mode == "manual":
+            theirs = [c for c in theirs if c["ticket"] in settings.get("tickets", ())]
+        tried = [c for c in theirs if sum(w["key"] == c["key"] for w in state["wakes"]) >= TRIES]
+        gave_up += tried
+        # two PRs waiting hold back new work only: an answer or a review is how those PRs get finished
+        held = [c for c in theirs if c["kind"] == "ready" and prs.get(lane, 0) >= PRS]
+        theirs = sorted((c for c in theirs if c not in tried and c not in held),
+                        key=lambda c: (KINDS.index(c["kind"]), c.get("rank", (0, c["issue"]))))
+        if theirs:
+            order.append(theirs[0])
+        else:
+            skip[lane] = (f"{prs[lane]} PRs wait on the user" if held else
+                          f"tried twice: {', '.join(c['ticket'] for c in tried)}" if tried else "nothing due")
+    last = {w["lane"]: w["at"] for w in state["wakes"]}
+    order.sort(key=lambda c: (KINDS.index(c["kind"]), last.get(c["lane"], 0), c["lane"]))
+    wake, engine = [], any(l.get("engine") for l in locks.values())
+    for c in order:
+        if len(locks) + len(wake) >= AT_ONCE:
+            skip[c["lane"]] = f"{AT_ONCE} lanes are already running"
+        elif wakes_today + len(wake) >= A_DAY:
+            skip[c["lane"]] = f"{A_DAY} wakes today already"
+        elif c["engine"] and engine:
+            skip[c["lane"]] = "another lane has the engine"
+        else:
+            wake.append(c)
+            engine = engine or c["engine"]
+    return wake, skip, gave_up
+
+
+# ---- GitHub --------------------------------------------------------------------------------------------------------
+def lane_prs(state):
+    """Every lane's PR in every repo: branches lane/<lane>/<ticket>, ours and never a fork's."""
+    out = []
+    for repo, name in REPOS.items():
+        r = subprocess.run(["gh", "pr", "list", "--repo", f"CodeMusic/{name}", "--state", state, "--search",
+                            "head:lane/", "--limit", "100", "--json", "number,headRefName,state,url,isCrossRepository"],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode:
+            raise SystemExit(f"gh pr list {name}: {r.stderr.strip()[:200]}")
+        for p in json.loads(r.stdout):
+            m = BRANCH.match(p["headRefName"])
+            if m and not p["isCrossRepository"]:
+                out.append({**p, "repo": repo, "lane": m.group(1), "ticket": m.group(2)})
+    return out
+
+
+def pr_commits(pr):
+    r = subprocess.run(["gh", "pr", "view", pr["url"], "--json", "commits"], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise SystemExit(f"gh pr view {pr['url']}: {r.stderr.strip()[:200]}")
+    return [f"{pr['repo']}@{c['oid'][:9]}" for c in json.loads(r.stdout)["commits"]]
+
+
+# ---- commands ------------------------------------------------------------------------------------------------------
+def brief(c):
+    return BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip().format(
+        lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}",
+        why={"answer": "a question you asked in it has been answered, or its review asked for changes",
+             "question": "another lane's question or review in it waits on you",
+             "unfinished": "you were woken for it before and it is still In progress",
+             "ready": "it is Ready for Development in this cycle"}[c["kind"]])
+
+
+def ask_user(lane, key, question):
+    tool = str(Path(__file__).resolve().parent / "tickets.py")
+    r = subprocess.run([sys.executable, tool, "ask", key, "--lane", lane, "--question", question],
+                       capture_output=True, text=True)
+    if r.returncode:
+        print((r.stderr or r.stdout).strip(), file=sys.stderr)
+    return r.returncode == 0
+
+
+def due(args):
+    now = time.time()
+    state, beats = load_state(now), presence(now)
+    locks = live_locks(now, beats)
+    cycle = (tk.frm_cycle_on() or {}).get("name")
+    if stopped():
+        print(json.dumps({"wake": [], "skipped": {"every lane": "STOP is on"}}, indent=1))
+        return
+    rm = tk.Redmine("ops")
+    lanes = tk.lane_ids(rm)
+    by_user = {u: l for l, u in lanes.items()}
+    issues = groom.all_issues(rm, "status_id=open&sort=id")
+    full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
+            if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
+    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state)
+    prs = {}
+    for p in lane_prs("open"):
+        prs[p["lane"]] = prs.get(p["lane"], 0) + 1
+    wake, skip, gave_up = decide(
+        cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
+        {l for l in lanes if stopped(l)}, read(kept("settings"), {}), prs, state,
+        {"week": args.usage_week, "5h": args.usage_5h}, now)
+    if args.take:
+        for c in wake:
+            write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}})
+            state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
+        for c in gave_up:
+            if c["kind"] != "question" and c["key"] not in state["gave_up"] and ask_user(
+                    c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
+                state["gave_up"].append(c["key"])
+        write(kept("state"), state)
+    print(json.dumps({"cycle": cycle, "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+                      "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": brief(c)}
+                      for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
+
+
+def tidy(args):
+    now = time.time()
+    if stopped():
+        print("STOP is on: nothing tidied")
+        return
+    state, beats = load_state(now), presence(now)
+    live = live_locks(now, beats)
+    for f in (HOME / "metronome").glob("*.json"):
+        if f.stem not in ("state", "settings") and f.stem not in live:
+            print(f"lane {f.stem}: its lock is stale" + (", cleared" if args.write else ""))
+            if args.write:
+                f.unlink()
+    by_ticket = {}
+    for p in lane_prs("all"):
+        by_ticket.setdefault(p["ticket"], []).append(p)
+    rm = None
+    for key, prs in sorted(by_ticket.items()):
+        new = [p for p in prs if p["state"] != "OPEN" and p["url"] not in state["handled"]]
+        if not new or any(p["state"] == "OPEN" for p in prs):
+            continue   # nothing to do, or another of its PRs is still open
+        lane = new[0]["lane"]
+        rm = rm or tk.Redmine("ops")
+        _, issue = tk.find(rm, key)
+        rejected = [p for p in new if p["state"] == "CLOSED"]
+        ok = True
+        if issue["status"].get("is_closed") or issue["status"]["name"] in ("Closed", "Superseded"):
+            pass
+        elif rejected:
+            print(f"{key}: {rejected[0]['url']} was closed without merging: the user is asked what should change")
+            ok = args.write and ask_user(lane, key, f"You closed {rejected[0]['url']} without merging it. What should change?")
+        else:
+            lanes = tk.lane_ids(rm)
+            unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes) if not q["answer"]]
+            if unanswered:
+                print(f"{key}: merged, and still waits on {', '.join(unanswered)}")
+                continue
+            commits = [c for p in prs if p["state"] == "MERGED" for c in pr_commits(p)]
+            print(f"{key}: merged, so closed with {', '.join(commits)}")
+            if args.write:
+                tool = str(Path(__file__).resolve().parent / "tickets.py")
+                cmd = [sys.executable, tool, "close", key, "--lane", lane]
+                for c in commits:
+                    cmd += ["--commit", c]
+                ok = subprocess.run(cmd).returncode == 0
+        if args.write and ok:
+            state["handled"] += [p["url"] for p in new]
+    if args.write:
+        write(kept("state"), state)
+
+
+def beat(args):
+    if stopped(args.lane):
+        print("STOP is on: finish the step you are on, commit nothing more, release the lock and end")
+        sys.exit(4)
+    lock = read(kept(args.lane), None)
+    if not lock:
+        print(f"lane {args.lane} holds no lock: it went an hour without a beat and was cleared, or was never taken. "
+              f"Another session may have this ticket: stop here")
+        sys.exit(5)
+    write(kept(args.lane), {**lock, "at": time.time()})
+    print(f"lane {args.lane}: {lock['ticket']}, alive")
+
+
+def release(args):
+    lock = read(kept(args.lane), None)
+    if lock:
+        kept(args.lane).unlink()
+    if lock and args.not_started:   # the app would not start it: not a try, and not one of the day's
+        state = load_state(time.time())
+        mine = [w for w in state["wakes"] if w["lane"] == args.lane and w["key"] == lock["key"]]
+        if mine:
+            state["wakes"].remove(mine[-1])
+            write(kept("state"), state)
+    print(f"lane {args.lane}: released" if lock else f"lane {args.lane} held no lock")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    d = sub.add_parser("due")
+    d.add_argument("--usage-week", type=float, help="percent of the plan's week used; not given, nobody is woken")
+    d.add_argument("--usage-5h", type=float, help="percent of the 5-hour window used, where the plan has one")
+    d.add_argument("--take", action="store_true", help="take the lock of each lane to wake")
+    t = sub.add_parser("tidy")
+    t.add_argument("--write", action="store_true")
+    for name in ("beat", "release"):
+        x = sub.add_parser(name)
+        x.add_argument("lane", type=lambda l: l if re.fullmatch(r"[a-z0-9-]+", l) and l not in ("state", "settings")
+                       else ap.error(f"not a lane: {l!r}"))
+        if name == "release":
+            x.add_argument("--not-started", action="store_true")
+    a = ap.parse_args()
+    {"due": due, "tidy": tidy, "beat": beat, "release": release}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
