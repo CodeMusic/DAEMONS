@@ -77,11 +77,20 @@ it follows the lane's user in Redmine -- its **Daemon** field -- and choosing on
 The front page. At its top, **each project's progress**: what is closed, what is open, what is at work. Under it, **THE
 LANES**.
 
-{{pictures front | THE DASHBOARD, signed out: each project's progress, and THE LANES, each lane's daemon at its keyboard or asleep. On a test site.}}
+{{pictures front | THE DASHBOARD, signed out: each project's progress, and THE LANES, each lane's daemon where it is: at its keyboard, getting a coffee, at the window or asleep. On a test site.}}
 
 **A lane** is one kind of the work -- the game, its story, its sound, its art, the app, the hub, the boards, the
-site, the body, the docs, the house -- and **its daemon** does it. While it has a ticket **in progress**, its daemon is drawn at a
-keyboard, with the ticket under it; with none, asleep, with what waits for it. A lane with no daemon yet shows **?**.
+site, the body, the docs, the house -- and **its daemon** does it. Under its name is the ticket it holds, or what waits
+for it. A lane with no daemon yet shows **?**.
+
+**Where a lane's daemon is** is said only as surely as it is known, from the sessions doing the lane's work:
+
+- **At work**: a session of the lane is working now. Its daemon is at its keyboard.
+- **Getting a coffee**: it finished its turn and waits, or has been quiet for a few minutes.
+- **Away**: quiet for half an hour or more. It looks out of the window.
+- **Offline**: quiet for three hours or more, or never seen. It is asleep.
+
+Each says when the lane was last seen. A ticket left in progress overnight keeps nobody at a keyboard.
 
 **A lane's daemon speaks.** Hover it, and **▶** asks it to say what it is at, in its own voice: a sentence on THE
 DASHBOARD, a paragraph on its page, a few in FULL VIEW, each telling what the last did not. While it thinks the button
@@ -125,6 +134,8 @@ me** to leave a note only, and keep it waiting.
 **AGENTS TALKING** counts the questions one lane's daemon has put to another's, in a ticket, still waiting for an
 answer. Open it: each question beside the daemon that asked it, the answer beside the daemon that gave it, the
 ticket's number a link to it in Redmine -- **ACTIVE**, the ones still waiting, or **ALL**.
+
+{{pictures talking | AGENTS TALKING: the audio lane's daemon has asked the game lane's. On a test site.}}
 
 ## THE CHANGES, THE MACHINES and THE RELEASES {#changes}
 
@@ -232,6 +243,8 @@ THE DASHBOARD is **the front door**: what anyone who arrives sees, with SIGN IN 
 (a Recipe, say), its states -- taken from those already in use, or written new -- its levels, its run mode (all human,
 hybrid, all AI) and the parts it switches on. **A tenancy** is made from a type: a tree of spaces, a level at a time,
 and any level may call things by its own words or run in its own mode, for itself and every level under it.
+
+{{pictures types | THE TYPES, signed in. On a test site; every word DRAFT.}}
 
 # PRAXIS: where the tickets live {#praxis .t-SIGNAL}
 

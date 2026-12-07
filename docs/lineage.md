@@ -4,6 +4,8 @@
 
 A reading of three blogs against the design bible — one of them recovered from the Internet Archive. Written 2026-08-28.
 
+*A note on the numbers (T-725): section 4's subsections are numbered 3.1 to 3.4, and section 5's 4.1 to 4.12, one behind their sections. They stay so, because some forty places cite them. So a citation of lineage 4.1 to 4.12 means section 5, and 3.4 means section 4; where 3.1 to 3.3 is cited, the year or title beside it says which.*
+
 ---
 
 ## 0. METHOD

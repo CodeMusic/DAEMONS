@@ -44,17 +44,13 @@
    "clip": "dialog#ticket"
   },
   "spaces": {
-   "about": "THE SPACES, signed in: the three mirrored, one of the site's own and one public",
+   "about": "THE SPACES, signed in: the four mirrored, one of the site's own and one public",
    "signin": true,
    "clip": "article.panel:has(h3:text-is(\"THE SPACES\"))"
   },
   "board": {
    "about": "DAEMONS' tickets as a BOARD, in full view, in BLANCHE's colours",
-   "hash": "#space=T&view=board",
-   "viewport": [
-    1200,
-    820
-   ]
+   "hash": "#space=T&view=board"
   },
   "roadmap": {
    "about": "DAEMONS' tickets as a ROADMAP, in full view",
@@ -155,6 +151,15 @@
    ],
    "clip": "dialog#admin",
    "height": 900
+  },
+  "talking": {
+   "about": "AGENTS TALKING: a question one lane put to another",
+   "clip": "article.panel:has(h3:text-is(\"AGENTS TALKING\"))"
+  },
+  "types": {
+   "about": "THE TYPES, signed in",
+   "signin": true,
+   "clip": "article.panel:has(h3:text-is(\"THE TYPES\"))"
   }
  }
 }

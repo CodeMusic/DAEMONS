@@ -21,8 +21,11 @@ mkdirSync(DIR, { recursive: true });
 
 // --- a made-up Redmine
 const PROJECTS: Record<string, { id: number; name: string }> = {
-  daemons: { id: 2, name: "DAEMONS" }, companion: { id: 3, name: "daemons-companion" }, eudaimonia: { id: 4, name: "daemons-eudaimonia" } };
-const statuses = [{ name: "Ready" }, { name: "In progress" }, { name: "Blocked" }, { name: "Needs decision" }, { name: "Deferred" },
+  daemons: { id: 2, name: "DAEMONS" }, companion: { id: 3, name: "daemons-companion" }, eudaimonia: { id: 4, name: "daemons-eudaimonia" },
+  embodied: { id: 5, name: "daemons-embodied" } };
+// T-650: a ticket's way
+const statuses = [{ name: "Backlog" }, { name: "Revolution Backlog" }, { name: "Cycle Backlog" }, { name: "Ready for Development" },
+                  { name: "In progress" }, { name: "Code Review" }, { name: "Awaiting Feedback" }, { name: "Blocked" }, { name: "Deferred" },
                   { name: "Closed", is_closed: true }, { name: "Superseded", is_closed: true }];
 let rid = 900;
 type O = { lane?: string; tracker?: string; prio?: string; updated?: string; closed?: string; blocked?: string; order?: number;
@@ -44,34 +47,42 @@ function issue(project: string, ticket: string, status: string, title: string, o
   });
   return id;
 }
-const q = (question: string, ...choices: string[]) => `**${question}**\n\nChoices:\n${choices.map((c) => `- ${c}`).join("\n")}`;
+const q = (question: string, ...choices: string[]) => `**Requesting Feedback From: @admin**\n${question}\n\nChoices:\n${choices.map((c) => `- ${c}`).join("\n")}`;
 
 const t101 = issue("daemons", "T-101", "In progress", "Route 2's signposts, redrawn", { lane: "game", prio: "High", order: 1, updated: "2026-11-28T15:10:00Z",
   notes: [["2026-11-27T09:00:00Z", "game", "Claimed by lane-game on main."], ["2026-11-28T15:10:00Z", "game", "Four of the six drawn; the two by the river next."]] });
-issue("daemons", "T-102", "Ready", "A song for the lighthouse", { lane: "audio", order: 1 });
-issue("daemons", "T-103", "Ready", "The ferry's sprite, facing every way", { lane: "art", order: 1 });
-issue("daemons", "T-106", "Ready", "The harbour's fish stall, its prices in the game's money", { lane: "game", order: 2 });
-const t104 = issue("daemons", "T-104", "Needs decision", "Which bell rings at dusk?", { updated: "2026-11-28T11:00:00Z",
+issue("daemons", "T-102", "Ready for Development", "A song for the lighthouse", { lane: "audio", order: 1 });
+issue("daemons", "T-103", "Cycle Backlog", "The ferry's sprite, facing every way", { lane: "art", order: 1 });
+issue("daemons", "T-106", "Ready for Development", "The harbour's fish stall, its prices in the game's money", { lane: "game", order: 2 });
+const t104 = issue("daemons", "T-104", "Awaiting Feedback", "Which bell rings at dusk?", { updated: "2026-11-28T11:00:00Z",
   notes: [["2026-11-28T11:00:00Z", "story", q("The chapel's bell or the harbour's?", "The chapel's", "The harbour's", "Both, one after the other")]] });
 const t105 = issue("daemons", "T-105", "Blocked", "The baker's three lines", { lane: "story", blocked: "T-104" });
 issue("daemons", "T-99", "Closed", "The pier's lamps at night", { lane: "game", closed: "2026-11-27T18:00:00Z", updated: "2026-11-27T18:00:00Z" });
 issue("daemons", "T-98", "Closed", "A sign read twice", { lane: "game", tracker: "Bug", closed: "2026-11-26T12:00:00Z", updated: "2026-11-26T12:00:00Z" });
 issue("daemons", "T-97", "Closed", "The ferryman's coat in two colours", { lane: "art", closed: "2026-11-25T16:00:00Z", updated: "2026-11-25T16:00:00Z" });
+issue("daemons", "T-109", "Awaiting Feedback", "The dusk song's key", { lane: "audio", updated: "2026-11-28T16:20:00Z",
+  notes: [["2026-11-28T16:20:00Z", "audio", "**Requesting Feedback From: @lane-game**\nDoes the dusk song start on the last daylight step, or on the first dark one?"]] });
+issue("daemons", "T-107", "Backlog", "A second verse for the ferry's song", { lane: "audio" });
+issue("daemons", "T-108", "Revolution Backlog", "The island's school, its bell and its yard", { lane: "story" });
 issue("daemons", "T-96", "Deferred", "A second ferry, at night", { lane: "game" });
 
 issue("companion", "C-201", "In progress", "THE WEEK on the watch face", { lane: "app", prio: "High", order: 1, updated: "2026-11-28T14:00:00Z",
   notes: [["2026-11-28T08:30:00Z", "app", "Claimed by lane-app on main."]] });
-issue("companion", "C-202", "Ready", "A nightly backup of the hub, kept a week", { lane: "hub", order: 1 });
-issue("companion", "C-203", "Ready", "A goal's step ticked twice", { lane: "app", tracker: "Bug", prio: "Urgent", order: 2 });
-issue("companion", "C-204", "In progress", "The hub's page lists its devices", { lane: "hub", updated: "2026-11-28T12:00:00Z" });
+issue("companion", "C-202", "Cycle Backlog", "A nightly backup of the hub, kept a week", { lane: "hub", order: 1 });
+issue("companion", "C-203", "Ready for Development", "A goal's step ticked twice", { lane: "app", tracker: "Bug", prio: "Urgent", order: 2 });
+issue("companion", "C-204", "Code Review", "The hub's page lists its devices", { lane: "hub", updated: "2026-11-28T12:00:00Z" });
 issue("companion", "C-199", "Closed", "The den's light dims at night", { lane: "app", closed: "2026-11-28T10:00:00Z", updated: "2026-11-28T10:00:00Z" });
 issue("companion", "C-200", "Closed", "A device asleep is marked so", { lane: "hub", tracker: "Bug", closed: "2026-11-27T09:00:00Z", updated: "2026-11-27T09:00:00Z" });
 
 issue("eudaimonia", "E-31", "In progress", "THE SPACES print a board", { lane: "playground", updated: "2026-11-28T16:00:00Z" });
-issue("eudaimonia", "E-32", "Ready", "A space's colours from its town", { lane: "playground", order: 1 });
-issue("eudaimonia", "E-33", "Needs decision", "How should THE DASHBOARD order the lanes?", { updated: "2026-11-28T09:30:00Z",
+issue("eudaimonia", "E-32", "Backlog", "A space's colours from its town", { lane: "playground", order: 1 });
+issue("eudaimonia", "E-33", "Awaiting Feedback", "How should THE DASHBOARD order the lanes?", { updated: "2026-11-28T09:30:00Z",
   notes: [["2026-11-28T09:30:00Z", "playground", q("By what they finished lately, or always the same order?", "What they finished lately", "Always the same order")]] });
 issue("eudaimonia", "E-30", "Closed", "Sign in from away", { lane: "playground", closed: "2026-11-26T20:00:00Z", updated: "2026-11-26T20:00:00Z" });
+issue("embodied", "B-11", "In progress", "The dog wags while it answers", { lane: "body", updated: "2026-11-28T13:00:00Z",
+  notes: [["2026-11-28T13:00:00Z", "body", "The wag runs on the simulated body; the real one next."]] });
+issue("embodied", "B-12", "Ready for Development", "A bow, shown by hand", { lane: "body", order: 1 });
+issue("embodied", "B-10", "Closed", "STOP waits for nothing", { lane: "body", closed: "2026-11-26T15:00:00Z", updated: "2026-11-26T15:00:00Z" });
 issues.find((i) => i.id === t105)!.relations = [{ id: 1, issue_id: t104, issue_to_id: t105, relation_type: "blocks" }];
 
 const get = async (path: string) => {
@@ -121,10 +132,16 @@ writeFileSync(join(DIR, ".test-admin"), pass + "\n", { mode: 0o600 });
 const avatars = new Avatars(join(ROOT, "companion", "server", "data", "index_cards.json"), ROOT);
 const pick = (n: string) => avatars.byName(n)?.id ?? null;
 for (const [lane, d] of [["game", "CLUSTER"], ["story", "ECHO"], ["audio", "PING"], ["art", "PACKET"], ["app", "ROVERBYTE"],
-                         ["hub", "KEEPER"], ["playground", "LOOKOUT"]] as const) {
+                         ["hub", "KEEPER"], ["playground", "LOOKOUT"], ["body", "ROVERCUB"]] as const) {
   const sp = pick(d);
   if (sp == null) console.log("no daemon named", d);
   await accounts.make(admin, lane, "agent", false, sp);
 }
+// --- E-48: three lanes at work, one waiting, the rest offline
+// (the site's presence.json as it keeps it; Presences itself saves two seconds late, after this script is gone)
+const at = Date.now();
+writeFileSync(join(DIR, "presence.json"), JSON.stringify(Object.fromEntries(
+  ([["game", "working", 0], ["app", "working", 0], ["body", "working", 0], ["story", "waiting", 4], ["art", "ended", 70]] as const)
+    .map(([lane, beat, ago]) => [lane, { ["example-" + lane]: { at: at - ago * 60_000, beat } }]))));
 writeFileSync(join(DIR, ".test-avatar"), String(pick("GUARDIAN") ?? "") + "\n");   // the admin's, chosen by the shots tool
 console.log("seeded", DIR);
