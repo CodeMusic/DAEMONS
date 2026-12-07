@@ -317,6 +317,7 @@ SANDBOX_EXCUSED = {
     "check_reach":   "a check, not a generator",
     #  T-476: it draws each daemon from the BUILT front.4bpp and normal.gbapal, which a fresh worktree has none of.
     "manual":        "reads the build's .4bpp and .gbapal pictures (gitignored), and writes the manual's PDF",
+    "genscore":      "draws its sheet's daemons from the build's .4bpp and .gbapal pictures (gitignored)",
 }
 
 
