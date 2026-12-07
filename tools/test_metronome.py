@@ -41,9 +41,9 @@ def woke(lane, key, ticket="T-1", kind="ready", at=NOW):
     return {"at": at, "lane": lane, "ticket": ticket, "kind": kind, "key": key}
 
 
-def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None):
+def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None):
     return m.decide(cs, LANES, locks or {}, set(busy), stop, set(stop_lanes), settings or {}, prs or {}, st or state(),
-                    {"week": 10} if usage is None else usage, NOW)
+                    {"week": 10} if usage is None else usage, NOW, away)
 
 
 def ready(lane, n=1, where=""):
@@ -130,6 +130,10 @@ class Decide(unittest.TestCase):
     def test_eight_a_day_and_yesterday_does_not_count(self):
         self.assertEqual(self.lanes([ready("ops")], st=state(*[woke("hub", f"k{n}") for n in range(8)])), [])
         self.assertEqual(self.lanes([ready("ops")], st=state(*[woke("hub", f"k{n}", at=NOW - 2 * 86400) for n in range(8)])), ["ops"])
+
+    def test_a_lane_away_waits_and_the_others_do_not(self):
+        wake, skip, _ = decide([ready('art'), ready('ops', 2)], away={'art': 'off shift or away'})
+        self.assertEqual(([c['lane'] for c in wake], skip['art']), (['ops'], 'off shift or away'))
 
     def test_one_lane_at_the_engine(self):
         self.assertEqual(self.lanes([ready("art", 1), ready("game", 2)]), ["art"])

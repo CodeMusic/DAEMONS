@@ -20,6 +20,7 @@ Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.jso
 import argparse
 import datetime
 import fcntl
+import http.client
 import json
 import os
 import re
@@ -80,7 +81,7 @@ def away_lanes(rm):
     try:
         lanes = tk.site(rm, tk.EUDAIMONIA, "/api/company/available", timeout=5)["lanes"]
         return {lane: "off shift or away" for lane, v in lanes.items() if v["on"] is False}
-    except (SystemExit, KeyError, TypeError, AttributeError):
+    except (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError, AttributeError):
         return {}
 
 
