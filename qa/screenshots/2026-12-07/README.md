@@ -124,3 +124,15 @@ SUBSTITUTE's doll: vanilla's above, our rubber duck below (DRAFT)
 THE COMPANY on a test site: a Field's name and what it works on, being changed
 
 ![7Dec2026 - E59 - THE COMPANY, a Field being renamed - 18](7Dec2026%20-%20E59%20-%20THE%20COMPANY%2C%20a%20Field%20being%20renamed%20-%2018.jpg)
+
+### 7Dec2026 - E46 - the playground asks for your own cart - 19
+
+The playground sends no game: it asks for your own cart.
+
+![7Dec2026 - E46 - the playground asks for your own cart - 19](7Dec2026%20-%20E46%20-%20the%20playground%20asks%20for%20your%20own%20cart%20-%2019.jpg)
+
+### 7Dec2026 - E24 - a merge tried on a made-up file - 20
+
+PRIVATE MERGES, tried on a made-up file.
+
+![7Dec2026 - E24 - a merge tried on a made-up file - 20](7Dec2026%20-%20E24%20-%20a%20merge%20tried%20on%20a%20made-up%20file%20-%2020.jpg)

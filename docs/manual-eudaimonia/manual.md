@@ -166,6 +166,17 @@ for a few seconds at the corner of the page.
   words on the daemon's record.
 - **LATELY** is only told: it goes once you have read it, or after two weeks.
 
+## PRIVATE MERGES {#private-merges}
+
+Your private files are kept the same on both machines. When one is changed on both before they meet, a gold button beside
+the bell says so: **1 PRIVATE MERGE**. Anyone can see how many there are; only an admin can open them.
+
+1. Press the button, signing in if you need to, and **OPEN** a file.
+2. **TAKE ALL OF** one machine's, and it is done. Or tick the parts you want on each side: every part starts ticked.
+3. The file they make is below, and you can type in it. **SAVE**, and you are back at the list.
+
+Both files are kept as they were, on the site's own machine, whatever you choose. **FULL SCREEN** gives you more room.
+
 ## HR {#hr}
 
 **HR**, the tab beside THE DASHBOARD, is the company of daemons. Anyone can read it, all but SETTINGS.
