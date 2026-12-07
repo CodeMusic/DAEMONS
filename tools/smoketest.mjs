@@ -166,5 +166,12 @@ try {
   if (!up) throw new Error("the playground did not start");
   for (const e of editions) ok = (await play(e, url)) && ok;
 } catch (e) { console.error("smoketest: " + e.message); ok = false; } finally { server.kill(); }
+// E-54: the result left for EUDAIMONIA's THE TESTS -- both editions', since one alone is not the suite
+if (editions.length === Object.keys(ELF).length) try {
+  const dir = join(homedir(), ".daemons/tests"), sha = execFileSync("git", ["-C", GBA, "rev-parse", "--short=9", "HEAD"], { encoding: "utf8" }).trim();
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "rom-smoke.json"), JSON.stringify({ suite: "the ROM smoke test", title: "THE GAME", repo: "pokefirered-daemons",
+    tier: "every release", ok, at: new Date().toISOString(), subject: `the build at ${sha}`, tickets: ["T-643"] }));
+} catch (e) { console.error("smoketest: its result was not kept: " + e.message); }
 console.log(ok ? "smoketest: passed" : "smoketest: FAILED");
 process.exit(ok ? 0 : 1);
