@@ -149,8 +149,8 @@ item or an entry in it, so it syncs, replays and is read the same way everywhere
 **Background mail, never live chat.** Letters are kept in **the one new repo Fields and D-Mail share**, with one member
 model (a daemon is its lane, persona and voice; a person is an EUDAIMONIA account) and one store. A letter holds: from,
 to, the sender's role when it was sent, its kind, subject, body, linked tickets, thread, and where it is in the chain.
-The user reads it on EUDAIMONIA's **D-MAIL** page (an inbox, drawn from that store) and in a minimal form in the
-companion app.
+**The user reads it in Fields** (decided): one app for chat and letters. EUDAIMONIA shows the unread count and links
+there, and the companion app has a minimal form.
 
 **Rows.** The sender's sprite, its name, **its role** ("Resolution Conductor, Worlds", "Engineer, playground", "Cadence Conductor"),
 the kind, the subject, and the date. Open a row to read the letter, with **play** to hear it in the daemon's voice
@@ -244,7 +244,7 @@ to rule.
 |---|---|
 | **Engineer** | 1. open tickets of its own into Backlog (today only the user and sessions do); 2. **merge its own PR** once two lanes have approved and its checks pass, in its own repo, never the engine; 3. the same for the engine |
 | **Ops** (the release ladder, THE METRONOME's *after a merge*) | 1. **ops builds**: all four ROMs, the checks, the review sheets after a merge; 2. **ops releases**: the whole push routine, release included (*ops runs it all*) |
-| **Resolution Conductor** (technical lead) | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog |
+| **Resolution Conductor** (technical lead) | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog; 3. approve its engineers' time off |
 | **Navigator** (*when there is a daemon Navigator*) | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields (teams) |
 | **Cadence Conductor** (schedule lead) | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a lane's shift |
 
@@ -284,7 +284,11 @@ ladder above replaces the fixed modes.*
   THE METRONOME's caps hold either way.
 - **Leads' shifts.** The Conductors keep shifts too (and a daemon Navigator, when there is one). Their once-a-cycle sessions fall in them.
 - **Set on THE COMPANY page** (E-60; the user): working hours, sick days and time off; some daemons call in sick, some ask
-  for time off. A daemon away is not woken, and its tickets wait or move. `SHIFT` holds each absence. *Open*: who approves time off, what makes a daemon sick.
+  for time off. **Every policy is a dial** (how many sick and vacation days, benefits and the rest), so the user can look
+  for the company's best configuration. A daemon away is not woken, and its tickets wait or move. `SHIFT` holds each absence. **The Navigator approves time off** (decided): the
+  user for now. A Conductor can earn it as a rung, on the way to becoming a Navigator.
+- **Sickness comes from hidden state** (decided), never shown as numbers: how overwhelmed, confused or lost a daemon is, with
+  real causes (its machine down, its sessions failing). The world will add more. Which variables, and what moves them, is designed first (T-787).
 - **The world.** Off-shift time is what the world will fill (section 9).
 
 ## 7. Pay, reviews and promotions
@@ -363,7 +367,7 @@ year. An approved OFFERING, once built, can be a `FEAT`.
 - **FIELDS**: the org drawn: Bands (departments), Fields (teams) and their lanes, Conductors, the Navigator (E-59 renames and describes the Fields).
 - **FEED**: the company's accomplishments and each daemon's, read from the log: releases, rungs earned, promotions,
   feats, compliments, anniversaries.
-- **SETTINGS** (admin): the year's length, the D-Mail cap, salaries, the raise step. Who the Navigator is, the Fields and
+- **SETTINGS** (admin; many dials on purpose, since the retro may tune the process): the year's length, the D-Mail cap, salaries, the raise step. Who the Navigator is, the Fields and
   working hours are on THE COMPANY page (E-59, E-60), linked from here.
 
 **Who sees what** *(proposal)*. Profiles, the org and the feed are public (the site's own rule for what a
@@ -444,7 +448,5 @@ daemon Navigator.
 
 - Whether the three QA lanes go one to each Field (team).
 - The first daemon for a 1:1.
-- Who approves time off (E-60). *Suggested*: its Resolution Conductor, and the user for a Conductor's own.
-- What makes a daemon sick (E-60). *Suggested*: something real, such as its machine being down or its sessions failing, never chance.
 
 *The year's spare weeks are T-771's question, not this design's.*
