@@ -11,6 +11,8 @@
 #    files git ignores (the ROMs, DEBUG/, PATCHES/) and only once every one of them has the same SHA-1 in the archive.
 #    The tracked notes, PDFs and .release.json stay, so git sees no change.
 # When roverbyteseer or its drive can't be reached it says so and changes nothing here.
+# T-795: on the machine the drive is plugged into, ROM_ARCHIVE_HOST=local copies straight to it. ROM_ARCHIVE_TRIM=0 copies
+# and removes nothing here.
 set -uo pipefail
 HOST="${ROM_ARCHIVE_HOST:-roverbyte@roverbyteseer}"
 DEST="${ROM_ARCHIVE_DEST:-/Volumes/ROVER_DATA/ARCHIVES/DAEMONS ROM ARCHIVE}"   # moves to THE HOARD once it exists (C-500)
@@ -19,22 +21,30 @@ DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 cd "$(dirname "$0")/.." || exit 1
 R="ROM RELEASE"
 say() { echo "$(date '+%Y-%m-%d %H:%M') rom_archive: $*"; }
-# rsync 3.2.4+ sends its paths unparsed by the remote shell (protected args): the rsync destination is NOT escaped
-SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST")
 q() { printf '%q' "$1"; }
+if [[ "$HOST" == local ]]; then
+  SSH=(bash -c); TO="$DEST/$R/"; E=()
+else
+  SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST"); E=(-e "ssh -o BatchMode=yes")
+  # rsync 3.2.4+ escapes a remote path itself; macOS's own openrsync (which launchd finds) does not, and split it at its
+  # spaces every night from 25 November to 7 December (T-795)
+  if rsync --version 2>&1 | grep -qi openrsync; then TO="$HOST:$(q "$DEST/$R/")"; else TO="$HOST:$DEST/$R/"; fi
+fi
 
 "${SSH[@]}" "test -d $(q "$(dirname "$DEST")") && mkdir -p $(q "$DEST/$R")" 2>/dev/null \
   || { say "$HOST or its drive ($(dirname "$DEST")) can't be reached; nothing changed"; exit 0; }
 
 # 1. copy everything (no --delete: the archive keeps every release ever made)
 if (( DRY )); then
-  say "would copy: $(rsync -a --dry-run --itemize-changes --exclude 'CART BACKUPS' --exclude .DS_Store -e "ssh -o BatchMode=yes" \
-      "$R/" "$HOST:$DEST/$R/" | grep -c '^<f') files"
+  say "would copy: $(rsync -a --dry-run --itemize-changes --exclude 'CART BACKUPS' --exclude .DS_Store ${E[@]+"${E[@]}"} \
+      "$R/" "$TO" | grep -c '^[<>]f') files"
 else
-  rsync -a --exclude 'CART BACKUPS' --exclude .DS_Store -e "ssh -o BatchMode=yes" "$R/" "$HOST:$DEST/$R/"; rc=$?
+  rsync -a --exclude 'CART BACKUPS' --exclude .DS_Store ${E[@]+"${E[@]}"} "$R/" "$TO"; rc=$?
   # 24: a file vanished mid-copy (a release sealing its group meanwhile) -- harmless, the SHA-1 check below decides
   (( rc == 0 || rc == 24 )) || { say "the copy failed (rsync $rc); nothing removed here"; exit 1; }
 fi
+
+[[ "${ROM_ARCHIVE_TRIM:-1}" == 0 ]] && { say "done; nothing removed here (ROM_ARCHIVE_TRIM=0)"; exit 0; }
 
 # 2. trim here: groups whose newest release is older than the cutoff
 cutoff=$(date -v-"${KEEP_DAYS}"d '+%Y-%m-%dT%H:%M:%S')

@@ -7,7 +7,8 @@
 #
 # It carries ONLY what the egg needs -- the newest release's two ROMs and its PATCHES/, and ROM RELEASE/CART BACKUPS when
 # they changed -- into roverbyteseer's slim DAEMONS checkout, where git ignores them exactly as it does here, so they
-# can never be pushed. Older releases' ROMs there are pruned to the newest KEEP. When roverbyteseer can't be reached
+# can never be pushed. It removes nothing there unless EGG_SYNC_PRUNE=1 (T-795: releases are made on roverbyteseer now too,
+# and its pruning took v11.422.5's and v11.422.6's ROMs, which had no other copy). When roverbyteseer can't be reached
 # (this laptop away from the tailnet) it says so and stops: the next hour tries again. It never deletes anything here.
 set -uo pipefail
 HOST="${EGG_SYNC_HOST:-roverbyte@roverbyteseer}"
@@ -52,6 +53,7 @@ else
   say "roverbyteseer already has ${newest#$R/}"
 fi
 
+[[ "${EGG_SYNC_PRUNE:-0}" == 1 ]] || exit 0
 # prune: on roverbyteseer only, the ROMs and patches of all but the newest KEEP releases (the tracked notes stay)
 old=$(ssh_ "cd '$REMOTE' && for d in '$R'/v*.x/v*/; do [ -f \"\${d}daemonsContent.gba\" ] && echo \"\${d%/}\"; done" | sort -V |
       awk -v k="$KEEP" '{a[NR]=$0} END{for(i=1;i<=NR-k;i++) print a[i]}')
