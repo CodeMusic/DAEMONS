@@ -1,12 +1,12 @@
 # FIELDS: talking with the Engineers of the Band -- design
 
-*DRAFT, 2026-12-06. Designed with the user in one session (brainstorming); **nothing built**. Every in-app word is
+*DRAFT, 2026-12-06. Designed with the user in one session (brainstorming). **Built so far**: the text app (Challenges 2 to 5), in `~/Projects/daemons-fields`,
+local only; its daemons cannot answer until it has a key to the hub. Every in-app word is
 DRAFT. When the repo exists this file moves to `daemons-fields/docs/DESIGN.md` and this copy points there.*
 
 ## 0. Words (the user, 2026-12-06)
 
-This design uses the user's words, as `FRM/README.md`, *The company's words*, has them on `claude/frm-terms` (DAEMONS
-pull 29). That ruling replaces this draft's earlier "one lane is one Field". **Nothing in the other docs or in Redmine is renamed yet** (the user: "only so
+This design uses the user's words, as `FRM/README.md`, *The company's words*, has them on main (DAEMONS pull 29). That ruling replaces this draft's earlier "one lane is one Field". **Nothing in the other docs or in Redmine is renamed yet** (the user: "only so
 we're using the same words"), so today's names are given beside them.
 
 | Word | Means | Today's name |
@@ -163,8 +163,8 @@ Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
   behind a `Store` interface so C stays possible. History is append-heavy and read by ranges.
 - **Who sees a comm** (*our call*): a comm belongs to the account that made it and is listed only for that account.
   The unified Field comm and a ceremony's comm are one per account. Sharing a comm comes later (section 8).
-- **Credentials** (*our call*): two secrets in an env file outside the repo, never committed: Fields' own **hub key**
-  and its own **agent account on EUDAIMONIA**. Fields decides whether an Engineer is told its working memory: only
+- **Credentials**: one secret, Fields' own **hub key**, in `~/.fields.env`. It needs no EUDAIMONIA account for the web:
+  it reads as the asker. (Hermes's route will need one.) Fields decides whether an Engineer is told its working memory: only
   when the asker is signed in, so a signed-out embedded chat never is. **If EUDAIMONIA's API does not yet let an agent
   account read `/api/mind/<lane>` and presence, ticket 3 makes that EUDAIMONIA change first.**
 
@@ -201,13 +201,13 @@ Message  = { id, comm, from: Member, text, at, mode: "fields" | "dmail",
 keeps the comms. It is one HTTP call, `POST /api/turn {comm | {member, via}, text, asker}`, which returns the answer's
 words, and the voice later where that stage is on.
 
-- **Hermes** (the companion's `seer/hermes/`, TEXTING's switchboard) gets one more route. A text asking for a daemon
-  it can reach ("talk to the game lane"), or about THE SCORE or a Quest, goes to Fields' `/api/turn` with
+- **Hermes** is RoverByte with PERSPECTIVE now (the companion's `docs/HERMES.md`), in place of TEXTING's switchboard. There
+  "talk to <name>" makes RoverByte take a daemon's form, so a lane has words of its own: "talk to the game **lane**".
+  Agreed with the Hermes session before it is touched. A text asking for a lane, or about THE SCORE or a Quest, goes to Fields' `/api/turn` with
   `via: "hermes"`. The answer goes back as text, word for word. The game's own party daemons stay TEXTING's, as today.
 - **A Hermes 1:1 is a comm**: the first text opens a direct comm, and later texts continue it. It is listed in Fields
   beside the web ones, so a talk begun by text can be read and carried on in the browser.
-- **It starts with one daemon, and which one is open** (section 11). The user first chose the Navigator, which is now
-  the user. The others follow once the first 1:1 works.
+- **It starts with one daemon**: *our pick, easily changed*, the game lane's (section 11). The others follow once the first 1:1 works.
 - Hermes only ever sends text, in keeping with "1:1s start as text".
 
 ## 7. What it looks like
@@ -235,9 +235,8 @@ words, and the voice later where that stage is on.
   or take the name made from its members.
 - **The unified Field** comm always exists and is pinned at the top.
 - **Presence** shows on each sprite as THE DASHBOARD draws it (at its keyboard, coffee, window, asleep).
-- **Sign-in**: EUDAIMONIA's accounts. *Our call*: Fields checks EUDAIMONIA's session cookie through `GET /api/me`,
-  so both sit under one host. A reverse-proxy path (`/fields/`) on EUDAIMONIA's port is the simplest. The builder
-  confirms the mechanism (section 11).
+- **Sign-in**: EUDAIMONIA's accounts. *Built*: a cookie belongs to a host and not a port, so EUDAIMONIA's reaches Fields on the
+  same machine (4743). Fields passes it to `GET /api/me`, and reads everything else as the asker too.
 - **Signed out**: Fields' own pages need a sign-in. The **embedded** chat on a public demo is open to everyone, as FRM
   says. A signed-out asker gets a conversation **kept only in that page**: seeded the same way, never saved, never
   shown working memory, and held to a few new answers in ten minutes (E-29's public limit). A signed-in asker gets the
@@ -268,6 +267,9 @@ same sidebar, on the same server, sharing:
 - **one store** (its own tables),
 - **one voice rule** (one at a time across both).
 
+**Proposed to that session, not yet answered**: the user reads D-Mail inside Fields (a single app, in the user's words)
+and EUDAIMONIA links to it; a 1:1's notes go in THE COMPANY's log as `ONEONE`, when the user asks for them to be kept.
+
 *To agree with that session*: whether a D-Mail can be sent from a comm ("send this as a D-Mail"), and whether a comm's
 replies use its notification design. The shared-folder note carries this. **D-Mail does not hold up ticket 2**: the
 member model is Fields'; D-Mail adopts it, or the two agree a change before D-Mail's store is written.
@@ -290,7 +292,7 @@ The comms lane's Challenges, in Quest `fields` unless marked. Each is about one 
 5. **Groups**: New comm, the turn-taker (best-suited, @name, @all, one addition), Single/Entangled, the unified Field.
 6. **Roles and THE SCORE**: a role resolved through THE COMPANY's log, with the Navigator setting (today the user);
    THE SCORE spoken of only once it has a source. Waits on section 11's question.
-7. **Hermes's route** (Quest `companion`, with TEXTING): the switchboard's route to `/api/turn`, one daemon first
+7. **Hermes's route** (Quest `companion`, with Hermes): its route to `/api/turn`, one daemon first
    (section 11).
 8. **Audio stage one and the embedded chat**: the voice made after the words, one at a time, play/HUSH, Proceed/Wait,
    `sayable()` checked; `<fields-chat>` served by Fields; ceremony comms seeded from Challenges; the signed-out page-only
@@ -304,11 +306,10 @@ The comms lane's Challenges, in Quest `fields` unless marked. Each is about one 
 ## 11. Open, and left to the builder
 
 **Open for the user** (asked at hand-over):
-- **Which daemon comes first** for 1:1s and for Hermes, now that the Navigator is the user? Asked of the user by the
-  FRM session. Not decided here.
+- **Which daemon comes first** for Hermes, now that the Navigator is the user? *Our pick, until the user says
+  otherwise*: the game lane's. The web app reaches every lane from the start.
 
 **Left to the builder**:
-- The exact cookie or proxy mechanism for signing in through EUDAIMONIA. It must not add a second password.
 - The port (4743 is free in EUDAIMONIA's 474x run), the login agent's name, and the summary's length and timing.
 - The turn-taker's prompt and model, within the house's own thinkers.
 - How each Engineer's colour is chosen and kept: once, by the daemon through the hub, and stored in Fields.
