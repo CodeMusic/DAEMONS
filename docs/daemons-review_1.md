@@ -71,7 +71,7 @@ Act 1's structure is not "everyone blames Corpus" — it's *each saw others thro
 | Crystal's frame | scheming men (*Whispers in the Wires*) | her journal fragments — never narration |
 | Ty | himself, and the wrong thing — he blames the *fire* | the one line at Quicksilver |
 | Scorn | the machine (*Betrayal's Sting* — "both to blame") | his post-benchmark line |
-| Al | "decorative" thinking — i.e., his grandmother | throughout, cheerfully |
+| Al | "decorative" thinking [private: SECRETS §2] | throughout, cheerfully |
 | Corpus staff | "an outside firm" | the Verdigris witness already says this |
 | Halftone | each other, about grief | the two factions |
 

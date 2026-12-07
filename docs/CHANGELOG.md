@@ -5,6 +5,14 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.425 — 2026-12-07
+
+- **The lexicon brought level with the ROM** (T-702, T-746): MARK, CHAMPION, PORT, CC-7 and WATCHDOG where CERT, *(incumbent)*, COLD STORAGE, PACKAGE and PREEMPT stood; 1.7's PORT sweep is done; 4.39's deck is Above and Below.
+- **Small contradictions closed**: TY hired SCORN, so *never in a room* goes from 8.2a and 4.34 (T-700); four of the seven understandings are the mainland's (T-701); S.T.A.R.R. is awake and waiting, and CRYSTAL's one speech to AL is recorded (T-703); HALFTONE is grey until the book is mended, in 3.6 and 3.7 too (T-705); 9.38 says EMBODIED is being built (T-723); 9.37 counts eight plates and thirty references (T-724).
+- **The type chart reprinted** with its charset, so every ×½ prints (T-699).
+- Some lines reworded to keep what the first page keeps private (T-740).
+- Section 10: one Open question (DAEMON LEAGUE beside REVIEW BOARD). No design decision changed.
+
 ## v11.424 — 2026-12-06
 
 - **THE COMPANY** (the user, 6 December, by multiple choice; the design approved): D-Mail, notices, earned responsibility as every daemon's own ladder, shifts, pay in staters, yearly reviews and HR, over the FRM's Fields, Conductors and Navigator. Design in `FRM/COMPANY.md`; T-776 to T-784, E-61 to E-65, C-763 and C-764 build it. Nothing built; every word DRAFT.
@@ -1922,7 +1930,7 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ### 4.3 — Al calls her CRYSTAL
 
-- ***"Gran" read oddly on playtest.*** **Her name, as 4.1 already says of her: every other authority has a role and she is just her name** — *her grandchildren included.* **Eleven lines in the lab and the Clears' house; logged in Reversed.**
+- ***What AL calls her read oddly on playtest*** [private: SECRETS §2]. **Her name, as 4.1 already says of her: every other authority has a role and she is just her name.** **Eleven lines in the lab and the Clears' house; logged in Reversed.**
 
 ### 8.2b — The last eight a player can meet
 
@@ -4964,10 +4972,9 @@ had no way to notice.*
 - **2609 settled**, the last vanilla name in the family. One vocabulary entry, 22 dialogue
   blocks, 8 files.
 - **The Clears are all kinds of clear** — *crystal* clear, *all* clear, *type* clear — and
-  hers is **very** clear. Which is 2569's whole point: *"Gran reads them with an
-  instrument. I just look."* Crystal needs equipment; Vera does not.
+  hers is **very** clear. Which is 2569's whole point. Crystal needs equipment; Vera does not.
 - **`IRIS CLEAR` was the prettiest and was rejected.** Crystal is a lens and an iris is an
-  aperture — grandmother the instrument, granddaughter the eye — but it is not a pun and
+  aperture — the instrument and the eye — but it is not a pun and
   the other three are, so it breaks the device at the fourth member. **`CASH CLEAR`** was
   the exact pun and points at *storage*, the one thing she is not about.
 - *Cost recorded:* CRYSTAL and VERA read a generation older than AL and TY, which is
@@ -5002,7 +5009,7 @@ had no way to notice.*
   blocks where the first sentence had been rewritten and vanilla's second sentence had
   survived. **The slice reaches 62%.**
 - **Al's opening scene got shorter and colder.** *"Oh. It is you. She is not here."* /
-  *"Gran. I have been standing here."* / *"Gran. And me."* — two words where vanilla had
+  *(his next two lines: [private: SECRETS §2])* — two words where vanilla had
   an exclamation. He is not louder than vanilla's rival; he is **more clipped**, which is
   the same character the Route 22 rewrite gave: someone who does not concede and does not
   elaborate.
@@ -5527,9 +5534,9 @@ had no way to notice.*
 
 - ***The room had a scene in it nobody had noticed.*** **Crystal reads daemons with an instrument. DAISY just looks at them**
 
-> **DAISY:** *"Gran reads them with an instrument. I just look. May I see your first one?"*
+> **DAISY:** *"... I just look. May I see your first one?"* [private: SECRETS §2]
 
-- **That is 0.4 inside one family** — two accounts of the same creature, both correct, arrived at completely differently — **and vanilla shipped it as a grooming minigame**
+- **That is 0.4 inside one house** — two accounts of the same creature, both correct, arrived at completely differently — **and vanilla shipped it as a grooming minigame**
 
 ### The friendship ladder is observation, not sentiment
 
@@ -5548,7 +5555,7 @@ had no way to notice.*
 
 - **on AL** — *"He has not mentioned the result. So I know the result."*
 - **on the TOWN MAP** — *"It shows where you are and what the places are called. The two do not always agree."* — 3.2's device, ninety seconds early
-- **on the bookshelf** — *"Shelves of books about daemons. None of them by Gran."* — which pays off the lab's *"Everyone says so. Very few of them have read her."* **Neither explains the other**
+- **on the bookshelf** — *a line about whose books are not there [private: SECRETS §2]* — which pays off the lab's *"Everyone says so. Very few of them have read her."* **Neither explains the other**
 - **on an EGG** — *"I cannot do anything with an EGG. There is nothing running in it yet."*
 
 - *Open:* **DAISY is not renamed** — a Clear, and the last vanilla name in the family. One vocabulary entry when it is decided
@@ -6525,7 +6532,7 @@ had no way to notice.*
 - **`pokefirered-daemons` is the engine now.** `pokered-daemons` is kept as a reference and is not updated further; both READMEs say so, with the reasoning and the cost
 - **The gender question is gone.** `playerGender` is read 102 times and all but one picks a graphic — the exception called you someone's *son* or *daughter* and now says *child*. Replaced with **"When the two disagree, which do you follow?" — LOGIC / INTUITION**
 - **The ID number is derived**, not rolled: an FNV hash of your name, your rival's name, the edition and whether it is a debug build fills eleven bits, and five are chance. The high sixteen stay random because they decide shininess
-- **The intro rewritten** — Crystal has no title, because the professor-slot character having no professor is the device; DAEMONS are *companions*, others *BENCHMARK* them; the rival is a grandchild referred to as *they*
+- **The intro rewritten** — Crystal has no title, because the professor-slot character having no professor is the device; DAEMONS are *companions*, others *BENCHMARK* them; the rival is referred to as *they* [private: SECRETS §2]
 - **`docs/gemini-prompts-gba-player.txt`** — the two figures, front and back, with the overworld sheets explicitly excluded and the three arm lessons from the Game Boy build written down
 
 ---
@@ -6953,7 +6960,7 @@ from that.
 - **They contradict on time, on who was present, and on cause**, and every one of them is certain
 - **The contradictions now have a cause rather than being arbitrary.** Two describe **form 1** (*purple, all flat faces, like cut glass*), two describe **form 3** (*white, like an ordinary hare*), and one describes ***the change itself*** — her uncle says it changed while he was looking. **Only she is telling the truth about what happened, and she is quoting an uncle** (4.6)
 - **Each carries exactly one accurate spatial detail**: far room past the stairs / west side / against the outer wall / below where the roof went in / the room with no window. **Composited they are one room**
-- **The terminal is on Mansion 1F**, deliberately not one of the four carrying the 1001 log, so the threads never touch. ***`ITER 35` occurs exactly once in the ROM***, verified by decoding the cartridge
+- **The terminal is on Mansion 1F**, deliberately not one of the four carrying the 1001 log, so the threads never touch. *what was verified by decoding the cartridge: [private: SECRETS §1]*
 - **Still to build: the hidden object and its event flag.** The accounts give the where and the terminal gives the how far; **nothing yet rewards standing there**
 
 ### The MUSAI line gets its Index entries
@@ -7598,11 +7605,11 @@ from that.
 
 ### Crystal is female, and the text had not caught up
 
-- **`Gramps` → `Gran`** (6×, `OaksLab`) and **`Grandpa` → `Gran`** (2×, `BluesHouse`). The family: [private: SECRETS §2]. Vanilla's `Gramps` also carried Blue's brattiness, which 4.3 explicitly denies Al
+- **Vanilla's word for Oak replaced** (6× in `OaksLab`, 2× in `BluesHouse`) [private: SECRETS §2]. Vanilla's also carried Blue's brattiness, which 4.3 explicitly denies Al
 - **`ViridianMart`** — `His order came in.` → `Her order`, `to him?` → `to her?`, and **`PROF. CRYSTAL` → `CRYSTAL CLEAR`**, a leftover from the no-title pass that this sweep happened to find
 - **`AgathasRoom`** — `he/his/He's` → `she/her/She's`; **`old duff` → `old crank`**, since *duff* reads male while *crank* is dismissive, affectionate and gender-neutral. **`handsome` kept deliberately** — attested for women, and it keeps Crystal tough rather than pretty
 - **Left alone, correctly:** the intro's `He's been your rival` and `His name is <RIVAL>` are about **Al**, who is male
-- **The label trap fired again.** A blanket `Gramps → Gran` renamed `_OaksLabRivalGrampsText` and broke the link — the same class of break as `fainted → HALTED`. Labels restored; only strings changed
+- **The label trap fired again.** A blanket rename caught a label and broke the link — the same class of break as `fainted → HALTED`. Labels restored; only strings changed
 
 ### Starter dialogue named vanilla types
 
@@ -7752,7 +7759,7 @@ from that.
   slot, so no engine surgery
 
 ### v2.1 - the Clears
-- Vanilla's rival is Oak's *grandson*, and Ty was Scorn's partner before the
+- Vanilla's rival is Oak's family, and Ty was Scorn's partner before the
   rebrand - an adult with a career. He cannot be the boy who races you
 - **Al Clear** becomes the rival and incumbent: the family: [private: SECRETS §2]
 - **The transmission failure.** Ty understood through perspective thinking, but

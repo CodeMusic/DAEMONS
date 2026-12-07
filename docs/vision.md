@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.424**
+**A total conversion — the living design bible, v11.425**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -459,16 +459,16 @@ A daemon is a background process that runs unattended, and it is the Greek *daim
 | Poké Flute | **INTERRUPT** | what wakes a blocked process |
 | Gym | **BENCHMARK** | what a gym actually is |
 | Battle *(the challenge)* | **ENGAGE** | added 2026-09-04. *The table never ruled on this one*, and 237's move is away from combat language — outscored not defeated, HALTED not fainted, DETACHED not ran. **"Would like to battle" was the last of it left in plain sight.** Six letters for six, so nothing rewrapped |
-| Badge | **CERT** | eight certifications |
+| Badge | **MARK** | eight, each certifying one thing (5; the USER card's BENCHMARKS). *CERT was the first word and never shipped (T-702)* |
 | Elite Four | **THE REVIEW BOARD** | beating them is passing peer review |
-| Champion | *(incumbent)* | **Al Clear** is the prevailing paradigm, not a king. *Corrected 2026-09-10: this row and 6's both still named Ty, three weeks after the decision log settled Al* |
+| Champion | **CHAMPION** | *the class keeps vanilla's word;* incumbent *is this document's word for the role.* **Al Clear** is the prevailing paradigm, not a king. *Corrected 2026-09-10: this row and 6's both still named Ty, three weeks after the decision log settled Al* |
 | Pokémon Center | **CHECKPOINT** | restore from a saved training state |
 | Poké Mart | **THE REPO** | |
-| PC storage | **COLD STORAGE** | |
+| PC | **PORT** | you reach the BOXES through a PORT (1.7). *COLD STORAGE was the first word and never shipped (T-746)* |
 | PROF.OAK | **CRYSTAL** / **CRYSTAL CLEAR** | **no title.** See below |
 
 *One escaped, and a gender sweep found it.* `ViridianMart` still said **PROF. CRYSTAL** — the clerk with the PACKAGE. Fixed 2026-08-29 to `CRYSTAL CLEAR`. Worth noting how it was caught: not by looking for titles, but while checking every gendered reference to her. **Passes find each other's misses.**
-| OAK's PARCEL | **PACKAGE** | a repo distributes packages. Also forced — `CRYSTAL's PARCEL` is 16 and items cap at 12 |
+| OAK's PARCEL | **CC-7** | *was PACKAGE until the clerk's order became a part number the player meets again at Quicksilver (4.18).* The *package* of Act 2, the one CRYSTAL turns over, is the **ENVELOPE** (4.34) |
 | Poké Ball line | **USERBOX → ADMINBOX → SUPERBOX → ROOTBOX** | acquisition as privilege escalation; root access is the Master Ball |
 | Catching | **BINDING** | `bind()` — and *binding a daimon*, which is the literal ritual phrase |
 | Silph Scope | **RESOLVER** | a linker resolves a symbol to a name; *resolution*; and resolving an ambiguity |
@@ -768,7 +768,7 @@ Flat. No congratulation. **The game declining to celebrate is more unsettling th
 | AWAKENING | **RESUME** | The exact inverse of SUSPENDED, and the word an operating system uses. |
 | PARLYZ HEAL | **PRIORITY** | *What lifts throttling is not medicine, it is being scheduled ahead of the thing starving you.* **The weakest of the ten on the works-twice test.** |
 | BURN HEAL | **COOLANT** | The only one needing no domain knowledge at all. |
-| ICE HEAL | **PREEMPT** | *`INTERRUPT` shipped here first and collided* — **POKé FLUTE took the same word on 2026-08-29**, and it is the better home for it, because a flute that wakes a sleeping obstacle *is* an interrupt. **Preemption is what takes control back from a process that will not yield**, which is HUNG exactly, and it is the sharper word for the item. See 1.7. |
+| ICE HEAL | **WATCHDOG** | *`INTERRUPT` shipped here first and collided with the POKé FLUTE; `PREEMPT` replaced it and collided with a daemon.* **A watchdog is the timer whose whole job is to notice that something stopped answering and reset it** — which is HUNG's cure exactly. |
 | FULL HEAL | **ROLLBACK** | Clears every state by returning to a known-good one. *Says "all of it" without listing anything.* |
 | FULL RESTORE | **SNAPSHOT** | Health and state together, because that is what a snapshot restores. |
 | REVIVE | **RESTART** | The word for bringing back a halted process — **and it lands on HALTED without explaining itself.** |
@@ -777,11 +777,13 @@ Flat. No congratulation. **The game declining to celebrate is more unsettling th
 
 #### PREEMPT, and the collision that found it
 
+***Superseded: the item is `WATCHDOG` now, and PREEMPT is a daemon's name.*** *Preempting a hung task hands the processor to somebody else and the hung one stays hung. What follows is how the word got there.*
+
 **Caught 2026-09-08 by reading the item list aloud.** ***`INTERRUPT` was assigned twice*** — to POKé FLUTE in 1's first pass and to ICE HEAL here, six weeks apart, *and nothing checked.* **The flute keeps it**: waking a thing that is blocking a road is an interrupt in the plainest sense, and the item predates this table.
 
 ***PREEMPT is not the consolation prize.*** **An interrupt is a signal; preemption is the scheduler taking the processor back from a task that will not yield it** — *which is what a hung process is and what the item does.* **The narrower word turned out to be the more accurate one**, which is the third time in this lexicon that a collision improved both halves.
 
-*And it set a rule for the item descriptions:* **each one now teaches its computing term in its first clause and states the in-game effect in its second** — `Preemption takes control back from a process that will not yield. Ends HUNG.` **Seven descriptions were rewritten to that shape** on 2026-09-08. *The player who knows the word gets a nod; the player who does not gets a definition and never notices being taught.*
+*And it set a rule for the item descriptions:* **each one now teaches its computing term in its first clause and states the in-game effect in its second** — `Preemption takes control back from a process that will not yield. Ends HUNG.` *(the line as first written)* **Seven descriptions were rewritten to that shape** on 2026-09-08. *The player who knows the word gets a nod; the player who does not gets a definition and never notices being taught.*
 
 #### INVOKE, which the port unlocked
 
@@ -983,7 +985,7 @@ Flat. No congratulation. **The game declining to celebrate is more unsettling th
 
 #### PORT is right, and it is not an item
 
-***A port is where you connect to a host***, which is **exactly what vanilla calls a PC** and exactly what the game has never renamed. **`SOMEONE'S PC`, `{PLAYER}'s PC`, `HOLT'S PC` and `CRYSTAL CLEAR's PC` are still vanilla vocabulary in four menu strings**, plus roughly twenty-five in dialogue.
+***A port is where you connect to a host***, which is **exactly what vanilla calls a PC** and what the game had not yet renamed when this was asked: four menu strings and roughly twenty-five lines of dialogue. *All of them say PORT now.*
 
 | | |
 |---|---|
@@ -993,7 +995,7 @@ Flat. No congratulation. **The game declining to celebrate is more unsettling th
 
 ***The pair is the point.*** **You reach the BOXES through a PORT**, and *both words then mean what they mean in computing and in the room* — **a port is a socket on the wall and a connection on a host; a box is a crate and a slot in storage.** *That is 1's double-duty test passed twice in one sentence.*
 
-**Not done yet, deliberately.** ***A half-rename is the exact failure this project has already had twice*** — `POKé BOXES` survived three passes, and the accented prefix hid from four tools. **`PC` in `\nPC` has no word boundary in front of it**, so this is a `port_vocab.py` pass with a flattened match, not a hand edit. <span>OPEN</span> — *the decision is made, the sweep is not.*
+**Done since: the ROM says PORT everywhere (T-746).** *It waited for one sweep on purpose, because **a half-rename is the exact failure this project had already had twice*** — `POKé BOXES` survived three passes, and `PC` in `\nPC` has no word boundary in front of it, so it was a flattened match and not a hand edit.
 
 #### SSH is declined, and the idea it names is kept
 
@@ -1331,7 +1333,7 @@ So the CONTEXT balance fix belongs in `moves.asm`.
 | **CORRUPT** ×8 | **LEAKING** | PATCH | *tampered data leaves you leaking; a patch stops it at the source* |
 | **CORRUPT** ×1 | **CASCADING** | PATCH · ROLLBACK | *the same fault, compounding* |
 | **ENTROPY** ×5 | **OVERHEATED** | COOLANT | ***noise and heat*** — 2.6's clause for ENTROPY, word for word |
-| **FROZEN** ×4 | **HUNG** | PREEMPT | *locked to what it already saw; preemption takes control back* |
+| **FROZEN** ×4 | **HUNG** | WATCHDOG | *locked to what it already saw; a watchdog notices it stopped answering and resets it* |
 
 ***Nothing else inflicts those four.*** **That is not luck and it is not design either** — vanilla built poison, burn and freeze as single-type states, and 1.6's renames landed on the same alignment *because both were derived from the same meanings.* **The type, the state and the item were already one vocabulary closing on itself**, and nobody had noticed.
 
@@ -2278,7 +2280,7 @@ Three names grew, and only VERDIGRIS actually broke a line. That is the opposite
 - **With no cartridge clock, holidays follow the play-time calendar and last one watch.** *Two on one day: the edition's shows, and the COMMON one's gift still waits.* *SCIENCE FAIR steps a day off FLEDGLING DAY so both are seen.*
 - **Gifts come once a year**, *at the CHECKPOINT, from MOM, or in the sand -- sometimes an item, sometimes a line; some change with the season, the weather, the edition or the lead daemon's type.* **The lines file into THE YEAR**, *a section of the NOTEBOOK.*
 - **Some daemons turn up more on their day**, *and on PAIRING DAY and FIR LIGHTS the other edition's are let in, those two days only.* **Skies, light and fireworks** *ride the weather's overlay; fireworks share PLAY's note colours.*
-- **The quiet days stay quiet** *(remembrance, Obon, the Day of the Dead: DAWN VIGIL, LANTERN NIGHTS, MARIGOLD DAYS) -- no colour, confetti or item; a line arrives where it belongs.* **HALFTONE stays grey on every holiday, and BREATHVERSE stays timeless.**
+- **The quiet days stay quiet** *(remembrance, Obon, the Day of the Dead: DAWN VIGIL, LANTERN NIGHTS, MARIGOLD DAYS) -- no colour, confetti or item; a line arrives where it belongs.* **No holiday colours HALFTONE, and BREATHVERSE stays timeless.** *(Grey until the torn book is mended at DAEMON TOWER; after that the town keeps its colour and greys only in the night's hour. 4.40, T-705.)*
 
 *The table: `docs/holidays.json`, written into the ROM by `tools/genholidays.py`; the code in `src/daemons_holidays.c`.*
 
@@ -2289,7 +2291,7 @@ Three names grew, and only VERDIGRIS actually broke a line. That is the opposite
 - **In battle a weather boosts one type ×1.25 and weakens another ×0.75**: *rain FLOW (ENTROPY weakened), storms SIGNAL, fog LATENT -- what runs unobserved, in weather that hides things -- and wind VECTOR; no sandstorm, no chip damage. Fog is a light haze that darkens at night; rain is heavier.*
 - **The battle carries the weather in**: *a light wash over its background, and a glint on a routine's name when the weather boosts it.*
 - **Some daemons come with the weather** *(SEEPAGE in rain, PILOT in storms, LOCKFILE in snow, DANGLING in fog, EDGECASE in wind), and the INDEX's NATIVE box says IN RAIN for one met only then.*
-- **HALFTONE stays grey and BREATHVERSE timeless**, *whatever the sky.*
+- **No sky colours HALFTONE, and BREATHVERSE is timeless.** *(Grey until the torn book is mended at DAEMON TOWER; after that the town keeps its colour and greys only in the night's hour. 4.40, T-705.)*
 
 *`src/daemons_weather.c`, `tools/skyodds.py`.*
 
@@ -2506,7 +2508,7 @@ The artifact you carry all game **can only measure content.** Height, weight, ty
 
 Vanilla's rival is Oak's **family**, and mapping Oak to Crystal honestly decides who the rival is [private: SECRETS §2]. Ty, by then a man with a career and a history at Quicksilver, cannot be the boy who races you to Deadstack. He was Scorn's partner before the rebrand.
 
-So the family runs three deep, and the argument runs down it.
+How they are related: [private: SECRETS §2]. The argument runs down it.
 
 | | Reads as | What it actually means |
 |---|---|---|
@@ -2530,7 +2532,7 @@ Your age. Your peer. Same starting daemon, raised on pure content optimization, 
 
 *DRAFT, for the user (the widest line 154 of 208px). **The method holds him; the door is left ajar, and nobody walks through it.*** ***Built and released in v11.328.1***: *he says it once, the first time he speaks after the GLOBAL INDEX is held -- FOUR ISLAND, SIX ISLAND's CHECKPOINT or the champion's room on a return visit -- and never again.*
 
-*So he calls her **CRYSTAL**.* Vanilla's rival calls Oak **Gramps** — dismissive, and part of Blue's brattiness. Al has no brattiness to carry, so the word had to lose the sneer. ~~**Gran**~~ *was the first answer and read oddly on playtest (2026-09-14).* **Her name is the right one, and 4.1 had already said why: every other authority has a role, and she is just her name** — *family included.* **It is familiar, faintly impatient, and not contemptuous**, *and a family whose children use a grandmother's first name is one that treats her as a colleague.* His sister says **CRYSTAL's lab** for the same reason. **T-81.**
+*So he calls her **CRYSTAL**.* Vanilla's word for Oak carried Blue's brattiness, and Al has none to carry [private: SECRETS §2]; the first replacement read oddly on playtest (2026-09-14). **Her name is the right one, and 4.1 had already said why: every other authority has a role, and she is just her name** — *with no exceptions.* **It is familiar, faintly impatient, and not contemptuous** [private: SECRETS §2]. VERA says **CRYSTAL's lab** for the same reason. **T-81.**
 
 *Which pronouns are already right.* The intro's lines introducing the rival (*"**He's** been your rival"*, *"**His** name is `<RIVAL>`"*) are Crystal talking about **Al**, and correct as they stand. They sit two lines from her own name, so they read like misses and are not — recorded here so nobody fixes them.
 
@@ -2538,7 +2540,7 @@ Your age. Your peer. Same starting daemon, raised on pure content optimization, 
 
 **Reviewed 2026-08-30.** Three gifts and one fork.
 
-**1. They led together first.** The song has Crystal and Ty running the lab side by side before Scorn — a partnership, not a parent and a subordinate. **That makes the transmission failure worse in the right way.** It is not that Ty never had it; he *had* it, lost it, and got it back too late. The chain becomes:
+**1. They led together first.** The song has Crystal and Ty running the lab side by side before Scorn — a partnership [private: SECRETS §2]. **That makes the transmission failure worse in the right way.** It is not that Ty never had it; he *had* it, lost it, and got it back too late. The chain becomes:
 
 > Crystal built it → **Ty held it and was turned** → Al received the method with nothing inside it.
 
@@ -3358,7 +3360,7 @@ The lament gives Scorn cunning, whispered lies and deceit. **4.10 is emphatic in
 
 **So the game carries both and never reconciles them.** The player reads flat, dated, procedural paperwork at Quicksilver, and separately encounters Crystal's own account of deceit. The gap between the two *is* the thesis, and the player closes it or does not.
 
-*Why the design's version has to stay the game's:* a Scorn who deceives lets the player off — he becomes a bad man, and bad men are somebody else. A Scorn whose every step would be praised in a performance review leaves the player holding an Index they have been filling all game. **4.3 also needs it**, because Al only works if his grandfather-in-argument is not a cartoon.
+*Why the design's version has to stay the game's:* a Scorn who deceives lets the player off — he becomes a bad man, and bad men are somebody else. A Scorn whose every step would be praised in a performance review leaves the player holding an Index they have been filling all game. **4.3 also needs it**, because Al only works if the man whose argument he inherited is not a cartoon.
 
 #### The transmission failure — why he loses
 
@@ -3399,21 +3401,21 @@ Nothing states the relationships. This is the Five Witnesses (4.8) at family sca
 | Beat | What it gives | Where |
 |---|---|---|
 | The shared surname, twice | Nearly sufficient. Most players close it here. | Opening, then Quicksilver |
-| Three foxes, a palette apart | Crystal golden-amber, Ty darker, Al somewhere between. Family resemblance at sprite level, zero text. | Throughout |
+| Three foxes, a palette apart | Crystal golden-amber, Ty darker, Al somewhere between. A resemblance at sprite level, zero text [private: SECRETS §2]. | Throughout |
 | She introduces Al exactly as she introduces you | The same flat register for him and for a stranger [private: SECRETS §2]. | Opening |
 | Ty calls her by her full professional name | "Crystal Clear thinks—". A register that says something happened [private: SECRETS §2]. | Quicksilver |
 | The engraving line | Al's one line about it [private: SECRETS §2] | Brazen |
 
 **The confirmation must come late, and it is Al who says it.** The engraving's line (4.4) is where the one relationship the game names aloud is named [private: SECRETS §2], and Al delivers it three-quarters through, in the Corpus lobby, standing on the engraving — **with no idea who said it first.**
 
-That is the transmission failure in one line of dialogue. He is quoting the case against his own worldview, accurately, as a thing his dad says.
+That is the transmission failure in one line of dialogue. He is quoting the case against his own worldview, accurately [private: SECRETS §2].
 
-*Dial available:* cut "father" to "someone I grew up with" for maximum coyness. Recommended only if playtesters find the line too generous.
+*Dial available, if playtesters find the line too generous: [private: SECRETS §2].*
 
 **They share a scene exactly twice**, both inherited from vanilla, so neither costs anything to write:
 
 - **The lab, at the start.** You both receive starters. She treats you identically.
-- **The Hall of Fame.** She records you into the Index. She has nothing to say to him.
+- **The Hall of Fame.** She records you into the Index. ~~She has nothing to say to him.~~ *The ROM gives her one speech to him, in the champion's room just before, and it is better: he did everything correctly, he will want to know why he lost, and nobody is going to be able to tell him. "Not today." (T-703)*
 
 Keeping them apart would have been weaker — an absence reads as an authorial dodge, while a *flat* shared scene reads as history.
 
@@ -3767,7 +3769,7 @@ It also rhymes across the cast: **Al Clear received the form of Ty's lesson, per
 
 ### 4.7 S.T.A.R.R. — the Mewtwo slot
 
-Blue-toned. Born on Quicksilver Island, dormant past the Review Board.
+Blue-toned. Born on Quicksilver Island, met past the Review Board, in DOLDRUM CAVE. *Not asleep there: it woke when she was taken, and it waits for someone who can get through both gates (4.34).*
 
 **Not a clone.** Vanilla's Mewtwo is a copy of Mew, made stronger. Ours is a copy of nothing. Quicksilver spent years working out *what BunnyArtsai had actually done*, and the answer was **recursion** — perspective thinking turned on itself, a frame that can take its own output as its next input. S.T.A.R.R. is that understanding, instantiated deliberately, rather than a duplicate of the accident that revealed it.
 
@@ -3813,9 +3815,9 @@ Her ability *is* the puzzle. That is the whole design.
 
 **The key.** Each account contains exactly one *spatial* detail that happens to be accurate. Composited, the five triangulate a single tile in the lab ruins.
 
-**The lock.** *How far from the lab door, and where the number comes from: [private: SECRETS §1]. It is one damaged terminal's log, and the only occurrence of the number anywhere in the game.*
+**The lock.** *[private: SECRETS §1].*
 
-**Two locks, not one.** The witnesses give you *where*. The terminal gives you *how far*. Neither is sufficient, and nothing in the game says the two are related.
+**Two locks, not one.** The witnesses give you *where*. The other half is [private: SECRETS §1]. Neither is sufficient, and nothing in the game says the two are related.
 
 **The point.** You cannot solve it by trusting a witness. You can only solve it by inhabiting all five viewpoints at once and keeping what survives the overlay.
 
@@ -3837,7 +3839,7 @@ Her ability *is* the puzzle. That is the whole design.
 
 **The terminal is on Mansion 1F**, `bg_event 17, 16` — deliberately not one of the four that carry the 1001 log, so the two threads never touch. It reads as damaged hardware, gives the three iterations, and stops.
 
-***The terminal's number occurs exactly once in the ROM*** — verified by decoding the cartridge ([private: SECRETS §1]).
+*What was verified by decoding the cartridge: [private: SECRETS §1].*
 
 ~~**Still to build: the hidden object and its event flag.**~~ ***Built 2026-09-27 (T-235)***: **the reward answers on its tile only once every UNDERSTANDING is held** *(the user, 2026-09-27), and gives the TRANSCRIPT under LAB NOTES; until then the tile is floorboards. The room was redrawn so it confirms the accounts. Where, and how: [private: SECRETS §1].*
 
@@ -4557,7 +4559,7 @@ Corpus rooms, and the trainer table.
 
 ### 4.34 The Act 2 ending — the release is a re-reading, not a rescue
 
-***Recorded 2026-09-10, from the opera, in conversation.*** **8.2a had the package and did not have the beat before it**, which is why 4.14 was designed and never staged and why the last scene had nowhere to be. *Every clause of 8.2a's ending survives. What moves is where she is standing when she reads it.*
+***Recorded 2026-09-10, from the opera, in conversation.*** **8.2a had the package and did not have the beat before it**, which is why 4.14 was designed and never staged and why the last scene had nowhere to be. *8.2a's ending survives but for one clause -- the two men had been in a room before, because Ty hired Scorn (4.4). What moves is where she is standing when she reads it.*
 
 #### The correction that started it, and it was already written down
 
@@ -5115,7 +5117,7 @@ take off.*
 - ***Two ways in***: [private: vision-unredacted 4.39]. **And a preview, as the other two books have.**
 - ***In the game***: **SPELLBOOK in the menu, readable only at night**; *with the book held, the whole world pulses from 3 to 4 AM and the party shimmers as on the companion.*
 - ***The hour's lines turn over***: **"{shadow} under {virtue}" in the folk craft's words** -- *SUN THRALL under CIRCLE · MON DEVOURING under MEASURE · TUE BINDING under OFFERING · WED SLUMBER under VIGIL · THU HEX under UNCROSSING · FRI EVIL EYE under BLESSING · SAT GLAMOUR under GROUNDING* (*9.21's week, inverted*).
-- ***Halloween with the book***: **the pulse all day, a costume** (*a daemon in the face of one of its opposite type; a tap takes the mask off*), **trick or treat** (*every daemon met leaves a treat*), **the thirteen as cards, and every clock without hands.** *A SPELLCRAFT tarot deck joins THE SUBTLE LAYER's, both in the game too.*
+- ***Halloween with the book***: **the pulse all day, a costume** (*a daemon in the face of one of its opposite type; a tap takes the mask off*), **trick or treat** (*every daemon met leaves a treat*), **the thirteen as cards, and every clock without hands.** *A tarot deck of its own joins THE SUBTLE LAYER's, both in the game too: The Deck Above & The Deck Below (next), which replaced the SPELLCRAFT deck first planned (C-272).*
 - ***The two decks, in both books (T-509, the user, 2026-11-01)***: **each book ends on a CARDS section, collapsed under its cover until a tile shaped like a tarot deck is pressed.** *THE SUBTLE LAYER deals REASON and INSTINCT -- The Deck of Reason, The Deck of Instinct, or A Combined Deck; THE HERMETIC LAYER deals* ***The Deck Above & The Deck Below*** *("as above, so below": Below is bottom-up -- logic, time, earth, the stone built brick by brick; Above is top-down -- creativity, emotion, free association, the pattern that descends whole), offered as* "as **The Deck Above**, so **The Deck Below**, or **Both as One**" *and, in the thin half-hour,* "as **The Deck Within**, so **The Deck Without**, or **Both as One**". **Four ways to draw**: *the card of the day (the same card in the game and the app that day), a single card, PAST / PRESENT / FUTURE, and MIND / BODY / SPIRIT; the backs never show which deck a card came from.* **A card changes nothing in play; each face has a short phrase and, in the app only, a prophecy**: *the phrase (a line on the card's face) is the game's and the watches'; the prophecy, in the voice of the prophetic "universe" cards the user owns -- metaphor drawn from the card's daemon, its type and its INDEX entry, turned by the book and the deck -- is shown under the card in the iOS app alone* (*the user, 2026-11-01*). *Built twice, the app by touch and the GBA by the D-pad; every word DRAFT, on a sheet for the user first.* ***Eight of THE HERMETIC LAYER's faces were redrafted in the app and carried into the game's deck (C-272, released in v11.351.1)***: *I BELOW, II BELOW, VI ABOVE, VIII BELOW, X ABOVE, XII BELOW, XIII ABOVE and XXI BELOW, each a new daemon and a new short line, DRAFT.*
 
 #### OSRIC HATTER, and THE LAYERS (the user, by multiple choice, 2026-10-29)
@@ -6061,7 +6063,7 @@ and 7.4 is still correct about it.*
 ##### SEEKMUSAI takes the Pikachu slot, and the slot is three sprites
 
 ***Chosen over S.T.A.R.R., which was the instinct and the wrong answer.*** 4.7
-puts S.T.A.R.R. **dormant past the Review Board** — *a creature asleep for the
+puts S.T.A.R.R. **past the Review Board** — *a creature unseen for the
 whole game cannot be the one that welcomes you into it.* And the Pikachu slot
 is a fact about the anime's marketing, not about FireRed's fiction; the
 creature there has nothing to do with the briefing beside it.
@@ -6822,11 +6824,11 @@ CODE / SEEK / CARE — the branches are single pure types, as vanilla's own eeve
 
 #### The ending — superseded 2026-09-10, see 4.34
 
-***Both men are in the warehouse and Scorn does not recognise him.*** *They worked the same operation from opposite ends and were never in a room.* **Ty approaches you. Ty gives you the package.**
+***Both men are in the warehouse, and nothing passes between them.*** ~~*They worked the same operation from opposite ends and were never in a room.*~~ ***Ty hired him (4.4, ruled 2026-09-10; swept here by T-700)***: *he is standing in a room with the man who brought him in, and it leaves no mark.* **Ty approaches you. Ty gives you the package.**
 
 ***It goes to Crystal, and Ty does not.*** **4.14 is exact that the repair is *a fact delivered, not a feeling exchanged*** — *a feeling exchanged is precisely what 4.3 says does not transmit.* **A package obeys that. Ty walking through the door would undo it** ([private: SECRETS §2]; redacted 2026-11-14, the user), and would undo 4.17's not-visiting being a choice on both sides.
 
-***What this section had wrong was where she is standing when she reads it.*** **4.34 keeps every clause above and moves the last scene**, because the opera has a beat between the warehouse and the reading that this section did not know about. *The package is still the ending. It is no longer the only thing that had to happen.*
+***What this section had wrong was where she is standing when she reads it.*** **4.34 keeps the ending above and moves the last scene**, because the opera has a beat between the warehouse and the reading that this section did not know about. *The package is still the ending. It is no longer the only thing that had to happen.*
 
 #### The naming rule, which fell out of counting the places — 2026-09-10
 
@@ -8511,7 +8513,7 @@ pass***, so type badges take the dark step as their ground. `ramp5` already prod
 
 | shares | with | never co-occur | and the sharing is true |
 |---|---|---|---|
-| **FROZEN** | SIGNAL `#6cc4cc` | Ice / Electric | *A signal is what ends a hung process* — which is exactly what PREEMPT does |
+| **FROZEN** | SIGNAL `#6cc4cc` | Ice / Electric | *A signal is what ends a hung process* — which is what a WATCHDOG sends |
 | **EMERGENT** | GROWTH `#549663` | Dragon / Grass | Both are what a system becomes rather than what it was built as |
 | **HARDENED** | LEGACY `#82828a` | Steel / Rock | **Ossified structure, twice** — one by age and one by intent |
 | **OPAQUE** | LATENT `#5c4676` | Dark / Ghost | *The black box and the unconscious are the same fact from two sides* |
@@ -9429,8 +9431,8 @@ who takes in every daemon left at his door is INIT -- the book's lesson, a broom
 tower.* **The torn book is mended at the same tower (4.40) and the two never touch**: *the step hook takes the mending
 first, and nothing in this book reads as a half.*
 
-***In four places, one book***: **the PDF** (*46 pages, seven diagrams, ten plates drawn with daemons as their models,
-thirty-one references -- the only place a real name appears*); **the game's reader** (*THE SPELL LEFT RUNNING, a key
+***In four places, one book***: **the PDF** (*46 pages, seven diagrams, eight plates drawn with daemons as their models -- two more only in the
+game's reader -- and thirty references -- the only place a real name appears*); **the game's reader** (*THE SPELL LEFT RUNNING, a key
 item, the SHADOW BOOK: seven sections, twenty-four entries, each picture redrawn in the reader's sixteen colours, read at
 any hour*); **the companion's LIBRARY** (*FOUND IN THE GAME, once the save holds it*, C-474); ***and its voice, the
 Sorcerer's*** -- *low and slow, an old tortoise in the habit of being right* (A, the user's pick from three samples,
@@ -9441,7 +9443,11 @@ in the game*), **the process, never the pathology** (*a shadow is never an illne
 said DAY-mons.* ***Its subtle identity is the user's ask***: *charismatic, a little poetic, puns kept quiet (a clean
 sweep), the magic only ever a way of speaking about commands given and left running.*
 
-### 9.38 DAEMONS EMBODIED -- *asked for, designed and reviewed 2026-11-24 (T-617); nothing built; DRAFT*
+### 9.38 DAEMONS EMBODIED -- *asked for, designed and reviewed 2026-11-24 (T-617); being built, no robot moved yet; DRAFT*
+
+***Where the build stands (T-723, December 2026)***: *in `daemons-embodied`, the sheet, the simulated body, the body check
+and the template are done; the reader, the gate, the motion engine and the body program run against the simulated body;
+the PiDog's wrapper is written and no robot has moved. The B- tickets say what is left.*
 
 ***A daemon in a robot body*** (the user, 2026-11-24): *"a general DAEMONs Embodied project, and it will allow you to
 put a daemon into one of these systems ... some systems will have predefined actions it can do -- and others it uses
@@ -9651,7 +9657,7 @@ the follower's daemon-emoji (T-431), inside a message box's 208px.*
 
 - **The hardware's words in the bible (9.39, 2026-11-24)** — the user's vocabulary for the console and its kit (T-622): DAEMICOM, FAMILIAR, SIGIL, WAND, QUILL, TALISMANS, SHEWSTONE (over PORTAL), CIRCLE; the play's EVOCATION, SCRYING, BINDING and INVOCATION; the software's THRESHOLD, SANCTUM, LITANY, INCANTATION and DEPART. Four open points answered by multiple choice, every recommendation: SHEWSTONE; a linked handheld acts as a SANCTUM's WAND and QUILL; QUILL and WAND give a full computer on the SHEWSTONE, the SANCTUM; the INVOCATION line as written. No SPELL; CIRCLE and BINDING kept apart from the third book's hour lines. Four books to come, lore first. Every word DRAFT
 
-- **DAEMONS EMBODIED in the bible (9.38, 2026-11-24)** — the user's ask (T-617): a daemon in a robot body, any body by a wrapper, the PiDog first. Researched (the user's own Rover repositories, the companion's seams, the field) and designed as a book for review, `docs/DAEMONS-embodied.pdf`; nothing built, no ticket written beyond the design's own. The game is unchanged.
+- **DAEMONS EMBODIED in the bible (9.38, 2026-11-24)** — the user's ask (T-617): a daemon in a robot body, any body by a wrapper, the PiDog first. Researched (the user's own Rover repositories, the companion's seams, the field) and designed as a book for review, `docs/DAEMONS-embodied.pdf`; nothing built that day, no ticket written beyond the design's own (the build has begun since, 9.38). The game is unchanged.
 
 - **A daemon's three notes and the player's balance (T-612, T-609, 2026-11-23)** — the user's picks, every recommendation: a daemon's KEY, its DAY (its INDEX number on the week's wheel) and its MONTH (on the year's), a note outside the key its own accidental, a second type adding nothing for now (T-615); the lean the paired MARKS held minus the understandings held, never a number, the edition mirroring the sides and never the meaning, HARMONIA in balance and the title's choice naming TECHNE or SOPHROSYNE out of it, each type's side nine a side. Whether balance is shown is asked again (T-616). 0.7, 9.36.
 
@@ -9817,7 +9823,7 @@ the follower's daemon-emoji (T-431), inside a message box's 208px.*
 - **`enemy` → `REMOTE`** — nothing here is anyone's enemy; a REMOTE is a process you have no handle on, and it pairs with DETACH. `Enemy X ran!` → **`Remote X DETACHED.`**, killing a live `ran` collision (1.4)
 - **`defeated` → `outscored`** — a BENCHMARK yields a score; *outran* rejected for reaching back at RUN (1.4)
 - **Kept after interrogation: `RUN,` (comma), `EXP`, `LEVEL`** — EXP because 4.3's whole argument is that context forms from *experience*; LEVEL because it already means *permission level* and `<LV>` is a single tile (1.4)
-- **Crystal is female and the text had not caught up** — `Gramps` → **`Gran`** (4.3, [private: SECRETS §2]), `His order` → `Her order`, and Agatha's block repronouned. **`handsome` deliberately kept** — it is attested for women and keeps Crystal tough rather than pretty (4.3)
+- **Crystal is female and the text had not caught up** — the rival's word for her changed (4.3, [private: SECRETS §2]), `His order` → `Her order`, and Agatha's block repronouned. **`handsome` deliberately kept** — it is attested for women and keeps Crystal tough rather than pretty (4.3)
 - **Starter dialogue named vanilla types** — *fire/water/plant* → **ENTROPY/FLOW/GROWTH**; 19 more remain in gyms, held for 5 (1.2)
 - **Crystal's opening speech**: six `#MON` marked plural; **pets → companions** (1.5's animal-word test), **fights → BENCHMARK**. *assistants* considered and held in reserve — it collapses vanilla's contrast (1.4)
 - **PERSPECTIVE built** — move `$90`, and the battle message becomes *`<USER>` took the frame of `<NAME>`!*; **Index categories are capped at 10 characters**, so MOCK's cannot be PERSPECTIVE (4.6)
@@ -9874,7 +9880,7 @@ Kept here because the reasoning is worth more than the outcome.
 | **Nobody remarks on OPUS, then or ever** (2.x, 2026-09-21) | **The first shop clerk spoken to while you hold it notices it, says what it does and that SELECT reads it, and hopes you enjoy it** (T-348, 2026-10-03) | *The user asked for it.* **A margin a player never finds is a margin nobody reads**, *and the clerk explains the tool, not the mystery: who left it is still never answered, and the margins still never say they notice you.* |
 | **The USER card's brain lights once and never counts** (T-271, 2026-09-25) | **A lobe per understanding, each in its type's colour; the halo at seven** (T-331, 2026-10-01) | *The user, seeing it: "I saw a brain but didn't know how it changes as u gain understanding."* **A glow that never counts was honest to 4.3 and told the player nothing**; *the lobes show which places changed them without a number anywhere, and the colours carry the chart's own language (9.4). The Guide's margins still hold the words.* |
 | **Gilt City** | **Brazen City** | Gilt implies a concealer, and this story has no schemer. Brass is honestly itself; so is Scorn. Full argument in 3.1. |
-| **Al calls her Gran** | **Al calls her CRYSTAL** | *Gran read oddly on playtest.* **4.1: every other authority has a role and she is just her name** — *family included.* 4.3, T-81 (2026-09-14) |
+| **What Al calls her** [private: SECRETS §2] | **Al calls her CRYSTAL** | *The first word read oddly on playtest.* **4.1: every other authority has a role and she is just her name.** 4.3, T-81 (2026-09-14) |
 | **BunnyArtsai35** | **BunnyArtsai** | The number in her name gave away [private: SECRETS §1] and made a serial of a one-off. Relocated to a single lab log (4.6, 4.8). |
 | **Ty**, an unrelated rival | **Ty Clear**, Scorn's partner (the family: [private: SECRETS §2]) | Turns a methodological disagreement into a cost somebody pays (4.3). |
 | S.T.A.R.R. as *refined successor* to the BunnyArtsai line | S.T.A.R.R. as a built understanding | "Successor" still smelled of cloning. The lab understood recursion and instantiated it (4.7). |
@@ -9902,7 +9908,7 @@ Kept here because the reasoning is worth more than the outcome.
 - **What the carried line and its return say** (*2026-10-24, 9.26–9.27*). **Every in-game word is DRAFT and the user's to choose**: *"X changed while it was carried," "Something followed you home from the walk," FIRST MET's THE COMPANION, the three categories and six INDEX entries, the abilities' names.* **And the landmarks still to be asked, with their pairs: DAEMON TOWER, the REVIEW BOARD, USER TOWER, THE ANNEX (9.29).**
 - ~~**A GLITCH, where one belongs**~~ ***decided 2026-10-29 by multiple choice: only in THE HERMETIC LAYER (4.39), nowhere else (T-486).*** (*the user, 2026-09-24*). ***"Too bad we couldn't simulate a glitch effect — there are a lot of places where it would fit."*** **First candidate: the moment DOLDRUM CAVE is understood** — *the simple drawing shown once more, then the screen glitches and the cave is itself.* ***The user's own caution***: *"maybe for this case the glitching is implying things we might not want"* — **a glitch reads as the world breaking, and here the world is not breaking, the player is seeing.** *Technically it is possible (a few frames of scrambled scanline offsets and palette), so the question is only where it means the right thing.*
 - ~~**DOLDRUM CAVE: open the door, and let the player fail to see it**~~ ***Decided 2026-09-23 by the user (T-251).*** **The two gates become PERMISSION and PERCEPTION**: *the guard ("the DAEMON LEAGUE champion is the only person who is allowed in") stands aside once the REVIEW BOARD is beaten; the islands' understanding is the second gate, and it is perceptual.* **Without it the cave is BOTH grey and wrongly arranged** — *grey as HALFTONE is, which makes it the second grey place and the first whose grey can be lifted; and recomposed on each entry, every tile present and the arrangement wrong (content with no context).* ***Every encounter there is one LATENT abstraction***, **drawn like the new unresolved display (T-250) with its palette randomised each time** — *"without perspective you could perceive many different things"* — **and it says only: *HE WHO SEES ONE, SEES NONE.*** *The encounter is the second half of the line; nothing names the idea (craft rule 1).* ***With the understanding the cave is itself, in colour, and S.T.A.R.R. is in it.*** *Kept from the discussion, for the record: 8.6a's rejected colour item, and why this is not it — nothing here is handed over or counted, and it changes one place.*
-- ~~**UNDERSTANDINGS — the islands' DRIVERS, and a second thing the USER card holds**~~ ***Decided 2026-09-23 by the user (T-252)*** — **THE MARGINS only; never counted; the cave's gate is built first** *and the set is designed after it has been played.* ***The user's standard for it***: **it has to be FELT** — *the player should understand it by seeing it, not by being told.* **A DRIVER is handed to you; an understanding is arrived at (4.3, 4.24)** — *that rule stands. Names still open (PERSPECTIVE and REVEAL are routines; ABSTRACTION aloud is the thesis).* ***Seven, and no more*** *(the user, 2026-10-02, asked whether an eighth or ninth belongs: "no").*
+- ~~**UNDERSTANDINGS — the islands' DRIVERS, and a second thing the USER card holds**~~ ***Decided 2026-09-23 by the user (T-252)*** — **~~THE MARGINS only~~; never counted; the cave's gate is built first** *and the set is designed after it has been played.* ***The user's standard for it***: **it has to be FELT** — *the player should understand it by seeing it, not by being told.* **A DRIVER is handed to you; an understanding is arrived at (4.3, 4.24)** — *that rule stands. Names still open (PERSPECTIVE and REVEAL are routines; ABSTRACTION aloud is the thesis).* ***Where they are, as built (T-701)***: *seven flags. Four are earned on the mainland -- the CALLOW SCHOOL, BRAZEN's Reading Room, QUICKSILVER's notes and SCORN -- and three belong to Act 2 -- TANOBY's seventh chamber, the GUIDE, and TY met and CRYSTAL found. "THE MARGINS only" was the plan, and the ROM and 0.7 hold instead.* ***Seven, and no more*** *(the user, 2026-10-02, asked whether an eighth or ninth belongs: "no").*
 - ~~**What is HALFTONE Tower about, if not death?**~~ ***Decided 2026-09-23 by the user (T-249, T-250).*** **The stones stay, as TOMBSTONES in the database sense, and the tower is mostly kept** — ***but a stone must not look like vanilla's***: **an encased screen, green marks on black, shaped so it still reads as a headstone.** *Half the town reads a grave and half reads a deletion record, and the object is both.* **The LATENT daemons keep their non-corporeal look** (*"a ghost is what latent space looks like to something that sees only its influence"*); **the unresolved display becomes structured noise, a latent before it is decoded, and the RESOLVER is the decoder.** *Nothing says so.*
 - ~~**Two painted labels need a NAME, not a fix**~~ ***Decided by the user 2026-09-24***: **`OT` → `BY`** *(who bound it)* **and `PkRS` → `MEME`** — *and MEME wants a larger place than one icon (T-258).*
 - ~~**LAB NOTES 4 contradicts 4.24**~~ ***decided 2026-10-29 by multiple choice: the page stays as built, its lines struck through -- the redaction is the story.*** (*found drafting T-224, 2026-09-23*). ***`school.md` §10 draws it from a passage 4.24 rules out of the game in every form***, **and nothing reverses that ruling.** *The draft keeps the page and strikes its lines through, the way the sealed review keeps its cover sheet.* **The options are that, cutting the entry, or re-sourcing the slot from another verse.** *The user's.*
@@ -9963,6 +9969,7 @@ Kept here because the reasoning is worth more than the outcome.
 - ~~The STREAM has no overworld notification~~ **Built 2026-09-10 (T-12).** *Nine told-flags out of T-17's block and the same per-step hook the VS SEEKER uses* — **told, not seen: a show you skipped does not nag, and a new MARK still announces**
 - ~~`PC` → `PORT` is decided and not swept~~ ***Decided is not a question.*** **Moved to TODO T-31** — *four menu strings, ~25 dialogue lines, and `\nPC` has no word boundary in front of it*
 - ~~Open~~ ***closed 2026-10-29 (an audit of this log): PkRS became MEME (T-258).*** **PKRS still says PKRS** (9.15). Its tile no longer borrows LEAKING's colour, but the name is vanilla and the condition has no place in the lexicon yet
+- **DAEMON LEAGUE beside REVIEW BOARD** (T-702): the ROM uses both -- the LEAGUE for the institution and its champion, the BOARD for the four. *Is that one body with two names, or two things? Only the user can say.*
 - ~~Does the player meet Scorn before Halftone Tower?~~ ***Settled long ago and left here by mistake: yes, at the bottom of the Verdigris basement, where he hands over the RESOLVER (8.6, closed 2026-10-29).***
 - ~~Does RECURSION justify engine work in the slice, or defer?~~ **Built 2026-09-13 (4.7)**, *and it was never engine work on GBA: Fury Cutter's counter already did it*
 - ~~Open~~ ***closed 2026-10-29 (an audit of this log): 4.7 tells the backstory in the game's own terms and 7.5 keeps the opera to leitmotifs, so it need not be legible; how legible it is, only a playtest says.*** How legible is S.T.A.R.R.'s SHC backstory to a player who has not heard the rock opera — and does it need to be?

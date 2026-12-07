@@ -331,7 +331,7 @@ text. **"Built" means the words and flags exist in the source**; it does not mea
 
 ::: {.arc}
 1. **The intro.** CRYSTAL CLEAR welcomes you, without a rank. *"Some of them disagree."* The rival is named by being
-   *remembered*: *"This is my grandchild… Do you remember his name?"* [BUILT]{.tag .BUILT} *(departs from 4.3 -- see continuity)*
+   *remembered*: *"Do you remember his name?"* [BUILT]{.tag .BUILT} *(departs from 4.3 -- see continuity)*
 2. **BLANCHE and the lab.** The daemon chooses you; the INDEX is handed over; then the errand -- the CALLOW REPO hands
    you **a CC-7** for Crystal. It is the longest fuse in the game. [BUILT]{.tag .BUILT}
 3. **Route 1 → CALLOW → THE UNDERTONE → SLATE.** The local names on the signposts; CALLOW SCHOOL and the NOTEBOOK
