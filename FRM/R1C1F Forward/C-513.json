@@ -1,0 +1,91 @@
+{
+ "draft": true,
+ "feature": "Accounts and THE COMMONS on the Pi devices: signing in to the multi-user host beyond the home hub",
+ "name": "accounts and THE COMMONS on the Pi devices",
+ "tickets": [
+  "C-513"
+ ],
+ "lane": "pi-zero",
+ "lead": "ROVERSEER",
+ "with": [],
+ "audio": "C-513.mp3",
+ "duration": 36.12,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 7.0,
+   "speaker": "ROVERSEER",
+   "text": "Hi, I'm Roverseer, I handled the pi-zero lane and will be presenting accounts and THE COMMONS on the Pi devices."
+  },
+  {
+   "start": 7.45,
+   "end": 13.52,
+   "speaker": "ROVERSEER",
+   "text": "THE COMMONS is where players meet, beyond the hub at home, and now a Pi device can have a profile there."
+  },
+  {
+   "start": 13.97,
+   "end": 16.95,
+   "speaker": "ROVERSEER",
+   "text": "To join, you type an eight-letter code from your guardian."
+  },
+  {
+   "start": 17.4,
+   "end": 23.53,
+   "speaker": "ROVERSEER",
+   "text": "After that the device shows its name, its tag, its friend code and its controls."
+  },
+  {
+   "start": 23.98,
+   "end": 29.36,
+   "speaker": "ROVERSEER",
+   "text": "It learns where THE COMMONS is from the hub it is already paired with, so there is no address to type."
+  },
+  {
+   "start": 29.81,
+   "end": 36.12,
+   "speaker": "ROVERSEER",
+   "text": "I should be honest: the page has been seen, but no device has joined with it yet."
+  }
+ ],
+ "slides": [
+  [
+   "A profile on THE COMMONS",
+   "Joined with an eight-letter code"
+  ],
+  [
+   "Still to try",
+   "No device has joined yet"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "accounts and THE COMMONS on the Pi devices",
+   "points": []
+  },
+  {
+   "at": 7.0,
+   "image": "qa/screenshots/2026-11-24/24Nov2026 - C513 - ACCOUNT joining a profile - 12.png"
+  },
+  {
+   "at": 14.28,
+   "image": "qa/screenshots/2026-11-30/30Nov2026 - C513 - ACCOUNT on the Cardputer Zero - 45.png"
+  },
+  {
+   "at": 21.56,
+   "title": "A profile on THE COMMONS",
+   "points": [
+    "Joined with an eight-letter code"
+   ]
+  },
+  {
+   "at": 28.84,
+   "title": "Still to try",
+   "points": [
+    "No device has joined yet"
+   ]
+  }
+ ],
+ "checked": "9d4e2a946e112af5"
+}

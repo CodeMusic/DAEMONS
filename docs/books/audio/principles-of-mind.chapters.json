@@ -8,8 +8,8 @@
  "speed": 0.94,
  "tone": "alimiter=limit=0.89:level=disabled",
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "613c790fb122bf17",
- "duration": 6992.3,
+ "sources": "ba70ae4973409308",
+ "duration": 6996.26,
  "chapters": [
   {
    "kind": "section",
@@ -39,415 +39,415 @@
    "kind": "entry",
    "title": "How to Use This Book",
    "start": 229.83,
-   "end": 340.25
+   "end": 344.21
   },
   {
    "kind": "section",
    "title": "Chapter 1: Language",
-   "start": 340.25,
-   "end": 457.34
+   "start": 344.21,
+   "end": 461.31
   },
   {
    "kind": "entry",
    "title": "1.1 Names",
-   "start": 457.34,
-   "end": 610.05
+   "start": 461.31,
+   "end": 614.02
   },
   {
    "kind": "entry",
    "title": "1.2 Pieces",
-   "start": 610.05,
-   "end": 774.72
+   "start": 614.02,
+   "end": 778.69
   },
   {
    "kind": "entry",
    "title": "1.3 Order",
-   "start": 774.72,
-   "end": 909.68
+   "start": 778.69,
+   "end": 913.64
   },
   {
    "kind": "entry",
    "title": "1.4 Ambiguity",
-   "start": 909.68,
-   "end": 1074.91
+   "start": 913.64,
+   "end": 1078.87
   },
   {
    "kind": "entry",
    "title": "1.5 Spelling",
-   "start": 1074.91,
-   "end": 1261.92
+   "start": 1078.87,
+   "end": 1265.89
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 1261.92,
-   "end": 1314.23
+   "start": 1265.89,
+   "end": 1318.19
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 1314.23,
-   "end": 1346.51
+   "start": 1318.19,
+   "end": 1350.47
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 1346.51,
-   "end": 1393.03
+   "start": 1350.47,
+   "end": 1397.0
   },
   {
    "kind": "section",
    "title": "Chapter 2: Attention",
-   "start": 1393.03,
-   "end": 1479.94
+   "start": 1397.0,
+   "end": 1483.91
   },
   {
    "kind": "entry",
    "title": "2.1 Limits",
-   "start": 1479.94,
-   "end": 1597.26
+   "start": 1483.91,
+   "end": 1601.23
   },
   {
    "kind": "entry",
    "title": "2.2 Cues",
-   "start": 1597.26,
-   "end": 1709.38
+   "start": 1601.23,
+   "end": 1713.34
   },
   {
    "kind": "entry",
    "title": "2.3 Search",
-   "start": 1709.38,
-   "end": 1828.43
+   "start": 1713.34,
+   "end": 1832.4
   },
   {
    "kind": "entry",
    "title": "2.4 Switching",
-   "start": 1828.43,
-   "end": 1940.41
+   "start": 1832.4,
+   "end": 1944.38
   },
   {
    "kind": "entry",
    "title": "2.5 Missed",
-   "start": 1940.41,
-   "end": 2054.68
+   "start": 1944.38,
+   "end": 2058.65
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 2054.68,
-   "end": 2106.86
+   "start": 2058.65,
+   "end": 2110.83
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 2106.86,
-   "end": 2134.5
+   "start": 2110.83,
+   "end": 2138.46
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 2134.5,
-   "end": 2176.09
+   "start": 2138.46,
+   "end": 2180.06
   },
   {
    "kind": "section",
    "title": "Chapter 3: Memory",
-   "start": 2176.09,
-   "end": 2259.67
+   "start": 2180.06,
+   "end": 2263.64
   },
   {
    "kind": "entry",
    "title": "3.1 Storing",
-   "start": 2259.67,
-   "end": 2379.59
+   "start": 2263.64,
+   "end": 2383.56
   },
   {
    "kind": "entry",
    "title": "3.2 Fading",
-   "start": 2379.59,
-   "end": 2488.59
+   "start": 2383.56,
+   "end": 2492.56
   },
   {
    "kind": "entry",
    "title": "3.3 Crowding",
-   "start": 2488.59,
-   "end": 2626.89
+   "start": 2492.56,
+   "end": 2630.86
   },
   {
    "kind": "entry",
    "title": "3.4 Recall",
-   "start": 2626.89,
-   "end": 2810.04
+   "start": 2630.86,
+   "end": 2814.01
   },
   {
    "kind": "entry",
    "title": "3.5 Spacing",
-   "start": 2810.04,
-   "end": 2938.58
+   "start": 2814.01,
+   "end": 2942.55
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 2938.58,
-   "end": 2984.14
+   "start": 2942.55,
+   "end": 2988.11
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 2984.14,
-   "end": 3008.24
+   "start": 2988.11,
+   "end": 3012.21
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 3008.24,
-   "end": 3040.79
+   "start": 3012.21,
+   "end": 3044.75
   },
   {
    "kind": "section",
    "title": "Chapter 4: Categories",
-   "start": 3040.79,
-   "end": 3149.13
+   "start": 3044.75,
+   "end": 3153.1
   },
   {
    "kind": "entry",
    "title": "4.1 Middles",
-   "start": 3149.13,
-   "end": 3240.48
+   "start": 3153.1,
+   "end": 3244.45
   },
   {
    "kind": "entry",
    "title": "4.2 Edges",
-   "start": 3240.48,
-   "end": 3345.68
+   "start": 3244.45,
+   "end": 3349.65
   },
   {
    "kind": "entry",
    "title": "4.3 Features",
-   "start": 3345.68,
-   "end": 3457.47
+   "start": 3349.65,
+   "end": 3461.44
   },
   {
    "kind": "entry",
    "title": "4.4 Levels",
-   "start": 3457.47,
-   "end": 3579.26
+   "start": 3461.44,
+   "end": 3583.23
   },
   {
    "kind": "entry",
    "title": "4.5 Other",
-   "start": 3579.26,
-   "end": 3678.96
+   "start": 3583.23,
+   "end": 3682.92
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 3678.96,
-   "end": 3720.0
+   "start": 3682.92,
+   "end": 3723.97
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 3720.0,
-   "end": 3739.59
+   "start": 3723.97,
+   "end": 3743.56
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 3739.59,
-   "end": 3779.35
+   "start": 3743.56,
+   "end": 3783.32
   },
   {
    "kind": "section",
    "title": "Chapter 5: Learning",
-   "start": 3779.35,
-   "end": 3856.51
+   "start": 3783.32,
+   "end": 3860.48
   },
   {
    "kind": "entry",
    "title": "5.1 Connections",
-   "start": 3856.51,
-   "end": 3970.23
+   "start": 3860.48,
+   "end": 3974.2
   },
   {
    "kind": "entry",
    "title": "5.2 Practice",
-   "start": 3970.23,
-   "end": 4129.97
+   "start": 3974.2,
+   "end": 4133.94
   },
   {
    "kind": "entry",
    "title": "5.3 Threshold",
-   "start": 4129.97,
-   "end": 4280.01
+   "start": 4133.94,
+   "end": 4283.98
   },
   {
    "kind": "entry",
    "title": "5.4 Feedback",
-   "start": 4280.01,
-   "end": 4427.21
+   "start": 4283.98,
+   "end": 4431.18
   },
   {
    "kind": "entry",
    "title": "5.5 Pruning",
-   "start": 4427.21,
-   "end": 4569.8
+   "start": 4431.18,
+   "end": 4573.77
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 4569.8,
-   "end": 4622.07
+   "start": 4573.77,
+   "end": 4626.03
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 4622.07,
-   "end": 4657.46
+   "start": 4626.03,
+   "end": 4661.43
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 4657.46,
-   "end": 4699.72
+   "start": 4661.43,
+   "end": 4703.68
   },
   {
    "kind": "section",
    "title": "Chapter 6: Bias",
-   "start": 4699.72,
-   "end": 4789.5
+   "start": 4703.68,
+   "end": 4793.47
   },
   {
    "kind": "entry",
    "title": "6.1 Framing",
-   "start": 4789.5,
-   "end": 4909.47
+   "start": 4793.47,
+   "end": 4913.44
   },
   {
    "kind": "entry",
    "title": "6.2 Anchors",
-   "start": 4909.47,
-   "end": 5033.57
+   "start": 4913.44,
+   "end": 5037.54
   },
   {
    "kind": "entry",
    "title": "6.3 Confirming",
-   "start": 5033.57,
-   "end": 5170.24
+   "start": 5037.54,
+   "end": 5174.21
   },
   {
    "kind": "entry",
    "title": "6.4 Hindsight",
-   "start": 5170.24,
-   "end": 5271.13
+   "start": 5174.21,
+   "end": 5275.1
   },
   {
    "kind": "entry",
    "title": "6.5 Fallacies",
-   "start": 5271.13,
-   "end": 5404.21
+   "start": 5275.1,
+   "end": 5408.18
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 5404.21,
-   "end": 5455.09
+   "start": 5408.18,
+   "end": 5459.06
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 5455.09,
-   "end": 5485.01
+   "start": 5459.06,
+   "end": 5488.98
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 5485.01,
-   "end": 5526.2
+   "start": 5488.98,
+   "end": 5530.17
   },
   {
    "kind": "section",
    "title": "Chapter 7: Error",
-   "start": 5526.2,
-   "end": 5596.52
+   "start": 5530.17,
+   "end": 5600.49
   },
   {
    "kind": "entry",
    "title": "7.1 Surprise",
-   "start": 5596.52,
-   "end": 5688.13
+   "start": 5600.49,
+   "end": 5692.1
   },
   {
    "kind": "entry",
    "title": "7.2 Correction",
-   "start": 5688.13,
-   "end": 5830.52
+   "start": 5692.1,
+   "end": 5834.49
   },
   {
    "kind": "entry",
    "title": "7.3 Steps",
-   "start": 5830.52,
-   "end": 5960.83
+   "start": 5834.49,
+   "end": 5964.8
   },
   {
    "kind": "entry",
    "title": "7.4 Mistakes",
-   "start": 5960.83,
-   "end": 6064.21
+   "start": 5964.8,
+   "end": 6068.18
   },
   {
    "kind": "entry",
    "title": "7.5 Certainty",
-   "start": 6064.21,
-   "end": 6193.15
+   "start": 6068.18,
+   "end": 6197.12
   },
   {
    "kind": "entry",
    "title": "Chapter Summary",
-   "start": 6193.15,
-   "end": 6236.98
+   "start": 6197.12,
+   "end": 6240.95
   },
   {
    "kind": "entry",
    "title": "Key Terms",
-   "start": 6236.98,
-   "end": 6260.97
+   "start": 6240.95,
+   "end": 6264.94
   },
   {
    "kind": "entry",
    "title": "Review Questions",
-   "start": 6260.97,
-   "end": 6300.8
+   "start": 6264.94,
+   "end": 6304.76
   },
   {
    "kind": "section",
    "title": "Conclusion: What Happens to a Piece of Information",
-   "start": 6300.8,
-   "end": 6305.75
+   "start": 6304.76,
+   "end": 6309.72
   },
   {
    "kind": "entry",
    "title": "The Seven Floors Together",
-   "start": 6305.75,
-   "end": 6410.32
+   "start": 6309.72,
+   "end": 6414.29
   },
   {
    "kind": "entry",
    "title": "Studying for the Examination",
-   "start": 6410.32,
-   "end": 6479.18
+   "start": 6414.29,
+   "end": 6483.15
   },
   {
    "kind": "entry",
    "title": "A Last Word",
-   "start": 6479.18,
-   "end": 6507.02
+   "start": 6483.15,
+   "end": 6510.99
   },
   {
    "kind": "section",
    "title": "Glossary",
-   "start": 6507.02,
-   "end": 6992.3
+   "start": 6510.99,
+   "end": 6996.26
   }
  ]
 }

@@ -8,8 +8,8 @@
  "speed": 0.95,
  "tone": "highpass=f=120,treble=g=2:f=6000",
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "502a711fe31d6924",
- "duration": 980.35,
+ "sources": "74c871343d9a8324",
+ "duration": 1043.15,
  "chapters": [
   {
    "kind": "section",
@@ -75,91 +75,91 @@
    "kind": "entry",
    "title": "The models",
    "start": 309.06,
-   "end": 378.73
+   "end": 380.46
   },
   {
    "kind": "section",
    "title": "Step 4: Give it a road",
-   "start": 378.73,
-   "end": 382.64
+   "start": 380.46,
+   "end": 384.37
   },
   {
    "kind": "entry",
    "title": "A fixed address",
-   "start": 382.64,
-   "end": 415.28
+   "start": 384.37,
+   "end": 417.0
   },
   {
    "kind": "entry",
    "title": "Through LiteLLM, the usual way",
-   "start": 415.28,
-   "end": 447.63
+   "start": 417.0,
+   "end": 474.17
   },
   {
    "kind": "entry",
    "title": "Or straight to the Tiiny",
-   "start": 447.63,
-   "end": 469.14
+   "start": 474.17,
+   "end": 495.69
   },
   {
    "kind": "section",
    "title": "Step 5: First words",
-   "start": 469.14,
-   "end": 473.1
+   "start": 495.69,
+   "end": 499.64
   },
   {
    "kind": "entry",
    "title": "Tell the hub",
-   "start": 473.1,
-   "end": 542.82
+   "start": 499.64,
+   "end": 587.69
   },
   {
    "kind": "entry",
    "title": "Talk",
-   "start": 542.82,
-   "end": 581.98
+   "start": 587.69,
+   "end": 626.85
   },
   {
    "kind": "section",
    "title": "What your daemon is told",
-   "start": 581.98,
-   "end": 639.47
+   "start": 626.85,
+   "end": 684.35
   },
   {
    "kind": "entry",
    "title": "Numbers into words",
-   "start": 639.47,
-   "end": 685.18
+   "start": 684.35,
+   "end": 730.06
   },
   {
    "kind": "entry",
    "title": "Three lengths",
-   "start": 685.18,
-   "end": 723.51
+   "start": 730.06,
+   "end": 768.39
   },
   {
    "kind": "entry",
    "title": "Your own words for it",
-   "start": 723.51,
-   "end": 782.43
+   "start": 768.39,
+   "end": 827.56
   },
   {
    "kind": "section",
    "title": "Step 6, for the maker: the plinth",
-   "start": 782.43,
-   "end": 853.66
+   "start": 827.56,
+   "end": 898.79
   },
   {
    "kind": "section",
    "title": "When it goes wrong",
-   "start": 853.66,
-   "end": 918.34
+   "start": 898.79,
+   "end": 980.48
   },
   {
    "kind": "section",
-   "title": "Coming next",
-   "start": 918.34,
-   "end": 980.35
+   "title": "What has come since",
+   "start": 980.48,
+   "end": 1043.15
   }
  ]
 }

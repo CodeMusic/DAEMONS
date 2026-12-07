@@ -1,0 +1,107 @@
+{
+ "draft": true,
+ "feature": "Colour by song needs later forms redrawn: give each later form a region (about 15-25% of its pixels) in its new part's colours, so it visibly colours in as it learns (T-597; starters and story daemons first; ~180 candidates listed by tools/gen…",
+ "name": "colour by song, for the later forms",
+ "tickets": [
+  "T-604"
+ ],
+ "lane": "game",
+ "lead": "BOOTROM",
+ "with": [],
+ "audio": "T-604.mp3",
+ "duration": 42.52,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 6.3,
+   "speaker": "BOOTROM",
+   "text": "Hi, I'm Bootrom, I handled the game lane and will be presenting colour by song, for the later forms."
+  },
+  {
+   "start": 6.75,
+   "end": 15.6,
+   "speaker": "BOOTROM",
+   "text": "A daemon colours in as it learns its song. The later forms had little left to colour, so you could hardly see it."
+  },
+  {
+   "start": 16.05,
+   "end": 22.96,
+   "speaker": "BOOTROM",
+   "text": "Now each later form has a patch of new colour, and it fills in as the song is learned."
+  },
+  {
+   "start": 23.41,
+   "end": 29.1,
+   "speaker": "BOOTROM",
+   "text": "Watch LANDFILL learn its part. Its arms and legs turn sludge blue."
+  },
+  {
+   "start": 29.55,
+   "end": 35.99,
+   "speaker": "BOOTROM",
+   "text": "The backs were done to match, so you see it in battle from your own side too."
+  },
+  {
+   "start": 36.44,
+   "end": 42.52,
+   "speaker": "BOOTROM",
+   "text": "I start the same way every time. They do not, and now it shows."
+  }
+ ],
+ "slides": [
+  [
+   "Colour by song",
+   "Later forms colour in too"
+  ],
+  [
+   "Front and back",
+   "LANDFILL's arms in sludge blue"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "colour by song, for the later forms",
+   "points": []
+  },
+  {
+   "at": 6.3,
+   "image": "qa/screenshots/2026-11-22/22Nov2026 - T604 - stage 1, nine later forms, built - 30.png"
+  },
+  {
+   "at": 10.83,
+   "image": "qa/screenshots/2026-11-22/22Nov2026 - T604 - stage 3, fifteen later forms, built - 37.png"
+  },
+  {
+   "at": 15.36,
+   "image": "qa/screenshots/2026-11-23/23Nov2026 - T604 - stage 6, fifteen later forms, built - 27.png"
+  },
+  {
+   "at": 19.88,
+   "image": "qa/screenshots/2026-11-24/24Nov2026 - T604 - stage 8, fifteen later forms, built - 8.png"
+  },
+  {
+   "at": 24.41,
+   "image": "qa/screenshots/2026-11-24/24Nov2026 - T604 - stage 11, the last sixteen later forms, built - 27.png"
+  },
+  {
+   "at": 28.94,
+   "image": "qa/screenshots/2026-11-25/25Nov2026 - T604 - stage 13, the backs, built - 8.png"
+  },
+  {
+   "at": 33.47,
+   "title": "Colour by song",
+   "points": [
+    "Later forms colour in too"
+   ]
+  },
+  {
+   "at": 37.99,
+   "title": "Front and back",
+   "points": [
+    "LANDFILL's arms in sludge blue"
+   ]
+  }
+ ],
+ "checked": "200e8d1b419bfe84"
+}

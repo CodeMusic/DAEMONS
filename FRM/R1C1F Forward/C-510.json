@@ -1,0 +1,89 @@
+{
+ "draft": true,
+ "feature": "ENGINE ROOM on the Pi devices: the hub's admin drawn natively from its own API (jobs, site, devices, keys, saves, the house), home network and tailnet only",
+ "name": "the Engine Room on the Pi devices",
+ "tickets": [
+  "C-510"
+ ],
+ "lane": "pi-zero",
+ "lead": "ROVERSEER",
+ "with": [],
+ "audio": "C-510.mp3",
+ "duration": 32.66,
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 6.26,
+   "speaker": "ROVERSEER",
+   "text": "Hi, I'm Roverseer, I handled the pi-zero lane and will be presenting the Engine Room on the Pi devices."
+  },
+  {
+   "start": 6.71,
+   "end": 11.46,
+   "speaker": "ROVERSEER",
+   "text": "The Engine Room is where you look after the hub, and now a Pi device has one of its own."
+  },
+  {
+   "start": 11.91,
+   "end": 19.05,
+   "speaker": "ROVERSEER",
+   "text": "Its jobs, its site, its devices and its saves are all there, drawn by the device itself instead of a web page."
+  },
+  {
+   "start": 19.5,
+   "end": 25.21,
+   "speaker": "ROVERSEER",
+   "text": "It opens from its own icon, and going back takes you to its first page and then out."
+  },
+  {
+   "start": 25.66,
+   "end": 28.96,
+   "speaker": "ROVERSEER",
+   "text": "It works at home and on your private network, and nowhere else."
+  },
+  {
+   "start": 29.41,
+   "end": 32.66,
+   "speaker": "ROVERSEER",
+   "text": "It has been seen on the Cardputer Zero's own small screen."
+  }
+ ],
+ "slides": [
+  [
+   "The Engine Room",
+   "Jobs, site, devices and saves",
+   "Drawn by the device itself"
+  ],
+  [
+   "Close to home",
+   "Home and private network only"
+  ]
+ ],
+ "shows": [
+  {
+   "at": 0.0,
+   "title": "the Engine Room on the Pi devices",
+   "points": []
+  },
+  {
+   "at": 6.26,
+   "image": "qa/screenshots/2026-11-30/30Nov2026 - C510 - ENGINE ROOM on the Cardputer Zero - 43.png"
+  },
+  {
+   "at": 15.06,
+   "title": "The Engine Room",
+   "points": [
+    "Jobs, site, devices and saves",
+    "Drawn by the device itself"
+   ]
+  },
+  {
+   "at": 23.86,
+   "title": "Close to home",
+   "points": [
+    "Home and private network only"
+   ]
+  }
+ ],
+ "checked": "e5b164338fc02cbf"
+}

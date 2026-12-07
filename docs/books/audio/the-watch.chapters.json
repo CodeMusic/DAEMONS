@@ -8,8 +8,8 @@
  "speed": 1.02,
  "sentence": 0.3,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "42160430b7e34828",
- "duration": 1511.34,
+ "sources": "23a17f6fa19297e7",
+ "duration": 1748.88,
  "chapters": [
   {
    "kind": "section",
@@ -111,253 +111,289 @@
    "kind": "entry",
    "title": "Its faces",
    "start": 418.51,
-   "end": 465.43
+   "end": 470.65
   },
   {
    "kind": "entry",
    "title": "On the face",
-   "start": 465.43,
-   "end": 479.18
+   "start": 470.65,
+   "end": 484.41
   },
   {
    "kind": "entry",
    "title": "The strip under the face (Ultra)",
-   "start": 479.18,
-   "end": 532.85
+   "start": 484.41,
+   "end": 538.07
   },
   {
    "kind": "entry",
    "title": "Always on (Ultra)",
-   "start": 532.85,
-   "end": 548.77
+   "start": 538.07,
+   "end": 553.99
   },
   {
    "kind": "section",
    "title": "The pages",
-   "start": 548.77,
-   "end": 568.79
+   "start": 553.99,
+   "end": 574.01
   },
   {
    "kind": "entry",
    "title": "TODAY",
-   "start": 568.79,
-   "end": 587.38
+   "start": 574.01,
+   "end": 592.61
   },
   {
    "kind": "entry",
    "title": "Your daemon's page",
-   "start": 587.38,
-   "end": 609.26
+   "start": 592.61,
+   "end": 617.28
   },
   {
    "kind": "entry",
    "title": "THE DAY",
-   "start": 609.26,
-   "end": 628.3
+   "start": 617.28,
+   "end": 636.32
   },
   {
    "kind": "entry",
    "title": "SETTINGS",
-   "start": 628.3,
-   "end": 648.85
+   "start": 636.32,
+   "end": 656.87
   },
   {
    "kind": "entry",
    "title": "WHO ANSWERS FIRST",
-   "start": 648.85,
-   "end": 667.87
+   "start": 656.87,
+   "end": 675.89
   },
   {
    "kind": "entry",
    "title": "POWER",
-   "start": 667.87,
-   "end": 689.14
+   "start": 675.89,
+   "end": 697.16
   },
   {
    "kind": "section",
    "title": "Caring for it",
-   "start": 689.14,
-   "end": 691.97
+   "start": 697.16,
+   "end": 699.99
   },
   {
    "kind": "entry",
    "title": "CARE",
-   "start": 691.97,
-   "end": 737.92
+   "start": 699.99,
+   "end": 756.01
+  },
+  {
+   "kind": "entry",
+   "title": "Its song",
+   "start": 756.01,
+   "end": 785.31
   },
   {
    "kind": "entry",
    "title": "Its INDEX entry",
-   "start": 737.92,
-   "end": 753.86
+   "start": 785.31,
+   "end": 801.26
   },
   {
    "kind": "section",
    "title": "Talking",
-   "start": 753.86,
-   "end": 785.3
+   "start": 801.26,
+   "end": 832.69
   },
   {
    "kind": "entry",
    "title": "Telling it what to do",
-   "start": 785.3,
-   "end": 815.91
+   "start": 832.69,
+   "end": 863.3
   },
   {
    "kind": "section",
    "title": "Nights and dreams",
-   "start": 815.91,
-   "end": 818.94
+   "start": 863.3,
+   "end": 866.34
   },
   {
    "kind": "entry",
    "title": "A night",
-   "start": 818.94,
-   "end": 854.63
+   "start": 866.34,
+   "end": 902.02
   },
   {
    "kind": "entry",
    "title": "The dream",
-   "start": 854.63,
-   "end": 881.35
+   "start": 902.02,
+   "end": 931.3
+  },
+  {
+   "kind": "entry",
+   "title": "SLEEP SOUNDS (Ultra)",
+   "start": 931.3,
+   "end": 956.21
   },
   {
    "kind": "entry",
    "title": "HOURS",
-   "start": 881.35,
-   "end": 924.71
+   "start": 956.21,
+   "end": 999.57
   },
   {
    "kind": "section",
    "title": "Walking together",
-   "start": 924.71,
-   "end": 927.51
+   "start": 999.57,
+   "end": 1002.37
   },
   {
    "kind": "entry",
    "title": "Steps",
-   "start": 927.51,
-   "end": 947.94
+   "start": 1002.37,
+   "end": 1022.8
   },
   {
    "kind": "entry",
    "title": "Where you walked (Ultra)",
-   "start": 947.94,
-   "end": 982.15
+   "start": 1022.8,
+   "end": 1057.01
   },
   {
    "kind": "section",
    "title": "Books and the INDEX",
-   "start": 982.15,
-   "end": 985.18
+   "start": 1057.01,
+   "end": 1060.04
   },
   {
    "kind": "entry",
    "title": "BOOKS",
-   "start": 985.18,
-   "end": 1079.08
+   "start": 1060.04,
+   "end": 1158.33
+  },
+  {
+   "kind": "entry",
+   "title": "STORYBOOK",
+   "start": 1158.33,
+   "end": 1182.83
   },
   {
    "kind": "entry",
    "title": "THE INDEX",
-   "start": 1079.08,
-   "end": 1097.48
+   "start": 1182.83,
+   "end": 1201.92
+  },
+  {
+   "kind": "entry",
+   "title": "More on the shelf",
+   "start": 1201.92,
+   "end": 1238.09
   },
   {
    "kind": "entry",
    "title": "The memory card (Ultra)",
-   "start": 1097.48,
-   "end": 1129.27
+   "start": 1238.09,
+   "end": 1269.88
   },
   {
    "kind": "section",
    "title": "Meetings and voice notes",
-   "start": 1129.27,
-   "end": 1132.65
+   "start": 1269.88,
+   "end": 1273.26
   },
   {
    "kind": "entry",
    "title": "RECORD A MEETING",
-   "start": 1132.65,
-   "end": 1175.65
+   "start": 1273.26,
+   "end": 1316.26
   },
   {
    "kind": "entry",
    "title": "VOICE NOTE",
-   "start": 1175.65,
-   "end": 1191.49
+   "start": 1316.26,
+   "end": 1332.1
   },
   {
    "kind": "entry",
    "title": "SEND KEPT",
-   "start": 1191.49,
-   "end": 1201.82
+   "start": 1332.1,
+   "end": 1342.44
   },
   {
    "kind": "section",
    "title": "Meeting others",
-   "start": 1201.82,
-   "end": 1204.62
+   "start": 1342.44,
+   "end": 1345.24
   },
   {
    "kind": "entry",
    "title": "Nearby",
-   "start": 1204.62,
-   "end": 1251.38
+   "start": 1345.24,
+   "end": 1391.99
+  },
+  {
+   "kind": "entry",
+   "title": "Your household",
+   "start": 1391.99,
+   "end": 1432.46
+  },
+  {
+   "kind": "entry",
+   "title": "BATTLE",
+   "start": 1432.46,
+   "end": 1463.1
   },
   {
    "kind": "entry",
    "title": "Cards and TOUCH (Ultra)",
-   "start": 1251.38,
-   "end": 1303.13
+   "start": 1463.1,
+   "end": 1514.85
   },
   {
    "kind": "section",
    "title": "Play",
-   "start": 1303.13,
-   "end": 1305.51
+   "start": 1514.85,
+   "end": 1517.23
   },
   {
    "kind": "entry",
    "title": "The CASINO",
-   "start": 1305.51,
-   "end": 1319.79
+   "start": 1517.23,
+   "end": 1531.51
   },
   {
    "kind": "entry",
    "title": "MUSIC",
-   "start": 1319.79,
-   "end": 1346.53
+   "start": 1531.51,
+   "end": 1558.25
   },
   {
    "kind": "entry",
    "title": "The TV",
-   "start": 1346.53,
-   "end": 1376.28
+   "start": 1558.25,
+   "end": 1588.0
   },
   {
    "kind": "section",
    "title": "Looking after the watch",
-   "start": 1376.28,
-   "end": 1379.4
+   "start": 1588.0,
+   "end": 1591.12
   },
   {
    "kind": "entry",
    "title": "The battery",
-   "start": 1379.4,
-   "end": 1404.89
+   "start": 1591.12,
+   "end": 1616.61
   },
   {
    "kind": "entry",
    "title": "Putting the software on",
-   "start": 1404.89,
-   "end": 1434.72
+   "start": 1616.61,
+   "end": 1672.26
   },
   {
    "kind": "entry",
    "title": "When something is wrong",
-   "start": 1434.72,
-   "end": 1511.34
+   "start": 1672.26,
+   "end": 1748.88
   }
  ]
 }
