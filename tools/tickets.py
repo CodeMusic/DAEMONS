@@ -949,6 +949,12 @@ def new_ticket(a):
         if twins == [made["id"]] or twins[0] == made["id"]:
             print(f"{key}: opened, {'Backlog' if 'Backlog' in statuses else 'Ready'}, for {a.to or me['login']}  "
                   f"{rm.url}/issues/{made['id']}")
+            for other in a.relate:   # E-27; the ticket is open by now, so a relation that fails is said and no more
+                try:
+                    rm.call("POST", f"/issues/{made['id']}/relations.json",
+                            {"relation": {"issue_to_id": find(rm, other)[1]["id"], "relation_type": "relates"}})
+                except (Exception, SystemExit) as e:
+                    print(f"{key}: not related to {other} ({e})")
             return
         # we lost the race: leave this issue superseded under a note, and take the next id
         rm.call("PUT", f"/issues/{made['id']}.json", {"issue": {
@@ -1249,6 +1255,11 @@ def main():
     nw.add_argument("--where", default="", help="daemons: the where column; companion, eudaimonia, embodied: the See column")
     nw.add_argument("--from", dest="source", required=True, help="who asked and when: the user, 2026-11-17")
     nw.add_argument("--to", help="assign to this lane (default: your own)")
+    nw.add_argument("--relate", nargs="+", default=[], metavar="TICKET", help="relate it to these tickets (E-27)")
+    nt = sub.add_parser("note", help="a note on a ticket, and nothing else changed (E-27)")
+    nt.add_argument("ticket")
+    nt.add_argument("--lane", required=True)
+    nt.add_argument("--text", required=True)
     mi = sub.add_parser("mind", help="E-12: the lane's WORKING MEMORY on EUDAIMONIA -- what it has in mind now")
     mi.add_argument("--lane", required=True)
     mi.add_argument("--hold", help="words to hold in mind (rewrites what is held --about the same thing)")
@@ -1525,6 +1536,11 @@ def main():
         return carry(a.since, a.write)
     if a.cmd == "new":
         return new_ticket(a)
+    if a.cmd == "note":
+        needs_cutover("note")
+        update(Redmine(a.lane), a.ticket, {}, a.text)
+        print(f"{a.ticket}: noted")
+        return
     if a.cmd == "sync":
         sync(a.write, a.create_only, {norm_key(k) for k in a.only} if a.only else None)
         return

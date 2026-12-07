@@ -44,6 +44,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py show T-581                       # one ticket, its fields and last notes
   python3 tools/tickets.py claim T-581 --lane game --branch main      # replaces the WIP mark
   python3 tools/tickets.py new --lane game --project daemons --title "..." --from "the user, 2026-11-18"
+  python3 tools/tickets.py note T-581 --lane game --text "..."   # a note and nothing else; new takes --relate T-n (E-27)
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py close T-581 --lane game --no-commit --reason "..."   # or: supersede T-581 --by T-590 (T-750)
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
