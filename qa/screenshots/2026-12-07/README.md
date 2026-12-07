@@ -47,3 +47,9 @@ DOLDRUM CAVE once it can be seen: today beside three drafts, not in the engine
 The colosseum, the record corner and the trade room: vanilla's beside ours (DRAFT)
 
 ![7Dec2026 - T449 - the link rooms - 7](7Dec2026%20-%20T449%20-%20the%20link%20rooms%20-%207.png)
+
+### 7Dec2026 - T805 - the ferry crossing - 8
+
+The crossing between the islands: vanilla's beside ours (DRAFT)
+
+![7Dec2026 - T805 - the ferry crossing - 8](7Dec2026%20-%20T805%20-%20the%20ferry%20crossing%20-%208.png)
