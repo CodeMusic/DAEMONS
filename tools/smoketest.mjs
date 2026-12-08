@@ -11,7 +11,7 @@
 // from the game's memory, at the addresses in engineGba's .elf, so it looks at what the game is doing, never at pixels.
 // It needs Node 22, Google Chrome and the network (the core comes from EmulatorJS's CDN). Exit 0: both passed.
 import { spawn, execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { createServer } from "node:net";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -106,8 +106,12 @@ async function play(edition, url) {
   const walking = (s) => s && s.cb1 === sym.CB1_Overworld && s.cb2 === sym.CB2_Overworld && !s.locked;
   const open = async (save) => {
     await br.send("Page.navigate", { url }); await sleep(1500);
-    await until("opened the playground", 60, () => br.js(`document.readyState === "complete" && !!document.getElementById("play") && !document.getElementById("play").disabled`).catch(() => false));
+    await until("opened the playground", 60, () => br.js(`document.readyState === "complete" && !!document.getElementById("cartfile")`).catch(() => false));
     await br.js(`document.querySelector('input[name=edition][value=${edition}]').click()`);
+    // E-46: the playground sends no game, so this build is chosen in the page, as a player chooses their own file
+    const { root } = await br.send("DOM.getDocument"), { nodeId } = await br.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#cartfile" });
+    await br.send("DOM.setFileInputFiles", { nodeId, files: [realpathSync(join(GBA, ELF[edition].replace(".elf", ".gba")))] });
+    await until("took this build as its cart", 60, () => br.js(`!document.getElementById("play").disabled`));
     await br.js(`(async () => { if (!globalThis.__find) { const t = await (await fetch("wire.js")).text(); const m = t.match(/function findEwram[\\s\\S]*?\\n  }\\n/)[0];
       globalThis.__find = new Function("const EWRAM=0x02000000,EWRAM_SIZE=0x40000,GAME_HEAP=0x1C000,BLOCK=16,BLOCK_MAGIC=0xA3A3;const u32=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;" + m + ";return findEwram")(); } delete window.__ew; })()`);
     if (save) await br.js(`(async () => { const i = document.getElementById("savefile"), b = Uint8Array.from(atob("${save}"), (c) => c.charCodeAt(0)), d = new DataTransfer(); d.items.add(new File([b], "smoke.sav")); i.files = d.files; i.dispatchEvent(new Event("change", { bubbles: true })); await new Promise((r) => setTimeout(r, 500)); })()`);
@@ -157,7 +161,7 @@ async function play(edition, url) {
 }
 
 const port = await freePort();
-const server = spawn("python3", [join(PLAYGROUND, "server/playground.py"), "--build", "--port", String(port), "--no-companion", "--no-inplay"], { cwd: PLAYGROUND, stdio: "ignore" });
+const server = spawn("python3", [join(PLAYGROUND, "server/playground.py"), "--port", String(port), "--no-companion", "--no-inplay"], { cwd: PLAYGROUND, stdio: "ignore" });
 let ok = true;
 try {
   const url = `http://localhost:${port}/`;
