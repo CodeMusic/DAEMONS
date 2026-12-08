@@ -4,7 +4,8 @@
     python3 tools/gensubtle.py                       # report: every entry measured, every rule checked
     python3 tools/gensubtle.py --write                # engineGba/src/data/subtle_layer.h and graphics/book/subtle/
     python3 tools/gensubtle.py --write --engine DIR   # the same, into another engine checkout (a worktree)
-    python3 tools/gensubtle.py --book hermetic        # one book only (subtle, hermetic, eudaimon, unity, origin, shadow)
+    python3 tools/gensubtle.py --book hermetic        # one book only (subtle, hermetic, eudaimon, unity, origin, shadow,
+                                                      # lore, daemicom, familiars, talismans)
 
 THE HERMETIC LAYER (T-483) is read by the same parser into the same open book: docs/hermetic-layer.md, written to
 src/data/hermetic_layer.h and graphics/book/hermetic/. Its own rules are the four that file's header keeps (it is the
@@ -51,6 +52,11 @@ twenty-four entries. It keeps the game's craft rules whole and one of its own: a
 (the PDF's references stay in the PDF). Its pictures, cover and icon are tools/shadow_art.py's, the PDF's plates and
 diagrams brought down to the reader's sixteen colours; written to src/data/shadow_book.h and graphics/book/shadow/, and
 read as BOOK_SHADOW (book_reader.c), found where INIT knelt on DAEMON TOWER's top floor.
+
+THE DAEMICOM'S FOUR BOOKS (T-622 to T-625, DRAFT; the user, 2026-12-07: "Yes, put them in"): THE LORE OF THE DAEMICOM,
+THE DAEMICOM USER MANUAL, THE BOOK OF FAMILIARS and THE BOOK OF TALISMANS, read beside the bedroom's old console
+(book_reader.c's BOOK_LORE and the three after it). One palette, one set of pictures (tools/daemicom_art.py); no bag item,
+so no icon. In these four every LINE of the source is a paragraph, so a list or numbered steps keep their lines.
 """
 import os, re, sys
 from PIL import Image, ImageDraw
@@ -61,6 +67,7 @@ import genguide as g
 import subtle_sprites as sp
 import origin_art as oa
 import shadow_art as sa
+import daemicom_art as da
 
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, "docs/subtle-layer.md")
@@ -282,6 +289,36 @@ SHADOW_PALETTE = [
     ("C_COVER",       (2, 2, 4)),       # the backdrop
 ]
 
+# T-622: the DAEMICOM's four books. They are about the console, so a screen and a device are theirs to name.
+DAEMICOM_RULES = [
+    ("the frightening word is never written", r"\bdemon", False, ()),
+    ("never SPELL: a command is an INCANTATION", r"\bspell", False, ()),
+    ("the word the game keeps out (0.7, 1, 5.2)", r"\bAI\b", True, ()),
+    ("the words the game keeps out (0.7, 1, 4.38, 2.7)", r"artificial|alignment|\blogic\b|intuiti|hemispher", False, ()),
+    ("only ever like (0.6)", r"not just (a )?metaphor|machines? (is|are) (a |the )?minds?|minds? (is|are) (a |the )?"
+     r"(machine|program|computer)s?\b", False, ()),
+    ("process, not pathology", r"anxi|depress|trauma|disorder|diagnos|patholog|symptom|disease", False, ()),
+]
+# A pale, cool page, its ink a deep water's; copper for the rules and marks, the mirror's green-blue for its glass.
+DAEMICOM_PALETTE = [
+    ("C_NONE",        (0, 0, 0)),
+    ("C_PAPER",       (29, 30, 29)),
+    ("C_INK",         (3, 6, 9)),
+    ("C_SHADOW",      (26, 27, 26)),
+    ("C_FAINT",       (13, 15, 16)),
+    ("C_RULE",        (20, 12, 6)),     # copper
+    ("C_MARGIN",      (29, 20, 9)),     # copper, lit
+    ("C_EDGE",        (24, 25, 24)),
+    ("C_EDGE_DARK",   (9, 12, 13)),
+    ("C_HIGHLIGHT",   (25, 28, 27)),
+    ("C_RING",        (7, 18, 19)),     # the mirror's glass
+    ("C_FRAME",       (1, 2, 3)),
+    ("C_SLATE",       (3, 9, 12)),      # the boards
+    ("C_CHALK",       (31, 31, 29)),
+    ("C_CHALK_FAINT", (20, 22, 22)),
+    ("C_COVER",       (2, 4, 5)),
+]
+
 SUBTLE_RULES, SUBTLE_PALETTE = RULES, PALETTE
 BOOKS = {
     "subtle":   {"src": "docs/subtle-layer.md", "prefix": "Subtle", "define": "SUBTLE", "header": "subtle_layer.h",
@@ -296,7 +333,16 @@ BOOKS = {
                  "gfx": "origin", "icon": "origin_book", "title": "THE ORIGIN OF A DAEMON", "subtitle": ""},
     "shadow":   {"src": "docs/shadow-book.md", "prefix": "Shadow", "define": "SHADOW", "header": "shadow_book.h",
                  "gfx": "shadow", "icon": "shadow_book", "title": "THE SPELL LEFT RUNNING", "subtitle": "A BOOK OF SHADOWS"},
+    "lore":      {"src": "docs/lore-of-the-daemicom.md", "prefix": "Lore", "define": "LORE", "header": "lore_book.h",
+                  "gfx": "lore", "title": "THE LORE OF", "subtitle": "THE DAEMICOM"},
+    "daemicom":  {"src": "docs/daemicom-user-manual.md", "prefix": "Daemicom", "define": "DAEMICOM",
+                  "header": "daemicom_book.h", "gfx": "daemicom", "title": "THE DAEMICOM", "subtitle": "USER MANUAL"},
+    "familiars": {"src": "docs/book-of-familiars.md", "prefix": "Familiars", "define": "FAMILIARS",
+                  "header": "familiars_book.h", "gfx": "familiars", "title": "THE BOOK OF", "subtitle": "FAMILIARS"},
+    "talismans": {"src": "docs/book-of-talismans.md", "prefix": "Talismans", "define": "TALISMANS",
+                  "header": "talismans_book.h", "gfx": "talismans", "title": "THE BOOK OF", "subtitle": "TALISMANS"},
 }
+KIT = ("lore", "daemicom", "familiars", "talismans")   # T-622: the DAEMICOM's four
 NIGHT_AND_DAWN = ("hermetic", "eudaimon")   # the torn book's two halves
 THIRD_BOOK = NIGHT_AND_DAWN + ("unity",)    # ... and mended: drawn pictures, inscriptions, the observer's line
 SECTIONS_HELD = {"unity": 11}               # the contents page holds 10 sections; the mended book's, at 11px, 11
@@ -324,7 +370,7 @@ def use(book):
     SRC = os.path.join(ROOT, BOOKS[book]["src"])
     RULES, PALETTE = {"subtle": (SUBTLE_RULES, SUBTLE_PALETTE), "hermetic": (HERMETIC_RULES, HERMETIC_PALETTE),
                       "eudaimon": (EUDAIMON_RULES, EUDAIMON_PALETTE), "unity": (UNITY_RULES, UNITY_PALETTE),
-                      "origin": (ORIGIN_RULES, ORIGIN_PALETTE), "shadow": (SHADOW_RULES, SHADOW_PALETTE)}[book]
+                      "origin": (ORIGIN_RULES, ORIGIN_PALETTE), "shadow": (SHADOW_RULES, SHADOW_PALETTE)}.get(book, (DAEMICOM_RULES, DAEMICOM_PALETTE))
     IDX = {name: i for i, (name, _) in enumerate(PALETTE)}
     RGB8 = {name: tuple((c << 3) | (c >> 2) for c in v) for name, v in PALETTE}
 
@@ -377,6 +423,8 @@ def parse():
         for e in s["entries"]:
             if e["title"] == "-":        # ... and an entry with no title, for the same chapter
                 e["title"] = ""
+            if BOOK in KIT:                  # T-622: a list's lines, and a manual's steps, each its own paragraph
+                e["text"] = "\n\n".join(line for p in e["paras"] for line in p)
             paras, e["sprite"], e["caption"] = [], None, ""
             for p in e["text"].split("\n\n"):
                 m = re.match(r"^@@ SPRITE \| (\w+) \| (.*)$", p)
@@ -455,7 +503,7 @@ def check(sections):
                 if len(pages) > 1 and len(pages[-1]) <= 2:
                     # T-483: THE HERMETIC LAYER's text is the companion lane's draft, so its short last pages are told,
                     # not failed -- the writer fixes them in docs/hermetic-layer.md. The dawn half's the same (T-519).
-                    (NOTES if BOOK in THIRD_BOOK + ("origin", "shadow") else bad).append("%s: its last page holds %d line(s)" % (tag, len(pages[-1])))
+                    (NOTES if BOOK in THIRD_BOOK + ("origin", "shadow") + KIT else bad).append("%s: its last page holds %d line(s)" % (tag, len(pages[-1])))
                 if len(g.c_string(text).encode("utf-8")) > 1000:
                     bad.append("%s: its text is %d bytes; one game string holds 1024 (preproc), so split the entry"
                                % (tag, len(g.c_string(text).encode("utf-8"))))
@@ -467,9 +515,9 @@ def check(sections):
             if BOOK in THIRD_BOOK:
                 if not e["sprite"]:
                     bad.append("%s: no @@ SPRITE line" % e["short"])
-            elif e["sprite"] not in {"origin": oa.SPRITES, "shadow": sa.SPRITES}.get(BOOK, sp.SPRITES):
+            elif e["sprite"] not in (da.SPRITES if BOOK in KIT else {"origin": oa.SPRITES, "shadow": sa.SPRITES}.get(BOOK, sp.SPRITES)):
                 bad.append("%s: no picture %r in %s" % (e["short"], e["sprite"], {"origin": "origin_art.py",
-                           "shadow": "shadow_art.py"}.get(BOOK, "subtle_sprites.py")))
+                           "shadow": "shadow_art.py"}.get(BOOK, "daemicom_art.py" if BOOK in KIT else "subtle_sprites.py")))
             if len(g.reflow(e["caption"], TW, small=True)) > CAPTION_LINES:
                 bad.append("%s: its caption takes more than %d small lines" % (e["short"], CAPTION_LINES))
             for ch in g.c_string(e["caption"]):
@@ -512,6 +560,8 @@ def frames_of(key, letters=True):
     companion holds nothing of Nintendo's, and the font is FireRed's."""
     if BOOK == "origin":
         return oa.SPRITES[key](RGB8)                       # T-533: drawn in code, nothing lettered
+    if BOOK in KIT:
+        return da.SPRITES[key](RGB8)                       # T-622: the DAEMICOM's four, unlettered
     if BOOK == "shadow":
         return sa.SPRITES[key](RGB8)                       # T-606: the plates, the brooms and the lessons, unlettered
     fn = sp.SPRITES[key]
@@ -575,6 +625,15 @@ def shadow_cover(letters=True):
     def put(im, s, x, y, role, small):
         glyphs(im, s, (240 - g.width(s, small)) // 2 if x is None else x, y, small, RGB8[role])
     return sa.cover(RGB8, letters, put if letters else None)
+
+
+def daemicom_cover(book, letters=True):
+    """T-622: one of the DAEMICOM's four covers (tools/daemicom_art.py), its title in the game's font when LETTERS."""
+    im = da.cover(RGB8, book)
+    if letters:
+        for s, y, role in ((BOOKS[book]["title"], da.TITLE_Y, "C_CHALK"), (BOOKS[book]["subtitle"], da.TITLE_Y + 12, "C_MARGIN")):
+            glyphs(im, s, 121 - g.width(s) // 2, y, False, RGB8[role])
+    return im
 
 
 def icon():
@@ -790,8 +849,8 @@ def header(sections, keys, nframes):
     out = ["// Generated by DAEMONS tools/gensubtle.py from %s -- edit those, not this." % b["src"],
            "// %s: %s. DRAFT WORDING, every string, until the user approves it on the private"
            % ({"subtle": "T-423", "hermetic": "T-483", "eudaimon": "T-519", "unity": "T-519", "origin": "T-533",
-               "shadow": "T-606"}[BOOK],
-              b["title"]),
+               "shadow": "T-606", "lore": "T-622", "daemicom": "T-623", "familiars": "T-624", "talismans": "T-625"}[BOOK],
+              b["title"] + (" " + b["subtitle"] if BOOK in KIT else "")),
            "// field-test page. Its rules are in %s's header." % b["src"], ""]
     n = sum(len(s["entries"]) for s in sections)
     out += ["#define %s_SECTIONS %d" % (D, len(sections)), "#define %s_ENTRIES  %d" % (D, n),
@@ -963,6 +1022,34 @@ def shadow_images():
     return out
 
 
+def daemicom_book(book):
+    """T-622: one of the DAEMICOM's four for the companion's library, as shadow_book() is. Held from the start: no flag."""
+    use(book)
+    out = []
+    for s in parse():
+        out.append({"label": s["label"], "heading": s["heading"], "entries": [
+            {"short": e["short"], "title": e["title"], "picture": e["sprite"], "frames": len(frames_of(e["sprite"])),
+             "caption": e["caption"], "paragraphs": [{"text": p, "voice": "telling"} for p in e["paras"]]}
+            for e in s["entries"]]})
+    b = BOOKS[book]
+    use("subtle")
+    return {"title": b["title"] + " " + b["subtitle"], "subtitle": "", "lines": [b["title"], b["subtitle"]], "draft": True,
+            "cover": "art/%s_cover.png" % book, "sections": out}
+
+
+def daemicom_images():
+    """T-622: {name: picture} for the companion: each book's pictures and its letterless cover."""
+    out = {}
+    for book in KIT:
+        use(book)
+        for key in pictures(parse()):
+            for f, fr in enumerate(frames_of(key)):
+                out["%s_%s_%d.png" % (book, key, f)] = fr
+        out["%s_cover.png" % book] = daemicom_cover(book, letters=False)
+    use("subtle")
+    return out
+
+
 # ---------------------------------------------------------------- report, or write
 def run(book):
     use(book)
@@ -1007,17 +1094,18 @@ def run(book):
         for key in keys:
             for f, fr in enumerate(frames_of(key)):
                 indexed(fr, PIC_W, PIC_H).save(os.path.join(gfx, "%s_%d.png" % (key, f)))
-        front = origin_cover() if book == "origin" else shadow_cover() if book == "shadow" else cover()
+        front = daemicom_cover(book) if book in KIT else origin_cover() if book == "origin" else shadow_cover() if book == "shadow" else cover()
         indexed(front, 240, 160, fill="C_COVER").save(os.path.join(gfx, "cover.png"))
         ic = oa.icon(RGB8) if book == "origin" else sa.icon(RGB8) if book == "shadow" else icon()
-    if book not in THIRD_BOOK:
-        ic = indexed(ic, 24, 24, fill="C_NONE")
-    ic.save(os.path.join(ENGINE, "graphics/items/icons/%s.png" % b["icon"]))
-    with open(os.path.join(ENGINE, "graphics/items/icon_palettes/%s.pal" % b["icon"]), "w", newline="") as f:
-        f.write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % RGB8[n] for n, _ in PALETTE))
+    if book not in KIT:                          # T-622: read beside the console, so no bag icon
+        if book not in THIRD_BOOK:
+            ic = indexed(ic, 24, 24, fill="C_NONE")
+        ic.save(os.path.join(ENGINE, "graphics/items/icons/%s.png" % b["icon"]))
+        with open(os.path.join(ENGINE, "graphics/items/icon_palettes/%s.pal" % b["icon"]), "w", newline="") as f:
+            f.write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % RGB8[n] for n, _ in PALETTE))
     with open(os.path.join(ENGINE, "src/data", b["header"]), "w", encoding="utf-8") as f:
         f.write(header(sections, keys, nframes))
-    print("  wrote src/data/%s, %d pictures, the cover and the icon into %s" % (b["header"], sum(nframes.values()), ENGINE))
+    print("  wrote src/data/%s, %d pictures, the cover%s into %s" % (b["header"], sum(nframes.values()), "" if book in KIT else " and the icon", ENGINE))
     return True
 
 

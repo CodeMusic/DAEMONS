@@ -1458,6 +1458,13 @@ def origin_table():
     return book
 
 
+def daemicom_table():
+    """T-622 to T-625: the DAEMICOM's four books for the companion's LIBRARY, read by gensubtle's daemicom_book(). No flag:
+    in the game they lie beside the bedroom's console from the start, so here they stand on the shelf for everyone. DRAFT."""
+    import gensubtle
+    return {"books": [dict(gensubtle.daemicom_book(b), id=b) for b in gensubtle.KIT]}
+
+
 def shadow_table():
     """C-474: THE SPELL LEFT RUNNING (T-606) for the companion's LIBRARY -- docs/shadow-book.md read by gensubtle's
     shadow_book(): its sections in the game's order, each entry's paragraphs and picture. 'flag' is FLAG_GOT_SHADOW_BOOK's
@@ -2412,6 +2419,7 @@ def main():
              "unity.json": unity_table(),                                       # T-519 item 3: the third book mended
              "origin.json": origin_table(),                                     # T-533: THE ORIGIN OF A DAEMON
              "shadow.json": shadow_table(),                                     # C-474: THE SPELL LEFT RUNNING (T-606)
+             "daemicom.json": daemicom_table(),                                 # T-622: the DAEMICOM's four books
              "holidays.json": holidays_table(),                                 # T-416 / C-149
              "play.json": play_table()}                                         # T-426
     season_art = musai_seasons(files["species.json"])                  # T-532: before species.json is written
@@ -2470,6 +2478,7 @@ def main():
     subtle = gensubtle.subtle_images()
     subtle.update(gensubtle.origin_images())                           # T-533: THE ORIGIN OF A DAEMON's emblems and cover
     subtle.update(gensubtle.shadow_images())                           # C-474: THE SPELL LEFT RUNNING's plates and cover
+    subtle.update(gensubtle.daemicom_images())                         # T-622: the DAEMICOM's four books' pictures and covers
     for name, im in subtle.items():
         buf = io.BytesIO()
         im.save(buf, "PNG", optimize=True)
