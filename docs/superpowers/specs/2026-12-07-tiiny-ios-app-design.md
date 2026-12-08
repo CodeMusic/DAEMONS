@@ -13,10 +13,11 @@ It has two modes. **Regular mode** is a good phone interface to the Tiiny: whate
 
 1. From outside the house, put in an address, see the connection verified, and be chatting within a minute.
 2. Regular mode: chat with any model, and manage models (browse the store, download, load, unload, delete).
-3. DAEMONS mode: all the daemons to choose from, the sprite large, then an iMessage-style chat, then a voice.
+3. DAEMONS mode: all the daemons to choose from, the sprite large, then an iMessage-style chat, a voice, and songs. Each
+   daemon has a personality and moods of its own, which your talks move.
 4. Setup instructions a stranger with a Tiiny can follow without help.
 
-**Not now:** Android; daemons from a game save, care, goals or dreams (the companion's work); App Store release.
+**Not now:** Android; daemons from a game save, feeding and care, goals or dreams (the companion's work); App Store release.
 
 **It fails if:** a stranger's Tiiny ends up open to the internet; the Tiiny's own key reaches a phone; a daemon sounds
 like a generic assistant; or regular mode feels like an afterthought to someone who has never heard of DAEMONS.
@@ -55,7 +56,7 @@ companion's `seer/tiiny-voice/tiiny_voice_stream.py`, whose running service on p
 
 | Passes | Never passes |
 |---|---|
-| chat, speech; models: list, store, download, progress, cancel, load, unload, delete; NPU status; agents: list and download status; connectors: status | shutdown, reboot, reset, Wi-Fi, account and password, vault, connector sign-in or tokens, anything unlisted |
+| chat, speech, music; models: list, store, download, progress, cancel, load, unload, delete; NPU status; agents: list and download status; connectors: status | shutdown, reboot, reset, Wi-Fi, account and password, vault, connector sign-in or tokens, anything unlisted |
 
 - It listens on this computer only and starts at login. **https comes from one of two ways the guide teaches** [call]:
   **no domain name** (the main path): Tailscale Funnel on the home computer, which gives a fixed https address and needs
@@ -82,13 +83,14 @@ Three tabs, the system's own look, light or dark:
   Tiiny**: one bounded test early on, and if there is no supported way, the app says to use TiinyOS.
 - **SETTINGS**.
 
-**The second build** [call], same gateway: pictures, dictation, photos in chat, music, documents. The first build proves
+**The second build** [call], same gateway: pictures, dictation, photos in chat, documents. The first build proves
 the road and the daemons.
 
 ## DAEMONS mode
 
-The theme changes: dark, the game's lettering for names, colour from the chosen daemon's **type** (colour carries the
-argument, never decorates). The tabs become DAEMON, TIINY, SETTINGS.
+**Choosing a daemon recolours the whole app in its sprite's colours** (the user's choice): background, bubbles, buttons,
+tabs, in light and dark, adjusted only as far as text needs to stay readable. Names wear the game's lettering. Before
+one is chosen, a plain dark theme. The palettes are worked out ahead by the copying tool. The tabs become DAEMON, TIINY, SETTINGS.
 
 ```
   CHOOSE              FIRST MEETING            CHAT
@@ -109,7 +111,8 @@ argument, never decorates). The tabs become DAEMON, TIINY, SETTINGS.
 - **First meeting**: the sprite big and sharp, its name and category, a place to type under it. On the first message it
   shrinks into the chat. Each daemon keeps its own conversation, so coming back opens the chat.
 - **Who it is**: the companion's `personaOf`, from its name, types, category, INDEX entry and what it says of itself;
-  then how to speak (short, in character); then the player's profile; then the owner's default instructions. It is the
+  then its personality, then its mood (below); then how to speak (short, in character); then the player's profile; then the
+  owner's default instructions. It is the
   system message for whichever model is selected. All new words are DRAFT.
 - **Long talks**: the newest messages that fit are sent; the rest stay on the phone.
 
@@ -129,21 +132,92 @@ A **chat only** phone is told to ask the owner, instead of being offered the dow
 on the daemon's page asks the large thinking model for a fresh description, saved and editable; *Use the original* undoes
 it. Everything spoken goes through `sayable()` first (DAY-mons).
 
+## Personality and mood
+
+Every value runs **-10 to 10** (the user, 2026-12-07; tickets T-821 and C-790 say -9 to 9 and are told).
+
+**Personality** is OCEAN. The A is **agreeableness**; avoidance is not one of the five, and an avoidant daemon is one low in
+extraversion and high in neuroticism.
+
+| | -10 | 10 |
+|---|---|---|
+| **O**penness | keeps to what it knows | curious, imaginative |
+| **C**onscientiousness | loose, impulsive | careful, dependable |
+| **E**xtraversion | quiet, inward | outgoing, talkative |
+| **A**greeableness | blunt, critical | warm, trusting |
+| **N**euroticism | steady | easily upset, worries |
+
+**Mood** is eight values:
+
+| | -10 | 10 |
+|---|---|---|
+| **glad** | joyless | delighted |
+| **mad** | at peace with you | furious |
+| **sad** | light-hearted | heartbroken |
+| **afraid** | calm, brave | terrified |
+| **companionship** | lonely | close to you |
+| **belonging** (the care one, as the user's answer was read) | uncared for | cared for, at home |
+| **engagement** | bored | absorbed |
+| **excitement** | flat | thrilled |
+
+- **Where it starts.** Each daemon has a base personality from its types and INDEX entry, and a base mood from that. T-821
+  will write the real ones; until then the copying tool writes DRAFT ones, replaced when it lands.
+- **How talk moves it.** After each reply the quick thinking model reads the exchange and gives small shifts and a few words
+  of why [call: the model, since fixed word rules miss tone]. It never delays the reply. Personality bends the shifts:
+  a high-neuroticism daemon takes a scare harder.
+- **Coming back.** A mood returns to its base over **four hours**, worked out from the clock, so closing the app changes
+  nothing.
+- **Rumination.** A strong mood with a cause can stick: the daemon keeps thinking of it and the four hours start again, more
+  often the higher its neuroticism. It ends when you talk it through, or after three rounds (12 hours) [call], so no
+  daemon is stuck. While it lasts, the thought is in its context.
+- **Personality drift.** Time spent at an extreme (8 or beyond, either way) adds up. Six hours of it within three days moves
+  a trait one point, at most one a day, never more than 4 from its base [call]. Long fear: neuroticism up, extraversion
+  down (avoidant). Long excitement: extraversion up. Anger: agreeableness down. Closeness and belonging: agreeableness up.
+  Sadness: neuroticism up. Gladness: neuroticism down. Engagement: openness up. The far ends do the reverse.
+- **Kept.** Personality and mood are saved for each daemon after every talk.
+
+**How a reply is made:** personality first, then mood changes that. Numbers become words ("rather shy", "very afraid")
+before the model sees them.
+
+- **Asked about itself:** its personality, seen through its mood, centred on its first-person INDEX entry.
+- **Asked how it feels:** personality sets the manner, then mood is the answer. One mood away from its base: it says
+  that ("I'm sad"). Several: it finds the one feeling they make together, such as sad with companionship low, *homesick*;
+  afraid with engagement high, *in awe*; mad with sad, *hurt*. Otherwise a mood shows and is not announced, the game's rule.
+
+**In Settings > Mind:** sliders for a daemon's moods and personality, its base values, how strongly talk moves it, the four
+hours, rumination and drift each on or off with their limits, and *Back to its nature*.
+
+## Singing
+
+- **Hear it sing**: a button on the first meeting and in the chat. It plays that daemon's own song from the game, its words
+  shown in time. The companion has the notes and words for all 399. The singing voice is rendered ahead on roverbyteseer
+  with the companion's method and shipped; a daemon not rendered yet plays its melody alone [call].
+- **A full song**: ask in chat ("sing me a song about the rain") or long-press the button. Your lyrics are used as
+  given; with none, the daemon writes them from its personality, mood and what you asked for. The app shows the words
+  and asks before making it, since it takes minutes. The finished song is a bubble you can play, keep and share.
+- **ACE-Step missing**: asked and downloaded exactly as the voice is, and the same for room on the Tiiny (it needed about
+  40% of ours).
+- **Its melody behind the lyrics** is the goal, and the one part not known to work. ACE-Step itself has a *cover* mode that
+  follows a source tune; the Tiiny's documents offer only a ten-second **style** reference. An early test on the real
+  Tiiny, judged by the user's ear, in this order: cover mode if the Tiiny accepts it; the melody as style reference, in its
+  own key and tempo; else the song opens and closes on the melody, joined on the phone.
+
 ## Settings and profile
 
 - **The Tiiny**: address, test, pair again.
-- **Models**: large thinking (new voices), quick thinking (chat's default), voice. Each starts with a sensible pick
+- **Models**: large thinking (new voices, lyrics), quick thinking (chat's default, mood), voice, music. Each starts with a sensible pick
   from what is loaded.
 - **Default instructions**: added to every chat, in both modes.
 - **Profile**: name, picture, about you. The picture stays on the phone; name and about you go into every chat [call:
   both modes].
+- **Mind**: everything under *Personality and mood*, for all daemons or one.
 - **DAEMONS mode**: on or off; the conversations of the other mode are kept.
 
-Conversations, the profile and voices live on the phone; its key in the iPhone's keychain. No analytics.
+Conversations, the profile, moods, voices and songs live on the phone; its key in the iPhone's keychain. No analytics.
 
 ## Where the daemons come from
 
-A tool in the repository copies the species data, sprites and the few persona and voice files from `daemons-companion`,
+A tool in the repository copies the species data, sprites, songs and the few persona, voice and song files from `daemons-companion`,
 and a check fails when the copies are out of date. They are never edited in the copy.
 
 ## Constraints
@@ -163,7 +237,8 @@ user's yes. Strangers come after: Apple reviews external builds, and its reviewe
 
 ## How we know it works
 
-Automatic tests for the gateway (every refused route, pairing, expiry, revoking) and for the app's logic; the app in the
+Automatic tests for the gateway (every refused route, pairing, expiry, revoking) and for the app's logic (mood's return, rumination's end, drift's limits and readable palettes
+among it); the app in the
 simulator against the stand-in, then the real Tiiny; a phone off the home Wi-Fi; and the guide followed from a
 clean start.
 
