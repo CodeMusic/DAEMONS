@@ -35,7 +35,7 @@ There are two kinds, and they look the same on the page:
 
 ## The first dials
 
-Starred ones are new ideas, for the user to keep or drop.
+Starred ones are new ideas, kept by the user (2026-12-07).
 
 | Dial | Starts at | May be |
 |---|---|---|
