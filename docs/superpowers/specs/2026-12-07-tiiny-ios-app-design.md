@@ -1,6 +1,6 @@
 # The Tiiny iOS app -- design
 
-*2026-12-07. Status: DRAFT, waiting for the user's approval. Nothing is built yet. **[call]** marks a decision the
+*2026-12-07. **Approved by the user, 2026-12-08**, with *When something fails* added at their word. Nothing is built yet. **[call]** marks a decision the
 user has not made themselves; every one is open to correction.*
 
 ## Intent
@@ -64,6 +64,28 @@ companion's `seer/tiiny-voice/tiiny_voice_stream.py`, whose running service on p
   checks both against their current documentation and on a real phone.
 - It streams answers and speech as they come. It logs a line a request, never a key or any words.
 - It includes a **stand-in Tiiny** for tests, and for anyone trying the app with no Tiiny.
+
+## When something fails
+
+The user, 2026-12-08: "the computer connection should connect to more than just the tiiny, it connects to the mind network so
+we have redundancy (if they have it set up) and your onboard phone ai could even pitch in".
+
+| | first | then, if the owner has it | last |
+|---|---|---|---|
+| **thinking** (chat, mood, lyrics) | the Tiiny | the home mind network | this iPhone's own AI, where it has one |
+| **speaking** | the daemon's voice on the Tiiny | a home mind that speaks | the iPhone's voice, said to be so |
+| **full songs** | the Tiiny's ACE-Step | ACE-Step on a home computer, which has the cover mode | the daemon's song from the game |
+
+- **The mind network** is any list of OpenAI-style minds the owner gives the gateway; the app needs nothing more. Setup looks
+  for the DAEMONS local cloud on this computer and offers it. A Tiiny alone works as before.
+- **At home unless you say otherwise.** The local cloud is used by `seer-home`, which never leaves the house (its
+  `seer-talk` can lead to OpenRouter, C-778). A mind marked *leaves home* is used only by a phone that turned it on.
+- **Never a silent stand-in**: an answer not from the Tiiny says who gave it. The Tiiny is tried again next message.
+- **When it moves on**: refused, unreachable, or nothing said in 20 seconds [call]. Once an answer has begun it is never
+  restarted elsewhere: what came is kept, with *Try again*.
+- **The gateway itself unreachable**: the iPhone's AI answers with a shorter persona. Choosing a daemon, its song,
+  its moods and every kept conversation work with no connection at all.
+- Settings can turn each fallback off.
 
 ## First launch
 
@@ -200,7 +222,8 @@ hours, rumination and drift each on or off with their limits, and *Back to its n
 - **Its melody behind the lyrics** is the goal, and the one part not known to work. ACE-Step itself has a *cover* mode that
   follows a source tune; the Tiiny's documents offer only a ten-second **style** reference. An early test on the real
   Tiiny, judged by the user's ear, in this order: cover mode if the Tiiny accepts it; the melody as style reference, in its
-  own key and tempo; else the song opens and closes on the melody, joined on the phone.
+  own key and tempo; ACE-Step on a home computer, in cover mode; else the
+  song opens and closes on the melody, joined on the phone.
 
 ## Settings and profile
 
@@ -211,6 +234,7 @@ hours, rumination and drift each on or off with their limits, and *Back to its n
 - **Profile**: name, picture, about you. The picture stays on the phone; name and about you go into every chat [call:
   both modes].
 - **Mind**: everything under *Personality and mood*, for all daemons or one.
+- **If the Tiiny is away**: home minds, minds that leave home, this iPhone: each on or off.
 - **DAEMONS mode**: on or off; the conversations of the other mode are kept.
 
 Conversations, the profile, moods, voices and songs live on the phone; its key in the iPhone's keychain. No analytics.
