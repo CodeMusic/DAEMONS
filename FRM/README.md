@@ -279,7 +279,7 @@ replaced by reading the diff and answering Approve or Changes needed.
 
 ### Settings (the user, 2026-12-06)
 
-Both are choices on THE DASHBOARD's Settings page (the admin-only page the LATENT cycle also uses), stored by
+Both are choices on THE DASHBOARD's Settings page (an admin's), stored by
 EUDAIMONIA and read by `metronome.py` from the site; with the site unreachable it uses the last values it read, or
 the defaults.
 
