@@ -49,3 +49,9 @@ Voices: the app offers the download, shows progress, loads it, then the daemon s
 The Sing button, with the words of a daemon's own song lit in time, on the first meeting and in the chat.
 
 ![8Dec2026 - C794 - the Tiiny apps singing - 8](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20singing%20-%208.png)
+
+### 8Dec2026 - C794 - the Tiiny apps full songs - 9
+
+Full songs: ask for one, see and change the lyrics, and it comes back in the chat to play, keep or share. Made with the test stand-in.
+
+![8Dec2026 - C794 - the Tiiny apps full songs - 9](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20full%20songs%20-%209.png)
