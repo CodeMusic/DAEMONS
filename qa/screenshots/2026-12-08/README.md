@@ -25,3 +25,9 @@ The Tiiny and Settings tabs in the simulator, over a pretend Tiiny: models with 
 How the Tiiny app recolours itself for 24 of the 399 daemons, in light and dark. A mock-up with sample words.
 
 ![8Dec2026 - C794 - daemon palettes - 4](8Dec2026%20-%20C794%20-%20daemon%20palettes%20-%204.png)
+
+### 8Dec2026 - C794 - the Tiiny apps DAEMONS mode - 5
+
+DAEMONS mode: choose a daemon, meet it big, then chat in its colours, light and dark. The replies are from a test stand-in.
+
+![8Dec2026 - C794 - the Tiiny apps DAEMONS mode - 5](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20DAEMONS%20mode%20-%205.png)
