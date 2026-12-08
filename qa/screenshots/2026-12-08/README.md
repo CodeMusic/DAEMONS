@@ -1,0 +1,9 @@
+# QA screenshots, 2026-12-08
+
+In the order they were taken, each with the caption it was sent with. Every word in them is a DRAFT until approved.
+
+### 8Dec2026 - C794 - the app connects - 1
+
+The Tiiny app's first screens in the simulator: connecting, a wrong code, connected, the DAEMONS question, and a placeholder home screen. All wording DRAFT.
+
+![8Dec2026 - C794 - the app connects - 1](8Dec2026%20-%20C794%20-%20the%20app%20connects%20-%201.png)
