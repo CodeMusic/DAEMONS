@@ -77,22 +77,22 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     #  THE SITE (EUDAIMONIA's manual): bright and brisk, a clerk who knows where every ticket is -- picked by the user
     #  from three samples, 2026-11-29 ("C: clerk"); none of the dawn half's voices in it
     "clerk": {"blend": {"af_alloy": 0.6, "af_kore": 0.4}, "speed": 1.02, "sentence": 0.3},
-    #  the DAEMICOM's four (T-622 to T-625), each picked by the user from three samples, 2026-12-07 ("A" for three, "C lamplight" for FAMILIARS)
+    #  the DAEMICOM's four (T-622 to T-625), each picked by the user from three samples, 2026-12-07 ("A" for the first two, then "C lamplight" and "B quill")
     "hearth": {"blend": {"bf_emma": 0.6, "bf_lily": 0.4}, "speed": 0.9, "sentence": 0.45,      # THE LORE: by the fire
                "tone": "alimiter=limit=0.89:level=disabled"},
     "badger": {"blend": {"bf_emma": 0.5, "af_sarah": 0.5}, "speed": 0.96, "sentence": 0.35,    # USER MANUAL: dry, sensible
                "tone": "alimiter=limit=0.89:level=disabled"},
     "lamplight": {"blend": {"af_bella": 0.6, "af_nicole": 0.4}, "speed": 0.92, "sentence": 0.4,   # FAMILIARS: close, low, slow
                   "tone": "alimiter=limit=0.89:level=disabled"},
-    "seal": {"blend": {"bm_lewis": 0.5, "af_river": 0.5}, "speed": 0.92, "sentence": 0.4,      # TALISMANS: quiet and grave
-             "tone": "alimiter=limit=0.89:level=disabled"},
+    "quill": {"blend": {"bf_alice": 0.6, "af_kore": 0.4}, "speed": 0.93, "sentence": 0.4,       # TALISMANS: every word placed
+              "tone": "alimiter=limit=0.89:level=disabled"},
 }
 BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eudaimon": "dawn", "unity": "whole",
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
               "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone",
               "shadow": "sorcerer", "site": "clerk", "embodied": "workshop",
-              "lore": "hearth", "daemicom": "badger", "familiars": "lamplight", "talismans": "seal"}
+              "lore": "hearth", "daemicom": "badger", "familiars": "lamplight", "talismans": "quill"}
 FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-audio", "eudaimon": "the-vault-audio-2",
         "unity": "the-vault-audio-3", "textbook": "principles-of-mind",   # -2, -3: the names the companion fetches (C-299)
         "quick": "quick-start", "manual": "the-players-manual", "companion": "the-companion",
