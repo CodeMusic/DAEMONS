@@ -154,3 +154,9 @@ The DAEMICOM's four books, read in the game from the old console in the bedroom
 The same four books on a shelf of their own in the companion's LIBRARY
 
 ![7Dec2026 - T622 - four books on the app shelf - 24](7Dec2026%20-%20T622%20-%20four%20books%20on%20the%20app%20shelf%20-%2024.png)
+
+### 7Dec2026 - T709 - where PENUMBRA lies on ROUTE 23 - 25
+
+T-709 (DRAFT): where PENUMBRA lies on ROUTE 23, in the middle of this piece of the map
+
+![7Dec2026 - T709 - where PENUMBRA lies on ROUTE 23 - 25](7Dec2026%20-%20T709%20-%20where%20PENUMBRA%20lies%20on%20ROUTE%2023%20-%2025.png)
