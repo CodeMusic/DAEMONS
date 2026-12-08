@@ -183,7 +183,8 @@ Both files are kept as they were, on the site's own machine, whatever you choose
 
 - **PEOPLE**: each daemon's role, Field and shift, what it is trusted to do, and its feats. An admin can open **Its
   record** too: its staters, reviews and 1:1s.
-- **FIELDS**: who works in which Field. An admin renames one, or says what it works on, with **CHANGE** in **THE COMPANY**,
+- **FIELDS**: who works in which Field, and who leads it. An admin picks a daemon and presses **APPOINT**; one that is not
+  in the list needs a lane in that Field first. An admin renames one, or says what it works on, with **CHANGE** in **THE COMPANY**,
   under their name.
 - **FEED**: what was accomplished, newest first.
 - **SETTINGS**, an admin's: how long a daemon's year is, how many letters a week may reach you, the step of a raise and
