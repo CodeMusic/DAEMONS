@@ -211,6 +211,8 @@ hours, rumination and drift each on or off with their limits, and *Back to its n
 
 ## Singing
 
+- **Every song has words, sung; the melody is the backing** (the user, 2026-12-08). The daemon's own tune plays behind the
+  singing, in every song the app makes. A full song that comes back without singing has failed, and says so.
 - **Hear it sing**: a button on the first meeting and in the chat. It plays that daemon's own song from the game, its words
   shown in time. The companion has the notes and words for all 399. The singing voice is rendered ahead on roverbyteseer
   with the companion's method and shipped; a daemon not rendered yet plays its melody alone [call].

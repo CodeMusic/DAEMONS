@@ -260,9 +260,9 @@ Rules the tests pin: an axis fades in a straight line to base over `returnHours`
 
 **Files:** Create `own.ts`, tests, `tools/render_sung.py`. Modify `Meet.tsx`, `DaemonChat.tsx`.
 
-**Produces:** `melodyWav(song): Uint8Array` (16-bit mono, also Task 16's reference); `wordAt(song, seconds): number`; `playOwn(daemon)`.
+**Produces:** `melodyWav(song): Uint8Array` (16-bit mono, also Task 16's reference); `backed(voice, melody): Uint8Array` (the sung voice over the melody, the melody quieter; also Task 16's); `wordAt(song, seconds): number`; `playOwn(daemon)`.
 
-- [ ] Write failing tests: length equals the notes' beats at its bpm; `wordAt` follows `sung`; works with no connection; no sung file plays the melody alone.
+- [ ] Write failing tests: length equals the notes' beats at its bpm; `wordAt` follows `sung`; `backed` holds both, starts them together and never clips; works with no connection; no sung file plays the melody alone.
 - [ ] Fail; implement on the companion's instrument sound; pass. `render_sung.py` uses the singing door on :4003, one part at a time, resumable; render three, send them to the user, then the rest overnight. If all 399 come to more than 80 MB, ask before shipping them. Commit.
 
 ### Task 16: Full songs
@@ -272,8 +272,8 @@ Rules the tests pin: an axis fades in a straight line to base over `returnHours`
 **Consumes:** Tasks 1 (the user's ear), 4, 12, 15.
 **Produces:** the built-in `PHONE_COMMANDS` entry *Make a song* (starts with *sing*; or contains *make a song*, *write a song*, *sing me*; asks first); `lyricsIn(text): string | null` (three or more lines, or after *lyrics:*); `plan(daemon, mind, text): Promise<{title, style, lyrics}>`; `make(plan): Promise<Song>`.
 
-- [ ] Write failing tests: given lyrics come back unchanged; none given asks the large model with personality and mood; `"that song was sad"` is not a request; nothing is made until confirmed; ACE-Step missing uses Task 14's steps; the app closed mid-song finds the job again; a failed song offers the daemon's own.
-- [ ] Fail; implement, in its own voice on its own melody where a singing door answers, else ACE-Step with the melody used as the user judged best in Task 1; pass; one real song to the user; commit.
+- [ ] Write failing tests: given lyrics come back unchanged; none given asks the large model with personality and mood; `"that song was sad"` is not a request; nothing is made until confirmed; ACE-Step missing uses Task 14's steps; the app closed mid-song finds the job again; a failed song offers the daemon's own; **a song always has lyrics, sung, with the daemon's melody behind them: empty lyrics are never sent to be made** (the user, 2026-12-08).
+- [ ] Fail; implement, in its own voice over its own melody (`backed`) where a singing door answers, else ACE-Step with the melody used as the user judged best in Task 1; pass; one real song to the user; commit.
 
 ### Task 20: Experiments
 
