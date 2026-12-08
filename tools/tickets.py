@@ -1066,13 +1066,15 @@ def cycle(rm, name=None, make=False, add=()):
 EUDAIMONIA = os.environ.get("EUDAIMONIA_URL", "http://127.0.0.1:4741")
 
 
-def mind(rm, hold=None, about=None, source=None, let_go=None):
+def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
     """E-12: the lane's WORKING MEMORY on EUDAIMONIA -- what its daemon has in mind now (in flight, waiting on the user,
     next), about seven at most, each about one thing and rewritten when held again. Written as the lane: EUDAIMONIA asks
-    Redmine which lane this key is. Shown on the lane's page to someone signed in, never public."""
+    Redmine which lane this key is. Shown on the lane's page to someone signed in, never public; `private` (E-80), to an
+    admin alone, and garbled to anyone else."""
     body = None
     if hold:
-        body = {"hold": hold, **({"about": about} if about else {}), **({"from": source} if source else {})}
+        body = {"hold": hold, **({"about": about} if about else {}), **({"from": source} if source else {}),
+                **({} if private is None else {"private": private})}
     elif let_go is not None:
         body = {"letGo": True if let_go == "" else let_go}
     req = urllib.request.Request(f"{EUDAIMONIA.rstrip('/')}/api/mind/{rm.lane}", method="POST" if body else "GET",
@@ -1086,9 +1088,12 @@ def mind(rm, hold=None, about=None, source=None, let_go=None):
     except (urllib.error.URLError, TimeoutError) as e:
         raise SystemExit(f"EUDAIMONIA unreachable at {EUDAIMONIA} ({getattr(e, 'reason', e)}): is it running "
                          f"(eudaimonia/bindEudaimonia.sh)? Nothing was held")
+    if hold and private and not held[0].get("private"):   # a site from before E-80 keeps it, but not private
+        mind(rm, let_go=held[0]["about"])
+        raise SystemExit("EUDAIMONIA can't keep a memory private yet, so it was let go")
     print(f"lane {rm.lane} has in mind ({len(held)}):" if held else f"lane {rm.lane} has nothing in mind")
     for h in held:
-        print(f"  [{h['about'][:24]}] {h['words']}")
+        print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}")
 
 
 # ---- T-776: the company's verbs (FRM/COMPANY.md). Each writes as its lane, whose key says which it is. ----
@@ -1265,6 +1270,8 @@ def main():
     mi.add_argument("--hold", help="words to hold in mind (rewrites what is held --about the same thing)")
     mi.add_argument("--about", help="what it is about: in-flight, waiting, next, or a ticket id (default: its words)")
     mi.add_argument("--from", dest="source", default="handoff", help="where it came from (default: handoff)")
+    mi.add_argument("--private", action=argparse.BooleanOptionalAction, default=None,
+                    help="E-80: only an admin reads it; anyone else sees it garbled (kept when its words are rewritten)")
     mi.add_argument("--let-go", nargs="?", const="", help="let go of what is held --about this, or (bare) of everything")
     cy = sub.add_parser("cycle", help="FRM (T-647): the cycle now, its versions, and tickets into it")
     cy.add_argument("--lane", help="work as this lane (needed for --make and --add)")
@@ -1368,7 +1375,7 @@ def main():
         return cycle(Redmine(a.lane), a.name, a.make, a.add)
 
     if a.cmd == "mind":
-        return mind(Redmine(a.lane), a.hold, a.about, a.source, a.let_go)
+        return mind(Redmine(a.lane), a.hold, a.about, a.source, a.let_go, a.private)
 
     if a.cmd == "dmail":
         return dmail(Redmine(a.lane), a)

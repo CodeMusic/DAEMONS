@@ -63,6 +63,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   also holds, as its lane, what is in flight, what waits on the user and what comes next (`--about in-flight`,
   `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go` clears). Its lane's
   page shows it to someone signed in, never publicly -- so keep the words to tickets and plain state, never a secret.
+  `--private` keeps one to the admins: anyone else sees it garbled (E-80; `--no-private` tells it again).
   `ask` puts a question to the user: *Awaiting Feedback*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
   their answer comes back as a note and the ticket returns to In progress for its lane. **Lanes ask lanes the same
   way** (T-653): `ask --to <lane>` heads the note `Requesting Feedback From: @lane-<lane>`; that lane's `mine` says a
