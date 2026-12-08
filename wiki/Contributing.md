@@ -12,6 +12,8 @@ anything: most ideas have been considered, and some were tried and reversed, wit
 | [`docs/TODO.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/TODO.md) | work that has been **decided and not done**, rebuilt every night from the project's ticket tracker, so never edited by hand. The bible's Open log holds a *question*; TODO holds a *job*. Ids are permanent; a closed ticket is struck through with its commit, never deleted |
 | [`docs/lineage.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/lineage.md) | where the ideas came from: three blogs, 2011 to 2026. Read it before writing anything about the theory |
 | [`docs/engine.md`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/engine.md) | the hardware, not the design: the memory budgets, every fixed width, and the traps that have already cost the project time. Read it before adding a static, a name, or a line of text to a pane |
+| [`FRM/README.md`](https://github.com/CodeMusic/DAEMONS/blob/main/FRM/README.md) | how the work is run: the cycles, and a ticket's way from idea to done |
+| [`FRM/COMPANY.md`](https://github.com/CodeMusic/DAEMONS/blob/main/FRM/COMPANY.md) | the design for the daemons who do the work: their roles, their letters (D-Mail), their shifts and pay. Parts of it are built |
 | [`docs/type-chart.pdf`](https://github.com/CodeMusic/DAEMONS/blob/main/docs/type-chart.pdf) | the chart on one sheet |
 
 **Changing the design** means: edit `vision.md` and bump its version line, add a `CHANGELOG.md` entry, cut a new PDF

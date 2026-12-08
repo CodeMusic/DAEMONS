@@ -1,4 +1,4 @@
-# THE COMPANY (approved by the user, 2026-12-06; nothing built; every word DRAFT)
+# THE COMPANY (approved by the user, 2026-12-06; being built, section 11; every word DRAFT)
 
 *Designed with the user by multiple choice and approved on 6 December 2026, to follow the FRM as it stands. Every role, place and thing named here is a DRAFT
 word. It sits on THE METRONOME (`FRM/README.md`, T-758), THE SCORE (T-772) and EUDAIMONIA's dashboard, and it is the
@@ -411,7 +411,7 @@ world's design).
 None changes what is built here: a Band is a level in `ROLE`, and the chain grows a step only with a
 daemon Navigator.
 
-## 11. Build, in order (tickets opened 2026-12-06, all in Backlog)
+## 11. Build, in order (tickets opened 2026-12-06; each one's state is in `docs/TODO.md` and the other repos' `TODO.md`)
 
 | | What | Ticket |
 |---|---|---|
