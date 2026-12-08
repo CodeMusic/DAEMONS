@@ -24,7 +24,7 @@ cd DAEMONS
 | `engineAi/` | [gpt-play-pokemon-firered-daemons](https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons) -- the harness that lets a model play it |
 | `companion/` | [daemons-companion](https://github.com/CodeMusic/daemons-companion) -- see [The companion](The-companion) |
 | `eudaimonia/` | [daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) -- EUDAIMONIA to come; today the playground, the game in a browser |
-| `embodied/` | [daemons-embodied](https://github.com/CodeMusic/daemons-embodied) -- a daemon in a robot body; designed, nothing built yet |
+| `embodied/` | [daemons-embodied](https://github.com/CodeMusic/daemons-embodied) -- a daemon in a robot body; built and run on a simulated one, no robot yet |
 
 ## The toolchain
 
