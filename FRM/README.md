@@ -196,15 +196,13 @@ An OFFERING **looks different wherever a ticket is shown**: dazzling, not merely
 | Setting | Default | Allowed |
 |---|---|---|
 | How a Revolution's six weeks are divided | two-week cycles (from R2) | one of the three presets under *Cycles and Revolutions*, nothing else |
-| LATENT cycles | off | on or off |
-| When, if on | -- | a date picked by hand, between two Revolutions, **or** every X Revolutions (X a whole number above 0) |
+| The year's two spare cycles | both LATENT | one is always LATENT; the other LATENT, Forward or Horizon (`FRM/DIALS.md`; the user, 2026-12-07) |
 
-**At most four weeks of LATENT cycles in a year** (the user, 2026-12-06), so the calendar does not drift. *If the presets
-are ever opened to any numbers, the Horizon may not be longer than the Forward time in the same Revolution.* This page is
-built before E-59's.
+**The year**: eight Revolutions are 48 weeks, four **Quarterly Harvests** (quarters) of two Revolutions each. The four weeks
+left are two spare cycles of two weeks, after the fourth Revolution and after the eighth (the user, 2026-12-07). This page is
+**THE DIALS** (`FRM/DIALS.md`), where every other setting of the process goes too.
 
-**Not yet decided** (questions for the user, in the tickets): what becomes of the year's spare weeks that no LATENT cycle
-uses, and a LATENT cycle's short name (DRAFT: **R2L**, the one after R2).
+**Not yet decided**: a LATENT cycle's short name (DRAFT: **R4L**, the one after R4).
 
 ## THE METRONOME (DRAFT -- T-758; built, T-764 to T-766; switched on by T-767)
 

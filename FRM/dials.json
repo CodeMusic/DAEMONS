@@ -1,0 +1,270 @@
+{
+ "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. Every word DRAFT.",
+ "dials": [
+  {
+   "id": "revolution",
+   "group": "Rhythm",
+   "name": "The shape of a Revolution",
+   "kind": "shape",
+   "start": "F2 F2 H2",
+   "when": "revolution",
+   "line": "F is a Forward cycle, H a Horizon, and the number its weeks. Six weeks in all, never more Horizon than Forward.",
+   "examples": [
+    "F2 F2 H2",
+    "F1 F1 H1 F1 F1 H1",
+    "F1 F1 F1 F1 F1 H1",
+    "F1 F1 F1 F1 H2"
+   ]
+  },
+  {
+   "id": "spare",
+   "group": "Rhythm",
+   "name": "The year's two spare cycles",
+   "kind": "choice",
+   "start": "latent-latent",
+   "choices": [
+    [
+     "latent-latent",
+     "LATENT, then LATENT"
+    ],
+    [
+     "latent-forward",
+     "LATENT, then Forward"
+    ],
+    [
+     "latent-horizon",
+     "LATENT, then Horizon"
+    ],
+    [
+     "forward-latent",
+     "Forward, then LATENT"
+    ],
+    [
+     "horizon-latent",
+     "Horizon, then LATENT"
+    ]
+   ],
+   "when": "year",
+   "line": "Two weeks each, after the fourth Revolution and the eighth. One is always LATENT."
+  },
+  {
+   "id": "retros",
+   "group": "Ceremonies",
+   "name": "Retros",
+   "kind": "choice",
+   "start": "cycle",
+   "choices": [
+    [
+     "cycle",
+     "🕹️ LevelUp++ after a Forward cycle, 🪉 Fine-Tuning after a Horizon"
+    ],
+    [
+     "revolution",
+     "One a Revolution, both together 🕹️🪉"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "retros-held",
+   "group": "Ceremonies",
+   "name": "Retros are held",
+   "kind": "choice",
+   "start": "field",
+   "choices": [
+    [
+     "field",
+     "By each Field"
+    ],
+    [
+     "unified",
+     "Unified, all Fields together"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "powerup",
+   "group": "Ceremonies",
+   "name": "🔋 PowerUp++",
+   "kind": "choice",
+   "start": "forward",
+   "choices": [
+    [
+     "forward",
+     "In Forward cycles"
+    ],
+    [
+     "every",
+     "In every cycle"
+    ],
+    [
+     "off",
+     "Off"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "powerup-held",
+   "group": "Ceremonies",
+   "name": "🔋 PowerUp++ is held",
+   "kind": "choice",
+   "start": "field",
+   "choices": [
+    [
+     "field",
+     "By each Field"
+    ],
+    [
+     "unified",
+     "Unified, all Fields together"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "powerup-eyes",
+   "group": "Ceremonies",
+   "name": "Daemons who look at a ticket in 🔋 PowerUp++",
+   "kind": "number",
+   "start": 1,
+   "min": 1,
+   "max": 3,
+   "unit": "",
+   "when": "cycle"
+  },
+  {
+   "id": "extralife",
+   "group": "Ceremonies",
+   "name": "🍄 ExtraLife++ is called",
+   "kind": "choice",
+   "start": "breaks",
+   "choices": [
+    [
+     "breaks",
+     "When the live site or a release breaks"
+    ],
+    [
+     "returns",
+     "Then, and when a bug comes back"
+    ],
+    [
+     "hand",
+     "Only by a person"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "cycle-most",
+   "group": "Work",
+   "name": "New tickets for a lane, each week of a cycle",
+   "kind": "number",
+   "start": 6,
+   "min": 1,
+   "max": 10,
+   "unit": "",
+   "when": "cycle"
+  },
+  {
+   "id": "at-once",
+   "group": "Work",
+   "name": "Tickets a lane works at once",
+   "kind": "number",
+   "start": 2,
+   "min": 1,
+   "max": 4,
+   "unit": "",
+   "when": "cycle"
+  },
+  {
+   "id": "carried",
+   "group": "Work",
+   "name": "A ticket carried over twice",
+   "kind": "choice",
+   "start": "split",
+   "choices": [
+    [
+     "split",
+     "Is split into smaller ones"
+    ],
+    [
+     "backlog",
+     "Goes back to the backlog"
+    ],
+    [
+     "stays",
+     "Stays"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "bug-room",
+   "group": "Work",
+   "name": "A Forward cycle's room for bugs",
+   "kind": "number",
+   "start": 20,
+   "min": 0,
+   "max": 50,
+   "unit": "%",
+   "when": "cycle"
+  },
+  {
+   "id": "reviewers",
+   "group": "Work",
+   "name": "Reviewers of a change",
+   "kind": "number",
+   "start": 2,
+   "min": 1,
+   "max": 3,
+   "unit": "",
+   "when": "cycle"
+  },
+  {
+   "id": "dmail-cap",
+   "group": "Work",
+   "name": "D-Mails that reach a person, a week",
+   "kind": "number",
+   "start": 5,
+   "min": 1,
+   "max": 20,
+   "unit": "",
+   "when": "cycle"
+  },
+  {
+   "id": "feelings",
+   "group": "Daemons",
+   "name": "Feelings follow a daemon back to work",
+   "kind": "choice",
+   "start": "game",
+   "choices": [
+    [
+     "half",
+     "Half as long as in the game"
+    ],
+    [
+     "game",
+     "As long as in the game"
+    ],
+    [
+     "twice",
+     "Twice as long"
+    ]
+   ],
+   "when": "cycle"
+  },
+  {
+   "id": "hands",
+   "group": "Daemons",
+   "name": "Hands up at once in the Unified Field",
+   "kind": "number",
+   "start": 4,
+   "min": 1,
+   "max": 6,
+   "unit": "",
+   "when": "cycle"
+  }
+ ]
+}

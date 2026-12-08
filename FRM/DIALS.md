@@ -10,6 +10,20 @@ turn **one to four** of them, and no more, so that it can be seen what worked.
 - ShowCase is always unified, so it is not a dial.
 - The shape of a Revolution, which retro follows which cycle, and whether retros and PowerUp++ are unified are all dials.
 
+## The year (the user, 2026-12-07)
+
+| | Weeks |
+|---|---|
+| A Revolution | 6 |
+| A **Quarterly Harvest** (a quarter): two Revolutions | 12 |
+| Four Quarterly Harvests | 48 |
+| Two spare cycles of two weeks, about six months apart: after the fourth Revolution and after the eighth | 4 |
+| **The year** | **52** |
+
+**One of the two spare cycles is always LATENT.** The other is a dial: LATENT too, or a Forward cycle when there is more to
+build, or a Horizon cycle when there is more to polish (documentation, tech debt, bugs, refactoring). It is decided in a
+Fine-Tuning or a PowerUp++. *The first year's Revolution 1 was three weeks, so that year is three weeks short.*
+
 ## How a new dial can just work
 
 There are two kinds, and they look the same on the page:
@@ -27,7 +41,7 @@ Starred ones are new ideas, for the user to keep or drop.
 |---|---|---|
 | **Rhythm** | | |
 | The shape of a Revolution | F2 F2 H2 | Forward (F) and Horizon (H) cycles of one or two weeks, in any order, six weeks in all, never more Horizon than Forward |
-| LATENT cycles | off | on or off, and when |
+| The year's two spare cycles | both LATENT | one LATENT, and the other LATENT, Forward or Horizon, either way round |
 | **Ceremonies** | | |
 | Retros | every cycle (🕹️ LevelUp++ after a Forward, 🪉 Fine-Tuning after a Horizon) | or one a Revolution, both together 🕹️🪉 |
 | Retros are held | by each Field | or unified |
