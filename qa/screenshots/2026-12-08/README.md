@@ -31,3 +31,9 @@ How the Tiiny app recolours itself for 24 of the 399 daemons, in light and dark.
 DAEMONS mode: choose a daemon, meet it big, then chat in its colours, light and dark. The replies are from a test stand-in.
 
 ![8Dec2026 - C794 - the Tiiny apps DAEMONS mode - 5](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20DAEMONS%20mode%20-%205.png)
+
+### 8Dec2026 - C794 - the Tiiny apps daemon minds - 6
+
+A daemon's mind: mood and personality sliders, what moves them, its mood changing after a message, and a command's result in its own words. The replies are canned for the test.
+
+![8Dec2026 - C794 - the Tiiny apps daemon minds - 6](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20daemon%20minds%20-%206.png)
