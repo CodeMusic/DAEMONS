@@ -7,3 +7,9 @@ In the order they were taken, each with the caption it was sent with. Every word
 The Tiiny app's first screens in the simulator: connecting, a wrong code, connected, the DAEMONS question, and a placeholder home screen. All wording DRAFT.
 
 ![8Dec2026 - C794 - the app connects - 1](8Dec2026%20-%20C794%20-%20the%20app%20connects%20-%201.png)
+
+### 8Dec2026 - C794 - chat - 2
+
+Chat in the simulator, over a pretend Tiiny: an answer arriving, a dropped one with Try again, saved conversations, choosing a model, and the iPhone's own AI answering with home switched off. Wording DRAFT.
+
+![8Dec2026 - C794 - chat - 2](8Dec2026%20-%20C794%20-%20chat%20-%202.png)
