@@ -37,3 +37,9 @@ DAEMONS mode: choose a daemon, meet it big, then chat in its colours, light and 
 A daemon's mind: mood and personality sliders, what moves them, its mood changing after a message, and a command's result in its own words. The replies are canned for the test.
 
 ![8Dec2026 - C794 - the Tiiny apps daemon minds - 6](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20daemon%20minds%20-%206.png)
+
+### 8Dec2026 - C794 - the Tiiny apps daemon voices - 7
+
+Voices: the app offers the download, shows progress, loads it, then the daemon speaks. Also its editable voice, making room on the Tiiny, and the iPhone's voice as the fallback. All on the test stand-in.
+
+![8Dec2026 - C794 - the Tiiny apps daemon voices - 7](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20daemon%20voices%20-%207.png)
