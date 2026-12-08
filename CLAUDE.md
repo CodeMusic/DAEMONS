@@ -96,6 +96,7 @@ DAEMONS/             <- ALWAYS root sessions here (memory lives here)
   companion/ ----->  symlink to ../daemons-companion   (the goal companion: app, server, devices)
   eudaimonia/ ---->  symlink to ../daemons-eudaimonia  (EUDAIMONIA to come; the game in a browser today)
   embodied/ ----->  symlink to ../daemons-embodied    (a daemon in a robot body; designed, nothing built yet)
+  tiiny/ -------->  symlink to ../the-tiiny-daemons   (the Tiiny's iPhone app and its gateway; being built)
 ```
 
 `engineAi/` is a fork of Clad3815/gpt-play-pokemon-firered: it drives mGBA over
@@ -139,6 +140,11 @@ ticket names before writing its code. Python on the body. Public at CodeMusic/da
 goes in it, and no key.** Its Redmine lane is `body`; its tickets are B- (Redmine's `embodied` project, mirrored into
 its `TODO.md`), B-1 the design and B-2 its first code. Its own `CLAUDE.md` holds the rules the design fixes (nothing a
 model wrote reaches a driver; every action through the gate; STOP a reflex outside any model).
+
+`tiiny/` is **the-tiiny-daemons** (2026-12-08, C-794): an unofficial iPhone app for the Tiiny Pocket, with a regular mode
+and a DAEMONS mode, and the gateway beside the Tiiny that it reaches home through. Its design and plan are
+`docs/superpowers/specs/2026-12-07-tiiny-ios-app-design.md` and `docs/superpowers/plans/2026-12-08-tiiny-ios-app.md`. Public at
+CodeMusic/the-tiiny-daemons -- **nothing personal goes in it, and no key.** Its tickets are the companion's `C-` ids.
 
 **daemons-praxis** (2026-11-20, C-435) is PRAXIS's engine, out of the companion with its history: the event log, the
 fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It has **no symlink here and needs

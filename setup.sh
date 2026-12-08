@@ -46,13 +46,13 @@ engine() { # name  link  repo  upstream
   echo "     $link -> $dir  ($(git -C "$dir" branch --show-current), upstream ${up##*/})"
 }
 
-say "1/8  engines"
+say "1/9  engines"
 engine "classic" engine    "https://github.com/CodeMusic/pokered-daemons.git" \
                            "https://github.com/pret/pokered.git"
 engine "gba"     engineGba "https://github.com/CodeMusic/pokefirered-daemons.git" \
                            "https://github.com/pret/pokefirered.git"
 
-say "2/8  toolchains"
+say "2/9  toolchains"
 if command -v rgbasm >/dev/null; then
   echo "     rgbds    $(rgbasm --version 2>&1 | head -1)"
 else
@@ -88,7 +88,7 @@ else
   echo "     agbcc    built and installed"
 fi
 
-say "3/8  emulators"
+say "3/9  emulators"
 for pair in "SameBoy:sameboy" "mGBA:mgba"; do
   app="${pair%%:*}"; cask="${pair##*:}"
   if [[ -d "/Applications/$app.app" ]]; then echo "     $app"
@@ -106,7 +106,7 @@ done
 # The change itself is still inert without the env var: the client was
 # `new OpenAI({ apiKey })` with no baseURL and could only ever reach OpenAI.
 # patches/ai-local-model.patch is kept as the readable statement of it.
-say "4/8  ai harness"
+say "4/9  ai harness"
 engine "ai" engineAi "https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons.git" \
                      "https://github.com/Clad3815/gpt-play-pokemon-firered.git"
 if [[ -d engineAi/server/node_modules ]]; then
@@ -115,12 +115,12 @@ else
   echo "     deps     missing — run: (cd engineAi/server && npm ci)" >&2
 fi
 
-# ---- 5/8 the goal companion ---------------------------------------------
+# ---- 5/9 the goal companion ---------------------------------------------
 #
 # NOT A FORK. daemons-companion (2026-10-03) is ours from the first line and holds nothing of Nintendo's: a goal
 # companion that carries a daemon, its app, server and device firmware. So it is a plain clone on main, no upstream,
 # and the same gitignored symlink as the engines.
-say "5/8  goal companion"
+say "5/9  goal companion"
 if [[ -d ../daemons-companion/.git ]]; then
   echo "     companion present"
 else
@@ -130,13 +130,13 @@ fi
 ln -sfn ../daemons-companion companion
 echo "     companion -> ../daemons-companion  ($(git -C ../daemons-companion branch --show-current))"
 
-# ---- 6/8 eudaimonia ------------------------------------------------------
+# ---- 6/9 eudaimonia ------------------------------------------------------
 #
 # NOT A FORK EITHER. daemons-eudaimonia (2026-10-19, T-428; renamed 2026-11-20, C-438) is where EUDAIMONIA is to be
 # built, and today the playground: the all-in-one harness to demo and beta test the game -- the game in a browser, the
 # companion beside it, what's new in each release. It holds no ROM -- it reads them from
 # ROM RELEASE/ here, beside it -- so it is public, a plain clone on main and the same gitignored symlink.
-say "6/8  eudaimonia"
+say "6/9  eudaimonia"
 if [[ -d ../daemons-eudaimonia/.git ]]; then
   echo "     eudaimonia present"
 else
@@ -147,12 +147,12 @@ ln -sfn ../daemons-eudaimonia eudaimonia
 [[ -L playground ]] && rm playground   # its link under its first name, before C-438
 echo "     eudaimonia -> ../daemons-eudaimonia  ($(git -C ../daemons-eudaimonia branch --show-current))"
 
-# ---- 7/8 embodied ----------------------------------------------------------
+# ---- 7/9 embodied ----------------------------------------------------------
 #
 # NOT A FORK EITHER. daemons-embodied (2026-11-25, T-617) is DAEMONS EMBODIED: a daemon in a robot body, one body
 # program and a wrapper for each kind of body. Its design is a book in docs/ here; nothing in it is built yet. It holds
 # nothing of Nintendo's and nothing personal, so it is public, a plain clone on main and the same gitignored symlink.
-say "7/8  embodied"
+say "7/9  embodied"
 if [[ -d ../daemons-embodied/.git ]]; then
   echo "     embodied present"
 else
@@ -162,13 +162,27 @@ fi
 ln -sfn ../daemons-embodied embodied
 echo "     embodied -> ../daemons-embodied  ($(git -C ../daemons-embodied branch --show-current))"
 
-# ---- 8/8 the model proxy ------------------------------------------------
+# ---- 8/9 the tiiny ---------------------------------------------------------
+#
+# the-tiiny-daemons (2026-12-08, C-794): the Tiiny Pocket's iPhone app and the gateway at home that reaches it. It holds
+# nothing of Nintendo's and nothing personal, so it is public, a plain clone on main and the same gitignored symlink.
+say "8/9  tiiny"
+if [[ -d ../the-tiiny-daemons/.git ]]; then
+  echo "     tiiny present"
+else
+  git clone --quiet https://github.com/CodeMusic/the-tiiny-daemons.git ../the-tiiny-daemons
+  echo "     tiiny cloned"
+fi
+ln -sfn ../the-tiiny-daemons tiiny
+echo "     tiiny -> ../the-tiiny-daemons  ($(git -C ../the-tiiny-daemons branch --show-current))"
+
+# ---- 9/9 the model proxy ------------------------------------------------
 #
 # Nothing here is installed by this script: LiteLLM lives on roverbyteseer, and
 # Tailscale needs a browser login against an account this script cannot have.
 # What it CAN do is say which of the three steps is missing, in order, so a new
 # machine does not have to remember any of it. See ai/litellm/README.md.
-say "8/8  model proxy"
+say "9/9  model proxy"
 TS_APP="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 if [[ -x "$TS_APP" ]]; then
   # The CLI is inside the bundle, not on PATH -- `command -v tailscale` finds
