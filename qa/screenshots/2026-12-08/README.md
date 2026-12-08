@@ -13,3 +13,9 @@ The Tiiny app's first screens in the simulator: connecting, a wrong code, connec
 Chat in the simulator, over a pretend Tiiny: an answer arriving, a dropped one with Try again, saved conversations, choosing a model, and the iPhone's own AI answering with home switched off. Wording DRAFT.
 
 ![8Dec2026 - C794 - chat - 2](8Dec2026%20-%20C794%20-%20chat%20-%202.png)
+
+### 8Dec2026 - C794 - the Tiiny tab and settings - 3
+
+The Tiiny and Settings tabs in the simulator, over a pretend Tiiny: models with a download running, the store, making room for a model, settings, and the profile. Wording DRAFT.
+
+![8Dec2026 - C794 - the Tiiny tab and settings - 3](8Dec2026%20-%20C794%20-%20the%20Tiiny%20tab%20and%20settings%20-%203.png)
