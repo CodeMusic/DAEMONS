@@ -55,3 +55,9 @@ The Sing button, with the words of a daemon's own song lit in time, on the first
 Full songs: ask for one, see and change the lyrics, and it comes back in the chat to play, keep or share. Made with the test stand-in.
 
 ![8Dec2026 - C794 - the Tiiny apps full songs - 9](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20full%20songs%20-%209.png)
+
+### 8Dec2026 - C794 - the Tiiny app before TestFlight - 10
+
+The app as it will go to TestFlight: icon, setup, meeting a daemon, chat, a song, moods, choosing, the Tiiny page and Settings (a pretend Tiiny).
+
+![8Dec2026 - C794 - the Tiiny app before TestFlight - 10](8Dec2026%20-%20C794%20-%20the%20Tiiny%20app%20before%20TestFlight%20-%2010.png)
