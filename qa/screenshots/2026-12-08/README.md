@@ -43,3 +43,9 @@ A daemon's mind: mood and personality sliders, what moves them, its mood changin
 Voices: the app offers the download, shows progress, loads it, then the daemon speaks. Also its editable voice, making room on the Tiiny, and the iPhone's voice as the fallback. All on the test stand-in.
 
 ![8Dec2026 - C794 - the Tiiny apps daemon voices - 7](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20daemon%20voices%20-%207.png)
+
+### 8Dec2026 - C794 - the Tiiny apps singing - 8
+
+The Sing button, with the words of a daemon's own song lit in time, on the first meeting and in the chat.
+
+![8Dec2026 - C794 - the Tiiny apps singing - 8](8Dec2026%20-%20C794%20-%20the%20Tiiny%20apps%20singing%20-%208.png)
