@@ -19,3 +19,9 @@ Chat in the simulator, over a pretend Tiiny: an answer arriving, a dropped one w
 The Tiiny and Settings tabs in the simulator, over a pretend Tiiny: models with a download running, the store, making room for a model, settings, and the profile. Wording DRAFT.
 
 ![8Dec2026 - C794 - the Tiiny tab and settings - 3](8Dec2026%20-%20C794%20-%20the%20Tiiny%20tab%20and%20settings%20-%203.png)
+
+### 8Dec2026 - C794 - daemon palettes - 4
+
+How the Tiiny app recolours itself for 24 of the 399 daemons, in light and dark. A mock-up with sample words.
+
+![8Dec2026 - C794 - daemon palettes - 4](8Dec2026%20-%20C794%20-%20daemon%20palettes%20-%204.png)
