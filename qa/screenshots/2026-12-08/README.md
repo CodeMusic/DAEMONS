@@ -61,3 +61,9 @@ Full songs: ask for one, see and change the lyrics, and it comes back in the cha
 The app as it will go to TestFlight: icon, setup, meeting a daemon, chat, a song, moods, choosing, the Tiiny page and Settings (a pretend Tiiny).
 
 ![8Dec2026 - C794 - the Tiiny app before TestFlight - 10](8Dec2026%20-%20C794%20-%20the%20Tiiny%20app%20before%20TestFlight%20-%2010.png)
+
+### 8Dec2026 - E86 - PRAXIS on HOME - 11
+
+PRAXIS, a glowing circle in the middle of HOME's grid
+
+![8Dec2026 - E86 - PRAXIS on HOME - 11](8Dec2026%20-%20E86%20-%20PRAXIS%20on%20HOME%20-%2011.jpg)
