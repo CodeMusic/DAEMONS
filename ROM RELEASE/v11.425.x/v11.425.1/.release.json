@@ -1,0 +1,29 @@
+{
+ "version": "11.425.1",
+ "bible": "11.425",
+ "engine": "648977db0",
+ "docs": "9823a701",
+ "budget": {
+  "daemonsContent": {
+   "EWRAM": 261508,
+   "IWRAM": 30732,
+   "ROM": 15930804
+  },
+  "daemonsContext": {
+   "EWRAM": 261508,
+   "IWRAM": 30732,
+   "ROM": 15930572
+  },
+  "daemonsContent_debug": {
+   "EWRAM": 261688,
+   "IWRAM": 30796,
+   "ROM": 15933707
+  },
+  "daemonsContext_debug": {
+   "EWRAM": 261688,
+   "IWRAM": 30796,
+   "ROM": 15933475
+  }
+ },
+ "made": "2026-12-07T21:19:38"
+}

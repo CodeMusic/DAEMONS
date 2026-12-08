@@ -86,6 +86,9 @@ VOICES = {  # picked with the user from samples, 2026-11-01
                   "tone": "alimiter=limit=0.89:level=disabled"},
     "quill": {"blend": {"bf_alice": 0.6, "af_kore": 0.4}, "speed": 0.93, "sentence": 0.4,       # TALISMANS: every word placed
               "tone": "alimiter=limit=0.89:level=disabled"},
+    #  THE COLOURS WITHIN THE WORDS (T-614): the man who keeps the book, turning pages between the daemons' songs -- picked
+    #  by the user from three samples, 2026-12-07 ("B, the book's keeper"); it joins BOOK_VOICE once T-600 makes the book
+    "keeper": {"blend": {"bm_fable": 0.6, "am_michael": 0.4}, "speed": 0.92, "sentence": 0.4},
 }
 BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eudaimon": "dawn", "unity": "whole",
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
