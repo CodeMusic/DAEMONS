@@ -7,8 +7,8 @@
  },
  "speed": 1.0,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "0b32db22a7238140",
- "duration": 1047.53,
+ "sources": "2b128b53d23596fb",
+ "duration": 1053.99,
  "chapters": [
   {
    "kind": "section",
@@ -116,139 +116,139 @@
    "kind": "entry",
    "title": "Calling it home",
    "start": 366.61,
-   "end": 387.61
+   "end": 387.59
   },
   {
    "kind": "section",
    "title": "Giving",
-   "start": 387.61,
-   "end": 394.92
+   "start": 387.59,
+   "end": 394.9
   },
   {
    "kind": "entry",
    "title": "A daemon",
-   "start": 394.92,
-   "end": 417.1
+   "start": 394.9,
+   "end": 417.08
   },
   {
    "kind": "entry",
    "title": "An item",
-   "start": 417.1,
-   "end": 434.13
+   "start": 417.08,
+   "end": 434.11
   },
   {
    "kind": "section",
    "title": "Evolving by trade",
-   "start": 434.13,
-   "end": 472.58
+   "start": 434.11,
+   "end": 472.56
   },
   {
    "kind": "entry",
    "title": "Two that need each other",
-   "start": 472.58,
-   "end": 501.39
+   "start": 472.56,
+   "end": 501.37
   },
   {
    "kind": "section",
    "title": "Fair play",
-   "start": 501.39,
-   "end": 558.5
+   "start": 501.37,
+   "end": 558.48
   },
   {
    "kind": "section",
    "title": "OUT TOGETHER",
-   "start": 558.5,
-   "end": 574.0
+   "start": 558.48,
+   "end": 573.98
   },
   {
    "kind": "entry",
    "title": "Meeting",
-   "start": 574.0,
-   "end": 599.68
+   "start": 573.98,
+   "end": 599.65
   },
   {
    "kind": "entry",
    "title": "What they may say",
-   "start": 599.68,
-   "end": 630.32
+   "start": 599.65,
+   "end": 630.3
   },
   {
    "kind": "entry",
    "title": "IN DIALOGUE",
-   "start": 630.32,
-   "end": 690.94
+   "start": 630.3,
+   "end": 690.92
   },
   {
    "kind": "section",
    "title": "BATTLE",
-   "start": 690.94,
-   "end": 774.43
+   "start": 690.92,
+   "end": 774.41
   },
   {
    "kind": "section",
    "title": "Friends and dreams at home",
-   "start": 774.43,
-   "end": 777.98
+   "start": 774.41,
+   "end": 777.96
   },
   {
    "kind": "entry",
    "title": "Friends",
-   "start": 777.98,
-   "end": 790.18
+   "start": 777.96,
+   "end": 796.66
   },
   {
    "kind": "entry",
    "title": "Dreams shared",
-   "start": 790.18,
-   "end": 807.93
+   "start": 796.66,
+   "end": 814.42
   },
   {
    "kind": "section",
    "title": "Friends' homes: THE COMMONS",
-   "start": 807.93,
-   "end": 824.5
+   "start": 814.42,
+   "end": 830.99
   },
   {
    "kind": "entry",
    "title": "Linking your home",
-   "start": 824.5,
-   "end": 853.25
+   "start": 830.99,
+   "end": 859.74
   },
   {
    "kind": "entry",
    "title": "Trading with friends' homes",
-   "start": 853.25,
-   "end": 892.71
+   "start": 859.74,
+   "end": 899.2
   },
   {
    "kind": "section",
    "title": "For the keeper",
-   "start": 892.71,
-   "end": 901.15
+   "start": 899.2,
+   "end": 907.61
   },
   {
    "kind": "entry",
    "title": "The hub",
-   "start": 901.15,
-   "end": 932.67
+   "start": 907.61,
+   "end": 939.14
   },
   {
    "kind": "entry",
    "title": "The commons",
-   "start": 932.67,
-   "end": 956.28
+   "start": 939.14,
+   "end": 962.74
   },
   {
    "kind": "section",
    "title": "Under the hood",
-   "start": 956.28,
-   "end": 998.53
+   "start": 962.74,
+   "end": 1005.0
   },
   {
    "kind": "section",
    "title": "Coming next",
-   "start": 998.53,
-   "end": 1047.53
+   "start": 1005.0,
+   "end": 1053.99
   }
  ]
 }

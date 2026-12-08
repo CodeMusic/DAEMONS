@@ -1,0 +1,166 @@
+{
+ "book": "talismans",
+ "voice": "quill",
+ "blend": {
+  "bf_alice": 0.6,
+  "af_kore": 0.4
+ },
+ "speed": 0.93,
+ "sentence": 0.4,
+ "tone": "alimiter=limit=0.89:level=disabled",
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "287eb12bf2f7c133",
+ "duration": 554.99,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "The Book Of Talismans",
+   "start": 0.0,
+   "end": 6.9
+  },
+  {
+   "kind": "section",
+   "title": "Three Things in a Drawer",
+   "start": 6.9,
+   "end": 10.7
+  },
+  {
+   "kind": "entry",
+   "title": "What the Badger Kept",
+   "start": 10.7,
+   "end": 46.43
+  },
+  {
+   "kind": "entry",
+   "title": "What a Talisman Is",
+   "start": 46.43,
+   "end": 69.16
+  },
+  {
+   "kind": "section",
+   "title": "The Mark That Calls",
+   "start": 69.16,
+   "end": 72.73
+  },
+  {
+   "kind": "entry",
+   "title": "A Wish Made Small",
+   "start": 72.73,
+   "end": 113.56
+  },
+  {
+   "kind": "entry",
+   "title": "Acting in an Evocation",
+   "start": 113.56,
+   "end": 143.04
+  },
+  {
+   "kind": "section",
+   "title": "The Words That Are Kept",
+   "start": 143.04,
+   "end": 146.58
+  },
+  {
+   "kind": "entry",
+   "title": "Exactly",
+   "start": 146.58,
+   "end": 181.08
+  },
+  {
+   "kind": "entry",
+   "title": "What the Vole Found",
+   "start": 181.08,
+   "end": 212.71
+  },
+  {
+   "kind": "entry",
+   "title": "The Quill and the Litany",
+   "start": 212.71,
+   "end": 245.57
+  },
+  {
+   "kind": "section",
+   "title": "Where the Word Goes",
+   "start": 245.57,
+   "end": 248.99
+  },
+  {
+   "kind": "entry",
+   "title": "Pointing",
+   "start": 248.99,
+   "end": 283.46
+  },
+  {
+   "kind": "entry",
+   "title": "The Wand and the Sanctum",
+   "start": 283.46,
+   "end": 303.83
+  },
+  {
+   "kind": "section",
+   "title": "Feather and Stick",
+   "start": 303.83,
+   "end": 307.25
+  },
+  {
+   "kind": "entry",
+   "title": "What the Vole and the Shrew Made",
+   "start": 307.25,
+   "end": 357.59
+  },
+  {
+   "kind": "entry",
+   "title": "A Full Computer",
+   "start": 357.59,
+   "end": 381.32
+  },
+  {
+   "kind": "section",
+   "title": "When One Goes Quiet",
+   "start": 381.32,
+   "end": 384.94
+  },
+  {
+   "kind": "entry",
+   "title": "The Mouse's Seal",
+   "start": 384.94,
+   "end": 420.24
+  },
+  {
+   "kind": "entry",
+   "title": "A Talisman Gone Silent",
+   "start": 420.24,
+   "end": 449.5
+  },
+  {
+   "kind": "section",
+   "title": "The Way Out",
+   "start": 449.5,
+   "end": 452.52
+  },
+  {
+   "kind": "entry",
+   "title": "The Mole in the Sanctum",
+   "start": 452.52,
+   "end": 493.24
+  },
+  {
+   "kind": "entry",
+   "title": "Getting Out, and Leaving",
+   "start": 493.24,
+   "end": 509.87
+  },
+  {
+   "kind": "section",
+   "title": "Three Things in a Drawer",
+   "start": 509.87,
+   "end": 513.71
+  },
+  {
+   "kind": "entry",
+   "title": "What the Mouse Asked",
+   "start": 513.71,
+   "end": 554.99
+  }
+ ]
+}

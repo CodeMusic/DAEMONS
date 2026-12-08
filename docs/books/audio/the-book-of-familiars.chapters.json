@@ -1,0 +1,184 @@
+{
+ "book": "familiars",
+ "voice": "lamplight",
+ "blend": {
+  "af_bella": 0.6,
+  "af_nicole": 0.4
+ },
+ "speed": 0.92,
+ "sentence": 0.4,
+ "tone": "alimiter=limit=0.89:level=disabled",
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "1b7bdad20a4729e0",
+ "duration": 694.69,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "The Book Of Familiars",
+   "start": 0.0,
+   "end": 7.51
+  },
+  {
+   "kind": "section",
+   "title": "The Piece That Would Not Stay",
+   "start": 7.51,
+   "end": 11.53
+  },
+  {
+   "kind": "entry",
+   "title": "The Badger's Mistake",
+   "start": 11.53,
+   "end": 54.9
+  },
+  {
+   "kind": "entry",
+   "title": "A Coat for It",
+   "start": 54.9,
+   "end": 99.56
+  },
+  {
+   "kind": "entry",
+   "title": "What a Familiar Is",
+   "start": 99.56,
+   "end": 127.88
+  },
+  {
+   "kind": "section",
+   "title": "Two Faces at One Fire",
+   "start": 127.88,
+   "end": 131.97
+  },
+  {
+   "kind": "entry",
+   "title": "What the Small One Shows",
+   "start": 131.97,
+   "end": 172.75
+  },
+  {
+   "kind": "entry",
+   "title": "The Second Screen",
+   "start": 172.75,
+   "end": 196.27
+  },
+  {
+   "kind": "section",
+   "title": "Where the Bound Ones Sleep",
+   "start": 196.27,
+   "end": 200.05
+  },
+  {
+   "kind": "entry",
+   "title": "The One That Came Home",
+   "start": 200.05,
+   "end": 246.02
+  },
+  {
+   "kind": "entry",
+   "title": "After a Binding",
+   "start": 246.02,
+   "end": 261.71
+  },
+  {
+   "kind": "section",
+   "title": "Out in the Weather",
+   "start": 261.71,
+   "end": 265.09
+  },
+  {
+   "kind": "entry",
+   "title": "What the Hare Meant to Do",
+   "start": 265.09,
+   "end": 309.31
+  },
+  {
+   "kind": "entry",
+   "title": "Four Notes",
+   "start": 309.31,
+   "end": 344.01
+  },
+  {
+   "kind": "entry",
+   "title": "An Invocation",
+   "start": 344.01,
+   "end": 371.44
+  },
+  {
+   "kind": "section",
+   "title": "Away and Back",
+   "start": 371.44,
+   "end": 374.95
+  },
+  {
+   "kind": "entry",
+   "title": "The Otter's Summer",
+   "start": 374.95,
+   "end": 422.05
+  },
+  {
+   "kind": "entry",
+   "title": "Coming Home",
+   "start": 422.05,
+   "end": 442.45
+  },
+  {
+   "kind": "section",
+   "title": "A Room of Its Own",
+   "start": 442.45,
+   "end": 446.0
+  },
+  {
+   "kind": "entry",
+   "title": "The Stone in the Barn",
+   "start": 446.0,
+   "end": 493.27
+  },
+  {
+   "kind": "entry",
+   "title": "With Any Shewstone",
+   "start": 493.27,
+   "end": 523.88
+  },
+  {
+   "kind": "section",
+   "title": "Several, Acting as One",
+   "start": 523.88,
+   "end": 527.77
+  },
+  {
+   "kind": "entry",
+   "title": "The Heron Watches",
+   "start": 527.77,
+   "end": 560.7
+  },
+  {
+   "kind": "entry",
+   "title": "Four on a Wall",
+   "start": 560.7,
+   "end": 591.75
+  },
+  {
+   "kind": "entry",
+   "title": "Five on a Hearth",
+   "start": 591.75,
+   "end": 624.58
+  },
+  {
+   "kind": "entry",
+   "title": "More than One",
+   "start": 624.58,
+   "end": 646.92
+  },
+  {
+   "kind": "section",
+   "title": "The Last Errand",
+   "start": 646.92,
+   "end": 650.3
+  },
+  {
+   "kind": "entry",
+   "title": "The Garden Wall",
+   "start": 650.3,
+   "end": 694.69
+  }
+ ]
+}

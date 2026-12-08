@@ -8,8 +8,8 @@
  "speed": 0.88,
  "sentence": 0.4,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "f103b7d80886c4e8",
- "duration": 865.98,
+ "sources": "76ed02d470b64bc9",
+ "duration": 872.98,
  "chapters": [
   {
    "kind": "section",
@@ -27,139 +27,139 @@
    "kind": "entry",
    "title": "A world of creatures",
    "start": 27.49,
-   "end": 80.71
+   "end": 80.73
   },
   {
    "kind": "entry",
    "title": "Your journey",
-   "start": 80.71,
-   "end": 114.26
+   "start": 80.73,
+   "end": 114.28
   },
   {
    "kind": "entry",
    "title": "The stories underneath",
-   "start": 114.26,
-   "end": 148.28
+   "start": 114.28,
+   "end": 148.3
   },
   {
    "kind": "entry",
    "title": "The books",
-   "start": 148.28,
-   "end": 204.38
+   "start": 148.3,
+   "end": 204.4
   },
   {
    "kind": "entry",
    "title": "A few you may meet",
-   "start": 204.38,
-   "end": 213.31
+   "start": 204.4,
+   "end": 213.33
   },
   {
    "kind": "section",
    "title": "Getting it going",
-   "start": 213.31,
-   "end": 235.27
+   "start": 213.33,
+   "end": 235.29
   },
   {
    "kind": "entry",
    "title": "On an iPad or an iPhone",
-   "start": 235.27,
-   "end": 273.01
+   "start": 235.29,
+   "end": 273.03
   },
   {
    "kind": "entry",
    "title": "In a web browser",
-   "start": 273.01,
-   "end": 317.11
+   "start": 273.03,
+   "end": 324.13
   },
   {
    "kind": "section",
    "title": "How to play",
-   "start": 317.11,
-   "end": 331.67
+   "start": 324.13,
+   "end": 338.69
   },
   {
    "kind": "entry",
    "title": "Step 1: The buttons",
-   "start": 331.67,
-   "end": 359.1
+   "start": 338.69,
+   "end": 366.12
   },
   {
    "kind": "entry",
    "title": "Step 2: Reading what people say",
-   "start": 359.1,
-   "end": 393.92
+   "start": 366.12,
+   "end": 400.94
   },
   {
    "kind": "entry",
    "title": "Step 3: A new game",
-   "start": 393.92,
-   "end": 432.19
+   "start": 400.94,
+   "end": 439.21
   },
   {
    "kind": "entry",
    "title": "Step 4: Walking about",
-   "start": 432.19,
-   "end": 461.33
+   "start": 439.21,
+   "end": 468.35
   },
   {
    "kind": "entry",
    "title": "Step 5: Your first DAEMON",
-   "start": 461.33,
-   "end": 497.31
+   "start": 468.35,
+   "end": 504.33
   },
   {
    "kind": "entry",
    "title": "Step 6: A battle",
-   "start": 497.31,
-   "end": 543.31
+   "start": 504.33,
+   "end": 550.31
   },
   {
    "kind": "entry",
    "title": "Step 7: Winning, and resting",
-   "start": 543.31,
-   "end": 586.57
+   "start": 550.31,
+   "end": 593.57
   },
   {
    "kind": "entry",
    "title": "Step 8: Making friends with a new DAEMON",
-   "start": 586.57,
-   "end": 627.72
+   "start": 593.57,
+   "end": 634.72
   },
   {
    "kind": "entry",
    "title": "Step 9: Resting at a CHECKPOINT",
-   "start": 627.72,
-   "end": 655.24
+   "start": 634.72,
+   "end": 662.24
   },
   {
    "kind": "entry",
    "title": "Step 10: Saving your game",
-   "start": 655.24,
-   "end": 689.43
+   "start": 662.24,
+   "end": 696.43
   },
   {
    "kind": "section",
    "title": "When you want more",
-   "start": 689.43,
-   "end": 697.74
+   "start": 696.43,
+   "end": 704.74
   },
   {
    "kind": "entry",
    "title": "Little things worth knowing",
-   "start": 697.74,
-   "end": 736.29
+   "start": 704.74,
+   "end": 743.28
   },
   {
    "kind": "entry",
    "title": "The full manual",
-   "start": 736.29,
-   "end": 781.09
+   "start": 743.28,
+   "end": 788.09
   },
   {
    "kind": "section",
    "title": "Words to know",
-   "start": 781.09,
-   "end": 865.98
+   "start": 788.09,
+   "end": 872.98
   }
  ]
 }

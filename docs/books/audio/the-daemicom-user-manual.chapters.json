@@ -1,0 +1,262 @@
+{
+ "book": "daemicom",
+ "voice": "badger",
+ "blend": {
+  "bf_emma": 0.5,
+  "af_sarah": 0.5
+ },
+ "speed": 0.96,
+ "sentence": 0.35,
+ "tone": "alimiter=limit=0.89:level=disabled",
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "2d3eda80c328644f",
+ "duration": 593.53,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "The Daemicom User Manual",
+   "start": 0.0,
+   "end": 7.22
+  },
+  {
+   "kind": "section",
+   "title": "The Box and the Stone",
+   "start": 7.22,
+   "end": 10.81
+  },
+  {
+   "kind": "entry",
+   "title": "The First Night",
+   "start": 10.81,
+   "end": 28.06
+  },
+  {
+   "kind": "entry",
+   "title": "What You Need",
+   "start": 28.06,
+   "end": 45.91
+  },
+  {
+   "kind": "entry",
+   "title": "Plugging In",
+   "start": 45.91,
+   "end": 67.9
+  },
+  {
+   "kind": "entry",
+   "title": "Two Ways to Choose",
+   "start": 67.9,
+   "end": 91.47
+  },
+  {
+   "kind": "entry",
+   "title": "Joining Your Network",
+   "start": 91.47,
+   "end": 119.54
+  },
+  {
+   "kind": "section",
+   "title": "Where You Stand First",
+   "start": 119.54,
+   "end": 123.07
+  },
+  {
+   "kind": "entry",
+   "title": "The Step",
+   "start": 123.07,
+   "end": 137.84
+  },
+  {
+   "kind": "entry",
+   "title": "The Doors",
+   "start": 137.84,
+   "end": 164.08
+  },
+  {
+   "kind": "section",
+   "title": "The World in the Glass",
+   "start": 164.08,
+   "end": 167.8
+  },
+  {
+   "kind": "entry",
+   "title": "Nobody Goes Anywhere",
+   "start": 167.8,
+   "end": 185.59
+  },
+  {
+   "kind": "entry",
+   "title": "The First Time",
+   "start": 185.59,
+   "end": 217.09
+  },
+  {
+   "kind": "entry",
+   "title": "Playing",
+   "start": 217.09,
+   "end": 238.06
+  },
+  {
+   "kind": "entry",
+   "title": "With Two Screens",
+   "start": 238.06,
+   "end": 248.37
+  },
+  {
+   "kind": "section",
+   "title": "Watching",
+   "start": 248.37,
+   "end": 251.32
+  },
+  {
+   "kind": "entry",
+   "title": "The Heron's Turn",
+   "start": 251.32,
+   "end": 258.69
+  },
+  {
+   "kind": "entry",
+   "title": "How to Scry",
+   "start": 258.69,
+   "end": 278.0
+  },
+  {
+   "kind": "section",
+   "title": "Your Own Room",
+   "start": 278.0,
+   "end": 281.17
+  },
+  {
+   "kind": "entry",
+   "title": "Behind the Mirror",
+   "start": 281.17,
+   "end": 299.87
+  },
+  {
+   "kind": "entry",
+   "title": "What Is in It",
+   "start": 299.87,
+   "end": 329.82
+  },
+  {
+   "kind": "entry",
+   "title": "The Workbench",
+   "start": 329.82,
+   "end": 340.13
+  },
+  {
+   "kind": "section",
+   "title": "A Line and Its Answer",
+   "start": 340.13,
+   "end": 343.66
+  },
+  {
+   "kind": "entry",
+   "title": "The Well",
+   "start": 343.66,
+   "end": 357.78
+  },
+  {
+   "kind": "entry",
+   "title": "Writing One",
+   "start": 357.78,
+   "end": 391.85
+  },
+  {
+   "kind": "section",
+   "title": "When You Are Stuck",
+   "start": 391.85,
+   "end": 395.14
+  },
+  {
+   "kind": "entry",
+   "title": "The Mouse's String",
+   "start": 395.14,
+   "end": 407.46
+  },
+  {
+   "kind": "entry",
+   "title": "The Way Back",
+   "start": 407.46,
+   "end": 429.49
+  },
+  {
+   "kind": "entry",
+   "title": "Departing",
+   "start": 429.49,
+   "end": 444.66
+  },
+  {
+   "kind": "section",
+   "title": "Joining In",
+   "start": 444.66,
+   "end": 447.74
+  },
+  {
+   "kind": "entry",
+   "title": "Room for One",
+   "start": 447.74,
+   "end": 457.88
+  },
+  {
+   "kind": "entry",
+   "title": "A Sigil",
+   "start": 457.88,
+   "end": 466.26
+  },
+  {
+   "kind": "entry",
+   "title": "A Familiar",
+   "start": 466.26,
+   "end": 485.32
+  },
+  {
+   "kind": "entry",
+   "title": "A Wand and a Quill",
+   "start": 485.32,
+   "end": 492.15
+  },
+  {
+   "kind": "entry",
+   "title": "Pointing and Typing from Anywhere",
+   "start": 492.15,
+   "end": 506.39
+  },
+  {
+   "kind": "section",
+   "title": "Looking After It",
+   "start": 506.39,
+   "end": 509.43
+  },
+  {
+   "kind": "entry",
+   "title": "The Warm Box",
+   "start": 509.43,
+   "end": 518.61
+  },
+  {
+   "kind": "entry",
+   "title": "Turning It Off",
+   "start": 518.61,
+   "end": 538.43
+  },
+  {
+   "kind": "entry",
+   "title": "Your Save",
+   "start": 538.43,
+   "end": 561.78
+  },
+  {
+   "kind": "entry",
+   "title": "A Newer Build",
+   "start": 561.78,
+   "end": 580.27
+  },
+  {
+   "kind": "entry",
+   "title": "It Is Still On",
+   "start": 580.27,
+   "end": 593.53
+  }
+ ]
+}

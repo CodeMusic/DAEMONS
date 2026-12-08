@@ -8,8 +8,8 @@
  "speed": 1.0,
  "tone": "alimiter=limit=0.89:level=disabled",
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "b39c125d9ea30144",
- "duration": 3549.23,
+ "sources": "9455b9b7353b4223",
+ "duration": 3579.87,
  "chapters": [
   {
    "kind": "section",
@@ -27,625 +27,625 @@
    "kind": "entry",
    "title": "Two editions, one game",
    "start": 36.86,
-   "end": 101.13
+   "end": 105.57
   },
   {
    "kind": "entry",
    "title": "A few words you will meet",
-   "start": 101.13,
-   "end": 166.53
+   "start": 105.57,
+   "end": 170.96
   },
   {
    "kind": "entry",
    "title": "Before you start",
-   "start": 166.53,
-   "end": 213.83
+   "start": 170.96,
+   "end": 218.27
   },
   {
    "kind": "section",
    "title": "Ways to play",
-   "start": 213.83,
-   "end": 266.47
+   "start": 218.27,
+   "end": 270.91
   },
   {
    "kind": "entry",
    "title": "Patch your own cartridge",
-   "start": 266.47,
-   "end": 286.47
+   "start": 270.91,
+   "end": 290.91
   },
   {
    "kind": "entry",
    "title": "1. Back up your cartridge",
-   "start": 286.47,
-   "end": 303.27
+   "start": 290.91,
+   "end": 307.7
   },
   {
    "kind": "entry",
    "title": "2. Find the patch that fits it",
-   "start": 303.27,
-   "end": 335.02
+   "start": 307.7,
+   "end": 339.46
   },
   {
    "kind": "entry",
    "title": "3. Download it and apply it",
-   "start": 335.02,
-   "end": 380.96
+   "start": 339.46,
+   "end": 385.4
   },
   {
    "kind": "entry",
    "title": "mGBA, on a computer",
-   "start": 380.96,
-   "end": 384.19
+   "start": 385.4,
+   "end": 388.62
   },
   {
    "kind": "entry",
    "title": "The emulator DAEMONS is built and tested in",
-   "start": 384.19,
-   "end": 434.8
+   "start": 388.62,
+   "end": 439.24
   },
   {
    "kind": "entry",
    "title": "Delta, on an iPhone or iPad",
-   "start": 434.8,
-   "end": 438.33
+   "start": 439.24,
+   "end": 442.77
   },
   {
    "kind": "entry",
    "title": "Patch in Safari, play in Delta",
-   "start": 438.33,
-   "end": 463.26
+   "start": 442.77,
+   "end": 467.7
   },
   {
    "kind": "entry",
    "title": "A real Game Boy Advance",
-   "start": 463.26,
-   "end": 466.34
+   "start": 467.7,
+   "end": 470.78
   },
   {
    "kind": "entry",
    "title": "With a flash cartridge",
-   "start": 466.34,
-   "end": 523.48
+   "start": 470.78,
+   "end": 527.92
   },
   {
    "kind": "entry",
    "title": "A Cardputer Zero",
-   "start": 523.48,
-   "end": 526.29
+   "start": 527.92,
+   "end": 530.72
   },
   {
    "kind": "entry",
    "title": "The game on a pocket computer, the companion round it",
-   "start": 526.29,
-   "end": 578.15
+   "start": 530.72,
+   "end": 582.59
   },
   {
    "kind": "entry",
    "title": "The one app, on an iPhone or iPad",
-   "start": 578.15,
-   "end": 581.85
+   "start": 582.59,
+   "end": 586.29
   },
   {
    "kind": "entry",
    "title": "The game and the companion together (in testing)",
-   "start": 581.85,
-   "end": 645.12
+   "start": 586.29,
+   "end": 649.6
   },
   {
    "kind": "entry",
    "title": "Buttons on the screen, or in your hands",
-   "start": 645.12,
-   "end": 682.97
+   "start": 649.6,
+   "end": 687.64
   },
   {
    "kind": "entry",
    "title": "The playground, in a browser",
-   "start": 682.97,
-   "end": 686.03
+   "start": 687.64,
+   "end": 690.7
   },
   {
    "kind": "entry",
    "title": "The game in a browser, for demos and beta tests",
-   "start": 686.03,
-   "end": 750.78
+   "start": 690.7,
+   "end": 759.99
   },
   {
    "kind": "entry",
    "title": "The DEBUG builds",
-   "start": 750.78,
-   "end": 753.47
+   "start": 759.99,
+   "end": 762.69
   },
   {
    "kind": "entry",
    "title": "For testing, not for a first play",
-   "start": 753.47,
-   "end": 817.96
+   "start": 762.69,
+   "end": 829.95
   },
   {
    "kind": "entry",
    "title": "Build it yourself",
-   "start": 817.96,
-   "end": 853.82
+   "start": 829.95,
+   "end": 865.81
   },
   {
    "kind": "entry",
    "title": "The classic Game Boy build",
-   "start": 853.82,
-   "end": 856.85
+   "start": 865.81,
+   "end": 868.84
   },
   {
    "kind": "entry",
    "title": "Where DAEMONS began",
-   "start": 856.85,
-   "end": 889.51
+   "start": 868.84,
+   "end": 901.47
   },
   {
    "kind": "entry",
    "title": "The companion",
-   "start": 889.51,
-   "end": 908.99
+   "start": 901.47,
+   "end": 920.96
   },
   {
    "kind": "section",
    "title": "Getting started",
-   "start": 908.99,
-   "end": 911.62
+   "start": 920.96,
+   "end": 923.59
   },
   {
    "kind": "entry",
    "title": "The buttons",
-   "start": 911.62,
-   "end": 947.44
+   "start": 923.59,
+   "end": 959.41
   },
   {
    "kind": "entry",
    "title": "A new game",
-   "start": 947.44,
-   "end": 986.73
+   "start": 959.41,
+   "end": 998.7
   },
   {
    "kind": "entry",
    "title": "The menu",
-   "start": 986.73,
-   "end": 1069.19
+   "start": 998.7,
+   "end": 1081.11
   },
   {
    "kind": "entry",
    "title": "Saving",
-   "start": 1069.19,
-   "end": 1100.17
+   "start": 1081.11,
+   "end": 1112.1
   },
   {
    "kind": "entry",
    "title": "CHECKPOINTS and THE REPO",
-   "start": 1100.17,
-   "end": 1137.59
+   "start": 1112.1,
+   "end": 1149.51
   },
   {
    "kind": "entry",
    "title": "Getting about",
-   "start": 1137.59,
-   "end": 1177.91
+   "start": 1149.51,
+   "end": 1189.83
   },
   {
    "kind": "section",
    "title": "The world",
-   "start": 1177.91,
-   "end": 1195.45
+   "start": 1189.83,
+   "end": 1207.38
   },
   {
    "kind": "entry",
    "title": "The clock",
-   "start": 1195.45,
-   "end": 1225.62
+   "start": 1207.38,
+   "end": 1251.46
   },
   {
    "kind": "entry",
    "title": "The week",
-   "start": 1225.62,
-   "end": 1289.08
+   "start": 1251.46,
+   "end": 1314.92
   },
   {
    "kind": "entry",
    "title": "The seasons",
-   "start": 1289.08,
-   "end": 1356.94
+   "start": 1314.92,
+   "end": 1382.78
   },
   {
    "kind": "entry",
    "title": "The weather",
-   "start": 1356.94,
-   "end": 1415.8
+   "start": 1382.78,
+   "end": 1441.64
   },
   {
    "kind": "entry",
    "title": "Holidays",
-   "start": 1415.8,
-   "end": 1481.86
+   "start": 1441.64,
+   "end": 1507.69
   },
   {
    "kind": "entry",
    "title": "The SITEMAP",
-   "start": 1481.86,
-   "end": 1503.44
+   "start": 1507.69,
+   "end": 1529.27
   },
   {
    "kind": "entry",
    "title": "Colour is the song",
-   "start": 1503.44,
-   "end": 1533.97
+   "start": 1529.27,
+   "end": 1564.58
   },
   {
    "kind": "entry",
    "title": "Places the game never points to",
-   "start": 1533.97,
-   "end": 1549.06
+   "start": 1564.58,
+   "end": 1579.68
   },
   {
    "kind": "entry",
    "title": "Two ways of speaking",
-   "start": 1549.06,
-   "end": 1584.55
+   "start": 1579.68,
+   "end": 1615.16
   },
   {
    "kind": "entry",
    "title": "Music",
-   "start": 1584.55,
-   "end": 1594.13
+   "start": 1615.16,
+   "end": 1624.75
   },
   {
    "kind": "section",
    "title": "Daemons",
-   "start": 1594.13,
-   "end": 1596.45
+   "start": 1624.75,
+   "end": 1627.06
   },
   {
    "kind": "entry",
    "title": "Binding",
-   "start": 1596.45,
-   "end": 1633.05
+   "start": 1627.06,
+   "end": 1663.67
   },
   {
    "kind": "entry",
    "title": "Your party",
-   "start": 1633.05,
-   "end": 1684.44
+   "start": 1663.67,
+   "end": 1715.06
   },
   {
    "kind": "entry",
    "title": "Routines",
-   "start": 1684.44,
-   "end": 1705.74
+   "start": 1715.06,
+   "end": 1736.36
   },
   {
    "kind": "entry",
    "title": "States",
-   "start": 1705.74,
-   "end": 1755.94
+   "start": 1736.36,
+   "end": 1786.54
   },
   {
    "kind": "entry",
    "title": "Growing",
-   "start": 1755.94,
-   "end": 1773.64
+   "start": 1786.54,
+   "end": 1804.23
   },
   {
    "kind": "entry",
    "title": "The daemon behind you",
-   "start": 1773.64,
-   "end": 1797.2
+   "start": 1804.23,
+   "end": 1827.79
   },
   {
    "kind": "section",
    "title": "Battles and the type chart",
-   "start": 1797.2,
-   "end": 1800.28
+   "start": 1827.79,
+   "end": 1830.87
   },
   {
    "kind": "entry",
    "title": "The battle screen",
-   "start": 1800.28,
-   "end": 1829.89
+   "start": 1830.87,
+   "end": 1860.48
   },
   {
    "kind": "entry",
    "title": "The seventeen types",
-   "start": 1829.89,
-   "end": 1844.15
+   "start": 1860.48,
+   "end": 1874.74
   },
   {
    "kind": "entry",
    "title": "The chart",
-   "start": 1844.15,
-   "end": 1870.55
+   "start": 1874.74,
+   "end": 1901.14
   },
   {
    "kind": "entry",
    "title": "Weather in battle",
-   "start": 1870.55,
-   "end": 1887.57
+   "start": 1901.14,
+   "end": 1918.16
   },
   {
    "kind": "section",
    "title": "BENCHMARKS, MARKS and ROOTS",
-   "start": 1887.57,
-   "end": 1890.67
+   "start": 1918.16,
+   "end": 1921.26
   },
   {
    "kind": "entry",
    "title": "The eight BENCHMARKS",
-   "start": 1890.67,
-   "end": 1906.01
+   "start": 1921.26,
+   "end": 1936.61
   },
   {
    "kind": "entry",
    "title": "The MARKS",
-   "start": 1906.01,
-   "end": 1922.9
+   "start": 1936.61,
+   "end": 1953.49
   },
   {
    "kind": "entry",
    "title": "ROOTS: what you come to understand",
-   "start": 1922.9,
-   "end": 1964.02
+   "start": 1953.49,
+   "end": 1994.62
   },
   {
    "kind": "entry",
    "title": "THE REVIEW BOARD",
-   "start": 1964.02,
-   "end": 1975.27
+   "start": 1994.62,
+   "end": 2005.86
   },
   {
    "kind": "section",
    "title": "The INDEX",
-   "start": 1975.27,
-   "end": 1989.26
+   "start": 2005.86,
+   "end": 2019.85
   },
   {
    "kind": "entry",
    "title": "Every entry, twice",
-   "start": 1989.26,
-   "end": 2006.14
+   "start": 2019.85,
+   "end": 2036.73
   },
   {
    "kind": "entry",
    "title": "What an entry holds",
-   "start": 2006.14,
-   "end": 2035.66
+   "start": 2036.73,
+   "end": 2066.19
   },
   {
    "kind": "entry",
    "title": "OPUS, and the GLOBAL INDEX",
-   "start": 2035.66,
-   "end": 2055.21
+   "start": 2066.19,
+   "end": 2085.74
   },
   {
    "kind": "section",
    "title": "The NOTEBOOK and CALLOW SCHOOL",
-   "start": 2055.21,
-   "end": 2058.27
+   "start": 2085.74,
+   "end": 2088.8
   },
   {
    "kind": "entry",
    "title": "The NOTEBOOK",
-   "start": 2058.27,
-   "end": 2083.3
+   "start": 2088.8,
+   "end": 2113.83
   },
   {
    "kind": "entry",
    "title": "The DREAM LOG",
-   "start": 2083.3,
-   "end": 2111.07
+   "start": 2113.83,
+   "end": 2141.6
   },
   {
    "kind": "entry",
    "title": "THE LOG",
-   "start": 2111.07,
-   "end": 2123.19
+   "start": 2141.6,
+   "end": 2153.72
   },
   {
    "kind": "entry",
    "title": "CALLOW SCHOOL",
-   "start": 2123.19,
-   "end": 2138.9
+   "start": 2153.72,
+   "end": 2169.43
   },
   {
    "kind": "section",
    "title": "The books",
-   "start": 2138.9,
-   "end": 2259.38
+   "start": 2169.43,
+   "end": 2289.89
   },
   {
    "kind": "entry",
    "title": "THE PROGRAMMER'S GUIDE TO THE HUMAN MIND",
-   "start": 2259.38,
-   "end": 2299.65
+   "start": 2289.89,
+   "end": 2330.16
   },
   {
    "kind": "entry",
    "title": "Carrying it: the margins",
-   "start": 2299.65,
-   "end": 2320.63
+   "start": 2330.16,
+   "end": 2351.14
   },
   {
    "kind": "entry",
    "title": "ASK THE GUIDE: REASON",
-   "start": 2320.63,
-   "end": 2342.15
+   "start": 2351.14,
+   "end": 2372.65
   },
   {
    "kind": "entry",
    "title": "THE SUBTLE LAYER",
-   "start": 2342.15,
-   "end": 2377.84
+   "start": 2372.65,
+   "end": 2408.35
   },
   {
    "kind": "entry",
    "title": "ASK THE SUBTLE LAYER: INSTINCT",
-   "start": 2377.84,
-   "end": 2412.52
+   "start": 2408.35,
+   "end": 2443.03
   },
   {
    "kind": "entry",
    "title": "TODAY'S QUESTION, and THE JOURNAL",
-   "start": 2412.52,
-   "end": 2432.75
+   "start": 2443.03,
+   "end": 2463.26
   },
   {
    "kind": "entry",
    "title": "THE SUBTLE LAYER's cards",
-   "start": 2432.75,
-   "end": 2538.72
+   "start": 2463.26,
+   "end": 2569.23
   },
   {
    "kind": "entry",
    "title": "THE ORIGIN OF A DAEMON",
-   "start": 2538.72,
-   "end": 2588.4
+   "start": 2569.23,
+   "end": 2618.9
   },
   {
    "kind": "entry",
    "title": "THE HERMETIC LAYER, a rumour",
-   "start": 2588.4,
-   "end": 2628.34
+   "start": 2618.9,
+   "end": 2658.85
   },
   {
    "kind": "entry",
    "title": "Where the story comes from",
-   "start": 2628.34,
-   "end": 2734.2
+   "start": 2658.85,
+   "end": 2764.71
   },
   {
    "kind": "section",
    "title": "The subtle layer, in play",
-   "start": 2734.2,
-   "end": 2751.49
+   "start": 2764.71,
+   "end": 2782.0
   },
   {
    "kind": "entry",
    "title": "The daemon notices first",
-   "start": 2751.49,
-   "end": 2769.51
+   "start": 2782.0,
+   "end": 2800.01
   },
   {
    "kind": "entry",
    "title": "Reads",
-   "start": 2769.51,
-   "end": 2785.75
+   "start": 2800.01,
+   "end": 2816.26
   },
   {
    "kind": "entry",
    "title": "Leans",
-   "start": 2785.75,
-   "end": 2801.01
+   "start": 2816.26,
+   "end": 2831.57
   },
   {
    "kind": "entry",
    "title": "Words under words",
-   "start": 2801.01,
-   "end": 2812.29
+   "start": 2831.57,
+   "end": 2842.84
   },
   {
    "kind": "entry",
    "title": "Out here too",
-   "start": 2812.29,
-   "end": 2849.24
+   "start": 2842.84,
+   "end": 2879.77
   },
   {
    "kind": "section",
    "title": "PLAY: the HARP and the FLUTE",
-   "start": 2849.24,
-   "end": 2888.73
+   "start": 2879.77,
+   "end": 2919.26
   },
   {
    "kind": "entry",
    "title": "Seven songs",
-   "start": 2888.73,
-   "end": 2918.35
+   "start": 2919.26,
+   "end": 2948.88
   },
   {
    "kind": "section",
    "title": "The GAME CORNER and the CASINO",
-   "start": 2918.35,
-   "end": 2921.64
+   "start": 2948.88,
+   "end": 2952.17
   },
   {
    "kind": "entry",
    "title": "The GAME CORNER",
-   "start": 2921.64,
-   "end": 2943.99
+   "start": 2952.17,
+   "end": 2974.52
   },
   {
    "kind": "entry",
    "title": "The CASINO",
-   "start": 2943.99,
-   "end": 2974.13
+   "start": 2974.52,
+   "end": 3004.66
   },
   {
    "kind": "section",
    "title": "The companion",
-   "start": 2974.13,
-   "end": 3003.99
+   "start": 3004.66,
+   "end": 3034.52
   },
   {
    "kind": "entry",
    "title": "SEND, AWAY and home",
-   "start": 3003.99,
-   "end": 3074.55
+   "start": 3034.52,
+   "end": 3105.08
   },
   {
    "kind": "entry",
    "title": "Where a daemon can live",
-   "start": 3074.55,
-   "end": 3167.08
+   "start": 3105.08,
+   "end": 3197.61
   },
   {
    "kind": "entry",
    "title": "What it shows of your game",
-   "start": 3167.08,
-   "end": 3239.57
+   "start": 3197.61,
+   "end": 3270.1
   },
   {
    "kind": "entry",
    "title": "Nights and dreams",
-   "start": 3239.57,
-   "end": 3260.91
+   "start": 3270.1,
+   "end": 3291.57
   },
   {
    "kind": "entry",
    "title": "Running it",
-   "start": 3260.91,
-   "end": 3290.96
+   "start": 3291.57,
+   "end": 3321.62
   },
   {
    "kind": "section",
    "title": "Help",
-   "start": 3290.96,
-   "end": 3293.18
+   "start": 3321.62,
+   "end": 3323.84
   },
   {
    "kind": "entry",
    "title": "Something went wrong",
-   "start": 3293.18,
-   "end": 3376.99
+   "start": 3323.84,
+   "end": 3407.64
   },
   {
    "kind": "entry",
    "title": "Updating to a new release",
-   "start": 3376.99,
-   "end": 3395.99
+   "start": 3407.64,
+   "end": 3426.62
   },
   {
    "kind": "entry",
    "title": "Reporting a bug",
-   "start": 3395.99,
-   "end": 3413.38
+   "start": 3426.62,
+   "end": 3444.02
   },
   {
    "kind": "section",
    "title": "Glossary",
-   "start": 3413.38,
-   "end": 3549.23
+   "start": 3444.02,
+   "end": 3579.87
   }
  ]
 }

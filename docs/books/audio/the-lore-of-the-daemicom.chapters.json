@@ -1,0 +1,178 @@
+{
+ "book": "lore",
+ "voice": "hearth",
+ "blend": {
+  "bf_emma": 0.6,
+  "bf_lily": 0.4
+ },
+ "speed": 0.9,
+ "sentence": 0.45,
+ "tone": "alimiter=limit=0.89:level=disabled",
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "bcc61aea24f88ac1",
+ "duration": 524.7,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "The Lore Of The Daemicom",
+   "start": 0.0,
+   "end": 7.07
+  },
+  {
+   "kind": "section",
+   "title": "The Magpie and the Mirror",
+   "start": 7.07,
+   "end": 10.96
+  },
+  {
+   "kind": "entry",
+   "title": "What the Magpie Found",
+   "start": 10.96,
+   "end": 39.43
+  },
+  {
+   "kind": "entry",
+   "title": "What It Showed",
+   "start": 39.43,
+   "end": 76.17
+  },
+  {
+   "kind": "section",
+   "title": "The Mirror Set into a Body",
+   "start": 76.17,
+   "end": 80.21
+  },
+  {
+   "kind": "entry",
+   "title": "The Badger's Box",
+   "start": 80.21,
+   "end": 111.65
+  },
+  {
+   "kind": "entry",
+   "title": "The Shewstone",
+   "start": 111.65,
+   "end": 143.24
+  },
+  {
+   "kind": "section",
+   "title": "The Piece That Walked",
+   "start": 143.24,
+   "end": 146.81
+  },
+  {
+   "kind": "entry",
+   "title": "The Piece That Walked",
+   "start": 146.81,
+   "end": 179.89
+  },
+  {
+   "kind": "entry",
+   "title": "Things That Hold One Power",
+   "start": 179.89,
+   "end": 212.86
+  },
+  {
+   "kind": "section",
+   "title": "Everyone Round the Stone",
+   "start": 212.86,
+   "end": 216.77
+  },
+  {
+   "kind": "entry",
+   "title": "The Ring of Seats",
+   "start": 216.77,
+   "end": 250.21
+  },
+  {
+   "kind": "section",
+   "title": "Going Out and Coming Home",
+   "start": 250.21,
+   "end": 254.23
+  },
+  {
+   "kind": "entry",
+   "title": "When the World Appears",
+   "start": 254.23,
+   "end": 271.22
+  },
+  {
+   "kind": "entry",
+   "title": "What Comes Home",
+   "start": 271.22,
+   "end": 288.79
+  },
+  {
+   "kind": "entry",
+   "title": "Living Out in the Day",
+   "start": 288.79,
+   "end": 312.52
+  },
+  {
+   "kind": "entry",
+   "title": "What It Brings Back",
+   "start": 312.52,
+   "end": 334.7
+  },
+  {
+   "kind": "section",
+   "title": "The Step, the Room and the Answer",
+   "start": 334.7,
+   "end": 338.76
+  },
+  {
+   "kind": "entry",
+   "title": "The Step",
+   "start": 338.76,
+   "end": 361.26
+  },
+  {
+   "kind": "entry",
+   "title": "Your Own Room",
+   "start": 361.26,
+   "end": 383.22
+  },
+  {
+   "kind": "entry",
+   "title": "Call and Answer",
+   "start": 383.22,
+   "end": 418.24
+  },
+  {
+   "kind": "section",
+   "title": "The Leave to Go",
+   "start": 418.24,
+   "end": 421.74
+  },
+  {
+   "kind": "entry",
+   "title": "Ordinary Again",
+   "start": 421.74,
+   "end": 450.19
+  },
+  {
+   "kind": "section",
+   "title": "Every Word in This Book (DRAFT)",
+   "start": 450.19,
+   "end": 454.53
+  },
+  {
+   "kind": "entry",
+   "title": "The Things",
+   "start": 454.53,
+   "end": 484.57
+  },
+  {
+   "kind": "entry",
+   "title": "The Workings",
+   "start": 484.57,
+   "end": 510.46
+  },
+  {
+   "kind": "entry",
+   "title": "The Rooms",
+   "start": 510.46,
+   "end": 524.7
+  }
+ ]
+}

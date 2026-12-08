@@ -7,8 +7,8 @@
  },
  "speed": 0.96,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "3a44585fe2a84f64",
- "duration": 6687.83,
+ "sources": "fc8f02e8e0624de2",
+ "duration": 7107.47,
  "chapters": [
   {
    "kind": "section",
@@ -32,841 +32,889 @@
    "kind": "entry",
    "title": "The tabs",
    "start": 150.37,
-   "end": 250.2
+   "end": 254.74
   },
   {
    "kind": "section",
    "title": "First steps",
-   "start": 250.2,
-   "end": 252.75
+   "start": 254.74,
+   "end": 257.29
   },
   {
    "kind": "entry",
    "title": "Pairing the app",
-   "start": 252.75,
-   "end": 307.42
+   "start": 257.29,
+   "end": 311.96
   },
   {
    "kind": "entry",
    "title": "A phone on its own",
-   "start": 307.42,
-   "end": 358.06
+   "start": 311.96,
+   "end": 362.6
   },
   {
    "kind": "entry",
    "title": "Your save",
-   "start": 358.06,
-   "end": 411.65
+   "start": 362.6,
+   "end": 416.19
   },
   {
    "kind": "entry",
    "title": "SEND, SYNC, and CALL HOME",
-   "start": 411.65,
-   "end": 471.12
+   "start": 416.19,
+   "end": 475.67
   },
   {
    "kind": "entry",
    "title": "RECEIVED",
-   "start": 471.12,
-   "end": 502.49
+   "start": 475.67,
+   "end": 507.04
   },
   {
    "kind": "entry",
    "title": "The widget",
-   "start": 502.49,
-   "end": 564.81
+   "start": 507.04,
+   "end": 569.35
   },
   {
    "kind": "entry",
    "title": "SITES on the widget",
-   "start": 564.81,
-   "end": 604.22
+   "start": 569.35,
+   "end": 608.77
   },
   {
    "kind": "entry",
    "title": "WIDGET SETTINGS",
-   "start": 604.22,
-   "end": 661.04
+   "start": 608.77,
+   "end": 665.58
   },
   {
    "kind": "entry",
    "title": "The lock screen",
-   "start": 661.04,
-   "end": 681.48
+   "start": 665.58,
+   "end": 686.03
   },
   {
    "kind": "section",
    "title": "TODAY",
-   "start": 681.48,
-   "end": 692.22
+   "start": 686.03,
+   "end": 696.77
   },
   {
    "kind": "entry",
    "title": "The day",
-   "start": 692.22,
-   "end": 727.71
+   "start": 696.77,
+   "end": 732.26
   },
   {
    "kind": "entry",
    "title": "THE CALENDAR",
-   "start": 727.71,
-   "end": 799.61
+   "start": 732.26,
+   "end": 804.13
   },
   {
    "kind": "entry",
    "title": "THE ONE THING",
-   "start": 799.61,
-   "end": 819.69
+   "start": 804.13,
+   "end": 824.22
   },
   {
    "kind": "entry",
    "title": "THE DAY'S TENDING",
-   "start": 819.69,
-   "end": 870.86
+   "start": 824.22,
+   "end": 875.39
   },
   {
    "kind": "entry",
    "title": "THE WEEK'S BALANCE",
-   "start": 870.86,
-   "end": 951.83
+   "start": 875.39,
+   "end": 956.35
   },
   {
    "kind": "entry",
    "title": "MENTIONS FROM YOUR DAEMON",
-   "start": 951.83,
-   "end": 1020.67
+   "start": 956.35,
+   "end": 1025.2
   },
   {
    "kind": "entry",
    "title": "A glance at everything",
-   "start": 1020.67,
-   "end": 1060.11
+   "start": 1025.2,
+   "end": 1064.64
   },
   {
    "kind": "section",
    "title": "Your daemon",
-   "start": 1060.11,
-   "end": 1080.88
+   "start": 1064.64,
+   "end": 1085.41
   },
   {
    "kind": "entry",
    "title": "Its den",
-   "start": 1080.88,
-   "end": 1102.31
+   "start": 1085.41,
+   "end": 1106.83
   },
   {
    "kind": "entry",
    "title": "Caring for it",
-   "start": 1102.31,
-   "end": 1219.94
+   "start": 1106.83,
+   "end": 1244.13
   },
   {
    "kind": "entry",
    "title": "How it is, and how it has been",
-   "start": 1219.94,
-   "end": 1300.99
+   "start": 1244.13,
+   "end": 1325.18
   },
   {
    "kind": "entry",
    "title": "Grown here",
-   "start": 1300.99,
-   "end": 1331.53
+   "start": 1325.18,
+   "end": 1355.72
   },
   {
    "kind": "entry",
    "title": "The SYNC card",
-   "start": 1331.53,
-   "end": 1360.15
+   "start": 1355.72,
+   "end": 1384.34
   },
   {
    "kind": "entry",
    "title": "Party",
-   "start": 1360.15,
-   "end": 1389.34
+   "start": 1384.34,
+   "end": 1413.54
   },
   {
    "kind": "entry",
    "title": "The INDEX",
-   "start": 1389.34,
-   "end": 1433.33
+   "start": 1413.54,
+   "end": 1457.52
   },
   {
    "kind": "entry",
    "title": "Routines",
-   "start": 1433.33,
-   "end": 1456.06
+   "start": 1457.52,
+   "end": 1480.25
   },
   {
    "kind": "entry",
    "title": "THE STUDIO",
-   "start": 1456.06,
-   "end": 1496.39
+   "start": 1480.25,
+   "end": 1520.58
   },
   {
    "kind": "entry",
    "title": "IT SINGS",
-   "start": 1496.39,
-   "end": 1528.09
+   "start": 1520.58,
+   "end": 1552.28
   },
   {
    "kind": "entry",
    "title": "In its own voice",
-   "start": 1528.09,
-   "end": 1555.4
+   "start": 1552.28,
+   "end": 1579.59
   },
   {
    "kind": "entry",
    "title": "A look inside",
-   "start": 1555.4,
-   "end": 1608.09
+   "start": 1579.59,
+   "end": 1632.28
   },
   {
    "kind": "entry",
    "title": "THE EASEL",
-   "start": 1608.09,
-   "end": 1654.6
+   "start": 1632.28,
+   "end": 1678.79
   },
   {
    "kind": "entry",
    "title": "STORYBOOK",
-   "start": 1654.6,
-   "end": 1695.82
+   "start": 1678.79,
+   "end": 1720.02
   },
   {
    "kind": "entry",
    "title": "CREATIONS",
-   "start": 1695.82,
-   "end": 1790.11
+   "start": 1720.02,
+   "end": 1814.3
   },
   {
    "kind": "entry",
    "title": "SOUNDINGS",
-   "start": 1790.11,
-   "end": 1809.85
+   "start": 1814.3,
+   "end": 1834.05
   },
   {
    "kind": "entry",
    "title": "READS",
-   "start": 1809.85,
-   "end": 1860.52
+   "start": 1834.05,
+   "end": 1884.72
   },
   {
    "kind": "section",
    "title": "Talking with your daemon",
-   "start": 1860.52,
-   "end": 1869.51
+   "start": 1884.72,
+   "end": 1893.71
   },
   {
    "kind": "entry",
    "title": "HOLD TO TALK",
-   "start": 1869.51,
-   "end": 1922.21
+   "start": 1893.71,
+   "end": 1946.4
   },
   {
    "kind": "entry",
    "title": "What it knows, and what it remembers",
-   "start": 1922.21,
-   "end": 1960.41
+   "start": 1946.4,
+   "end": 1984.6
   },
   {
    "kind": "entry",
    "title": "Other places to talk",
-   "start": 1960.41,
-   "end": 1989.93
+   "start": 1984.6,
+   "end": 2014.1
   },
   {
    "kind": "entry",
    "title": "Talking from the lock screen",
-   "start": 1989.93,
-   "end": 2059.27
+   "start": 2014.1,
+   "end": 2083.44
   },
   {
    "kind": "entry",
    "title": "Texting your daemon",
-   "start": 2059.27,
-   "end": 2149.34
+   "start": 2083.44,
+   "end": 2240.88
   },
   {
    "kind": "section",
    "title": "Nights and dreams",
-   "start": 2149.34,
-   "end": 2156.49
+   "start": 2240.88,
+   "end": 2248.04
   },
   {
    "kind": "entry",
    "title": "A night",
-   "start": 2156.49,
-   "end": 2190.25
+   "start": 2248.04,
+   "end": 2281.8
   },
   {
    "kind": "entry",
    "title": "The dream",
-   "start": 2190.25,
-   "end": 2206.07
+   "start": 2281.8,
+   "end": 2297.61
   },
   {
    "kind": "entry",
    "title": "DREAMS, the journal",
-   "start": 2206.07,
-   "end": 2298.73
+   "start": 2297.61,
+   "end": 2390.27
   },
   {
    "kind": "entry",
    "title": "SLEEP SOUNDS",
-   "start": 2298.73,
-   "end": 2453.37
+   "start": 2390.27,
+   "end": 2544.91
   },
   {
    "kind": "entry",
    "title": "WHERE THE DRIFT GOES",
-   "start": 2453.37,
-   "end": 2571.53
+   "start": 2544.91,
+   "end": 2663.14
   },
   {
    "kind": "entry",
    "title": "SYNESTHESIA, FELT",
-   "start": 2571.53,
-   "end": 2616.79
+   "start": 2663.14,
+   "end": 2708.42
   },
   {
    "kind": "entry",
    "title": "The dream goes home",
-   "start": 2616.79,
-   "end": 2630.88
+   "start": 2708.42,
+   "end": 2722.48
   },
   {
    "kind": "entry",
    "title": "How you live, it shows",
-   "start": 2630.88,
-   "end": 2658.72
+   "start": 2722.48,
+   "end": 2750.32
   },
   {
    "kind": "section",
    "title": "MEETINGS",
-   "start": 2658.72,
-   "end": 2672.55
+   "start": 2750.32,
+   "end": 2764.16
   },
   {
    "kind": "entry",
    "title": "Recording one",
-   "start": 2672.55,
-   "end": 2712.1
+   "start": 2764.16,
+   "end": 2803.71
   },
   {
    "kind": "entry",
    "title": "On an Omi",
-   "start": 2712.1,
-   "end": 2757.6
+   "start": 2803.71,
+   "end": 2849.21
   },
   {
    "kind": "entry",
    "title": "The write-up",
-   "start": 2757.6,
-   "end": 2788.72
+   "start": 2849.21,
+   "end": 2880.33
   },
   {
    "kind": "entry",
    "title": "VOICE NOTES",
-   "start": 2788.72,
-   "end": 2808.83
+   "start": 2880.33,
+   "end": 2900.44
   },
   {
    "kind": "section",
    "title": "JOURNEY",
-   "start": 2808.83,
-   "end": 2815.77
+   "start": 2900.44,
+   "end": 2917.75
   },
   {
    "kind": "entry",
    "title": "GOALS",
-   "start": 2815.77,
-   "end": 2888.33
+   "start": 2917.75,
+   "end": 2990.3
   },
   {
    "kind": "entry",
    "title": "WALKING",
-   "start": 2888.33,
-   "end": 2909.12
+   "start": 2990.3,
+   "end": 3011.09
   },
   {
    "kind": "entry",
    "title": "The JOURNAL",
-   "start": 2909.12,
-   "end": 2949.18
+   "start": 3011.09,
+   "end": 3051.15
   },
   {
    "kind": "entry",
    "title": "A chapter, to print",
-   "start": 2949.18,
-   "end": 3001.87
+   "start": 3051.15,
+   "end": 3103.85
   },
   {
    "kind": "entry",
    "title": "The signs",
-   "start": 3001.87,
-   "end": 3068.74
+   "start": 3103.85,
+   "end": 3169.71
+  },
+  {
+   "kind": "entry",
+   "title": "Words, or EMOJI ALONE",
+   "start": 3169.71,
+   "end": 3200.87
+  },
+  {
+   "kind": "entry",
+   "title": "NOTES",
+   "start": 3200.87,
+   "end": 3244.47
+  },
+  {
+   "kind": "entry",
+   "title": "PROGRESS",
+   "start": 3244.47,
+   "end": 3273.23
+  },
+  {
+   "kind": "entry",
+   "title": "ARETE, and THE REWARD SHELF",
+   "start": 3273.23,
+   "end": 3318.04
+  },
+  {
+   "kind": "entry",
+   "title": "RECIPES",
+   "start": 3318.04,
+   "end": 3338.07
+  },
+  {
+   "kind": "entry",
+   "title": "LEARNING",
+   "start": 3338.07,
+   "end": 3377.72
+  },
+  {
+   "kind": "entry",
+   "title": "RESEARCH",
+   "start": 3377.72,
+   "end": 3427.94
+  },
+  {
+   "kind": "entry",
+   "title": "MINE",
+   "start": 3427.94,
+   "end": 3470.75
   },
   {
    "kind": "section",
    "title": "The LIBRARY",
-   "start": 3068.74,
-   "end": 3103.5
+   "start": 3470.75,
+   "end": 3505.52
   },
   {
    "kind": "entry",
    "title": "FOUND IN THE GAME",
-   "start": 3103.5,
-   "end": 3248.6
+   "start": 3505.52,
+   "end": 3650.62
   },
   {
    "kind": "entry",
    "title": "MANUALS",
-   "start": 3248.6,
-   "end": 3335.07
+   "start": 3650.62,
+   "end": 3737.08
   },
   {
    "kind": "entry",
    "title": "HISTORY AND STUDY",
-   "start": 3335.07,
-   "end": 3383.18
+   "start": 3737.08,
+   "end": 3785.2
   },
   {
    "kind": "entry",
    "title": "DREAM-BOOKS",
-   "start": 3383.18,
-   "end": 3502.43
+   "start": 3785.2,
+   "end": 3904.47
   },
   {
    "kind": "entry",
    "title": "YOUR OWN PAGES",
-   "start": 3502.43,
-   "end": 3562.63
+   "start": 3904.47,
+   "end": 3964.67
   },
   {
    "kind": "entry",
    "title": "Your instrument",
-   "start": 3562.63,
-   "end": 3643.82
+   "start": 3964.67,
+   "end": 4045.85
   },
   {
    "kind": "section",
    "title": "YOU, and your game",
-   "start": 3643.82,
-   "end": 3654.16
+   "start": 4045.85,
+   "end": 4056.19
   },
   {
    "kind": "entry",
    "title": "You as the game draws you",
-   "start": 3654.16,
-   "end": 3683.22
+   "start": 4056.19,
+   "end": 4085.26
   },
   {
    "kind": "entry",
    "title": "The facts",
-   "start": 3683.22,
-   "end": 3696.99
+   "start": 4085.26,
+   "end": 4099.03
   },
   {
    "kind": "entry",
    "title": "MARKS and ROOTS",
-   "start": 3696.99,
-   "end": 3752.05
+   "start": 4099.03,
+   "end": 4154.08
   },
   {
    "kind": "entry",
    "title": "GROVES",
-   "start": 3752.05,
-   "end": 3766.2
+   "start": 4154.08,
+   "end": 4168.24
   },
   {
    "kind": "entry",
    "title": "GAME EVENTS",
-   "start": 3766.2,
-   "end": 3780.93
+   "start": 4168.24,
+   "end": 4182.97
   },
   {
    "kind": "entry",
    "title": "THE ROAD AHEAD",
-   "start": 3780.93,
-   "end": 3803.96
+   "start": 4182.97,
+   "end": 4206.0
   },
   {
    "kind": "entry",
    "title": "TRADE",
-   "start": 3803.96,
-   "end": 3821.51
+   "start": 4206.0,
+   "end": 4223.54
   },
   {
    "kind": "entry",
    "title": "GUARDIAN",
-   "start": 3821.51,
-   "end": 3926.65
+   "start": 4223.54,
+   "end": 4328.69
   },
   {
    "kind": "section",
    "title": "The GAME tab",
-   "start": 3926.65,
-   "end": 3944.84
+   "start": 4328.69,
+   "end": 4346.88
   },
   {
    "kind": "entry",
    "title": "Your own copy",
-   "start": 3944.84,
-   "end": 3985.6
+   "start": 4346.88,
+   "end": 4387.64
   },
   {
    "kind": "entry",
    "title": "Playing",
-   "start": 3985.6,
-   "end": 4048.04
+   "start": 4387.64,
+   "end": 4450.07
   },
   {
    "kind": "entry",
    "title": "One save, synced as you play",
-   "start": 4048.04,
-   "end": 4113.3
+   "start": 4450.07,
+   "end": 4515.34
   },
   {
    "kind": "entry",
    "title": "The iPad on its side",
-   "start": 4113.3,
-   "end": 4143.14
+   "start": 4515.34,
+   "end": 4545.17
   },
   {
    "kind": "section",
    "title": "The CASINO",
-   "start": 4143.14,
-   "end": 4161.24
+   "start": 4545.17,
+   "end": 4563.27
   },
   {
    "kind": "entry",
    "title": "The reels",
-   "start": 4161.24,
-   "end": 4212.78
+   "start": 4563.27,
+   "end": 4614.82
   },
   {
    "kind": "entry",
    "title": "The coins are your game's money",
-   "start": 4212.78,
-   "end": 4235.73
+   "start": 4614.82,
+   "end": 4637.76
   },
   {
    "kind": "entry",
    "title": "The day's odds, and THE HOUSE",
-   "start": 4235.73,
-   "end": 4274.63
+   "start": 4637.76,
+   "end": 4676.66
   },
   {
    "kind": "section",
    "title": "Nearby, and away from home",
-   "start": 4274.63,
-   "end": 4277.86
+   "start": 4676.66,
+   "end": 4679.89
   },
   {
    "kind": "entry",
    "title": "NEARBY",
-   "start": 4277.86,
-   "end": 4326.49
+   "start": 4679.89,
+   "end": 4728.53
   },
   {
    "kind": "entry",
    "title": "MET NEARBY",
-   "start": 4326.49,
-   "end": 4369.75
+   "start": 4728.53,
+   "end": 4771.81
   },
   {
    "kind": "entry",
    "title": "Away from home",
-   "start": 4369.75,
-   "end": 4419.77
+   "start": 4771.81,
+   "end": 4821.83
   },
   {
    "kind": "section",
    "title": "PLACES and devices",
-   "start": 4419.77,
-   "end": 4436.17
+   "start": 4821.83,
+   "end": 4838.22
   },
   {
    "kind": "entry",
    "title": "THE HUB",
-   "start": 4436.17,
-   "end": 4472.66
+   "start": 4838.22,
+   "end": 4874.72
   },
   {
    "kind": "entry",
    "title": "IN PLAY",
-   "start": 4472.66,
-   "end": 4508.7
+   "start": 4874.72,
+   "end": 4910.75
   },
   {
    "kind": "entry",
    "title": "YOUR DEVICES",
-   "start": 4508.7,
-   "end": 4570.46
+   "start": 4910.75,
+   "end": 4972.52
   },
   {
    "kind": "entry",
    "title": "EVERY DEVICE'S SETTINGS",
-   "start": 4570.46,
-   "end": 4610.78
+   "start": 4972.52,
+   "end": 5012.84
   },
   {
    "kind": "entry",
    "title": "Each device's own",
-   "start": 4610.78,
-   "end": 4643.92
+   "start": 5012.84,
+   "end": 5045.9
   },
   {
    "kind": "entry",
    "title": "The devices themselves",
-   "start": 4643.92,
-   "end": 4712.06
+   "start": 5045.9,
+   "end": 5114.04
   },
   {
    "kind": "entry",
    "title": "GLASSES",
-   "start": 4712.06,
-   "end": 4766.8
+   "start": 5114.04,
+   "end": 5168.77
   },
   {
    "kind": "entry",
    "title": "HOME, and the TV",
-   "start": 4766.8,
-   "end": 4801.92
+   "start": 5168.77,
+   "end": 5203.89
   },
   {
    "kind": "section",
    "title": "THE MIND",
-   "start": 4801.92,
-   "end": 4842.06
+   "start": 5203.89,
+   "end": 5244.03
   },
   {
    "kind": "entry",
    "title": "The minds",
-   "start": 4842.06,
-   "end": 4900.87
+   "start": 5244.03,
+   "end": 5302.84
   },
   {
    "kind": "entry",
    "title": "How far each may go",
-   "start": 4900.87,
-   "end": 4943.04
+   "start": 5302.84,
+   "end": 5345.02
   },
   {
    "kind": "entry",
    "title": "WHO ANSWERS WHEN YOU TALK",
-   "start": 4943.04,
-   "end": 5006.51
+   "start": 5345.02,
+   "end": 5408.48
   },
   {
    "kind": "entry",
    "title": "AN ENDPOINT OF YOUR OWN",
-   "start": 5006.51,
-   "end": 5034.08
+   "start": 5408.48,
+   "end": 5436.06
   },
   {
    "kind": "entry",
    "title": "THE HUB'S ENDPOINTS",
-   "start": 5034.08,
-   "end": 5070.29
+   "start": 5436.06,
+   "end": 5472.26
   },
   {
    "kind": "entry",
    "title": "THE MESH",
-   "start": 5070.29,
-   "end": 5162.15
+   "start": 5472.26,
+   "end": 5564.12
   },
   {
    "kind": "entry",
    "title": "THE MIND AT WORK",
-   "start": 5162.15,
-   "end": 5220.35
+   "start": 5564.12,
+   "end": 5622.32
   },
   {
    "kind": "entry",
    "title": "PERSPECTIVE THINKING",
-   "start": 5220.35,
-   "end": 5256.98
+   "start": 5622.32,
+   "end": 5658.95
   },
   {
    "kind": "entry",
    "title": "THE ENGINE ROOM",
-   "start": 5256.98,
-   "end": 5374.11
+   "start": 5658.95,
+   "end": 5776.04
   },
   {
    "kind": "entry",
    "title": "The voice, quickly",
-   "start": 5374.11,
-   "end": 5396.09
+   "start": 5776.04,
+   "end": 5798.02
   },
   {
    "kind": "section",
    "title": "THE AETHER",
-   "start": 5396.09,
-   "end": 5421.03
+   "start": 5798.02,
+   "end": 5822.96
   },
   {
    "kind": "entry",
    "title": "THE HOARD",
-   "start": 5421.03,
-   "end": 5458.16
+   "start": 5822.96,
+   "end": 5860.09
   },
   {
    "kind": "entry",
    "title": "FILES, DAEMONS, JOBS, CREATIONS and DELETED",
-   "start": 5458.16,
-   "end": 5506.42
+   "start": 5860.09,
+   "end": 5908.35
   },
   {
    "kind": "entry",
    "title": "Putting a file in",
-   "start": 5506.42,
-   "end": 5592.03
+   "start": 5908.35,
+   "end": 5993.96
   },
   {
    "kind": "entry",
    "title": "A file of your own",
-   "start": 5592.03,
-   "end": 5695.73
+   "start": 5993.96,
+   "end": 6097.66
   },
   {
    "kind": "entry",
    "title": "Read aloud, made to speak, and asked",
-   "start": 5695.73,
-   "end": 5752.26
+   "start": 6097.66,
+   "end": 6154.19
   },
   {
    "kind": "entry",
    "title": "Magic videos",
-   "start": 5752.26,
-   "end": 5776.59
+   "start": 6154.19,
+   "end": 6178.52
   },
   {
    "kind": "entry",
    "title": "JOBS",
-   "start": 5776.59,
-   "end": 5799.15
+   "start": 6178.52,
+   "end": 6201.08
   },
   {
    "kind": "entry",
    "title": "Daemons in THE HOARD",
-   "start": 5799.15,
-   "end": 5877.94
+   "start": 6201.08,
+   "end": 6279.91
   },
   {
    "kind": "entry",
    "title": "RECENTLY DELETED",
-   "start": 5877.94,
-   "end": 5906.87
+   "start": 6279.91,
+   "end": 6308.63
   },
   {
    "kind": "entry",
    "title": "BACK UP THIS PHONE",
-   "start": 5906.87,
-   "end": 5933.17
+   "start": 6308.63,
+   "end": 6334.93
   },
   {
    "kind": "entry",
    "title": "THE HOARD in SETTINGS",
-   "start": 5933.17,
-   "end": 5961.69
+   "start": 6334.93,
+   "end": 6363.51
   },
   {
    "kind": "entry",
    "title": "Where your files are kept",
-   "start": 5961.69,
-   "end": 6027.36
+   "start": 6363.51,
+   "end": 6429.19
   },
   {
    "kind": "entry",
    "title": "LATELY",
-   "start": 6027.36,
-   "end": 6060.63
+   "start": 6429.19,
+   "end": 6462.46
   },
   {
    "kind": "entry",
    "title": "FIND MY DAEMON",
-   "start": 6060.63,
-   "end": 6158.72
+   "start": 6462.46,
+   "end": 6560.55
   },
   {
    "kind": "entry",
    "title": "SHARED",
-   "start": 6158.72,
-   "end": 6175.67
+   "start": 6560.55,
+   "end": 6577.5
   },
   {
    "kind": "entry",
    "title": "FRIENDS",
-   "start": 6175.67,
-   "end": 6222.47
+   "start": 6577.5,
+   "end": 6642.09
   },
   {
    "kind": "entry",
    "title": "Still to come",
-   "start": 6222.47,
-   "end": 6247.32
+   "start": 6642.09,
+   "end": 6666.93
   },
   {
    "kind": "section",
    "title": "Settings",
-   "start": 6247.32,
-   "end": 6266.4
+   "start": 6666.93,
+   "end": 6686.02
   },
   {
    "kind": "entry",
    "title": "THEME",
-   "start": 6266.4,
-   "end": 6309.23
+   "start": 6686.02,
+   "end": 6728.84
   },
   {
    "kind": "entry",
    "title": "On every screen",
-   "start": 6309.23,
-   "end": 6330.55
+   "start": 6728.84,
+   "end": 6750.17
   },
   {
    "kind": "entry",
    "title": "Your save",
-   "start": 6330.55,
-   "end": 6354.65
+   "start": 6750.17,
+   "end": 6774.26
   },
   {
    "kind": "entry",
    "title": "The world outside",
-   "start": 6354.65,
-   "end": 6367.99
+   "start": 6774.26,
+   "end": 6787.6
   },
   {
    "kind": "entry",
    "title": "On a phone",
-   "start": 6367.99,
-   "end": 6396.76
+   "start": 6787.6,
+   "end": 6816.38
   },
   {
    "kind": "entry",
    "title": "On the hub's own site",
-   "start": 6396.76,
-   "end": 6464.18
+   "start": 6816.38,
+   "end": 6883.82
   },
   {
    "kind": "entry",
    "title": "HOW TO PLAY and WHAT'S NEW",
-   "start": 6464.18,
-   "end": 6519.2
+   "start": 6883.82,
+   "end": 6938.84
   },
   {
    "kind": "section",
    "title": "When it goes wrong",
-   "start": 6519.2,
-   "end": 6637.25
+   "start": 6938.84,
+   "end": 7056.89
   },
   {
    "kind": "section",
    "title": "Coming next",
-   "start": 6637.25,
-   "end": 6687.83
+   "start": 7056.89,
+   "end": 7107.47
   }
  ]
 }
