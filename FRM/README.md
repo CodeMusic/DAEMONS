@@ -15,7 +15,7 @@ daemon works inside, and the **AFM**, what comes first (`docs/lineage.md` 4.10-4
 
 A **Revolution** (half a quarter) is always **six weeks** (the user, 2026-12-06). Inside it, **Forward** cycles (sprints)
 of momentum are followed by one **Horizon** cycle: polish, bugs, documentation and tech debt first (new features allowed,
-refinement the focus). Cycles start on a Monday. How the six weeks are divided is a setting with three presets, and a
+refinement the focus). Cycles start on a Monday. How the six weeks are divided is a dial (`FRM/DIALS.md`), these three among its settings, and a
 change takes hold at the next Revolution:
 
 | Preset | Forward | Horizon |
@@ -191,20 +191,18 @@ through in the tickets (`Requesting Feedback From:`, T-653) and settle on one cy
 
 An OFFERING **looks different wherever a ticket is shown**: dazzling, not merely tagged.
 
-**Settings** (a new page on THE DASHBOARD, signed-in admin only; a change takes hold at the next Revolution):
+**Settings** (two of THE DIALS, which an admin turns, or the daemons in a Fine-Tuning):
 
 | Setting | Default | Allowed |
 |---|---|---|
-| How a Revolution's six weeks are divided | two-week cycles (from R2) | one of the three presets under *Cycles and Revolutions*, nothing else |
-| LATENT cycles | off | on or off |
-| When, if on | -- | a date picked by hand, between two Revolutions, **or** every X Revolutions (X a whole number above 0) |
+| How a Revolution's six weeks are divided | two-week cycles (from R2) | Forward and Horizon cycles of one or two weeks in any order, six weeks in all, at least one Horizon and never more Horizon than Forward (the user, 2026-12-07) |
+| The year's two spare cycles | both LATENT | one is always LATENT; the other LATENT, Forward or Horizon (`FRM/DIALS.md`; the user, 2026-12-07) |
 
-**At most four weeks of LATENT cycles in a year** (the user, 2026-12-06), so the calendar does not drift. *If the presets
-are ever opened to any numbers, the Horizon may not be longer than the Forward time in the same Revolution.* This page is
-built before E-59's.
+**The year**: eight Revolutions are 48 weeks, four **Quarterly Harvests** (quarters) of two Revolutions each. The four weeks
+left are two spare cycles of two weeks, after the fourth Revolution and after the eighth (the user, 2026-12-07). This page is
+**THE DIALS** (`FRM/DIALS.md`), where every other setting of the process goes too.
 
-**Not yet decided** (questions for the user, in the tickets): what becomes of the year's spare weeks that no LATENT cycle
-uses, and a LATENT cycle's short name (DRAFT: **R2L**, the one after R2).
+**Not yet decided**: a LATENT cycle's short name (DRAFT: **R4L**, the one after R4).
 
 ## THE METRONOME (DRAFT -- T-758; built, T-764 to T-766; switched on by T-767)
 
