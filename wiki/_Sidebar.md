@@ -13,6 +13,8 @@
 
 **Links**
 
+- [The front door](https://daemons.codemusic.ca/)
+- [THE BLOG](https://blog.daemons.codemusic.ca/)
 - [MICRO-START](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-microstart.pdf) (PDF, 5 pages)
 - [QUICK-START](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-quickstart.pdf) (PDF, 25 pages)
 - [The player's manual](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-manual.pdf) (PDF)

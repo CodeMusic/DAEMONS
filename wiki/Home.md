@@ -120,6 +120,8 @@ WALLED GARDEN, and its WARDEN its GATEKEEPER. What is done and what is not is ke
 | [CodeMusic/daemons-companion](https://github.com/CodeMusic/daemons-companion) | the companion: app, server and firmware ([its wiki](https://github.com/CodeMusic/daemons-companion/wiki)) |
 | [CodeMusic/daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) | EUDAIMONIA to come; today the playground, the game in a browser, for demos and beta tests ([its wiki](https://github.com/CodeMusic/daemons-eudaimonia/wiki)) |
 | [CodeMusic/daemons-embodied](https://github.com/CodeMusic/daemons-embodied) | DAEMONS EMBODIED: a daemon in a robot body, the PiDog first. Its program runs on a simulated body; no robot has moved yet ([the design, a PDF](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-embodied.pdf)) |
+| [CodeMusic/daemons-site](https://github.com/CodeMusic/daemons-site) | the front door, [daemons.codemusic.ca](https://daemons.codemusic.ca/) |
+| [CodeMusic/daemons-blog](https://github.com/CodeMusic/daemons-blog) | THE BLOG, [blog.daemons.codemusic.ca](https://blog.daemons.codemusic.ca/), with the archive of three earlier blogs |
 
 *DAEMONS is a fan project, unaffiliated with and unendorsed by Nintendo, Creatures Inc. or GAME FREAK Inc. Pokémon is
 their trademark. Enormous thanks to [pret](https://github.com/pret), whose decompilations make it possible.*
