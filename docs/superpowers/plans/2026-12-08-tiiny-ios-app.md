@@ -20,6 +20,7 @@
 - Everything spoken passes `sayable()`. Every new player-facing word is DRAFT. No Tiiny logo; "unofficial" in the app and README.
 - On the user's Tiiny: delete nothing, install nothing, and never unload a model in use. Leave port 4001's service alone. Check for 10 GB free before an iOS build.
 - App name **Tiiny Daemons**, bundle `com.codemusic.tiinydaemons`, team `DR37K85CJL`.
+- Commands are made only on the home computer's own page; only a person's typed words set one off, never a model's; no shell ever sees those words.
 - TestFlight upload and the App Store Connect record wait for the user's yes.
 
 ## Review Focus
@@ -33,11 +34,13 @@
 ## Files
 
 ```
-gateway/tiinygate/  config.py phones.py routes.py upstream.py minds.py music.py server.py standin.py __main__.py
+gateway/tiinygate/  config.py phones.py routes.py upstream.py minds.py jobs.py commands.py page.py server.py standin.py __main__.py
+                    actions/ one file a DO: script.py open_app.py web.py skill.py song.py sing.py video.py
 gateway/tests/      one test file per module
 app/src/net/        address.ts gateway.ts sse.ts          app/src/minds/  chain.ts phone.ts
 app/src/store/      db.ts settings.ts                     app/src/mind/   types.ts mood.ts drift.ts words.ts score.ts
 app/src/daemons/    catalog.ts prompt.ts                  app/src/theme/  theme.ts
+app/src/commands/   match.ts run.ts                      shared/command_cases.json   (both matchers' tests)
 app/src/voice/      speak.ts download.ts                  app/src/song/   own.ts full.ts
 app/src/screens/    Connect AskDaemons Chat Tiiny Settings Choose Meet DaemonChat Profile MindSettings (.tsx)
 app/modules/phone-mind/   the companion's daemons-mind, copied     app/vendor/companion/   copied files, never edited
@@ -85,7 +88,7 @@ docs/  tiiny-api.md  setup/README.md  setup/tailscale.md  setup/cloudflare.md
 |---|---|
 | `GET /health` -> `{"gateway":"tiiny-daemons","version":1}`; `POST /pair {code,name}` -> `{key,kind}` | open |
 | `GET /status` -> `{tiiny, kind, minds:[{name,ok,leavesHome,think,speak,music}]}` | chat |
-| `POST /v1/chat/completions`, `POST /v1/audio/speech`; `POST /music/jobs`, `GET /music/jobs/<id>`, `GET /music/jobs/<id>/audio` | chat |
+| `POST /v1/chat/completions`, `POST /v1/audio/speech`; `POST /jobs/song`, `GET /jobs/<id>`, `GET /jobs/<id>/file`; `GET /commands`, `POST /commands/<id>/run` (Task 18) | chat |
 | `GET /tiiny/models`, `/store`, `/npu`, `/agents`, `/connectors` | chat |
 | `POST /tiiny/models/<id>/download`, `/start`, `/stop`; `DELETE /tiiny/models/<id>` (also cancels a download) | owner |
 
@@ -94,11 +97,11 @@ docs/  tiiny-api.md  setup/README.md  setup/tailscale.md  setup/cloudflare.md
 
 ### Task 4: When the Tiiny is away
 
-**Files:** Create `minds.py`, `music.py`, `tests/test_minds.py`, `tests/test_music.py`. Modify `server.py`.
+**Files:** Create `minds.py`, `jobs.py`, `tests/test_minds.py`, `tests/test_jobs.py`. Modify `server.py`.
 
-**Produces:** `minds.chain(config, task: "think"|"quick"|"speak"|"music", allow: "tiiny"|"home"|"world") -> list[Target]`; `minds.run(targets, request, first_byte_s=20) -> (Target, stream)`. The phone sends `X-Allow` (default `home`) and `X-Task`; replies carry `X-Mind: tiiny` or the mind's name. `music.Jobs`: `.start(lyrics, caption, seconds, reference_wav) -> id`, `.get(id) -> {state: "queued"|"making"|"done"|"failed", mind, error}`. Jobs, since a tunnel may cut a request that is silent for minutes.
+**Produces:** `minds.chain(config, task: "think"|"quick"|"speak"|"music", allow: "tiiny"|"home"|"world") -> list[Target]`; `minds.run(targets, request, first_byte_s=20) -> (Target, stream)`. The phone sends `X-Allow` (default `home`) and `X-Task`; replies carry `X-Mind: tiiny` or the mind's name. `Mind.kind` gains `"singing"` (the door on :4003: `{recipe, bpm, notes, sung}`). `jobs.Jobs`: `.start(kind, work, owner_key_hash) -> id`, `work(report) -> Result(text, path, mime)`; `.get(id, owner_key_hash) -> {id, kind, state: "queued"|"making"|"done"|"failed", progress, by, text, mime, error}`; a job is seen only by the phone that began it. Jobs, since a tunnel may cut a request that is silent for minutes.
 
-- [ ] Write failing tests: `test_tiiny_first`; `test_refused_goes_home`; `test_silent_20s_goes_home`; `test_started_stream_never_restarts_elsewhere`; `test_leaves_home_needs_world`; `test_x_mind_names_it`; `test_bad_request_400_is_not_retried`; `test_mind_gets_its_own_key_never_the_tiinys`; `test_one_song_at_a_time`; `test_finished_song_deleted_after_six_hours`; `test_acestep_mind_is_sent_cover_mode`.
+- [ ] Write failing tests: `test_tiiny_first`; `test_refused_goes_home`; `test_silent_20s_goes_home`; `test_started_stream_never_restarts_elsewhere`; `test_leaves_home_needs_world`; `test_x_mind_names_it`; `test_bad_request_400_is_not_retried`; `test_mind_gets_its_own_key_never_the_tiinys`; `test_one_job_of_a_kind_at_a_time`; `test_finished_file_deleted_after_six_hours`; `test_another_phone_cannot_see_a_job`; `test_acestep_mind_is_sent_cover_mode`.
 - [ ] Fail; implement; pass; commit.
 
 ### Task 5: Set up by a stranger
@@ -110,6 +113,27 @@ docs/  tiiny-api.md  setup/README.md  setup/tailscale.md  setup/cloudflare.md
 - [ ] Write failing tests: `test_setup_rejects_wrong_key`; `test_setup_offers_local_cloud_when_4000_answers` and writes `seer-home` for think and quick, never `seer-talk`; `test_pair_prints_code_and_ten_minutes`; `test_start_at_login_writes_launchd_systemd_or_task` (by platform, into a temporary folder).
 - [ ] Fail; implement; pass.
 - [ ] Write the guide: what you need; the Tiiny's address and key (TiinyOS > Settings > API Key); install; **no domain** (Tailscale Funnel) or **your own domain** (Cloudflare); pair a phone; add other minds; a lost phone; troubleshooting by the app's own messages. Follow it from a clean folder, fixing what trips. Commit.
+
+### Task 18: Commands, on the home computer
+
+**Files:** Create `commands.py`, `page.py`, `actions/__init__.py`, `actions/script.py`, `actions/open_app.py`, `actions/web.py`, `shared/command_cases.json`, tests. Modify `server.py`, `__main__.py` (`settings` opens the page), `docs/setup/commands.md`. Do it after Task 5.
+
+**Consumes:** Tasks 2-4 (`Jobs`).
+**Produces:**
+```python
+Rule(test: "starts"|"contains"|"ends"|"is", words: str)
+Command(id, name, on, match: "any"|"all", rules: list[Rule], action: str, fields: dict, confirm: bool, who: "owner"|"everyone")
+fits(command, text) -> str | None      # the rest of the message, once the first rule that fits is taken off; None: no fit
+first(commands, text) -> tuple[Command, str] | None
+class Action:                          # one file in actions/, found by itself
+    name: str; title: str; fields: list[Field]          # Field(key, label, kind: "text"|"file"|"choice", choices)
+    def run(self, fields, message, rest, daemon, report) -> Result
+```
+`GET /commands` gives a phone `{id, name, match, rules, confirm}` for those it may use, never `fields`. `POST /commands/<id>/run {text, daemon}` checks `who` and `fits` again, then starts a job. The page is a second server on 127.0.0.1:4711.
+
+- [ ] Write `shared/command_cases.json` (`[{match, rules, text, rest}]`, `rest: null` for no fit), at least: each test; `any`; `all`; capitals; trailing punctuation; *cat* against *concatenate*; empty words never fit; curly apostrophes; accents; an empty rule list never fits.
+- [ ] Write failing tests: every case; `test_first_wins`; `test_owner_command_before_builtin`; `test_chat_phone_cannot_run_owner_command`; `test_run_refused_when_text_does_not_fit`; `test_script_gets_words_on_stdin_as_json_only` (text `"; touch X; $(touch X)"` makes no X); `test_script_outside_folder_refused`, with `..` and a symlink; `test_script_killed_after_its_time`; `test_page_not_on_the_gateway_port`; `test_page_refuses_wrong_host_or_origin_or_missing_token`; `test_a_new_action_file_appears_on_the_page`; `test_owner_text_is_escaped_on_the_page`.
+- [ ] Fail; implement. Scripts live in `~/.tiiny-daemons/scripts`, run as an argument list with no shell, 5 minutes unless set. The page: list, reorder, add, edit, on/off, and *Try it*. Pass; add each of the three kinds by hand on the page; commit.
 
 **Part 1 is done when** `curl` through a public https address pairs, chats with the real Tiiny, and is refused `/api/v1/sys/reboot/`.
 
@@ -153,6 +177,15 @@ docs/  tiiny-api.md  setup/README.md  setup/tailscale.md  setup/cloudflare.md
 
 - [ ] Write failing tests: progress never goes backward and is smoothed over 30 s; **reopened mid-download, it resumes from the Tiiny's list and posts no second download**; `roomFor` never chooses what to unload.
 - [ ] Fail; implement; pass. NPU meter, models, store, agents, connectors; delete only after a confirmation; chat-only phones see no owner buttons. Every setting in the spec except *Mind*. Simulator; commit.
+
+### Task 19: Commands in the app
+
+**Files:** Create `match.ts`, `run.ts`, tests. Modify `Chat.tsx`, `Settings.tsx`. Do it after Task 9.
+
+**Produces:** `first(commands, text): {command, rest} | null`; `PHONE_COMMANDS: PhoneCommand[]` (`{id, name, match, rules, confirm, run(rest, ctx)}`: where Tasks 15 and 16 add theirs); `runCommand(command, text, ctx)`, which adds a bubble that follows its job.
+
+- [ ] Write failing tests: every row of `shared/command_cases.json`; the gateway's before the phone's; **an answer containing a command's words starts nothing**; *Just chat* sends it as an ordinary message; a command off for this phone never fits; the app closed mid-job finds it again; a picture, sound and video each show.
+- [ ] Fail; implement; pass; simulator with a script on the stand-in gateway; commit.
 
 **Part 2 is done when** a phone off Wi-Fi chats with the real Tiiny, and answers by itself when the gateway is stopped.
 
@@ -237,10 +270,20 @@ Rules the tests pin: an axis fades in a straight line to base over `returnHours`
 **Files:** Create `full.ts`, tests. Modify `DaemonChat.tsx`.
 
 **Consumes:** Tasks 1 (the user's ear), 4, 12, 15.
-**Produces:** `songAsked(text): boolean` (*sing/write/make ... song*, or a line starting *sing*); `lyricsIn(text): string | null` (three or more lines, or after *lyrics:*); `plan(daemon, mind, text): Promise<{title, style, lyrics}>`; `make(plan): Promise<Song>`.
+**Produces:** the built-in `PHONE_COMMANDS` entry *Make a song* (starts with *sing*; or contains *make a song*, *write a song*, *sing me*; asks first); `lyricsIn(text): string | null` (three or more lines, or after *lyrics:*); `plan(daemon, mind, text): Promise<{title, style, lyrics}>`; `make(plan): Promise<Song>`.
 
 - [ ] Write failing tests: given lyrics come back unchanged; none given asks the large model with personality and mood; `"that song was sad"` is not a request; nothing is made until confirmed; ACE-Step missing uses Task 14's steps; the app closed mid-song finds the job again; a failed song offers the daemon's own.
-- [ ] Fail; implement, with the melody used in the way the user judged best in Task 1; pass; one real song to the user; commit.
+- [ ] Fail; implement, in its own voice on its own melody where a singing door answers, else ACE-Step with the melody used as the user judged best in Task 1; pass; one real song to the user; commit.
+
+### Task 20: Experiments
+
+**Files:** Create `actions/skill.py`, `actions/song.py`, `actions/sing.py`, `actions/video.py`, tests. Modify `Settings.tsx`. Do it after Task 16.
+
+**Consumes:** Task 18's `Action`; Task 4's `minds`.
+
+- [ ] Read how `~/.hermes/skills/{rock-opera,music-video,rover-song}` are started and checked, and **whether finishing one sends a message anywhere**; if it does, find how to run it without that, or stop and ask.
+- [ ] Write failing tests, with a pretend skill and the stand-in: `skill` starts, checks until done and returns the file; a skill that dies is a failed job, with no retry; `sing` sends the singing door the daemon's notes and the new words, one syllable a note; `video` polls the Tiiny's `/v1/videos` and fetches the file before it expires; all absent from `GET /commands` until Experiments is on.
+- [ ] Fail; implement; pass. One music video and, if a video model is already loaded, one Tiiny video to the user. Commit.
 
 ---
 

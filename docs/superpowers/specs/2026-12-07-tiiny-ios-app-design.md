@@ -1,6 +1,6 @@
 # The Tiiny iOS app -- design
 
-*2026-12-07. **Approved by the user, 2026-12-08**, with *When something fails* added at their word. Nothing is built yet. **[call]** marks a decision the
+*2026-12-07. **Approved by the user, 2026-12-08**, with *When something fails* and *Commands* added at their word. **[call]** marks a decision the
 user has not made themselves; every one is open to correction.*
 
 ## Intent
@@ -56,7 +56,7 @@ companion's `seer/tiiny-voice/tiiny_voice_stream.py`, whose running service on p
 
 | Passes | Never passes |
 |---|---|
-| chat, speech, music; models: list, store, download, progress, cancel, load, unload, delete; NPU status; agents: list and download status; connectors: status | shutdown, reboot, reset, Wi-Fi, account and password, vault, connector sign-in or tokens, anything unlisted |
+| chat, speech, music, video, the owner's commands; models: list, store, download, progress, cancel, load, unload, delete; NPU status; agents: list and download status; connectors: status | shutdown, reboot, reset, Wi-Fi, account and password, vault, connector sign-in or tokens, anything unlisted |
 
 - It listens on this computer only and starts at login. **https comes from one of two ways the guide teaches** [call]:
   **no domain name** (the main path): Tailscale Funnel on the home computer, which gives a fixed https address and needs
@@ -217,6 +217,9 @@ hours, rumination and drift each on or off with their limits, and *Back to its n
 - **A full song**: ask in chat ("sing me a song about the rain") or long-press the button. Your lyrics are used as
   given; with none, the daemon writes them from its personality, mood and what you asked for. The app shows the words
   and asks before making it, since it takes minutes. The finished song is a bubble you can play, keep and share.
+- **In its own voice, on its own melody** (the user, 2026-12-08): a daemon *likes* its own tune. Where the home computer has the
+  DAEMONS singing door, new lyrics are set to its melody and sung in its own voice; this works today, a verse at a time.
+  It is the first choice for a daemon's song. ACE-Step, whose singer is its own, makes the longer, produced ones.
 - **ACE-Step missing**: asked and downloaded exactly as the voice is, and the same for room on the Tiiny (it needed about
   40% of ours).
 - **Its melody behind the lyrics** is the goal, and the one part not known to work. ACE-Step itself has a *cover* mode that
@@ -224,6 +227,48 @@ hours, rumination and drift each on or off with their limits, and *Back to its n
   Tiiny, judged by the user's ear, in this order: cover mode if the Tiiny accepts it; the melody as style reference, in its
   own key and tempo; ACE-Step on a home computer, in cover mode; else the
   song opens and closes on the melody, joined on the phone.
+
+## Commands
+
+The user, 2026-12-08: commands that are easy for developers to add to, and that the owner can make on the home computer:
+"you can specify a word ... starts with, contains, ends with ... and link it to something, maybe it's a script, maybe it's
+an application".
+
+**A command is WHEN and DO.**
+
+```
+  Name   Movie night                                        [on]
+  WHEN   ( any / all ) of these:
+           message  [starts with v]  [movie night    ]   x
+           message  [contains    v]  [dim the lights ]   x
+           + add
+  DO     [Run a script v]   movie.sh
+  Ask first [yes]    Who  [owner v]
+  Try it:  "movie night please"  ->  this runs. The rest: "please"
+```
+
+- **WHEN**: *starts with*, *contains*, *ends with* or *is exactly*, with **any** (or) / **all** (and) over several. Whole
+  words, capitals and punctuation ignored, so *cat* never fires on *concatenate*. The first command in the list that fits
+  wins, the owner's own before the built-in ones. No brackets within brackets in the first version.
+- **DO**, a list that grows: run a script; open an application or page; call a web address (n8n, webhooks); run a home
+  computer skill (below); sing; make a song; make a video. *Home Assistant* is the next: the list is made for it.
+- **What comes back**, words, a picture, a song or a video, arrives in the chat, and the daemon says it in its own way.
+- **For developers**, one small file is one new DO: its name, the boxes it needs, and what it does. The settings page draws
+  those boxes by itself and the app needs no new build.
+
+**Kept safe.** A script run from a phone is the riskiest thing here, so [call]: commands are made and changed **only on a page
+on the home computer**, never from a phone or through the public address; the app lists them and can ask for one. Scripts
+come from one folder, and what you typed is handed to them as data, never as part of a command line. Only words a person
+typed can set one off, **never anything a model wrote**. New commands ask first and are for the owner until changed.
+
+## Experiments
+
+Off until turned on in Settings, and said to be experimental.
+
+- **Rock opera, music video, song**: roverbyteseer's `rock-opera`, `music-video` and `rover-song` skills, each a *start* and a
+  *check*. The gateway can run any skill of that shape, so other owners can add theirs.
+- **Video on the Tiiny itself**: it documents one (`Wan2.2`, a few seconds, from words or a picture), so a daemon can be
+  moved from its own sprite. The model is asked for and downloaded as the voice is.
 
 ## Settings and profile
 
@@ -235,6 +280,7 @@ hours, rumination and drift each on or off with their limits, and *Back to its n
   both modes].
 - **Mind**: everything under *Personality and mood*, for all daemons or one.
 - **If the Tiiny is away**: home minds, minds that leave home, this iPhone: each on or off.
+- **Commands**: the list, each on or off for this phone. **Experiments**: on or off.
 - **DAEMONS mode**: on or off; the conversations of the other mode are kept.
 
 Conversations, the profile, moods, voices and songs live on the phone; its key in the iPhone's keychain. No analytics.
