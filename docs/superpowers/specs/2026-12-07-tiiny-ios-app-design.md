@@ -1,0 +1,172 @@
+# The Tiiny iOS app -- design
+
+*2026-12-07. Status: DRAFT, waiting for the user's approval. Nothing is built yet. **[call]** marks a decision the
+user has not made themselves; every one is open to correction.*
+
+## Intent
+
+The Tiiny Pocket (a box at home that runs AI models) has no iOS app. Make one, for anyone who owns a Tiiny, on TestFlight.
+It has two modes. **Regular mode** is a good phone interface to the Tiiny: whatever its API lets us do, the app does.
+**DAEMONS mode** lets a player choose a daemon, talk with it as itself, and hear it in its own voice.
+
+## Goals
+
+1. From outside the house, put in an address, see the connection verified, and be chatting within a minute.
+2. Regular mode: chat with any model, and manage models (browse the store, download, load, unload, delete).
+3. DAEMONS mode: all the daemons to choose from, the sprite large, then an iMessage-style chat, then a voice.
+4. Setup instructions a stranger with a Tiiny can follow without help.
+
+**Not now:** Android; daemons from a game save, care, goals or dreams (the companion's work); App Store release.
+
+**It fails if:** a stranger's Tiiny ends up open to the internet; the Tiiny's own key reaches a phone; a daemon sounds
+like a generic assistant; or regular mode feels like an afterthought to someone who has never heard of DAEMONS.
+
+## Approaches
+
+**How the phone gets home.** (a) A small gateway at home behind the owner's https URL. (b) Tailscale only: little to
+build, but everyone needs it and the Tiiny's full key is on the phone. (c) Any URL and key: quickest, protects nobody.
+**The user picked (a)**, after hearing that the Tiiny documents only plain http and one key that can also delete
+models or shut it down.
+
+**How the app is built.** (a) Expo, as the companion is, starting from copies of its persona and voice code. (b) Native
+Swift: smaller and smoother, with that code rewritten. (c) A web app in a thin shell: no TestFlight for updates, less
+like an app, an App Store risk. **The user picked (a).**
+
+## The pieces
+
+```
+iPhone app  --https, this phone's own key-->  GATEWAY (the Mac or PC by the Tiiny)  --the Tiiny's key-->  TIINY
+```
+
+One public repository, **`the-tiiny-daemons`** [call: the user used this name; none exists yet]: `app/` (Expo),
+`gateway/`, `docs/setup/`, `tools/`. Linked into DAEMONS as `tiiny/`, gitignored, like the other links; `setup.sh` and
+`CLAUDE.md` learn of it. Nothing personal and no key goes in it.
+
+## The gateway
+
+Python 3, standard library only, one program, on macOS, Windows or Linux [call]. It grows from the ideas in the
+companion's `seer/tiiny-voice/tiiny_voice_stream.py`, whose running service on port 4001 is **left as it is**.
+
+- **setup** asks for the Tiiny's address and key, tests them, and keeps them in a file only that user can read.
+- **pair** prints a one-time code, good for ten minutes and one phone. The app trades it for that phone's own key;
+  the gateway keeps only a hash. **phones** lists them; **revoke** removes one. Wrong codes and keys are rate-limited.
+- **Two kinds of phone** [call]: *owner* (everything below) and *chat only* (no downloading, loading or deleting).
+- **Only listed routes pass; everything else is refused.**
+
+| Passes | Never passes |
+|---|---|
+| chat, speech; models: list, store, download, progress, cancel, load, unload, delete; NPU status; agents: list and download status; connectors: status | shutdown, reboot, reset, Wi-Fi, account and password, vault, connector sign-in or tokens, anything unlisted |
+
+- It listens on this computer only and starts at login. **https comes from one of two ways the guide teaches** [call]:
+  **no domain name** (the main path): Tailscale Funnel on the home computer, which gives a fixed https address and needs
+  nothing on the phone; **a domain of your own**: a Cloudflare Tunnel or your own web server. The first task of the plan
+  checks both against their current documentation and on a real phone.
+- It streams answers and speech as they come. It logs a line a request, never a key or any words.
+- It includes a **stand-in Tiiny** for tests, and for anyone trying the app with no Tiiny.
+
+## First launch
+
+1. **Connect**: address, and the pairing code. It says which step failed: the address not found, not a gateway, a wrong
+   or old code, or the gateway fine but the Tiiny unreachable. Success shows the models it found. Plain http is accepted
+   only for a home address.
+2. **"Do you play DAEMONS?"** -- *Yes, turn on DAEMONS mode* / *No*. Settings can change it at any time.
+
+## Regular mode
+
+Three tabs, the system's own look, light or dark:
+
+- **CHAT**: conversations; a model picker; streamed answers with Stop; thinking on or off where the model has it; Copy
+  and Speak on each answer.
+- **TIINY**: how full the NPU is; models on the device (load, unload, delete after a confirmation); the store (size,
+  download, progress, cancel); agents and connectors, each with its status. **Installing an agent is not documented by
+  Tiiny**: one bounded test early on, and if there is no supported way, the app says to use TiinyOS.
+- **SETTINGS**.
+
+**The second build** [call], same gateway: pictures, dictation, photos in chat, music, documents. The first build proves
+the road and the daemons.
+
+## DAEMONS mode
+
+The theme changes: dark, the game's lettering for names, colour from the chosen daemon's **type** (colour carries the
+argument, never decorates). The tabs become DAEMON, TIINY, SETTINGS.
+
+```
+  CHOOSE              FIRST MEETING            CHAT
++---------------+   +---------------+   +---------------+
+| search  type v|   |               |   | < LABEL  model|
+| [#] [#] [#]   |   |   ########    |   | [#] I know    |
+| LABEL PING .. |   |   ########    |   |     what it   |
+| [#] [#] [#]   |   |   ########    |   |     is.   (o) |
+| [#] [#] [#]   |   |     LABEL     |   |    Do you? [@]|
+|               |   | the EXAMPLE.. |   | [#] ...   (o) |
+|               |   | [say hello  ] |   | [message    ] |
++---------------+   +---------------+   +---------------+
+ [#] daemon's sprite   [@] your picture   (o) speak
+```
+
+- **Choose**: all 399 daemons with a sprite and words of their own; the 12 placeholder rows are left out. Search, and
+  filter by type. The whole list, whether or not the player has met them, as asked.
+- **First meeting**: the sprite big and sharp, its name and category, a place to type under it. On the first message it
+  shrinks into the chat. Each daemon keeps its own conversation, so coming back opens the chat.
+- **Who it is**: the companion's `personaOf`, from its name, types, category, INDEX entry and what it says of itself;
+  then how to speak (short, in character); then the player's profile; then the owner's default instructions. It is the
+  system message for whichever model is selected. All new words are DRAFT.
+- **Long talks**: the newest messages that fit are sent; the rest stay on the phone.
+
+## The voice
+
+Each of the daemon's bubbles has a speech icon. Tapping it:
+
+1. **No voice-design model on the Tiiny**: "Your daemon can speak in its own tongue. Download its voice?" with the size.
+   *Not now* goes back. *Download* shows smoothed progress with a rough time left; chatting goes on meanwhile.
+2. **Downloaded, not loaded**: it loads. If the Tiiny has no room, the app asks what to unload, never choosing itself.
+3. **The first time it is ready**: "Your daemons can speak. Try it: tap the speech button."
+4. **Ready**: it speaks; tapping again stops. What was spoken is kept on the phone and replays at once.
+
+A **chat only** phone is told to ask the owner, instead of being offered the download.
+
+**The voice itself** is the companion's recipe for that daemon, shipped in the app, so nothing waits. **Make a new voice**
+on the daemon's page asks the large thinking model for a fresh description, saved and editable; *Use the original* undoes
+it. Everything spoken goes through `sayable()` first (DAY-mons).
+
+## Settings and profile
+
+- **The Tiiny**: address, test, pair again.
+- **Models**: large thinking (new voices), quick thinking (chat's default), voice. Each starts with a sensible pick
+  from what is loaded.
+- **Default instructions**: added to every chat, in both modes.
+- **Profile**: name, picture, about you. The picture stays on the phone; name and about you go into every chat [call:
+  both modes].
+- **DAEMONS mode**: on or off; the conversations of the other mode are kept.
+
+Conversations, the profile and voices live on the phone; its key in the iPhone's keychain. No analytics.
+
+## Where the daemons come from
+
+A tool in the repository copies the species data, sprites and the few persona and voice files from `daemons-companion`,
+and a check fails when the copies are out of date. They are never edited in the copy.
+
+## Constraints
+
+- The new repository is public: nothing personal, no secret of the game's, nothing of Nintendo's. `check_secrets.py`'s
+  patterns are run over the copied words before the first push.
+- Tiiny's name is theirs: no Tiiny logo, and "unofficial" in the app and README. App name **Tiiny Daemons** [call].
+- roverbyteseer has about 14 GB free: check before each iOS build. The laptop is under a no-clone hold, so its copy
+  of the new repository waits.
+- The user's Tiiny must be unplugged before the storage move's step 4.75. Tests on it never delete a model, and never
+  unload one Hermes or the hub is using.
+
+## TestFlight
+
+The user's own devices first (internal testing). The app's record in App Store Connect and the first upload wait for the
+user's yes. Strangers come after: Apple reviews external builds, and its reviewer can use the stand-in Tiiny.
+
+## How we know it works
+
+Automatic tests for the gateway (every refused route, pairing, expiry, revoking) and for the app's logic; the app in the
+simulator against the stand-in, then the real Tiiny; a phone off the home Wi-Fi; and the guide followed from a
+clean start.
+
+## Left to the builder
+
+Code layout, libraries, exact wording (DRAFT), animation, file formats, and the pictures in the guide.
