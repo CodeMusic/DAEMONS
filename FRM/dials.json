@@ -1,5 +1,5 @@
 {
- "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. Every word DRAFT.",
+ "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it (none yet). Every word DRAFT.",
  "dials": [
   {
    "id": "revolution",
@@ -56,7 +56,7 @@
    "choices": [
     [
      "cycle",
-     "🕹️ LevelUp++ after a Forward cycle, 🪉 Fine-Tuning after a Horizon"
+     "Every cycle: 🕹️, 🕹️, then 🪉"
     ],
     [
      "revolution",
