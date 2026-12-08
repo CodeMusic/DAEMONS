@@ -57,6 +57,14 @@ def png_info(data):
     return len(pal) // 3, max(im.getdata()) if im.width and im.height else 0
 
 
+def tilemap_rows(path):
+    """How many palette rows a 16-bit tilemap draws with, counted from row 0; none if there is no such file."""
+    if not os.path.exists(path):
+        return 0
+    data = open(path, "rb").read()
+    return max((v >> 12 for v in struct.unpack_from("<%dH" % (len(data) // 2), data)), default=-1) + 1
+
+
 def upstream(rel):
     r = subprocess.run(["git", "-C", GBA, "show", "upstream/master:" + rel], capture_output=True)
     return r.stdout if r.returncode == 0 else None
@@ -110,6 +118,9 @@ def scan():
             #  vanilla does. A NEW .pal of more than 16 has no such precedent: WRONG over a 4bpp picture, or over none.
             if rel.endswith(".pal"):
                 wrong = (upn is not None and n > upn) or (up is None and (top is None or top < 16))
+                #  T-775: unless the screen's own tilemap, the .bin beside it, draws with those rows
+                if wrong and n <= 16 * tilemap_rows(os.path.join(GBA, stem + ".bin")):
+                    wrong = False
             else:
                 wrong = (top is not None and top < 16) or (upn is not None and n > upn)
             found.append({"sym": name, "src": rel, "colours": n, "top": top, "vanilla": vanilla, "wrong": wrong,
