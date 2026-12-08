@@ -21,7 +21,7 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py export [--out FILE]            # every ticket with its history, for git (docs/tickets/)
     python3 tools/tickets.py show T-581 [--lane game]       # one ticket
     python3 tools/tickets.py mine --lane game               # a lane's open tickets
-    python3 tools/tickets.py assign T-581 --to ops          # give a ticket to a lane
+    python3 tools/tickets.py assign T-581 --to ops          # give a ticket to a lane (--priority High, with or without)
     python3 tools/tickets.py claim T-581 --lane ops --branch main      # after the cut-over only
     python3 tools/tickets.py close T-581 --lane ops --commit DAEMONS@6ff940f9   # after the cut-over only
     python3 tools/tickets.py ask T-581 --lane ops --question "Which?" --choice "One" --choice "Two"   # to the user
@@ -1324,7 +1324,8 @@ def main():
         elif name != "asked":
             x.add_argument("ticket")
         if name == "assign":
-            x.add_argument("--to", required=True, help="the lane to give it to")
+            x.add_argument("--to", help="the lane to give it to")
+            x.add_argument("--priority", choices=("Low", "Normal", "High", "Urgent"), help="C-767: how much it matters")
         if name == "claim":
             x.add_argument("--branch", required=True)
         if name in ("close", "review"):
@@ -1396,11 +1397,19 @@ def main():
             return show(rm, key)
         statuses = rm.statuses()
         if a.cmd == "assign":
-            ids = lane_ids(rm)
-            if a.to not in ids:
-                raise SystemExit(f"no lane {a.to!r}; lanes: {', '.join(sorted(ids))}")
-            update(rm, key, {"assigned_to_id": ids[a.to]}, a.note)
-            print(f"{key}: assigned to lane {a.to}")
+            if not (a.to or a.priority):
+                ap.error("assign needs --to, --priority or both")
+            change = {}
+            if a.to:
+                ids = lane_ids(rm)
+                if a.to not in ids:
+                    raise SystemExit(f"no lane {a.to!r}; lanes: {', '.join(sorted(ids))}")
+                change["assigned_to_id"] = ids[a.to]
+            if a.priority:
+                all_ = rm.call("GET", "/enumerations/issue_priorities.json")["issue_priorities"]
+                change["priority_id"] = next(p["id"] for p in all_ if p["name"] == a.priority)
+            update(rm, key, change, a.note)
+            print(f"{key}: " + ", ".join(([f"assigned to lane {a.to}"] if a.to else []) + ([a.priority] if a.priority else [])))
             return
         needs_cutover(a.cmd)
         me = rm.call("GET", "/users/current.json")["user"]
