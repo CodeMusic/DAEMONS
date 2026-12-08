@@ -377,6 +377,21 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
 **A picture showing a NOTEBOOK page, anything from `docs/private/`, or any of the four things below goes in with
 `--private`** (gitignored) -- *when in doubt, private*; `qa/README.md` has the rule. Commit the public ones with the push.
 
+## Documents: the wiki, and the shelf
+
+**Every session keeps its project's documents** (the user, 2026-12-08), the ones already written as well as the new:
+
+1. **Git holds every document.** Commit each `.md` where its project's layout puts it, and look at whether that folder
+   structure is still good. What is private stays in `docs/private/`, which goes nowhere else.
+2. **The wiki holds what a reader needs, well arranged.** When you add or change a document people would look up, bring
+   its project's `wiki/` with it (the page, `Home` and `_Sidebar`), in the same push, and publish with `wiki/publish.sh`
+   from HEAD. Pull first, commit by path, and change only the pages your work touches: other sessions edit them too.
+   Plans, specs, tickets and working notes would clutter a wiki: they stay out of it.
+3. **The shelf holds every public one.** `ROVER_DATA/DOCUMENTS` has a folder for each project. Don't save to it by hand:
+   once your documents are pushed and roverbyteseer has pulled, `python3 tools/docshelf.py --write` there (`ssh
+   roverbyte@roverbyteseer` from the laptop; off the tailnet, the next session on roverbyteseer does it). **Nothing private goes
+   on it**: the drive lets guests in at home. A new public repo gets a row in its `PROJECTS`.
+
 ## The push routine
 
 *"Keep going"* means: take the next decided TODO work and release each batch this way. **Nothing here is optional.**
