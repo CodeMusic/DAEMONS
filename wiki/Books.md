@@ -37,7 +37,7 @@ journaling, each set out as a way of working on the system. 28 chapters:
 - **Conclusion:** The Future of Mental Programming · Ethical Considerations · The Path Forward: Continuous Development
 - **Appendices:** Glossary of Terms · Case Studies · Further Reading and Resources
 
-**Full text:** [docs/guide.md](https://github.com/CodeMusic/DAEMONS/blob/main/docs/guide.md) · **as a PDF:** [docs/books/guide.pdf](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/guide.pdf)
+**Full text:** [docs/guide.md](https://github.com/CodeMusic/DAEMONS/blob/main/docs/guide.md) · **as a PDF:** [docs/books/guide.pdf](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/guide.pdf) · **read aloud:** [MP3](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/audio/guide.mp3)
 
 ## THE SUBTLE LAYER: a USER's handbook
 
@@ -71,13 +71,32 @@ toward something you have not found yet, a read comes to you as you arrive somew
 hints at what the other side will do, and now and then there is a faint line beneath what someone says. Not every
 read lands. The NOTEBOOK keeps a log of what you were told and what came true, and only the log decides.
 
-**Full text:** [docs/subtle-layer.md](https://github.com/CodeMusic/DAEMONS/blob/main/docs/subtle-layer.md) · **as a PDF:** [docs/books/the-subtle-layer.pdf](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/the-subtle-layer.pdf)
+**Full text:** [docs/subtle-layer.md](https://github.com/CodeMusic/DAEMONS/blob/main/docs/subtle-layer.md) · **as a PDF:** [docs/books/the-subtle-layer.pdf](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/the-subtle-layer.pdf) · **read aloud:** [MP3](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/audio/the-subtle-layer.mp3)
 
 ## A third?
 
 There is talk of one more: a grimoire called **THE HERMETIC LAYER**, said to bend the rules the other two keep. Whether
 it is there to be found is for each player to decide. What is said of it, and the real history behind it:
 [THE HERMETIC LAYER](The-Hermetic-Layer).
+
+## The DAEMICOM's four books
+
+These four are not hidden. They open from the old console in your bedroom, and in the companion's LIBRARY from the start.
+They are fables of a magpie who finds a mirror and a badger who builds a box for it, and each turns into plain
+instructions for the console itself. Every word is DRAFT.
+
+| book | what it is | read aloud |
+|---|---|---|
+| **THE LORE OF THE DAEMICOM** | the story of the mirror and the box, and what each of its words means | [MP3, 9 min](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/audio/the-lore-of-the-daemicom.mp3) |
+| **THE DAEMICOM USER MANUAL** | plugging it in, choosing, playing, and the way back | [MP3, 10 min](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/audio/the-daemicom-user-manual.mp3) |
+| **THE BOOK OF FAMILIARS** | the small pieces of the mirror that walk about: the second screens | [MP3, 12 min](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/audio/the-book-of-familiars.mp3) |
+| **THE BOOK OF TALISMANS** | the things that hold one power each: a seal, a feather and a stick | [MP3, 9 min](https://github.com/CodeMusic/DAEMONS/blob/main/docs/books/audio/the-book-of-talismans.mp3) |
+
+## Hearing the books
+
+Each book is read aloud in a voice of its own. In the app, open a book in the LIBRARY and press **LISTEN**: a phone
+fetches it once and keeps it, so it plays with no signal. The manuals are recorded too. (LISTEN on the DAEMICOM's four
+comes with the next build of the app.)
 
 ## The covers
 
