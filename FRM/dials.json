@@ -1,5 +1,5 @@
 {
- "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it (none yet). Every word DRAFT.",
+ "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it (none yet). `person`: the daemons may not turn it. Every word DRAFT.",
  "dials": [
   {
    "id": "revolution",
@@ -8,7 +8,7 @@
    "kind": "shape",
    "start": "F2 F2 H2",
    "when": "revolution",
-   "line": "F is a Forward cycle, H a Horizon, and the number its weeks. Six weeks in all, never more Horizon than Forward.",
+   "line": "F is a Forward cycle, H a Horizon, and the number its weeks. Six weeks in all, at least one Horizon, never more Horizon than Forward.",
    "examples": [
     "F2 F2 H2",
     "F1 F1 H1 F1 F1 H1",
@@ -45,7 +45,7 @@
     ]
    ],
    "when": "year",
-   "line": "Two weeks each, after the fourth Revolution and the eighth. One is always LATENT."
+   "line": "Two weeks each, after the fourth Revolution and the eighth. One is always LATENT. If the first was not, the second is."
   },
   {
    "id": "retros",
@@ -56,7 +56,7 @@
    "choices": [
     [
      "cycle",
-     "Every cycle: 🕹️, 🕹️, then 🪉"
+     "Every cycle: 🕹️ after a Forward, 🪉 after a Horizon"
     ],
     [
      "revolution",
@@ -220,18 +220,9 @@
    "min": 1,
    "max": 3,
    "unit": "",
-   "when": "cycle"
-  },
-  {
-   "id": "dmail-cap",
-   "group": "Work",
-   "name": "D-Mails that reach a person, a week",
-   "kind": "number",
-   "start": 5,
-   "min": 1,
-   "max": 20,
-   "unit": "",
-   "when": "cycle"
+   "when": "cycle",
+   "person": true,
+   "line": "It checks the daemons, so only a person turns it."
   },
   {
    "id": "feelings",

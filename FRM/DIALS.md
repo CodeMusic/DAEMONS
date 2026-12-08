@@ -1,4 +1,4 @@
-# THE DIALS (DRAFT: T-786, T-825; the user, 2026-12-07; nothing built)
+# THE DIALS (DRAFT: T-786, T-825; the user, 2026-12-07; its page first)
 
 How we work, as settings on one page of EUDAIMONIA. A person turns them there. In a 🪉 Fine-Tuning the daemons may agree to
 turn **one to four** of them, and no more, so that it can be seen what worked.
@@ -22,7 +22,7 @@ turn **one to four** of them, and no more, so that it can be seen what worked.
 
 **One of the two spare cycles is always LATENT.** The other is a dial: LATENT too, or a Forward cycle when there is more to
 build, or a Horizon cycle when there is more to polish (documentation, tech debt, bugs, refactoring). It is decided in a
-Fine-Tuning or a PowerUp++. *The first year's Revolution 1 was three weeks, so that year is three weeks short.*
+Fine-Tuning or a PowerUp++. If the year's first spare cycle was not LATENT, its second is, wherever the dial stands. *The first year's Revolution 1 was three weeks, so that year is three weeks short.*
 
 ## How a new dial can just work
 
@@ -40,7 +40,7 @@ Starred ones are new ideas, for the user to keep or drop.
 | Dial | Starts at | May be |
 |---|---|---|
 | **Rhythm** | | |
-| The shape of a Revolution | F2 F2 H2 | Forward (F) and Horizon (H) cycles of one or two weeks, in any order, six weeks in all, never more Horizon than Forward |
+| The shape of a Revolution | F2 F2 H2 | Forward (F) and Horizon (H) cycles of one or two weeks, in any order, six weeks in all, at least one Horizon (or no Fine-Tuning would follow) and never more Horizon than Forward |
 | The year's two spare cycles | both LATENT | one LATENT, and the other LATENT, Forward or Horizon, either way round |
 | **Ceremonies** | | |
 | Retros | every cycle (🕹️ LevelUp++ after a Forward, 🪉 Fine-Tuning after a Horizon) | or one a Revolution, both together 🕹️🪉 |
@@ -54,8 +54,7 @@ Starred ones are new ideas, for the user to keep or drop.
 | * Tickets a lane works at once | 2 | 1 to 4 |
 | * A ticket carried over twice | is split | is split, is dropped to the backlog, or stays |
 | * A Forward cycle's room for bugs | 20% | 0 to 50% |
-| Reviewers of a change | 2 | 1 to 3 |
-| D-Mails that reach the person, a week | 5 | 1 to 20 |
+| Reviewers of a change (only a person turns it) | 2 | 1 to 3 |
 | **Daemons** | | |
 | * Feelings follow a daemon back to work for | as in the game | half as long, or twice |
 | Hands up at once in the Unified Field | 4 | 1 to 6 |
@@ -65,7 +64,8 @@ Starred ones are new ideas, for the user to keep or drop.
 1. A change takes hold at the next cycle; the shape of a Revolution at the next Revolution.
 2. Each change is kept with who made it, what it was, and why. The next Fine-Tuning says whether it helped, and keeps it or
    turns it back.
-3. Only a person turns: who leads a ceremony, what the daemons may do alone (their rungs, THE METRONOME), money,
+3. Only a person turns: who leads a ceremony, what checks the daemons (the reviewers of a change, the
+   cap on D-Mails, which HR keeps), what they may do alone (their rungs, THE METRONOME), money,
    publishing, merging, STOP, security, and these rules. No daemon's dial, wired or spoken, may reach them.
 4. If the page cannot be reached, a script uses the last value it read, and before that the starting value.
 

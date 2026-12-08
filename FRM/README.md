@@ -15,7 +15,7 @@ daemon works inside, and the **AFM**, what comes first (`docs/lineage.md` 4.10-4
 
 A **Revolution** (half a quarter) is always **six weeks** (the user, 2026-12-06). Inside it, **Forward** cycles (sprints)
 of momentum are followed by one **Horizon** cycle: polish, bugs, documentation and tech debt first (new features allowed,
-refinement the focus). Cycles start on a Monday. How the six weeks are divided is a setting with three presets, and a
+refinement the focus). Cycles start on a Monday. How the six weeks are divided is a dial (`FRM/DIALS.md`), these three among its settings, and a
 change takes hold at the next Revolution:
 
 | Preset | Forward | Horizon |
@@ -191,11 +191,11 @@ through in the tickets (`Requesting Feedback From:`, T-653) and settle on one cy
 
 An OFFERING **looks different wherever a ticket is shown**: dazzling, not merely tagged.
 
-**Settings** (a new page on THE DASHBOARD, signed-in admin only; a change takes hold at the next Revolution):
+**Settings** (two of THE DIALS, which an admin turns, or the daemons in a Fine-Tuning):
 
 | Setting | Default | Allowed |
 |---|---|---|
-| How a Revolution's six weeks are divided | two-week cycles (from R2) | one of the three presets under *Cycles and Revolutions*, nothing else |
+| How a Revolution's six weeks are divided | two-week cycles (from R2) | Forward and Horizon cycles of one or two weeks in any order, six weeks in all, at least one Horizon and never more Horizon than Forward (the user, 2026-12-07) |
 | The year's two spare cycles | both LATENT | one is always LATENT; the other LATENT, Forward or Horizon (`FRM/DIALS.md`; the user, 2026-12-07) |
 
 **The year**: eight Revolutions are 48 weeks, four **Quarterly Harvests** (quarters) of two Revolutions each. The four weeks
