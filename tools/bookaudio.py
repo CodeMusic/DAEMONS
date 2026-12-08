@@ -77,6 +77,15 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     #  THE SITE (EUDAIMONIA's manual): bright and brisk, a clerk who knows where every ticket is -- picked by the user
     #  from three samples, 2026-11-29 ("C: clerk"); none of the dawn half's voices in it
     "clerk": {"blend": {"af_alloy": 0.6, "af_kore": 0.4}, "speed": 1.02, "sentence": 0.3},
+    #  the DAEMICOM's four (T-622 to T-625), each picked by the user from three samples, 2026-12-07 ("A" for the first two, then "C lamplight" and "B quill")
+    "hearth": {"blend": {"bf_emma": 0.6, "bf_lily": 0.4}, "speed": 0.9, "sentence": 0.45,      # THE LORE: by the fire
+               "tone": "alimiter=limit=0.89:level=disabled"},
+    "badger": {"blend": {"bf_emma": 0.5, "af_sarah": 0.5}, "speed": 0.96, "sentence": 0.35,    # USER MANUAL: dry, sensible
+               "tone": "alimiter=limit=0.89:level=disabled"},
+    "lamplight": {"blend": {"af_bella": 0.6, "af_nicole": 0.4}, "speed": 0.92, "sentence": 0.4,   # FAMILIARS: close, low, slow
+                  "tone": "alimiter=limit=0.89:level=disabled"},
+    "quill": {"blend": {"bf_alice": 0.6, "af_kore": 0.4}, "speed": 0.93, "sentence": 0.4,       # TALISMANS: every word placed
+              "tone": "alimiter=limit=0.89:level=disabled"},
     #  THE COLOURS WITHIN THE WORDS (T-614): the man who keeps the book, turning pages between the daemons' songs -- picked
     #  by the user from three samples, 2026-12-07 ("B, the book's keeper"); it joins BOOK_VOICE once T-600 makes the book
     "keeper": {"blend": {"bm_fable": 0.6, "am_michael": 0.4}, "speed": 0.92, "sentence": 0.4},
@@ -85,14 +94,18 @@ BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eud
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
               "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone",
-              "shadow": "sorcerer", "site": "clerk", "embodied": "workshop"}
+              "shadow": "sorcerer", "site": "clerk", "embodied": "workshop",
+              "lore": "hearth", "daemicom": "badger", "familiars": "lamplight", "talismans": "quill"}
 FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-audio", "eudaimon": "the-vault-audio-2",
         "unity": "the-vault-audio-3", "textbook": "principles-of-mind",   # -2, -3: the names the companion fetches (C-299)
         "quick": "quick-start", "manual": "the-players-manual", "companion": "the-companion",
         "social": "playing-together", "tiiny": "a-bigger-mind", "etymology": "the-old-word",
         "origin": "the-origin-audio", "watch": "the-watch",
         "glass": "the-glasses", "cardputer": "the-cardputers", "kodedot": "the-kode-dot",
-        "shadow": "the-spell-left-running", "site": "the-site", "embodied": "embodied"}
+        "shadow": "the-spell-left-running", "site": "the-site", "embodied": "embodied",
+        "lore": "the-lore-of-the-daemicom", "daemicom": "the-daemicom-user-manual",
+        "familiars": "the-book-of-familiars", "talismans": "the-book-of-talismans"}
+KIT = ("lore", "daemicom", "familiars", "talismans")   # T-622: the DAEMICOM's four, all in the companion's daemicom.json
 #  a book with no voice on purpose; --check names any other book that has none (T-543: a new book is never left silent)
 UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf"}
 RATE = {"textbook": "48k", "companion": "48k"}   # long books a little lighter, under GitHub's 50 MB; the rest 64k
@@ -113,6 +126,8 @@ def speakable(t: str) -> str:
         return w.capitalize() if w.isupper() and len(w) > 1 else w
     t = re.sub(r"\b[A-Z][A-Z']+\b", fix, t)
     t = re.sub(r"([Dd])aemon", r"\1aymon", t)  # said DAY-mons, as the hub's voices say it (companion C-270); eudaemon too
+    t = re.sub(r"([Dd])aemicom", r"\1aymicom", t)  # said DAY-mi-com (T-622; the user, 2026-12-07)
+    t = re.sub(r"([Ss])hew-?stone", r"\1howstone", t)  # an old spelling of show, and said so; a voice says shoe-stone
     return re.sub(r"\s+", " ", t.replace("—", ", ").replace("–", ", ")).strip()
 
 
@@ -381,7 +396,10 @@ def script(book: str):
     (T-614): its text is the species' number, ":shiny" after it for a shiny's."""
     if book in MANUALS:
         return manual_script(book)
-    d = json.load(open(f"{DATA}/{book}.json"))
+    if book in KIT:
+        d = next(b for b in json.load(open(f"{DATA}/daemicom.json"))["books"] if b["id"] == book)
+    else:
+        d = json.load(open(f"{DATA}/{book}.json"))
     lines = []
     head = d["title"] + (f". {d['subtitle']}" if d.get("subtitle") else "") + (f". By {d['author']}" if d.get("author") else "") + "."
     if d.get("draft"): head += " A draft, every word, until it is approved."
@@ -481,7 +499,7 @@ def main(book, out_dir, voice):
                 if got: got.append(silence(v.get("sentence", 0.25)))
                 got.append(k.create(c, voice=style, speed=v.get("speed", 1.0), lang="en-us",
                                     sentence_pause=v.get("sentence", 0.25), clause_pause=v.get("clause", 0.1))[0])
-            sf.write(wav, np.concatenate(got), SR)
+            sf.write(wav, np.concatenate(got), SR, subtype="FLOAT")   # so a loud syllable reaches the limiter whole
         a, _ = sf.read(wav, dtype="float32")
         parts.append(a); t += len(a) / SR
         parts.append(silence(GAP["para"] * pause)); t += GAP["para"] * pause
@@ -493,7 +511,7 @@ def main(book, out_dir, voice):
     name = SEAL_INSIDE if book in SEALED else FILE.get(book, book)
     title = lines[0][1]
     with tempfile.TemporaryDirectory(prefix="daemons-audio-") as work:
-        full = f"{work}/{book}.wav"; sf.write(full, np.concatenate(parts), SR)
+        full = f"{work}/{book}.wav"; sf.write(full, np.concatenate(parts), SR, subtype="FLOAT")
         files = [f"{work}/{name}.chapters.json", f"{work}/{name}.mp3"]
         json.dump({"book": book, "voice": voice, **v, "draft": DRAFT, "sources": digest, "duration": round(total, 2),
                    "chapters": chapters}, open(f"{work}/{name}.chapters.json", "w"), indent=1)
@@ -534,6 +552,8 @@ def books():
         if isinstance(d, dict) and "title" in d and isinstance(d.get("sections"), list) and d["sections"] \
                 and isinstance(d["sections"][0], dict) and "entries" in d["sections"][0]:
             found.add(os.path.basename(f)[:-5])
+        elif isinstance(d, dict) and os.path.basename(f) == "daemicom.json":   # T-622: four books in one file
+            found |= {b["id"] for b in d["books"]}
     return found
 
 
