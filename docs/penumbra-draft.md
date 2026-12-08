@@ -1,6 +1,7 @@
-# PENUMBRA — a short book for the road to Umbra (T-709), to read and pick from
+# PENUMBRA — a short book for the road to Umbra (T-709)
 
-*DRAFT, every word; nothing is in the game. T-709 asks for more of the shadow work the game talks about, and says the
+*DRAFT, every word. **In the game since 2026-12-07** (the user: "A book on Route 23"): a book in the grass on Route 23, its
+fourteen pages a section of the NOTEBOOK (engineGba `src/notebook.c`; the last is titled ONE MORE there). T-709 asks for more of the shadow work the game talks about, and says the
 user has more to add, so this is one proposal, not the plan. It is the lineage review's own idea
 (`docs/lineage/posts/2025-02-04-shadow-integration-lab.md`): a book found on Route 23, PENUMBRA, "every page a small
 creature's habit, followed by the reason it began, in the Index's flat voice. No page judges."*

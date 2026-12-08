@@ -528,6 +528,11 @@
    "seen": 109,
    "map": "PalletTown_PlayersHouse_1F",
    "about": "A card that came home from the ship."
+  },
+  "FLAG_NOTEBOOK_PENUMBRA": {
+   "seen": 111,
+   "map": "Route23",
+   "about": "A walker's book, left in the grass."
   }
  }
 }
