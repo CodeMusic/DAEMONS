@@ -18,6 +18,7 @@ WHERE EACH COMES FROM -- nothing is drawn by hand, so a book reprinted or a cove
                       lettered where the game letters them, in Menlo (T-533)
   THE SPELL LEFT RUNNING  its cover (art/shadow_cover.png) cut around the hat and its brooms, its title lettered
                       where the game letters it, in Menlo (C-474)
+  the DAEMICOM's four  their covers (art/<book>_cover.png) cut where the book lies, lettered the same way (T-622)
   CALLOW SCHOOL       the TEXTBOOK's own cover (art/textbook_cover.png)
   NOTEBOOK, SONGBOOK, STREAM   cloth boards drawn here around the game's own pictures: the NOTEBOOK's item icon, the
                       SONGBOOK's twelve coloured notes (art/play_notes.png), the eight MARKS (art/mark_N.png)
@@ -155,6 +156,25 @@ def shadow():
     return tall(im, smooth=True)
 
 
+#  T-622: the DAEMICOM's four (tools/daemicom_art.py cover): its boards at x 40..196, y 3..153, the title's two lines
+#  lettered over the plate, centred on x 121, in C_CHALK and the lit copper
+DAEMICOM_COVER = (40, 3, 196, 153)
+
+
+def daemicom(book, lines):
+    p = os.path.join(ART, f"{book}_cover.png")
+    if not os.path.exists(p):
+        return None
+    x0, y0, x1, y1 = DAEMICOM_COVER
+    k = 3
+    im = Image.open(p).convert("RGB").crop((x0, y0, x1 + 1, y1 + 1))
+    im = im.resize((im.width * k, im.height * k), Image.NEAREST)
+    d = ImageDraw.Draw(im)
+    for line, y, size, ink in zip(lines, (19, 32), (10, 10), ("#FFFFEF", "#EFA54A")):
+        spaced(d, line, font(size * k), (121 - x0) * k, (y - y0) * k, ink, 0.4 * k)
+    return tall(im, smooth=True)
+
+
 def school():
     return tall(Image.open(os.path.join(ART, "textbook_cover.png")).convert("RGB"), smooth=True)
 
@@ -271,6 +291,11 @@ def covers():
     im = shadow()                                    # C-474
     if im is not None:
         out["shadow"] = im
+    p = os.path.join(DATA, "daemicom.json")          # T-622
+    for b in json.load(open(p, encoding="utf-8"))["books"] if os.path.exists(p) else []:
+        im = daemicom(b["id"], b["lines"])
+        if im is not None:
+            out[b["id"]] = im
     out["school"] = school()
     out["notebook"] = notebook()
     out["songbook"] = songbook()

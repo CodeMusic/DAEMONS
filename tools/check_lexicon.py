@@ -1668,7 +1668,7 @@ def check_flag_ranges():
 #  both for two weeks (found 2026-09-23). Escapes are flattened first: in "got\\nan" the n of the escape sits
 #  against the article and no word boundary exists, which is CLAUDE.md's escape trap and what hid the first one.
 #  Initialisms are read letter by letter (an HP, an S.S. TICKET), and a U that says "you" takes "a" (a USER).
-ARTICLE_LETTERS = {"HP", "MP", "RPG", "NPC", "HM", "SOS", "FM", "X", "L", "R", "S.S.", "S.S", "MRI", "LCD"}
+ARTICLE_LETTERS = {"HP", "MP", "RPG", "NPC", "HM", "SOS", "FM", "X", "L", "R", "S.S.", "S.S", "MRI", "LCD", "HDMI", "USB"}
 def check_articles():
     import glob
     out = []

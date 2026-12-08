@@ -142,3 +142,15 @@ PRIVATE MERGES, tried on a made-up file.
 T-775 (DRAFT): the INDEX's certificate, played in the browser from a test build that opens it: for the GAMUT INDEX, its notes open, and for the GLOBAL one, its notes filled in the seventeen types' colours
 
 ![7Dec2026 - T775 - the certificate in our own art - 21](7Dec2026%20-%20T775%20-%20the%20certificate%20in%20our%20own%20art%20-%2021.png)
+
+### 7Dec2026 - T622 - four books beside the bedroom console - 23
+
+The DAEMICOM's four books, read in the game from the old console in the bedroom
+
+![7Dec2026 - T622 - four books beside the bedroom console - 23](7Dec2026%20-%20T622%20-%20four%20books%20beside%20the%20bedroom%20console%20-%2023.png)
+
+### 7Dec2026 - T622 - four books on the app shelf - 24
+
+The same four books on a shelf of their own in the companion's LIBRARY
+
+![7Dec2026 - T622 - four books on the app shelf - 24](7Dec2026%20-%20T622%20-%20four%20books%20on%20the%20app%20shelf%20-%2024.png)
