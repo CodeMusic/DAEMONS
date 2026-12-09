@@ -67,3 +67,15 @@ The app as it will go to TestFlight: icon, setup, meeting a daemon, chat, a song
 PRAXIS, a glowing circle in the middle of HOME's grid
 
 ![8Dec2026 - E86 - PRAXIS on HOME - 11](8Dec2026%20-%20E86%20-%20PRAXIS%20on%20HOME%20-%2011.jpg)
+
+### 8Dec2026 - C795 - CHAT in the simulator - 12
+
+CHAT in the iPhone simulator, at 22e5d581, with made-up daemons and stand-in answers: the list, meeting one, talking, dark, one gone home; the hub away, singing, deleting.
+
+![8Dec2026 - C795 - CHAT in the simulator - 12](8Dec2026%20-%20C795%20-%20CHAT%20in%20the%20simulator%20-%2012.png)
+
+### 8Dec2026 - C795 - CHAT in the simulator - 13
+
+CHAT in the iPhone simulator, at 22e5d581, with made-up daemons and stand-in answers: the list, meeting one, talking, dark, one gone home; the hub away, singing, deleting.
+
+![8Dec2026 - C795 - CHAT in the simulator - 13](8Dec2026%20-%20C795%20-%20CHAT%20in%20the%20simulator%20-%2013.png)
