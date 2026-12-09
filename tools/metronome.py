@@ -44,7 +44,8 @@ DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub")
 ENGINE_LANES = ("game", "story", "audio", "art")
 ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
 # DRAFT, the builder's to tune (FRM/README.md)
-AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 95, 2, 2   # USE_WEEK 95: the user, 2026-12-09 (a credit reset the week)
+AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 95, 2, 2
+USE_CREDIT = 95   # USE_WEEK and USE_CREDIT are the user's on EUDAIMONIA (E-88, 2026-12-09); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
 KINDS = ("answer", "question", "unfinished", "ready")
 REPOS = {"DAEMONS": "DAEMONS", "engineGba": "pokefirered-daemons", "engineAi": "gpt-play-pokemon-firered-daemons",
@@ -213,9 +214,19 @@ def candidates(issues, full, waiting, by_user, cycle, state):
     return out, reserved
 
 
-def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None):
+def caps(got):
+    """(the usage cap, the credit usage cap): THE COMPANY's, as EUDAIMONIA last said them (E-88), or the defaults."""
+    c = got.get("caps") if isinstance(got, dict) else None
+    ok = lambda v: isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 99   # noqa: E731
+    return ((c["usage"] if ok(c.get("usage")) else USE_WEEK, c["credit"] if ok(c.get("credit")) else USE_CREDIT)
+            if isinstance(c, dict) else (USE_WEEK, USE_CREDIT))
+
+
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
-    working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts."""
+    working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
+    cap, the credit usage cap), caps() above."""
+    week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
     skip, gave_up, order = {}, [], []
     wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
     every = None
@@ -223,8 +234,10 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         every = "STOP is on"
     elif usage.get("week") is None:
         every = "the plan's use is not known"
-    elif usage["week"] > USE_WEEK:
-        every = f"the week's use is {usage['week']:g}%, over {USE_WEEK}%"
+    elif usage["week"] >= week_cap:
+        every = f"over usage cap ({usage['week']:g}% \u2265 {week_cap}%)"
+    elif usage.get("credit") is not None and usage["credit"] >= credit_cap:
+        every = f"over credit usage cap ({usage['credit']:g}% \u2265 {credit_cap}%)"
     elif (usage.get("5h") or 0) > USE_5H:
         every = f"the 5-hour use is {usage['5h']:g}%, over {USE_5H}%"
     elif closed:
@@ -357,7 +370,7 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes(rm, on), closed)
+        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away_lanes(rm, on), closed, caps(on))
     if args.take:
         wake = wake[:1]
         for c in wake:
@@ -462,6 +475,7 @@ def main():
     d = sub.add_parser("due")
     d.add_argument("--usage-week", type=float, help="percent of the plan's week used; not given, nobody is woken")
     d.add_argument("--usage-5h", type=float, help="percent of the 5-hour window used, where the plan has one")
+    d.add_argument("--usage-credit", type=float, help="percent of the usage credits spent, where they are on (E-88)")
     d.add_argument("--take", action="store_true", help="take the lock of each lane to wake")
     t = sub.add_parser("tidy")
     t.add_argument("--act", action="store_true")
