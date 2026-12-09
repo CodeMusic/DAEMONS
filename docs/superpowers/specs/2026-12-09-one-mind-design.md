@@ -270,11 +270,18 @@ The game's bytes (`cool, beauty, cute, smart, tough, sheen`: 48 bits, of which M
 | the stamp, 10-minute ticks, wrapping at 14 days | 11 |
 | **total** | **47** |
 
+**Thirty more bits** (found by the adapters design, checked in `include/pokemon.h`): Substruct0's `filler` bits 1-15
+(bit 0 is read and written at `src/pokemon.c` 3499 and 3920) and the five contest ribbon ranks, `coolRibbon` to
+`toughRibbon` (15 bits, never awarded or drawn in FRLG). Proposed there, and taken here as a [call]: drift packed base 9
+(16 bits, the full fence of 4 for each trait), the thought's axis and rounds (5), time alone at the stamp for RESTLESS
+(6), a format bit (1), 2 spare. A daemon traded in from a cartridge with contest ribbons would carry ranks there; the
+format bit says whose they are, as T-471's bit does for BEAUTY. With these the game **does** ruminate (without the
+why) and keeps its drift; it applies a trauma itself, and the companion works out slow drift at SYNC, where the clock
+and the log are.
+
 [call] A stamp that wraps at 14 days is safe because every mood is back at base 4 hours after its stamp; only a mind left
 untouched for 14 days plus up to 4 hours could misread, and `mindSettle` on every withdraw rewrites it. **Not kept in
-the compact profile:** causes, the thought, and the extreme-time record. So the game does not ruminate, and its drift
-waits on question 5. RESTLESS in the game is read from the time since the daemon last walked or battled with the
-player [guess]. Whole numbers mean the game's small pushes (a walk's 0.3) round away: the compact profile keeps a
+the compact profile:** causes, the thought's why, and the extreme-time record. Whole numbers mean the game's small pushes (a walk's 0.3) round away: the compact profile keeps a
 fraction carry of the push in RAM per party slot [call], so eight walks still make a point. All of this must be
 checked against `docs/engine.md` before it is built.
 
@@ -333,8 +340,9 @@ are told -10..10.
    eight entirely?
 4. **What is a trauma?** This design lets a platform mark an event `trauma` and moves a trait one point at once. Which
    events, and should a trauma be allowed past the fence of 4?
-5. **Drift in the game.** The compact mind has no room to record time at an extreme. Either the game does not drift
-   (it changes only on a device), or it finds bytes (engine.md would say where). Which?
+5. **Drift in the game.** Thirty spare bits were found (above), so the game can keep drift and a thought. The one choice
+   left: the game applies a trauma at once, but slow drift from long moods is worked out by the companion at SYNC.
+   Fine, or should the game track time at an extreme itself (it has no bits left for that)?
 6. **Chatting with your own daemon on the Tiiny.** When one is AWAY, should the Tiiny talk to *it*, with its mind, rather
    than its species?
 7. **Care's COMPANIONSHIP (C-789).** This design keeps care's needs apart and lets them push moods (a night alone
