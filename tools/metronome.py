@@ -311,6 +311,9 @@ def due(args):
     if (HOME / "LOW-SPACE").exists():   # tools/caretaker.py's: nobody new is woken; running sessions are left to finish
         print(json.dumps({"wake": [], "skipped": {"every lane": "this Mac is low on disk space"}}, indent=1))
         return
+    if (HOME / "BUSY").exists():        # tools/throttle.py's: the sessions running already have the Mac's CPU or memory
+        print(json.dumps({"wake": [], "skipped": {"every lane": "this Mac is busy"}}, indent=1))
+        return
     rm = tk.Redmine("ops")
     lanes = tk.lane_ids(rm)
     by_user = {u: l for l, u in lanes.items()}
