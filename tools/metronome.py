@@ -16,6 +16,10 @@ lane's own (tools/metronome_task.md). A wake is tried twice; after that the user
 Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (the
 user's choices, as EUDAIMONIA's SETTINGS last gave them: {"lanes": "desk" | "every" | "manual", "tickets": ["T-1"]}, E-57). STOP is ~/.daemons/STOP, or
 ~/.daemons/STOP-<lane>.
+
+No lane is woken outside THE COMPANY's working days and hours (EUDAIMONIA's WORKING HOURS, E-88): every lane is skipped
+"outside working hours". FERMATA, above them there, lifts the clock and nothing else: STOP, the usage limits, low space
+and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true while it is on.
 """
 import argparse
 import datetime
@@ -75,14 +79,35 @@ def load_state(now):
     return s
 
 
-def away_lanes(rm):
-    """{lane: why} for each lane off shift or away, from EUDAIMONIA's company log (T-780, E-61), which never says which of
-    the two. Everyone is on if it cannot be read: hours are kept for the daemons' sake, and are no safety rule."""
+def available(rm):
+    """EUDAIMONIA's word on who is on now: each lane's shift and time off (T-780, E-61) and the company's working hours
+    (E-88). {} if it cannot be read: hours are kept for the daemons' sake, and are no safety rule."""
     try:
-        lanes = tk.site(rm, tk.EUDAIMONIA, "/api/company/available", timeout=5)["lanes"]
-        return {lane: "off shift or away" for lane, v in lanes.items() if v["on"] is False}
-    except (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError, AttributeError):
+        got = tk.site(rm, tk.EUDAIMONIA, "/api/company/available", timeout=5)
+        return got if isinstance(got, dict) else {}
+    except (SystemExit, OSError, http.client.HTTPException):
         return {}
+
+
+def away_lanes(rm, got=None):
+    """{lane: why} for each lane off shift or away, from EUDAIMONIA's company log, which never says which of the two.
+    Everyone is on if it cannot be read."""
+    try:
+        lanes = (available(rm) if got is None else got)["lanes"]
+        return {lane: "off shift or away" for lane, v in lanes.items() if v["on"] is False}
+    except (KeyError, TypeError, AttributeError):
+        return {}
+
+
+def working_hours(rm, got=None):
+    """(why no lane is woken now, or None; FERMATA on): THE COMPANY's working days and hours, as EUDAIMONIA judges them in
+    its own machine's time (E-88). FERMATA holds the clock only: the usage limits and the throttle still hold. Nothing
+    set, or nothing read, is every hour, as before."""
+    try:
+        h = (available(rm) if got is None else got)["hours"]
+        return ((h.get("why") or "outside working hours") if h["on"] is False else None), h.get("fermata") is True
+    except (KeyError, TypeError, AttributeError):
+        return None, False
 
 
 def settings(rm, keep=False):
@@ -188,8 +213,9 @@ def candidates(issues, full, waiting, by_user, cycle, state):
     return out, reserved
 
 
-def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None):
-    """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice)."""
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None):
+    """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
+    working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts."""
     skip, gave_up, order = {}, [], []
     wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
     every = None
@@ -201,6 +227,8 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         every = f"the week's use is {usage['week']:g}%, over {USE_WEEK}%"
     elif (usage.get("5h") or 0) > USE_5H:
         every = f"the 5-hour use is {usage['5h']:g}%, over {USE_5H}%"
+    elif closed:
+        every = closed
     mode = settings.get("lanes", "desk")
     for lane in lanes:
         if every:
@@ -324,10 +352,12 @@ def due(args):
     prs = {}
     for p in lane_prs("open"):
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
+    on = available(rm)
+    closed, fermata = working_hours(rm, on)
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes(rm))
+        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes(rm, on), closed)
     if args.take:
         wake = wake[:1]
         for c in wake:
@@ -338,7 +368,7 @@ def due(args):
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
                       "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": brief(c)}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
