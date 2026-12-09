@@ -118,7 +118,9 @@ CALM's far side becomes **afraid** (CALM -100 is afraid 10; CALM 100 is afraid -
 **How a mood moves.** Each mood is kept as `(value, at)`. Read at any moment, it lies on a straight line from `value`
 at `at` to the base, reached after **4 hours** (the user's number for the Tiiny, 2026-12-07) [call: the Tiiny's
 straight line over the game's and companion's 3-hour half-life; see question 2]. An event adds its shift to the value
-read now, clamps, and re-stamps. Nothing runs while nobody looks: the clock does the fading.
+read now, clamps, and re-stamps. Nothing runs while nobody looks: the clock does the fading. Drift's time at an
+extreme is measured on this same line (the Tiiny's `extremeSpans`), so if question 2 chooses the half-life instead,
+drift's measure changes with it: the crossing of 8 is then a logarithm, not a straight-line solve.
 
 **How personality bends a push** [guess: the Tiiny has only the first row]:
 
@@ -221,7 +223,8 @@ State = {
   strongest: Cause | null,                 // and `causes`, the three
   thought:   { axis, why } | null,
   valence:   -1..1,  arousal: -1..1,       // for the body, the faces, the room's weather
-  blend:     string | null                 // the one feeling several make: homesick, in awe, hurt (the Tiiny spec's)
+  blend:     string | null,                // the one feeling several make: homesick, in awe, hurt (the Tiiny spec's)
+  day?:      { from, to, moods: [Mood, at][], causes: Cause[] }   // asked for a span: how the day went, for the social feed
 }
 ```
 
@@ -270,7 +273,8 @@ The game's bytes (`cool, beauty, cute, smart, tough, sheen`: 48 bits, of which M
 | the stamp, 10-minute ticks, wrapping at 14 days | 11 |
 | **total** | **47** |
 
-**Thirty more bits** (found by the adapters design, checked in `include/pokemon.h`): Substruct0's `filler` bits 1-15
+**Thirty more bits, outside those six bytes but in the same record** (so still 0 B of new save: 47 bits in the contest
+bytes plus 30 in two other unused fields, 77 in all; found by the adapters design, checked in `include/pokemon.h`): Substruct0's `filler` bits 1-15
 (bit 0 is read and written at `src/pokemon.c` 3499 and 3920) and the five contest ribbon ranks, `coolRibbon` to
 `toughRibbon` (15 bits, never awarded or drawn in FRLG). Proposed there, and taken here as a [call]: drift packed base 9
 (16 bits, the full fence of 4 for each trait), the thought's axis and rounds (5), time alone at the stamp for RESTLESS
