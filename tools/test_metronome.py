@@ -121,9 +121,21 @@ class Decide(unittest.TestCase):
         self.assertEqual(why(usage={"week": 10, "credit": 95}), "over credit usage cap (95% ≥ 95%)")
         self.assertEqual(why(usage={"week": 10, "credit": 30}, cap=(95, 30)), "over credit usage cap (30% ≥ 30%)")
         self.assertIsNone(why(usage={"week": 10, "credit": None}, cap=(95, 0)))   # credits not read: no credit check
-        self.assertEqual(m.caps({"caps": {"usage": 80, "credit": 50}}), (80, 50))
-        for bad in ({}, {"caps": None}, {"caps": {"usage": 100, "credit": True}}, {"caps": {"usage": "80"}}, [], None):
-            self.assertEqual(m.caps(bad), (m.USE_WEEK, m.USE_CREDIT), bad)
+        home = m.HOME
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                m.HOME = Path(d)
+                for bad in ({}, {"caps": None}, {"caps": {"usage": 100, "credit": True}}, {"caps": {"usage": "80"}}, [], None):
+                    self.assertEqual(m.caps(bad), (m.USE_WEEK, m.USE_CREDIT), bad)
+                self.assertEqual(m.caps({"caps": {"usage": 50, "credit": 40}}), (50, 40))
+                self.assertEqual(m.caps({}), (m.USE_WEEK, m.USE_CREDIT))   # read, not kept: only a --take keeps them
+                self.assertEqual(m.caps({"caps": {"usage": 50, "credit": 40}}, keep=True), (50, 40))
+                # the site down, old or wrong: the last caps it said, never the looser defaults
+                for gone in ({}, None, {"caps": {"usage": "x"}}):
+                    self.assertEqual(m.caps(gone), (50, 40), gone)
+                self.assertEqual(m.caps({"caps": {"usage": 90, "credit": "x"}}), (90, 40))
+        finally:
+            m.HOME = home
 
     def test_off_shift(self):
         wake, skip, _ = m.decide([ready("ops")], LANES, {}, set(), False, set(), {}, {}, state(), {"week": 10}, NOW,

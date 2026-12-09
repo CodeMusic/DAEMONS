@@ -248,7 +248,7 @@ is cheap, testable and the same every time. It reads Redmine through `tickets.py
   "outside working hours", for every lane). **FERMATA**, above those hours, keeps the daemons working until their
   tickets are done whatever the day or hour; it lifts the clock only, never STOP, the usage limits or the throttle. **Defaults (DRAFT, the builder's to tune):** at most two lane sessions at once,
   eight a day, none while the 5-hour use is above 60% or the week's at its USAGE CAP or the usage credits at their CREDIT USAGE CAP, both set on EUDAIMONIA's THE COMPANY
-  (E-88; 95% each until changed, and 95% if the site can't be read). FERMATA lifts neither.
+  (E-88; 95% each until changed; with the site unreachable, the last caps it gave). FERMATA lifts neither.
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
   running lane may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
 - `metronome.py tidy` moves what needs no thinking: a merged PR whose ticket is reviewed is closed with its commits;

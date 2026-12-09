@@ -145,7 +145,7 @@ def live_locks(now, beats):
     out = {}
     for f in (HOME / "metronome").glob("*.json"):
         lock = read(f, {})
-        if f.stem in ("state", "settings") or "ticket" not in lock:
+        if f.stem in ("state", "settings", "caps") or "ticket" not in lock:
             continue
         # alive by its own beats, or by presence_beat.py's for any session of the lane on this machine
         if now - max(lock["at"], beats.get(f.stem, (0, 0))[0]) < STALE:
@@ -214,12 +214,18 @@ def candidates(issues, full, waiting, by_user, cycle, state):
     return out, reserved
 
 
-def caps(got):
-    """(the usage cap, the credit usage cap): THE COMPANY's, as EUDAIMONIA last said them (E-88), or the defaults."""
-    c = got.get("caps") if isinstance(got, dict) else None
+def caps(got, keep=False):
+    """(the usage cap, the credit usage cap): THE COMPANY's, as EUDAIMONIA says them now (E-88); when it can't be read,
+    the last it said (kept in caps.json), so a cap the user lowered is never lifted by the site being down; the defaults
+    only when it never has. Each cap on its own."""
     ok = lambda v: isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 99   # noqa: E731
-    return ((c["usage"] if ok(c.get("usage")) else USE_WEEK, c["credit"] if ok(c.get("credit")) else USE_CREDIT)
-            if isinstance(c, dict) else (USE_WEEK, USE_CREDIT))
+    c = got.get("caps") if isinstance(got, dict) else None
+    last = read(kept("caps"), {})
+    out = tuple(c[k] if isinstance(c, dict) and ok(c.get(k)) else last[k] if isinstance(last, dict) and ok(last.get(k)) else d
+                for k, d in (("usage", USE_WEEK), ("credit", USE_CREDIT)))
+    if keep and isinstance(c, dict) and all(ok(c.get(k)) for k in ("usage", "credit")):
+        write(kept("caps"), {"usage": c["usage"], "credit": c["credit"]})
+    return out
 
 
 def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None):
@@ -370,7 +376,7 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away_lanes(rm, on), closed, caps(on))
+        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away_lanes(rm, on), closed, caps(on, args.take))
     if args.take:
         wake = wake[:1]
         for c in wake:
