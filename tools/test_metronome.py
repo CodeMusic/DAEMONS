@@ -41,9 +41,9 @@ def woke(lane, key, ticket="T-1", kind="ready", at=NOW):
     return {"at": at, "lane": lane, "ticket": ticket, "kind": kind, "key": key}
 
 
-def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None):
+def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None):
     return m.decide(cs, LANES, locks or {}, set(busy), stop, set(stop_lanes), settings or {}, prs or {}, st or state(),
-                    {"week": 10} if usage is None else usage, NOW, away)
+                    {"week": 10} if usage is None else usage, NOW, away, closed)
 
 
 def ready(lane, n=1, where=""):
@@ -105,6 +105,14 @@ class Decide(unittest.TestCase):
     def test_one_lane_held(self):
         for k in ({"stop_lanes": ["ops"]}, {"busy": ["ops"]}, {"locks": {"ops": {"ticket": "T-9"}}}, {"prs": {"ops": 2}}):
             self.assertEqual(self.lanes([ready("ops")], **k), [], k)
+
+    def test_outside_working_hours_holds_everyone_after_the_limits(self):
+        wake, skip, _ = decide([ready("ops"), ready("art", 2)], closed="outside working hours")
+        self.assertEqual((wake, skip["ops"], skip["art"]), ([], "outside working hours", "outside working hours"))
+        # FERMATA lifts the clock only: the usage limits and STOP still say why
+        self.assertEqual(decide([ready("ops")], usage={"week": 71}, closed=None)[1]["ops"], "the week's use is 71%, over 70%")
+        self.assertEqual(decide([ready("ops")], stop=True, closed="outside working hours")[1]["ops"], "STOP is on")
+        self.assertEqual(self.lanes([ready("ops")], closed=None), ["ops"])
 
     def test_off_shift(self):
         wake, skip, _ = m.decide([ready("ops")], LANES, {}, set(), False, set(), {}, {}, state(), {"week": 10}, NOW,
@@ -204,6 +212,26 @@ class Kept(unittest.TestCase):
                 raise SystemExit(3)
             m.tk.site = gone
             self.assertEqual(m.away_lanes(None), {})
+        finally:
+            m.tk.site = was
+
+    def test_working_hours_come_from_the_site_and_every_hour_without_them(self):
+        was = m.tk.site
+        try:
+            m.tk.site = lambda *a, **k: {"lanes": {"art": {"on": False}}, "hours": {"on": False, "why": "outside working hours", "fermata": False}}
+            got = m.available(None)
+            self.assertEqual((m.working_hours(None, got), m.away_lanes(None, got)), (("outside working hours", False), {"art": "off shift or away"}))
+            m.tk.site = lambda *a, **k: {"lanes": {}, "hours": {"on": True, "why": None, "fermata": True}}
+            self.assertEqual(m.working_hours(None), (None, True))
+            # an older site, nothing set, a bad answer or none: every hour, as before
+            for bad in ({"lanes": {}}, {"hours": None}, {"hours": {}}, {"hours": []}, [], None):
+                m.tk.site = lambda *a, **k: bad
+                self.assertEqual(m.working_hours(None), (None, False), bad)
+
+            def gone(*a, **k):
+                raise SystemExit(3)
+            m.tk.site = gone
+            self.assertEqual(m.working_hours(None), (None, False))
         finally:
             m.tk.site = was
 

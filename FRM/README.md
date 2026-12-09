@@ -244,7 +244,9 @@ is cheap, testable and the same every time. It reads Redmine through `tickets.py
 - **A lane is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that lane); it is already running; it has two PRs
   or more waiting on the user (back-pressure: the lanes never outrun the user's review; new work only, since an answer or a
   review is how those PRs get finished); the day's cap is reached;
-  or the subscription is too full. **Defaults (DRAFT, the builder's to tune):** at most two lane sessions at once,
+  or the subscription is too full; or it is outside THE COMPANY's working days and hours, set on EUDAIMONIA (E-88:
+  "outside working hours", for every lane). **FERMATA**, above those hours, keeps the daemons working until their
+  tickets are done whatever the day or hour; it lifts the clock only, never STOP, the usage limits or the throttle. **Defaults (DRAFT, the builder's to tune):** at most two lane sessions at once,
   eight a day, none while the 5-hour use is above 60% or the week's above 70%.
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
   running lane may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
