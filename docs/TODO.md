@@ -775,6 +775,7 @@ was one `git log -S` away.*
 | **T-827** | **The clean-up list after the release** (*T-644, after a release*): DRAFT marks beside closed tickets, if the user has signed them off: T-657 592, T-324 112, T-480 109, T-333 65, T-322 62, T-695 53, T-407 17, T-605 17, T-450 16, T-483 14, T-519 13, T-439 12, T-489 12, T-321 10, T-694 10, and 115 tickets more; DEBUG row "ART C: OLD / NEW >" (T-452, daemons_debug_events.c:118): is its trial over?; DAEMONS: 46 branch(es) on GitHub already in origin/main; engineGba: 8 branch(es) on GitHub already in origin/context-content | tools/cleanup.py | T-644, after a release |
 | **T-828** | **Every project's wiki kept current and well arranged, and every public document on ROVER_DATA/DOCUMENTS** (*the user, 2026-12-08*) |  | the user, 2026-12-08 |
 | ~~**T-829**~~ | **The caretaker: keep the laptop's and roverbyteseer's disks from filling up** (*the user, 2026-12-08*) |  | the user, 2026-12-08 |
+| ~~**T-830**~~ | **The throttle: keep Claude sessions from freezing the laptop and roverbyteseer (85% CPU ceiling, fair shares)** (*the user, 2026-12-09*) |  | the user, 2026-12-09 |
 
 ---
 
