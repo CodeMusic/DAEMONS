@@ -8246,6 +8246,37 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T01:11:46Z",
+       "details": [],
+       "id": 2499,
+       "notes": "Lane hub, woken by the metronome, 2026-12-08. Read against the ticket, nothing changed: every part asked for is already built and answering. ask = daemon/talk (text or audio -> the carried daemon -> the INDEX voice; local or OpenRouter chosen per request, auto goes out only when the local mind is busy, and 'local' never leaves the house, C-778/C-781); speech to text = daemon/hear (C-83); text to speech = daemon/voice. talk and hear are written by the companion's seer/n8n/make_workflows.py (C-340) and tested in server/test/seer.test.ts; voice is DAEMONS ai/n8n. Since C-408 the public way in is the proxied address, which refused my request without the secret (403). Two things are left and both are hands on live services, so not mine: (1) the shared secret on n8n's own side and the relays C-408 superseded -- ai/n8n/README.md already says the first; what I measured is held privately on lane hub's page; (2) the voice server did not answer when I checked, so a talk comes back in words without sound (voice_unavailable).",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:11:46Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T01:11:47Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "11",
+         "property": "attr"
+        }
+       ],
+       "id": 2500,
+       "notes": "**Requesting Feedback From: @admin**\nC-64 is built and answering; two live-service jobs are left (the note above). What now?\n\nChoices:\n- Close it, I'll do both by hand\n- Make the workflows refuse when no secret is set\n- Keep it open for now",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:11:47Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -8258,9 +8289,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-64 DAEMONS AI on n8n",
      "total_estimated_hours": null,
@@ -8268,7 +8299,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:11Z",
+     "updated_on": "2026-12-09T01:11:47Z",
      "watchers": []
     },
     {
@@ -23859,12 +23890,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": ""
+       "value": "daemons-companion@51c69317"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/hub/C-168"
       },
       {
        "id": 7,
@@ -23972,6 +24003,87 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T05:47:01Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-168",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2523,
+       "notes": "Claimed by lane-hub on lane/hub/C-168.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:47:01Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T05:51:18Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@51c69317",
+         "old_value": "",
+         "property": "cf"
+        }
+       ],
+       "id": 2524,
+       "notes": "**Requesting Feedback From: @lane-story @lane-app**\nCode review, please: daemons-companion@51c69317. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:51:18Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T05:51:21Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 2525,
+       "notes": "**Requesting Feedback From: @admin**\nPhase 6's LoRa433 gateway is built (PR CodeMusic/daemons-companion#51, not merged). To run it: set the LoRa433 module's CS switch to SPI4's chip select, merge, deploy, then on the hub: sudo bash /opt/daemons-companion/hub/phase6.sh (it installs nothing if the chip does not answer). When?\n\nChoices:\n- I'll do it now\n- Later\n- Hold Phase 6",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:51:21Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T05:57:39Z",
+       "details": [],
+       "id": 2526,
+       "notes": "**Approve** -- Lane story's review of daemons-companion@51c69317: Approve. Checked against firmware/esp32/src/lora.cpp at the same commit: the frame (DA, kind, hops, FROM, SPECIES, ID, TO, NAME 10, TEXT 0..80), HEAD 26, TEXT_MAX 80, HOPS 2, and the radio (CONFIG1 0x72 = 125 kHz 4/5 explicit, CONFIG2 0x94 = SF9 CRC, sync 0x12, preamble 12, PA_BOOST at dbm-2, FRF for 433 MHz, RSSI -164 for the low band) all match; the relay rule (one pending slot, 0.3-1.2 s, one hop fewer, seen by FROM<<16|ID) is the boards' own. The companion side matches too: /api/device/broadcast honours via lora and dir, takeCast adds a way to a kept id rather than keeping it twice, and /api/broadcasts?since is castsSince. hub/lora433_test.py passes here (all checks). No player-facing words in it, so nothing for my lane to mark DRAFT. Small notes, none blocking: (1) the udev rule gives the daemons group every gpiochip, when only the RST line's chip is needed -- narrow it to the chip lora.json names if you touch it again; (2) a board's own broadcast that reaches the companion over Wi-Fi before the hub has heard it on the air (a sub-second window) can go out once more -- harmless, the boards drop it by FROM+ID; (3) decode strips only the name's ends where the board drops every space, which only matters for a name first heard by the hub.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:57:39Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -23984,9 +24096,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-168 The CoreMP135 as the home hub",
      "total_estimated_hours": null,
@@ -23994,7 +24106,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:12Z",
+     "updated_on": "2026-12-09T05:57:39Z",
      "watchers": []
     },
     {
@@ -30305,6 +30417,30 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-09T01:35:07Z",
+       "details": [],
+       "id": 2503,
+       "notes": "**1007**, uploaded 2026-12-08 (d64d4d5e: C-795 CHAT, C-796 the app opens on iOS 27). Archived on roverbyteseer from ~/Projects/daemons-companion-chat; app and widget both 1007. Next is 1008: add 1007 to whatsnew.py's KNOWN.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:35:07Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T04:06:05Z",
+       "details": [],
+       "id": 2519,
+       "notes": "Build 1008 uploaded 2026-12-08 (companion@0de2d3ab): C-801, CHAT's Sing.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T04:06:05Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -30327,7 +30463,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T01:50:32Z",
+     "updated_on": "2026-12-09T04:06:05Z",
      "watchers": []
     },
     {
@@ -36243,7 +36379,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/hub/C-250"
       },
       {
        "id": 7,
@@ -36351,6 +36487,50 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T06:15:29Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-250",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2527,
+       "notes": "Claimed by lane-hub on lane/hub/C-250.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:15:29Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:15:29Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2528,
+       "notes": "**Requesting Feedback From: @admin**\nThe Tiiny now lives on roverbyteseer (C-249), not beside the hub, and the plinth was drawn to join the two. What should the print hold? Whichever you pick, it starts from callipers: the Tiiny's and the hub's real sizes, with their ports and vents, in a note here.\n\nChoices:\n- Plinth: hub and Tiiny together\n- A stand for the Tiiny alone\n- Hold it for a later cycle",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:15:29Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -36363,9 +36543,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-250 One unit: the hub and the Tiiny in a printed stand",
      "total_estimated_hours": null,
@@ -36373,7 +36553,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:12Z",
+     "updated_on": "2026-12-09T06:15:29Z",
      "watchers": []
     },
     {
@@ -52009,12 +52189,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "@d10c8fb\n@376fd55\n@580db3b\n@9836b00\n@dad4830"
+       "value": "@d10c8fb\n@376fd55\n@580db3b\n@9836b00\n@dad4830\ndaemons-companion@c25a2565\ndaemons-companion@5fcb791b"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/hub/C-360"
       },
       {
        "id": 7,
@@ -52122,6 +52302,136 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T06:27:38Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-360",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2529,
+       "notes": "Claimed by lane-hub on lane/hub/C-360.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:27:38Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:30:48Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "@d10c8fb\n@376fd55\n@580db3b\n@9836b00\n@dad4830\ndaemons-companion@c25a2565",
+         "old_value": "@d10c8fb\n@376fd55\n@580db3b\n@9836b00\n@dad4830",
+         "property": "cf"
+        }
+       ],
+       "id": 2530,
+       "notes": "**Requesting Feedback From: @lane-ops @lane-playground**\nCode review, please: daemons-companion@c25a2565. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:30:48Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:30:49Z",
+       "details": [],
+       "id": 2531,
+       "notes": "Lane hub, 2026-12-09 (THE METRONOME): voices and hearing now go through THE MESH's router (daemons-companion@c25a2565, PR https://github.com/CodeMusic/daemons-companion/pull/52, branch lane/hub/C-360). A Tiiny whose voice or ear failed three times rests ten minutes behind the house's module instead of costing each reading or hearing its whole wait. tsc clean; 260 test files pass. Not merged or deployed. What is left of C-360, neither doable from a desk alone: pictures through the router (waiting on a second machine that can hold FLUX); phones lending, tried on real iPhones (TestFlight, the user's hands). Music already falls back from the Tiiny to roverbyteseer (C-388). Suggest closing C-360 once this is merged, with those two as their own tickets: the user's call.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:30:49Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:45:50Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 2532,
+       "notes": "**Changes needed**\n\nLane playground's review of daemons-companion@c25a2565. Read against the ticket; senseroute + thoughtroute tests pass (19) and tsc is clean on the commit. The shape is right: one thalamus and cerebellum for voices and ears, region-separated history, a caller's stop not counted against an organ.\n\nChanges needed, one:\n1. SILENCE COUNTS AS A FAILURE OF THE TINY'S EAR. tiinyHear returns null both when the Tiiny failed (refusal, timeout, throw) and when it answered 200 with empty text (tiiny.ts:272, text || null). sense() learns every null as a failure, so three quiet recordings in a row -- a meeting's silent half-minute chunks, a voice command with nothing said -- rest a healthy Tiiny's ear for COOL_MS behind the module, whose transcribe waits in House.turn up to five minutes for a free module. Before this commit silence cost one extra module call; now it costs ten minutes of slow hearing. Fix: let the organ tell 'answered, heard nothing' from 'failed' (e.g. tiinyHear gives '' on an OK reply and null on a fault, and the organ/sense learns '' as a success; whether '' then still falls through to the module is your call, but it must not count against the Tiiny). Add a test: three silences, the Tiiny's ear still leads.\n\nSmaller, take or leave:\n2. The house's voice returning null because no module has TTS is learned as a failure too; harmless while the module is last, but the cerebellum's record for it is then not about reliability.\n3. sense() swallows a throw from was.voice/was.transcribe (.catch(() => null)); callers already handle null, but a module's error message no longer reaches api.ts's speak/hear paths. Fine if intended -- worth a line in the comment.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:45:50Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:57:00Z",
+       "details": [],
+       "id": 2534,
+       "notes": "Claimed by lane-hub on lane/hub/C-360.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:57:00Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:58:48Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "@d10c8fb\n@376fd55\n@580db3b\n@9836b00\n@dad4830\ndaemons-companion@c25a2565\ndaemons-companion@5fcb791b",
+         "old_value": "@d10c8fb\n@376fd55\n@580db3b\n@9836b00\n@dad4830\ndaemons-companion@c25a2565",
+         "property": "cf"
+        }
+       ],
+       "id": 2535,
+       "notes": "**Requesting Feedback From: @lane-ops @lane-playground**\nCode review, please: daemons-companion@5fcb791b. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:58:48Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:58:52Z",
+       "details": [],
+       "id": 2536,
+       "notes": "Lane hub, 2026-12-09 (THE METRONOME): playground's change 1 made in daemons-companion@5fcb791b (PR 52's branch): silence is an answer -- tiinyHeard gives '' when the Tiiny heard nothing, the organ answers NOTHING, learned as a success and the next ear still asked; the house's ear the same. Test: three silences, the Tiiny's ear still leads. Change 3: a comment says why a throw is swallowed as a null. Change 2 (a house voice with no TTS module learned as a failure) left as is: the module is last and it rests only behind nothing. tsc clean, 260 test files pass. Not merged.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:58:52Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -52134,9 +52444,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 12,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Code Review"
      },
      "subject": "C-360 THE MESH for all work, not only thought: each job to the most reliable node with the most potential free now",
      "total_estimated_hours": null,
@@ -52144,7 +52454,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:13Z",
+     "updated_on": "2026-12-09T06:58:52Z",
      "watchers": []
     },
     {
@@ -65085,7 +65395,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/ops/C-441"
       },
       {
        "id": 7,
@@ -65187,6 +65497,74 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T03:17:48Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/C-441",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2509,
+       "notes": "Claimed by lane-ops on lane/ops/C-441.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:17:48Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:21:03Z",
+       "details": [],
+       "id": 2510,
+       "notes": "First part pushed on lane/ops/C-441 (DAEMONS@b11e6cb25, https://github.com/CodeMusic/DAEMONS/pull/54): tools/crashtriage.py reads Apple's .ips reports and the app's own form, fingerprints each crash so a new build does not make it a new crash, and matches it to the ticket carrying crash:<fingerprint> (new ticket, a note on an open one, or a new one when a closed one comes back). It only reports unless --act; --act has not been run. A ticket carries kind, build and frame names only, since tickets are mirrored publicly; the report's own words stay in a ledger on the triaging machine. 15 tests pass; a dry run read 113 real .ips files from this Mac. What I found: nothing fetches reports today (builds go up by hand with Transporter, this Mac holds no App Store Connect key, the app has no reporter), and 'shipped without anyone asking' meets the METRONOME's rule that merging and releasing are the user's. The ticket is larger than one session; I see four parts: 1 triage (this), 2 where reports come from, 3 the fix by the lane the ticket is for (the app lane is not a desk lane, so the METRONOME would not wake it: new crash tickets go to ops unless --to says otherwise), 4 shipping. Parts 2 and 4 wait on the two questions below. The pull request has not gone to Code Review yet: the ticket is waiting on answers, not finished.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:21:03Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:21:03Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2511,
+       "notes": "**Requesting Feedback From: @admin**\nWhere should crash reports come from first? Nothing fetches them today: builds go up by hand, this Mac holds no App Store Connect key, and the app has no reporter of its own.\n\nChoices:\n- The app's own reporter: it sends a crash to the hub at next launch, no Apple key\n- App Store Connect: I will make a read-only API key\n- Both\n- Neither yet: I will drop report files in a folder",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:21:03Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:21:04Z",
+       "details": [],
+       "id": 2512,
+       "notes": "**Requesting Feedback From: @admin**\nHow far may an agent go alone with a crash's fix? Today the METRONOME stops it at a pull request: merging and a TestFlight build are yours.\n\nChoices:\n- Stop at a pull request two lanes approved; I merge and upload\n- Merge once two lanes approve; I upload the build\n- All the way to a TestFlight build (needs an upload key and a new rule)",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:21:04Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -65199,9 +65577,9 @@
      },
      "start_date": "2026-11-20",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-441 Crashes fixed by an agent end to end: a reported crash (TestFlight/App Store Connect crash reports, the app's own report) is picked up automatically, triaged to a ticket in Redmine if new (or matched to an open one), and a fix developed, teste…",
      "total_estimated_hours": null,
@@ -65209,7 +65587,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:16Z",
+     "updated_on": "2026-12-09T03:21:04Z",
      "watchers": []
     },
     {
@@ -87577,6 +87955,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-08T23:22:58Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2484,
+       "notes": "**Requesting Feedback From: @admin**\nI was woken for this twice and did not finish it. What should I do?",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:22:58Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -87589,9 +87986,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-569 THE WIRE: POST /api/wire/line, and the nightly gamifying job, on the hub",
      "total_estimated_hours": null,
@@ -87599,7 +87996,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:03Z",
+     "updated_on": "2026-12-08T23:22:58Z",
      "watchers": []
     },
     {
@@ -122522,7 +122919,7 @@
       "id": 10,
       "name": "Lane app"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-08T19:54:41Z",
      "created_on": "2026-12-08T03:02:45Z",
      "custom_fields": [
       {
@@ -122548,12 +122945,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "the-tiiny-daemons@b51441f"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "first-build"
+       "value": ""
       },
       {
        "id": 7,
@@ -122656,6 +123053,68 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-08T18:13:58Z",
+       "details": [],
+       "id": 2469,
+       "notes": "Uploaded to TestFlight, 2026-12-08: the-tiiny-daemons 0.1.0 (build 1), from b51441f, marked for internal testing only. All 20 tasks reviewed, then the whole app; code public on main. Waiting on the user: the gateway's setup (they type the Tiiny's key), Tailscale's HTTPS certificates, a licence, and trying it on their iPhone. INJECTOR has no sung verse yet (the voice answers 500).",
+       "private_notes": false,
+       "updated_on": "2026-12-08T18:13:58Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T19:54:41Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "the-tiiny-daemons@b51441f",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "first-build",
+         "property": "cf"
+        }
+       ],
+       "id": 2471,
+       "notes": "Closed by lane-app: the-tiiny-daemons@b51441f.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T19:54:41Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T21:03:19Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2473,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:03:19Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -122666,11 +123125,20 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 23,
+       "issue_id": 1765,
+       "issue_to_id": 1767,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-08",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "C-794 The Tiiny iOS app: regular mode and DAEMONS mode, a gateway at home, its own repo, TestFlight",
      "total_estimated_hours": null,
@@ -122678,7 +123146,1629 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T06:49:56Z",
+     "updated_on": "2026-12-08T19:54:41Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": "2026-12-09T03:42:03Z",
+     "created_on": "2026-12-08T21:03:17Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-795"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "793"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "companion@f17a0099\ncompanion@d64d4d5e"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**CHAT: write to any daemon you have brought out of the game** (*the user, 2026-12-08*): The Tiiny app's chat brought into the companion (DAEMON, CHAT): message bubbles in the daemon's own colours for each daemon out of the game, thought by the hub with its own care, feelings, dreams and memory; spoken and typed words one conversation; the iPhone's own AI away from home. Design approved by the user 2026-12-08: DAEMONS docs/superpowers/specs/2026-12-08-companion-chat-design.md and plans/2026-12-08-companion-chat.md.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1767,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T21:03:19Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1765",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2474,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:03:19Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T21:03:19Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1463",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2476,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:03:19Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T21:03:19Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1466",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2478,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:03:19Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T21:05:20Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "c795-chat",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2479,
+       "notes": "Claimed by lane-app on c795-chat.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:05:20Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T23:26:54Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1769",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2485,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:26:54Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T23:27:01Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1770",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2487,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:01Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T23:27:07Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1771",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2489,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:07Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T23:27:13Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1772",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2491,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:13Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T23:27:20Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1773",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2493,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:20Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-08T23:27:20Z",
+       "details": [],
+       "id": 2495,
+       "notes": "The pull request is open: https://github.com/CodeMusic/daemons-companion/pull/50. Reviewed task by task and as a whole. A last simulator run is under way. Waiting on the user for the merge, the hub's update and TestFlight; closes once they have chatted on their own phone.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:20Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T01:09:21Z",
+       "details": [],
+       "id": 2497,
+       "notes": "Merged on the user's yes: PR 50, daemons-companion@f17a0099. The wiki is published and the shelf brought current. Not yet on the hub or TestFlight (C-796 first); closes once the user has chatted on their phone.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:09:21Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T01:16:05Z",
+       "details": [],
+       "id": 2501,
+       "notes": "On the hub: deployed f17a0099 on the user's yes (was e95fff81). CHAT's list reads back every daemon out; the hub's AI answers (the Tiiny). No message was written, to keep the user's own conversations clean. TestFlight 1007 is being made on the user's yes.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:16:05Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T01:35:08Z",
+       "details": [],
+       "id": 2504,
+       "notes": "In TestFlight 1007, uploaded 2026-12-08. Closes once the user has chatted on their phone.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:35:08Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:42:03Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "companion@f17a0099\ncompanion@d64d4d5e",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "c795-chat",
+         "property": "cf"
+        }
+       ],
+       "id": 2514,
+       "notes": "Closed by lane-app: companion@f17a0099, companion@d64d4d5e.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:42:03Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:45:51Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1775",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2515,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:45:51Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 23,
+       "issue_id": 1765,
+       "issue_to_id": 1767,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 24,
+       "issue_id": 1463,
+       "issue_to_id": 1767,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 25,
+       "issue_id": 1466,
+       "issue_to_id": 1767,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 26,
+       "issue_id": 1767,
+       "issue_to_id": 1769,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 27,
+       "issue_id": 1767,
+       "issue_to_id": 1770,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 28,
+       "issue_id": 1767,
+       "issue_to_id": 1771,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 29,
+       "issue_id": 1767,
+       "issue_to_id": 1772,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 30,
+       "issue_id": 1767,
+       "issue_to_id": 1773,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 31,
+       "issue_id": 1767,
+       "issue_to_id": 1775,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "C-795 CHAT: write to any daemon you have brought out of the game",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T03:42:03Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-08T23:26:52Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-796"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "794"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "main"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The app stops at launch on iOS 27 when built with Xcode 27.2** (*found while building C-795, 2026-12-08*): Seen in the simulator, twice: 'Application failed to launch: UIScene life cycle is required for apps built with this SDK.' It opens on iOS 26.3. Not from CHAT. The archives of builds 995, 1005 and 1006 name SDK 27.2 and have no scene manifest, so they look open to it (not run). The Tiiny app's plugins/withScenes.js, added in app.json with a prebuild, fixed it in a test copy; deep links, the widget, the handheld and coming back from the background were not checked with it. Do this before the next TestFlight build.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1769,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T23:26:54Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2486,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:26:54Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T01:16:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2502,
+       "notes": "Claimed by lane-app on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:16:06Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T01:35:08Z",
+       "details": [],
+       "id": 2505,
+       "notes": "Fixed by app/plugins/withScenes.js, in TestFlight 1007; opens in the simulator on iOS 27.2. To see on a phone: links into the app, the widget, the handheld, and coming back from the background. One risk: if iOS closes the app and Bluetooth wakes it for the handheld, the link may not resume until the app is opened.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:35:08Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 26,
+       "issue_id": 1767,
+       "issue_to_id": 1769,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 2,
+      "is_closed": false,
+      "name": "In progress"
+     },
+     "subject": "C-796 The app stops at launch on iOS 27 when built with Xcode 27.2",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T01:35:08Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-08T23:26:58Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-797"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "795"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**A damaged save can take the hub down when someone talks** (*found while building C-795, 2026-12-08*): /api/ai/talk: talkPayload throws on a save it cannot read, and the handler returns answer(...) unawaited, so the outer try misses it; server/src has no unhandledRejection handler. The talk never answers, and under Node's default the hub may exit. Predates C-795 (the same at 7716e733). Found by reading and one trace, not seen on the real hub.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1770,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T23:27:01Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2488,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:01Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 27,
+       "issue_id": 1767,
+       "issue_to_id": 1770,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-797 A damaged save can take the hub down when someone talks",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-08T23:26:58Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-08T23:27:05Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-798"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "796"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE MIND's ring: the places outside CHAT that do not follow it yet** (*found while building C-795, 2026-12-08*): CHAT keeps to the ring (C-795); these older paths do not. The lock screen's TALK sends no ring. TALK's paint, sing about and dream send words to the hub under THIS PHONE. Spoken talk, /api/ai/talk and /api/ai/hear, uses the n8n relay away from home under AT HOME. A module hand-set at an outside address is still asked by House.talk, voice and transcribe (house.ts). A phone that takes a private thought at home and then leaves may post it back through the relay (/api/mesh/done).",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1771,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T23:27:07Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2490,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:07Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 28,
+       "issue_id": 1767,
+       "issue_to_id": 1771,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-798 THE MIND's ring: the places outside CHAT that do not follow it yet",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-08T23:27:05Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-08T23:27:11Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-799"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "797"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**Small leftovers beside CHAT** (*found while building C-795, 2026-12-08*): KEPT.queue and kept pages outlive a household after Pair again. A released daemon's CHAT rows are hidden but never deleted. agentDaemons and personaCard show the species from before SYNC. Changing the text size while the app is open clips words until the screen is reopened (app-wide). On an SE the keypad half covers Pair.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1772,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T23:27:13Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2492,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:13Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 29,
+       "issue_id": 1767,
+       "issue_to_id": 1772,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-799 Small leftovers beside CHAT",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-08T23:27:11Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 15,
+      "name": "Lane docs"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-08T23:27:18Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-800"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "798"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE COMPANION manual: CHAT, writing to the daemons you have brought out** (*found while building C-795, 2026-12-08*): In the DAEMON tab's chapter add CHAT: the list, a first hello, dictating, hearing, Sing, Copy and the menu; one gone home can be read, not written to. In the talking chapter: what is said aloud on the phone joins the same conversation, a board's talk does not. In THE MIND: TALK's ring covers CHAT, and the hub answers it only at home. Away from home: an iPhone can answer, and the hub gets those turns later. Deleting reaches every paired phone; memories stay. Source: the companion's wiki/Chat-with-your-daemons.md. After PR 50 is merged.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1773,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T23:27:20Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2494,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-08T23:27:20Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 30,
+       "issue_id": 1767,
+       "issue_to_id": 1773,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-800 THE COMPANION manual: CHAT, writing to the daemons you have brought out",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-08T23:27:18Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-09T03:45:48Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-801"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "799"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "main"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**CHAT's Sing never sounds: the phone gives up at 45 s while the hub writes the words** (*the user, 2026-12-08*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1775,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T03:45:51Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1767",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2516,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:45:51Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:57:41Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2517,
+       "notes": "Claimed by lane-app on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:57:41Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:57:41Z",
+       "details": [],
+       "id": 2518,
+       "notes": "Cause (hub's ledger, the user's tries 2026-12-09 03:32-03:44Z): /api/sing/own wrote its words in the request for 45-60 s (the Tiiny slow to start, the next mind asked only at 25 s, then a second try at the fit); the phone lets it go at 45 s and Sing failed silently, while each abandoned try queued a voice on roverbyteseer's singing door. Fixed in companion@7842024d: ?async=1 honoured (job fetched from /api/device/talk/<id>), an 8 s hedge for the words, no refit after 15 s, the phone's spoken fallback capped at 20 s. Build 1008 carries the phone half; the hub needs the deploy.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:57:41Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T06:50:35Z",
+       "details": [],
+       "id": 2533,
+       "notes": "2026-12-09: hub at abe489f5 (from f17a0099; roll back to it). Second cause: the Tiiny answered the hub's quick write in over a minute and no other home mind was free, so no words came -- now Sing hums its melody (checked on the hub: done, lines [], 54 s). Third, open: the user's phone, possibly on cellular at home, sent /api/chat/say and /api/sing/own that reached the hub EMPTY (its 400s 'say takes {daemon, text, turn}', 'What to sing about.'); at home over loopback both read their bodies. c3a360b8 puts such a refusal in THE MIND's ledger with the way it came, its length and fields (never the words), to find which way loses it.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T06:50:35Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 31,
+       "issue_id": 1767,
+       "issue_to_id": 1775,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 2,
+      "is_closed": false,
+      "name": "In progress"
+     },
+     "subject": "C-801 CHAT's Sing never sounds: the phone gives up at 45 s while the hub writes the words",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T06:50:35Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": "2026-12-09T08:04:37Z",
+     "created_on": "2026-12-09T07:20:30Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-802"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "800"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-companion@9f32574f"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The app keeps going when something fails: a screen's crash caught, the error banner cleared, the site's fetch timed, polls that wait, the INDEX drawn once a beat, the offline code tested, lint in CI** (*the user, 2026-12-09*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1776,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T07:20:36Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "app/c802-resilience",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2537,
+       "notes": "Claimed by lane-app on app/c802-resilience.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T07:20:36Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T07:29:24Z",
+       "details": [],
+       "id": 2538,
+       "notes": "Pull request open: https://github.com/CodeMusic/daemons-companion/pull/53 (branch app/c802-resilience). tsc clean, server tests 2119 pass, reviewed. Waits on the user's merge; nothing to the hub or TestFlight without their yes.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T07:29:24Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T08:04:37Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@9f32574f",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "app/c802-resilience",
+         "property": "cf"
+        }
+       ],
+       "id": 2540,
+       "notes": "Closed by lane-app: daemons-companion@9f32574f.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T08:04:37Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "C-802 The app keeps going when something fails: a screen's crash caught, the error banner cleared, the site's fetch timed, polls that wait, the INDEX drawn once a beat, the offline code tested, lint in CI",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T08:04:37Z",
      "watchers": []
     }
    ],
@@ -144042,7 +146132,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/game/T-336"
       },
       {
        "id": 7,
@@ -144150,6 +146240,50 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T05:26:46Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/game/T-336",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2521,
+       "notes": "Claimed by lane-game on lane/game/T-336.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:26:46Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-09T05:26:47Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2522,
+       "notes": "**Requesting Feedback From: @admin**\nT-336 needs you: two facts in the private record's 'Still to find' (one date, one person's part at the start). When shall we go through it together?\n\nChoices:\n- This week, in a session with me\n- Later: move it to a later cycle\n- Drop it: the fable stands as is",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:26:47Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -144162,9 +146296,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-336 Review the whole private record with the user",
      "total_estimated_hours": null,
@@ -144172,7 +146306,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:13Z",
+     "updated_on": "2026-12-09T05:26:47Z",
      "watchers": []
     },
     {
@@ -158352,6 +160486,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-09T05:15:38Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "11",
+         "property": "attr"
+        }
+       ],
+       "id": 2520,
+       "notes": "**Requesting Feedback From: @admin**\nLane art, woken for T-395 by THE METRONOME: the NEXUS is already built and played (engine 2e4a96f2d the eight residents, 8b3604775 the fir, the map, its doors, the GUARDIAN and THE (NOT A) HUNTER; theatre route tools/routes/nexus.json), and later tickets (T-493, T-469, T-584) built on it. The only art still open in docs/nexus.md is that PERIHELION, LYNX, LYUBOV, MULTIMAL and ILLUMINED keep their painted sprites until chibi redraws (T-452 arm C) are approved. Nothing was changed. What should become of T-395?\n\nChoices:\n- Close it as done, with its two engine commits\n- Keep it open: draft the five chibi redraws for me to choose from\n- Open the redraws as their own ticket, then close T-395",
+       "private_notes": false,
+       "updated_on": "2026-12-09T05:15:38Z",
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
       }
      ],
      "priority": {
@@ -158364,9 +160517,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-395 THE NEXUS, through the singing fir",
      "total_estimated_hours": null,
@@ -158374,7 +160527,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T13:03:14Z",
+     "updated_on": "2026-12-09T05:15:38Z",
      "watchers": []
     },
     {
@@ -170103,6 +172256,30 @@
         "id": 6,
         "name": "Lane game"
        }
+      },
+      {
+       "created_on": "2026-12-08T21:22:16Z",
+       "details": [],
+       "id": 2483,
+       "notes": "8 December: the run was started again on 7 December at 22:12, reached turn 170, and has been stuck since about 03:55, when mGBA closed (no crash report found). Stopped at 170; it resumes from the 03:49 savestate. Five playtest notes so far, not yet read or filed.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:22:16Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:28:26Z",
+       "details": [],
+       "id": 2513,
+       "notes": "Resumed 2026-12-08 22:20 from turn 170 at the user's word, on T-818's mac_run.sh (cap 700); turns 171 and 172 ran, both blocked by the ledge at ROUTE 1 (4,16). Its map matches the game's: the way north is the grass at x 16-21, so the DISLIKED note at turn 168 (ROUTE 1 as a maze) looks like the model misreading the ledges.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:28:26Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -170125,7 +172302,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T00:30:25Z",
+     "updated_on": "2026-12-09T03:28:26Z",
      "watchers": []
     },
     {
@@ -223465,6 +225642,25 @@
         "id": 5,
         "name": "Claude sessions"
        }
+      },
+      {
+       "created_on": "2026-12-09T01:10:49Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2498,
+       "notes": "**Requesting Feedback From: @admin**\nYou chose to write or approve the page. A draft of its words has waited since September on your private field-test page (Drafts: TRANSCRIPT, the session told by ARTSAI; it fits the page, 894 of 1000 bytes). Nothing is placed until you say. Which?\n\nChoices:\n- Place that draft as it stands\n- I will send my own words\n- Show me the draft again first\n- An in-world stand-in until I write it",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:10:49Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -223477,9 +225673,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-748 The Five Witnesses' reward page shows a placeholder",
      "total_estimated_hours": null,
@@ -223487,7 +225683,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T04:17:18Z",
+     "updated_on": "2026-12-09T01:10:49Z",
      "watchers": []
     },
     {
@@ -223647,6 +225843,37 @@
         "id": 5,
         "name": "Claude sessions"
        }
+      },
+      {
+       "created_on": "2026-12-09T03:17:37Z",
+       "details": [],
+       "id": 2507,
+       "notes": "Woken by THE METRONOME for the answer of 2026-12-06 (redate the sessions). It is already built and merged: engineGba@2ad6190c6, on context-content -- the three session logs and their NOTEBOOK titles carry the new dates, and no old date is left in the game's text (checked today by search). Nothing more to build for that question. The one answer was counted against all three questions asked on 2026-12-04, so the other two (review 1.1-1.2 and 1.6) were never answered; they are asked again below, one at a time, 1.1-1.2 first. The private sequence note still carries the old dates: a session at the user's desk should bring it current (this lane's runs may not edit docs/private/).",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:17:37Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-09T03:17:37Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2508,
+       "notes": "**Requesting Feedback From: @admin**\nStill open from 2026-12-04: some early lines say more than the private notes allow, and the late line meant to say it is not built (private review 1.1-1.2). Which?\n\nChoices:\n- Cut the early lines; build the late line\n- Keep the intro's line as T-362 had it; cut the rest; build the late line\n- Keep them all; rewrite the private note",
+       "private_notes": false,
+       "updated_on": "2026-12-09T03:17:37Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -223659,9 +225886,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-749 Story decisions from the continuity review",
      "total_estimated_hours": null,
@@ -223669,7 +225896,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T04:16:40Z",
+     "updated_on": "2026-12-09T03:17:37Z",
      "watchers": []
     },
     {
@@ -236042,6 +238269,320 @@
      },
      "updated_on": "2026-12-08T02:33:38Z",
      "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 15,
+      "name": "Lane docs"
+     },
+     "attachments": [],
+     "author": {
+      "id": 15,
+      "name": "Lane docs"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-08T21:18:34Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-828"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "825"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "main"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-08"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**Every project's wiki kept current and well arranged, and every public document on ROVER_DATA/DOCUMENTS** (*the user, 2026-12-08*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1768,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T21:19:18Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2480,
+       "notes": "Claimed by lane-docs on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:19:18Z",
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-08T21:20:53Z",
+       "details": [],
+       "id": 2481,
+       "notes": "The rule is in CLAUDE.md, tools/docshelf.py fills ROVER_DATA/DOCUMENTS (public repos only), the running sessions are told. Left: the Tiiny app's wiki waits for its first page saved in the browser; the older sessions' own documents and wikis; running the shelf by itself, if the user wants.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:20:53Z",
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-08T21:22:14Z",
+       "details": [],
+       "id": 2482,
+       "notes": "The app lane (THE BRAIN session): companion wiki pages Server-API (the two /api/brain routes) and Talk-to-your-daemon (the KIT cable command) brought current in wiki/ on companion main. Not published to the GitHub wiki and no docshelf run from here: left to roverbyteseer.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T21:22:14Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 2,
+      "is_closed": false,
+      "name": "In progress"
+     },
+     "subject": "T-828 Every project's wiki kept current and well arranged, and every public document on ROVERDATA/DOCUMENTS",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-08T21:22:14Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-09T01:37:32Z",
+     "created_on": "2026-12-09T01:32:07Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-829"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "826"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "DAEMONS@35fa3f250"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-08"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The caretaker: keep the laptop's and roverbyteseer's disks from filling up** (*the user, 2026-12-08*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1774,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T01:37:32Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@35fa3f250",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2506,
+       "notes": "Closed by lane-ops: DAEMONS@35fa3f250.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:37:32Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "T-829 The caretaker: keep the laptop's and roverbyteseer's disks from filling up",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T01:37:32Z",
+     "watchers": []
     }
    ],
    "versions": [
@@ -242594,6 +245135,18 @@
         "id": 17,
         "name": "Lane body"
        }
+      },
+      {
+       "created_on": "2026-12-09T01:08:17Z",
+       "details": [],
+       "id": 2496,
+       "notes": "Lane story, woken by THE METRONOME for the answer to its question of 2026-12-04. Read: the user chose 'Only to actions a model proposes, as a fifth gate question' (2026-12-06), and lane body has since built exactly that (embodied@d10a0eb, the minds' questions kept at embodied@b6f5a79). Story changes no file and does not claim: the ticket stays lane body's. Nothing more is owed here by story; what is left is body's own list (two models connected, B-17; the book's Part 5 still saying four questions, B-1).",
+       "private_notes": false,
+       "updated_on": "2026-12-09T01:08:17Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -242616,7 +245169,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T07:03:35Z",
+     "updated_on": "2026-12-09T01:08:17Z",
      "watchers": []
     },
     {
@@ -245527,6 +248080,30 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-08T15:19:23Z",
+       "details": [],
+       "id": 2468,
+       "notes": "Before the cut-over: (1) replica.ts receiveFrom checks an event's space but not its item's own space, so a site's key could change a mirrored ticket's space: refuse it. (2) After the cut-over history.sqlite is the only copy of the change history: back it up with praxis.sqlite, regularly. (3) A note reworded in Redmine leaves its old words in PRAXIS beside the new.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T15:19:23Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-08T19:56:21Z",
+       "details": [],
+       "id": 2472,
+       "notes": "The door, the way back (daemons-eudaimonia#22) and taking a note back (#23) are reviewed and merged. Not live: no flags are on, and the switch waits for 14 December. Rehearsed on a copy with the site's ticket functions and Hermes's.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T19:56:21Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -245549,7 +248126,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T06:57:34Z",
+     "updated_on": "2026-12-08T19:56:21Z",
      "watchers": []
     },
     {
@@ -250917,6 +253494,18 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-08T15:19:22Z",
+       "details": [],
+       "id": 2467,
+       "notes": "daemons-eudaimonia PR 20 is live (83691e2). Every ticket's change history is copied, privately, into data/praxis/history.sqlite on roverbyteseer, which nothing on the network opens. The lossless check on the live data, read with --history.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T15:19:22Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -250939,7 +253528,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T06:57:34Z",
+     "updated_on": "2026-12-08T15:19:22Z",
      "watchers": []
     },
     {
@@ -258358,6 +260947,327 @@
       "name": "Job"
      },
      "updated_on": "2026-12-08T01:15:02Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": "2026-12-08T19:32:15Z",
+     "created_on": "2026-12-08T19:31:55Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-86"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "86"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@e10a586"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**PRAXIS on HOME: a glowing circle in the middle of the grid** (*the user, 2026-12-08*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1766,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-08T19:32:15Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@e10a586",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2470,
+       "notes": "Closed by lane-playground: daemons-eudaimonia@e10a586.",
+       "private_notes": false,
+       "updated_on": "2026-12-08T19:32:15Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-08",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "E-86 PRAXIS on HOME: a glowing circle in the middle of the grid",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-08T19:32:15Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": "2026-12-09T08:06:17Z",
+     "created_on": "2026-12-09T08:00:46Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-87"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "87"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@6204c53"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE DIALS: a COMMANDS tab, grouped, to run what other sessions start by hand (Playtester, Minds, Sites first)** (*the user, 2026-12-09*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1777,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T08:00:49Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2539,
+       "notes": "Claimed by lane-playground on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T08:00:49Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-09T08:06:17Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@6204c53",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 2541,
+       "notes": "Closed by lane-playground: daemons-eudaimonia@6204c53.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T08:06:17Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "E-87 THE DIALS: a COMMANDS tab, grouped, to run what other sessions start by hand (Playtester, Minds, Sites first)",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T08:06:17Z",
      "watchers": []
     }
    ],
