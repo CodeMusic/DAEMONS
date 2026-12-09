@@ -79,3 +79,9 @@ CHAT in the iPhone simulator, at 22e5d581, with made-up daemons and stand-in ans
 CHAT in the iPhone simulator, at 22e5d581, with made-up daemons and stand-in answers: the list, meeting one, talking, dark, one gone home; the hub away, singing, deleting.
 
 ![8Dec2026 - C795 - CHAT in the simulator - 13](8Dec2026%20-%20C795%20-%20CHAT%20in%20the%20simulator%20-%2013.png)
+
+### 8Dec2026 - C795 - CHATs last screen fixes - 14
+
+CHAT in the simulator: long messages whole, the largest text, and earlier messages with the hub away
+
+![8Dec2026 - C795 - CHATs last screen fixes - 14](8Dec2026%20-%20C795%20-%20CHATs%20last%20screen%20fixes%20-%2014.png)
