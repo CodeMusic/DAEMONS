@@ -99,7 +99,7 @@ class Decide(unittest.TestCase):
         self.assertEqual(self.lanes([ready("ops")]), ["ops"])
 
     def test_everyone_held(self):
-        for k in ({"stop": True}, {"usage": {}}, {"usage": {"week": 71}}, {"usage": {"week": 10, "5h": 61}}):
+        for k in ({"stop": True}, {"usage": {}}, {"usage": {"week": 96}}, {"usage": {"week": 10, "5h": 61}}):
             self.assertEqual(self.lanes([ready("ops")], **k), [], k)
 
     def test_one_lane_held(self):
@@ -110,7 +110,7 @@ class Decide(unittest.TestCase):
         wake, skip, _ = decide([ready("ops"), ready("art", 2)], closed="outside working hours")
         self.assertEqual((wake, skip["ops"], skip["art"]), ([], "outside working hours", "outside working hours"))
         # FERMATA lifts the clock only: the usage limits and STOP still say why
-        self.assertEqual(decide([ready("ops")], usage={"week": 71}, closed=None)[1]["ops"], "the week's use is 71%, over 70%")
+        self.assertEqual(decide([ready("ops")], usage={"week": 96}, closed=None)[1]["ops"], "the week's use is 96%, over 95%")
         self.assertEqual(decide([ready("ops")], stop=True, closed="outside working hours")[1]["ops"], "STOP is on")
         self.assertEqual(self.lanes([ready("ops")], closed=None), ["ops"])
 
