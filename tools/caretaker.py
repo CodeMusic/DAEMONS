@@ -324,7 +324,10 @@ def main():
         say(f"{left:.0f} GB free")
         opened = open_paths()
         if opened:
-            clear_caches(opened)
+            # once a day, or every time when it is short: a Mac that sits just under CLEAN would never keep a cache
+            if left < ALARM or time.time() - state.get("cleared", 0) > DAY:
+                state["cleared"] = time.time()
+                clear_caches(opened)
             clear_scratch(opened)
             clear_trees(opened)
         left = free()
