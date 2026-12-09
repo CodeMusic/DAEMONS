@@ -41,9 +41,9 @@ def woke(lane, key, ticket="T-1", kind="ready", at=NOW):
     return {"at": at, "lane": lane, "ticket": ticket, "kind": kind, "key": key}
 
 
-def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None):
+def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None, cap=None):
     return m.decide(cs, LANES, locks or {}, set(busy), stop, set(stop_lanes), settings or {}, prs or {}, st or state(),
-                    {"week": 10} if usage is None else usage, NOW, away, closed)
+                    {"week": 10} if usage is None else usage, NOW, away, closed, cap)
 
 
 def ready(lane, n=1, where=""):
@@ -110,9 +110,32 @@ class Decide(unittest.TestCase):
         wake, skip, _ = decide([ready("ops"), ready("art", 2)], closed="outside working hours")
         self.assertEqual((wake, skip["ops"], skip["art"]), ([], "outside working hours", "outside working hours"))
         # FERMATA lifts the clock only: the usage limits and STOP still say why
-        self.assertEqual(decide([ready("ops")], usage={"week": 96}, closed=None)[1]["ops"], "the week's use is 96%, over 95%")
+        self.assertEqual(decide([ready("ops")], usage={"week": 96}, closed=None)[1]["ops"], "over usage cap (96% ≥ 95%)")
         self.assertEqual(decide([ready("ops")], stop=True, closed="outside working hours")[1]["ops"], "STOP is on")
         self.assertEqual(self.lanes([ready("ops")], closed=None), ["ops"])
+
+    def test_the_caps_are_the_users_and_fermata_never_lifts_them(self):
+        why = lambda **k: decide([ready("ops")], **k)[1].get("ops")   # noqa: E731
+        self.assertEqual(why(usage={"week": 80}, cap=(80, 95)), "over usage cap (80% ≥ 80%)")
+        self.assertIsNone(why(usage={"week": 79}, cap=(80, 95)))
+        self.assertEqual(why(usage={"week": 10, "credit": 95}), "over credit usage cap (95% ≥ 95%)")
+        self.assertEqual(why(usage={"week": 10, "credit": 30}, cap=(95, 30)), "over credit usage cap (30% ≥ 30%)")
+        self.assertIsNone(why(usage={"week": 10, "credit": None}, cap=(95, 0)))   # credits not read: no credit check
+        home = m.HOME
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                m.HOME = Path(d)
+                for bad in ({}, {"caps": None}, {"caps": {"usage": 100, "credit": True}}, {"caps": {"usage": "80"}}, [], None):
+                    self.assertEqual(m.caps(bad), (m.USE_WEEK, m.USE_CREDIT), bad)
+                self.assertEqual(m.caps({"caps": {"usage": 50, "credit": 40}}), (50, 40))
+                self.assertEqual(m.caps({}), (m.USE_WEEK, m.USE_CREDIT))   # read, not kept: only a --take keeps them
+                self.assertEqual(m.caps({"caps": {"usage": 50, "credit": 40}}, keep=True), (50, 40))
+                # the site down, old or wrong: the last caps it said, never the looser defaults
+                for gone in ({}, None, {"caps": {"usage": "x"}}):
+                    self.assertEqual(m.caps(gone), (50, 40), gone)
+                self.assertEqual(m.caps({"caps": {"usage": 90, "credit": "x"}}), (90, 40))
+        finally:
+            m.HOME = home
 
     def test_off_shift(self):
         wake, skip, _ = m.decide([ready("ops")], LANES, {}, set(), False, set(), {}, {}, state(), {"week": 10}, NOW,

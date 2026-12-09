@@ -44,7 +44,8 @@ DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub")
 ENGINE_LANES = ("game", "story", "audio", "art")
 ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
 # DRAFT, the builder's to tune (FRM/README.md)
-AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 95, 2, 2   # USE_WEEK 95: the user, 2026-12-09 (a credit reset the week)
+AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 95, 2, 2
+USE_CREDIT = 95   # USE_WEEK and USE_CREDIT are the user's on EUDAIMONIA (E-88, 2026-12-09); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
 KINDS = ("answer", "question", "unfinished", "ready")
 REPOS = {"DAEMONS": "DAEMONS", "engineGba": "pokefirered-daemons", "engineAi": "gpt-play-pokemon-firered-daemons",
@@ -144,7 +145,7 @@ def live_locks(now, beats):
     out = {}
     for f in (HOME / "metronome").glob("*.json"):
         lock = read(f, {})
-        if f.stem in ("state", "settings") or "ticket" not in lock:
+        if f.stem in ("state", "settings", "caps") or "ticket" not in lock:
             continue
         # alive by its own beats, or by presence_beat.py's for any session of the lane on this machine
         if now - max(lock["at"], beats.get(f.stem, (0, 0))[0]) < STALE:
@@ -213,9 +214,25 @@ def candidates(issues, full, waiting, by_user, cycle, state):
     return out, reserved
 
 
-def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None):
+def caps(got, keep=False):
+    """(the usage cap, the credit usage cap): THE COMPANY's, as EUDAIMONIA says them now (E-88); when it can't be read,
+    the last it said (kept in caps.json), so a cap the user lowered is never lifted by the site being down; the defaults
+    only when it never has. Each cap on its own."""
+    ok = lambda v: isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 99   # noqa: E731
+    c = got.get("caps") if isinstance(got, dict) else None
+    last = read(kept("caps"), {})
+    out = tuple(c[k] if isinstance(c, dict) and ok(c.get(k)) else last[k] if isinstance(last, dict) and ok(last.get(k)) else d
+                for k, d in (("usage", USE_WEEK), ("credit", USE_CREDIT)))
+    if keep and isinstance(c, dict) and all(ok(c.get(k)) for k in ("usage", "credit")):
+        write(kept("caps"), {"usage": c["usage"], "credit": c["credit"]})
+    return out
+
+
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
-    working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts."""
+    working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
+    cap, the credit usage cap), caps() above."""
+    week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
     skip, gave_up, order = {}, [], []
     wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
     every = None
@@ -223,8 +240,10 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         every = "STOP is on"
     elif usage.get("week") is None:
         every = "the plan's use is not known"
-    elif usage["week"] > USE_WEEK:
-        every = f"the week's use is {usage['week']:g}%, over {USE_WEEK}%"
+    elif usage["week"] >= week_cap:
+        every = f"over usage cap ({usage['week']:g}% \u2265 {week_cap}%)"
+    elif usage.get("credit") is not None and usage["credit"] >= credit_cap:
+        every = f"over credit usage cap ({usage['credit']:g}% \u2265 {credit_cap}%)"
     elif (usage.get("5h") or 0) > USE_5H:
         every = f"the 5-hour use is {usage['5h']:g}%, over {USE_5H}%"
     elif closed:
@@ -357,7 +376,7 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h}, now, away_lanes(rm, on), closed)
+        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away_lanes(rm, on), closed, caps(on, args.take))
     if args.take:
         wake = wake[:1]
         for c in wake:
@@ -462,6 +481,7 @@ def main():
     d = sub.add_parser("due")
     d.add_argument("--usage-week", type=float, help="percent of the plan's week used; not given, nobody is woken")
     d.add_argument("--usage-5h", type=float, help="percent of the 5-hour window used, where the plan has one")
+    d.add_argument("--usage-credit", type=float, help="percent of the usage credits spent, where they are on (E-88)")
     d.add_argument("--take", action="store_true", help="take the lock of each lane to wake")
     t = sub.add_parser("tidy")
     t.add_argument("--act", action="store_true")

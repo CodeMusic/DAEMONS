@@ -10,7 +10,9 @@ You start in the shared checkout, `~/Projects/DAEMONS`. Never edit in it or swit
 2. `python3 tools/metronome.py tidy --act`.
 3. Read the plan's use with `mcp__ccd_session_mgmt__get_usage`. Then
    `python3 tools/metronome.py due --take --usage-week P`, P being "Weekly · all models", with `--usage-5h P` too where the
-   plan has a 5-hour window. If the use could not be read, leave P out: nobody is woken.
+   plan has a 5-hour window. Add `--usage-credit C`, C being `plan.extraUsage.percentUsed`, only when
+   `plan.extraUsage.enabled` is true and that percent is there; otherwise leave `--usage-credit` out (there is then no
+   credit check). If the week's use could not be read, leave `--usage-week` out: nobody is woken.
 4. If it says `"groom"`, do grooming's apply first (below).
 5. If `"wake"` is empty, end at once, in one line. Keep no task list.
 6. Otherwise it names one lane, whose lock is now taken. Give this session its `session_title`
