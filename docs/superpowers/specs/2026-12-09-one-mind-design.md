@@ -113,7 +113,8 @@ Mood = { glad, mad, sad, afraid, companionship, belonging, engagement, excitemen
 
 The meanings are the Tiiny spec's table (glad: joyless .. delighted; companionship: lonely .. close to you; belonging:
 uncared for .. cared for, at home; and so on). Old values map across once: GLAD, MAD and SAD 0..100 become 0..10;
-CALM's far side becomes **afraid** (CALM -100 is afraid 10; CALM 100 is afraid -10).
+CALM's far side becomes **afraid** (afraid = -CALM / 10, rounded half away from zero: CALM -100 is afraid 10; CALM 100 is afraid -10; GLAD, MAD and SAD
+likewise divide by 10).
 
 **How a mood moves.** Each mood is kept as `(value, at)`. Read at any moment, it lies on a straight line from `value`
 at `at` to the base, reached after **4 hours** (the user's number for the Tiiny, 2026-12-07) [call: the Tiiny's
@@ -279,7 +280,8 @@ bytes plus 30 in two other unused fields, 77 in all; found by the adapters desig
 `toughRibbon` (15 bits, never awarded or drawn in FRLG). Proposed there, and taken here as a [call]: drift packed base 9
 (16 bits, the full fence of 4 for each trait), the thought's axis and rounds (5), time alone at the stamp for RESTLESS
 (6), a format bit (1), 2 spare. A daemon traded in from a cartridge with contest ribbons would carry ranks there; the
-format bit says whose they are, as T-471's bit does for BEAUTY. With these the game **does** ruminate (without the
+format bit says whose they are, as T-471's bit does for BEAUTY. Before building, every read and write of these fields in
+the engine is to be listed (`grep` for `filler` and each `*Ribbon`), as was done for `filler` bit 0. With these the game **does** ruminate (without the
 why) and keeps its drift; it applies a trauma itself, and the companion works out slow drift at SYNC, where the clock
 and the log are.
 
