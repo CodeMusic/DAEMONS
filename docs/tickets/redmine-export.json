@@ -52432,6 +52432,30 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-10T05:15:49Z",
+       "details": [],
+       "id": 2554,
+       "notes": "**Approve** -- Lane ops's review of daemons-companion@5fcb791b, against the ticket and playground's change 1: approve. tiinyHeard gives '' on an OK reply and null on a fault; the Tiiny's organ turns '' into NOTHING, which sense() learns as a success (value != null) and then asks the next ear, so silence no longer rests a healthy ear. The house's ear gets the same treatment. tiinyHear keeps its old '' -> null contract and house.transcribe still returns string | null, so api.ts's callers (lines 1178, 2384, 4011-12, 4229-4453) are untouched. On the commit itself, in a detached worktree: senseroute + thoughtroute tests pass (13), tsc --noEmit clean. Change 2 left as is is fine while the module stays last. Not merged: that is the user's.",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:15:49Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-10T05:27:17Z",
+       "details": [],
+       "id": 2562,
+       "notes": "**Approve** -- Lane playground's review of daemons-companion@5fcb791b, against the ticket and my change 1: approve. tiinyHeard gives '' on an OK reply and null on a refusal, a missing ASR or a throw; tiinyHear keeps its old null for its other callers. Both ears now map '' to NOTHING, which sense() learns as a success and then still asks the next ear, so silence no longer rests a healthy Tiiny. The house's transcribe gives null only when no module can hear and '' when it heard nothing, so its mapping is right too. The caller still sees null when every ear heard silence, as before. The new test covers both paths (three silences keep the Tiiny first; two silent ears give null after asking each once). One small point, not blocking: a silent answer is usually quick, so it is learned as a fast success and nudges the ear's latency down. Harmless now, but worth knowing if the cerebellum ever weighs speed more. I read the diff and did not run the suite here.",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:27:17Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -52454,7 +52478,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-09T06:58:52Z",
+     "updated_on": "2026-12-10T05:27:17Z",
      "watchers": []
     },
     {
@@ -122333,6 +122357,18 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-09T22:53:02Z",
+       "details": [],
+       "id": 2553,
+       "notes": "The user, 2026-12-09: moods are EIGHT (glad, mad, sad, afraid, companionship, belonging, engagement, excitement) plus RESTLESS kept as a drive; every value -10 to 10. This ticket is now part of one shared mind for every platform: see the new Quest ticket related here.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T22:53:02Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -122364,7 +122400,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T06:20:16Z",
+     "updated_on": "2026-12-09T22:53:02Z",
      "watchers": []
     },
     {
@@ -124549,6 +124585,42 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-09T15:25:20Z",
+       "details": [],
+       "id": 2543,
+       "notes": "Found 2026-12-09: (1) the n8n relay's Forward node had Send Body as a formula; n8n's HTTP node takes no formula there (noDataExpression), so it hid the JSON body and every POST through the relay reached the hub empty -- the 'What to sing about.' and 'say takes {daemon, text, turn}' refusals. Repo file fixed (companion c3a3782c: Send Body always on); the LIVE relay still needs the same switch, waiting on the user. (2) On home Wi-Fi the words came in 4 s but the singing door took 2 min 34 s; CHAT now waits 25 s for the sung voice, then shows the words on the melody. TestFlight 1009 building.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:25:20Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T15:51:01Z",
+       "details": [],
+       "id": 2547,
+       "notes": "Live relay fixed 2026-12-09 with the user's yes: Send Body on in the active version of 'DAEMONS companion -- relay (C-56)' (node backup in n8n's volume, relay-forward-backup-2026-12-09.json). POST and GET still reach the hub. TestFlight 1009 uploaded. Waiting on the user's try on cell and Wi-Fi to close.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:51:01Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-09T16:47:56Z",
+       "details": [],
+       "id": 2549,
+       "notes": "Second try (1009, 2026-12-09 11:39): away, the phone had rested the relay after a 5xx and failed at once without asking it -- now only the relay's own failure rests it (1ee69a5c). At home the Tiiny did not answer ARTSAI's words in 60 s (it wrote two others in 3-10 s a minute before) -- CHAT's words now waited on 25 s, then it hums. Hub at 2be231a2; TestFlight 1010 building.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T16:47:56Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -124580,7 +124652,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-09T06:50:35Z",
+     "updated_on": "2026-12-09T16:47:56Z",
      "watchers": []
     },
     {
@@ -172280,6 +172352,56 @@
         "id": 6,
         "name": "Lane game"
        }
+      },
+      {
+       "created_on": "2026-12-10T05:24:41Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1781",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2555,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:24:41Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-10T05:24:48Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1782",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2559,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:24:48Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-10T05:26:16Z",
+       "details": [],
+       "id": 2561,
+       "notes": "Third run done 2026-12-10: 700 turns (cap), reached CALLOW, did the CC-7 errand and got the INDEX; no game fault confirmed. Read in docs/playtest-t50-2026-12-10.md (4c454f30b); harness findings T-832 (log the stall nudge) and T-833 (memory tips the map contradicts). Run folder kept at ~/.cache/daemons/t50/2026-12-07b.",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:26:16Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -172290,6 +172412,22 @@
       "id": 2,
       "name": "DAEMONS"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 33,
+       "issue_id": 397,
+       "issue_to_id": 1781,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 35,
+       "issue_id": 397,
+       "issue_to_id": 1782,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-17",
      "status": {
       "id": 2,
@@ -172302,7 +172440,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-09T03:28:26Z",
+     "updated_on": "2026-12-10T05:26:16Z",
      "watchers": []
     },
     {
@@ -237386,6 +237524,37 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-09T22:52:23Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1780",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2550,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-09T22:52:23Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-09T22:52:57Z",
+       "details": [],
+       "id": 2552,
+       "notes": "The user, 2026-12-09: moods are EIGHT (glad, mad, sad, afraid, companionship, belonging, engagement, excitement) plus RESTLESS kept as a drive; every value -10 to 10. This ticket is now part of one shared mind for every platform: see the new Quest ticket related here.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T22:52:57Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -237396,6 +237565,15 @@
       "id": 2,
       "name": "DAEMONS"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 32,
+       "issue_id": 1752,
+       "issue_to_id": 1780,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-07",
      "status": {
       "id": 8,
@@ -237408,7 +237586,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-08T06:20:16Z",
+     "updated_on": "2026-12-09T22:52:57Z",
      "watchers": []
     },
     {
@@ -238582,6 +238760,621 @@
       "name": "Job"
      },
      "updated_on": "2026-12-09T01:37:32Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-09T15:24:27Z",
+     "created_on": "2026-12-09T15:23:32Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-830"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "827"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "DAEMONS@6c1fa607"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-09"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The throttle: keep Claude sessions from freezing the laptop and roverbyteseer (85% CPU ceiling, fair shares)** (*the user, 2026-12-09*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1778,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T15:24:27Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@6c1fa607",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2542,
+       "notes": "Closed by lane-ops: DAEMONS@6c1fa607.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:24:27Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "T-830 The throttle: keep Claude sessions from freezing the laptop and roverbyteseer (85% CPU ceiling, fair shares)",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T15:24:27Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "attachments": [],
+     "author": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-09T22:51:16Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-831"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "828"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-09"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE DAEMON'S MIND: one mind for every daemon, on every platform (a Quest; design first)** (*the user, 2026-12-09*): Decided with the user, 2026-12-09, before any design: (1) PERSONALITY is OCEAN, each trait -10 to 10, the core every daemon's behaviour runs through first. (2) Each species' starting values are made ONCE from its types, INDEX entry, first-person INDEX entry, quotation and song (tune and lyrics), and built into the game, hub, companion, site and Tiiny alike; OneSave carries each daemon. (3) MOOD is EIGHT values, -10 to 10: glad, mad, sad, afraid, companionship, belonging, engagement, excitement; RESTLESS is kept as well, a drive rather than a mood (it builds while nothing happens, as the companion has it). This replaces the companion's five (glad, mad, sad, calm/afraid, restless, 0-100) and settles the Tiiny app's eight. (4) Personality changes only slowly, from long strong moods or a trauma, by a mapping still to be written (the user's first examples: fleeing battles too often adds neuroticism; long excitement adds extraversion). (5) Modular: one core (numbers and rules, the same code everywhere), INPUTS per platform (game battles, care, talk, the body's senses) and OUTPUTS per platform (sprite or face, words, whether and how it posts to the coming SOCIAL FEED, movement), never naming a feeling (craft rule 1), so a new platform such as the DAEMICOM adds one adapter of each. Proposed, for the design to confirm: drift and mood kept as events in PRAXIS's log, folded alike on every device. Today three mood models run apart (companion psyche/feelings.ts, the Tiiny app's app/src/mind, the AI playtester's feelings.js) and only the Tiiny has personality. Next: a written design for the user's approval, then the Claude Project's brief. Also wanted: the SOCIAL FEED, a daemon's life outside work on the site and in the companion app, its posting shaped by its personality (an introvert may hardly post).",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1780,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T22:52:23Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1752",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2551,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-09T22:52:23Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 32,
+       "issue_id": 1752,
+       "issue_to_id": 1780,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-831 THE DAEMON'S MIND: one mind for every daemon, on every platform (a Quest; design first)",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T22:51:16Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "attachments": [],
+     "author": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-10T05:24:39Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-832"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "829"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "engineAi server/src/core/stall.js, gameLoop.js; docs/playtest-t50-2026-12-10.md"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "T-50's third run, 2026-12-10"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**Playtest: the stall nudge says in the log when it fires** (*T-50's third run, 2026-12-10*): T-760's going_nowhere prompt leaves no trace in agent.log, so T-50's third run (2026-12-10) cannot show whether it fired during the 164 turns lost on ROUTE 1 (turns 514-678). Log one INFO line each time it is asked, with the map and the turn count; a battle turn restarting the count (about a fifth of those turns) should be visible the same way.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1781,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-10T05:24:41Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "397",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2556,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:24:41Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-10T05:24:42Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1627",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2558,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:24:42Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 33,
+       "issue_id": 397,
+       "issue_to_id": 1781,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 34,
+       "issue_id": 1627,
+       "issue_to_id": 1781,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-10",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-832 Playtest: the stall nudge says in the log when it fires",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-10T05:24:39Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "attachments": [],
+     "author": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-10T05:24:46Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-833"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "830"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "engineAi server memory (write_memory, reflect); docs/playtest-t50-2026-12-10.md"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "T-50's third run, 2026-12-10"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**Playtest: a memory tip the map contradicts keeps steering the agent** (*T-50's third run, 2026-12-10*): In T-50's third run the agent wrote route tips for ROUTE 1 that were wrong (go west to column 3 past the row-5 ledges; west is ledges too, the way is east at x 16-21) and followed them back for 164 turns (514-678), 28 of them at (10,6). Nothing checks a tip against the map or retires one that keeps failing. Decide how: check a tip's tiles against the bridge's map when written, or mark one stale after it has led nowhere.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1782,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-10T05:24:48Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "397",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 2560,
+       "notes": "",
+       "private_notes": false,
+       "updated_on": "2026-12-10T05:24:48Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 35,
+       "issue_id": 397,
+       "issue_to_id": 1782,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-10",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-833 Playtest: a memory tip the map contradicts keeps steering the agent",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-10T05:24:46Z",
      "watchers": []
     }
    ],
@@ -261268,6 +262061,206 @@
       "name": "Job"
      },
      "updated_on": "2026-12-09T08:06:17Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": "2026-12-09T15:35:10Z",
+     "created_on": "2026-12-09T15:28:26Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-88"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "88"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@1cc6991c5\nDAEMONS@31f328771"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": ""
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE COMPANY: working hours (days, start and end of day) and FERMATA; the METRONOME wakes no lane outside them** (*the user, 2026-12-09 (relayed by a cloud session)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1779,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-09T15:28:31Z",
+       "details": [],
+       "id": 2544,
+       "notes": "The ask: THE COMPANY gets WORKING HOURS -- seven day boxes (Sunday to Saturday), START OF DAY and END OF DAY (0-23, roverbyteseer's local time), and above them FERMATA ('Keep working until all your tickets are done -- ignores working days and hours'), which greys the rest out. tools/metronome.py due wakes no lane outside them unless FERMATA is on, and says 'outside working hours' in its JSON. FERMATA overrides the clock only, never the usage limits or the CPU throttle (T-830). Nothing saved: every day, every hour, as today.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:28:31Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-09T15:28:31Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "claude/working-hours",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2545,
+       "notes": "Claimed by lane-playground on claude/working-hours.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:28:31Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-09T15:35:10Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@1cc6991c5\nDAEMONS@31f328771",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "claude/working-hours",
+         "property": "cf"
+        }
+       ],
+       "id": 2546,
+       "notes": "Closed by lane-playground: eudaimonia@1cc6991c5, DAEMONS@31f328771.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:35:10Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-09T15:54:55Z",
+       "details": [],
+       "id": 2548,
+       "notes": "The usage caps (the user, 2026-12-09): USAGE CAP and CREDIT USAGE CAP on THE COMPANY, 95% each; the weekly cap raised 70 -> 95 at once (DAEMONS@9db734e39). eudaimonia@2388aa5d9 (#26), DAEMONS PR #57. Live once the site is restarted; until then the metronome's 95 defaults hold.",
+       "private_notes": false,
+       "updated_on": "2026-12-09T15:54:55Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-09",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "E-88 THE COMPANY: working hours (days, start and end of day) and FERMATA; the METRONOME wakes no lane outside them",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-09T15:54:54Z",
      "watchers": []
     }
    ],
