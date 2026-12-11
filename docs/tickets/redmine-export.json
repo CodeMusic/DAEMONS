@@ -239065,7 +239065,7 @@
       "id": 6,
       "name": "Lane game"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-10T12:53:24Z",
      "created_on": "2026-12-10T05:24:39Z",
      "custom_fields": [
       {
@@ -239091,12 +239091,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "engineAi@096f122"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -239188,6 +239188,62 @@
         "id": 6,
         "name": "Lane game"
        }
+      },
+      {
+       "created_on": "2026-12-10T12:51:12Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "t832-stall-log",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2563,
+       "notes": "Claimed by lane-game on t832-stall-log.",
+       "private_notes": false,
+       "updated_on": "2026-12-10T12:51:12Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-10T12:53:24Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "engineAi@096f122",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": "",
+         "old_value": "t832-stall-log",
+         "property": "cf"
+        }
+       ],
+       "id": 2564,
+       "notes": "Closed by lane-game: engineAi@096f122.",
+       "private_notes": false,
+       "updated_on": "2026-12-10T12:53:24Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -239216,9 +239272,9 @@
      ],
      "start_date": "2026-12-10",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-832 Playtest: the stall nudge says in the log when it fires",
      "total_estimated_hours": null,
@@ -239226,7 +239282,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-10T05:24:39Z",
+     "updated_on": "2026-12-10T12:53:24Z",
      "watchers": []
     },
     {
