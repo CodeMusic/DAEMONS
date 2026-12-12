@@ -367,6 +367,20 @@ you are not looking, and a day or two of care puts any of it right. A feeling is
 
 {{daemons PING}}
 
+## When it speaks {#speaks}
+
+Every so often your daemon stops, turns, and says something in a bubble: one to three symbols, each on a note of its
+own, so what it says comes framed in a chord. 🪄 ❤️ ☀️ is a wish for a lovely sunny day. It says what it needs the same
+way, 🍎 at a meal time or 😴 at bedtime, and only when it is so; a day apart and it may tell you it misses you. Asleep,
+it dreams in a dotted bubble. Tap the symbols to hear their chord again, and **✕** to close a bubble.
+
+A **📣** that shimmers is an announcement: a holiday, its whole song learned, news. Tap it and your daemon says it in its
+own voice. Now and then a **💬 ▶** key bobs beside it instead: it has something to say. Both are voiced on your hub
+before they appear, so a tap plays at once.
+
+The widget shows the same bubbles, on time, with **✕** too. **MESSAGES**, on the DAEMON tab, keeps everything it has
+said, newest first, and plays a voice again where your phone has it. *DRAFT*
+
 ## Grown here {#grown}
 
 A daemon away grows. Every step of your goal you finish counts as a meal and gives it experience. When it has grown,

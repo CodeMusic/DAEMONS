@@ -6,6 +6,8 @@
   "lifemanagement/Balance.tsx": "balance",
   "damagotchi/Daemon.tsx": "daemon",
   "damagotchi/Den.tsx": "den",
+  "damagotchi/Bubble.tsx": "speaks",
+  "damagotchi/Messages.tsx": "speaks",
   "damagotchi/Provision.tsx": "care",
   "damagotchi/OwnSong.tsx": "care",
   "damagotchi/Routines.tsx": "casino",
