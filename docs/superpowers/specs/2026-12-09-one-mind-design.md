@@ -234,8 +234,9 @@ companionship and belonging against sad, mad and afraid; arousal from excitement
 their calm ends. This is also the user's ladder in THE MIND'S MAP: one arousal, read as excitement, agitation or fear
 by which mood carries it.
 
-**What a face shows** [guess]: the distance from the daemon's own base, not the raw value. A timid species is not
-always frightened on screen; it is frightened when it is more afraid than it usually is.
+**What a face shows** (the user's decision, 2026-12-12): a blend, half the raw mood and half its distance from the
+daemon's own base. The body, the faces and valence and arousal all read it. **Friendship** stays its own bond and only
+raises belonging's resting value. **SUMMARY page 4's grid** becomes valence across, arousal down, with the same 16 lines.
 
 ### The API (every implementation the same)
 
