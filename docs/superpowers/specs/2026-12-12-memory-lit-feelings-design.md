@@ -227,8 +227,8 @@ its memory waits for its next visit [call]. A daemon the Tiiny meets as its spec
 
 ## Order of work, once approved
 
-Part 1 of ONE MIND (the core) first, as planned. Then, before any platform moves onto the core [call, because the user
-called this top priority]:
+Part 1 of ONE MIND (the core) first, as planned. Then, before any platform moves onto the core (**decided by the user,
+2026-12-12, by multiple choice: right after the core**):
 
 1. **`lit/memory.ts`** and the night's fold, with no reader.
 2. **IN ORDER** (it needs only gist and the recent traces), with its cases.
@@ -253,8 +253,8 @@ up once step 4 is built.
    dial for every daemon.
 3. ~~**Synesthesia's distracting side.**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: senses past
    half of an event's colour are dropped and felt as a little lost engagement.
-4. **When to build it.** This design: right after the core, before the platforms move onto it. Or after all the
-   platforms have moved.
+4. ~~**When to build it.**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: right after the core,
+   before the platforms move onto it.
 5. **The two weights.** REASON and INSTINCT weighted by the species' types (0.65 / 0.35 at most). Should the player's
    own lean (MARKS against understandings) tilt their own daemon's weights too?
 6. **The arousal gate.** Under fear, the slow reading steps back and PARALLAX shuts. Should excitement (arousal carried
