@@ -124,10 +124,10 @@ These are the Tiiny's `curve.ts` functions, with one change. The base mood is pa
 - Create: `server/src/psyche/mind/nature.ts`
 - Test: `server/test/mind/nature.test.ts`
 
-**Interfaces (Produces):** `natureOf(mind): Nature` (species + drift, clamped); `baseMood(n: Nature): Mood`; `bend(shifts: Partial<Mood>, n: Nature, novel: boolean, eventMost: number): Partial<Mood>`.
+**Interfaces (Produces):** `natureOf(mind): Nature` (species + drift, clamped); `baseMood(n: Nature, bond = 0): Mood`; `bend(shifts: Partial<Mood>, n: Nature, novel: boolean, eventMost: number): Partial<Mood>`.
 
 Rules from the spec:
-- **`baseMood`.** glad = r(-N/3), afraid = r(N/3), companionship = r(A/3), engagement = r(O/3), excitement = r(E/3). The other moods are 0. `r` rounds half away from zero, as `tools/copy_daemons.py`'s `round_half_away` does.
+- **`baseMood`.** glad = r(-N/3), afraid = r(N/3), companionship = r(A/3), engagement = r(O/3), excitement = r(E/3). The other moods are 0, except belonging = r(bond / 2). `bond` (0..10) is the platform's friendship, which stays its own bond and only raises belonging's resting value (the user's decision, 2026-12-12, in the adapters thread). The game's adapter passes friendship / 25.5 [plan call, DRAFT]. `r` rounds half away from zero, as `tools/copy_daemons.py`'s `round_half_away` does. `Mind` gains `bond: number` (default 0), which `mindNormalize` fills and `mindSetBond(mind, bond, now, cfg)` in Task 8 changes, fading to the new base as `mindSetSpecies` does.
 - **`bend`.** First clamp each shift to ±eventMost. Then multiply it:
   - unpleasant shifts (mad, sad or afraid going up; any other mood going down) by 1 + N/20;
   - companionship, either way, by 1 + E/40;
@@ -137,6 +137,7 @@ Rules from the spec:
   The factors multiply together. Junk (NaN, a non-number, an unknown axis) is dropped. A shift of exactly 0 is dropped.
 
 - [ ] **Step 1: Write the tests.**
+  - `baseMood({...zero}, 10).belonging` is `5`.
   - `baseMood({O:6,C:0,E:-3,A:4,N:5})` deep-equals `{glad:-2, mad:0, sad:0, afraid:2, companionship:1, belonging:0, engagement:2, excitement:-1}`.
   - `bend({sad: 2}, {...zero, N: 10}, false, 3).sad` is `3`.
   - `bend({mad: 2}, {...zero, N: 10, A: 10}, false, 3).mad` is `2 * 1.5 * 0.75`.
@@ -250,8 +251,9 @@ Rules from the spec:
 **Interfaces (Produces):** `mindRead(mind, now, cfg): State`; `mindDay(mind, from, to, cfg): { from, to, moods: [Mood, number][], causes: Cause[] }`.
 
 **Plan calls, each DRAFT** (the spec names the inputs but not the formula):
-- `valence = clamp((glad + companionship + belonging - sad - mad - afraid) / 30, 0, -1, 1)`
-- `arousal = clamp((excitement + afraid + mad + (2 * restless - 10)) / 30, 0, -1, 1)`
+- **What a reader sees is a blend** (the user's decision, 2026-12-12): each mood is read as `0.5 * raw + 0.5 * (raw - base)` before valence, arousal and restless go in. Call that `seen(x)`.
+- `valence = clamp((seen(glad) + seen(companionship) + seen(belonging) - seen(sad) - seen(mad) - seen(afraid)) / 30, 0, -1, 1)`
+- `arousal = clamp((seen(excitement) + seen(afraid) + seen(mad) + (2 * restless - 10)) / 30, 0, -1, 1)`
 - `blend` reads each mood as a deviation from its base, `d(x)`, and returns the first match:
   - `hurt` when d(mad) ≥ blendAt and d(sad) ≥ blendAt;
   - `homesick` when d(sad) ≥ blendAt and d(companionship) ≤ -blendAt;
@@ -262,7 +264,7 @@ Rules from the spec:
 
 - [ ] **Step 1: Write the tests.**
   - A zero mind reads valence 0, and arousal (0 + 0 + 0 - 10) / 30.
-  - Glad 10 gives valence 1/3.
+  - Glad 10 on a zero base gives valence 1/3. On a base of glad 4, glad 10 gives seen 8, so valence 8/30.
   - sad +5 and mad +5 give `hurt`.
   - sad +5 and companionship -5 give `homesick`.
   - `mindRead` never returns a value out of range for a mind made of random pushes. Use 200 seeded random events with a small LCG in the test, not `Math.random`.
@@ -280,6 +282,7 @@ Rules from the spec:
 
 **Interfaces (Produces):**
 - `mindSetValues(mind, change: { p?: Partial<Nature>, m?: Partial<Mood> }, now, cfg): Mind`. This is the Tiiny's `setValues`. A trait set by hand writes `drift[t] = value - species[t]`, with no fence: the hand is above the fence.
+- `mindSetBond(mind, bond: number, now, cfg): Mind`: belonging's base moves, and the mood fades to it from where it stands.
 - `mindSetSpecies(mind, species: Nature, now, cfg): Mind`. This is the Tiiny's `rebase`. Drift is kept within the fence, and moods fade to the new base from where they stand.
 
 - [ ] **Step 1: Port the Tiiny's `setValues` and `rebase` cases from `mood.test.ts` and `minds.test.ts` onto the new names.**
