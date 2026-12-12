@@ -182,9 +182,9 @@ own key lights the traces of other events in that key. These crossings are named
 
 - **Helpful** when the sense's colour agrees in sign with the kin colour: it adds, inside the same ±1 cap. Music sets a
   mood; the daemon's own key steadies it (the colour/pitch case).
-- **Distracting** when it disagrees, or when senses make more than **half** of an event's colour [call]: the excess is
-  dropped, not felt, and counts as **noise**. Noise of 1 or more in an hour pulls **engagement** down 0.5 [call:
-  distraction is felt as losing the thread]. State out reports `noise` so the room can show a scattered daemon.
+- **Distracting** when it disagrees, or when senses make more than **half** of an event's colour: the excess is
+  dropped, not felt, and counts as **noise**. Noise of 1 or more in an hour pulls **engagement** down 0.5 (distraction
+  is felt as losing the thread). **Decided by the user, 2026-12-12, by multiple choice: dropped, felt as distraction.** State out reports `noise` so the room can show a scattered daemon.
 
 ## How it plugs into the core without breaking it
 
@@ -251,8 +251,8 @@ up once step 4 is built.
    it only colours how a mood is described (words, blends), and the numbers stay PUSHES alone.
 2. **Who sets the PARALLAX dial?** This design: Openness plus the species' instinct types. Or Openness alone; or one
    dial for every daemon.
-3. **Synesthesia's distracting side.** This design: senses past half of an event's colour are dropped and felt as a
-   little lost engagement. Or only capped, with no cost; or let a few high-Openness species have it uncapped, as a gift.
+3. ~~**Synesthesia's distracting side.**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: senses past
+   half of an event's colour are dropped and felt as a little lost engagement.
 4. **When to build it.** This design: right after the core, before the platforms move onto it. Or after all the
    platforms have moved.
 5. **The two weights.** REASON and INSTINCT weighted by the species' types (0.65 / 0.35 at most). Should the player's
