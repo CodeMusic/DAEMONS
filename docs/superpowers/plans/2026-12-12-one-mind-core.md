@@ -336,7 +336,7 @@ fromFeelings(f: { glad: number, mad: number, sad: number, calm: number }): Parti
 
 **Files:**
 - Create: `server/test/mind/cases.json`, `server/test/mind/cases.test.ts`
-- Modify: `server/src/psyche/mind/index.ts`, so it exports the whole public API: `mindNew`, `mindPush`, `mindSettle`, `mindRead`, `mindDay`, `mindSetValues`, `mindSetSpecies`, `mindPack`, `mindUnpack`, `fromFeelings`, `PUSHES`, `DEFAULT_CONFIG`, the types.
+- Modify: `server/src/psyche/mind/index.ts`, so it exports the whole public API: `mindNew`, `mindPush`, `mindSettle`, `mindRead`, `mindDay`, `mindSetValues`, `mindSetSpecies`, `mindSetBond`, `mindPack`, `mindUnpack`, `fromFeelings`, `PUSHES`, `DEFAULT_CONFIG`, the types.
 
 **The format:**
 ```json
