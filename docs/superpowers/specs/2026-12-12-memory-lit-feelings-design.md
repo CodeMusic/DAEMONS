@@ -110,6 +110,7 @@ parallel and returns their **colour**.
    rare crossing is now ordinary: generalisation, learned.
 4. **The colour.** Each lit trace adds a share of the push it carried then: `share = light x 0.2` [call], summed per mood
    and capped at **±1 per mood** in all. So memories can tint an event by a third of what one event may do, and no more.
+   (**Decided by the user, 2026-12-12, by multiple choice: the colour moves the numbers, capped.**)
 
 AT ONCE knows nothing of order or time beyond fade. It is quick, it can be wrong, and it is never silent: an event of
 a kind never met before still finds a PARALLAX shape, which is how a daemon can feel something about the new.
@@ -248,8 +249,8 @@ up once step 4 is built.
 
 ## Questions for the user, most important first
 
-1. **Does the colour move the numbers?** This design adds memory's colour to the push, within ±1 a mood. The other way:
-   it only colours how a mood is described (words, blends), and the numbers stay PUSHES alone.
+1. ~~**Does the colour move the numbers?**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: yes,
+   memory's colour is added to the push, within ±1 a mood.
 2. ~~**Who sets the PARALLAX dial?**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: Openness plus
    the species' instinct types.
 3. ~~**Synesthesia's distracting side.**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: senses past
