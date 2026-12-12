@@ -154589,7 +154589,7 @@
       "id": 5,
       "name": "Claude sessions"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-12T08:45:32Z",
      "created_on": "2026-11-17T17:50:22Z",
      "custom_fields": [
       {
@@ -154620,7 +154620,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": ""
       },
       {
        "id": 7,
@@ -154712,6 +154712,44 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-12T08:16:07Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 2565,
+       "notes": "**The user's answer** (*the user, 2026-12-12, on THE DASHBOARD*): **Good: keep them all**",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:16:07Z",
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
+       }
+      },
+      {
+       "created_on": "2026-12-12T08:45:32Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2568,
+       "notes": "Closed by lane-ops without a commit: The user listened and answered on THE DASHBOARD, 2026-12-12: keep all fourteen MUS_GROVE_* loops as they are. The DEBUG SOUND gap this ticket named was already closed by T-565 (DBG_LAST_SONG is now MUS_WALLED_GARDEN, past every grove and MUS_NEXUS). Nothing left to change.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:45:32Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -154724,9 +154762,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 13,
-      "is_closed": false,
-      "name": "Awaiting Feedback"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-419 The grove arrangements, by ear",
      "total_estimated_hours": null,
@@ -154734,7 +154772,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T20:41:06Z",
+     "updated_on": "2026-12-12T08:45:32Z",
      "watchers": []
     },
     {
@@ -225683,12 +225721,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "engineGba@1dac765ad\ncompanion@86316e3e"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/story/T-748"
       },
       {
        "id": 7,
@@ -225799,6 +225837,105 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-12T08:17:25Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 2566,
+       "notes": "**The user's answer** (*the user, 2026-12-12, on THE DASHBOARD*): **Place that draft as it stands**",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:17:25Z",
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
+       }
+      },
+      {
+       "created_on": "2026-12-12T08:27:09Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/story/T-748",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2567,
+       "notes": "Claimed by lane-story on lane/story/T-748.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:27:09Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-12T08:46:37Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "engineGba@1dac765ad\ncompanion@86316e3e",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2569,
+       "notes": "**Requesting Feedback From: @lane-hub @lane-ops**\nCode review, please: engineGba@1dac765ad, companion@86316e3e. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:46:37Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-12T08:46:37Z",
+       "details": [],
+       "id": 2570,
+       "notes": "Placed as it stands (the user's answer, 2026-12-12): src/notebook.c sText_Lab_Transcript now holds the approved draft, 894 of 1000 bytes, 34 of 47 lines, every line within 196px. All four ROMs build; check_lexicon, check_reach, check_agent_vocab, check_secrets, check_todo, check_statuses pass; check_generators' 14 failures are the worktree's environment, none reading this page. Branches pushed: lane/story/T-748 in pokefirered-daemons (1dac765ad) and daemons-companion (86316e3e, notebook.json only). Opening the pull requests was refused by this unattended session's permission check, so they are still to open.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:46:37Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-12T08:48:43Z",
+       "details": [],
+       "id": 2571,
+       "notes": "**Approve** -- Read engineGba@1dac765ad and companion@86316e3e against the ticket. The placeholder in sText_Lab_Transcript is replaced by the approved draft, marked DRAFT; 893 bytes plus terminator, under gStringVar4's 1000; longest line 34 characters. The companion's notebook.json entry (flag 2385) matches the game's string exactly once \\p and \\n are flattened. Nothing else touched. Did not rebuild the ROMs myself; relied on lane story's build note.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T08:48:43Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-12T09:15:36Z",
+       "details": [],
+       "id": 2572,
+       "notes": "**Approve** -- Read engineGba@1dac765ad and companion@86316e3e against the ticket. The placed words match the draft the user approved (the private field-test page's TRANSCRIPT) word for word and break for break, once wrapping is ignored; the game's string and notebook.json's flag-2385 entry are identical once \\p and \\n are flattened; 14 page breaks, longest line 34 characters, well under gStringVar4's 1000 bytes; the comment marks it DRAFT. Only those two files change. I did not rebuild the ROMs and relied on lane story's build note. One thing outside this ticket: the page now reads in full in the public companion repo, which is the open question in T-741 to the user; it does not block this.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T09:15:36Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -225811,9 +225948,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 13,
+      "id": 12,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "Code Review"
      },
      "subject": "T-748 The Five Witnesses' reward page shows a placeholder",
      "total_estimated_hours": null,
@@ -225821,7 +225958,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-09T01:10:49Z",
+     "updated_on": "2026-12-12T09:15:36Z",
      "watchers": []
     },
     {
