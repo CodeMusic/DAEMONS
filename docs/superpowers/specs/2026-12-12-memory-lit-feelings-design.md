@@ -158,7 +158,8 @@ The result is one ordinary event handed to the core's `mindPush`: the core never
 
 ## PARALLAX, likenesses, and the synesthesia dial
 
-**The dial** is each daemon's chance that an event lights a PARALLAX trace, worked out once from its nature [call]:
+**The dial** is each daemon's chance that an event lights a PARALLAX trace, worked out once from its nature and its
+types (**decided by the user, 2026-12-12, by multiple choice: Openness plus instinct types**; the numbers are DRAFT):
 
 ```
 parallax = 0.10 + O / 100 + 0.03 x (INSTINCT types)      // O -10..10: 0.00 to 0.26 an event
@@ -249,8 +250,8 @@ up once step 4 is built.
 
 1. **Does the colour move the numbers?** This design adds memory's colour to the push, within ±1 a mood. The other way:
    it only colours how a mood is described (words, blends), and the numbers stay PUSHES alone.
-2. **Who sets the PARALLAX dial?** This design: Openness plus the species' instinct types. Or Openness alone; or one
-   dial for every daemon.
+2. ~~**Who sets the PARALLAX dial?**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: Openness plus
+   the species' instinct types.
 3. ~~**Synesthesia's distracting side.**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: senses past
    half of an event's colour are dropped and felt as a little lost engagement.
 4. ~~**When to build it.**~~ ***Decided 2026-12-12 by multiple choice, the recommendation***: right after the core,
