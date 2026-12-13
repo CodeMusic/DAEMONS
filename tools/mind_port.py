@@ -121,7 +121,10 @@ def event_c(e, rows):
         if on:
             flags.append(f)
     at = e.get("at")
-    return f"{{ {secs(at) if isinstance(at, (int, float)) else 'MIND_AT_NOW'}, {{ {', '.join(map(str, hund))} }}, {' | '.join(flags) or '0'} }}"
+    # T-831 (the dreams plan, call A): rounds a night takes off the thought, written only when there are some
+    eases = int(e.get("eases") or 0)
+    tail = f", {eases}" if eases > 0 else ""
+    return f"{{ {secs(at) if isinstance(at, (int, float)) else 'MIND_AT_NOW'}, {{ {', '.join(map(str, hund))} }}, {' | '.join(flags) or '0'}{tail} }}"
 
 
 def secs(ms):
