@@ -305,45 +305,52 @@ def company():
         return {}, None
 
 
-def voice(sync, out_dir, stem, issues):
-    """Each seat's words in its daemon's voice, then each raised hand's exchange (T-836), talked by the house's model and
-    voiced the same way (demoaudio.py's doors and the companion's personas)."""
+def recipes(lanes):
+    """{lane: (daemon's name, its voice recipe)} for each lane that has a daemon (demoaudio.py's door, the companion's
+    personas)."""
+    import demoaudio as da
+    kept = {l: da.daemon_of(l) for l in lanes}
+    kept = {l: w for l, w in kept.items() if w}
+    people = da.personas(sorted({w[1] for w in kept.values()})) if kept else {}
+    return {l: (w[0], people[str(w[1])]["recipe"]) for l, w in kept.items()}
+
+
+def record(lines, recipe, out_dir, name, title):
+    """Lines ({speaker, text}) in their speakers' voices into <name>.mp3, each line given its start and end."""
     import numpy as np, subprocess, wave
     import demoaudio as da
-    kept = {}
-    for s in sync["seats"]:
-        who = da.daemon_of(s["lane"])
-        if who:
-            kept[s["lane"]] = who
-            s["daemon"] = who[0]
-    people = da.personas(sorted({w[1] for w in kept.values()})) if kept else {}
-    recipe = {lane: people[str(w[1])]["recipe"] for lane, w in kept.items()}
+    parts, t, before = [], 0.0, None
+    for l in lines:
+        said = l["text"]
+        for a, b in SAID.items():
+            said = re.sub(r"\bthe %s lane\b" % a, "the %s lane" % b, said)
+        if before is not None:
+            gap = da.GAP if l["speaker"] == before else da.TURN
+            parts.append(np.zeros(int(gap * da.SR), np.float32)); t += gap
+        y = da.speak(said, recipe[l["speaker"]])
+        l["start"], l["end"] = round(t, 2), round(t + len(y) / da.SR, 2)
+        parts.append(y); t += len(y) / da.SR
+        before = l["speaker"]
+    wav, mp3 = Path(out_dir) / f".{name}.wav", Path(out_dir) / f"{name}.mp3"
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(da.SR)
+        w.writeframes((np.clip(np.concatenate(parts), -1, 1) * 32767).astype("<i2").tobytes())
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-metadata", f"title={title} (DRAFT)",
+                    "-c:a", "libmp3lame", "-b:a", "64k", str(mp3)], check=True)
+    wav.unlink()
+    return mp3.name, round(t, 2)
 
-    def record(lines, name, title):
-        parts, t, before = [], 0.0, None
-        for l in lines:
-            said = l["text"]
-            for a, b in SAID.items():
-                said = re.sub(r"\bthe %s lane\b" % a, "the %s lane" % b, said)
-            if before is not None:
-                gap = da.GAP if l["speaker"] == before else da.TURN
-                parts.append(np.zeros(int(gap * da.SR), np.float32)); t += gap
-            y = da.speak(said, recipe[l["speaker"]])
-            l["start"], l["end"] = round(t, 2), round(t + len(y) / da.SR, 2)
-            parts.append(y); t += len(y) / da.SR
-            before = l["speaker"]
-        wav, mp3 = out_dir / f".{name}.wav", out_dir / f"{name}.mp3"
-        with wave.open(str(wav), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(da.SR)
-            w.writeframes((np.clip(np.concatenate(parts), -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-metadata", f"title={title} (DRAFT)",
-                        "-c:a", "libmp3lame", "-b:a", "64k", str(mp3)], check=True)
-        wav.unlink()
-        return mp3.name, round(t, 2)
 
+def voice(sync, out_dir, stem, issues):
+    """Each seat's words in its daemon's voice, then each raised hand's exchange (T-836), talked by the house's model and
+    voiced the same way."""
+    import demoaudio as da
+    got = recipes([s["lane"] for s in sync["seats"]])
+    recipe = {l: r for l, (_, r) in got.items()}
     for s in sync["seats"]:
-        if s["lane"] in recipe:
-            s["audio"], s["duration"] = record(s["lines"], f"{stem}-{s['lane']}", f"{sync['field']} SyncUp, {s['lane']}")
+        if s["lane"] in got:
+            s["daemon"] = got[s["lane"]][0]
+            s["audio"], s["duration"] = record(s["lines"], recipe, out_dir, f"{stem}-{s['lane']}", f"{sync['field']} SyncUp, {s['lane']}")
     titles = {title_of(i)[0]: title_of(i)[1] for i in issues}
     for k, h in enumerate(sync["hands"]):
         if h["by"] not in recipe or h["presenter"] not in recipe:
@@ -351,7 +358,7 @@ def voice(sync, out_dir, stem, issues):
         talk(h, titles.get(h["about"], ""), da.think)
         flat = [l for r in h["rounds"] for l in r]
         if flat:
-            h["audio"], h["duration"] = record(flat, f"{stem}-hand{k + 1}", f"{sync['field']} SyncUp, a raised hand")
+            h["audio"], h["duration"] = record(flat, recipe, out_dir, f"{stem}-hand{k + 1}", f"{sync['field']} SyncUp, a raised hand")
 
 
 def main(argv=None):

@@ -21,7 +21,8 @@ No lane is woken outside THE COMPANY's working days and hours (EUDAIMONIA's WORK
 "outside working hours". FERMATA, above them there, lifts the clock and nothing else: STOP, the usage limits, low space
 and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true while it is on.
 
-The first wake of a working day also starts each Field's SyncUp (T-835, tools/syncup.py) in the background, once a day:
+The first wake of a working day also starts each Field's SyncUp (T-835, tools/syncup.py) in the background, once a day,
+and then the week's 1:1s (T-839, tools/oneone.py), which it makes only in a 1:1 week and once each:
 ~/.daemons/metronome/syncup-<day> says it was started, and syncup.log what it said.
 """
 import argparse
@@ -358,8 +359,8 @@ def syncups(day=None):
     for old in mark.parent.glob("syncup-*"):
         if old != mark and old.suffix != ".log":
             old.unlink(missing_ok=True)
-    with open(mark.parent / "syncup.log", "a") as log:
-        subprocess.Popen([sys.executable, str(Path(__file__).with_name("syncup.py")), "--write", "--voice"],
+    with open(mark.parent / "syncup.log", "a") as log:   # T-839: then the week's 1:1s, which oneone.py makes only in a 1:1 week
+        subprocess.Popen(["/bin/sh", "-c", '"$0" tools/syncup.py --write --voice; "$0" tools/oneone.py --write --voice', sys.executable],
                          cwd=str(Path(__file__).resolve().parent.parent), stdout=log, stderr=log, start_new_session=True)
     return True
 

@@ -276,7 +276,9 @@ class SyncUps(unittest.TestCase):
             finally:
                 m.HOME, m.subprocess.Popen = was_home, was_popen
         self.assertEqual(len(started), 2)
-        self.assertTrue(started[0][1].endswith("syncup.py") and started[0][2:] == ["--write", "--voice"])
+        self.assertEqual(started[0][:2], ["/bin/sh", "-c"])
+        self.assertIn("tools/syncup.py --write --voice", started[0][2])
+        self.assertIn("tools/oneone.py --write --voice", started[0][2])
 
 
 if __name__ == "__main__":
