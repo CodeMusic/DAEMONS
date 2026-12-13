@@ -9,7 +9,8 @@ Once a cycle ends it opens a room for each Field, which the lanes that had ticke
 writes what the hub's persona says of its own tickets, and nothing where the hub says nothing. The user is told in
 WAITING ON YOU, and the first person to come in signed in, who may start a session there, may run the room (T-801). KEEP_OPEN later it finishes: the daemons give their
 hearts, the most loved become action items, and the board becomes FRM/<cycle>/retro.html in a pull request. The user is
-then asked which action items to take up. Nothing is changed by a daemon.
+then asked which action items to take up. Nothing is changed by a daemon. In a Fine-Tuning, THE METRONOME also writes
+into each Field's DIAL column the LINER NOTES' dial proposals and "did it help?" for each dial turned (T-857).
 
 What is public: the page and the ticket hold only what the daemons wrote, and nothing that docs/private's secret patterns
 match (without the patterns it does nothing). What a person wrote stays in docs/private/retros/. The rooms' links are in
@@ -237,6 +238,8 @@ def open_retro(cy, st, site, now):
             said = say(daemons[lane], how_to_write(st["kind"]), facts(work[lane]))
             for col, words in lines_said(said, st["kind"], secret, {t["id"] for t in work[lane]}).items():
                 site.call(lane, at + "/do", {"do": "write", "column": col, "text": words}, cookie)
+    if st["kind"] == "finetuning":
+        propose(cy, st, site)
     if not st["rooms"]:
         print(f"{cy['name']}: no lane had a ticket in it, so there is no retro")
         st["finished"] = now
@@ -260,6 +263,39 @@ def open_retro(cy, st, site, now):
     st["opened"] = now
     save(st)
     print(f"{cy['name']}: {name_of(st)} open in {len(st['rooms'])} rooms, {st['ticket']}")
+
+
+def proposals(cy, rooms):
+    """T-857 (RESONANCE): {Field: [DIAL lines]} from the newest LINER NOTES up to this cycle: each TUNING line that names a
+    dial, and each turned dial's "did it help?". A dial only a person may turn (THE DIALS' rule 3) is never proposed:
+    liner.py has already taken it off its line. The daemons agree one to four with their hearts, as THE DIALS allow."""
+    import liner as ln
+    notes = ln.latest(before=cy["n"] + 1)
+    out = {}
+    for line in ln.routed(notes, "finetuning"):
+        fields = {line["field"]} if line.get("field") in FIELDS else set()
+        fields |= {f for f, ls in FIELDS.items() if set(line.get("daemons") or []) & set(ls)}
+        if line.get("watch"):
+            text = f"{line['text']} Keep it, or turn it back? (LINER NOTES, {notes['cycle']})"
+        else:
+            text = f"Turn the dial '{ln.dials()[line['dial']]['name']}': {line['text']} (LINER NOTES, {notes['cycle']})"
+        for f in (fields or set(rooms)):
+            if f in rooms:
+                out.setdefault(f, []).append(tidy(text)[:300])
+    return out
+
+
+def propose(cy, st, site):
+    """Write each proposal into its Field's room as THE METRONOME, once."""
+    done = set(map(tuple, st.setdefault("proposed", [])))
+    for field, texts in proposals(cy, st["rooms"]).items():
+        room = st["rooms"][field]
+        for text in texts:
+            if (field, text) in done:
+                continue
+            site.call("ops", f"/api/play/{room['code']}/do", {"do": "write", "column": "dial", "text": text}, room["cookie"])
+            st["proposed"].append([field, text])
+            save(st)
 
 
 def welcome(st, site):
