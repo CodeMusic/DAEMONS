@@ -182,6 +182,15 @@ SKIPPED["companion_shots"] = "its write photographs the companion's site in Chro
 #  Chrome, as companion_shots does the companion's
 ARGS["eudaimonia_shots"] = []
 SKIPPED["eudaimonia_shots"] = "its write photographs a throwaway EUDAIMONIA in Chrome; run by hand before printing THE SITE"
+#  T-835: syncup's write is the day's SyncUp, made by THE METRONOME's first wake: run here it would make one, and its
+#  report reads Redmine and EUDAIMONIA. tools/test_syncup.py is its check.
+ARGS["syncup"] = []
+SKIPPED["syncup"] = "its write is the day's SyncUp, made by THE METRONOME; tools/test_syncup.py checks it"
+ARGS["oneone"] = []   # T-839: the same, for the week's 1:1s
+SKIPPED["oneone"] = "its write is the week's 1:1s, made by THE METRONOME; tools/test_oneone.py checks it"
+ARGS["parallax"] = ["--offline"]   # T-841: the year's PARALLAX plan, and what is due
+SKIPPED["adhoc"] = "it writes only the meeting a person calls on EUDAIMONIA (E-101); tools/test_adhoc.py checks it"
+SKIPPED["parallax"] = "its write is the day's PARALLAX and the year's plan, made by THE METRONOME; tools/test_parallax.py checks it"
 
 
 def generators(only):

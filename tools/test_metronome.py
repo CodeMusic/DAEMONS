@@ -282,5 +282,28 @@ class Kept(unittest.TestCase):
             m.tk.site = was
 
 
+class SyncUps(unittest.TestCase):
+    def test_started_once_a_day(self):
+        started = []
+        was_home, was_popen = m.HOME, m.subprocess.Popen
+        with tempfile.TemporaryDirectory() as t:
+            m.HOME = Path(t)
+            m.subprocess.Popen = lambda *a, **k: started.append(a[0])
+            try:
+                day = m.datetime.date(2026, 12, 15)
+                self.assertTrue(m.syncups(day))
+                self.assertFalse(m.syncups(day))
+                self.assertTrue(m.syncups(day + m.datetime.timedelta(days=1)))
+                self.assertFalse((Path(t) / "metronome" / "syncup-2026-12-15").exists())   # yesterday's marker let go
+                self.assertFalse(m.syncups(m.datetime.date(2026, 11, 1)))                  # before the FRM: none
+            finally:
+                m.HOME, m.subprocess.Popen = was_home, was_popen
+        self.assertEqual(len(started), 2)
+        self.assertEqual(started[0][:2], ["/bin/sh", "-c"])
+        self.assertIn("tools/syncup.py --write --voice", started[0][2])
+        self.assertIn("tools/oneone.py --write --voice", started[0][2])
+        self.assertIn("tools/parallax.py --write --voice", started[0][2])   # T-841
+
+
 if __name__ == "__main__":
     unittest.main()
