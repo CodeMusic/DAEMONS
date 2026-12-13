@@ -124842,6 +124842,175 @@
      },
      "updated_on": "2026-12-09T08:04:37Z",
      "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-12T18:23:34Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-803"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "801"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "main"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**THE DAEMON SPEAKS: emoji speech bubbles with their chord, announcements and a pre-voiced speech button, in the app and the widget, with a history under DAEMON** (*the user, 2026-12-12*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1783,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-12T18:23:39Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2573,
+       "notes": "Claimed by lane-app on main.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T18:23:39Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-12T18:44:23Z",
+       "details": [],
+       "id": 2574,
+       "notes": "Build 1011 uploaded to TestFlight (companion main 5e8565c0; hub deployed on it). The hub voiced a test announcement ahead (MP3 served by /api/daemon/bubble/voice). Waiting on the user to confirm on their phone: bubbles in the den and widget, the 📣 and speech key playing at once, the ✕, and MESSAGES under DAEMON. Not yet seen on a device or simulator.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T18:44:23Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-12T19:06:49Z",
+       "details": [],
+       "id": 2575,
+       "notes": "Also in the Tiiny app (the-tiiny-daemons 55bdf23): bubbles worked out on the phone with the companion's own rule (copied in by copy_daemons.py), a 📣 for holidays, a speech key whose words the Tiiny makes first, and what it said under 💭 in the DAEMON chat. Tiiny build 2 uploaded to TestFlight. Tests 1236/1236; not yet seen on a device.",
+       "private_notes": false,
+       "updated_on": "2026-12-12T19:06:49Z",
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-12",
+     "status": {
+      "id": 2,
+      "is_closed": false,
+      "name": "In progress"
+     },
+     "subject": "C-803 THE DAEMON SPEAKS: emoji speech bubbles with their chord, announcements and a pre-voiced speech button, in the app and the widget, with a history under DAEMON",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-12T19:06:49Z",
+     "watchers": []
     }
    ],
    "versions": [
