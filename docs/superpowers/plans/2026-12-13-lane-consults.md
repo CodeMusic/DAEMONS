@@ -28,22 +28,23 @@ GitHub); TypeScript and `node --test` for eudaimonia (`npm test`, `npm run typec
 - Commits cite the tickets opened for this plan. `tickets.py`'s TODO rows are never edited by hand.
 - The T-653 heading and `answer`'s behaviour are unchanged for questions that are not consults (existing tests pass).
 
-## Tickets (opened in Redmine once this plan lands; ids filled in then)
+## Tickets (opened in Redmine 2026-12-13, in Backlog)
 
-| # | Lane | Ticket | Repo |
+| Id | Lane | Ticket | Repo |
 |---|---|---|---|
-| 1 | ops | `tickets.py whoknows`: which lanes have worked here (files, Where, words) | DAEMONS |
-| 2 | ops | `tickets.py recall`: a lane's own similar past work, for a consult | DAEMONS |
-| 3 | ops | `tickets.py consult`: start, follow up (three rounds), settle | DAEMONS |
-| 4 | ops | The metronome and the lane brief learn consults | DAEMONS |
-| 5 | playground | AGENTS TALKING shows consults as conversations | daemons-eudaimonia |
-| 6 | docs | FRM/README.md and the EUDAIMONIA manual describe consults | DAEMONS |
+| T-844 | ops | `tickets.py whoknows`: which lanes have worked here (files, Where, words) | DAEMONS |
+| T-845 | ops | `tickets.py recall`: a lane's own similar past work, for a consult | DAEMONS |
+| T-846 | ops | `tickets.py consult`: start, follow up (three rounds), settle | DAEMONS |
+| T-847 | ops | The metronome and the lane brief learn consults | DAEMONS |
+| E-103 | playground | AGENTS TALKING shows consults as conversations | daemons-eudaimonia |
+| T-848 | docs | FRM/README.md and the EUDAIMONIA manual describe consults | DAEMONS |
 
-Order: 1, 2, 3, 4 in sequence (each uses the one before); 5 once 3 has fixed the note shapes; 6 last.
+Order: T-844, T-845, T-846, T-847 in sequence (each uses the one before); E-103 once T-846 has fixed the note shapes;
+T-848 last. Commits cite them.
 
 ---
 
-## Task 1: `whoknows`
+## Task 1 (T-844): `whoknows`
 
 **Files:** create `tools/consults.py` (pure scoring, no I/O beyond what it is handed); modify `tools/tickets.py`
 (the `whoknows` subcommand); create `tools/test_consults.py`.
@@ -78,7 +79,7 @@ prints one line under it: `  hub worked here (C-301, C-344): consult if unsure`.
 - [ ] Run `python3 tools/test_consults.py`, `python3 tools/test_metronome.py`, `python3 tools/test_frm.py`.
 - [ ] Commit.
 
-## Task 2: `recall`
+## Task 2 (T-845): `recall`
 
 **Files:** modify `tools/consults.py`, `tools/tickets.py`, `tools/test_consults.py`.
 
@@ -96,7 +97,7 @@ it ends with `Read the diffs that bear on the questions: git -C <repo> show <sha
   listed among the files.
 - [ ] Build it; run the three test files; commit.
 
-## Task 3: `consult`
+## Task 3 (T-846): `consult`
 
 **Files:** modify `tools/tickets.py`, `tools/test_consults.py` (note shapes, built and parsed without Redmine).
 
@@ -134,7 +135,7 @@ reply to a consult has a `from` list, or says `I have not worked on this.`
   unchanged.
 - [ ] Build; run the tests; try it with `--dry-run` against a real ticket from the laptop; commit.
 
-## Task 4: the metronome and the brief
+## Task 4 (T-847): the metronome and the brief
 
 **Files:** modify `tools/metronome.py` (the `why` text and the `kind` passed to the brief: a `question` that is a
 consult is passed as `consult`; ranking unchanged, since questions already outrank Ready work),
@@ -151,7 +152,7 @@ consults open.* For `kind: answer` on a consult: *read the reply; consult again 
   `answer`; a `Settled` note wakes nobody; a lane with STOP or at the day's cap is not woken for a consult either.
 - [ ] Build; run `test_metronome.py`; commit.
 
-## Task 5: AGENTS TALKING (daemons-eudaimonia)
+## Task 5 (E-103): AGENTS TALKING (daemons-eudaimonia)
 
 **Files:** modify `src/talk.ts` (`Talk` gains `kind: "consult" | "review" | "check-in"`, `topic`, `round`,
 `turns: {by: "asker"|"consulted", at, text, sure?: string}[]`, `brought: string[]`, `shown: string[]`, `settled`);
@@ -172,7 +173,7 @@ consults open.* For `kind: answer` on a consult: *read the reply; consult again 
 - [ ] Build; `npm test` and `npm run typecheck` clean; a screenshot of the list and of one consult for the user.
 - [ ] Commit; PR in daemons-eudaimonia.
 
-## Task 6: the words
+## Task 6 (T-848): the words
 
 - [ ] FRM/README.md: a paragraph after T-653's on consults (the shape, the three commands, three rounds, park).
 - [ ] The EUDAIMONIA manual's AGENTS TALKING page and the eudaimonia wiki's dashboard page; republish the wiki.
