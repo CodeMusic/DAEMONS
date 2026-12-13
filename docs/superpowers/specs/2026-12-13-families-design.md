@@ -104,7 +104,8 @@ The user's phrase was *spawn*. In the house's own words (daemons are processes, 
 Only a couple with **a home**, together **4 cycles** or more, **both** drawing *want a child* on their own (high A,
 companionship and belonging, glad, stable; low N helps; money enough for the child's keep, below), may ask. Then:
 
-1. Their request goes to the user in **NOTICES** (APPROVE / DECLINE), exactly as AWAY does [card: who says yes].
+1. Their request goes to the user in **NOTICES** (APPROVE / DECLINE), exactly as AWAY does, and the world holds **at
+   most one child per lane** (decided, the user, 2026-12-13; a SETTINGS dial).
 2. On a yes, both parents get **parental leave** in HR: an `AWAY` of a new kind, `family`, a week [guess], approved
    with the request (HR's `AWAY` gains the kind).
 3. The child arrives at the leave's start: a `FORK` event on the company log; a post from each parent, with a picture
@@ -218,8 +219,8 @@ of this reaches the ROM.
    new form drawn from both; one parent's usually and, rarely, a new form.)
 2. **How a grown child joins the company.** **Decided (the user, 2026-12-13): it lives on SOCIAL until the user hires
    it into a lane.** (Not chosen: an automatic apprentice in a parent's Field; never works.)
-3. **Who says yes to a new daemon, and how many.** The user approves each one in NOTICES, at most one child per lane in
-   the world [guess] (recommended); the user approves each with no cap; fully emergent with only the money and a cap.
+3. **Who says yes to a new daemon, and how many.** **Decided (the user, 2026-12-13): the user approves each one in
+   NOTICES, at most one child per lane in the world.** (Not chosen: no cap; fully emergent with a cap.)
 4. **Consent.** Both draw at every step and two noes end it (recommended); both draw only at the big steps (seeing each
    other, partners, a child) and the small ones follow.
 5. **Endings and loss.** Breakups can happen and can be a trauma; no deaths, a daemon can leave (recommended);
