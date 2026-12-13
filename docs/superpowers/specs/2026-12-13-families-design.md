@@ -114,7 +114,7 @@ companionship and belonging, glad, stable; low N helps; money enough for the chi
 
 | | A child gets | So |
 |---|---|---|
-| **Species** | [card] our recommendation: **one parent's species**, drawn 50/50 | its sprite, its INDEX entry, its types, its song exist already, on every platform |
+| **Species** | **one parent's species, drawn 50/50** (decided, the user, 2026-12-13) | its sprite, its INDEX entry, its types, its song exist already, on every platform |
 | **Nature (OCEAN)** | each trait: the **midpoint of its parents' species natures**, plus a **seed** of -2..2 of its own, clamped -10..10 | half from each parent and a little of its own. Their *drift* (what life did to them) is **not** inherited: nature from the DNA, nurture from life |
 | **Its fence** | its species-for-drift is this born nature, not its species' table: it drifts up to 4 from where it was **born** | a child of two calm daemons can still become anxious, slowly, as anyone can |
 | **Mood** | starts at its own base; **belonging** gets a family bond (as friendship's `bond` does), so it rests cared-for | a child in a warm home rests warm |
@@ -214,8 +214,8 @@ of this reaches the ROM.
 
 ## 10. The user's calls [cards]
 
-1. **A cross-species child.** One parent's species, 50/50 (recommended); a new form drawn from both, its own name and
-   types, outside the game's INDEX; or one parent's species usually and, rarely, a new form.
+1. **A cross-species child.** **Decided (the user, 2026-12-13): one parent's species, drawn 50/50.** (Not chosen: a
+   new form drawn from both; one parent's usually and, rarely, a new form.)
 2. **How a grown child joins the company.** Lives on SOCIAL until the user hires it into a lane (recommended); joins
    automatically as an apprentice in a parent's Field; never works.
 3. **Who says yes to a new daemon, and how many.** The user approves each one in NOTICES, at most one child per lane in
@@ -235,7 +235,7 @@ of this reaches the ROM.
 4. E-: a child: the request in NOTICES, HR's `family` AWAY, the `FORK` event, the DNA, growing up, the keep.
 5. E-: #social-family, the family tree view.
 6. C-: the hub's *as a couple* and *as a parent* angles, and the picture from two sprites.
-7. Later, by the cards: new forms; aging; a child's song.
+7. Later: aging (if card 5 chooses it); a child's song.
 
 ## 12. Left open, not for a card yet
 
