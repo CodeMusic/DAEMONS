@@ -5,7 +5,7 @@ check-ins... any uncertainty, if another daemon has worked in that area they sho
 respective daemon, context should be given where needed: the asking daemon has the ticket context, what it has done so
 far, and the current questions; the one being consulted should have the context of the similar work it did before,
 such as PRs, change-sets and tickets." Design only: nothing here is built, every name and word is DRAFT, and the
-choices marked **CALL** wait on the user.*
+four calls were decided by the user on 2026-12-13, each marked **Decided** where it stands.*
 
 ## 1. What exists today
 
