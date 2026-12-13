@@ -45,10 +45,10 @@
 | `app/src/mind/words.ts` | Reads `State`. |
 | `app/src/mind/score.ts`, `scoring.ts`, `running.ts` | Unchanged, except for their types. |
 | `app/src/mind/curve.ts`, `mood.ts`, `drift.ts` and their tests | Deleted. |
-| `app/src/screens/MindSettings.tsx` | The base-mood sliders go (see the one call below). |
+| `app/src/screens/MindSettings.tsx` | The base-mood sliders go (Chris's decision below). |
 | `app/src/daemons/catalog.ts`, `tools/copy_daemons.py` | `base.m` is no longer written or read. |
 
-**The one call this plan makes that is Chris's.** The Tiiny today lets a person set a daemon's *base mood* by hand under "Its nature". The core works the base mood out from the nature (and the bond), so there is nothing to set. This plan removes those eight sliders. A person still sets the five traits (the nature), and the current mood. The alternative is a hand offset on the base mood in the core, which every platform would then carry.
+**Chris decided (2026-12-13): the base-mood sliders go, and the base shows read-only.** The Tiiny today lets a person set a daemon's *base mood* by hand under "Its nature". The core works the base mood out from the nature (and the bond), so there is nothing to set. This plan removes those eight sliders. A person still sets the five traits (the nature), and the current mood.
 
 ---
 
