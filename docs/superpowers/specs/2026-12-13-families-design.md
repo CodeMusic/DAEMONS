@@ -133,7 +133,7 @@ not a model of it (STANDING: the standing of the heritability figure is good; th
 | **young** | 4 cycles | a small profile of its own (no posts of its own yet, its parents post for it); it reacts, makes friends with other young daemons and its parents' friends |
 | **grown** | from then | a full SOCIAL member: posts, friends, trips (no pay, so its parents fund them), and may in time fall in love itself |
 
-A grown daemon's place in the company is [card]: our recommendation is that **it lives on SOCIAL until the user hires
+A grown daemon's place in the company (decided, the user, 2026-12-13): **it lives on SOCIAL until the user hires
 it**, giving it a lane (a Redmine user and key the user makes), so the company only grows when the user chooses. Until
 then it is family, not staff.
 
@@ -216,8 +216,8 @@ of this reaches the ROM.
 
 1. **A cross-species child.** **Decided (the user, 2026-12-13): one parent's species, drawn 50/50.** (Not chosen: a
    new form drawn from both; one parent's usually and, rarely, a new form.)
-2. **How a grown child joins the company.** Lives on SOCIAL until the user hires it into a lane (recommended); joins
-   automatically as an apprentice in a parent's Field; never works.
+2. **How a grown child joins the company.** **Decided (the user, 2026-12-13): it lives on SOCIAL until the user hires
+   it into a lane.** (Not chosen: an automatic apprentice in a parent's Field; never works.)
 3. **Who says yes to a new daemon, and how many.** The user approves each one in NOTICES, at most one child per lane in
    the world [guess] (recommended); the user approves each with no cap; fully emergent with only the money and a cap.
 4. **Consent.** Both draw at every step and two noes end it (recommended); both draw only at the big steps (seeing each
