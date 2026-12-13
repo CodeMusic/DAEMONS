@@ -382,6 +382,9 @@ FRM/
   R1C3H Horizon/demo.html
   R1C3H Horizon/retro.html
   R1C3H Horizon/syncups/Worlds/W1D1.json   a Field's SyncUp: week 1, day 1 (Monday); its voices beside it
+  R2C1F Forward/oneones/game-story.json      a 1:1, manager then report; its voice beside it
+  R1C3H Horizon/parallax/game-hub.json       a PARALLAX between two parts of the company; its voice beside it
+  parallax/plan.json                         the year's PARALLAX rotation
 ```
 
 Each cycle's folder also holds the demo's screenshots, slides and one audio file per feature.
@@ -397,6 +400,12 @@ Field's, every working day: `tools/syncup.py`, started by THE METRONOME's first 
 from the Field's Resolution Conductor; each lane says what it is working on, what it finished since the working day before
 and what blocks it, read from the tickets with no model, and in its daemon's voice. W is the cycle's week from 1, D the
 day of the week from 0 (Sunday). The site shows them under CEREMONIES, SYNCUPS.*
+
+*A **PARALLAX** (T-841, T-842; the same spec, section 8) is two parts of the company meeting across, with no reporting
+line between them: `tools/parallax.py` deals every such pair into the year, nearest work first, one or two a daemon a
+period, as often as THE DIALS' PARALLAX says (once a month here), and makes each on its day: three questions, no status,
+and what each carries home. A carry-home line that sparked waits on the user as an IDEA; one taken becomes a ticket in the
+Backlog. It decides nothing.*
 
 ## A demo page
 

@@ -84,6 +84,30 @@
    "when": "cycle"
   },
   {
+   "id": "parallax",
+   "group": "Ceremonies",
+   "name": "PARALLAX",
+   "kind": "choice",
+   "start": "month",
+   "choices": [
+    [
+     "month",
+     "Once a month"
+    ],
+    [
+     "revolution",
+     "Once a Revolution, in its Horizon"
+    ],
+    [
+     "harvest",
+     "Once a quarterly harvest: two Revolutions, in the second's Horizon"
+    ]
+   ],
+   "when": "revolution",
+   "wired": true,
+   "line": "Two parts of the company meeting across, with no reporting line between them; every pair within a year. A new company starts at once a Revolution; this one was set to once a month (the user, 2026-12-13). Turned, the year's plan is made anew."
+  },
+  {
    "id": "powerup",
    "group": "Ceremonies",
    "name": "🔋 PowerUp++",

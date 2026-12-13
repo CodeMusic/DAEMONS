@@ -279,6 +279,7 @@ class SyncUps(unittest.TestCase):
         self.assertEqual(started[0][:2], ["/bin/sh", "-c"])
         self.assertIn("tools/syncup.py --write --voice", started[0][2])
         self.assertIn("tools/oneone.py --write --voice", started[0][2])
+        self.assertIn("tools/parallax.py --write --voice", started[0][2])   # T-841
 
 
 if __name__ == "__main__":
