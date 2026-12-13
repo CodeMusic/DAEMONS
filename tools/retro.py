@@ -192,6 +192,20 @@ def facts(work):
     return "\n\n".join((f"{t['id']} ({t['status']}): {t['title']}\n" + "\n".join(f"You noted: {n[:700]}" for n in t["notes"][-6:]))[:each] for t in work)
 
 
+def resonance_cards(cy, field, secret=()):
+    """T-857, T-858: for a Fine-Tuning, the LINER NOTES' TUNING lines that propose a dial (this Field's, or the whole
+    Band's), and whether last time's helped, each as a card for the DIAL column. The daemons agree one to four, as THE
+    DIALS allow; nothing here turns one."""
+    import resonance as rs
+    notes = rs.read_json(rs.folder(cy) / "liner.json") or {}
+    res = rs.read_json(rs.folder(cy) / "resonance.json") or {}
+    out = [f"RESONANCE proposes turning {l['dial']}: {tidy(l['text'])}" for l in notes.get("lines", [])
+           if l.get("part") == "TUNING" and "finetuning" in l.get("routes", []) and l.get("field") in (field, None)]
+    out += [f"Did it help? {tidy(f['line'])} {rs.said(f['watch'])} was {f['before']}, now {f['after']}: {f['verdict']}."
+            for f in res.get("followups", []) if f.get("dial")]
+    return [c[:300] for c in out if not any(p.search(c) for p in secret)]
+
+
 # ---- opening -------------------------------------------------------------------------------------------------------
 def name_of(st):
     return "Fine-Tuning" if st["kind"] == "finetuning" else "LevelUp++"
@@ -237,6 +251,11 @@ def open_retro(cy, st, site, now):
             said = say(daemons[lane], how_to_write(st["kind"]), facts(work[lane]))
             for col, words in lines_said(said, st["kind"], secret, {t["id"] for t in work[lane]}).items():
                 site.call(lane, at + "/do", {"do": "write", "column": col, "text": words}, cookie)
+        if st["kind"] == "finetuning" and not room.get("resonance"):    # T-857: RESONANCE's proposals, as THE METRONOME's
+            for words in resonance_cards(cy, field, secret):
+                site.call("ops", at + "/do", {"do": "write", "column": "dial", "text": words}, room["cookie"])
+            room["resonance"] = True
+            save(st)
     if not st["rooms"]:
         print(f"{cy['name']}: no lane had a ticket in it, so there is no retro")
         st["finished"] = now

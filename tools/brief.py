@@ -59,11 +59,31 @@ def cycle_ends(versions):
     return {v["name"]: v["due_date"] for v in versions if v.get("due_date")}
 
 
+def latest_liner(day=None, back=3):
+    """T-855: the newest LINER NOTES (tools/resonance.py's liner.json), from this cycle or up to `back` before it"""
+    import resonance as rs
+    cy = tk.frm_cycle_on(day or datetime.date.today())
+    for n in range(cy["n"], max(-1, cy["n"] - back - 1), -1) if cy else ():
+        c = tk.frm_cycle(n)
+        try:
+            return json.loads((rs.folder(c) / "liner.json").read_text())
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def liner(route, notes=None):
+    """T-855: the LINER NOTES lines routed to this brief ({part, text}); notes None reads the newest"""
+    notes = latest_liner() if notes is None else notes
+    return {"cycle": (notes or {}).get("cycle"),
+            "lines": [{"part": l["part"], "text": l["text"]} for l in (notes or {}).get("lines", []) if route in l.get("routes", [])]}
+
+
 def capped(rows):
     return {"shown": rows[:SHOWN], "more": max(0, len(rows) - SHOWN), "count": len(rows)}
 
 
-def engineer(issues, lane, now, due=None, prs=None, on=None):
+def engineer(issues, lane, now, due=None, prs=None, on=None, notes=None):
     mine = [i for i in issues if su.lane_of(i) == lane]
     since = now - datetime.timedelta(days=RECENT)
     working = [row(i, due) for i in mine if i["status"]["name"] == "In progress"]
@@ -92,10 +112,10 @@ def engineer(issues, lane, now, due=None, prs=None, on=None):
             "working": capped(working), "waiting": capped(waiting), "cycle backlog": capped(cycle),
             "finished": capped(finished), "load": len(working) + len(waiting) + len(cycle),
             "commits": commits[:20], "prs": [p for p in (prs or []) if p.get("lane") == lane][:12],
-            "reviews": reviews[:20], "architecture": architecture[:8]}
+            "reviews": reviews[:20], "architecture": architecture[:8], "resonance": liner(f"oneone:{lane}", notes)}
 
 
-def conductor(issues, field, now, due=None, on=None):
+def conductor(issues, field, now, due=None, on=None, notes=None):
     lanes = su.FIELDS[field]
     out = []
     for lane in lanes:
@@ -109,10 +129,10 @@ def conductor(issues, field, now, due=None, on=None):
     backlog = [{**row(i, due), "lane": su.lane_of(i)} for i in issues if su.lane_of(i) in lanes
                and i["status"]["name"] in ("Cycle Backlog", "Ready for Development")]
     return {"role": "conductor", "field": field, "lanes": out, "blocked": capped(blocked), "cycle backlog": capped(backlog),
-            "initiative": None, "initiative note": "No Initiative is recorded yet."}
+            "initiative": None, "initiative note": "No Initiative is recorded yet.", "resonance": liner(f"conductor:{field}", notes)}
 
 
-def navigator(issues, now, cy=None):
+def navigator(issues, now, cy=None, notes=None):
     fields = []
     for field, lanes in su.FIELDS.items():
         in_cycle = [i for i in issues if su.lane_of(i) in lanes and cy and (i.get("fixed_version") or {}).get("name") == cy["name"]]
@@ -122,7 +142,8 @@ def navigator(issues, now, cy=None):
                                                  and i["status"]["name"] == "In progress"][:SHOWN] for lane in lanes}})
     return {"role": "navigator", "cycle": cy and {"name": cy["name"], "long": cy["long"], "dates": tk.frm_dates(cy)},
             "revolution": cy and cy["revolution"], "fields": fields,
-            "score": None, "score note": "THE SCORE (its Quests and Initiatives) is not kept anywhere yet."}
+            "score": None, "score note": "THE SCORE (its Quests and Initiatives) is not kept anywhere yet.",
+            "resonance": liner("navigator", notes)}
 
 
 def words(b):
@@ -131,6 +152,21 @@ def words(b):
         s = "; ".join(f(r) for r in c["shown"]) or "nothing"
         return s + (f"; and {c['more']} more" if c["more"] else "")
     on = lambda v: "" if v is None else (" (on shift now)" if v else " (off shift or away now)")
+    extra = resonance_words(b.get("resonance"))
+    return "\n".join([x for x in (_words(b, list_, on), extra) if x])
+
+
+def resonance_words(r):
+    """T-855: the LINER NOTES lines a brief carries, as words: a SOLO is kudos to say aloud; a TUNING line about one daemon
+    is a question to ask, never a verdict"""
+    if not r or not r.get("lines"):
+        return ""
+    how = {"IN RESONANCE": "In resonance", "SOLOS": "Kudos to say aloud", "TUNING": "To ask about, as a question, never a verdict",
+           "OPEN NOTES": "Also noted"}
+    return f"From the LINER NOTES of {r['cycle']}:\n" + "\n".join(f"  {how.get(l['part'], l['part'])}: {l['text']}" for l in r["lines"])
+
+
+def _words(b, list_, on):
     if b["role"] == "engineer":
         return "\n".join([
             f"The {b['lane']} lane's own work{on(b['on'])}. Its load: {b['load']} open tickets"

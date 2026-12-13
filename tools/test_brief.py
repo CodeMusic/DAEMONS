@@ -92,5 +92,22 @@ class Briefs(unittest.TestCase):
                 br.main(["engineer", "nobody", "--offline", "--export", str(export)])
 
 
+class Resonance(unittest.TestCase):
+    """T-855: each brief carries only the LINER NOTES lines routed to it"""
+    NOTES = {"cycle": "R1C2F", "lines": [
+        {"part": "SOLOS", "text": "hub answered its reviews in two hours.", "routes": ["oneone:hub", "conductor:Platform", "hr:hub"]},
+        {"part": "TUNING", "text": "What keeps Worlds' tickets resting?", "routes": ["navigator", "conductor:Worlds"]}]}
+
+    def test_each_brief_takes_its_own_lines(self):
+        self.assertEqual(br.liner("oneone:hub", self.NOTES)["lines"], [{"part": "SOLOS", "text": "hub answered its reviews in two hours."}])
+        self.assertEqual([l["text"] for l in br.liner("conductor:Worlds", self.NOTES)["lines"]], ["What keeps Worlds' tickets resting?"])
+        self.assertEqual(br.liner("oneone:game", self.NOTES)["lines"], [])
+
+    def test_words_say_kudos_and_questions(self):
+        self.assertIn("Kudos to say aloud: hub answered", br.resonance_words(br.liner("oneone:hub", self.NOTES)))
+        self.assertIn("as a question, never a verdict", br.resonance_words(br.liner("navigator", self.NOTES)))
+        self.assertEqual(br.resonance_words(br.liner("oneone:game", self.NOTES)), "")
+
+
 if __name__ == "__main__":
     unittest.main()
