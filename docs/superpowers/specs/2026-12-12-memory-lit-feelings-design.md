@@ -78,7 +78,8 @@ The two systems read one memory, kept beside the mind (not inside it).
 Trace  = { kind, at, push: Partial<Mood>, tags: string[], kept?: true }     // one event as it was felt (episodic)
 Gist   = { kind -> { n, mean: Mood, hours: number[6], every: minutes } }    // what each kind usually is (semantic)
 Likeness = { a: kind, b: kind, shape: Mood, seen: n, at }                   // a PARALLAX link that recurred
-Memory = { traces: Trace[] (64 at most), gist: Gist, likenesses: Likeness[] (7 at most), seed }
+Memory = { traces: Trace[] (64 at most), gist: Gist, likenesses: Likeness[] (7 at most) }
+seed   = the daemon's personality value (its 32 bits, already known on every platform)
 ```
 
 - **A trace** is written for every event that moved a mood (after the corpus callosum, below). Its `push` is the push
@@ -148,7 +149,9 @@ push     = wR x sense + wI x (row + colour)   // then clamped -3..3, then bent b
 - **The split.** When AT ONCE's colour and IN ORDER's change pull a mood opposite ways, each by 0.5 or more, the mind
   keeps a **split** `{ axis, atOnce, inOrder }` for as long as the push it came with is felt. It is not averaged away:
   State out shows it, the blends read it (bittersweet, uneasy relief: DRAFT words), and a split of 1 or more may start
-  the one thought (*why does this feel wrong?*) by the core's own rumination rule. That is the global workspace: many
+  the one thought (*why does this feel wrong?*) by the core's own rumination rule. These are the code's names, like
+  the core's own `blend`: craft rule 1 holds, so the game never prints them (it shows, as SUMMARY page 4 already does),
+  and the companion and the Tiiny put them in their own DRAFT words, each adapter's to choose. That is the global workspace: many
   things lit, one thing held.
 - **The arousal gate** (THE MIND'S MAP, the three brains). While arousal is 0.6 or more and afraid carries it, the
   slow reading is suspended: wR falls to 0.2, PARALLAX shuts, and kin light spreads wider (likeness needed halved). The
@@ -212,8 +215,11 @@ server/src/psyche/mind/lit/        new, MIND side, runs on the phone (C-290 line
   same mind as `mindPush` (the proof that it plugs in without breaking). New cases in `mind/lit-cases.json`: a meal
   after missed meals; a PARALLAX walk; a likeness forming over three crossings; the gate shutting PARALLAX; a split
   kept; senses helping and distracting.
-- **Determinism**: no clock but the caller's, no randomness but the seeded hash, so the Tiiny's copy gives the same
-  answers as the hub's.
+- **Determinism**: no clock but the caller's, no randomness but a hash of the seed and the event's time, so the same
+  code fed the same memory and events gives the same mind anywhere. `tools/copy_daemons.py` copies the **code** to the
+  Tiiny, never a memory: the Tiiny keeps its own memories of its own chats, and a memory is never synced between
+  machines (it stays where it was made, below), so there is no copy of it to drift. The shared `lit-cases.json`, run by
+  the companion's tests and the Tiiny's on the copied code, proves the two give the same answers.
 
 ### Each platform
 
