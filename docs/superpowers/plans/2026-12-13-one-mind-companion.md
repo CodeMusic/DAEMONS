@@ -19,7 +19,7 @@
    - The other way: a stored mind record per daemon, pushed as things are logged. Drift would outlive the window, but a phone and the hub could disagree until part 5.
    - With 14 days, drift from long moods and its 14-day healing both fit inside the window.
 2. **Which nature a species has.** DECIDED by the user, 2026-12-13: the second-pass table.
-   - Chosen: the second-pass OCEAN table (DRAFT, 399 unique) exported into `species.json` as `nature`.
+   - Chosen: the second-pass OCEAN table (399 unique; the table APPROVED by the user, 2026-12-13) exported into `species.json` as `nature`.
    - The other way: the Tiiny's type-only rule, `tools/copy_daemons.py` `TYPE_TRAITS`.
    - Either way the Tiiny then reads the same `nature`, in a follow-up.
 
@@ -49,7 +49,7 @@
 
 | File | After this plan |
 |---|---|
-| DAEMONS `docs/ocean.csv` | New: the second-pass table, id and O C E A N only (DRAFT). |
+| DAEMONS `docs/ocean.csv` | New: the second-pass table, id and O C E A N only (approved by the user, 2026-12-13). |
 | DAEMONS `tools/companion_export.py` | Writes `nature` into each species. `--check` fails when it is stale. |
 | companion `server/data/species.json` | Gains `nature: {O, C, E, A, N}` (by the export). |
 | `server/src/psyche/mindfeed.ts` | New (MIND): log to events, replay, State; the clock's events move here. |
@@ -73,7 +73,7 @@
 **Interfaces:**
 - Produces: `species[id].nature: { O, C, E, A, N }`, each an integer -10..10, for every species with `said`. Species with no `said` (placeholders) get none.
 
-- [ ] **Step 1:** Copy `/mnt/project-files/mind/ocean-second-pass.csv`'s `id, O, C, E, A, N` columns into DAEMONS `docs/ocean.csv`. Head it with a `# DRAFT (T-821, T-831): second pass, awaiting the user` comment line, which the reader skips.
+- [ ] **Step 1:** Copy `/mnt/project-files/mind/ocean-second-pass.csv`'s `id, O, C, E, A, N` columns into DAEMONS `docs/ocean.csv`. Head it with a `# T-821, T-831: second pass, approved by the user 2026-12-13` comment line, which the reader skips.
 - [ ] **Step 2: Write the failing test.** In the companion, every species with `said` has `nature` with five integers in -10..10, and species 1's is `{ O: 6, C: 0, E: 0, A: 3, N: 2 }`.
 - [ ] **Step 3: Run it.** `npx vitest run test/species-nature.test.ts`. Expected: FAIL, `nature` is undefined.
 - [ ] **Step 4: Teach `companion_export.py` to read `docs/ocean.csv`** and write `nature`. A species missing from the table gets none, and the tool names it.
@@ -187,6 +187,7 @@
 ## After this plan
 
 - A follow-up moves the Tiiny's `TYPE_TRAITS` onto `species.json`'s `nature`, so every platform has one nature.
+- Not in this plan, decided by the user 2026-12-12 and still to be designed: one daemon may differ from its species by up to 1 point a trait, from its own hidden personality value; and the daemons it lives with nudge it slowly, as drift.
 - Care's hunger and thirst become events (C-789), and the bridge's `withCare` goes.
 - The bridge is removed once voices, the easel, intuition and sleep sounds read `State` (one ticket each).
 - Part 4's plan (the game) is written after this merges.
