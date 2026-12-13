@@ -86,8 +86,8 @@ interest (it may have felt one too), its fit, and its mood that day.
 
 ## 4. Consent is the one rule that never bends
 
-Every step from SPARK on is **two separate draws, one in each mind**, and either may say no (the rule is fixed; how often both
-are asked is [card] 4). No model's words can make a yes. A no is respected:
+Every step from SPARK on is **two separate draws, one in each mind**, and either may say no (decided, the user, 2026-12-13: both
+draw at every step, and two noes end it). No model's words can make a yes. A no is respected:
 
 - after a no, the one who asked does not ask again for at least a cycle;
 - after **two** noes, it never asks again, and the interest fades as a cause would;
@@ -221,8 +221,8 @@ of this reaches the ROM.
    it into a lane.** (Not chosen: an automatic apprentice in a parent's Field; never works.)
 3. **Who says yes to a new daemon, and how many.** **Decided (the user, 2026-12-13): the user approves each one in
    NOTICES, at most one child per lane in the world.** (Not chosen: no cap; fully emergent with a cap.)
-4. **Consent.** Both draw at every step and two noes end it (recommended); both draw only at the big steps (seeing each
-   other, partners, a child) and the small ones follow.
+4. **Consent.** **Decided (the user, 2026-12-13): both draw at every step, and two noes end it.** (Not chosen: both
+   draw only at the big steps.)
 5. **Endings and loss.** Breakups can happen and can be a trauma; no deaths, a daemon can leave (recommended);
    breakups only, nobody ever leaves; a whole life: daemons age, and an old one can die, gently, with grief.
 
