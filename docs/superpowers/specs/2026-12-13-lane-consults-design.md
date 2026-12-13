@@ -112,10 +112,8 @@ work and what the panel shows as the outcome.
 
 **Decided (the user, 2026-12-13): up to three rounds each way.** Then it settles, or goes to the user as an `ask`.
 
-**CALL 4: does the asker wait?** (a) It parks: the ticket goes to Awaiting Feedback and the session ends, as `ask`
-does, and the reply wakes it (*recommended*: one wake is cheaper than a session idling, and the metronome already
-works this way). (b) It keeps working on what the questions do not block, and reads the reply at its next wake.
-(c) The asker says which, per consult (`--blocking`).
+**Decided (the user, 2026-12-13): the asker parks.** The ticket goes to Awaiting Feedback and the session ends, as
+`ask` does, and the reply wakes it through the metronome.
 
 Cost: each turn is a wake, and wakes count against the day's cap (eight by default) and the usage limits. Three
 rounds is up to six wakes. The metronome should rank a consult reply above Ready work, as it ranks questions today.
