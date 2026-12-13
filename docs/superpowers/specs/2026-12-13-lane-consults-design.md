@@ -74,9 +74,9 @@ It prints the top three lanes with their best tickets, and suggests a consult wh
 (DRAFT: 6). Deterministic and testable, the same choice the metronome made (FRM/README.md: "Everything the metronome
 decides, a script decides").
 
-**CALL 1: who starts it.** (a) The daemon decides, with `whoknows` as its helper, and `mine` prints a hint when a
-ticket overlaps another lane's work (*recommended*). (b) Automatic: `claim` runs `whoknows` and opens a consult
-whenever a lane scores over the threshold. (c) Both: automatic on a strong overlap, the daemon's choice otherwise.
+**Decided (the user, 2026-12-13): the daemon starts it.** It judges its own uncertainty, with `whoknows` as its
+helper, and `mine` prints a hint when a ticket overlaps another lane's recent work. Nothing opens a consult
+automatically.
 
 **Guards.** At most two consults open from one ticket at a time, and at most one to the same lane. A lane never
 consults itself or the user (that is `ask`). A consult never carries anything from `docs/private/`.
