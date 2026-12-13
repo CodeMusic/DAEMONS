@@ -100,10 +100,8 @@ from `whoknows`, so the daemon writes only the questions and its guess.
 The lane brief's question step grows one line: *for a consult, run `recall` first, read the diffs of the tickets it
 names that bear on the questions, then answer in the Consulted shape.* The session still changes no files.
 
-**CALL 2: how past work is matched.** (a) The scoring above: files, Where, words; no model (*recommended*: cheap,
-same every time, testable, works off the tailnet from the export). (b) Add meaning: embed every closed ticket and
-diff summary on the Tiiny and rank by similarity, with (a) as the fallback. (c) No matching: the consulted daemon
-searches its own history with git and Redmine as it sees fit.
+**Decided (the user, 2026-12-13): matched by files, Where and words**, the scoring in section 3, with no model.
+Embeddings may come later as an addition, never as the only way.
 
 ## 5. A discussion, not a form
 
@@ -112,8 +110,7 @@ A consult runs in **turns**: the asker's note, the reply, and then either side m
 through the metronome as an answered question does today. The `Settled` line is what the asker carries back into its
 work and what the panel shows as the outcome.
 
-**CALL 3: how long it may run.** (a) Up to three rounds each way, then it settles or goes to the user as an `ask`
-(*recommended*). (b) One question and one answer, as today. (c) Open until the asker settles it.
+**Decided (the user, 2026-12-13): up to three rounds each way.** Then it settles, or goes to the user as an `ask`.
 
 **CALL 4: does the asker wait?** (a) It parks: the ticket goes to Awaiting Feedback and the session ends, as `ask`
 does, and the reply wakes it (*recommended*: one wake is cheaper than a session idling, and the metronome already
