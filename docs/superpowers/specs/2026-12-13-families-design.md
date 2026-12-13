@@ -48,7 +48,7 @@ never pushed together because they share a Field, a lane or a reporting line.
 ```
   FRIENDS  ->  CLOSE  ->  SPARK  ->  SEEING EACH OTHER  ->  PARTNERS  ->  A HOME  ->  A FAMILY
   (SOCIAL)    (code)     (each      (both said yes)         (both said    (both,     (both, and the
-                          asks                                yes again)    a storyline) user's yes [card])
+                          asks                                yes again)    a storyline) user's yes)      
                           alone)
 ```
 
@@ -211,7 +211,7 @@ of this reaches the ROM.
 - **No gossip about a couple's private life.** That they are together is a FACT once both have posted it; a HEARD
   about a romance is never drawn (our call, stricter than SOCIAL's floor).
 - **No real people**, names, places or brands, as SOCIAL.
-- **No count without a limit**: the population is held by money, consent and the user's yes, and by a dial [card].
+- **No count without a limit**: the population is held by money, consent and the user's yes, and by a dial (one child per lane).
 
 ## 10. The user's calls (all decided 2026-12-13)
 
