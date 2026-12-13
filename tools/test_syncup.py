@@ -60,7 +60,30 @@ class SyncUp(unittest.TestCase):
         self.assertIn("waiting on T-1", by["art"]["lines"][-1]["text"])
         self.assertEqual(by["audio"]["blocked"][0]["on"], "an answer")
         self.assertEqual([t["text"] for t in by["story"]["lines"]], ["Nothing in progress for the story lane today, so I'll pass."])
-        self.assertEqual(s["hands"], [])
+        self.assertEqual(s["hands"], [{"presenter": "art", "by": "game", "kind": "unblock", "about": "T-5", "at": 1,
+                                       "why": "art is blocked on T-1, which is game's", "rounds": [], "parked": False}])
+
+    def test_kudos_and_similar_work_and_at_most_two(self):
+        issues = [issue("T-10", "game", "Closed", "the harbour lights", closed="2026-12-15T10:00:00Z"),
+                  issue("T-11", "art", "In progress", "harbour lights art", blocked="T-10"),
+                  issue("T-12", "audio", "Backlog", "the harbour lights sound"),
+                  issue("T-13", "story", "Backlog", "a ferry timetable")]
+        s = su.make(issues, "Worlds", D(2026, 12, 16), tk.frm_named("R1C3H"), "game", since=D(2026, 12, 15))
+        at_game = [(h["by"], h["kind"]) for h in s["hands"] if h["presenter"] == "game"]
+        self.assertEqual(at_game, [("art", "kudos"), ("audio", "similar work")])   # two at most, kudos first
+
+    def test_an_exchange_of_three_rounds_at_most_else_parked(self):
+        hand = {"presenter": "art", "by": "game", "kind": "unblock", "about": "T-5", "why": "x", "rounds": [], "parked": False}
+        said = "game: I can look.\nart: Thanks.\nsomeone: not them\ngame: Done by noon.\nart: Good.\nPARKED\ngame: never"
+        h = su.talk(dict(hand), "a sprite", lambda system, user: said)
+        self.assertEqual(len(h["rounds"]), 2)
+        self.assertTrue(h["parked"])
+        self.assertEqual(h["rounds"][0], [{"speaker": "game", "text": "I can look."}, {"speaker": "art", "text": "Thanks."}])
+        many = "\n".join("game: q%d\nart: a%d" % (k, k) for k in range(5))
+        h = su.talk(dict(hand), "a sprite", lambda system, user: many)
+        self.assertEqual((len(h["rounds"]), h["parked"]), (3, True))
+        h = su.talk(dict(hand), "a sprite", lambda system, user: "game: q\nart: settled")
+        self.assertEqual((len(h["rounds"]), h["parked"]), (1, False))
 
     def test_many_are_counted(self):
         rows = [{"id": f"T-{k}", "title": f"thing {k}"} for k in range(5)]

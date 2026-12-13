@@ -6,7 +6,8 @@ section 4; its plan, step 2.1).
     python3 tools/syncup.py --field Worlds        # one Field
     python3 tools/syncup.py --day 2026-12-15      # another day
     python3 tools/syncup.py --write               # write FRM/<cycle>/syncups/<Field>/W<w>D<d>.json
-    python3 tools/syncup.py --write --voice       # and each seat's words in its daemon's voice: W<w>D<d>-<lane>.mp3
+    python3 tools/syncup.py --write --voice       # and each seat's words in its daemon's voice: W<w>D<d>-<lane>.mp3,
+                                                  #   and each raised hand's exchange, talked and voiced: W<w>D<d>-hand<k>.mp3
 
 A SyncUp is made at THE METRONOME's first wake of a working day (EUDAIMONIA's WORKING HOURS, E-88): metronome.py runs this
 with --write --voice when the day's files are not there yet. A day that is not a working day has none.
@@ -21,7 +22,13 @@ The tickets are read from the nightly export (docs/tickets/redmine-export.json, 
 comes after; --live reads Redmine itself.
 
 W is the week of the cycle, from 1; D the day of the week, from 0 (Sunday), as the site colours them (the user,
-2026-12-13). The daemons' raised hands are T-836's, added to the same file (`hands`).
+2026-12-13).
+
+T-836, the daemons' raised hands (`hands`): chosen from the tickets with no model -- a listener a presenter is blocked on
+(unblock), one that was waiting on what a presenter finished (kudos), one whose own tickets share two words with what a
+presenter said (similar work); at most two a presenter, each at the line it rose at. With --voice the house's model writes
+each exchange, up to three rounds; one not settled is PARKED (T-837 takes it up as a CONSULT). A person's hand is raised
+live on the site, never here.
 """
 import argparse
 import datetime
@@ -135,6 +142,106 @@ def lines(r, lane):
     return out
 
 
+# ---- T-836: the daemons' raised hands -------------------------------------------------------------------------------
+KINDS = ("unblock", "kudos", "similar work", "architecture", "interest", "idea")   # the spec's six, in the order chosen
+HANDS_MOST = 2                                             # a presenter takes at most two
+ROUNDS_MOST = 3                                            # each exchange up to three rounds, then parked
+STOP = set("the a an and of to in on for with its it is by from at as or into that this be are was not new one".split())
+
+
+def words(title):
+    return {w for w in re.findall(r"[a-z0-9']{4,}", title.lower()) if w not in STOP}
+
+
+def own(issues, lane):
+    """A lane's tickets for comparing: everything open, and what closed in the last fortnight."""
+    out = []
+    for i in issues:
+        if lane_of(i) == lane:
+            key, title = title_of(i)
+            out.append({"id": key, "title": title, "open": i["status"]["name"] != "Closed"})
+    return out
+
+
+def hands(seats, issues):
+    """Who raises a hand at whom, and why, read from the tickets with no model: a listener whose ticket a presenter is
+    blocked on (unblock); one that was blocked on what a presenter just finished (kudos); one whose own work shares two
+    rare words (in few tickets' titles) with what a presenter said (similar work). At most two a presenter; a listener once a presenter. The line it
+    rose at is the presenter's line that named the ticket."""
+    out = []
+    mine = {s["lane"]: own(issues, s["lane"]) for s in seats}
+    df = {}
+    for i in issues:                                       # a word most tickets use says nothing of what two share
+        for w in words(title_of(i)[1]):
+            df[w] = df.get(w, 0) + 1
+    rare = lambda t: {w for w in words(t) if df.get(w, 0) <= max(3, len(issues) // 100)}
+    for p in seats:
+        said = p["working"] + p["finished"] + p["blocked"]
+        if not said:
+            continue
+        raised = []
+        for l in seats:
+            if l["lane"] == p["lane"]:
+                continue
+            ids = {t["id"] for t in mine[l["lane"]]}
+            hit = None
+            for b in p["blocked"]:
+                if b["on"] in ids or b["on"] == l["lane"]:
+                    hit = ("unblock", b, f"{p['lane']} is blocked on {b['on']}, which is {l['lane']}'s")
+                    break
+            if not hit:
+                for b in l["blocked"]:
+                    done = next((f for f in p["finished"] if f["id"] == b["on"]), None)
+                    if done:
+                        hit = ("kudos", done, f"{l['lane']} was waiting on {done['id']}, which {p['lane']} finished")
+                        break
+            if not hit:
+                for x in p["working"] + p["finished"]:
+                    near = next((t for t in mine[l["lane"]] if len(rare(t["title"]) & rare(x["title"])) >= 2), None)
+                    if near:
+                        hit = ("similar work", x, f"{x['id']} and {l['lane']}'s {near['id']} share "
+                               + ", ".join(sorted(rare(near["title"]) & rare(x["title"]))[:3]))
+                        break
+            if hit:
+                raised.append((KINDS.index(hit[0]), l["lane"], hit))
+        for _, lane, (kind, about, why) in sorted(raised)[:HANDS_MOST]:
+            at = next((k for k, t in enumerate(p["lines"]) if short(about["title"]) in t["text"]), 0)
+            out.append({"presenter": p["lane"], "by": lane, "kind": kind, "about": about["id"], "at": at, "why": why,
+                        "rounds": [], "parked": False})
+    return out
+
+
+TALK = """Two members of a team talk briefly at their daily stand-up, out loud. %(by)s raised a hand while %(presenter)s spoke,
+because: %(why)s. Write their exchange about ticket %(about)s ("%(title)s"): %(by)s opens with one short spoken sentence of
+%(kind)s, %(presenter)s answers in one or two. That is one round; write up to three rounds, and stop sooner if it is
+settled. Speak only of what is below; never make up a fact. Reply with lines only, each beginning with who speaks, like
+"%(by)s: ...". If after three rounds it is not settled, end with a line that is exactly: PARKED"""
+
+
+def talk(hand, title, think):
+    """An exchange, in up to three rounds, by the house's model (demoaudio.think); not settled, it is PARKED and taken up
+    after the SyncUp (T-837: a CONSULT between two daemons)."""
+    text = think(TALK % {**hand, "title": title}, "Their tickets' words are all they know. Write the exchange.")
+    rounds, cur = [], []
+    for line in text.splitlines():
+        line = line.strip()
+        if line == "PARKED":
+            hand["parked"] = True
+            break
+        m = re.match(r"([a-z0-9-]+):\s*(.+)$", line, re.I)
+        if not m or m.group(1).lower() not in (hand["by"], hand["presenter"]):
+            continue
+        if m.group(1).lower() == hand["by"] and cur:
+            rounds.append(cur); cur = []
+        cur.append({"speaker": m.group(1).lower(), "text": m.group(2)})
+    if cur:
+        rounds.append(cur)
+    if len(rounds) > ROUNDS_MOST:
+        rounds, hand["parked"] = rounds[:ROUNDS_MOST], True
+    hand["rounds"] = rounds
+    return hand
+
+
 def previous_working_day(day, working):
     """The working day before `day` (a week back at most)."""
     for back in range(1, 8):
@@ -156,7 +263,7 @@ def make(issues, field, day, cy, conductor=None, since=None, daemons=None):
         out.append({"lane": lane, "daemon": (daemons or {}).get(lane), "conductor": lane == conductor, **r,
                     "lines": [{"speaker": lane, "text": t} for t in lines(r, lane)]})
     return {"draft": True, "field": field, "cycle": cy["name"], "long": cy["long"], "week": w, "day": d,
-            "date": day.isoformat(), "since": since.isoformat(), "seats": out, "hands": []}
+            "date": day.isoformat(), "since": since.isoformat(), "seats": out, "hands": hands(out, issues)}
 
 
 def folder(cy, field):
@@ -198,39 +305,53 @@ def company():
         return {}, None
 
 
-def voice(sync, out_dir, stem):
-    """Each seat's words in its daemon's voice (demoaudio.py's voice door and the companion's personas)."""
+def voice(sync, out_dir, stem, issues):
+    """Each seat's words in its daemon's voice, then each raised hand's exchange (T-836), talked by the house's model and
+    voiced the same way (demoaudio.py's doors and the companion's personas)."""
     import numpy as np, subprocess, wave
     import demoaudio as da
-    people, kept = {}, {}
+    kept = {}
     for s in sync["seats"]:
         who = da.daemon_of(s["lane"])
         if who:
             kept[s["lane"]] = who
             s["daemon"] = who[0]
     people = da.personas(sorted({w[1] for w in kept.values()})) if kept else {}
-    for s in sync["seats"]:
-        if s["lane"] not in kept:
-            continue
-        recipe = people[str(kept[s["lane"]][1])]["recipe"]
-        parts, t = [], 0.0
-        for k, l in enumerate(s["lines"]):
+    recipe = {lane: people[str(w[1])]["recipe"] for lane, w in kept.items()}
+
+    def record(lines, name, title):
+        parts, t, before = [], 0.0, None
+        for l in lines:
             said = l["text"]
             for a, b in SAID.items():
                 said = re.sub(r"\bthe %s lane\b" % a, "the %s lane" % b, said)
-            if k:
-                parts.append(np.zeros(int(da.GAP * da.SR), np.float32)); t += da.GAP
-            y = da.speak(said, recipe)
+            if before is not None:
+                gap = da.GAP if l["speaker"] == before else da.TURN
+                parts.append(np.zeros(int(gap * da.SR), np.float32)); t += gap
+            y = da.speak(said, recipe[l["speaker"]])
             l["start"], l["end"] = round(t, 2), round(t + len(y) / da.SR, 2)
             parts.append(y); t += len(y) / da.SR
-        wav, mp3 = out_dir / f".{stem}-{s['lane']}.wav", out_dir / f"{stem}-{s['lane']}.mp3"
+            before = l["speaker"]
+        wav, mp3 = out_dir / f".{name}.wav", out_dir / f"{name}.mp3"
         with wave.open(str(wav), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(da.SR)
             w.writeframes((np.clip(np.concatenate(parts), -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-metadata", f"title={sync['field']} SyncUp (DRAFT)",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-metadata", f"title={title} (DRAFT)",
                         "-c:a", "libmp3lame", "-b:a", "64k", str(mp3)], check=True)
         wav.unlink()
-        s["audio"], s["duration"] = mp3.name, round(t, 2)
+        return mp3.name, round(t, 2)
+
+    for s in sync["seats"]:
+        if s["lane"] in recipe:
+            s["audio"], s["duration"] = record(s["lines"], f"{stem}-{s['lane']}", f"{sync['field']} SyncUp, {s['lane']}")
+    titles = {title_of(i)[0]: title_of(i)[1] for i in issues}
+    for k, h in enumerate(sync["hands"]):
+        if h["by"] not in recipe or h["presenter"] not in recipe:
+            continue
+        talk(h, titles.get(h["about"], ""), da.think)
+        flat = [l for r in h["rounds"] for l in r]
+        if flat:
+            h["audio"], h["duration"] = record(flat, f"{stem}-hand{k + 1}", f"{sync['field']} SyncUp, a raised hand")
 
 
 def main(argv=None):
@@ -261,6 +382,8 @@ def main(argv=None):
               + ("" if field in conductors else "  (no Conductor known: from the first lane)"))
         for s in sync["seats"]:
             print(f"  {'*' if s['conductor'] else ' '} {s['lane']:<11} " + " ".join(l["text"] for l in s["lines"]))
+        for h in sync["hands"]:
+            print(f"    hand: {h['by']} at {h['presenter']} ({h['kind']}, {h['about']}): {h['why']}")
         if not a.write:
             continue
         if p.exists() and not a.again:
@@ -268,7 +391,7 @@ def main(argv=None):
             continue
         p.parent.mkdir(parents=True, exist_ok=True)
         if a.voice:
-            voice(sync, p.parent, p.stem)
+            voice(sync, p.parent, p.stem, issues)
         tmp = p.with_suffix(".json.new")
         tmp.write_text(json.dumps(sync, indent=1, ensure_ascii=False) + "\n")
         os.replace(tmp, p)
