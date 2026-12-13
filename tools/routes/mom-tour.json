@@ -172,11 +172,11 @@
   {
    "stop": "3 feelings: PUSH GLAD, SAD, AFRAID, each with A on the follower; SUMMARY, R past KNOWN ROUTINES",
    "steps": [
-    "events \"FEELINGS >\" \"PUSH GLAD +30\"",
+    "events \"FEELINGS >\" \"PUSH GLAD +3\"",
     "follower talk",
-    "events \"FEELINGS >\" \"PUSH SAD +30\"",
+    "events \"FEELINGS >\" \"PUSH SAD +3\"",
     "follower talk",
-    "events \"FEELINGS >\" \"PUSH AFRAID (CALM -30)\"",
+    "events \"FEELINGS >\" \"PUSH AFRAID +3\"",
     "follower talk",
     "summary 0 R R R",
     "shown page=FEELINGS",
