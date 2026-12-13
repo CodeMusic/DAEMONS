@@ -42,7 +42,7 @@ Writes three files into the companion repo (symlinked here as companion/, setup.
 Everything is read from the engine's sources and the art folder; nothing of Nintendo's is copied -- our names, our
 entries and our art only.
 """
-import json, os, re, sys
+import csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GBA = os.path.join(ROOT, "engineGba")
@@ -214,7 +214,38 @@ def species_table():
     for row in out.values():
         if row["name"] in said:
             row["said"] = said[row["name"]]
+    add_natures(out)
     return out
+
+
+OCEAN = os.path.join(ROOT, "docs", "ocean.csv")
+TRAITS = ("O", "C", "E", "A", "N")
+
+
+def ocean_table():
+    """T-831: {species id: {O, C, E, A, N}} from docs/ocean.csv (DRAFT, the second pass): # lines are its notes"""
+    with open(OCEAN, encoding="utf-8") as f:
+        lines = [ln for ln in f if not ln.startswith("#")]
+    out = {}
+    for r in csv.DictReader(lines):
+        out[r["id"]] = {t: max(-10, min(10, int(r[t]))) for t in TRAITS}
+    return out
+
+
+def add_natures(species):
+    """T-831 (ONE MIND): every daemon that speaks gets `nature`, the mind's starting personality; a placeholder none.
+    A speaking daemon the table does not have is named, never guessed."""
+    table, missing = ocean_table(), []
+    for sid, row in species.items():
+        if not row.get("said"):
+            continue
+        if sid in table:
+            row["nature"] = table[sid]
+        else:
+            missing.append("%s %s" % (sid, row["name"]))
+    if missing:
+        print("companion_export: docs/ocean.csv has no nature for: " + ", ".join(missing), file=sys.stderr)
+    return species
 
 
 SPOKEN = os.path.join(ROOT, "docs", "index-spoken.md")
