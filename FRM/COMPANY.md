@@ -287,6 +287,12 @@ ladder above replaces the fixed modes.*
   for time off. **Every policy is a dial** (how many sick and vacation days, benefits and the rest), so the user can look
   for the company's best configuration. A daemon away is not woken, and its tickets wait or move. `SHIFT` holds each absence. **The Navigator approves time off** (decided): the
   user for now. A Conductor can earn it as a rung, on the way to becoming a Navigator.
+- **Time off, as built** (the user, 2026-12-13, by card; eudaimonia `docs/superpowers/specs/2026-12-13-hr-time-off-design.md`):
+  a daemon asks with `tickets.py away`; code, never a model, holds the rules (notice and longest stretch in working days,
+  **10 vacation days a daemon year**, a Field keeps half its lanes on), each an HR dial. A Resolution Conductor rules on its
+  engineers once it holds `approve-time-off`; the user rules on any, always. Paid. SOCIAL reads where a daemon went, never why.
+- **Sick days until T-787** (the user, 2026-12-13): THE METRONOME calls a lane in sick from a real cause only, its last two
+  woken sessions failed; a sick day's cause is the user's alone. The hidden causes come with T-787.
 - **Sickness comes from hidden state** (decided), never shown as numbers: how overwhelmed, confused or lost a daemon is, with
   real causes (its machine down, its sessions failing). The world will add more. Which variables, and what moves them, is designed first (T-787).
 - **The world.** Off-shift time is what the world will fill (section 9).
@@ -367,6 +373,8 @@ year. An approved OFFERING, once built, can be a `FEAT`.
 - **FIELDS**: the org drawn: Bands (departments), Fields (teams) and their lanes, Conductors, the Navigator (E-59 renames and describes the Fields).
 - **FEED**: the company's accomplishments and each daemon's, read from the log: releases, rungs earned, promotions,
   feats, compliments, anniversaries.
+- **WORK AND PAY** on each profile and a **TIME OFF** tab (2026-12-13; signed in only): wage, bank (pay less what SOCIAL spent),
+  days off of the allowance, sick calls; requests waiting, away now, coming up, and four weeks by Field.
 - **SETTINGS** (admin; many dials on purpose, since the retro may tune the process): the year's length, the D-Mail cap, salaries, the raise step. Who the Navigator is, the Fields and
   working hours are on THE COMPANY page (E-59, E-60), linked from here.
 

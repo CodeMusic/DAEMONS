@@ -82,7 +82,33 @@ def load_state(now):
     # "since": an answer from before the metronome first ran wakes nobody
     s = read(kept("state"), None) or {"since": now, "wakes": [], "handled": [], "gave_up": []}
     s["wakes"] = [w for w in s["wakes"] if now - w["at"] < 60 * 86400]
+    s["ends"] = [e for e in s.get("ends", []) if now - e["at"] < 60 * 86400]
+    s.setdefault("sick", {})
     return s
+
+
+# ---- sick days (HR's time off design, card C, the user 2026-12-13) --------------------------------------------------
+# Before T-787's hidden state, a lane is called in sick only from a real cause THE METRONOME sees: its last two woken
+# sessions failed (could not begin, or died without releasing). Once called in, only failures after it count again.
+def ended(state, lane, ok, now):
+    state.setdefault("ends", []).append({"lane": lane, "at": now, "ok": ok})
+
+
+def failing(state, lane, now):
+    """Pure: have this lane's last two sessions since its last sick call both failed, the last within a day?"""
+    since = state.get("sick", {}).get(lane, 0)
+    ends = [e for e in state.get("ends", []) if e["lane"] == lane and e["at"] > since]
+    return len(ends) >= 2 and not ends[-1]["ok"] and not ends[-2]["ok"] and now - ends[-1]["at"] < 86400
+
+
+def call_in_sick(lane):
+    """The lane's own key tells EUDAIMONIA: a sick day today, from sessions failing. False if it cannot be told."""
+    try:
+        tk.site(tk.Redmine(lane), tk.EUDAIMONIA, "/api/company/log", {"do": "sick", "cause": "sessions-failing"}, timeout=10)
+        return True
+    except (SystemExit, OSError, http.client.HTTPException) as e:
+        print(f"lane {lane}: could not be called in sick: {e}", file=sys.stderr)
+        return False
 
 
 def available(rm):
@@ -397,10 +423,18 @@ def due(args):
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
     closed, fermata = working_hours(rm, on)
+    away = away_lanes(rm, on)
+    for lane in sorted(lanes):
+        if failing(state, lane, now):
+            if args.take and call_in_sick(lane):
+                state["sick"][lane] = now
+                away[lane] = "called in sick: its last two sessions failed"
+            elif not args.take:
+                away[lane] = "its last two sessions failed: would be called in sick"
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away_lanes(rm, on), closed, caps(on, args.take))
+        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take))
     if args.take and not closed and wake:
         syncups()
     if args.take:
@@ -430,6 +464,7 @@ def tidy(args):
             print(f"lane {f.stem}: its lock is stale" + (", cleared" if args.act else ""))
             if args.act:
                 f.unlink()
+                ended(state, f.stem, False, now)   # it died without releasing: a failed session
     by_ticket = {}
     for p in lane_prs("all"):
         by_ticket.setdefault(p["ticket"], []).append(p)
@@ -485,12 +520,13 @@ def release(args):
     lock = read(kept(args.lane), None)
     if lock:
         kept(args.lane).unlink()
-    if lock and args.not_started:   # it could not begin: not a try, and not one of the day's
         state = load_state(time.time())
-        mine = [w for w in state["wakes"] if w["lane"] == args.lane and w["key"] == lock["key"]]
-        if mine:
-            state["wakes"].remove(mine[-1])
-            write(kept("state"), state)
+        if args.not_started:   # it could not begin: not a try, and not one of the day's; but a failed session
+            mine = [w for w in state["wakes"] if w["lane"] == args.lane and w["key"] == lock["key"]]
+            if mine:
+                state["wakes"].remove(mine[-1])
+        ended(state, args.lane, not args.not_started, time.time())
+        write(kept("state"), state)
     print(f"lane {args.lane}: released" if lock else f"lane {args.lane} held no lock")
 
 
