@@ -20,6 +20,11 @@ Initiatives are not kept anywhere yet, so the Navigator's brief says so.
               current Initiative (none recorded yet).
   Navigator   the cycle and Revolution and how far each Field is through the cycle's tickets, who is on what across the
               Fields, and THE SCORE (not kept yet).
+
+T-855, RESONANCE's LINER NOTES (tools/liner.py): each brief also carries the latest cycle's lines routed to it, by their
+routes and never by a model's choice: the Navigator's the whole (but a TUNING line about one daemon); a Conductor's its
+Field's lines and those about its engineers; an engineer's only its own -- a SOLO said as kudos, a TUNING line as one
+question, never a verdict.
 """
 import argparse
 import datetime
@@ -30,6 +35,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import liner as ln  # noqa: E402  (T-855: the LINER NOTES, by their routes)
 import syncup as su  # noqa: E402  (FIELDS, the export, a ticket's lane and title)
 import tickets as tk  # noqa: E402
 
@@ -63,7 +69,13 @@ def capped(rows):
     return {"shown": rows[:SHOWN], "more": max(0, len(rows) - SHOWN), "count": len(rows)}
 
 
-def engineer(issues, lane, now, due=None, prs=None, on=None):
+def notes_for(route, liner):
+    """T-855: the LINER NOTES lines routed here, as {part, text, ask, cycle}."""
+    return [{"part": l["part"], "text": l["text"], "ask": l.get("ask"), "cycle": liner["cycle"]}
+            for l in ln.routed(liner, route)] if liner else []
+
+
+def engineer(issues, lane, now, due=None, prs=None, on=None, liner=None):
     mine = [i for i in issues if su.lane_of(i) == lane]
     since = now - datetime.timedelta(days=RECENT)
     working = [row(i, due) for i in mine if i["status"]["name"] == "In progress"]
@@ -92,10 +104,10 @@ def engineer(issues, lane, now, due=None, prs=None, on=None):
             "working": capped(working), "waiting": capped(waiting), "cycle backlog": capped(cycle),
             "finished": capped(finished), "load": len(working) + len(waiting) + len(cycle),
             "commits": commits[:20], "prs": [p for p in (prs or []) if p.get("lane") == lane][:12],
-            "reviews": reviews[:20], "architecture": architecture[:8]}
+            "reviews": reviews[:20], "architecture": architecture[:8], "liner": notes_for(f"oneone:{lane}", liner)}
 
 
-def conductor(issues, field, now, due=None, on=None):
+def conductor(issues, field, now, due=None, on=None, liner=None):
     lanes = su.FIELDS[field]
     out = []
     for lane in lanes:
@@ -109,10 +121,10 @@ def conductor(issues, field, now, due=None, on=None):
     backlog = [{**row(i, due), "lane": su.lane_of(i)} for i in issues if su.lane_of(i) in lanes
                and i["status"]["name"] in ("Cycle Backlog", "Ready for Development")]
     return {"role": "conductor", "field": field, "lanes": out, "blocked": capped(blocked), "cycle backlog": capped(backlog),
-            "initiative": None, "initiative note": "No Initiative is recorded yet."}
+            "initiative": None, "initiative note": "No Initiative is recorded yet.", "liner": notes_for(f"conductor:{field}", liner)}
 
 
-def navigator(issues, now, cy=None):
+def navigator(issues, now, cy=None, liner=None):
     fields = []
     for field, lanes in su.FIELDS.items():
         in_cycle = [i for i in issues if su.lane_of(i) in lanes and cy and (i.get("fixed_version") or {}).get("name") == cy["name"]]
@@ -122,7 +134,8 @@ def navigator(issues, now, cy=None):
                                                  and i["status"]["name"] == "In progress"][:SHOWN] for lane in lanes}})
     return {"role": "navigator", "cycle": cy and {"name": cy["name"], "long": cy["long"], "dates": tk.frm_dates(cy)},
             "revolution": cy and cy["revolution"], "fields": fields,
-            "score": None, "score note": "THE SCORE (its Quests and Initiatives) is not kept anywhere yet."}
+            "score": None, "score note": "THE SCORE (its Quests and Initiatives) is not kept anywhere yet.",
+            "liner": notes_for("navigator", liner)}
 
 
 def words(b):
@@ -131,6 +144,25 @@ def words(b):
         s = "; ".join(f(r) for r in c["shown"]) or "nothing"
         return s + (f"; and {c['more']} more" if c["more"] else "")
     on = lambda v: "" if v is None else (" (on shift now)" if v else " (off shift or away now)")
+    return "\n".join(x for x in [_words(b, list_, on), said(b.get("liner") or [], b["role"])] if x)
+
+
+def said(lines, role):
+    """T-855: the LINER NOTES lines, as the brief says them: to an engineer a SOLO is kudos, a TUNING line one question."""
+    if not lines:
+        return ""
+    out = [f"From the LINER NOTES of {lines[0]['cycle']}:"]
+    for l in lines:
+        if role == "engineer" and l["part"] == "SOLOS":
+            out.append(f"Kudos: {l['text']}")
+        elif l["part"] == "TUNING" and (role == "engineer" or l.get("ask")) and l.get("ask"):
+            out.append(f"A question to talk over: {l['ask']}" if role == "engineer" else f"TUNING: {l['text']} (to ask: {l['ask']})")
+        else:
+            out.append(f"{l['part']}: {l['text']}")
+    return "\n".join(out)
+
+
+def _words(b, list_, on):
     if b["role"] == "engineer":
         return "\n".join([
             f"The {b['lane']} lane's own work{on(b['on'])}. Its load: {b['load']} open tickets"
@@ -167,6 +199,7 @@ def main(argv=None):
     issues = su.load_live() if a.live else [i for p in data["projects"].values() for i in p["issues"]]
     due = cycle_ends([v for p in data["projects"].values() for v in p.get("versions", [])])
     on, prs = None, None
+    liner = ln.latest()                                   # T-855: the newest LINER NOTES kept
     if not a.offline:
         try:
             rm = tk.Redmine("ops")
@@ -182,11 +215,11 @@ def main(argv=None):
         lanes = [l for ls in su.FIELDS.values() for l in ls]
         if a.who not in lanes:
             raise SystemExit(f"brief engineer: which lane? {', '.join(lanes)}")
-        b = engineer(issues, a.who, now, due, prs, (on or {}).get(a.who))
+        b = engineer(issues, a.who, now, due, prs, (on or {}).get(a.who), liner)
     elif a.role == "conductor":
-        b = conductor(issues, su.field_of(a.who), now, due, on)
+        b = conductor(issues, su.field_of(a.who), now, due, on, liner)
     else:
-        b = navigator(issues, now, tk.frm_cycle_on(now.date()))
+        b = navigator(issues, now, tk.frm_cycle_on(now.date()), liner)
     print(json.dumps(b, indent=1, ensure_ascii=False) if a.json else words(b))
     return 0
 
