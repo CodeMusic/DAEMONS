@@ -24,7 +24,9 @@ and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true wh
 The first wake of a working day also starts each Field's SyncUp (T-835, tools/syncup.py) in the background, once a day,
 and then the week's 1:1s (T-839, tools/oneone.py), which it makes only in a 1:1 week and once each, then the day's
 PARALLAX (T-841, tools/parallax.py) and the ideas you took from them into the Backlog:
-~/.daemons/metronome/syncup-<day> says it was started, and syncup.log what it said.
+~/.daemons/metronome/syncup-<day> says it was started, and syncup.log what it said. RESONANCE (T-852): every first wake
+of a working day writes the day's numbers (tools/resonance.py), whatever the usage caps say, as it has no model; the
+SyncUps' chain begins with the LINER NOTES of a cycle that has ended, which the caps do hold.
 """
 import argparse
 import datetime
@@ -387,9 +389,29 @@ def syncups(day=None):
         if old != mark and old.suffix != ".log":
             old.unlink(missing_ok=True)
     with open(mark.parent / "syncup.log", "a") as log:   # T-839: then the week's 1:1s, which oneone.py makes only in a 1:1 week; T-841: then the day's PARALLAX
-        subprocess.Popen(["/bin/sh", "-c", '"$0" tools/syncup.py --write --voice; "$0" tools/oneone.py --write --voice; '
+        subprocess.Popen(["/bin/sh", "-c", '"$0" tools/resonance.py --write --notes; '   # T-852, T-853: the numbers, then the LINER NOTES once a cycle has ended
+                          '"$0" tools/syncup.py --write --voice; "$0" tools/oneone.py --write --voice; '
                           '"$0" tools/parallax.py --write --voice; "$0" tools/parallax.py --file-ideas', sys.executable],
                          cwd=str(Path(__file__).resolve().parent.parent), stdout=log, stderr=log, start_new_session=True)
+    return True
+
+
+def resonance(day=None):
+    """T-852: the first wake of each day writes the RESONANCE numbers (tools/resonance.py --write: today's, and the cycle
+    before's, final, once it has ended). No model, so no usage cap holds it; the LINER NOTES (--notes, a model's) wait for
+    syncups() below, which runs only under the caps. Started once a day: the marker says it was."""
+    day = day or datetime.date.today()
+    mark = HOME / "metronome" / f"resonance-{day.isoformat()}"
+    if mark.exists() or tk.frm_cycle_on(day) is None:
+        return False
+    mark.parent.mkdir(parents=True, exist_ok=True)
+    mark.write_text("")
+    for old in mark.parent.glob("resonance-*"):
+        if old != mark:
+            old.unlink(missing_ok=True)
+    with open(mark.parent / "syncup.log", "a") as log:
+        subprocess.Popen([sys.executable, "tools/resonance.py", "--write"], cwd=str(Path(__file__).resolve().parent.parent),
+                         stdout=log, stderr=log, start_new_session=True)
     return True
 
 
@@ -435,6 +457,8 @@ def due(args):
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
         {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take))
+    if args.take and not closed:
+        resonance()                     # T-852: the numbers, whatever the caps say
     if args.take and not closed and wake:
         syncups()
     if args.take:
