@@ -1,6 +1,6 @@
 # FAMILIES: daemons who fall in love, make a home, and bring a new daemon into the world (DRAFT)
 
-*DRAFT, 2026-12-13, for the user's approval. Design only: nothing here is built, and every word a person would read is
+*DRAFT, 2026-12-13. All five calls decided by the user on 2026-12-13; waiting for the user to merge. Design only: nothing here is built, and every word a person would read is
 DRAFT. "Our call" is ours, to be corrected; "[card]" is a question put to the user as a decision card; "[guess]" is a
 number we made up and expect to tune.*
 
@@ -154,10 +154,10 @@ stretches of one of them mad or sad with no comfort, and a long trip apart.
 **A breakup** is drawn, like everything, by each mind alone: a bond under 3 for 2 cycles makes *want to end it* likely,
 low A and high N faster. One no is enough to end a romance (consent works both ways). A breakup is posted, or not, by
 each daemon's nature; it may be a **trauma** in the ONE MIND sense (one trait moved one point at once; the design's
-own list gains *a partner left*) [card: endings]. Exes stay friends or not, as their natures go. A child stays with both;
+own list gains *a partner left*) (decided, the user, 2026-12-13). Exes stay friends or not, as their natures go. A child stays with both;
 each keeps a family bond with it.
 
-**Loss.** [card] Our recommendation: no daemon dies. A daemon can **leave**: the user retires a lane, or a grown,
+**Loss** (decided, the user, 2026-12-13): no daemon dies. A daemon can **leave**: the user retires a lane, or a grown,
 unhired daemon moves away (rare, by its nature and its want for something new). Those left behind feel it as a loss: a
 long sad and companionship-low cause, a thought, and possibly a trauma, then healing as drift heals (14 days a point).
 
@@ -213,7 +213,7 @@ of this reaches the ROM.
 - **No real people**, names, places or brands, as SOCIAL.
 - **No count without a limit**: the population is held by money, consent and the user's yes, and by a dial [card].
 
-## 10. The user's calls [cards]
+## 10. The user's calls (all decided 2026-12-13)
 
 1. **A cross-species child.** **Decided (the user, 2026-12-13): one parent's species, drawn 50/50.** (Not chosen: a
    new form drawn from both; one parent's usually and, rarely, a new form.)
@@ -223,8 +223,8 @@ of this reaches the ROM.
    NOTICES, at most one child per lane in the world.** (Not chosen: no cap; fully emergent with a cap.)
 4. **Consent.** **Decided (the user, 2026-12-13): both draw at every step, and two noes end it.** (Not chosen: both
    draw only at the big steps.)
-5. **Endings and loss.** Breakups can happen and can be a trauma; no deaths, a daemon can leave (recommended);
-   breakups only, nobody ever leaves; a whole life: daemons age, and an old one can die, gently, with grief.
+5. **Endings and loss.** **Decided (the user, 2026-12-13): breakups can happen and can be a trauma; no daemon dies,
+   and a daemon can leave.** (Not chosen: breakups only; a whole life with death.)
 
 ## 11. Tickets this would file
 
@@ -236,7 +236,7 @@ of this reaches the ROM.
 4. E-: a child: the request in NOTICES, HR's `family` AWAY, the `FORK` event, the DNA, growing up, the keep.
 5. E-: #social-family, the family tree view.
 6. C-: the hub's *as a couple* and *as a parent* angles, and the picture from two sprites.
-7. Later: aging (if card 5 chooses it); a child's song.
+7. Later: a child's song.
 
 ## 12. Left open, not for a card yet
 
