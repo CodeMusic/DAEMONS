@@ -24,7 +24,7 @@ Seven adapters, and only three of them run the core: the companion's (hub and ph
 
 | Platform | Runs the core | Main inputs | What it shows | Where the mind is kept | Hard limit |
 | --- | --- | --- | --- | --- | --- |
-| Game (pokefirered) | C port, push and fade only | Battle, items, walking, boxes, evolution, story moments | SUMMARY page 4 grid, dot and line; THE SUBTLE LAYER | The daemon's own encrypted record, 0 B of new save | 78 bits in the record: 47 for moods and stamp, 29 for drift, thought and RESTLESS, 2 spare; no causes, no words |
+| Game (pokefirered) | C port, push and fade only | Battle, items, walking, boxes, evolution, story moments | SUMMARY page 4 grid, dot and line; THE SUBTLE LAYER | The daemon's own encrypted record, 0 B of new save | 78 bits of the record are the mind's: 47 for moods and stamp, 1 kept for FEEBAS (T-471), 28 for drift, the thought, RESTLESS's time alone and the format bit, 2 spare; no causes, no words |
 | Hub (companion server) | Yes | The interaction log, care, chat, goals, game SYNC | Expressions for every board, the mind portal, prompt words | Derived from the log, plus a snapshot | None that bites |
 | Companion app (phone) | Yes, hosting alone (C-111) | The same log, steps, notifications answered | App, widget, mind portal | The same log on the phone, merged at sync | The widget redraws only on a timeline |
 | Site (EUDAIMONIA) | No | The game it plays in the browser; nothing of its own at first | The game's own page; a signed-in mind page | The game's save, and the hub's view | Public pages show nothing of a mind |
@@ -46,10 +46,12 @@ The game can keep the core's full compact profile and more, at 0 B of new save: 
 | `unusedRibbons` bits 0-1 | 2 | Feelings set, which clock | Unchanged |
 | Friendship | 8 | Friendship | Unchanged (see questions) |
 
+The 78 bits are the first three rows (47 + 1 FEEBAS + 15 + 15). The last two rows are unchanged and are not counted in them.
+
 - **Nature is ROM, not save:** five signed bytes a species, about 2 KB (ONE MIND's call).
 - **No causes, no words.** The thought keeps its axis and rounds but not its why; the companion fills in a why when the daemon visits it.
 - **Drift, split in two (GUESS):** a trauma moves a trait one point at once, so the game applies it itself (released partner, REMNANT unveiled, arrival by trade, white-out with this daemon fainted). Slow drift needs three days of extreme time, which no spare bits can hold, so the companion decides it at each SYNC and writes the drift bits, as it already writes SPIRITS and SOUNDINGS. A daemon that never syncs drifts only by trauma.
-- **RESTLESS on the cartridge:** worked out from the stamp, the time alone stored at it, and play time since. A party daemon is alone when it has not battled, walked as the follower or been given anything; a boxed daemon is asleep and builds none (GUESS).
+- **RESTLESS on the cartridge:** RESTLESS itself is never stored. The 6 bits hold only how long the daemon had been alone at the stamp; RESTLESS is worked out from that, the stamp, and play time since. A party daemon is alone when it has not battled, walked as the follower or been given anything; a boxed daemon is asleep and builds none (GUESS).
 - **The old four convert once:** a daemon with the feelings set and the format bit clear is read by ONE MIND's mapping (GLAD/10, MAD/10, SAD/10, afraid = -CALM/10), then repacked with the bit set.
 - **The ribbon bits ride along in link battles** (the battle controllers copy the cool rank), which is harmless: no FRLG screen draws them. A daemon traded in from a cartridge that awards contest ribbons arrives with ranks in those bits; the format bit says whose they are, as T-471's bit does for BEAUTY. To be checked against `docs/engine.md` before building.
 
