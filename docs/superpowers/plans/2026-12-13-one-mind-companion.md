@@ -14,8 +14,8 @@
 
 ## Two calls that are Chris's (asked on cards; the plan is written on the recommended answers)
 
-1. **Where the companion's mind lives.**
-   - Recommended: replay the log through the core on each read, over the last 14 days. It stores nothing, as today, and a phone alone and the hub always agree.
+1. **Where the companion's mind lives.** DECIDED by the user, 2026-12-13: replay the last 14 days.
+   - Chosen: replay the log through the core on each read, over the last 14 days. It stores nothing, as today, and a phone alone and the hub always agree.
    - The other way: a stored mind record per daemon, pushed as things are logged. Drift would outlive the window, but a phone and the hub could disagree until part 5.
    - With 14 days, drift from long moods and its 14-day healing both fit inside the window.
 2. **Which nature a species has.**
