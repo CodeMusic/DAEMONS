@@ -189,6 +189,29 @@ class Kept(unittest.TestCase):
         self.assertIn("hub", m.live_locks(NOW, {"hub": (NOW - 5, 0)}))
         m.kept("hub").unlink()
 
+    def test_two_failed_sessions_call_a_lane_in_sick_once(self):
+        # HR's time off design, card C: a real cause only; failures before the last sick call do not count again
+        s = {"ends": [], "sick": {}}
+        m.ended(s, "game", False, NOW - 7200)
+        self.assertFalse(m.failing(s, "game", NOW))
+        m.ended(s, "game", True, NOW - 3600)
+        m.ended(s, "game", False, NOW - 60)
+        self.assertFalse(m.failing(s, "game", NOW), "one failure after a good session")
+        m.ended(s, "game", False, NOW - 30)
+        self.assertTrue(m.failing(s, "game", NOW))
+        self.assertFalse(m.failing(s, "art", NOW))
+        self.assertFalse(m.failing(s, "game", NOW + 2 * 86400), "a day on, it is no longer today's cause")
+        s["sick"]["game"] = NOW - 10
+        self.assertFalse(m.failing(s, "game", NOW), "called in already")
+
+    def test_release_records_how_a_session_ended(self):
+        st = m.load_state(NOW)
+        m.write(m.kept("state"), st)
+        for not_started in (False, True):
+            m.write(m.kept("hub"), {"ticket": "T-1", "key": "k", "at": NOW})
+            m.release(type("A", (), {"lane": "hub", "not_started": not_started})())
+        self.assertEqual([e["ok"] for e in m.load_state(NOW)["ends"] if e["lane"] == "hub"][-2:], [True, False])
+
     def test_grooming_waits_once(self):
         self.assertEqual(m.to_groom("R1C2F", state()), "R1C2F")
         self.assertIsNone(m.to_groom("R1C2F", {**state(), "groomed": ["R1C2F"]}))

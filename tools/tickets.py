@@ -1207,6 +1207,42 @@ def dmail(rm, a):
     print(f"letter {got.get('id', a.forward)}: {'forwarded to the user' if a.forward is not None else 'sent'}, as lane {rm.lane}")
 
 
+def away(rm, a):
+    """HR's time off design (the user, 2026-12-13): a lane's own time off and sick days, asking, withdrawing, and a
+    Conductor's ruling. The rules (notice, length, allowance, a Field kept on) are the site's, and it says which refused."""
+    if a.rule:
+        if a.approve == a.decline:
+            raise SystemExit("away: --rule ID with --approve or --decline")
+        body = {"do": "rule-time-off", "id": a.rule, "to": "approved" if a.approve else "declined"}
+    elif a.withdraw:
+        body = {"do": "withdraw-time-off", "id": a.withdraw}
+    elif a.from_:
+        if not a.why:
+            raise SystemExit("away: --why, a line")
+        body = {"do": "time-off", "from": a.from_, "to": a.to or a.from_, "why": said(a.why), **({"where": a.where} if a.where else {})}
+    else:
+        log = site(rm, EUDAIMONIA, "/api/company/log")
+        d = log.get("daysOff") or {}
+        left = "" if d.get("allowance") is None else f", {d['allowance'] - d.get('taken', 0)} of {d['allowance']} left"
+        print(f"lane {log['you']}: {d.get('taken', 0)} days of time off taken this year{left}; {d.get('sick', 0)} sick days")
+        mine = [e for e in log["entries"] if e["kind"] in ("AWAY", "SICK") and e["fields"].get("lane") == log["you"]]
+        for e in sorted(mine, key=lambda e: e["fields"].get("from") or e["fields"].get("day") or ""):
+            f = e["fields"]
+            when = f.get("day") or (f["from"] if f.get("from") == f.get("to") else f"{f.get('from')} to {f.get('to')}")
+            print(f"  {e['id']}  {'sick' if e['kind'] == 'SICK' else 'time off'}  {when}  ({e['state']})" + (f"  {f['where']}" if f.get("where") else ""))
+        me = next((x for x in log["daemons"] if x["lane"] == log["you"]), None)
+        if me and me["role"] == "resolution-conductor":
+            asks = [e for e in log["entries"] if e["kind"] == "AWAY" and e["state"] == "asked" and e["fields"].get("lane") != log["you"]]
+            for e in asks:
+                print(f"  to rule: {e['id']}  {e['fields'].get('lane')}  {e['fields'].get('from')} to {e['fields'].get('to')}")
+        return
+    if a.dry_run:
+        print(f"would write as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        return
+    site(rm, EUDAIMONIA, "/api/company/log", body)
+    print(f"away: {body['do']}, in the company log, as lane {rm.lane}")
+
+
 def company(rm, a):
     """rung, selfreview, oneone, feat: the company log (E-61). A lane only asks; the user rules, on EUDAIMONIA."""
     if a.cmd == "rung":
@@ -1299,7 +1335,16 @@ def main():
     oo.add_argument("--with", dest="with_", required=True, help="a lane, or user")
     ft = sub.add_parser("feat", help="T-776: put a feat to the user to confirm")
     ft.add_argument("--title", required=True)
-    for x in (dm, ru, sr, oo, ft):
+    aw = sub.add_parser("away", help="HR: the lane's time off and sick days; with --from, ask for time off")
+    aw.add_argument("--from", dest="from_", metavar="YYYY-MM-DD", help="the first day off")
+    aw.add_argument("--to", metavar="YYYY-MM-DD", help="the last day off (the first, if not given)")
+    aw.add_argument("--why", help="a line; - reads it from stdin")
+    aw.add_argument("--where", help="where it goes, a place of its choosing (SOCIAL reads it)")
+    aw.add_argument("--withdraw", metavar="ID", help="take back its own, before it starts")
+    aw.add_argument("--rule", metavar="ID", help="a Resolution Conductor with the rung: rule on an engineer's")
+    aw.add_argument("--approve", action="store_true")
+    aw.add_argument("--decline", action="store_true")
+    for x in (dm, ru, sr, oo, ft, aw):
         x.add_argument("--lane", required=True)
         x.add_argument("--dry-run", action="store_true", help="print what would be written; write nothing")
     for x in (sr, oo, ft):
@@ -1383,6 +1428,8 @@ def main():
 
     if a.cmd in ("rung", "selfreview", "oneone", "feat"):
         return company(Redmine(a.lane), a)
+    if a.cmd == "away":
+        return away(Redmine(a.lane), a)
 
     if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "ask", "asked", "answer", "review"):
         if a.cmd in ("mine", "claim", "close", "supersede", "ask", "asked", "answer", "review") and not a.lane:
