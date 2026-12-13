@@ -277,7 +277,7 @@ def path(cy, field, day):
 
 
 def load_export(p=EXPORT):
-    return [i for proj in json.load(open(p))["projects"].values() for i in proj["issues"]]
+    return [i for proj in json.loads(Path(p).read_text())["projects"].values() for i in proj["issues"]]
 
 
 def load_live():
