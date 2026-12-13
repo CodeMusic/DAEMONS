@@ -190,6 +190,9 @@ ARGS["oneone"] = []   # T-839: the same, for the week's 1:1s
 SKIPPED["oneone"] = "its write is the week's 1:1s, made by THE METRONOME; tools/test_oneone.py checks it"
 ARGS["parallax"] = ["--offline"]   # T-841: the year's PARALLAX plan, and what is due
 SKIPPED["adhoc"] = "it writes only the meeting a person calls on EUDAIMONIA (E-101); tools/test_adhoc.py checks it"
+#  T-852: RESONANCE's report counts this cycle offline and writes nothing; its write is THE METRONOME's (each working
+#  day, and once at a cycle's end), so the sandbox leaves it be. tools/test_resonance.py checks the numbers.
+ARGS["resonance"] = [["--offline"]]
 SKIPPED["parallax"] = "its write is the day's PARALLAX and the year's plan, made by THE METRONOME; tools/test_parallax.py checks it"
 
 
@@ -317,6 +320,7 @@ SANDBOX = os.path.expanduser("~/.cache/daemons/writes-sandbox")
 DRIFT = os.path.join(TOOLS, "generator_drift.json")
 #  Tools the sandbox cannot hold: each needs something a fresh worktree does not have. One line each.
 SANDBOX_EXCUSED = {
+    "resonance":     "its write is THE METRONOME's: today's numbers into FRM/<cycle>/resonance.json (T-852)",
     "romrelease":    "builds all four ROMs and files a release",
     "port_gamedata": "writes into the AI playtester's fork (engineAi), which is never sandboxed",
     "port_prompts":  "writes into the AI playtester's fork (engineAi), which is never sandboxed",
