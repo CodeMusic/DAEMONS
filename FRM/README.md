@@ -385,6 +385,7 @@ FRM/
   R2C1F Forward/oneones/game-story.json      a 1:1, manager then report; its voice beside it
   R1C3H Horizon/parallax/game-hub.json       a PARALLAX between two parts of the company; its voice beside it
   parallax/plan.json                         the year's PARALLAX rotation
+  R1C3H Horizon/adhoc/20261214-the-pier.json an AD-HOC MEETING someone called on EUDAIMONIA; its voices beside it
 ```
 
 Each cycle's folder also holds the demo's screenshots, slides and one audio file per feature.
@@ -406,6 +407,10 @@ line between them: `tools/parallax.py` deals every such pair into the year, near
 period, as often as THE DIALS' PARALLAX says (once a month here), and makes each on its day: three questions, no status,
 and what each carries home. A carry-home line that sparked waits on the user as an IDEA; one taken becomes a ticket in the
 Backlog. It decides nothing.*
+
+*An **AD-HOC MEETING** (T-843; the same spec, section 6) is called by someone signed in to EUDAIMONIA: a topic, a ticket,
+who is invited and their question. `tools/adhoc.py`, run by the site, writes it as a SyncUp of only the invited, the
+ticket's lane first and the caller's question the first hand.*
 
 ## A demo page
 
