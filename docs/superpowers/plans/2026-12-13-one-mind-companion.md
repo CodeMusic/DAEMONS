@@ -12,14 +12,14 @@
 
 **This is part 3 of 5.** Then: 4. the game's C port, packing and migration; 5. SEND and CALL HOME carry the mind.
 
-## Two calls that are Chris's (asked on cards; the plan is written on the recommended answers)
+## Two calls the user made (2026-12-13, on cards)
 
 1. **Where the companion's mind lives.** DECIDED by the user, 2026-12-13: replay the last 14 days.
    - Chosen: replay the log through the core on each read, over the last 14 days. It stores nothing, as today, and a phone alone and the hub always agree.
    - The other way: a stored mind record per daemon, pushed as things are logged. Drift would outlive the window, but a phone and the hub could disagree until part 5.
    - With 14 days, drift from long moods and its 14-day healing both fit inside the window.
-2. **Which nature a species has.**
-   - Recommended: the second-pass OCEAN table (DRAFT, 399 unique) exported into `species.json` as `nature`.
+2. **Which nature a species has.** DECIDED by the user, 2026-12-13: the second-pass table.
+   - Chosen: the second-pass OCEAN table (DRAFT, 399 unique) exported into `species.json` as `nature`.
    - The other way: the Tiiny's type-only rule, `tools/copy_daemons.py` `TYPE_TRAITS`.
    - Either way the Tiiny then reads the same `nature`, in a follow-up.
 
