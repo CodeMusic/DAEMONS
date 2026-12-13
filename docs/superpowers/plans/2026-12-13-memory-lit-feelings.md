@@ -10,7 +10,7 @@
 
 **Spec:** DAEMONS `docs/superpowers/specs/2026-12-12-memory-lit-feelings-design.md` (T-831's follow-up, PR 60; approved by the user 2026-12-13, "all designs approved", with its [call]s standing).
 
-**Its two open questions** were put to the user on 2026-12-13 as cards. This plan builds the recommended answers and changes if the user picks otherwise:
+**Its two open questions were decided by the user on 2026-12-13, by multiple choice:**
 - Q5, the player's lean: **species only for now.** The weights come from the species' two types; `who.tilt` (default 0) is the hook a later part can feed from MARKS.
 - Q6, excitement: **excitement widens PARALLAX.** While arousal is 0.6 or more and excitement carries it, the dial is raised by half. The noise rule still caps it.
 
