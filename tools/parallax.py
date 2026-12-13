@@ -27,6 +27,10 @@ THE ROTATION (no model, no approval each time; the user may swap or drop a pair 
 4. a pair whose last Parallax sparked something meets again once every pair has met once (pruning: a quiet one waits
    for next year).
 
+T-856 (RESONANCE): among a period's pairs, one where a Field is strong where the other's is weak (SUSTAIN, PITCH or
+RESPONSE, from the newest resonance.json) is preferred, still with no model in the choosing, and its question 2 is
+seeded with it: "Platform holds a ticket 0.4 days where Worlds holds it 2.1: what might Worlds borrow?"
+
 WHAT: no status, three questions (the FRM book, World 4); made as a 1:1 is, recorded ahead between two daemons, new each
 time from each daemon's brief (tools/brief.py). With a person only the daemon's opener is made; the rest is live on the
 site. Each ends with what each carries home, and whether it sparked anything. A carry-home line that sparked is offered
@@ -120,6 +124,60 @@ def group(a, b, conductors=()):
     return " <-> ".join(sorted((part(a), part(b))))
 
 
+# ---- T-856: strong where the other is weak ----------------------------------------------------------------------------
+CONTRAST = {"SUSTAIN": ("holds a ticket", "days", -1), "RESPONSE": ("answers a review in", "hours", -1),
+            "PITCH": ("lands", "of what it grooms", 1)}
+
+
+def resonance_now():
+    """The newest resonance.json's Revolution numbers per Field, or {} (none written yet)."""
+    import resonance as rs
+    best = None
+    for p in (su.ROOT / "FRM").glob("*/resonance.json"):
+        try:
+            o = json.loads(p.read_text())
+            n = tk.frm_named(o["cycle"])["n"]
+        except (OSError, ValueError, KeyError, SystemExit):
+            continue
+        if best is None or n > best[0]:
+            best = (n, o)
+    return {} if best is None else {f: v for f, v in best[1]["ranges"]["revolution"]["fields"].items() if f in rs.su.FIELDS}
+
+
+def contrast(fa, fb, fields):
+    """{metric, strong, weak, values} for the two Fields' widest gap, or None: a lower SUSTAIN or RESPONSE at most two
+    thirds of the other's, or a PITCH twenty points higher."""
+    if not fa or not fb or fa == fb or fa not in fields or fb not in fields:
+        return None
+    best = None
+    for m, (_, _, better) in CONTRAST.items():
+        x, y = fields[fa][m]["value"], fields[fb][m]["value"]
+        if x is None or y is None:
+            continue
+        strong, weak = (fa, fb) if (x - y) * better > 0 else (fb, fa)
+        sv, wv = (x, y) if strong == fa else (y, x)
+        gap = (wv / sv if sv else 0) if better < 0 else (sv - wv) * 5
+        if (gap >= 1.5 if better < 0 else gap >= 1) and (best is None or gap > best[0]):
+            best = (gap, {"metric": m, "strong": strong, "weak": weak, "values": {strong: sv, weak: wv}})
+    return best and best[1]
+
+
+def seed(c):
+    """Question 2, seeded with a contrast."""
+    if not c:
+        return QUESTIONS[1]
+    say, unit, _ = CONTRAST[c["metric"]]
+    s, w = c["strong"], c["weak"]
+    v = c["values"]
+    if c["metric"] == "PITCH":
+        told = f"{s} {say} {round(100 * v[s])}% {unit} where {w} {say} {round(100 * v[w])}%"
+    elif c["metric"] == "SUSTAIN":
+        told = f"{s} {say} {v[s]} {unit} where {w} holds one {v[w]}"
+    else:
+        told = f"{s} {say} {v[s]} {unit} where {w} takes {v[w]}"
+    return f"{QUESTIONS[1]} ({c['metric']}: {told}. What might {w} borrow?)"
+
+
 # ---- the year ----------------------------------------------------------------------------------------------------------
 def month_end(d):
     return (d.replace(day=28) + datetime.timedelta(days=4)).replace(day=1) - datetime.timedelta(days=1)
@@ -197,6 +255,10 @@ def apply(slots, changes):
 def plan(freq, day, ls, lines, issues, days=None, sparked=()):
     ps = periods(freq, day)
     pairs, near = eligible(ls, lines), nearness(issues, ls)
+    fields = resonance_now()                           # T-856: a pair strong where the other is weak comes first
+    for p in pairs:
+        if contrast(field_of(p[0]), field_of(p[1]), fields):
+            near[p] = near.get(p, 0) + 1
     for dose in range(DOSE, DOSE + 3):                # full coverage in a year comes first: a few periods need a bigger dose
         slots, uncovered = deal(pairs, near, ps, dose=dose, days=days, sparked=sparked, not_before=day)
         if not uncovered:
@@ -253,7 +315,11 @@ def make(a, b, issues, day, cy, now, due_=None, think=None, conductors=None, req
         opener = re.sub(r"^[A-Za-z0-9 .'-]+:\s*", "", text.splitlines()[0] if text else "")
         out["lines"] = [{"speaker": a, "text": opener, "face": oo.face(opener)}] if opener else []
         return out
-    q = dict(zip(("q1", "q2", "q3"), QUESTIONS))
+    c = contrast(field_of(a), field_of(b), resonance_now())     # T-856
+    out["questions"] = [QUESTIONS[0], seed(c), QUESTIONS[2]]
+    if c:
+        out["contrast"] = c
+    q = dict(zip(("q1", "q2", "q3"), out["questions"]))
     lines, about, carry, sparked = parse(think(TALK % {"a": a, "b": b, **q}, facts), {a.lower(): a, b.lower(): b})
     out.update(lines=lines, about=about, carry=carry, sparked=sparked)
     return out
