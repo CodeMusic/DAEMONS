@@ -182,6 +182,10 @@ SKIPPED["companion_shots"] = "its write photographs the companion's site in Chro
 #  Chrome, as companion_shots does the companion's
 ARGS["eudaimonia_shots"] = []
 SKIPPED["eudaimonia_shots"] = "its write photographs a throwaway EUDAIMONIA in Chrome; run by hand before printing THE SITE"
+#  T-835: syncup's write is the day's SyncUp, made by THE METRONOME's first wake: run here it would make one, and its
+#  report reads Redmine and EUDAIMONIA. tools/test_syncup.py is its check.
+ARGS["syncup"] = []
+SKIPPED["syncup"] = "its write is the day's SyncUp, made by THE METRONOME; tools/test_syncup.py checks it"
 
 
 def generators(only):

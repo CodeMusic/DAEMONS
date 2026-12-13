@@ -20,6 +20,9 @@ user's choices, as EUDAIMONIA's SETTINGS last gave them: {"lanes": "desk" | "eve
 No lane is woken outside THE COMPANY's working days and hours (EUDAIMONIA's WORKING HOURS, E-88): every lane is skipped
 "outside working hours". FERMATA, above them there, lifts the clock and nothing else: STOP, the usage limits, low space
 and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true while it is on.
+
+The first wake of a working day also starts each Field's SyncUp (T-835, tools/syncup.py) in the background, once a day:
+~/.daemons/metronome/syncup-<day> says it was started, and syncup.log what it said.
 """
 import argparse
 import datetime
@@ -343,6 +346,24 @@ def to_groom(cycle, state):
         return cycle
 
 
+def syncups(day=None):
+    """T-835: the first wake of a working day makes each Field's SyncUp (tools/syncup.py), in the background so no lane
+    waits on its voices. Started once a day: the marker says it was, whatever became of it (its log beside it)."""
+    day = day or datetime.date.today()
+    mark = HOME / "metronome" / f"syncup-{day.isoformat()}"
+    if mark.exists() or tk.frm_cycle_on(day) is None:
+        return False
+    mark.parent.mkdir(parents=True, exist_ok=True)
+    mark.write_text("")
+    for old in mark.parent.glob("syncup-*"):
+        if old != mark and old.suffix != ".log":
+            old.unlink(missing_ok=True)
+    with open(mark.parent / "syncup.log", "a") as log:
+        subprocess.Popen([sys.executable, str(Path(__file__).with_name("syncup.py")), "--write", "--voice"],
+                         cwd=str(Path(__file__).resolve().parent.parent), stdout=log, stderr=log, start_new_session=True)
+    return True
+
+
 def due(args):
     if args.take:   # two runs at the same moment never take the same lane; let go when the process ends
         (HOME / "metronome").mkdir(parents=True, exist_ok=True)
@@ -377,6 +398,8 @@ def due(args):
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
         {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away_lanes(rm, on), closed, caps(on, args.take))
+    if args.take and not closed and wake:
+        syncups()
     if args.take:
         wake = wake[:1]
         for c in wake:

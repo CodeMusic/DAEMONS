@@ -381,6 +381,7 @@ FRM/
   R1C2F Forward/retro.html
   R1C3H Horizon/demo.html
   R1C3H Horizon/retro.html
+  R1C3H Horizon/syncups/Worlds/W1D1.json   a Field's SyncUp: week 1, day 1 (Monday); its voices beside it
 ```
 
 Each cycle's folder also holds the demo's screenshots, slides and one audio file per feature.
@@ -390,6 +391,12 @@ presentations, an .mp3 and a .json a feature: what is said and when, and when ea
 (`tools/demoaudio.py`, T-649; the model's words are checked by a session before each demo is recorded, and the tool
 refuses any that were not). `--bundle R1C1F OUT` copies a demo and everything it shows into one folder, to send. The
 retro is `tools/retro.py`'s.*
+
+*A **SyncUp** (T-835; EUDAIMONIA's CEREMONIES, `docs/superpowers/specs/2026-12-13-ceremonies-design.md` there) is each
+Field's, every working day: `tools/syncup.py`, started by THE METRONOME's first wake of the day. Its seats go clockwise
+from the Field's Resolution Conductor; each lane says what it is working on, what it finished since the working day before
+and what blocks it, read from the tickets with no model, and in its daemon's voice. W is the cycle's week from 1, D the
+day of the week from 0 (Sunday). The site shows them under CEREMONIES, SYNCUPS.*
 
 ## A demo page
 
