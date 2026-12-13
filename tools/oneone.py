@@ -20,6 +20,9 @@ the daemon's opener is made ahead; the rest is live on the site (E-97). The talk
 kept in the JSON, so a line may be edited by hand and voiced again. Every word DRAFT; every line respelled (daymon)
 for the voice only. The notes go back to the company log as the pair's ONEONE, written as the report's lane.
 
+T-855, T-858 (RESONANCE): each brief carries its LINER NOTES lines (tools/brief.py), and a commitment that means to move a
+number ends with its name in brackets, [SUSTAIN]: kept as `moves`, and resonance.py reports it the cycle after.
+
 Faces: each line carries a face from its own words (glad, thinking, worried, proud); the one mind's moods (T-831) will
 take its place when they are kept.
 """
@@ -50,11 +53,29 @@ Between 12 and 20 lines. EVERY line begins with who is speaking, like this:
 %(report)s: one or two short spoken sentences.
 After the talk write exactly these two lines:
 ABOUT: one short sentence saying what the 1:1 was about.
-COMMITMENTS: each commitment, separated by " | ", each beginning with who made it."""
+COMMITMENTS: each commitment, separated by " | ", each beginning with who made it. When a commitment means to move one
+of the company's numbers (%(metrics)s), end it with that number's name in square brackets, like [SUSTAIN]."""
 
 OPENER = """You are %(report)s and you are about to start your one-to-one meeting with %(manager)s, your manager, a person.
 Say one or two short spoken sentences to open it: hello, and the one thing from your brief below you most want to talk
 about. Speak only of what is below; never make up a fact. Reply with the words alone."""
+
+
+METRICS = ["TEMPO", "PHRASE", "PITCH", "SUSTAIN", "RING", "CHORD", "TIES", "OVERTONES", "ECHOES", "RESTS", "RESPONSE"]
+MOVES = re.compile(r"\[(%s)\]" % "|".join(METRICS))
+
+
+def moves(commitments, who):
+    """T-858: each commitment that names a number it means to move ([SUSTAIN]): {who, metric, text}; resonance.py says
+    beside that number, the cycle after, whether it helped."""
+    out = []
+    for c in commitments:
+        m = MOVES.search(c)
+        if not m:
+            continue
+        by = next((w for w in who if re.match(rf"{re.escape(w)}\b", c, re.I)), who[-1])
+        out.append({"who": by, "metric": m.group(1), "text": MOVES.sub("", c).strip()})
+    return out
 
 
 def due(day, cy):
@@ -112,7 +133,7 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
                           else conductor_brief(issues, manager, now, due_))}
     out = {"draft": True, "cycle": cy["name"], "long": cy["long"], "week": w, "day": d, "date": day.isoformat(),
            "manager": manager, "report": report, "group": "REQUESTED" if requested else line["group"],
-           "live": person(manager), "briefs": briefs, "last": last or "", "lines": [], "about": "", "commitments": []}
+           "live": person(manager), "briefs": briefs, "last": last or "", "lines": [], "about": "", "commitments": [], "moves": []}
     if not think:
         return out
     facts = f"{report}'s brief:\n{briefs['report']}\n\n{manager}'s brief:\n{briefs['manager']}" + \
@@ -122,9 +143,9 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
         opener = re.sub(r"^[A-Za-z0-9 .'-]+:\s*", "", text.splitlines()[0] if text else "")
         out["lines"] = [{"speaker": report, "text": opener, "face": face(opener)}] if opener else []
         return out
-    lines, about, commitments = parse(think(TALK % {"manager": manager, "report": report}, facts),
+    lines, about, commitments = parse(think(TALK % {"manager": manager, "report": report, "metrics": ", ".join(METRICS)}, facts),
                                       {manager.lower(): manager, report.lower(): report})
-    out.update(lines=lines, about=about, commitments=commitments)
+    out.update(lines=lines, about=about, commitments=commitments, moves=moves(commitments, (manager, report)))
     return out
 
 
