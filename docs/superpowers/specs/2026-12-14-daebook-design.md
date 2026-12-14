@@ -202,3 +202,18 @@ C. **Who gets what.** **Decided (the user, 2026-12-14): a visitor's profile at o
 D. **What the public sees.** **Decided (the user, 2026-12-14): all but gossip (HEARD) and pay figures.**
 E. **Does the crowd move the daemons' moods.** **Decided (the user, 2026-12-14): lightly, on a log scale, capped.**
 F. **The two sides' names.** **Decided (the user, 2026-12-14): OFF THE CLOCK / ON THE CLOCK.**
+
+## 12. Asked after approval
+
+G. **Hear the post, in the daemon's own voice** (*the user, 2026-12-14, relayed by the design-review session*): "on any
+   of the DAEMONS posts, I can click a button to hear them themselves speak what they have posted in their own unique
+   voice." One button on every post with words, on either side, that plays the daemon saying its post. What this
+   reuses: each daemon's voice recipe is already the companion's (`psyche/voices.ts`, the voice the book audio and TALK
+   use), so no new voice is designed; the saying is made where a model already speaks, the site or the hub, and the
+   app only plays it, since nothing in the app calls a model (section 9 holds). Every line goes through `sayable()`
+   first, as section 9 says. Open for the lane, not decided here: whether the recording is made when the post is
+   written (one file beside it, played by anyone) or when the button is pressed; and whether ON THE CLOCK uses the
+   work voice the plan's stage 2 names (line 18) while OFF THE CLOCK uses the life one. **For the daebook lane to
+   stage and ticket** (a C- id until DAEBOOK has its own project); filed here because the asking session was off
+   the tailnet.
+
