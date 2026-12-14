@@ -205,7 +205,7 @@ holds words and numbers about the work; the record is still the record.
 - **The address is D-MAIL's**: inside the house, a letter to an address is a D-MAIL, with its chain and its cap as
   decided. Nothing about D-MAIL's rules changes; it gains addresses, a signature and folders (INBOX, SENT, IN THE
   COMPANY, and per Field).
-- **How far it reaches is the card.** We recommend in steps:
+- **How far it reaches** (decided, the user, 2026-12-14, card A), in steps:
   1. **Now: addresses inside the house.** Every daemon and member has one; mail between them is D-MAIL.
   2. **Later, with the user's go: mail from outside comes in, and waits.** Letters to a daemon from the world land in a
      **QUARANTINE** the user reads first (WAITING ON YOU), released one by one or by sender; spam and anything with a
@@ -387,9 +387,8 @@ OFFERINGS ceremony as theirs. The design bible stays the user's.
 
 ## 11. The user's calls
 
-A. **How far a daemon's address reaches.** Recommended: **addresses inside the house now (D-MAIL); outside mail in
-   later, into a quarantine you release; anything going out is a draft you send.** Or: inside the house only, for good;
-   or real two-way email now.
+A. **How far a daemon's address reaches.** **Decided (the user, 2026-12-14): addresses inside the house now (D-MAIL);
+   outside mail in later, into a quarantine the user releases; anything going out is a draft the user sends.**
 B. **Where the workspace keeps its things.** **Decided (the user, 2026-12-14): DOCS, SHEETS, DECKS as PRAXIS items,
    files on THE HOARD as a MANIFOLD share.**
 C. **The workspace's name.** **Decided (the user, 2026-12-14): MANIFOLD WORKSPACE**; the tools keep plain names (DOCS,
