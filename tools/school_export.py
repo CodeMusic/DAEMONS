@@ -3,7 +3,7 @@
 stage 3.1): the seven floors as the game has them and the TEXTBOOK's chapter for each, so the CALLOW SCHOOL app teaches
 the house course from one copy and nothing is typed twice.
 
-    python3 tools/school_export.py            # report: what would change in eudaimonia's data/school/
+    python3 tools/school_export.py            # report: what would change in eudaimonia's school/
     python3 tools/school_export.py --write    # write it
     python3 tools/school_export.py --check    # exit 1 if the site's copy is stale
 
@@ -15,11 +15,11 @@ Reads:
   docs/manual-textbook/diagrams/           the chapters' drawings, copied as they are
 
 Writes, into daemons-eudaimonia (--eudaimonia, default the sibling checkout, else ./eudaimonia):
-  data/school/house.json      the house course: floors, each with its placard, syllabus, objectives, introduction, five
+  school/house.json      the house course: floors, each with its placard, syllabus, objectives, introduction, five
                               topics (THE BOARD, word for word, then THE BOOK: the section's text with its boxes kept as
                               ::: blocks and {{diagram}} as a ::: diagram block), summary, key terms, review questions and
                               reading; and the paper, the pass mark and the grades, as the game has them
-  data/school/diagrams/*.svg  the drawings the text names
+  school/diagrams/*.svg  the drawings the text names
 
 A {{board}} or {{placard}} mark is filled from school.json, so the board in the app is the board in the build. Nothing
 from docs/private/ is read. Every pattern in the private secrets file (check_secrets.py's) is run over what would be
@@ -170,12 +170,12 @@ def build(companion: Path) -> dict:
         "course": "house", "school": "CALLOW SCHOOL", "title": "THE HOUSE COURSE",
         "pass_mark": school["pass_mark"], "grades": school["grades"], "floors": out_floors, "paper": school["paper"],
     }
-    files = {"data/school/house.json": (json.dumps(house, ensure_ascii=False, indent=1) + "\n").encode("utf-8")}
+    files = {"school/house.json": (json.dumps(house, ensure_ascii=False, indent=1) + "\n").encode("utf-8")}
     for name in sorted(used):
         svg = BOOK / "diagrams" / (name + ".svg")
         if not svg.is_file():
             raise Refusal("the textbook names a diagram with no file: %s" % svg.relative_to(ROOT))
-        files["data/school/diagrams/%s.svg" % name] = svg.read_bytes()
+        files["school/diagrams/%s.svg" % name] = svg.read_bytes()
     return files
 
 
@@ -223,7 +223,7 @@ def main(argv=None) -> int:
     except Refusal as e:
         print("school_export: refused: %s" % e)
         return 3
-    have = {p.relative_to(site).as_posix() for p in (site / "data/school").rglob("*") if p.is_file()} if (site / "data/school").is_dir() else set()
+    have = {p.relative_to(site).as_posix() for p in (site / "school").rglob("*") if p.is_file()} if (site / "school").is_dir() else set()
     stale = [rel for rel, data in want.items() if not (site / rel).is_file() or (site / rel).read_bytes() != data]
     extra = sorted(have - set(want))
     if a.write:
