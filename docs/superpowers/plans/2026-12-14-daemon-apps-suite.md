@@ -231,7 +231,7 @@ before that.
 
 | Stage | Needs | Can start |
 |---|---|---|
-| 1 | DAEBOOK stage 1.1 | after DAEBOOK 1.1 merges |
+| 1 | DAEBOOK stage 1.1 (built 2026-12-14, eudaimonia PR 46) | now |
 | 2 | nothing new | now |
 | 3 | stage 1 | after stage 1 |
 | 4 | stage 3; the hub's THE TUTOR (merged) | after 3.2 |
