@@ -72,7 +72,7 @@ A SWARM one, high E: *"We all pinged STORY at once and STORY laughed at the lot 
 
 1. **How strong**: light (one touch a post), medium (every line has some), or heavy (unmistakable, harder to read).
 2. **Which layers**: all three, or shared words only, or accents and cadence only (no new words).
-3. **The shared words**: start from the list in section 3 as is, or Chris writes the list.
+3. **The shared words**: DECIDED (Chris, 2026-12-14): start from the list in section 3; Chris edits it as he reads.
 
 ## 7. What it would take (after approval)
 
