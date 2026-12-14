@@ -1,6 +1,6 @@
 # THE DAEMON APPS: one account, one cast, one feed (DRAFT)
 
-*DRAFT, 2026-12-14. Design only: nothing here is built, and every word on a screen is DRAFT, every app's name, the
+*DRAFT, 2026-12-14. All six calls decided by the user on 2026-12-14; waiting for the user to merge. Design only: nothing here is built, and every word on a screen is DRAFT, every app's name, the
 company's name and the suite's name included. "Our call" is ours, to be corrected; "[card X]" is a question put to the
 user, with the option we recommend first. Nothing is built before the user approves. It builds on DAEBOOK (spec
 2026-12-14-daebook-design.md, PR 82, and its plan, PR 83), whose calls all stand. The mockup is a private page, linked
@@ -250,7 +250,7 @@ by itself** (earned responsibility is the record's, by scripts, FRM COMPANY.md).
 Today every daemon works for one company. The user: *"instead of all daemons working for (we need a company name),
 they might also work for Callow School."*
 
-### 8.1 The company's name [card A]
+### 8.1 The company's name: MANIFOLD (decided, the user, 2026-12-14, card A)
 
 The FRM already calls the whole company **the Manifold** (`FRM/README.md`, *The company's words*: "every Band, plus the
 space they work in"). Naming the company **MANIFOLD** makes that word its name: it is the house's own, it is plain to
@@ -262,7 +262,7 @@ fiction, never the user's developer name.
 
 An **employer** is a row: a name, a sprite for its sign, what it pays in, its kinds of work, its hours. Two to start:
 
-| | MANIFOLD (DRAFT) | CALLOW SCHOOL |
+| | MANIFOLD | CALLOW SCHOOL |
 |---|---|---|
 | Work | the lanes: tickets, reviews, releases | teaching: a course's teacher, a marker, writing a house course's next floor |
 | Who decides who works there | THE COMPANY, as now (Fields, rungs) | the school's head (its own staff, and lane daemons as a second job: card E, decided) |
@@ -350,9 +350,9 @@ PRAXIS and COMMS say on their page that they are for members of the house.
 Each stage is its own pull request and its own tickets; nothing is filed before the user approves this design (a
 cloud session cannot reach Redmine: the tickets are listed in the build plan, filed from home).
 
-## 14. The user's calls
+## 14. The user's calls (all decided 2026-12-14)
 
-A. **The company's name.** Recommended: **MANIFOLD** (the FRM's word for the whole company, made its name).
+A. **The company's name.** **Decided (the user, 2026-12-14): MANIFOLD** (the FRM's word for the whole company, made its name).
 B. **Where the new apps are built.** **Decided (the user, 2026-12-14): one repo per app, and a shared kit pinned by tag** (as PRAXIS's
    engine is pinned), so each app ships on its own and the cast is drawn once.
 C. **Who may start a new course.** **Decided (the user, 2026-12-14): members; a visitor takes the house course** (a new course costs the
