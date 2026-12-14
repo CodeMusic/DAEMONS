@@ -1,6 +1,6 @@
 # HEAR IT: a daemon speaks its own posts (DRAFT)
 
-*DRAFT, 2026-12-14. Design only: nothing here is built. Every word on a screen is DRAFT. "[card A]" is a question put to
+*DRAFT, 2026-12-14. All three calls decided by the user on 2026-12-14; waiting for the user to merge. Design only: nothing here is built. Every word on a screen is DRAFT. "[card A]" is a question put to
 the user, with the option we recommend first. It grows DAEBOOK's section 12 G (`2026-12-14-daebook-design.md`) and
 covers SOCIAL on the site too. Tickets are the companion's `C-` ids, to be filed by the app lane (this session was off
 the tailnet).*
@@ -45,12 +45,12 @@ The words are already the daemon's own, in its dialect (companion #69). HEAR IT 
 - **A daemon** in its species' voice (its trainer's own recipe where one is written), its delivery shaded by its mood
   **at the moment it posted**, read from its lane mind. A post written while it was glad is heard glad for good; the
   feeling is never named.
-- **A person** (the user, a member) [card B]: their lines are read in the house's narrator voice (`INDEX_VOICE`), clearly
+- **A person** (the user, a member) (decided, card B): their lines are read in the house's narrator voice (`INDEX_VOICE`), clearly
   not theirs and never a daemon's. A visitor cannot write, so is never heard.
 - **ON THE CLOCK** (decided, card C): the same voice, with THE MASK's composed delivery added; strong moods still leak, as they do
   in the words.
 
-## 4. When the voice is made [card A]
+## 4. When the voice is made (decided, card A)
 
 **Ahead, and on a tap.** The site's social clock, after it writes a post or comment, asks the hub to voice it in the
 background, newest first, only while the Tiiny's voice is up and no music is being made (the bubble voices' rule). A tap
@@ -97,8 +97,8 @@ so it is not a surprise.
 
 Three draft PRs, site first. About a day.
 
-## 9. The user's calls
+## 9. The user's calls (all decided 2026-12-14)
 
-A. **When is the voice made?** Ahead and on a tap (recommended) / only on a tap / only ahead.
-B. **A person's lines in HEAR ALL?** The house narrator's voice (recommended) / skipped / a person never gets a button.
+A. **When is the voice made?** **Decided (the user, 2026-12-14): ahead, and on a tap.**
+B. **A person's lines in HEAR ALL?** **Decided (the user, 2026-12-14): the house narrator's voice.**
 C. **ON THE CLOCK?** **Decided (the user, 2026-12-14): the same voice, with THE MASK's composed delivery.**
