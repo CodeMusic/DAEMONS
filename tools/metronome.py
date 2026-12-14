@@ -387,10 +387,10 @@ def syncups(day=None):
     for old in mark.parent.glob("syncup-*"):
         if old != mark and old.suffix != ".log":
             old.unlink(missing_ok=True)
-    with open(mark.parent / "syncup.log", "a") as log:   # T-839: then the week's 1:1s, which oneone.py makes only in a 1:1 week; T-841: then the day's PARALLAX; T-852: RESONANCE
-        subprocess.Popen(["/bin/sh", "-c", '"$0" tools/syncup.py --write --voice; "$0" tools/oneone.py --write --voice; '
+    with open(mark.parent / "syncup.log", "a") as log:   # T-839: then the week's 1:1s, which oneone.py makes only in a 1:1 week; T-841: then the day's PARALLAX; T-852: RESONANCE; d-Suite 3.6: each also as a DOC
+        subprocess.Popen(["/bin/sh", "-c", '"$0" tools/syncup.py --write --voice --doc; "$0" tools/oneone.py --write --voice --doc; '
                           '"$0" tools/parallax.py --write --voice; "$0" tools/parallax.py --file-ideas; '
-                          '"$0" tools/resonance.py --write --notes', sys.executable],
+                          '"$0" tools/resonance.py --write --notes --doc', sys.executable],
                          cwd=str(Path(__file__).resolve().parent.parent), stdout=log, stderr=log, start_new_session=True)
     return True
 

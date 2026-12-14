@@ -598,6 +598,7 @@ def main(argv=None):
     ap.add_argument("--cycle", help="a cycle by name (default: the one running today)")
     ap.add_argument("--write", action="store_true", help="write resonance.json (and the cycle before's, final, once)")
     ap.add_argument("--notes", action="store_true", help="with --write: the LINER NOTES of a cycle that has ended")
+    ap.add_argument("--doc", action="store_true", help="with --notes: and the LINER NOTES as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
     ap.add_argument("--check-notes", type=Path, metavar="FILE", help="check a file of lines against the cycle's numbers")
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--now", type=datetime.datetime.fromisoformat, help=argparse.SUPPRESS)
@@ -636,8 +637,14 @@ def main(argv=None):
             p = folder(c) / "liner.json"
             if p.exists():
                 continue
-            put(p, write_notes(read_json(folder(c) / "resonance.json"), da.think, secret))
+            notes = write_notes(read_json(folder(c) / "resonance.json"), da.think, secret)
+            put(p, notes)
             print(f"  wrote {p.relative_to(ROOT)}")
+            if a.doc and notes.get("lines"):   # d-Suite 3.6: and as a doc, for everyone signed in; the JSON stays
+                import workspace as ws
+                h = ws.write_doc("ops", f"LINER NOTES, {c['name']}", ws.liner_md(notes), folder="RESONANCE")
+                if h:
+                    print(f"  and as {h}")
     return 0
 
 
