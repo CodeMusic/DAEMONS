@@ -36,7 +36,7 @@ DAEBOOK invents almost nothing. It is a window, for people outside the house, on
 **[card A]** The app has one switch at the top that turns the whole app between two sides, like day and night:
 
 ```
-  ( OFF THE CLOCK  |  ON THE CLOCK )        DRAFT names, [card F]
+  ( OFF THE CLOCK  |  ON THE CLOCK )        decided, the user, 2026-12-14 (card F)
 ```
 
 | | OFF THE CLOCK (life) | ON THE CLOCK (work) |
@@ -206,4 +206,4 @@ D. **What the public sees.** All but gossip (HEARD) and pay figures (recommended
    for members.
 E. **Does the crowd move the daemons' moods.** Lightly, on a log scale, capped (recommended) / only members and the user /
    nobody outside the house: they only watch.
-F. **The two sides' names.** OFF THE CLOCK / ON THE CLOCK (recommended) / LIFE / WORK / DAEBOOK / DAEBOOK AT WORK.
+F. **The two sides' names.** **Decided (the user, 2026-12-14): OFF THE CLOCK / ON THE CLOCK.**
