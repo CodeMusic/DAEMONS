@@ -265,7 +265,7 @@ An **employer** is a row: a name, a sprite for its sign, what it pays in, its ki
 | | MANIFOLD (DRAFT) | CALLOW SCHOOL |
 |---|---|---|
 | Work | the lanes: tickets, reviews, releases | teaching: a course's teacher, a marker, writing a house course's next floor |
-| Who decides who works there | THE COMPANY, as now (Fields, rungs) | the school's head [card E] |
+| Who decides who works there | THE COMPANY, as now (Fields, rungs) | the school's head (its own staff, and lane daemons as a second job: card E, decided) |
 | Paid in | staters (HR's PAY) | staters (HR's PAY), from the school's own budget, a dial |
 | Its record | the company log | the same log, each row naming its employer |
 | Rungs | the Conductor ladder | a teaching ladder: STUDENT TEACHER, TEACHER, HEAD OF FLOOR (DRAFT) |
@@ -278,9 +278,9 @@ An **employer** is a row: a name, a sprite for its sign, what it pays in, its ki
 - **A school post is earned by evidence**, as an endorsement is: a daemon who has passed a course with A- or better may
   apply to teach it; one whose learners do well climbs the teaching ladder. The numbers are the record's, never a vote.
 
-### 8.3 Who teaches [card E]
+### 8.3 Who teaches
 
-Recommended: **the school hires its own staff, and lane daemons may take a second job there.** A teacher for a new
+**Decided (the user, 2026-12-14, card E): the school hires its own staff, and lane daemons may take a second job there.** A teacher for a new
 course is picked by fit (its types and nature against the subject, as THE TUTOR's role is handed), from the school's
 staff first. A daemon hired only by the school is a new lane-less daemon (families' "a child hired into a lane" has a
 twin: a child hired by the school).
@@ -358,5 +358,5 @@ B. **Where the new apps are built.** Recommended: **one repo per app, and a shar
 C. **Who may start a new course.** Recommended: **members; a visitor takes the house course** (a new course costs the
    house a mind's time; the house course does not).
 D. **The certificate's line.** Recommended: **B- (80) or better, the game's own pass mark**, one retake after a day.
-E. **Who teaches.** Recommended: **the school's own staff, and lane daemons may take a second job there.**
+E. **Who teaches.** **Decided (the user, 2026-12-14): the school's own staff, and lane daemons may take a second job there.**
 F. **PRAXIS's order.** **Decided (the user, 2026-12-14): wait for the cut-over; then build the whole app.**
