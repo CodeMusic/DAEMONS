@@ -191,7 +191,7 @@ machine learning, and nothing says the thesis (craft rule 1).
 - **The final exam**: about thirty questions across every section, mostly four choices (as the game's paper is), with a
   few short answers marked by the teacher against a key written with the questions. Marked the same way the game
   marks: `round(correct * 100 / total)`, and the game's own grades turn it into a letter (`school.json` `grades`).
-- **The certificate** [card D]: a mark at or above the pass line makes one. The game's pass mark is **80, which its
+- **The certificate** (decided, the user, 2026-12-14, card D: **80, B-, the game's own pass mark**): a mark at or above the pass line makes one. The game's pass mark is **80, which its
   grades call B-**; the user said "above a B". One retake after a day's wait, a new paper each time; the better mark
   stands.
 - **Spaced review**: each lesson leaves LEARNING's review cards behind, which come back on its spaced schedule (as
@@ -357,6 +357,6 @@ B. **Where the new apps are built.** Recommended: **one repo per app, and a shar
    engine is pinned), so each app ships on its own and the cast is drawn once.
 C. **Who may start a new course.** Recommended: **members; a visitor takes the house course** (a new course costs the
    house a mind's time; the house course does not).
-D. **The certificate's line.** Recommended: **B- (80) or better, the game's own pass mark**, one retake after a day.
+D. **The certificate's line.** **Decided (the user, 2026-12-14): B- (80) or better, the game's own pass mark**, one retake after a day.
 E. **Who teaches.** **Decided (the user, 2026-12-14): the school's own staff, and lane daemons may take a second job there.**
 F. **PRAXIS's order.** **Decided (the user, 2026-12-14): wait for the cut-over; then build the whole app.**
