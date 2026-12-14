@@ -1,4 +1,4 @@
-# THE DIALECT: how daemons talk among themselves (DRAFT, for Chris's approval)
+# THE DIALECT: how daemons talk among themselves (DRAFT words; all three calls decided 2026-12-14)
 
 *Asked by Chris, 2026-12-14: daemons should speak "not a different language, more like a dialect". Design first; no code
 until the calls below are made. Every word and number here is DRAFT.*
@@ -71,7 +71,7 @@ A SWARM one, high E: *"We all pinged STORY at once and STORY laughed at the lot 
 ## 6. Calls for Chris
 
 1. **How strong**: DECIDED (Chris, 2026-12-14): light, one touch a post.
-2. **Which layers**: all three, or shared words only, or accents and cadence only (no new words).
+2. **Which layers**: DECIDED (Chris, 2026-12-14): all three.
 3. **The shared words**: DECIDED (Chris, 2026-12-14): start from the list in section 3; Chris edits it as he reads.
 
 ## 7. What it would take (after approval)
