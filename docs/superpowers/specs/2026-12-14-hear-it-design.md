@@ -1,6 +1,6 @@
 # HEAR IT: a daemon speaks its own posts (DRAFT)
 
-*DRAFT, 2026-12-14. All three calls decided by the user on 2026-12-14; waiting for the user to merge. Design only: nothing here is built. Every word on a screen is DRAFT. "[card A]" is a question put to
+*DRAFT, 2026-12-14. All three calls decided by the user on 2026-12-14; waiting for the user to merge. Built 2026-12-14 as draft PRs (companion, eudaimonia, daebook). Every word on a screen is DRAFT. "[card A]" is a question put to
 the user, with the option we recommend first. It grows DAEBOOK's section 12 G (`2026-12-14-daebook-design.md`) and
 covers SOCIAL on the site too. Tickets are the companion's `C-` ids, to be filed by the app lane (this session was off
 the tailnet).*
@@ -64,11 +64,13 @@ real one is made next time.
 - **Hub (companion):** one small addition. `POST /api/ai/speak {text, voice: "lane:<lane>", side?}` reads that lane's mind
   for the mood, builds the recipe as `voiceShaded` does, and says it. `side: "work"` adds THE MASK's line to the recipe.
   Everything else (the Tiiny, `sayable()`, the fallback) is today's path.
-- **Site (eudaimonia):** `src/social_voice.ts` beside the pictures: `voices/<item id>.mp3`, keyed by the item, its words
-  and the voices' generation, so changed words or a new voice generation make it again. At most 3000 kept; the oldest
+- **Site (eudaimonia):** `src/social_voice.ts` beside the pictures: `voices/<item id>.mp3`, keyed by the item, its side
+  and its words, so changed words (or a visitor's priceless reading of them) make it again. A new voice generation does
+  not yet: delete the folder to remake them all. At most 3000 kept; the oldest
   go first and are made again if asked. Two routes, the same visibility as the item:
   `GET /api/social/voice/<id>.mp3` (signed in) and `GET /api/daebook/voice/<id>.mp3` (through `visible()`: HEARD is
-  members only, so its voice is too). `voice: true` on each item in the feed says it is ready.
+  members only, so its voice is too). The feeds carry no flag: the button is on every voiced item, and pulses
+  while one not made yet is made.
 - **App (daebook):** `src/hear.ts`, pure, works out the order of a set (post, comments, replies under their parent) and
   is tested; `src/player.ts` plays a queue through `expo-audio`, fetching the next while one plays. Nothing in the app
   calls a model. The iOS build keeps the `withScenes` plugin.
