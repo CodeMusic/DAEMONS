@@ -1,6 +1,6 @@
 # THE MANIFOLD WORKSPACE: the company's tools, its front door, and a culture that grows (DRAFT)
 
-*DRAFT, 2026-12-14. Design only: nothing here is built, and every word on a screen is DRAFT, every name included.
+*DRAFT, 2026-12-14. All six calls decided by the user on 2026-12-14; waiting for the user to merge. Design only: nothing here is built, and every word on a screen is DRAFT, every name included.
 "Our call" is ours, to be corrected; "[card X]" is a question put to the user, with the option we recommend first.
 Nothing is built before the user approves. It builds on THE DAEMON APPS (spec 2026-12-14-daemon-apps-suite-design.md,
 PR 84, merged; its plan, PR 85), DAEBOOK (PRs 82, 83), CEREMONIES, INITIATIVES, RESONANCE, CONSULTS and THE DIALS,
@@ -222,7 +222,7 @@ holds words and numbers about the work; the record is still the record.
 how to play). It gains a way into every app:
 
 - **The launcher**: a grid button `[::]` in the top corner of every page, on the front door and on every site and app
-  of the house (card F). It opens a panel of tiles, each an app's face daemon on its type colour, its name, and one
+  of the house (decided, the user, 2026-12-14, card F). It opens a panel of tiles, each an app's face daemon on its type colour, its name, and one
   line:
 
 ```
@@ -385,7 +385,7 @@ OFFERINGS ceremony as theirs. The design bible stays the user's.
 - A culture never changes THE KEEL, pay, rungs, reviews, or the game's design.
 - No real person, company or place in an invented example; every word on a screen is DRAFT.
 
-## 11. The user's calls
+## 11. The user's calls (all decided 2026-12-14)
 
 A. **How far a daemon's address reaches.** **Decided (the user, 2026-12-14): addresses inside the house now (D-MAIL);
    outside mail in later, into a quarantine the user releases; anything going out is a draft the user sends.**
@@ -397,5 +397,4 @@ D. **Who rules a culture's decisions.** **Decided (the user, 2026-12-14): the cu
    three days to say no; MANIFOLD-wide changes need the user's yes.**
 E. **How often THE COMMONS meets.** **Decided (the user, 2026-12-14): once a Revolution, at the Fine-Tuning; MANIFOLD's
    once a Quarterly Harvest.** Each trial lasts one Revolution.
-F. **Where the launcher appears.** Recommended: **on every page of every site and app.** Or: the front door and
-   EUDAIMONIA only; or the front door only.
+F. **Where the launcher appears.** **Decided (the user, 2026-12-14): on every page of every site and app.**
