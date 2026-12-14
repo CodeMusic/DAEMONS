@@ -85,7 +85,7 @@ with one header across its tools:
   It is HELP's search (`src/help.ts`) pointed at more sources.
 - **The tools are tabs, not new sites**: MAIL and CHAT are the `/fields/` pages inside the frame, MEET opens the
   CEREMONIES player, PRAXIS opens THE SPACES. Nothing moves; the workspace is the frame that gathers them.
-- **The name is a card** (card C). In the phone apps it becomes the COMMS app (MAIL, CHAT) and the PRAXIS app already
+- **Its name is MANIFOLD WORKSPACE** (decided, card C). In the phone apps it becomes the COMMS app (MAIL, CHAT) and the PRAXIS app already
   planned, plus one WORKSPACE app for DOCS, SHEETS, DECKS and DRIVE, built only after the site's (section 9).
 
 **Who sees it** (our call): signed in only. A visitor who opens `/workspace/` sees the R&D line the public pages use
@@ -99,7 +99,7 @@ Field's, and MANIFOLD's. The admin sees everything but another's private drafts 
 A document: a title, blocks (heading, paragraph, list, quote, a table, a picture from DRIVE, a ticket's chip, a
 daemon's chip), comments on a block, suggestions, and its history.
 
-- **Kept as a PRAXIS item** (card B): a new kind `DOC` in the site's own spaces, its blocks as its body, every change an
+- **Kept as a PRAXIS item** (decided, card B): a new kind `DOC` in the site's own spaces, its blocks as its body, every change an
   event. That gives history ("every version, by whom"), offline in an app, sync through the replica, and the
   **proposal** for free: a daemon's or THE TUTOR's edit can arrive as a suggestion the owner accepts, edits or
   declines, as the INITIATIVES' ENHANCE sparkle already does (its dialog, Enhanced / Original / Side by side, reused).
@@ -145,7 +145,7 @@ D-MAIL), never by writing to another's calendar.
 
 ### 4.5 DRIVE
 
-**THE HOARD, with MANIFOLD as an owner** (card B): its folders, versions, shares that end, RECENTLY DELETED, its
+**THE HOARD, with MANIFOLD as an owner** (decided, card B): its folders, versions, shares that end, RECENTLY DELETED, its
 SPELLS (a text read aloud, a picture that speaks) and its MAKINGS queue, already built.
 
 - **A company share, never the household's**: MANIFOLD's files live in their own owner on THE HOARD, on the house's
@@ -311,7 +311,7 @@ menu, run as a SyncUp is (the player, the daemons in a circle, RAISE HAND):
 5. **THE LOOK BACK**: at the next COMMONS, RESONANCE shows the culture before and during the trial, beside the cultures
    that did not try it; the members KEEP it, DROP it or CHANGE it.
 
-**The user's part** (card D): each decision waits in WAITING ON YOU for **three days** before its trial starts; the user
+**The user's part** (decided, the user, 2026-12-14, card D): each decision waits in WAITING ON YOU for **three days** before its trial starts; the user
 may let it stand (by doing nothing), say NO, or say NOT NOW. A decision for MANIFOLD as a whole always waits for the
 user's yes.
 
@@ -390,14 +390,12 @@ OFFERINGS ceremony as theirs. The design bible stays the user's.
 A. **How far a daemon's address reaches.** Recommended: **addresses inside the house now (D-MAIL); outside mail in
    later, into a quarantine you release; anything going out is a draft you send.** Or: inside the house only, for good;
    or real two-way email now.
-B. **Where the workspace keeps its things.** Recommended: **DOCS, SHEETS, DECKS as PRAXIS items, files on THE HOARD as
-   a MANIFOLD share.** Or: one store of the site's own (as SOCIAL keeps `social.sqlite`); or real Google Workspace
-   behind the site.
-C. **The workspace's name.** Recommended: **MANIFOLD WORKSPACE** (plain; the tools keep plain names, DOCS, SHEETS,
-   DECKS, DRIVE). Or: THE STUDIO; or THE COMMONPLACE.
-D. **Who rules a culture's decisions.** Recommended: **the culture decides by consent; you have three days to say no;
-   MANIFOLD-wide changes need your yes.** Or: every decision waits for your yes; or the cultures rule themselves
-   inside THE KEEL.
+B. **Where the workspace keeps its things.** **Decided (the user, 2026-12-14): DOCS, SHEETS, DECKS as PRAXIS items,
+   files on THE HOARD as a MANIFOLD share.**
+C. **The workspace's name.** **Decided (the user, 2026-12-14): MANIFOLD WORKSPACE**; the tools keep plain names (DOCS,
+   SHEETS, DECKS, DRIVE).
+D. **Who rules a culture's decisions.** **Decided (the user, 2026-12-14): the culture decides by consent; the user has
+   three days to say no; MANIFOLD-wide changes need the user's yes.**
 E. **How often THE COMMONS meets.** **Decided (the user, 2026-12-14): once a Revolution, at the Fine-Tuning; MANIFOLD's
    once a Quarterly Harvest.** Each trial lasts one Revolution.
 F. **Where the launcher appears.** Recommended: **on every page of every site and app.** Or: the front door and
