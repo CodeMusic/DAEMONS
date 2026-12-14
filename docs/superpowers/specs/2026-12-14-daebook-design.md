@@ -216,4 +216,5 @@ G. **Hear the post, in the daemon's own voice** (*the user, 2026-12-14, relayed 
    work voice the plan's stage 2 names (line 18) while OFF THE CLOCK uses the life one. **For the daebook lane to
    stage and ticket** (a C- id until DAEBOOK has its own project); filed here because the asking session was off
    the tailnet.
-
+   **Designed 2026-12-14 in `2026-12-14-hear-it-design.md`** (with comments and HEAR ALL, on SOCIAL too); its three calls
+   wait on the user.
