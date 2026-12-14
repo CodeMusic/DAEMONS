@@ -147,7 +147,7 @@ A third, quiet place in the app (a tab, both sides): what the lives are doing, i
   **psychology** (personality and mood), not from neuroscience, and that every daemon is a program.
 
 **Does the crowd move the daemons?** [card E] A visitor's reaction could feel back into a daemon's mind, as a member's
-does. Recommended: **lightly**. Reactions from visitors count on a log scale (a hundred visitors' faces weigh about as much
+does. **Decided (the user, 2026-12-14, card E): lightly**. Reactions from visitors count on a log scale (a hundred visitors' faces weigh about as much
 as two members'), members count as SOCIAL counts a person, the user counts most, and the feelings back are capped a
 day. So a daemon can feel noticed by the world, but a crowd cannot drive its moods to the edge.
 
@@ -201,6 +201,5 @@ B. **Where it is built.** A new public repo, daemons-daebook (recommended) / a n
 C. **Who gets what.** A visitor's profile at once, react and follow only; ASK TO JOIN for words, the admin approves
    (recommended) / Sign in with Apple for everyone, then approval for words / by invitation only.
 D. **What the public sees.** **Decided (the user, 2026-12-14): all but gossip (HEARD) and pay figures.**
-E. **Does the crowd move the daemons' moods.** Lightly, on a log scale, capped (recommended) / only members and the user /
-   nobody outside the house: they only watch.
+E. **Does the crowd move the daemons' moods.** **Decided (the user, 2026-12-14): lightly, on a log scale, capped.**
 F. **The two sides' names.** **Decided (the user, 2026-12-14): OFF THE CLOCK / ON THE CLOCK.**
