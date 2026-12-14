@@ -368,6 +368,7 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="write the JSON (a day's file already there is kept)")
     ap.add_argument("--again", action="store_true", help="with --write: write over a day's file")
     ap.add_argument("--voice", action="store_true", help="with --write: and the voices")
+    ap.add_argument("--doc", action="store_true", help="with --write: and the minutes as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
     ap.add_argument("--live", action="store_true", help="read Redmine, not the nightly export")
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--offline", action="store_true", help="don't ask EUDAIMONIA (no Conductors, every day a working day)")
@@ -403,6 +404,12 @@ def main(argv=None):
         tmp.write_text(json.dumps(sync, indent=1, ensure_ascii=False) + "\n")
         os.replace(tmp, p)
         print(f"  wrote {p.relative_to(ROOT)}")
+        if a.doc:   # d-Suite 3.6: the minutes as a doc too, in the Field's folder, by its Conductor; the JSON stays
+            import workspace as ws
+            by = next((x["lane"] for x in sync["seats"] if x.get("conductor")), sync["seats"][0]["lane"] if sync["seats"] else "ops")
+            h = ws.write_doc(by, f"{field} SyncUp, {cy['name']} W{sync['week']}D{sync['day']}", ws.syncup_md(sync), folder=field)
+            if h:
+                print(f"  and as {h}")
     return 0
 
 

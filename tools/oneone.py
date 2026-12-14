@@ -198,6 +198,7 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="write each (one already there is kept)")
     ap.add_argument("--again", action="store_true", help="with --write: write over one already there")
     ap.add_argument("--voice", action="store_true", help="with --write: voice each daemon-to-daemon 1:1")
+    ap.add_argument("--doc", action="store_true", help="with --write: and each as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
     ap.add_argument("--request", metavar="REPORT", help="T-840: one asked for by hand, outside the rhythm")
     ap.add_argument("--with", dest="with_", metavar="MANAGER", help="with --request: its manager (it must be its reporting line)")
     ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
@@ -245,6 +246,13 @@ def main(argv=None):
         tmp.write_text(json.dumps(o, indent=1, ensure_ascii=False) + "\n")
         os.replace(tmp, p)
         print(f"  wrote {p.relative_to(su.ROOT)}" + ("; its notes are in the company log" if not a.offline and write_back(o) else ""))
+        if a.doc and not a.offline and o.get("lines") and not person(line["report"]):
+            # d-Suite 3.6: the 1:1 as a doc too, the report's, shared with its manager's daemon; admins open it, nobody else
+            import workspace as ws
+            share = {"actors": [] if person(line["manager"]) else [f"agent:{line['manager']}"]}
+            h = ws.write_doc(line["report"], f"1:1, {line['manager']} and {line['report']}, {cy['name']}", ws.lines_md(o["lines"]), folder="1:1s", share=share)
+            if h:
+                print(f"  and as {h}")
     return 0
 
 
