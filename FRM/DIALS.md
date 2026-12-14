@@ -58,6 +58,9 @@ Starred ones are new ideas, kept by the user (2026-12-07).
 | **Daemons** | | |
 | * Feelings follow a daemon back to work for | as in the game | half as long, or twice |
 | Hands up at once in the Unified Field | 4 | 1 to 6 |
+| **CALLOW SCHOOL** (the daemon apps, stage 4; only a person turns them) | | |
+| New courses a member may start, each week | 2 | 0 to 7 |
+| Times a member may ask for a syllabus again, each day | 10 | 1 to 30 |
 
 ## The rules
 

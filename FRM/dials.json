@@ -280,6 +280,34 @@
    "max": 6,
    "unit": "",
    "when": "cycle"
+  },
+  {
+   "id": "callow-courses-week",
+   "group": "CALLOW SCHOOL",
+   "name": "New courses a member may start, each week",
+   "line": "The daemon apps, stage 4: card C. Read by the site's courses.ts.",
+   "kind": "number",
+   "start": 2,
+   "min": 0,
+   "max": 7,
+   "unit": "",
+   "when": "cycle",
+   "wired": true,
+   "person": true
+  },
+  {
+   "id": "callow-regenerates-day",
+   "group": "CALLOW SCHOOL",
+   "name": "Times a member may ask a teacher to make a syllabus again, each day",
+   "line": "The daemon apps, stage 4.2. Read by the site's courses.ts.",
+   "kind": "number",
+   "start": 10,
+   "min": 1,
+   "max": 30,
+   "unit": "",
+   "when": "cycle",
+   "wired": true,
+   "person": true
   }
  ]
 }
