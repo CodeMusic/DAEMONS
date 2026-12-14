@@ -294,7 +294,8 @@ THE KEEL is a list in `FRM/COMMONS.md` (new), the user's to change.
 
 ### 8.3 The rhythm
 
-**Once a Revolution, at its Fine-Tuning** (card E), every culture holds THE COMMONS, a ceremony in the CEREMONIES
+**Once a Revolution, at its Fine-Tuning** (decided, the user, 2026-12-14, card E; MANIFOLD's own once a Quarterly
+Harvest), every culture holds THE COMMONS, a ceremony in the CEREMONIES
 menu, run as a SyncUp is (the player, the daemons in a circle, RAISE HAND):
 
 1. **THE TABLE**: every proposal made since the last one, each with who made it and why. A proposal is made any time:
@@ -397,7 +398,7 @@ C. **The workspace's name.** Recommended: **MANIFOLD WORKSPACE** (plain; the too
 D. **Who rules a culture's decisions.** Recommended: **the culture decides by consent; you have three days to say no;
    MANIFOLD-wide changes need your yes.** Or: every decision waits for your yes; or the cultures rule themselves
    inside THE KEEL.
-E. **How often THE COMMONS meets.** Recommended: **once a Revolution, at the Fine-Tuning; MANIFOLD's once a Quarterly
-   Harvest.** Or: every cycle, at each retro; or only in LATENT cycles.
+E. **How often THE COMMONS meets.** **Decided (the user, 2026-12-14): once a Revolution, at the Fine-Tuning; MANIFOLD's
+   once a Quarterly Harvest.** Each trial lasts one Revolution.
 F. **Where the launcher appears.** Recommended: **on every page of every site and app.** Or: the front door and
    EUDAIMONIA only; or the front door only.
