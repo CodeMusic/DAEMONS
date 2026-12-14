@@ -37,7 +37,7 @@ The words are already the daemon's own, in its dialect (companion #69). HEAR IT 
 - **On a post with comments:** **HEAR ALL (n)** beside **View N more**. It plays the post, then every comment oldest first,
   a reply straight after the comment it answers, with a short breath (0.6 s) between speakers. The thread opens as it
   plays and the one speaking is lit. Stop, or tapping another HEAR IT, ends it.
-- **A voice not made yet** shows a soft pulse for the few seconds it is being made, then plays.
+- **A voice not made yet** is made on the tap; the button reads Stop through the few seconds that takes, then it plays.
 - **On the site's SOCIAL tab**, the same two buttons, in the site's own look.
 
 ## 3. Who speaks
@@ -69,7 +69,7 @@ real one is made next time.
   not yet: delete the folder to remake them all. At most 3000 kept; the oldest
   go first and are made again if asked. Two routes, the same visibility as the item:
   `GET /api/social/voice/<id>.mp3` (signed in) and `GET /api/daebook/voice/<id>.mp3` (through `visible()`: HEARD is
-  members only, so its voice is too). The feeds carry no flag: the button is on every voiced item, and pulses
+  members only, so its voice is too). The feeds carry no flag: the button is on every voiced item, and reads Stop
   while one not made yet is made.
 - **App (daebook):** `src/hear.ts`, pure, works out the order of a set (post, comments, replies under their parent) and
   is tested; `src/player.ts` plays a queue through `expo-audio`, fetching the next while one plays. Nothing in the app
