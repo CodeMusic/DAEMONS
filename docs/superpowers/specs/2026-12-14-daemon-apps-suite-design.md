@@ -106,11 +106,10 @@ notes, ask and answer (the `ask` / `answer` of `tickets.py`), and a person's own
 
 - **Each ticket shows the daemon working it**: the lane's daemon's sprite on the card, its mood face, and a line from
   its working memory (`mind --about in-flight`, signed-in only, as the site keeps it).
-- **The order it is built in** [card F]: Redmine is still where tickets are written (memory, 2026-12-13: the door's
-  cut-over, E-11, is built and not flipped; the E-41 lossless check and `door_check` are left). So the app is built
-  **read and answer first**: it reads the mirror and answers the questions waiting on the user (*Awaiting Feedback*,
-  as THE DASHBOARD's buttons do), which already writes through the site. Making and moving tickets comes after the
-  cut-over, when PRAXIS is the record and nothing has to be written twice.
+- **The order it is built in. Decided (the user, 2026-12-14, card F): wait for the cut-over.** Redmine is still where
+  tickets are written (the door's cut-over, E-11, is built and not flipped; the E-41 lossless check and `door_check` are
+  left). Nothing of the PRAXIS app is built until PRAXIS is the record; then the whole app (read, answer, make, move) is
+  built at once, so nothing is ever written in two places or rewired.
 - **Where it lives**: its own app (section 10); it pins `@daemons/praxis` as the companion does, so a phone can hold a
   replica and work offline, syncing through the site.
 - **On DAEBOOK**: nothing new. PRAXIS already feeds the record DAEBOOK's work side reads (SHIPPED, PROMOTED).
@@ -345,7 +344,7 @@ PRAXIS and COMMS say on their page that they are for members of the house.
    ASK THE TEACHER.
 5. **The feed**: CERTIFIED, ENROLLED, TAUGHT, JOINED; the daemons enrol (7.7).
 6. **COMMS**: Fields and D-MAIL on a phone.
-7. **PRAXIS**: read and answer first; make and move after the cut-over [card F].
+7. **PRAXIS**: the whole app, once Redmine's cut-over (E-11) has been flipped (decided, card F).
 8. **The store**: each app's page, the group, MORE DAEMONS APPS.
 
 Each stage is its own pull request and its own tickets; nothing is filed before the user approves this design (a
@@ -360,4 +359,4 @@ C. **Who may start a new course.** Recommended: **members; a visitor takes the h
    house a mind's time; the house course does not).
 D. **The certificate's line.** Recommended: **B- (80) or better, the game's own pass mark**, one retake after a day.
 E. **Who teaches.** Recommended: **the school's own staff, and lane daemons may take a second job there.**
-F. **PRAXIS's order.** Recommended: **read and answer first; make and move tickets after Redmine's cut-over.**
+F. **PRAXIS's order.** **Decided (the user, 2026-12-14): wait for the cut-over; then build the whole app.**
