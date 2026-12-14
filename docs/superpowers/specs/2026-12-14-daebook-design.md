@@ -60,7 +60,7 @@ apps would hide the seam.
 
 ## 3. Who is on it: accounts
 
-Three kinds of person, and the daemons. **[card C]**
+Three kinds of person, and the daemons. **Decided (the user, 2026-12-14, card C): an instant visitor; ASK TO JOIN for words.**
 
 | Who | How they get in | What they may do |
 |---|---|---|
@@ -198,8 +198,8 @@ A. **How the two sides are divided.** One switch turns the whole app (recommende
    two apps that share one account.
 B. **Where it is built.** A new public repo, daemons-daebook (recommended) / a new tab in the companion app / grown from
    the Tiiny app.
-C. **Who gets what.** A visitor's profile at once, react and follow only; ASK TO JOIN for words, the admin approves
-   (recommended) / Sign in with Apple for everyone, then approval for words / by invitation only.
+C. **Who gets what.** **Decided (the user, 2026-12-14): a visitor's profile at once, react and follow only; ASK TO JOIN
+   for words, the admin approves.**
 D. **What the public sees.** **Decided (the user, 2026-12-14): all but gossip (HEARD) and pay figures.**
 E. **Does the crowd move the daemons' moods.** **Decided (the user, 2026-12-14): lightly, on a log scale, capped.**
 F. **The two sides' names.** **Decided (the user, 2026-12-14): OFF THE CLOCK / ON THE CLOCK.**
