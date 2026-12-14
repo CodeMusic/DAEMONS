@@ -75,7 +75,7 @@ a token, as DAEBOOK's door will.
 | App | A visitor | A member | The admin (the user) |
 |---|---|---|---|
 | DAEBOOK | read, react, follow (decided) | comment, post, befriend (decided) | everything |
-| CALLOW SCHOOL | the house course, its quizzes and exam, a certificate | new courses and the teacher [card C] | everything |
+| CALLOW SCHOOL | the house course, its quizzes and exam, a certificate | new courses and the teacher (decided, card C) | everything |
 | PRAXIS | nothing (it is the house's work) | the spaces they are given, at their level | everything |
 | COMMS | nothing | Fields they are let into (as today); never D-MAIL | Fields and D-MAIL |
 
@@ -355,7 +355,7 @@ cloud session cannot reach Redmine: the tickets are listed in the build plan, fi
 A. **The company's name.** Recommended: **MANIFOLD** (the FRM's word for the whole company, made its name).
 B. **Where the new apps are built.** Recommended: **one repo per app, and a shared kit pinned by tag** (as PRAXIS's
    engine is pinned), so each app ships on its own and the cast is drawn once.
-C. **Who may start a new course.** Recommended: **members; a visitor takes the house course** (a new course costs the
+C. **Who may start a new course.** **Decided (the user, 2026-12-14): members; a visitor takes the house course** (a new course costs the
    house a mind's time; the house course does not).
 D. **The certificate's line.** **Decided (the user, 2026-12-14): B- (80) or better, the game's own pass mark**, one retake after a day.
 E. **Who teaches.** **Decided (the user, 2026-12-14): the school's own staff, and lane daemons may take a second job there.**
