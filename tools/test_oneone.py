@@ -73,5 +73,20 @@ class OneOne(unittest.TestCase):
                 su.ROOT = was
 
 
+class Moves(unittest.TestCase):
+    """T-858: a commitment names the number it means to move"""
+
+    def test_marks_become_watches(self):
+        clean, watch = oo.watches(["game will split big tickets [moves SUSTAIN]", "cadence will check in Friday",
+                                   "game will close the old ones [moves tie]", "game will try [moves VIBES]"], "game")
+        self.assertEqual(clean, ["game will split big tickets", "cadence will check in Friday",
+                                 "game will close the old ones", "game will try"])
+        self.assertEqual(watch, [{"commitment": "game will split big tickets", "watch": "lanes.game.sustain"},
+                                 {"commitment": "game will close the old ones", "watch": "lanes.game.ties"}])
+
+    def test_the_talk_asks_for_the_mark(self):
+        self.assertIn("[moves WORD]", oo.TALK)
+
+
 if __name__ == "__main__":
     unittest.main()

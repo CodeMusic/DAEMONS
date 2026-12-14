@@ -195,6 +195,25 @@ class DidItHelp(unittest.TestCase):
         self.assertEqual([d["why"] for d in notes["dropped"]], ["ranks lanes"])
 
 
+class CommitmentHelp(unittest.TestCase):
+    def test_a_commitment_that_named_a_number_is_followed_up(self):
+        import tempfile
+        before = {"lanes": {"game": {"sustain": {"days": 6}}}}
+        now = {"lanes": {"game": {"sustain": {"days": 4}}}}
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "cadence-game.json").write_text(json.dumps({"manager": "cadence", "report": "game", "watch": [
+                {"commitment": "game will split the big tickets", "watch": "lanes.game.sustain"}]}))
+            Path(d, "cadence-audio.json").write_text(json.dumps({"manager": "cadence", "report": "audio"}))
+            out = rs.commitment_followups(now, before, d)
+        self.assertEqual(len(out), 1)
+        self.assertEqual((out[0]["verdict"], out[0]["before"], out[0]["after"], out[0]["oneone"]),
+                         ("helped", 6, 4, "cadence-game"))
+        self.assertIn("split the big tickets", out[0]["line"])
+
+    def test_no_folder_no_followups(self):
+        self.assertEqual(rs.commitment_followups({}, {}, "/nonexistent/oneones"), [])
+
+
 class Loop(unittest.TestCase):
     RES = {"fields": {"Worlds": {"pitch": {"share": 0.5}, "sustain": {"hours": 4}, "response": {"hours": 9}},
                       "Companions": {"pitch": {"share": 0.9}, "sustain": {"hours": 4}, "response": {"hours": 9}},
@@ -224,7 +243,9 @@ class Loop(unittest.TestCase):
             (d / "liner.json").write_text(json.dumps({"lines": [
                 {"part": "TUNING", "text": "Companions holds three at once.", "field": "Companions", "dial": "at-once",
                  "routes": ["navigator", "finetuning"]},
-                {"part": "TUNING", "text": "Worlds rests.", "field": "Worlds", "routes": ["navigator"]}]}))
+                {"part": "TUNING", "text": "Worlds rests.", "field": "Worlds", "routes": ["navigator"]},
+                {"part": "TUNING", "text": "Fewer reviewers would be faster.", "field": "Companions", "dial": "reviewers",
+                 "routes": ["finetuning"]}]}))
             (d / "resonance.json").write_text(json.dumps({"followups": [
                 {"line": "Split big tickets.", "watch": "fields.Companions.ties", "before": 4, "after": 1, "verdict": "helped",
                  "dial": "carried"}]}))
@@ -232,6 +253,7 @@ class Loop(unittest.TestCase):
             self.assertEqual(cards[0], "RESONANCE proposes turning at-once: Companions holds three at once.")
             self.assertEqual(cards[1], "Did it help? Split big tickets. Companions' TIES was 4, now 1: helped.")
             self.assertEqual(len(retro.resonance_cards(cy, "Worlds")), 1)   # the Band's follow-up only
+            self.assertEqual(len(cards), 2)       # THE DIALS' rule 3: who reviews is a person's dial, never proposed
         finally:
             rs.folder = old
 

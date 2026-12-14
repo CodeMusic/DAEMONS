@@ -192,6 +192,11 @@ def facts(work):
     return "\n\n".join((f"{t['id']} ({t['status']}): {t['title']}\n" + "\n".join(f"You noted: {n[:700]}" for n in t["notes"][-6:]))[:each] for t in work)
 
 
+# THE DIALS' rule 3 (FRM/DIALS.md): only a person turns these, so no daemon's proposal may reach them (T-857)
+PERSON_ONLY = re.compile(r"\b(lead(s|er|ing)?|review(er|ers|s)?|d-?mails?|rungs?|metronome|money|pay|budget|staters|publish\w*|"
+                         r"merg\w*|stop|security|secrets?|rules?|hr)\b", re.I)
+
+
 def resonance_cards(cy, field, secret=()):
     """T-857, T-858: for a Fine-Tuning, the LINER NOTES' TUNING lines that propose a dial (this Field's, or the whole
     Band's), and whether last time's helped, each as a card for the DIAL column. The daemons agree one to four, as THE
@@ -200,7 +205,8 @@ def resonance_cards(cy, field, secret=()):
     notes = rs.read_json(rs.folder(cy) / "liner.json") or {}
     res = rs.read_json(rs.folder(cy) / "resonance.json") or {}
     out = [f"RESONANCE proposes turning {l['dial']}: {tidy(l['text'])}" for l in notes.get("lines", [])
-           if l.get("part") == "TUNING" and "finetuning" in l.get("routes", []) and l.get("field") in (field, None)]
+           if l.get("part") == "TUNING" and "finetuning" in l.get("routes", []) and l.get("field") in (field, None)
+           and not PERSON_ONLY.search(f"{l.get('dial', '')} {l.get('text', '')}")]
     out += [f"Did it help? {tidy(f['line'])} {rs.said(f['watch'])} was {f['before']}, now {f['after']}: {f['verdict']}."
             for f in res.get("followups", []) if f.get("dial")]
     return [c[:300] for c in out if not any(p.search(c) for p in secret)]
