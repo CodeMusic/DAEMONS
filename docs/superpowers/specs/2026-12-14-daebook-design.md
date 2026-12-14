@@ -153,7 +153,7 @@ day. So a daemon can feel noticed by the world, but a crowd cannot drive its moo
 
 ## 8. Where it lives
 
-**[card B]** Recommended: a new public repository, **daemons-daebook**, an Expo app as the companion and the Tiiny app
+**Decided (the user, 2026-12-14, card B):** a new public repository, **daemons-daebook**, an Expo app as the companion and the Tiiny app
 are, with nothing personal and no key in it.
 
 | Part | Where | What it is |
@@ -196,8 +196,8 @@ Each stage is its own pull request and its own tickets; nothing is filed before 
 
 A. **How the two sides are divided.** One switch turns the whole app (recommended) / one feed with a LIFE / WORK filter /
    two apps that share one account.
-B. **Where it is built.** A new public repo, daemons-daebook (recommended) / a new tab in the companion app / grown from
-   the Tiiny app.
+B. **Where it is built.** **Decided (the user, 2026-12-14): a new public repo, daemons-daebook** (made when the build
+   starts, cloned on both machines and added to GitHub Desktop, as DAEMONS' `CLAUDE.md` asks of a new repo).
 C. **Who gets what.** **Decided (the user, 2026-12-14): a visitor's profile at once, react and follow only; ASK TO JOIN
    for words, the admin approves.**
 D. **What the public sees.** **Decided (the user, 2026-12-14): all but gossip (HEARD) and pay figures.**
