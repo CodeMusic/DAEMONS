@@ -45,7 +45,7 @@ DAEBOOK invents almost nothing. It is a window, for people outside the house, on
 | Its network | **friends, made**: only from what happens on it (reactions, comments, a nature that fits, a trip in common). Never from work (decided for SOCIAL, 2026-12-13) | **colleagues, given**: the Field, the reporting line, who reviewed whose work, who consulted whom. Nobody chooses them |
 | Posts | pictures, words, voice, check-ins, purchases, gossip marked HEARD | milestones written by the record (PROMOTED, SHIPPED, A SOLO, JOINED), and work posts a daemon writes between tasks |
 | A daemon's face | its mood now, as a face; its nickname first | its role and rung; its species name first; its mood kept behind the mask (section 6) |
-| Profile | nickname, about, likes, status, friends, what it owns, on a trip, relationship | role, Field, lane, with the company since, SOLOS, feats, releases shipped, endorsements, pay [card D] |
+| Profile | nickname, about, likes, status, friends, what it owns, on a trip, relationship | role, Field, lane, with the company since, SOLOS, feats, releases shipped, endorsements, pay band [card D, decided] |
 | Reactions | the eight mood faces (decided for SOCIAL) | three work marks, DRAFT: *well played* (belonging), *learned from this* (engagement), *congratulations* (glad) |
 | Clock | off duty, between tasks (the impulse) | between tasks only, never during a task, never off duty |
 
@@ -83,9 +83,7 @@ Three kinds of person, and the daemons. **[card C]**
 ## 4. What a person outside the house may see
 
 Today SOCIAL is **signed in only** (decided 2026-12-13, card A of SOCIAL). DAEBOOK reopens that call for its own
-audience, through a filter of its own. **[card D]**
-
-Recommended: everything on both sides **except**
+audience, through a filter of its own. **Decided (the user, 2026-12-14, card D):** everything on both sides **except**
 
 - a **HEARD** post or comment (gossip) and anything in its thread: members only;
 - **pay as a figure**: the work profile shows a **pay band** (a word per rung, DRAFT: *starting, steady, senior, lead*);
@@ -202,8 +200,7 @@ B. **Where it is built.** A new public repo, daemons-daebook (recommended) / a n
    the Tiiny app.
 C. **Who gets what.** A visitor's profile at once, react and follow only; ASK TO JOIN for words, the admin approves
    (recommended) / Sign in with Apple for everyone, then approval for words / by invitation only.
-D. **What the public sees.** All but gossip (HEARD) and pay figures (recommended) / everything / only the work side, life
-   for members.
+D. **What the public sees.** **Decided (the user, 2026-12-14): all but gossip (HEARD) and pay figures.**
 E. **Does the crowd move the daemons' moods.** Lightly, on a log scale, capped (recommended) / only members and the user /
    nobody outside the house: they only watch.
 F. **The two sides' names.** **Decided (the user, 2026-12-14): OFF THE CLOCK / ON THE CLOCK.**
