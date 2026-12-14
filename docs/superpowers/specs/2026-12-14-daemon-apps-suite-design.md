@@ -89,7 +89,7 @@ an account before submission).
 **Every screen in every app is peopled by the daemons**, drawn the same way: the 64x64 sprite on its type colour, its
 mood as one of the eight faces, its name in the house type.
 
-- **A shared kit**, not six copies [card B]: the sprites, palettes, the mood faces, `sayable()`, the type colours, the
+- **A shared kit**, not six copies (decided, the user, 2026-12-14, card B): the sprites, palettes, the mood faces, `sayable()`, the type colours, the
   icon frame, a `<Daemon>` component (sprite, type ring, mood face, name) and a `<Sheet>` with the house's paper and
   chalk. It is made by the same copy tool the Tiiny app uses, moved into the kit, and pinned by tag as PRAXIS's engine
   is.
@@ -304,10 +304,10 @@ school's staff room as a second circle *given*, never chosen (friends are made, 
 
 | Part | Where | What |
 |---|---|---|
-| The shared kit | **daemons-kit** (new, public) [card B] | the cast, the components, the icon frame, the keychain group's sign-in helper |
-| PRAXIS | **daemons-praxis-app** (new, public) [card B] | Expo; pins `@daemons/praxis` and the kit |
-| COMMS | **daemons-comms** (new, public) [card B] | Expo; the kit; talks to the site's `/fields/` relay |
-| CALLOW SCHOOL | **daemons-callow** (new, public) [card B] | Expo; pins `@daemons/praxis` (LEARNING) and the kit |
+| The shared kit | **daemons-kit** (new, public; card B, decided) | the cast, the components, the icon frame, the keychain group's sign-in helper |
+| PRAXIS | **daemons-praxis-app** (new, public; card B, decided) | Expo; pins `@daemons/praxis` and the kit |
+| COMMS | **daemons-comms** (new, public; card B, decided) | Expo; the kit; talks to the site's `/fields/` relay |
+| CALLOW SCHOOL | **daemons-callow** (new, public; card B, decided) | Expo; pins `@daemons/praxis` (LEARNING) and the kit |
 | DAEBOOK | daemons-daebook (decided) | gains the kit |
 | The school's door on the site | eudaimonia `src/school.ts`, `/api/school/*` | courses, certificates and their check page, the teacher's chat relayed to the hub |
 | The teacher and the style | companion, MIND side: `lifemanagement/learning.ts` grows the house style recipe and the chat's context; the house course read from `server/data/school.json` and the textbook's source | the thinker is handed, never chosen here (C-387) |
@@ -353,7 +353,7 @@ cloud session cannot reach Redmine: the tickets are listed in the build plan, fi
 ## 14. The user's calls
 
 A. **The company's name.** Recommended: **MANIFOLD** (the FRM's word for the whole company, made its name).
-B. **Where the new apps are built.** Recommended: **one repo per app, and a shared kit pinned by tag** (as PRAXIS's
+B. **Where the new apps are built.** **Decided (the user, 2026-12-14): one repo per app, and a shared kit pinned by tag** (as PRAXIS's
    engine is pinned), so each app ships on its own and the cast is drawn once.
 C. **Who may start a new course.** **Decided (the user, 2026-12-14): members; a visitor takes the house course** (a new course costs the
    house a mind's time; the house course does not).
