@@ -458,6 +458,20 @@ def followups(res, before_res, before_notes):
     return out
 
 
+def commitment_followups(res, before_res, oneones):
+    """T-858: each 1:1 commitment of the cycle before that named a number (oneone.py's `watch`), then and now."""
+    out = []
+    for path in sorted(Path(oneones).glob("*.json")) if oneones and Path(oneones).is_dir() else []:
+        o = read_json(path) or {}
+        for w in o.get("watch", []):
+            line = {"text": f"{o.get('report', '?')} to {o.get('manager', '?')}: {w.get('commitment', '')}",
+                    "watch": w.get("watch")}
+            for f in followups(res, before_res, {"lines": [line]}):
+                f["oneone"] = path.stem
+                out.append(f)
+    return out
+
+
 def whose(name):
     return f"{name}'" if name.endswith("s") else f"{name}'s"
 
@@ -559,7 +573,9 @@ def build(cy, now, export):
     res = resonance(issues, versions, statuses, cy, now)
     if cy["n"] > 0:
         before = tk.frm_cycle(cy["n"] - 1)
-        res["followups"] = followups(res, read_json(folder(before) / "resonance.json"), read_json(folder(before) / "liner.json"))
+        before_res = read_json(folder(before) / "resonance.json")
+        res["followups"] = (followups(res, before_res, read_json(folder(before) / "liner.json"))
+                            + commitment_followups(res, before_res, folder(before) / "oneones"))
     return res
 
 

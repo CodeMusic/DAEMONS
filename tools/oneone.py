@@ -50,7 +50,15 @@ Between 12 and 20 lines. EVERY line begins with who is speaking, like this:
 %(report)s: one or two short spoken sentences.
 After the talk write exactly these two lines:
 ABOUT: one short sentence saying what the 1:1 was about.
-COMMITMENTS: each commitment, separated by " | ", each beginning with who made it."""
+COMMITMENTS: each commitment, separated by " | ", each beginning with who made it. A commitment meant to move one of
+the house's numbers ends with [moves WORD], WORD one of TEMPO, PHRASE, PITCH, SUSTAIN, RING, CHORD, TIE, OVERTONES,
+ECHO, REST or RESPONSE; most commitments name none."""
+
+# T-858 (RESONANCE 4.4): the house's word for a number, as resonance.json names it
+MOVES = {"TEMPO": "tempo", "PHRASE": "phrase", "PITCH": "pitch", "SUSTAIN": "sustain", "RING": "ring",
+         "CHORD": "chord", "TIE": "ties", "TIES": "ties", "OVERTONES": "overtones", "ECHO": "echoes",
+         "ECHOES": "echoes", "REST": "rests", "RESTS": "rests", "RESPONSE": "response"}
+MOVES_RX = re.compile(r"\s*\[\s*moves\s+([A-Za-z]+)\s*\]\s*", re.I)
 
 OPENER = """You are %(report)s and you are about to start your one-to-one meeting with %(manager)s, your manager, a person.
 Say one or two short spoken sentences to open it: hello, and the one thing from your brief below you most want to talk
@@ -90,6 +98,19 @@ def parse(text, names):
     return lines, about, commitments
 
 
+def watches(commitments, lane):
+    """T-858: (commitments without their marks, the numbers they mean to move). A commitment names the number it
+    means to move with [moves WORD]; the next cycle's resonance.json says whether it helped. Unknown words are dropped."""
+    clean, watch = [], []
+    for c in commitments:
+        m = MOVES_RX.search(c)
+        text = MOVES_RX.sub(" ", c).strip()
+        clean.append(text)
+        if m and m.group(1).upper() in MOVES:
+            watch.append({"commitment": text, "watch": f"lanes.{lane}.{MOVES[m.group(1).upper()]}"})
+    return clean, watch
+
+
 def brief_of(issues, who, now, due_, cy):
     if who in ("navigator", "ceo"):
         return br.words(br.navigator(issues, now, cy))
@@ -124,7 +145,8 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
         return out
     lines, about, commitments = parse(think(TALK % {"manager": manager, "report": report}, facts),
                                       {manager.lower(): manager, report.lower(): report})
-    out.update(lines=lines, about=about, commitments=commitments)
+    commitments, watch = watches(commitments, report)
+    out.update(lines=lines, about=about, commitments=commitments, watch=watch)
     return out
 
 
