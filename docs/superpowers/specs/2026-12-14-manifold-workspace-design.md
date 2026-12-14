@@ -25,6 +25,20 @@ Four asks, read this way (the reading is ours, to be corrected):
 4. **The culture develops itself**: on a regular rhythm, a daemon or a whole culture proposes and decides changes, and
    different cultures may grow in different directions (section 8).
 
+## 0. The d-Suite, and where it grew from
+
+**The whole ecosystem is the d-Suite** (the user's name, 2026-12-14): every app and site of the house together, with
+MANIFOLD WORKSPACE as the company's part of it. It is not new. It grew out of **EUDAIMONIA's HOME** (`web/home.html`):
+a 2x2 grid of DASHBOARD, FIELDS & D-MAIL, CEREMONIES and THE DIALS, with **PRAXIS at the centre as a glowing circle**,
+green binary falling and coloured notes rising, the code and the music (`web/orb.js`, the user, 2026-12-08), which lets
+you into PRAXIS. The d-Suite keeps that shape as it grows:
+
+- **The launcher is HOME, grown**: its panel is THE d-SUITE, a grid of the apps with **PRAXIS's orb at its centre**,
+  the heart every app's work is written to. On a page too small for the orb it is a smaller circle, never a square.
+- **HOME stays the house's own front room**: the workspace's tools join its grid as they are built (MAIL and CHAT are
+  FIELDS & D-MAIL already, MEET is CEREMONIES), so a person who knows HOME already knows the workspace.
+- The word **d-Suite** is the user's; how it is written on a screen (d-SUITE, D-SUITE) is DRAFT.
+
 ## 1. The picture
 
 ```
@@ -227,7 +241,7 @@ how to play). It gains a way into every app:
 
 ```
   +---------------------------------------------------------------+
-  |  THE APPS                                        (sprite) SIGN IN
+  |  THE d-SUITE                                     (sprite) SIGN IN
   |                                                               |
   |  (sprite)      (sprite)      (sprite)      (sprite)           |
   |  THE GAME      EUDAIMONIA    DAEBOOK       CALLOW SCHOOL      |
@@ -246,7 +260,7 @@ how to play). It gains a way into every app:
   until then in EUDAIMONIA's `web/apps.json`, served at `/apps.json`, and daemons-site's `tools/build_data.py` copies it
   in at build. Each app draws the same panel from it, so a new app is one row.
 - **A tile the visitor may not open shows a small lock** and opens the app's sign-in, or its store page, never an error.
-- **The front page also gets a row**, THE APPS, under the hook, for a newcomer who does not know what `[::]` means.
+- **The front page also gets a row**, THE d-SUITE, under the hook, for a newcomer who does not know what `[::]` means.
 - **Signing in once** (our call): the sign-in stays EUDAIMONIA's. The cookie stays on its own host (SameSite=Strict, as
   now): sharing it across every `*.daemons.codemusic.ca` would hand it to the player, THE DOWNDRIFT and the rest. The
   launcher on the front door does not know who you are; it says SIGN IN and takes you there. The phone apps share their
