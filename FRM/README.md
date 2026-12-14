@@ -369,6 +369,21 @@ page for renaming and describing them; a read-only first look is on EUDAIMONIA a
 - **Agent Field Load (AFL)** (one lane's share of the work): what a Field (team) finishes in a week, divided by its lanes.
   Times a cycle's weeks, it is that cycle's share. Anything larger than a cycle's share is split. It is never a score for
   a lane.
+- **RESONANCE** (the metrics page; T-851, the user 2026-12-13, every word DRAFT): the company's numbers, counted by
+  `tools/resonance.py` from the records, never by a model, and shown on EUDAIMONIA's RESONANCE tab. **TEMPO** (throughput):
+  tickets a Field finishes in a week. **PHRASE** (velocity): what a cycle landed. **ACCELERANDO** (acceleration): the
+  change in either; **RITARDANDO** when it slows. **SUSTAIN** (cycle time): claimed to closed. **RING** (lead time): asked
+  to closed. **PITCH** (predictability): of what the cycle began with, the share that landed. **CHORD** (work in
+  progress): tickets a lane holds at once, against the dial. **TIE** (carry-over): carried into the next cycle.
+  **OVERTONES** (scope creep): joined a cycle after it began. **ECHO** (rework): closed, then opened again. **REST**
+  (blocked): waiting on someone. **RESPONSE** (review turnaround). **TIMBRE** (the work mix). **THE SWELL** (the burn-up
+  chart). **CONSONANT / TENSE / DISSONANT** (on track, at risk, off track): a Field's health. Fields are compared; lanes
+  are never ranked, as the AFL is never a score.
+- **LINER NOTES** (the written summary): what the Cadence Conductor writes at a cycle's end from RESONANCE's numbers
+  alone, in four parts: **IN RESONANCE** (the Field most in tune), **SOLOS** (a daemon named for what a number shows,
+  never for a count), **TUNING** (where the work could improve; about one daemon, only a question in its 1:1) and **OPEN
+  NOTES** (the rest, and whether last cycle's changes helped). Each line goes to the briefs, the 1:1s, PARALLAX and
+  Fine-Tuning by its routes, and a line that cites nothing is dropped.
 
 ## The folder
 

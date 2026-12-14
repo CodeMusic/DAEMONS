@@ -191,6 +191,9 @@ SKIPPED["oneone"] = "its write is the week's 1:1s, made by THE METRONOME; tools/
 ARGS["parallax"] = ["--offline"]   # T-841: the year's PARALLAX plan, and what is due
 SKIPPED["adhoc"] = "it writes only the meeting a person calls on EUDAIMONIA (E-101); tools/test_adhoc.py checks it"
 SKIPPED["parallax"] = "its write is the day's PARALLAX and the year's plan, made by THE METRONOME; tools/test_parallax.py checks it"
+#  T-852: resonance's write is the day's numbers (and, with --notes, a cycle's LINER NOTES by a model), made by THE
+#  METRONOME's first wake. tools/test_resonance.py is its check.
+SKIPPED["resonance"] = "its write is the day's RESONANCE numbers, made by THE METRONOME; tools/test_resonance.py checks it"
 
 
 def generators(only):

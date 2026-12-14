@@ -46,6 +46,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brief as br  # noqa: E402
+import resonance as rs  # noqa: E402  (T-856: the Fields' contrasts)
 import oneone as oo  # noqa: E402
 import syncup as su  # noqa: E402
 import tickets as tk  # noqa: E402
@@ -97,16 +98,19 @@ def eligible(ls, lines):
     return [(a, b) for i, a in enumerate(sorted(ls)) for b in sorted(ls)[i + 1:] if frozenset((a, b)) not in no]
 
 
-def nearness(issues, ls):
+def nearness(issues, ls, contrast=None):
     """{(a, b): how near their work sits}: the rare words their tickets' titles share, each weighed by how few lanes use
-    it, and a half for a Field in common."""
+    it, and a half for a Field in common; T-856: and a half for two Fields where one does well what the other does not
+    (RESONANCE's contrasts), so those pairs meet first."""
     mine = {l: set().union(*[su.words(t["title"]) for t in su.own(issues, l)] or [set()]) for l in ls}
     df = collections.Counter(w for l in ls for w in mine[l])
     out = {}
     for i, a in enumerate(sorted(ls)):
         for b in sorted(ls)[i + 1:]:
             shared = sum(1 / df[w] for w in mine[a] & mine[b] if df[w] <= max(2, len(ls) // 3))
-            out[(a, b)] = round(shared + (0.5 if field_of(a) == field_of(b) else 0), 3)
+            fa, fb = sorted((str(field_of(a)), str(field_of(b))))
+            out[(a, b)] = round(shared + (0.5 if field_of(a) == field_of(b) else 0)
+                                + (0.5 if (fa, fb) in (contrast or {}) else 0), 3)
     return out
 
 
@@ -196,7 +200,7 @@ def apply(slots, changes):
 
 def plan(freq, day, ls, lines, issues, days=None, sparked=()):
     ps = periods(freq, day)
-    pairs, near = eligible(ls, lines), nearness(issues, ls)
+    pairs, near = eligible(ls, lines), nearness(issues, ls, rs.contrasts(rs.latest("resonance.json", day)))
     for dose in range(DOSE, DOSE + 3):                # full coverage in a year comes first: a few periods need a bigger dose
         slots, uncovered = deal(pairs, near, ps, dose=dose, days=days, sparked=sparked, not_before=day)
         if not uncovered:
@@ -228,6 +232,14 @@ def parse(text, names):
     return lines, about, carry, sparked
 
 
+def seed(a, b, day, res=None):
+    """T-856: the contrast between a's Field and b's, if RESONANCE found one"""
+    fa, fb = sorted((str(field_of(a)), str(field_of(b))))
+    if fa == fb:
+        return None
+    return rs.contrasts(res if res is not None else rs.latest("resonance.json", day)).get((fa, fb))
+
+
 def brief_of(issues, who, now, due_, cy, conductors):
     if who in conductors.values():
         f = next(f for f, l in conductors.items() if l == who)
@@ -248,6 +260,10 @@ def make(a, b, issues, day, cy, now, due_=None, think=None, conductors=None, req
     if not think:
         return out
     facts = f"{a}'s brief:\n{briefs[a]}\n\n{b}'s brief:\n{briefs[b]}"
+    hint = seed(a, b, day)                             # T-856: RESONANCE seeds the second question
+    if hint:
+        out["seed"] = hint
+        facts += f"\n\nFor the second question, the numbers notice this: {hint}"
     if oo.person(b):                                   # the opener ahead, the rest live on the site (E-100)
         text = think(OPENER % {"a": a, "b": "the Navigator", "q1": QUESTIONS[0]}, facts).strip()
         opener = re.sub(r"^[A-Za-z0-9 .'-]+:\s*", "", text.splitlines()[0] if text else "")
