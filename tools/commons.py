@@ -13,6 +13,7 @@ A model may draft a line's words; code sends them.
     python3 tools/commons.py call --lane game LINE-ID --objection "..."
     python3 tools/commons.py look-back --lane game LINE-ID kept|dropped|changed [--changed "..."]
     python3 tools/commons.py table --lane game --culture field-1      # THE TABLE as Markdown, for a Fine-Tuning's doc
+    python3 tools/commons.py tools --lane ops [--file]                # 6.8: passed TOOL lines; --file opens a Backlog ticket each
 
 Off the tailnet (a cloud session) the site is unreachable: it says so and exits 3, as tickets.py does.
 """
@@ -45,6 +46,26 @@ def culture_md(c):
     return "\n".join(out)
 
 
+def tool_title(t, names=None):
+    """a TOOL line's ticket title: which culture wants it, in its own words (Redmine's title is at most 255)"""
+    return f"{(names or {}).get(t['culture'], t['culture'])} wants: {t['line']}"[:255]
+
+
+def file_tools(rm, lane, say, run=None):
+    """6.8: each passed TOOL line not filed yet becomes a Backlog ticket in daemons, from THE COMMONS, then is marked filed
+    on the site. tickets.py does the filing, as every lane's does; `run` is handed in by a test. The ids filed."""
+    run = run or (lambda o: tk.new_ticket(argparse.Namespace(**o)))
+    out, names = [], {c["id"]: c["name"] for c in (say() or {}).get("cultures", [])}
+    for t in say({"do": "tools"})["tools"]:
+        tid = run({"lane": lane, "project": "daemons", "title": tool_title(t, names).replace(" | ", " / ").replace("\n", " "),
+                   "source": f"THE COMMONS, {names.get(t['culture'], t['culture'])} ({t['id']})", "body": "", "where": "", "to": None, "relate": []})
+        if not tid:
+            continue
+        say({"do": "filed", "id": t["id"], "ticket": tid})
+        out.append(tid)
+    return out
+
+
 def pick(view, culture):
     cs = view["cultures"]
     if not culture:
@@ -58,7 +79,7 @@ def pick(view, culture):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="THE COMMONS, as a lane")
     sub = ap.add_subparsers(dest="act", required=True)
-    for name in ("show", "table", "propose", "call", "look-back"):
+    for name in ("show", "table", "propose", "call", "look-back", "tools"):
         p = sub.add_parser(name)
         p.add_argument("--lane", required=True)
         if name in ("show", "table", "propose"):
@@ -78,6 +99,7 @@ def main(argv=None):
     lb = sub.choices["look-back"]
     lb.add_argument("to", choices=LOOKS)
     lb.add_argument("--changed", help="what a changed line becomes")
+    sub.choices["tools"].add_argument("--file", action="store_true", help="open a Backlog ticket for each (from home: Redmine)")
     a = ap.parse_args(argv)
     if a.act == "propose" and a.kind == "dial" and not (a.dial and a.value):
         raise SystemExit("a dial line names its --dial and its --value")
@@ -85,6 +107,14 @@ def main(argv=None):
         raise SystemExit("a changed line says what it becomes: --changed")
     rm = tk.Redmine(a.lane)
     say = lambda body=None: tk.site(rm, tk.EUDAIMONIA, API, body)  # noqa: E731
+    if a.act == "tools":
+        if a.file:
+            ids = file_tools(rm, a.lane, say)
+            print("filed " + ", ".join(ids) if ids else "nothing to file")
+        else:
+            for t in say({"do": "tools"})["tools"]:
+                print(f"{t['id']}  {tool_title(t)}")
+        return
     if a.act in ("show", "table"):
         cs = pick(say(), a.culture)
         print("\n".join(culture_md(c) for c in cs) if a.act == "show" else
