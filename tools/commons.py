@@ -14,6 +14,7 @@ A model may draft a line's words; code sends them.
     python3 tools/commons.py look-back --lane game LINE-ID kept|dropped|changed [--changed "..."]
     python3 tools/commons.py table --lane game --culture field-1      # THE TABLE as Markdown, for a Fine-Tuning's doc
     python3 tools/commons.py tools --lane ops [--file]                # 6.8: passed TOOL lines; --file opens a Backlog ticket each
+    python3 tools/commons.py charter --lane game                      # 6.3: its Field's CHARTER, as a brief carries it
 
 Off the tailnet (a cloud session) the site is unreachable: it says so and exits 3, as tickets.py does.
 """
@@ -66,6 +67,45 @@ def file_tools(rm, lane, say, run=None):
     return out
 
 
+def dial_said(d):
+    """a dial's value in words: a choice's own words, else the value and its unit"""
+    if d.get("kind") == "choice":
+        return dict(map(tuple, d.get("choices", []))).get(d["value"], str(d["value"]))
+    return f"{d['value']} {d.get('unit', '')}".strip()
+
+
+def charter_words(culture, dials):
+    """6.3: a Field's CHARTER as words for a brief (FRM/DIALS.md: a spoken dial is put in every brief when it wakes): the
+    dials it holds, read for the Field, then its norms, rituals and words. '' when it holds nothing. `culture` is one of
+    /api/commons' cultures; `dials` is /api/dials?field=<it>'s list."""
+    held = [d for d in dials if d.get("heldBy")]
+    parts = [("Its dials", [f"{d['name']}: {dial_said(d)} (the company's: {dial_said({**d, 'value': d['company']})})" for d in held]),
+             ("Spoken norms", [l["line"] for l in culture["charter"] if l["kind"] == "norm"]),
+             ("Rituals", [l["line"] for l in culture["charter"] if l["kind"] == "ritual"]),
+             ("Its words", [l["line"] for l in culture["charter"] if l["kind"] == "word"])]
+    lines = [f"  {title}: " + "; ".join(xs) for title, xs in parts if xs]
+    return (f"The {culture['name']} Field's CHARTER (THE COMMONS; lines on trial for a Revolution, or kept):\n" + "\n".join(lines)) if lines else ""
+
+
+def lane_field(lane):
+    """the Field a lane is in (syncup's FIELDS), or ''"""
+    import syncup as su
+    return next((f for f, lanes in su.FIELDS.items() if lane in lanes), "")
+
+
+def field_charter(lane, field):
+    """6.3: the Field's CHARTER in words, read as the lane; '' when the site can't be read (a brief goes on without it)"""
+    try:
+        rm = tk.Redmine(lane)
+        view = tk.site(rm, tk.EUDAIMONIA, API, timeout=10)
+        c = next((x for x in view["cultures"] if field and x["name"].lower() == field.lower()), None)
+        if not c:
+            return ""
+        return charter_words(c, tk.site(rm, tk.EUDAIMONIA, f"/api/dials?field={c['id']}", timeout=10)["dials"])
+    except (SystemExit, OSError, KeyError, TypeError, ValueError):
+        return ""
+
+
 def pick(view, culture):
     cs = view["cultures"]
     if not culture:
@@ -79,7 +119,7 @@ def pick(view, culture):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="THE COMMONS, as a lane")
     sub = ap.add_subparsers(dest="act", required=True)
-    for name in ("show", "table", "propose", "call", "look-back", "tools"):
+    for name in ("show", "table", "propose", "call", "look-back", "tools", "charter"):
         p = sub.add_parser(name)
         p.add_argument("--lane", required=True)
         if name in ("show", "table", "propose"):
@@ -105,6 +145,9 @@ def main(argv=None):
         raise SystemExit("a dial line names its --dial and its --value")
     if a.act == "look-back" and a.to == "changed" and not a.changed:
         raise SystemExit("a changed line says what it becomes: --changed")
+    if a.act == "charter":
+        print(field_charter(a.lane, lane_field(a.lane)) or "Its Field's charter holds nothing yet, or the site can't be read.")
+        return
     rm = tk.Redmine(a.lane)
     say = lambda body=None: tk.site(rm, tk.EUDAIMONIA, API, body)  # noqa: E731
     if a.act == "tools":
