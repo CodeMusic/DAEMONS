@@ -8,8 +8,8 @@
     python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
     python3 tools/metronome.py groomed R1C2F                  # grooming's apply has been run for this cycle
 
-A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a question or
-review another lane put to it, its own woken ticket left In progress (its session died), a ticket Ready for Development
+A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
+another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died), a ticket Ready for Development
 in this cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
 lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
 
@@ -53,7 +53,8 @@ ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
 AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 95, 2, 2
 USE_CREDIT = 95   # USE_WEEK and USE_CREDIT are the user's on EUDAIMONIA (E-88, 2026-12-09); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
-KINDS = ("answer", "question", "unfinished", "ready")
+KINDS = ("answer", "consult", "question", "unfinished", "ready")
+ASKED = ("consult", "question")   # woken to answer another lane, not to work
 REPOS = {"DAEMONS": "DAEMONS", "engineGba": "pokefirered-daemons", "engineAi": "gpt-play-pokemon-firered-daemons",
          "companion": "daemons-companion", "eudaimonia": "daemons-eudaimonia", "embodied": "daemons-embodied",
          "praxis": "daemons-praxis"}
@@ -200,7 +201,7 @@ def is_ticket(issue):
 
 def candidate(kind, lane, issue, key):
     text = " ".join(str(tk.cf(issue).get(n) or "") for n in ("Where", "See"))
-    engine = kind != "question" and (lane in ENGINE_LANES or bool(ENGINE.search(text)))
+    engine = kind not in ASKED and (lane in ENGINE_LANES or bool(ENGINE.search(text)))
     title = groom.strip_id(issue["subject"])
     return {"kind": kind, "lane": lane, "ticket": key_of(issue), "title": title, "key": key, "engine": engine,
             "issue": issue["id"]}
@@ -225,11 +226,12 @@ def candidates(issues, full, waiting, by_user, cycle, state):
                 continue   # the lane has been back since
             out.append(candidate("answer", lane, i, f"answer:{key_of(i)}:{a['at']}"))
     for _, i, q in waiting:
-        if q["to"] in lanes and is_ticket(i):
-            out.append(candidate("question", q["to"], i, f"question:{key_of(i)}:{q['to']}:{q['at']}"))
+        if q["to"] in lanes and is_ticket(i):   # T-847: a consult (its Consult: line) is woken as its own kind
+            kind = "consult" if tk.consults.consult_of(q.get("words")) else "question"
+            out.append(candidate(kind, q["to"], i, f"question:{key_of(i)}:{q['to']}:{q['at']}"))
     last = {}
     for w in state["wakes"]:
-        if w["kind"] != "question":
+        if w["kind"] not in ASKED:
             last[w["lane"]] = w
     for i in issues:
         lane, name = groom.lane_of(i), i["status"]["name"]
@@ -355,6 +357,7 @@ def brief(c):
     return BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip().format(
         lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}",
         why={"answer": "a question you asked in it has been answered, or its review asked for changes",
+             "consult": "another lane is consulting you about this area, where you have worked before",
              "question": "another lane's question or review in it waits on you",
              "unfinished": "you were woken for it before and it is still In progress",
              "ready": "it is Ready for Development in this cycle"}[c["kind"]])
@@ -445,7 +448,7 @@ def due(args):
             write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}})
             state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
         for c in gave_up:
-            if c["kind"] != "question" and c["key"] not in state["gave_up"] and ask_user(
+            if c["kind"] not in ASKED and c["key"] not in state["gave_up"] and ask_user(
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
