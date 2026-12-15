@@ -158841,12 +158841,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "companion@854f214"
+       "value": "companion@854f214\ncompanion@a4fcde9e"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/game/T-453"
       },
       {
        "id": 7,
@@ -158973,6 +158973,92 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-14T13:47:10Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/game/T-453",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2775,
+       "notes": "Claimed by lane-game on lane/game/T-453.",
+       "private_notes": false,
+       "updated_on": "2026-12-14T13:47:10Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-14T13:47:10Z",
+       "details": [],
+       "id": 2776,
+       "notes": "Lane game, 2026-12-14 (metronome): the game's half was already built (index_cards, patches, planner_*, save_layout). companion_export --check reported species.json stale; it was key order only (nature after seasons in eight MUSAI records, from T-831), equal as data. Fixed in companion a4fcde9e, PR CodeMusic/daemons-companion#68. Trap found: roverbyteseer's DAEMONS checkout is sparse (!/gfx/drafts/), so genmusaiseasons.final_front finds no finals there and every export from that machine flips 24 seasonal 'final' flags true->false. Check exports with gfx/drafts/t532_musai_seasons/finals present (git archive HEAD that path | tar -x), or on the laptop. Still open on this ticket: the planner's draft words (gate reasons, four step labels) await the user's approval.",
+       "private_notes": false,
+       "updated_on": "2026-12-14T13:47:10Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-14T13:47:15Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "companion@854f214\ncompanion@a4fcde9e",
+         "old_value": "companion@854f214",
+         "property": "cf"
+        }
+       ],
+       "id": 2777,
+       "notes": "**Requesting Feedback From: @lane-playground @lane-story**\nCode review, please: companion@a4fcde9e. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "updated_on": "2026-12-14T13:47:15Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-14T13:56:59Z",
+       "details": [],
+       "id": 2778,
+       "notes": "**Approve** -- Approve. companion@a4fcde9e is key order only: parent and commit load as equal JSON (checked), and the order matches the exporter, which adds nature inside species_table() (add_natures, companion_export.py:217) before musai_seasons() adds seasons in main(). Nothing else in the diff. The sparse-checkout trap on roverbyteseer (gfx/drafts finals missing flips 24 'final' flags) is worth carrying into engine.md or companion_export's --check as a guard, separately from this ticket.",
+       "private_notes": false,
+       "updated_on": "2026-12-14T13:56:59Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-14T14:16:08Z",
+       "details": [],
+       "id": 2779,
+       "notes": "**Approve** -- Approve. companion@a4fcde9e is key order only: parent and commit parse to equal JSON (checked), every moved line is matched, and 'nature' now sits before 'seasons' as companion_export writes it. One finding outside this diff: on roverbyteseer, companion_export --check against a4fcde9e still says species.json would change, because the seasons' 'final' flags come from genmusaiseasons.final_front(), which reads gfx/drafts/t532_musai_seasons/finals/. That folder is not in git and is absent on this machine, so --check passes only where the finals exist. Worth a ticket for the game or art lane: track the approved finals, or record finality in a committed file.",
+       "private_notes": false,
+       "updated_on": "2026-12-14T14:16:08Z",
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -158985,9 +159071,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 12,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Code Review"
      },
      "subject": "T-453 The iPad app: the game's half",
      "total_estimated_hours": null,
@@ -158995,7 +159081,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:55Z",
+     "updated_on": "2026-12-14T14:16:08Z",
      "watchers": []
     },
     {
@@ -159633,6 +159719,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-14T13:27:10Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "11",
+         "property": "attr"
+        }
+       ],
+       "id": 2774,
+       "notes": "**Requesting Feedback From: @admin**\nT-447's seven pairs are all built (outsides 1-3, insides 4-7). The ticket's last line says the rest is USER TOWER (yours) and DOLDRUM CAVE (closed with T-251). But the 2026-10-24 plan also listed outsides that were never drafted: USER TOWER (you picked progress bars on 2026-10-24), THE ANNEX (you picked a flat survey disc), the GAME CORNER, the KEEPALIVE PLANT's front, and the CORPUS WAREHOUSE. What should T-447 still hold?\n\nChoices:\n- Draft USER TOWER + THE ANNEX as pair 8 (your 2026-10-24 picks), a sheet first\n- Pair 8 as above, then GAME CORNER + CORPUS WAREHOUSE (+ the PLANT's front) as pair 9\n- Close T-447 as done; USER TOWER stays yours, open a new ticket if wanted",
+       "private_notes": false,
+       "updated_on": "2026-12-14T13:27:10Z",
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
       }
      ],
      "priority": {
@@ -159645,9 +159750,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-447 The landmarks get art of their own, drawn from the story",
      "total_estimated_hours": null,
@@ -159655,7 +159760,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:55Z",
+     "updated_on": "2026-12-14T13:27:10Z",
      "watchers": []
     },
     {
@@ -162587,6 +162692,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-14T13:15:08Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "11",
+         "property": "attr"
+        }
+       ],
+       "id": 2773,
+       "notes": "**Requesting Feedback From: @admin**\nThe metronome woke lane audio for T-428, but nothing in it is left to do. Everything it asked for was built from 2026-10-19 to 2026-11-11 (daemons-playground, now daemons-eudaimonia), and its last wait, your iPhone, was seen 2026-10-21. It is also the playground lane's ticket, not audio's (T-750 already named it as one to close). What should happen to it?\n\nChoices:\n- Close it as done, with its commits\n- Supersede it by EUDAIMONIA (E-1)\n- Keep it open, move it to lane playground\n- Something is still missing (say what)",
+       "private_notes": false,
+       "updated_on": "2026-12-14T13:15:08Z",
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
       }
      ],
      "priority": {
@@ -162599,9 +162723,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-428 The game in a browser, for beta testing",
      "total_estimated_hours": null,
@@ -162609,7 +162733,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:55Z",
+     "updated_on": "2026-12-14T13:15:08Z",
      "watchers": []
     },
     {
@@ -177735,7 +177859,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/game/T-462"
       },
       {
        "id": 7,
@@ -177862,6 +177986,50 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-14T14:45:03Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/game/T-462",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2782,
+       "notes": "Claimed by lane-game on lane/game/T-462.",
+       "private_notes": false,
+       "updated_on": "2026-12-14T14:45:03Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-14T14:45:07Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2783,
+       "notes": "**Requesting Feedback From: @admin**\nITS DREAMS is built and current (16 dreams, every line fits, its_dreams.h matches). What is left is taking the DRAFT marks off once you have seen them on the device. Have you, and should they come off?\n\nChoices:\n- Seen it: take DRAFT off\n- Not yet: I'll look first\n- Seen it: some words change (say which)",
+       "private_notes": false,
+       "updated_on": "2026-12-14T14:45:07Z",
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -177874,9 +178042,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-462 ITS DREAMS: the companion's dreams reach the game",
      "total_estimated_hours": null,
@@ -177884,7 +178052,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:55Z",
+     "updated_on": "2026-12-14T14:45:07Z",
      "watchers": []
     },
     {
@@ -209317,7 +209485,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/ops/T-638"
       },
       {
        "id": 7,
@@ -209438,6 +209606,50 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-14T14:26:34Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-638",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 2780,
+       "notes": "Claimed by lane-ops on lane/ops/T-638.",
+       "private_notes": false,
+       "updated_on": "2026-12-14T14:26:34Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-14T14:27:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 2781,
+       "notes": "**Requesting Feedback From: @admin**\nThe report is on branch lane/ops/T-638 (docs/plans/2026-12-14-roverbyteseer-second-environment.md). roverbyteseer already runs lane sessions via the metronome; what is left is yours: add roverbyteseer (user roverbyte) as an SSH connection in the laptop app's environment picker. Before that, two calls: may I add an 'On roverbyteseer' section to CLAUDE.md with the four agreed limits (game-build or worktrees, -j6, 1-2 GB, no brew/launch agents)? And note the disk is 91% full (40 GB free): a clean-up ticket first?\n\nChoices:\n- Add the CLAUDE.md section and open a disk clean-up ticket\n- Add the CLAUDE.md section only\n- Neither: I'll add the connection and close it",
+       "private_notes": false,
+       "updated_on": "2026-12-14T14:27:56Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -209450,9 +209662,9 @@
      },
      "start_date": "2026-11-25",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-638 roverbyteseer as a second Claude environment",
      "total_estimated_hours": null,
@@ -209460,7 +209672,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:55Z",
+     "updated_on": "2026-12-14T14:27:56Z",
      "watchers": []
     },
     {
@@ -212725,6 +212937,25 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-14T14:56:45Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "11",
+         "property": "attr"
+        }
+       ],
+       "id": 2784,
+       "notes": "**Requesting Feedback From: @admin**\ndaemons-starr already holds everything this ticket names (the cake, the gate, the gallery, speaking photos, films, the keeper; 11 commits, last 0571a96 on 2026-12-03, no TODOs left in it). Close T-655 against those commits, or is something still to do?\n\nChoices:\n- Close it: it is done\n- Something remains (I will say what)\n- Leave it for me",
+       "private_notes": false,
+       "updated_on": "2026-12-14T14:56:45Z",
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -212737,9 +212968,9 @@
      },
      "start_date": "2026-11-26",
      "status": {
-      "id": 11,
+      "id": 13,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-655 STARR: a private gift site on the daemon network (daemons-starr, private repo) -- a cake that plays its song, a gated gallery, speaking photos and magic movies, every model on our own machines",
      "total_estimated_hours": null,
@@ -212747,7 +212978,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:55Z",
+     "updated_on": "2026-12-14T14:56:45Z",
      "watchers": []
     },
     {
