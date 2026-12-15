@@ -25,21 +25,26 @@ each submission.
 |---|---|---|---|---|---|
 | 2.1 | A demo account for review, and the site reachable over https when it is reviewed | needs a review member | needs a review member | needs a review member (not the lead, so no D-MAIL) | after the cut-over |
 | 5.1.1(v) | Use without a login unless the features are account-based | met: a visitor reads and reacts with no sign-in | met: a DAEBOOK visitor takes the house course | account-based: Fields are a person's own | account-based |
-| 5.1.1(v) | An app that lets people make an account must let them delete it in the app | visitor: met (DELETE MY ACCOUNT). **Member: not met** (ASK TO JOIN starts one; only the admin closes one) | the same, by the same accounts | no account is made in the app | no account is made in the app |
-| 5.1.1(i) | A privacy policy, linked from the store and from inside the app | **missing** | **missing** | **missing** | **missing** |
-| 1.2 | People's own posts need filtering, reporting, blocking and published contact details | report and block: met; filtering and contact details: **to do** | ASK THE TEACHER is private: n/a | private talk: n/a | n/a |
+| 5.1.1(v) | An app that lets people make an account must let them delete it in the app | met: DELETE ME (visitor), DELETE MY ACCOUNT (member, 2026-12-15) | met: DELETE MY ACCOUNT on COURSES | no account is made in the app | no account is made in the app |
+| 5.1.1(i) | A privacy policy, linked from the store and from inside the app | met: the site's `/privacy`, from ME | met: from COURSES | link it when built | link it when built |
+| 1.2 | People's own posts need filtering, reporting, blocking and published contact details | met: report, block, the word filter (no emails, phone numbers or http links, plus the admin's own list), and the contact on `/privacy` | ASK THE TEACHER is private: n/a | private talk: n/a | n/a |
 | 4.8 | Sign in with Apple, unless the app uses only its own accounts | exempt: the house's own accounts | exempt | exempt | exempt |
 | 3.2.2(v) / unlisted | An app for one group's members may be refused on the open store | public | public | **ask for unlisted distribution** | **ask for unlisted distribution** |
 
-So there are four things to settle before any app goes to review:
+Settled (2026-12-15): a member deletes their own account in the app (`POST /api/apps/delete-account`, never the lead's);
+the privacy page is the site's `/privacy`, linked from ME and COURSES; DAEBOOK's word filter was already there
+(`daebook.ts` `wordsOk`).
 
-1. **A member deletes their own account in the app.** It ends their sign-in, their DAEBOOK side and their learning. This is
-   the user's call: today only the admin closes an account (`accounts.ts`).
-2. **A privacy policy page on the site**, linked from every app's ME screen and from its store page. It says what is
-   kept: a visitor gives nothing but a handle; a member a name; a learner's marks stay on the site.
-3. **DAEBOOK's filter and contact details.** Member posts pass a word filter before they show. The store page and ME
-   screen give a contact address (the user's choice of address, never a personal one in a public repo).
-4. **A review member account** for App Review, kept to its own role, with the site up over https while it is reviewed.
+**Left for the user, by hand:**
+
+1. **The contact address.** Set `EUDAIMONIA_CONTACT` on roverbyteseer (an address meant for the public, e.g. a support
+   alias, never a personal one), restart the site, and put the same address in each store page's support URL field
+   with `https://<the site>/privacy` as the privacy policy URL.
+2. **A review member account for App Review.** On the site: REGISTER a member named, say, `appreview`, with a long
+   password; approve it as a contributor in ACCOUNTS (never an admin, so no D-MAIL). Its name and password go only in
+   App Store Connect's App Review Information, never in a repository. It may post in DAEBOOK and start courses, so look
+   it over after each review. Keep the site up over https while a review is open.
+3. **Unlisted distribution** for COMMS and PRAXIS, asked for when each is submitted.
 
 A learner's work is kept in PRAXIS's event log, and the log is never rewritten. So when a member or visitor deletes their
 account, their spaces are archived and blanked, but the history stays. The privacy policy has to say this plainly.
