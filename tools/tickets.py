@@ -1006,14 +1006,38 @@ def frm_latent():
         return []
 
 
+FRM_PLANNED = (3, 9)   # the user, 2026-12-13/15: uncalled, a LATENT cycle falls in March and in September
+
+
+def frm_planned(called):
+    """The planned LATENT months still standing, (year, month) in order and without end: each call takes off the first
+    planned month at or after the month it was made in (EUDAIMONIA's latent.ts does the same)."""
+    month = lambda d: d.year * 12 + d.month - 1
+    gone, start, k = [], month(FRM_START), 0
+    for c in sorted(x["called"][:10] for x in called):
+        m = month(datetime.date.fromisoformat(c))
+        nxt = next(x for x in range(max(m, start), m + 24) if (x % 12) + 1 in FRM_PLANNED and x not in gone)
+        gone.append(nxt)
+    m = start
+    while True:
+        if (m % 12) + 1 in FRM_PLANNED and m not in gone:
+            yield (m // 12, m % 12 + 1)
+        m += 1
+
+
 def frm_cycles(latent=None):
     """Every cycle, from R1C1F (n = 0) on and without end: its short name, long name, kind, dates, weeks, and its
-    Revolution and place in it. A LATENT cycle (T-850) comes after the cycle it was called in."""
-    after = {x["after"]: x for x in (frm_latent() if latent is None else latent)}
+    Revolution and place in it. A LATENT cycle (T-850) comes after the cycle it was called in; uncalled, after the first
+    Revolution that ends in or after a planned month (March, September), unless one was called for that month."""
+    called = frm_latent() if latent is None else latent
+    after = {x["after"]: x for x in called}
+    planned = frm_planned(called)
+    due = next(planned)
     n, start, rev = 0, FRM_START, 0
     while True:
         rev += 1
         divided = FRM_DIVIDED[max(r for r in FRM_DIVIDED if r <= rev)]
+        had = False
         for c, weeks in enumerate(divided, 1):
             kind = "Horizon" if c == len(divided) else "Forward"
             end = start + datetime.timedelta(weeks=weeks, days=-1)
@@ -1021,12 +1045,17 @@ def frm_cycles(latent=None):
             yield {"n": n, "name": name, "long": f"Revolution {rev}, Cycle {c} ({kind})", "kind": kind,
                    "start": start, "end": end, "weeks": weeks, "revolution": rev, "place": c}
             n, start = n + 1, end + datetime.timedelta(days=1)
-            if name in after:
-                w = after[name].get("weeks", LATENT_WEEKS)
+            last = c == len(divided)
+            planned_now = last and not had and (end.year, end.month) >= due
+            if name in after or planned_now:
+                w = after[name].get("weeks", LATENT_WEEKS) if name in after else LATENT_WEEKS
                 end = start + datetime.timedelta(weeks=w, days=-1)
                 yield {"n": n, "name": f"R{rev}L", "long": f"The LATENT cycle after Revolution {rev}", "kind": "Latent",
-                       "start": start, "end": end, "weeks": w, "revolution": rev, "place": c + 0.5}
-                n, start = n + 1, end + datetime.timedelta(days=1)
+                       "start": start, "end": end, "weeks": w, "revolution": rev, "place": c + 0.5,
+                       "planned": name not in after}
+                n, start, had = n + 1, end + datetime.timedelta(days=1), True
+                if planned_now:
+                    due = next(planned)
 
 
 def frm_folder(cy, root=None):

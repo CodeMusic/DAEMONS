@@ -35,7 +35,7 @@ class Calendar(unittest.TestCase):
                     self.assertEqual(b["start"] - a["end"], datetime.timedelta(days=1))
                     self.assertEqual(b["n"], a["n"] + 1)
                     self.assertEqual(b["start"].weekday(), 0)
-                r3 = tk.frm_revolution(3)
+                r3 = [c for c in tk.frm_revolution(3) if c["kind"] != "Latent"]   # a LATENT cycle is between Revolutions
                 self.assertEqual(sum(c["weeks"] for c in r3), 6)
                 self.assertEqual([c["name"][-1] for c in r3], ["F"] * (len(r3) - 1) + ["H"])
                 self.assertEqual(tk.frm_named("R2C3H")["end"], D(2027, 1, 31))     # what came before is as it was
@@ -54,6 +54,16 @@ class Calendar(unittest.TestCase):
         self.assertEqual(tk.frm_folder(cys["R2C1F"]).name, "R2C1F Forward")
         plain = {c["name"]: c for c in itertools.islice(tk.frm_cycles([]), 12)}
         self.assertNotIn("R2L", plain)
+        self.assertNotIn("R3L", cys)                                            # the call took March's planned one
+
+    def test_uncalled_a_latent_cycle_falls_in_march_and_september(self):   # the user, 2026-12-15
+        cys = [c for c in itertools.islice(tk.frm_cycles([]), 40) if c["kind"] == "Latent"]
+        self.assertEqual([(c["name"], c["start"]) for c in cys[:3]],
+                         [("R3L", D(2027, 3, 15)), ("R7L", D(2027, 9, 13)), ("R11L", D(2028, 3, 13))])
+        self.assertTrue(all(c["planned"] for c in cys))
+        called = [{"after": "R2C1F", "called": "2026-12-22T10:00:00Z"}, {"after": "R4C1F", "called": "2027-04-01T10:00:00Z"}]
+        got = [c["name"] for c in itertools.islice(tk.frm_cycles(called), 40) if c["kind"] == "Latent"]
+        self.assertEqual(got[:3], ["R2L", "R4L", "R11L"])                       # both 2027 months taken off by the calls
 
     def test_a_name_that_is_no_cycle(self):
         for name in ("R1C3F", "R1C1H", "R2C4F", "R0C1F", "", None, "R1C1", "R1C1Fx"):

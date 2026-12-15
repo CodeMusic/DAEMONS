@@ -36,8 +36,9 @@ change takes hold at the next Revolution:
 does. **LATENT cycles** (T-850): when the user calls the next cycle LATENT on EUDAIMONIA (E-102),
 `tickets.py latent --write` (THE METRONOME's first wake of the day runs it) records it in `FRM/latent.json`, and the
 calendar puts a two-week cycle, `R<n>L` ("The LATENT cycle after Revolution n", folder `R<n>L Latent`), after the cycle
-it was called in. Every later cycle keeps its name and starts two weeks later; nothing that has begun moves. The months
-the site plans (March and September) are not put on the calendar until they are called.
+it was called in. Every later cycle keeps its name and starts two weeks later; nothing that has begun moves. Uncalled,
+the months the site plans (March and September) bring one all the same: after the first Revolution that ends in or after
+the month, and it spends a credit. Each call takes off the first planned month at or after it.
 
 | Long name | Short |
 |---|---|
