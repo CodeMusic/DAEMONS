@@ -967,7 +967,7 @@ def new_ticket(a):
                             {"relation": {"issue_to_id": find(rm, other)[1]["id"], "relation_type": "relates"}})
                 except (Exception, SystemExit) as e:
                     print(f"{key}: not related to {other} ({e})")
-            return
+            return key   # d-Suite 6.8: tools/commons.py marks a culture's TOOL line with it
         # we lost the race: leave this issue superseded under a note, and take the next id
         rm.call("PUT", f"/issues/{made['id']}.json", {"issue": {
             "status_id": statuses["Superseded"], "subject": f"(id clash, see {key}) {a.title}"[:250],

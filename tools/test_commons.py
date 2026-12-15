@@ -64,6 +64,27 @@ class Lane(unittest.TestCase):
         self.assertFalse(any(b and b.get("do") == "rule" for _, b in self.sent), "only the user rules")
 
 
+class Tools(unittest.TestCase):
+    def test_a_passed_tool_becomes_a_ticket_once(self):
+        said = []
+
+        def say(body=None):
+            if body is None:
+                return {"cultures": [{"id": "field-1", "name": "Worlds"}]}
+            said.append(body)
+            return {"tools": [{"id": "CM-7", "culture": "field-1", "line": "A button | that plays the song"}]} if body["do"] == "tools" else {"tools": []}
+        made = []
+        ids = cm.file_tools(None, "ops", say, run=lambda o: made.append(o) or "T-900")
+        self.assertEqual(ids, ["T-900"])
+        self.assertEqual(made[0]["title"], "Worlds wants: A button / that plays the song")
+        self.assertEqual(made[0]["project"], "daemons")
+        self.assertEqual(made[0]["source"], "THE COMMONS, Worlds (CM-7)")
+        self.assertEqual(said[-1], {"do": "filed", "id": "CM-7", "ticket": "T-900"})
+        said.clear()
+        self.assertEqual(cm.file_tools(None, "ops", say, run=lambda o: None), [])
+        self.assertEqual([b["do"] for b in said], ["tools"], "not filed: not marked")
+
+
 class Keel(unittest.TestCase):
     def test_the_keel_block_reads_and_refuses(self):
         s = (Path(__file__).resolve().parent.parent / "FRM" / "COMMONS.md").read_text(encoding="utf8")

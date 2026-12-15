@@ -366,6 +366,11 @@ responsibility last, after D-Mail and notifications. Their tickets are opened on
   and the software holds the weekly limit.
 - **Stakeholders**: the layer above Navigators. In DAEMONS that is the user too.
 - **Parallax** (a meeting across teams): two Fields, or two Bands, each seeing the work through the other's eyes.
+- **THE COMMONS** (DRAFT, d-Suite stage 6; [`COMMONS.md`](COMMONS.md)): each Field is a culture, and the Manifold the one
+  above them; a culture's **charter** is the lines it holds. **THE KEEL**: what no culture may change. **THE TABLE**: the
+  lines proposed. **THE TALK**: the Fine-Tuning's say on them. **THE CALL**: by consent, objections written down.
+  **THE TRIAL**: one Revolution. **THE LOOK BACK**: kept, dropped or changed. **THE LINEAGE**: every line and what
+  became of it, public.
 
 **How the company works** -- D-Mail, notices, earned responsibility, shifts, pay, reviews and HR -- is designed in
 [`COMPANY.md`](COMPANY.md) (approved by the user, 2026-12-06; nothing built).
