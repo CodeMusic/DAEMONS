@@ -430,7 +430,9 @@ retro is `tools/retro.py`'s.*
 Field's, every working day: `tools/syncup.py`, started by THE METRONOME's first wake of the day. Its seats go clockwise
 from the Field's Resolution Conductor; each lane says what it is working on, what it finished since the working day before
 and what blocks it, read from the tickets with no model, and in its daemon's voice. W is the cycle's week from 1, D the
-day of the week from 0 (Sunday). The site shows them under CEREMONIES, SYNCUPS.*
+day of the week from 0 (Sunday). The site shows them under CEREMONIES, SYNCUPS. A raised hand's talk that three rounds
+do not settle is PARKED: between two daemons it goes on as a CONSULT in its ticket (T-837, `--park`); a person's waits
+for them in WAITING ON YOU, linked to the moment (E-94).*
 
 *A **PARALLAX** (T-841, T-842; the same spec, section 8) is two parts of the company meeting across, with no reporting
 line between them: `tools/parallax.py` deals every such pair into the year, nearest work first, one or two a daemon a

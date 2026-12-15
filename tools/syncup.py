@@ -27,8 +27,9 @@ W is the week of the cycle, from 1; D the day of the week, from 0 (Sunday), as t
 T-836, the daemons' raised hands (`hands`): chosen from the tickets with no model -- a listener a presenter is blocked on
 (unblock), one that was waiting on what a presenter finished (kudos), one whose own tickets share two words with what a
 presenter said (similar work); at most two a presenter, each at the line it rose at. With --voice the house's model writes
-each exchange, up to three rounds; one not settled is PARKED (T-837 takes it up as a CONSULT). A person's hand is raised
-live on the site, never here.
+each exchange, up to three rounds; one not settled is PARKED, and with --park goes on as a CONSULT from the lane that
+raised the hand to the presenter's, in that ticket (T-837). A person's hand is raised live on the site, never here, and
+parked there into WAITING ON YOU (E-94).
 """
 import argparse
 import datetime
@@ -242,6 +243,31 @@ def talk(hand, title, think):
     return hand
 
 
+def park(sync, run=None):
+    """T-837: a talk between two daemons that three rounds did not settle goes on after the SyncUp as a CONSULT (DAEMONS
+    tickets.py consult, T-846) from the lane that raised the hand to the presenter's, in the ticket it was about,
+    carrying what they said. Kudos need no answer. Each hand records the ticket it went on in; a refusal is said and
+    leaves it parked here. A person's hand is parked on the site (E-94), never here."""
+    import subprocess
+    run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=120))
+    for h in sync["hands"]:
+        if not h.get("parked") or h.get("consult") or h.get("caller") or h["kind"] == "kudos" or h["by"] == h["presenter"]:
+            continue
+        said = [l for r in h["rounds"] for l in r]
+        mine = [l["text"] for l in said if l["speaker"] == h["by"]]
+        one = lambda t, n: re.sub(r"\s+", " ", t).strip()[:n]
+        topic = one(f"parked at the {sync['field']} SyncUp, {sync['cycle']} W{sync['week']}D{sync['day']}: {h['kind']}, {h['about']}", 200)
+        question = one(mine[-1] if mine else h["why"], 300)
+        think = one("we left it parked at the SyncUp; we said: " + " / ".join(f"{l['speaker']}: {l['text']}" for l in said), 900)
+        r = run([sys.executable, str(ROOT / "tools/tickets.py"), "consult", h["about"], "--lane", h["by"], "--to", h["presenter"],
+                 "--topic", topic, "--question", question, "--think", think])
+        if r.returncode == 0:
+            h["consult"] = h["about"]
+            print(f"    parked: {h['by']} consults {h['presenter']} in {h['about']}")
+        else:
+            print(f"    parked, no consult ({h['by']} at {h['presenter']}, {h['about']}): {(r.stderr or r.stdout).strip()[:200]}")
+
+
 def previous_working_day(day, working):
     """The working day before `day` (a week back at most)."""
     for back in range(1, 8):
@@ -368,6 +394,7 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="write the JSON (a day's file already there is kept)")
     ap.add_argument("--again", action="store_true", help="with --write: write over a day's file")
     ap.add_argument("--voice", action="store_true", help="with --write: and the voices")
+    ap.add_argument("--park", action="store_true", help="with --voice: a talk left parked opens a CONSULT in its ticket (T-837)")
     ap.add_argument("--doc", action="store_true", help="with --write: and the minutes as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
     ap.add_argument("--live", action="store_true", help="read Redmine, not the nightly export")
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
@@ -400,6 +427,8 @@ def main(argv=None):
         p.parent.mkdir(parents=True, exist_ok=True)
         if a.voice:
             voice(sync, p.parent, p.stem, issues)
+            if a.park:
+                park(sync)
         tmp = p.with_suffix(".json.new")
         tmp.write_text(json.dumps(sync, indent=1, ensure_ascii=False) + "\n")
         os.replace(tmp, p)

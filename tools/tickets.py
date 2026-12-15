@@ -1462,6 +1462,8 @@ def consult(rm, a, key, statuses):
     if to == a.lane:
         raise SystemExit("consult: a lane does not consult itself")
     p, i = find(rm, key)
+    if i["status"]["name"] in CLOSED and not a.settle:
+        raise SystemExit(f"{key} is {i['status']['name']}: consult in an open ticket")
     asked_here = questions(i, by_user, lanes)
     now = consults.threads(asked_here, i.get("journals", []), by_user)
     why = consults.refuse(now, a.lane, to, a.topic, settle=bool(a.settle))
