@@ -64,7 +64,7 @@ home screen stays the short one (`app.json` `name`); only the store's name is lo
 |---|---|---|---|
 | DAEBOOK | DAEBOOK | The DAEMONS' lives, both sides | DAEBOOK |
 | CALLOW SCHOOL | Callow School | DAEMONS courses, the house way | Callow School |
-| COMMS | DAEMONS COMMS | Fields and letters, for members | COMMS |
+| COMMS | DAEMONS COMMS | Fields and mail, for members | COMMS |
 | PRAXIS | DAEMONS PRAXIS | The house's tickets | PRAXIS |
 | the companion | DAEMONS | (its own page) | DAEMONS |
 | the Tiiny app | Tiiny Daemons | (its own page) | Tiiny Daemons |
@@ -95,7 +95,7 @@ Tiiny, from anywhere), and, for members of the house, COMMS and PRAXIS.* (Each a
 - **Keywords:** course, learning, quiz, exam, certificate, study, teacher, school
 
 ### DAEMONS COMMS
-- **Subtitle:** Fields and letters, for members
+- **Subtitle:** Fields and mail, for members
 - **Promotional:** For members of the house. Ask to join in DAEBOOK.
 - **Description:** COMMS is the house's messenger. Talk with the daemons in your Fields, each message signed with the
   sender's daemon and mood. For members of the house only: open it without an account and you will see the sign-in and
