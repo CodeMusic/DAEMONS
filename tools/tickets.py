@@ -29,6 +29,7 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py asked --lane audio             # the questions waiting on a lane, and those it asked
     python3 tools/tickets.py answer T-581 --lane audio --text "D minor"   # back to In progress once none waits
     python3 tools/tickets.py review T-581 --lane ops --commit DAEMONS@973a33ea   # Code Review by two lanes (T-652)
+    python3 tools/tickets.py latent [--write]               # T-850: the site's LATENT calls onto the FRM calendar
     python3 tools/tickets.py whoknows T-581 --lane ops      # T-844: which lanes worked here lately (no model)
     python3 tools/tickets.py recall --lane hub --for T-581  # T-845: a consulted lane's own similar past work
     python3 tools/tickets.py consult T-581 --lane ops --to hub --topic "..." --question "..." --think "..."   # T-846
@@ -989,9 +990,26 @@ FRM_PRESETS = {"two-week": (2, 2, 2), "one-week": (1, 1, 1, 1, 1, 1), "long-hori
 FRM_DIVIDED = {1: (1, 1, 1), 2: FRM_PRESETS["two-week"]}
 
 
-def frm_cycles():
-    """Every cycle, from R1C1F (n = 0) on and without end: its short name, long name, dates, weeks, and its Revolution and
-    place in it."""
+# T-850: LATENT cycles (FRM/README.md "The LATENT cycle", FRM/DIALS.md; EUDAIMONIA's E-102). When the user calls the next
+# cycle LATENT on the site, `tickets.py latent --write` records it here, with the cycle it follows: a two-week cycle,
+# R<n>L, put in after that one, and every cycle after it two weeks later. Names never change; only dates move on, and
+# only of cycles that have not begun. Kept in git so a fresh clone counts the same calendar.
+FRM_LATENT = ROOT / "FRM" / "latent.json"
+LATENT_WEEKS = 2
+
+
+def frm_latent():
+    """[{"after": "R2C1F", "weeks": 2, "called": "2026-12-15", "by": "...", "why": "..."}], in the order called."""
+    try:
+        return json.loads(FRM_LATENT.read_text(encoding="utf-8")).get("latent", [])
+    except (OSError, ValueError):
+        return []
+
+
+def frm_cycles(latent=None):
+    """Every cycle, from R1C1F (n = 0) on and without end: its short name, long name, kind, dates, weeks, and its
+    Revolution and place in it. A LATENT cycle (T-850) comes after the cycle it was called in."""
+    after = {x["after"]: x for x in (frm_latent() if latent is None else latent)}
     n, start, rev = 0, FRM_START, 0
     while True:
         rev += 1
@@ -999,9 +1017,50 @@ def frm_cycles():
         for c, weeks in enumerate(divided, 1):
             kind = "Horizon" if c == len(divided) else "Forward"
             end = start + datetime.timedelta(weeks=weeks, days=-1)
-            yield {"n": n, "name": f"R{rev}C{c}{kind[0]}", "long": f"Revolution {rev}, Cycle {c} ({kind})",
+            name = f"R{rev}C{c}{kind[0]}"
+            yield {"n": n, "name": name, "long": f"Revolution {rev}, Cycle {c} ({kind})", "kind": kind,
                    "start": start, "end": end, "weeks": weeks, "revolution": rev, "place": c}
             n, start = n + 1, end + datetime.timedelta(days=1)
+            if name in after:
+                w = after[name].get("weeks", LATENT_WEEKS)
+                end = start + datetime.timedelta(weeks=w, days=-1)
+                yield {"n": n, "name": f"R{rev}L", "long": f"The LATENT cycle after Revolution {rev}", "kind": "Latent",
+                       "start": start, "end": end, "weeks": w, "revolution": rev, "place": c + 0.5}
+                n, start = n + 1, end + datetime.timedelta(days=1)
+
+
+def frm_folder(cy, root=None):
+    """Its folder in FRM/: "R1C3H Horizon", "R2C1F Forward", "R2L Latent"."""
+    return Path(root or ROOT) / "FRM" / f"{cy['name']} {cy.get('kind') or ('Horizon' if cy['name'].endswith('H') else 'Forward')}"
+
+
+def latent(rm, write=False):
+    """T-850: EUDAIMONIA's LATENT calls (E-102, /api/latent) into FRM/latent.json. Each call not yet here makes the cycle
+    after the one it was called in LATENT; a call while one is already waiting to begin is the same one."""
+    got = site(rm, EUDAIMONIA, "/api/latent", timeout=10)
+    have = frm_latent()
+    known = {x["called"] for x in have}
+    added = []
+    for c in got.get("calls", []):
+        if c["at"] in known:
+            continue
+        day = datetime.date.fromisoformat(c["at"][:10])
+        cy = frm_cycle_on(day)
+        if cy is None or cy["kind"] == "Latent" or any(x["after"] == cy["name"] for x in have + added):
+            continue
+        added.append({"after": cy["name"], "weeks": LATENT_WEEKS, "called": c["at"], "by": c.get("by", ""), "why": c.get("why", "")})
+    if not added:
+        print(f"latent: nothing new ({len(have)} LATENT cycle(s) on the calendar)")
+        return False
+    for x in added:
+        cy = next(c for c in frm_cycles(have + added) if c["name"] == x["after"])
+        nxt = next(c for c in frm_cycles(have + added) if c["n"] == cy["n"] + 1)
+        print(f"latent: {nxt['name']} ({nxt['long']}), {frm_dates(nxt)}, after {x['after']}"
+              + ("" if write else " (run with --write)"))
+    if write:
+        FRM_LATENT.write_text(json.dumps({"what": "T-850: LATENT cycles called on EUDAIMONIA (E-102); tools/tickets.py latent writes it",
+                                          "latent": have + added}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
 
 
 def frm_cycle(n):
@@ -1025,7 +1084,7 @@ def frm_revolution(rev):
 
 
 def frm_named(name):
-    m = re.fullmatch(r"R([1-9]\d{0,3})C[1-9][FH]", name or "")
+    m = re.fullmatch(r"R([1-9]\d{0,3})(?:C[1-9][FH]|L)", name or "")
     names = {cy["name"]: cy for cy in frm_revolution(int(m.group(1)))} if m else {}
     if name not in names:
         raise SystemExit(f"no cycle {name!r}: " + (f"R{m.group(1)} has {', '.join(names)}" if m else "R1C1F, R2C3H ..."))
@@ -1596,6 +1655,9 @@ def main():
         x.add_argument("--dry-run", action="store_true", help="print what would be written; write nothing")
     for x in (sr, oo, ft):
         x.add_argument("--words", required=True, help="- reads them from stdin")
+    lt = sub.add_parser("latent", help="T-850: EUDAIMONIA's LATENT calls into FRM/latent.json, the calendar tickets.py counts")
+    lt.add_argument("--lane", default="ops")
+    lt.add_argument("--write", action="store_true")
     wk = sub.add_parser("whoknows", help="T-844: which other lanes worked here lately (files, Where, words; no model)")
     wk.add_argument("ticket")
     wk.add_argument("--lane", required=True)
@@ -1698,6 +1760,8 @@ def main():
     if a.cmd == "away":
         return away(Redmine(a.lane), a)
 
+    if a.cmd == "latent":
+        return latent(Redmine(a.lane), a.write)
     if a.cmd == "whoknows":
         return whoknows(a)
     if a.cmd == "recall":

@@ -303,7 +303,7 @@ def main():
     if not a:
         raise SystemExit(__doc__)
     cy, only = tickets.frm_named(a[0]), set(a[1:])
-    folder = os.path.join(ROOT, "FRM", "%s %s" % (cy["name"], "Horizon" if cy["name"].endswith("H") else "Forward"))
+    folder = str(tickets.frm_folder(cy, ROOT))
     if again and not words:
         raise SystemExit("demoaudio: --again goes with --words: new words are read before they are recorded")
     if checked:

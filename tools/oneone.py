@@ -151,8 +151,7 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
 
 
 def folder(cy):
-    kind = "Horizon" if cy["name"].endswith("H") else "Forward"
-    return su.ROOT / "FRM" / f"{cy['name']} {kind}" / "oneones"
+    return su.tk.frm_folder(cy, su.ROOT) / "oneones"
 
 
 def site_lines():

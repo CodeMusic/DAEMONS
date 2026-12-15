@@ -144,7 +144,7 @@ def age(issue):
 
 
 def cycle_folder(cy):
-    return ROOT / "FRM" / f"{cy['name']} {'Horizon' if cy['name'].endswith('H') else 'Forward'}"
+    return tk.frm_folder(cy, ROOT)
 
 
 def propose(cycle_name, out=None, today=None):

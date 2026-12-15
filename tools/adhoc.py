@@ -108,8 +108,7 @@ def voice(meet, out_dir, stem, issues):
 
 
 def folder(cy):
-    kind = "Horizon" if cy["name"].endswith("H") else "Forward"
-    return su.ROOT / "FRM" / f"{cy['name']} {kind}" / "adhoc"
+    return su.tk.frm_folder(cy, su.ROOT) / "adhoc"
 
 
 def main(argv=None):

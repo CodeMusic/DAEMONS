@@ -33,7 +33,11 @@ change takes hold at the next Revolution:
 | C3H | 14 - 20 December | 18 - 31 January |
 
 `tools/tickets.py` counts them (T-771): `FRM_DIVIDED` says from which Revolution each preset holds, until the Settings page
-does. It does not know LATENT cycles yet.
+does. **LATENT cycles** (T-850): when the user calls the next cycle LATENT on EUDAIMONIA (E-102),
+`tickets.py latent --write` (THE METRONOME's first wake of the day runs it) records it in `FRM/latent.json`, and the
+calendar puts a two-week cycle, `R<n>L` ("The LATENT cycle after Revolution n", folder `R<n>L Latent`), after the cycle
+it was called in. Every later cycle keeps its name and starts two weeks later; nothing that has begun moves. The months
+the site plans (March and September) are not put on the calendar until they are called.
 
 | Long name | Short |
 |---|---|

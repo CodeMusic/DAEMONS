@@ -293,8 +293,7 @@ def make(issues, field, day, cy, conductor=None, since=None, daemons=None):
 
 
 def folder(cy, field):
-    kind = "Horizon" if cy["name"].endswith("H") else "Forward"
-    return ROOT / "FRM" / f"{cy['name']} {kind}" / "syncups" / field
+    return tk.frm_folder(cy, ROOT) / "syncups" / field   # T-850: "R2L Latent" too
 
 
 def path(cy, field, day):
