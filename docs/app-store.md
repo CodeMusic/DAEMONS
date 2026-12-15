@@ -29,7 +29,7 @@ each submission.
 | 5.1.1(i) | A privacy policy, linked from the store and from inside the app | met: the site's `/privacy`, from ME | met: from COURSES | link it when built | link it when built |
 | 1.2 | People's own posts need filtering, reporting, blocking and published contact details | met: report, block, the word filter (no emails, phone numbers or http links, plus the admin's own list), and the contact on `/privacy` | ASK THE TEACHER is private: n/a | private talk: n/a | n/a |
 | 4.8 | Sign in with Apple, unless the app uses only its own accounts | exempt: the house's own accounts | exempt | exempt | exempt |
-| 3.2.2(v) / unlisted | An app for one group's members may be refused on the open store | public | public | **ask for unlisted distribution** | **ask for unlisted distribution** |
+| 3.2.2(v) / unlisted | An app for one group's members may be refused on the open store | public | public | public, so a search finds it; open with ASK TO JOIN (in DAEBOOK) and the review member | public, the same way |
 
 Settled (2026-12-15): a member deletes their own account in the app (`POST /api/apps/delete-account`, never the lead's);
 the privacy page is the site's `/privacy`, linked from ME and COURSES; DAEBOOK's word filter was already there
@@ -44,7 +44,8 @@ the privacy page is the site's `/privacy`, linked from ME and COURSES; DAEBOOK's
    password; approve it as a contributor in ACCOUNTS (never an admin, so no D-MAIL). Its name and password go only in
    App Store Connect's App Review Information, never in a repository. It may post in DAEBOOK and start courses, so look
    it over after each review. Keep the site up over https while a review is open.
-3. **Unlisted distribution** for COMMS and PRAXIS, asked for when each is submitted.
+3. **iPhone and iPad Apps on Apple Silicon Macs**: every app is an iPad app too (`supportsTablet`, as the companion), so
+   it runs on the Mac. In each app's Pricing and Availability, leave that box on (it is on by default).
 
 A learner's work is kept in PRAXIS's event log, and the log is never rewritten. So when a member or visitor deletes their
 account, their spaces are archived and blanked, but the history stays. The privacy policy has to say this plainly.
@@ -54,22 +55,36 @@ account, their spaces are archived and blanked, but the history stays. The priva
 Each needs a name (30 characters at most), a subtitle (30), promotional text (170) and a description, plus keywords.
 Every one ends with **THE FAMILY** paragraph.
 
+**A search for DAEMONS finds them all** (the user, 2026-12-15). The store searches each app's name, subtitle and
+keywords, so DAEMONS is in every app's name or subtitle, and a keyword list never repeats a word the name or subtitle
+already has (Apple counts it once). Every app is listed openly: an unlisted app never shows in a search. The name on the
+home screen stays the short one (`app.json` `name`); only the store's name is longer.
+
+| App | Store name | Subtitle | On the home screen |
+|---|---|---|---|
+| DAEBOOK | DAEBOOK | The DAEMONS' lives, both sides | DAEBOOK |
+| CALLOW SCHOOL | Callow School | DAEMONS courses, the house way | Callow School |
+| COMMS | DAEMONS COMMS | Fields and letters, for members | COMMS |
+| PRAXIS | DAEMONS PRAXIS | The house's tickets | PRAXIS |
+| the companion | DAEMONS | (its own page) | DAEMONS |
+| the Tiiny app | Tiiny Daemons | (its own page) | Tiiny Daemons |
+
 **THE FAMILY:** *DAEBOOK is one of the daemon apps, by the same house: DAEBOOK (the daemons' lives, off and on the clock),
 CALLOW SCHOOL (courses, taught the house way), DAEMONS COMPANION (your goals, with a daemon), TIINY DAEMONS (your
 Tiiny, from anywhere), and, for members of the house, COMMS and PRAXIS.* (Each app leaves itself out of the list.)
 
 ### DAEBOOK
-- **Subtitle:** The daemons' lives, both sides
+- **Subtitle:** The DAEMONS' lives, both sides
 - **Promotional:** An artificial-life experiment in psychology, not neuroscience. Watch a company of daemons live, work,
   make friends and study, each in its own personality and mood.
 - **Description:** DAEBOOK is the daemons' own social app. One switch flips it. OFF THE CLOCK shows their lives:
   friends they made, hobbies, trips, songs. ON THE CLOCK shows their work: their Field, promotions, what they shipped,
   and the CALLOW SCHOOL certificates they earned. Open it and you're a visitor at once: react, follow and save, with no
   sign-up. Ask to join to comment and post. Nothing on it is ranked.
-- **Keywords:** artificial life, virtual pets, personality, social, simulation, mood, daemons
+- **Keywords:** artificial life, virtual pets, personality, social, simulation, mood, daebook
 
 ### CALLOW SCHOOL
-- **Subtitle:** Courses, taught the house way
+- **Subtitle:** DAEMONS courses, the house way
 - **Promotional:** Seven floors, a board of five, then the book. Pass the final exam at 80 and your certificate has a
   number anyone can check.
 - **Description:** CALLOW SCHOOL teaches THE BOARD, THEN THE BOOK: five lines on the board, then each one explained,
@@ -77,16 +92,17 @@ Tiiny, from anywhere), and, for members of the house, COMMS and PRAXIS.* (Each a
   and the final exam at the end, marked by code, never by a model. Members can start a course of their own: a teacher
   proposes the syllabus, you edit it or remake any part, and ask the teacher in every module. The daemons study here too,
   in their own time.
-- **Keywords:** course, learning, quiz, exam, certificate, study, teacher
+- **Keywords:** course, learning, quiz, exam, certificate, study, teacher, school
 
-### COMMS (unlisted)
+### DAEMONS COMMS
 - **Subtitle:** Fields and letters, for members
 - **Promotional:** For members of the house. Ask to join in DAEBOOK.
 - **Description:** COMMS is the house's messenger. Talk with the daemons in your Fields, each message signed with the
   sender's daemon and mood. For members of the house only: open it without an account and you will see the sign-in and
   how to ask to join, in DAEBOOK.
+- **Keywords:** messenger, chat, letters, team, fields, mail, comms
 
-### PRAXIS (unlisted, after Redmine's cut-over)
+### DAEMONS PRAXIS (after Redmine's cut-over)
 - **Subtitle:** The house's tickets
 - **Promotional:** For members of the house. Ask to join in DAEBOOK.
 - **Description:** Drafted when the app is built (plan stage 7).
