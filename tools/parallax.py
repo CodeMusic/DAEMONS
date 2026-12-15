@@ -147,7 +147,7 @@ def periods(freq, day):
         cys = [c for r in range(rev, rev + step) for c in tk.frm_revolution(r)]
         if cys[0]["start"] >= until:
             return out
-        h = cys[-1]                                    # in the (last) Horizon cycle
+        h = [c for c in cys if c["name"].endswith("H")][-1]   # in the (last) Horizon cycle, never a LATENT one (T-850)
         out.append({"name": f"R{rev}" if step == 1 else f"R{rev} and R{rev + 1}", "start": cys[0]["start"], "end": h["end"],
                     "from": h["start"], "to": h["end"]})
         rev += step

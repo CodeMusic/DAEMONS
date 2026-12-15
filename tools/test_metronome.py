@@ -85,6 +85,29 @@ class Candidates(unittest.TestCase):
         cs, _ = cands([i], [("T-1", i, {"to": "hub", "at": "x"}), ("T-1", i, {"to": "user", "at": "x"})])
         self.assertEqual([(c["kind"], c["lane"]) for c in cs], [("question", "hub")])
 
+    def test_a_consult_wakes_the_lane_consulted_as_a_consult(self):   # T-847
+        i = issue("T-1", "ops", status="Awaiting Feedback")
+        words = "Consult: how the hub retries\n\nWhere I am: T-1"
+        cs, _ = cands([i], [("T-1", i, {"to": "hub", "at": "x", "words": words})])
+        self.assertEqual([(c["kind"], c["lane"]) for c in cs], [("consult", "hub")])
+        self.assertIn("consulting you", m.brief(cs[0]))
+        self.assertFalse(cs[0]["engine"])
+
+    def test_an_answered_consult_wakes_the_asker_and_settled_wakes_nobody(self):
+        ask = m.tk.consults.note("hub", "retries", 1, ["q"], "t", "w", "y")
+        i = issue("T-1", "ops", status="In progress", journals=[
+            note("ops", ask, "10:00"), note("hub", "**Consulted** (lane hub, from T-2)\n1. yes", "11:00")])
+        cs, _ = cands([i])
+        self.assertEqual([(c["kind"], c["lane"]) for c in cs], [("answer", "ops")])
+        i["journals"].append(note("ops", m.tk.consults.settle_note("hub", "done"), "12:00"))
+        self.assertEqual(cands([i])[0], [])
+
+    def test_a_consult_ranks_above_a_question_and_holds_to_the_caps(self):
+        q = m.candidate("question", "hub", issue("T-1", n=1), "q1")
+        c = m.candidate("consult", "hub", issue("T-2", n=2), "q2")
+        self.assertEqual(decide([q, c])[0][0]["kind"], "consult")
+        self.assertEqual(decide([c], stop_lanes=["hub"])[0], [])
+
     def test_in_progress_by_hand_wakes_nobody_and_a_dead_wake_does(self):
         i = issue("T-1", status="In progress")
         self.assertEqual(cands([i])[0], [])
@@ -300,7 +323,7 @@ class SyncUps(unittest.TestCase):
                 m.HOME, m.subprocess.Popen = was_home, was_popen
         self.assertEqual(len(started), 2)
         self.assertEqual(started[0][:2], ["/bin/sh", "-c"])
-        self.assertIn("tools/syncup.py --write --voice", started[0][2])
+        self.assertIn("tools/syncup.py --write --voice --park", started[0][2])
         self.assertIn("tools/oneone.py --write --voice", started[0][2])
         self.assertIn("tools/parallax.py --write --voice", started[0][2])   # T-841
 

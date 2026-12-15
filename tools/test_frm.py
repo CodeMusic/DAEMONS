@@ -42,6 +42,19 @@ class Calendar(unittest.TestCase):
         finally:
             tk.FRM_DIVIDED = was
 
+    def test_a_latent_cycle_comes_after_the_one_it_was_called_in(self):   # T-850
+        called = [{"after": "R2C1F", "weeks": 2, "called": "2026-12-22T10:00:00Z"}]
+        cys = {c["name"]: c for c in itertools.islice(tk.frm_cycles(called), 12)}
+        self.assertEqual((cys["R2L"]["start"], cys["R2L"]["end"], cys["R2L"]["kind"]), (D(2027, 1, 4), D(2027, 1, 17), "Latent"))
+        self.assertEqual(cys["R2L"]["long"], "The LATENT cycle after Revolution 2")
+        self.assertEqual(cys["R2C2F"]["start"], D(2027, 1, 18))                 # the rest move on two weeks, names kept
+        self.assertEqual(cys["R1C3H"]["end"], D(2026, 12, 20))                  # nothing before it moves
+        self.assertEqual([c["n"] for c in cys.values()], list(range(12)))
+        self.assertEqual(tk.frm_folder(cys["R2L"]).name, "R2L Latent")
+        self.assertEqual(tk.frm_folder(cys["R2C1F"]).name, "R2C1F Forward")
+        plain = {c["name"]: c for c in itertools.islice(tk.frm_cycles([]), 12)}
+        self.assertNotIn("R2L", plain)
+
     def test_a_name_that_is_no_cycle(self):
         for name in ("R1C3F", "R1C1H", "R2C4F", "R0C1F", "", None, "R1C1", "R1C1Fx"):
             self.assertRaises(SystemExit, tk.frm_named, name)

@@ -21,11 +21,25 @@ never widens what you may do below.
    - Woken for a **question** (kind: {kind}): if it is a review, read the diff against the ticket and answer with
      `tickets.py answer {ticket} --lane {lane} --choice Approve`, or `--choice "Changes needed" --text "..."`. Otherwise
      answer it with `--text`. Change no files, then do step 7 and end.
+   - Woken for a **consult** (kind: {kind}; T-847): another lane asks you because you worked here before. Run
+     `python3 tools/tickets.py recall --lane {lane} --for {ticket}` first, read the diffs it names that bear on the
+     questions, then answer with `tickets.py answer {ticket} --lane {lane} --from <the tickets and repo@sha you rest on>
+     --text "..."`: numbered answers, each naming its ticket, commit or file, then `Sure:`, `Likely:` and `Guess:`
+     saying which answers are which, and `Back to you:` if there is something to watch. If you have not worked on this,
+     answer "I have not worked on this." Change no files, then do step 7 and end.
+   - Woken for an **answer** to a consult you opened: read it, then either consult again (`tickets.py consult {ticket}
+     --lane {lane} --to <lane> --question "..." --think "..."`, three rounds at most) and do step 7, or settle it
+     (`--settle "what you will do"`) and carry on with the work.
    - Otherwise `python3 tools/tickets.py claim {ticket} --lane {lane} --branch {branch}`.
 3. Work on the branch `{branch}`, in a git worktree of each repo you touch: for DAEMONS the one you are in (`git switch -c {branch}`, or
    switch to it if it exists on origin), and `git worktree add` for any other, its build tools linked in. Never switch the
    branch of, or edit in, a shared checkout (`~/Projects/...`). DAEMONS worktrees have no engine symlinks: CLAUDE.md says how.
-4. Do the work, and run that repo's checks and tests (the push routine's checks for the game, `npm test` for a site or
+4. If you are unsure (about to guess at a decision another ticket settled, change a file another lane changed in the last
+   60 days, follow a rule you have not met in that repository, or choose between two ways you cannot test):
+   `python3 tools/tickets.py whoknows {ticket} --lane {lane}`. If it suggests a lane, consult it (`tickets.py consult
+   {ticket} --lane {lane} --to <lane> --topic "..." --question "..." --think "..."`; two open at most), push what you
+   have, then step 7: its answer wakes you again.
+   Do the work, and run that repo's checks and tests (the push routine's checks for the game, `npm test` for a site or
    server). Fix a failure or ask; never commit past one.
 5. If it needs the user, a decision or their hands: `python3 tools/tickets.py ask {ticket} --lane {lane} --question "..."
    --choice "..."`, push what you have, then step 7. Their answer wakes you again. Ask too if the ticket is too large for

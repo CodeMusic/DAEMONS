@@ -33,7 +33,11 @@ change takes hold at the next Revolution:
 | C3H | 14 - 20 December | 18 - 31 January |
 
 `tools/tickets.py` counts them (T-771): `FRM_DIVIDED` says from which Revolution each preset holds, until the Settings page
-does. It does not know LATENT cycles yet.
+does. **LATENT cycles** (T-850): when the user calls the next cycle LATENT on EUDAIMONIA (E-102),
+`tickets.py latent --write` (THE METRONOME's first wake of the day runs it) records it in `FRM/latent.json`, and the
+calendar puts a two-week cycle, `R<n>L` ("The LATENT cycle after Revolution n", folder `R<n>L Latent`), after the cycle
+it was called in. Every later cycle keeps its name and starts two weeks later; nothing that has begun moves. The months
+the site plans (March and September) are not put on the calendar until they are called.
 
 | Long name | Short |
 |---|---|
@@ -139,6 +143,20 @@ own name, with no heading, and the ticket back to In Progress once no question i
 Feedback while any question in it waits, which is where `asked` looks. EUDAIMONIA reads the same notes the same way:
 AGENTS TALKING (E-31) and THE QUESTION (E-30, which reads the new heading too and never takes a question between lanes
 for the user's). The old heading, `**A question for the user**`, still reads as a question for the user.
+
+**CONSULTS, made by T-844 to T-847 on 15 December 2026** (the design: `docs/superpowers/specs/2026-12-13-lane-consults-design.md`):
+a lane that is unsure asks the lane that has worked here before. `tickets.py whoknows T-n --lane L` scores every other
+lane's tickets closed in the last 90 days against this one, by the files both touched (3 each), the folders (1 each),
+the same Where (2) and shared words (1 each, five at most), with no model, and suggests a consult when the best scores 6
+or more; `mine` prints the same hint under an In progress ticket. `tickets.py consult T-n --lane L --to hub --topic
+"..." --question "..." --think "..."` writes a T-653 question with a second line, `Consult: <topic>`, carrying *Where I
+am* (the ticket, its commits and files) and *Why you* (whoknows's reasons), and parks the ticket in Awaiting Feedback.
+The metronome wakes the lane consulted as a `consult`, which first runs `tickets.py recall --lane hub --for T-n` (its own
+five most similar tickets, their commits, PRs, files and its last notes on them) and answers with `tickets.py answer
+T-n --lane hub --from C-301 DAEMONS@sha --text "..."`: a reply headed `**Consulted** (lane hub, from ...)`, each answer
+marked Sure, Likely or Guess, or "I have not worked on this." The answer wakes the asker, who consults again (three
+rounds at most) or settles it: `consult T-n --lane L --to hub --settle "..."`, a note that asks and wakes nobody. Two
+consults open on a ticket at most, one to a lane. Off the tailnet `whoknows` and `recall` read last night's export.
 
 **Code Review, made by T-652 on 1 December 2026**: `tickets.py review T-n --lane L --commit DAEMONS@sha [--commit ...]`
 moves the ticket to Code Review, adds the commits to its Commits field and asks two other lanes with T-653's heading,
@@ -416,7 +434,9 @@ retro is `tools/retro.py`'s.*
 Field's, every working day: `tools/syncup.py`, started by THE METRONOME's first wake of the day. Its seats go clockwise
 from the Field's Resolution Conductor; each lane says what it is working on, what it finished since the working day before
 and what blocks it, read from the tickets with no model, and in its daemon's voice. W is the cycle's week from 1, D the
-day of the week from 0 (Sunday). The site shows them under CEREMONIES, SYNCUPS.*
+day of the week from 0 (Sunday). The site shows them under CEREMONIES, SYNCUPS. A raised hand's talk that three rounds
+do not settle is PARKED: between two daemons it goes on as a CONSULT in its ticket (T-837, `--park`); a person's waits
+for them in WAITING ON YOU, linked to the moment (E-94).*
 
 *A **PARALLAX** (T-841, T-842; the same spec, section 8) is two parts of the company meeting across, with no reporting
 line between them: `tools/parallax.py` deals every such pair into the year, nearest work first, one or two a daemon a
