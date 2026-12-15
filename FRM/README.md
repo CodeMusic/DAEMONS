@@ -140,6 +140,20 @@ Feedback while any question in it waits, which is where `asked` looks. EUDAIMONI
 AGENTS TALKING (E-31) and THE QUESTION (E-30, which reads the new heading too and never takes a question between lanes
 for the user's). The old heading, `**A question for the user**`, still reads as a question for the user.
 
+**CONSULTS, made by T-844 to T-847 on 15 December 2026** (the design: `docs/superpowers/specs/2026-12-13-lane-consults-design.md`):
+a lane that is unsure asks the lane that has worked here before. `tickets.py whoknows T-n --lane L` scores every other
+lane's tickets closed in the last 90 days against this one, by the files both touched (3 each), the folders (1 each),
+the same Where (2) and shared words (1 each, five at most), with no model, and suggests a consult when the best scores 6
+or more; `mine` prints the same hint under an In progress ticket. `tickets.py consult T-n --lane L --to hub --topic
+"..." --question "..." --think "..."` writes a T-653 question with a second line, `Consult: <topic>`, carrying *Where I
+am* (the ticket, its commits and files) and *Why you* (whoknows's reasons), and parks the ticket in Awaiting Feedback.
+The metronome wakes the lane consulted as a `consult`, which first runs `tickets.py recall --lane hub --for T-n` (its own
+five most similar tickets, their commits, PRs, files and its last notes on them) and answers with `tickets.py answer
+T-n --lane hub --from C-301 DAEMONS@sha --text "..."`: a reply headed `**Consulted** (lane hub, from ...)`, each answer
+marked Sure, Likely or Guess, or "I have not worked on this." The answer wakes the asker, who consults again (three
+rounds at most) or settles it: `consult T-n --lane L --to hub --settle "..."`, a note that asks and wakes nobody. Two
+consults open on a ticket at most, one to a lane. Off the tailnet `whoknows` and `recall` read last night's export.
+
 **Code Review, made by T-652 on 1 December 2026**: `tickets.py review T-n --lane L --commit DAEMONS@sha [--commit ...]`
 moves the ticket to Code Review, adds the commits to its Commits field and asks two other lanes with T-653's heading,
 the choices *Approve* or *Changes needed*, so the reviewers find it in `mine` and `asked` and AGENTS TALKING shows it.
