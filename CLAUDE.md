@@ -26,10 +26,12 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   mind); the **AFM** is the ground (awareness first; consciousness is awareness reflecting on itself). In the game they
   shape mechanics and fable only, never a line (craft rule 1). `docs/lineage.md` says where each came from.
 - **`docs/CHANGELOG.md`** is what moved and when.
-- **The tickets live in Redmine** (T-581; the user, 2026-11-17): http://roverbyteseer:3333, projects `daemons` (T-),
+- **The tickets live in PRAXIS** (since 2026-12-16; Redmine held them from T-581, 2026-11-17, and is now stopped and
+  kept only as a read-only archive -- never start it or its mirror). PRAXIS answers at Redmine's old address,
+  http://roverbyteseer:3333, so `tools/tickets.py` and the lane keys work as before: projects `daemons` (T-),
   `companion` (C-), `eudaimonia` (E-, 2026-11-20) and `embodied` (B- for BODIES, 2026-11-25), over the tailnet.
   **`docs/TODO.md`, the companion's `TODO.md`, eudaimonia's `TODO.md` and embodied's `TODO.md` are its mirror** -- rebuilt
-  from Redmine every night at 04:45 and committed, with every ticket's history in `docs/tickets/redmine-export.json`,
+  from PRAXIS every night at 04:45 and committed, with every ticket's history in `docs/tickets/redmine-export.json`,
   so a fresh clone or a cloud session can still read every ticket. **Never edit a ticket row in a TODO file by hand**:
   the mirror overwrites it and `check_todo.py` stops the push. The prose around the tables (the rules, the companion's
   dated goal lists) is still edited in the file.
@@ -53,7 +55,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
   python3 tools/tickets.py dmail --lane game                # D-Mail (T-776; FRM/COMPANY.md 3): the letters waiting on your lane
   python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes (T-652)
-  python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
+  python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current (the flag's name is old: it reads PRAXIS)
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
   python3 tools/groom.py propose --cycle R1C2F              # FRM grooming (T-651): the proposal the user picks from
@@ -73,7 +75,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; grooming moves it to *Revolution Backlog*, *Cycle Backlog*
   and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
   decision are retired names, kept only for history.
-  Off the tailnet (a cloud session) the tool says Redmine is unreachable: read the mirror, change nothing, and say
+  Off the tailnet (a cloud session) the tool says the tracker is unreachable: read the mirror, change nothing, and say
   what you would have filed in the handoff.
 - **`docs/lineage.md`** is where the ideas came from — three blogs, 2011–2026.
   Read it before writing anything about the theory.
@@ -122,14 +124,14 @@ to demo and beta test the game from one URL -- the edition, DEBUG or not, a `.sa
 `eudaimonia/bindEudaimonia.sh` serves it on port 4740 (`--build` for engineGba's build instead of the latest release)
 and EUDAIMONIA's first pieces beside it on 4741 -- the front page's frame, sign-in and accounts (Node 22.18+; its one
 package is PRAXIS's engine, fetched by `npm ci`; the first sign-in admin / admin, taken from home only and changed at
-once), THE DASHBOARD and THE SPACES (E-9, E-10: every ticket read from PRAXIS, mirrored from Redmine by the always-on
-replica on roverbyteseer:4742, and spaces of the site's own made and changed there) and THE EASTER EGG
+once), THE DASHBOARD and THE SPACES (E-9, E-10: every ticket read from PRAXIS, which has held the tickets
+themselves since 2026-12-16, and spaces of the site's own made and changed there) and THE EASTER EGG
 (C-437: a FireRed or LeafGreen made into CONTENT or CONTEXT, played in the playground's page; its first password taken
 once from `docs/private/eudaimonia-easter-egg.md`, kept only as a hash) -- both kept running by
 the login agent `ca.codemusic.daemons-eudaimonia`. It reads the ROMs from `ROM RELEASE/` here at the
 moment they are asked for and answers only this machine, a private network and the tailnet; it holds no ROM, so it is
-public at CodeMusic/daemons-eudaimonia -- **nothing personal goes in it either.** Its Redmine lane is still `playground`;
-its tickets are E- (Redmine's `eudaimonia` project, mirrored into its `TODO.md`), C-411, C-436, C-437 and C-439 having
+public at CodeMusic/daemons-eudaimonia -- **nothing personal goes in it either.** Its lane is still `playground`;
+its tickets are E- (PRAXIS's `eudaimonia` project, mirrored into its `TODO.md`), C-411, C-436, C-437 and C-439 having
 become E-1 to E-4.
 
 `embodied/` is **daemons-embodied** (2026-11-25, T-617): DAEMONS EMBODIED, a daemon in a robot body -- one body program
@@ -137,7 +139,7 @@ and a wrapper for each kind of body, the SunFounder PiDog first (a Pi Zero 2 W w
 **Nothing in it is built yet.** Its design is a book here, `docs/DAEMONS-embodied.pdf` (`docs/manual-embodied/`,
 `python3 tools/manual.py --book embodied --write`), and bible 9.38, reviewed by the user on 2026-11-24; read the part a
 ticket names before writing its code. Python on the body. Public at CodeMusic/daemons-embodied -- **nothing personal
-goes in it, and no key.** Its Redmine lane is `body`; its tickets are B- (Redmine's `embodied` project, mirrored into
+goes in it, and no key.** Its lane is `body`; its tickets are B- (PRAXIS's `embodied` project, mirrored into
 its `TODO.md`), B-1 the design and B-2 its first code. Its own `CLAUDE.md` holds the rules the design fixes (nothing a
 model wrote reaches a driver; every action through the gate; STOP a reflex outside any model).
 
@@ -405,8 +407,8 @@ since the last push decide its checks (T-641: `push.py risk`); a release runs al
    own voice -- a new book gets one chosen with the user from samples, T-543 -- and, on a major or minor release only,
    a current recording, T-544), `check_secrets.py` (no tracked file states any of the four secrets; its patterns are
    in docs/private/, T-555) and `check_todo.py` (ticket ids unique, no gaps, reservations honoured, T-558) -- both added
-   by the user, 2026-11-14 -- and `check_statuses.py` (Redmine's statuses are FRM/statuses.json's, T-757), then `check_generators.py` on a quiet tree (edit neither repo while it runs).
-3. **Commit per ticket** in both repos -- engine first -- and push; then **close the ticket in Redmine with those
+   by the user, 2026-11-14 -- and `check_statuses.py` (the tracker's statuses are FRM/statuses.json's, T-757), then `check_generators.py` on a quiet tree (edit neither repo while it runs).
+3. **Commit per ticket** in both repos -- engine first -- and push; then **close the ticket in PRAXIS with those
    commits** (`tickets.py close T-n --lane L --commit engineGba@sha --commit DAEMONS@sha`) and commit the mirror
    (`tickets.py mirror --from-redmine --write`, then `git commit -- docs/TODO.md`).
 4. **Release**: `check_fresh_clone.py`, then `romrelease.py --write` (after the builds it runs `node tools/smoketest.mjs`,
