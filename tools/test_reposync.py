@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """python3 tools/test_reposync.py -- reposync's decisions, on real git repositories in temporary folders only."""
+import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,7 +24,7 @@ def g(d, *a):
     return subprocess.run(["git", "-C", str(d), *a], check=True, capture_output=True, text=True).stdout.strip()
 
 
-class Sync(unittest.TestCase):
+class Repositories(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
@@ -47,7 +49,7 @@ class Sync(unittest.TestCase):
         g(self.b, "push", "-q", "origin", "main")
 
     def sync(self, act=True, ours=True, secrets=True, now=LATER, **k):
-        return r.sync(self.a, ours, act, secrets=lambda: secrets, now=now, **k)
+        return r.sync(self.a, ours, act, secrets=lambda *a: secrets, now=now, **k)
 
     def state(self):
         files = {str(p.relative_to(self.a)): p.read_text() for p in self.a.rglob("*") if p.is_file() and ".git" not in p.parts}
@@ -63,6 +65,8 @@ class Sync(unittest.TestCase):
     def hub(self):
         return g(self.t / "hub.git", "rev-parse", "main")
 
+
+class Sync(Repositories):
     def test_in_step(self):
         self.assertEqual(self.sync(), "in step")
 
@@ -197,6 +201,99 @@ class Sync(unittest.TestCase):
             self.assertEqual([(d.name, o) for d, o in r.repos({})], [("DAEMONS", True), ("Musai", False), ("daemons-kit", True)])
             self.assertEqual([(d.name, o) for d, o in r.repos({"also": ["Musai"], "skip": ["DAEMONS"]})],
                              [("Musai", True), ("daemons-kit", True)])
+
+    def test_installed_from_the_main_checkout_only(self):
+        with mock.patch.object(r, "PROJECTS", self.t), mock.patch.object(r.caretaker, "run") as run, mock.patch("builtins.print"):
+            self.assertEqual(r.install(), 1)
+            run.assert_not_called()
+
+
+class Secrets(Repositories):
+    """The real gate, on a copy of check_secrets.py beside dummy patterns: what is pushed is read, not what is on disk."""
+
+    def setUp(self):
+        super().setUp()
+        (self.t / "D/tools").mkdir(parents=True)
+        (self.t / "D/docs/private").mkdir(parents=True)
+        self.check, self.patterns = self.t / "D/tools/check_secrets.py", self.t / "D/docs/private/secrets_patterns.txt"
+        shutil.copy(Path(r.__file__).with_name("check_secrets.py"), self.check)
+        self.patterns.write_text("## SECRETS §9\nxyzzy\n")
+        patch = mock.patch.object(r, "CHECK", self.check)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def sync(self, act=True, ours=True, now=LATER, **k):
+        return r.sync(self.a, ours, act, now=now, **k)
+
+    def test_ahead_is_held(self):
+        self.commit(self.a, "mine", "m\n")
+        self.patterns.unlink()
+        self.needs("check_secrets")
+        self.patterns.write_text("# none\n")
+        self.needs("check_secrets")
+
+    def test_corrected_on_disk_only(self):
+        self.commit(self.a, "n.md", "xyzzy\n")
+        (self.a / "n.md").write_text("clean\n")
+        self.needs("check_secrets")
+
+    def test_removed_by_a_later_commit(self):
+        self.commit(self.a, "n.md", "xyzzy\n")
+        self.commit(self.a, "n.md", "clean\n")
+        self.needs("check_secrets")
+
+    def test_in_a_message_or_a_file_name(self):
+        self.commit(self.a, "xyzzy", "clean\n")
+        self.needs("check_secrets")
+        g(self.a, "reset", "-q", "--hard", "HEAD~1")
+        self.commit(self.a, "n.md", "clean\n")
+        g(self.a, "commit", "-q", "--amend", "-m", "a title\n\nxyzzy")
+        self.needs("check_secrets")
+
+    def test_in_a_merge(self):
+        g(self.a, "checkout", "-q", "-b", "side")
+        self.commit(self.a, "s", "s\n")
+        g(self.a, "checkout", "-q", "main")
+        g(self.a, "merge", "-q", "--no-ff", "--no-commit", "side")
+        (self.a / "n.md").write_text("xyzzy\n")
+        g(self.a, "add", "n.md")
+        g(self.a, "commit", "-q", "-m", "m")
+        self.needs("check_secrets")
+
+    def test_rebased_commits_are_read(self):
+        self.commit(self.a, "n.md", "xyzzy\n")
+        self.theirs()
+        self.needs("check_secrets")
+
+    def test_a_text_file_git_calls_binary(self):
+        self.commit(self.a, ".gitattributes", "*.md binary\n")
+        self.commit(self.a, "n.md", "xyzzy\n")
+        self.needs("check_secrets")
+
+    def test_what_github_already_has_is_not_read_again(self):
+        self.theirs("n.md", "xyzzy\nsecond\n")
+        self.assertEqual(self.sync(), "fast-forwarded 1")
+        self.commit(self.a, "n.md", "xyzzy\nthird\n")
+        self.assertEqual(self.sync(), "pushed 1")
+
+    def test_an_accepted_line_passes_only_in_its_file(self):
+        sha = hashlib.sha256(b"xyzzy, a clue").hexdigest()
+        text = self.check.read_text()
+        self.assertIn("ACCEPTED = {", text)
+        self.check.write_text(text.replace("ACCEPTED = {", f'ACCEPTED = {{("a/n.md", "{sha}"),', 1))
+        self.commit(self.a, "n.md", "xyzzy, a clue\n")
+        self.assertEqual(self.sync(), "pushed 1")
+        self.commit(self.a, "o.md", "xyzzy, a clue\n")
+        self.needs("check_secrets")
+
+    def test_the_match_is_never_printed(self):
+        self.commit(self.a, "n.md", "xyzzy\n")
+        self.commit(self.a, "xyzzy", "clean\n")
+        out = subprocess.run([sys.executable, str(self.check), "--outgoing", str(self.a), "origin/main", "HEAD"],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("SECRETS §9", out.stdout)
+        self.assertNotIn("xyzzy", out.stdout + out.stderr)
 
 
 if __name__ == "__main__":

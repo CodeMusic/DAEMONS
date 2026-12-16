@@ -7,7 +7,8 @@
     python3 tools/reposync.py --install    # write and load this Mac's launch agent, every half hour (--uninstall)
 
     behind             fast-forwarded; git itself refuses where uncommitted work is in the way, and that is reported
-    ahead              pushed, once the newest commit is QUIET minutes old and check_secrets.py passes
+    ahead              pushed, once the newest commit is QUIET minutes old and check_secrets.py has read what
+                       those commits add, and their messages
     both               the local-only commits are rebased in a throwaway worktree. Only if that is clean are they pushed
                        and the checkout moved, the old tip kept as refs/reposync/<branch>/<time>
     conflicts, or anything unusual   left exactly as it is, and reported once for a person
@@ -36,6 +37,7 @@ import caretaker
 
 PROJECTS = Path.home() / "Projects"
 HOME = caretaker.HOME
+CHECK = Path(__file__).resolve().with_name("check_secrets.py")
 LABEL = "ca.codemusic.reposync"
 OWNER = "CodeMusic"
 OURS = re.compile(r"^(DAEMONS|daemons-.+|.+-daemons)$")
@@ -84,11 +86,9 @@ def busy(repo):
     return ""
 
 
-def secrets_ok():
-    main = PROJECTS / "DAEMONS"
-    if not (main / "docs/private/secrets_patterns.txt").exists():
-        return False
-    return not subprocess.run([sys.executable, "tools/check_secrets.py", "--quiet"], cwd=main, capture_output=True).returncode
+def secrets_ok(repo, base, tip):
+    """The commits themselves, not the files on disk: a line corrected since, or removed by a later commit, still goes out."""
+    return not subprocess.run([sys.executable, str(CHECK), "--outgoing", str(repo), base, tip], capture_output=True, env=ENV).returncode
 
 
 def in_the_way(repo, old, new):
@@ -169,13 +169,13 @@ def sync(repo, ours, act, may_push=True, secrets=secrets_ok, now=None):
             raise Person(f"{ahead} to push, {behind} to pull, and there is uncommitted work")
     if not act:
         return f"rebase {ahead} onto {behind} new, then push" if behind else f"push {ahead}"
-    if not secrets():
-        raise Person(f"{ahead} to push, but check_secrets.py does not pass here")
+    tip = rebased(repo, old, new) if behind else old
+    if not secrets(repo, new, tip):
+        raise Person(f"{ahead} to push, but check_secrets.py --outgoing does not pass them")
     if not behind:
-        push(repo, old, branch)
+        push(repo, tip, branch)
         return f"pushed {ahead}"
 
-    tip = rebased(repo, old, new)
     way = in_the_way(repo, old, tip)
     if way:
         raise Person(f"{behind} to pull, but untracked files are in the way: {', '.join(way[:5])}")
@@ -253,6 +253,9 @@ def every(a):
 
 
 def install(remove=False):
+    if not remove and Path(__file__).resolve().parent.parent != (PROJECTS / "DAEMONS").resolve():
+        print(f"reposync: install it from {PROJECTS / 'DAEMONS'}; a worktree's copy goes when the worktree does")
+        return 1
     path = Path.home() / "Library/LaunchAgents" / f"{LABEL}.plist"
     caretaker.run("launchctl", "bootout", f"gui/{os.getuid()}/{LABEL}")
     if remove:
