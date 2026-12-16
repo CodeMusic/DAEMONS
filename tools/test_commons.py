@@ -64,6 +64,14 @@ class Lane(unittest.TestCase):
         self.assertFalse(any(b and b.get("do") == "rule" for _, b in self.sent), "only the user rules")
 
 
+class Talk(unittest.TestCase):
+    def test_a_line_carries_each_members_hand(self):
+        md = cm.line_md(dict(LINE, hands=[{"lane": "game", "say": "consent", "why": "open to trying it"},
+                                          {"lane": "art", "say": "object", "why": "uneasy today"}]))
+        self.assertIn("THE TALK: game consents (open to trying it); art OBJECTS (uneasy today)", md)
+        self.assertNotIn("THE TALK", cm.line_md(LINE))
+
+
 class Charter(unittest.TestCase):
     """6.3: a Field's CHARTER as words for a brief: the dials it holds read for it, norms, rituals and words; '' when empty"""
     def test_words(self):
