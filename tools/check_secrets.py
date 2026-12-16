@@ -14,6 +14,9 @@ passes quietly and says so: the check cannot carry the patterns itself, because 
 It greps the four other public repos too (T-741: the companion, eudaimonia, embodied and praxis), wherever each is
 cloned beside this one -- their tracked files as they stand in that checkout, whatever branch it is on.
 
+`--outgoing REPO BASE TIP` reads what a push would send instead (T-639): every line the commits in BASE..TIP add, their
+messages and file names, in any repository. There, anything it cannot read is a failure, the patterns file included.
+
 Run from the repo root; `--quiet` prints only failures, `--here` leaves the other repos out. It is in the push routine's step 2.
 """
 import hashlib
@@ -47,6 +50,9 @@ ASKED = {
 }
 
 if not PATTERNS.exists():
+    if "--outgoing" in sys.argv:
+        print("check_secrets: no patterns here, so what would be pushed cannot be read")
+        sys.exit(1)
     print("check_secrets: no docs/private/secrets_patterns.txt here (a fresh clone, a cloud session or a worktree); "
           "nothing checked. Run it where docs/private/ is.")
     sys.exit(0)
@@ -67,6 +73,55 @@ for raw in PATTERNS.read_text(encoding="utf-8").splitlines():
     except re.error as e:
         print(f"FAIL  bad pattern under {label}: {e}")
         sys.exit(1)
+
+
+
+def outgoing(repo, base, tip):
+    """(where, label) for each line the commits in base..tip add that states a secret, by commit, never with the line."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(repo), "-c", "core.quotePath=false", *args],
+                              capture_output=True, check=True).stdout.decode("utf-8", "replace")
+
+    def label_of(text):
+        return next((lab for lab, rx in patterns if rx.search(text)), None)
+
+    name, found = "" if repo.name == "DAEMONS" else repo.name + "/", []
+    for sha in git("rev-list", "--reverse", f"{base}..{tip}").split():
+        at = sha[:10]
+        for line in git("log", "-1", "--format=%B", sha).split("\n"):
+            if label_of(line):
+                found.append((f"{at} its message", label_of(line)))
+        # every file against every parent, and never as a rename, which would leave the unchanged lines out
+        how = ("diff-tree", "-r", "-m", "--root", "--no-commit-id", "--no-renames")
+        for path in set(git(*how, "--name-only", "-z", sha).split("\0")):
+            if label_of(path):
+                found.append((f"{at} a file's name", label_of(path)))
+        path, body = "", False
+        for line in git(*how, "-p", "-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/",
+                        sha).split("\n"):
+            if line.startswith("diff --git "):
+                path, body = line.split(" b/")[-1], False
+            elif line.startswith("@@"):
+                body = True
+            elif not body and line.startswith("+++ b/"):
+                path = line[6:].rstrip("\t")
+            elif not body and line.startswith("Binary files ") and not line.endswith(" and /dev/null differ"):
+                if Path(path).suffix.lower() in TEXT:
+                    found.append((f"{at} {path}", "nothing that could be read: git calls this text file binary"))
+            elif body and line.startswith("+"):
+                text = line[1:].rstrip("\r")
+                lab = label_of(text)
+                if lab and (name + path, hashlib.sha256(text.encode("utf-8")).hexdigest()) not in ACCEPTED | ASKED:
+                    found.append((f"{at} {'a file' if label_of(path) else path}", lab))
+    return found
+
+
+if "--outgoing" in sys.argv:
+    where, base, tip = sys.argv[sys.argv.index("--outgoing") + 1:][:3]
+    bad = outgoing(Path(where).resolve(), base, tip) if patterns else [("the patterns file", "no pattern at all")]
+    for spot, lab in bad:
+        print(f"FAIL  {spot}:  states {lab}")
+    sys.exit(1 if bad else 0)
 
 repos = [("", ROOT)] + ([] if "--here" in sys.argv else [(p.name + "/", p) for p in OTHERS if (p / ".git").exists()])
 hits, count = [], 0
