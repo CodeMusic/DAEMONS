@@ -1,5 +1,5 @@
 {
- "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it (none yet). `person`: the daemons may not turn it. Every word DRAFT.",
+ "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it (none yet). `person`: the daemons may not turn it. `byField`: each Field's CHARTER may hold its own value (THE COMMONS, d-Suite 6.3). Every word DRAFT.",
  "dials": [
   {
    "id": "revolution",
@@ -49,6 +49,7 @@
   },
   {
    "id": "retros",
+   "byField": true,
    "group": "Ceremonies",
    "name": "Retros",
    "kind": "choice",
@@ -109,6 +110,7 @@
   },
   {
    "id": "powerup",
+   "byField": true,
    "group": "Ceremonies",
    "name": "🔋 PowerUp++",
    "kind": "choice",
@@ -149,6 +151,7 @@
   },
   {
    "id": "powerup-eyes",
+   "byField": true,
    "group": "Ceremonies",
    "name": "Daemons who look at a ticket in 🔋 PowerUp++",
    "kind": "number",
@@ -193,6 +196,7 @@
   },
   {
    "id": "at-once",
+   "byField": true,
    "group": "Work",
    "name": "Tickets a lane works at once",
    "kind": "number",
@@ -204,6 +208,7 @@
   },
   {
    "id": "carried",
+   "byField": true,
    "group": "Work",
    "name": "A ticket carried over twice",
    "kind": "choice",
@@ -250,6 +255,7 @@
   },
   {
    "id": "feelings",
+   "byField": true,
    "group": "Daemons",
    "name": "Feelings follow a daemon back to work",
    "kind": "choice",

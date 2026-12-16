@@ -18,6 +18,8 @@ Initiatives are not kept anywhere yet, so the Navigator's brief says so.
               on others' tickets about architecture or alignment.
   Conductor   its Field: who is on what, each lane's load and shift, the Field's blockers and its Cycle Backlog, and the
               current Initiative (none recorded yet).
+  Both of these also carry their Field's CHARTER from THE COMMONS (d-Suite 6.3): the dials it holds, its spoken norms,
+              rituals and words, read from EUDAIMONIA (unless --offline).
   Navigator   the cycle and Revolution and how far each Field is through the cycle's tickets, who is on what across the
               Fields, and THE SCORE (not kept yet).
 """
@@ -153,7 +155,7 @@ def words(b):
         return s + (f"; and {c['more']} more" if c["more"] else "")
     on = lambda v: "" if v is None else (" (on shift now)" if v else " (off shift or away now)")
     extra = resonance_words(b.get("resonance"))
-    return "\n".join([x for x in (_words(b, list_, on), extra) if x])
+    return "\n".join([x for x in (_words(b, list_, on), extra, b.get("charter") or "") if x])
 
 
 def resonance_words(r):
@@ -223,6 +225,9 @@ def main(argv=None):
         b = conductor(issues, su.field_of(a.who), now, due, on)
     else:
         b = navigator(issues, now, tk.frm_cycle_on(now.date()))
+    if not a.offline and a.role in ("engineer", "conductor"):   # d-Suite 6.3: its Field's CHARTER, the Field's dials and norms
+        import commons
+        b["charter"] = commons.field_charter("ops", commons.lane_field(a.who) if a.role == "engineer" else b["field"])
     print(json.dumps(b, indent=1, ensure_ascii=False) if a.json else words(b))
     return 0
 

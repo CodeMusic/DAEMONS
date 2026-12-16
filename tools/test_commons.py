@@ -64,6 +64,33 @@ class Lane(unittest.TestCase):
         self.assertFalse(any(b and b.get("do") == "rule" for _, b in self.sent), "only the user rules")
 
 
+class Charter(unittest.TestCase):
+    """6.3: a Field's CHARTER as words for a brief: the dials it holds read for it, norms, rituals and words; '' when empty"""
+    def test_words(self):
+        c = {"name": "Worlds", "charter": [dict(LINE, kind="norm"), dict(LINE, kind="word", line="BLOOM"), dict(LINE, kind="tool", line="A button")]}
+        dials = [{"id": "retros", "name": "Retros", "kind": "choice", "choices": [["cycle", "Every cycle"], ["revolution", "One a Revolution"]],
+                  "value": "revolution", "company": "cycle", "heldBy": "Worlds"},
+                 {"id": "hands", "name": "Hands", "kind": "number", "value": 4, "company": 4, "heldBy": None}]
+        w = cm.charter_words(c, dials)
+        self.assertIn("The Worlds Field's CHARTER", w)
+        self.assertIn("Its dials: Retros: One a Revolution (the company's: Every cycle)", w)
+        self.assertIn("Spoken norms: A design note first.", w)
+        self.assertIn("Its words: BLOOM", w)
+        self.assertNotIn("Hands", w)
+        self.assertNotIn("A button", w, "a TOOL is a ticket, not a line of the brief")
+        self.assertEqual(cm.charter_words({"name": "Worlds", "charter": []}, dials[1:]), "")
+
+    def test_unreachable_is_quiet(self):
+        old = tk.Redmine
+        try:
+            tk.Redmine = lambda lane: (_ for _ in ()).throw(SystemExit("no key"))
+            self.assertEqual(cm.field_charter("game", "Worlds"), "")
+        finally:
+            tk.Redmine = old
+        self.assertEqual(cm.lane_field("game"), "Worlds")
+        self.assertEqual(cm.lane_field("nobody"), "")
+
+
 class Tools(unittest.TestCase):
     def test_a_passed_tool_becomes_a_ticket_once(self):
         said = []

@@ -363,6 +363,14 @@ def brief(c):
              "ready": "it is Ready for Development in this cycle"}[c["kind"]])
 
 
+def with_charter(prompt, lane):
+    """d-Suite 6.3: a spoken dial is put in every brief when it wakes (FRM/DIALS.md): the lane's Field's CHARTER follows the
+    brief, when it holds anything and the site can be read"""
+    import commons
+    words = commons.field_charter(lane, commons.lane_field(lane))
+    return prompt + ("\n\nHow your Field works now, by its own decisions (a culture's charter, never wider than the steps above):\n" + words if words else "")
+
+
 def ask_user(lane, key, question):
     tool = str(Path(__file__).resolve().parent / "tickets.py")
     r = subprocess.run([sys.executable, tool, "ask", key, "--lane", lane, "--question", question],
@@ -453,7 +461,7 @@ def due(args):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
     print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
-                      "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": brief(c)}
+                      "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
 
