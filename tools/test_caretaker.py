@@ -27,7 +27,8 @@ class Caretaker(unittest.TestCase):
         self.addCleanup(mock.patch.stopall)
 
     def file(self, now=LATER):
-        c.downloads(self.conf, self.down, now)
+        if c.drive(self.conf):
+            c.downloads(self.conf, self.down, now)
 
     def filed(self):
         return sorted(str(p.relative_to(self.drive / "Downloads")).split("/", 1)[1]
@@ -74,6 +75,51 @@ class Caretaker(unittest.TestCase):
         c.os.path.ismount.return_value = False
         self.file()
         self.assertTrue((self.down / "a.txt").exists())
+
+    def test_a_share_is_mounted_first(self):
+        c.os.path.ismount.side_effect = [False, True]
+        with mock.patch.object(c, "run") as run:
+            self.assertTrue(c.drive({**self.conf, "share": "smb://u@h/X"}))
+        self.assertEqual(run.call_args[0][-1], "smb://u@h/X")
+
+    def test_a_share_that_hangs_waits(self):
+        c.os.path.ismount.return_value = False
+        with mock.patch.object(c, "run", side_effect=c.subprocess.TimeoutExpired("osascript", 60)):
+            self.assertFalse(c.drive({**self.conf, "share": "smb://u@h/X"}))
+
+    def test_old_xcode_archives_move_with_their_profile(self):
+        app = self.t / "Archives" / "2026-12-01" / "A-1.xcarchive"
+        app.mkdir(parents=True)
+        (app / "embedded.mobileprovision").write_text("p")
+        c.xcode_archives(self.conf, self.t / "Archives", time.time())
+        self.assertTrue(app.exists())
+        c.xcode_archives(self.conf, self.t / "Archives", LATER)
+        self.assertFalse(app.exists())
+        self.assertTrue((self.drive / "XCODE ARCHIVES/2026-12-01/A-1.xcarchive/embedded.mobileprovision").exists())
+
+    def test_finished_worktrees(self):
+        def git(*a, at):
+            c.subprocess.run(("git", "-C", str(at), "-c", "user.name=t", "-c", "user.email=t@t", *a), check=True, capture_output=True)
+        root = self.t / "repo"
+        root.mkdir()
+        git("init", "-q", "-b", "main", at=root)
+        git("commit", "-q", "--allow-empty", "-m", "x", at=root)
+        git("update-ref", "refs/remotes/origin/main", "HEAD", at=root)
+        trees = root / ".claude" / "worktrees"
+        for n in ("lane-a", "story-b", "open-c", "dirty-d", "ahead-e"):
+            git("worktree", "add", "-q", "-b", n, str(trees / n), at=root)
+        (trees / "dirty-d" / "new.txt").write_text("x")
+        git("commit", "-q", "--allow-empty", "-m", "y", at=trees / "ahead-e")
+        opened = {os.path.realpath(trees / "open-c")}
+        def left():
+            return sorted(p.name for p in trees.iterdir())
+        with mock.patch.object(c, "ROOT", root):
+            with mock.patch.object(c.time, "time", return_value=time.time() + 4 * c.DAY):
+                c.clear_trees(opened)
+            self.assertEqual(left(), ["ahead-e", "dirty-d", "open-c", "story-b"])
+            with mock.patch.object(c.time, "time", return_value=time.time() + 8 * c.DAY):
+                c.clear_trees(opened)
+            self.assertEqual(left(), ["ahead-e", "dirty-d", "open-c"])
 
     def test_scratch(self):
         for n in ("111", "222", "notes"):
