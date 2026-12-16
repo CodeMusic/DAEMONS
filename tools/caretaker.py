@@ -244,7 +244,11 @@ def archive(src, dest_dir, private=True):
     files, at = tree(src, private), newest(src)
     if files is None:
         return False
-    os.makedirs(dest_dir, exist_ok=True)
+    try:
+        os.makedirs(dest_dir, exist_ok=True)
+    except OSError as e:      # a drive that can be seen but not written to
+        say("kept", src.name, f"({e})"[:200])
+        return False
     dest, n = os.path.join(dest_dir, src.name), 2
     while os.path.exists(dest):
         dest, n = os.path.join(dest_dir, f"{src.stem} ({n}){src.suffix}"), n + 1
