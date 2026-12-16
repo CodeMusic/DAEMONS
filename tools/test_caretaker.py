@@ -64,6 +64,12 @@ class Caretaker(unittest.TestCase):
             self.file()
         self.assertEqual((self.down / "a.txt").read_text(), "good")
 
+    def test_a_drive_that_refuses_keeps_the_original(self):
+        (self.down / "a.txt").write_text("a")
+        with mock.patch.object(c.os, "makedirs", side_effect=PermissionError(1, "Operation not permitted")):
+            self.file()
+        self.assertTrue((self.down / "a.txt").exists())
+
     def test_the_same_name_twice_keeps_both(self):
         for text in "12":
             (self.down / "a.txt").write_text(text)
