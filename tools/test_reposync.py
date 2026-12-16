@@ -164,6 +164,16 @@ class Sync(Repositories):
         hook.chmod(0o755)
         self.needs("refused")
 
+    def test_a_refused_push_keeps_no_old_tip(self):
+        self.commit(self.a, "mine", "m\n")
+        self.theirs()
+        hook = self.t / "hub.git/hooks/pre-receive"
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        self.needs("refused")
+        self.needs("refused")
+        self.assertEqual(g(self.a, "for-each-ref", "refs/reposync"), "")
+
     def test_nothing_checked_out(self):
         g(self.t, "init", "-q", "-b", "main", "c")
         g(self.t / "c", "remote", "add", "origin", str(self.t / "hub.git"))
@@ -206,6 +216,53 @@ class Sync(Repositories):
         with mock.patch.object(r, "PROJECTS", self.t), mock.patch.object(r.caretaker, "run") as run, mock.patch("builtins.print"):
             self.assertEqual(r.install(), 1)
             run.assert_not_called()
+
+
+class Building(unittest.TestCase):
+    """Real processes: macOS shows a script's as .../MacOS/Python, which a typed command line would not."""
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.t = Path(t.name)
+        patch = mock.patch.object(r, "HOLDS", self.t)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def seen(self, *command):
+        p = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        try:
+            self.assertEqual(p.stdout.readline(), "up\n")
+            found = subprocess.run(["pgrep", "-f", r.BUILDS], capture_output=True, text=True).stdout.split()
+            if str(p.pid) in found:
+                self.assertIn("running", r.building())
+            return str(p.pid) in found
+        finally:
+            p.kill()
+            p.wait()
+            p.stdin.close()
+            p.stdout.close()
+
+    def script(self, name):
+        (self.t / name).write_text("import time\nprint('up', flush=True)\ntime.sleep(60)\n")
+        return str(self.t / name)
+
+    def test_a_release_or_a_check_is_seen(self):
+        pythons = {p for p in ("/usr/bin/python3", sys.executable, shutil.which("python3")) if p and os.path.exists(p)}
+        for python in pythons:
+            for name in ("romrelease", "check_fresh_clone", "ghrelease", "releasedocs", "check_generators"):
+                with self.subTest(python=python, name=name):
+                    self.assertTrue(self.seen(python, self.script(name + ".py")))
+        self.assertTrue(self.seen(sys.executable, "-u", self.script("romrelease.py"), "--write"))
+
+    def test_anything_else_is_not(self):
+        self.assertFalse(self.seen(sys.executable, self.script("other.py")))
+        self.assertFalse(self.seen("/bin/sh", "-c", "echo up; read x; : python3 tools/romrelease.py"))
+
+    def test_a_hold_is_seen(self):
+        (self.t / "release.hold.d").mkdir()
+        (self.t / "release.hold.d/mine").write_text("x")
+        self.assertIn("hold", r.building())
 
 
 class Secrets(Repositories):

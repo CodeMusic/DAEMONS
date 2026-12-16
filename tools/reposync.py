@@ -15,8 +15,8 @@
 
 It never stashes, forces, merges, deletes a branch or commits. It leaves alone: linked worktrees, second copies of a repository
 (a folder not named after it), any branch but the project's own, a merge or rebase in progress, and everything while
-a release or a ROM build runs. Only the `daemons` repositories are changed; CodeMusic's others are fetched and reported,
-and anyone else's are not touched at all.
+a release, a ROM build or check_generators runs. Only the `daemons` repositories are changed; CodeMusic's others are
+fetched and reported, and anyone else's are not touched at all.
 
 This Mac's choices are in ~/.daemons/reposync.json: {"also": ["PulseEntrain"], "skip": ["daemons-x"], "push": false}
 -- "also" treats more of CodeMusic's repositories as ours, "push": false only ever pulls here.
@@ -44,7 +44,8 @@ OURS = re.compile(r"^(DAEMONS|daemons-.+|.+-daemons)$")
 BRANCHES = {"main", "context-content"}
 QUIET = 30                                  # minutes a commit rests before it is pushed: its session may still be amending
 HOLDS = Path.home() / ".cache" / "daemons"  # the release holds tickets_nightly.sh reads (T-603)
-BUILDS = (r"^[^ ]*python[0-9.]*( -[^ ]+)* [^ ]*(romrelease|check_fresh_clone|ghrelease|releasedocs)\.py"
+# [Pp]: macOS shows a running script as .../Python.app/Contents/MacOS/Python
+BUILDS = (r"^[^ ]*[Pp]ython[0-9.]*( -[^ ]+)* [^ ]*(romrelease|check_fresh_clone|ghrelease|releasedocs|check_generators)\.py"
           r"|^[^ ]*make .*(firered|leafgreen)")
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=10", "LC_ALL": "C"}
 
@@ -69,7 +70,7 @@ def git(repo, *args, ok=True):
 def building():
     if (HOLDS / "release.hold").exists() or any((HOLDS / "release.hold.d").glob("*")):
         return "a release hold is on"
-    return "a release or a ROM build is running" if subprocess.run(["pgrep", "-f", BUILDS], capture_output=True).stdout else ""
+    return "a release, a ROM build or check_generators is running" if subprocess.run(["pgrep", "-f", BUILDS], capture_output=True).stdout else ""
 
 
 def origin(repo):
@@ -181,8 +182,13 @@ def sync(repo, ours, act, may_push=True, secrets=secrets_ok, now=None):
         raise Person(f"{behind} to pull, but untracked files are in the way: {', '.join(way[:5])}")
     if git(repo, "rev-parse", "HEAD") != old or git(repo, "status", "--porcelain", "--untracked-files=no"):
         return "left alone: someone began working in it"
-    git(repo, "update-ref", f"refs/reposync/{branch}/{time.strftime('%Y%m%d-%H%M%S')}", old)
-    push(repo, tip, branch)
+    kept = f"refs/reposync/{branch}/{time.strftime('%Y%m%d-%H%M%S')}"
+    git(repo, "update-ref", kept, old)
+    try:
+        push(repo, tip, branch)
+    except Person:
+        git(repo, "update-ref", "-d", kept, ok=False)   # the checkout still has it; one more each half hour otherwise
+        raise
     if git(repo, "rev-parse", "HEAD") != old or git(repo, "reset", "-q", "--keep", tip, ok=False).returncode:
         raise Person(f"its {ahead} commits were rebased and pushed, but the checkout changed meanwhile and was not moved")
     return f"rebased {ahead} onto {behind} new, and pushed"
