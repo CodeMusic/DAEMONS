@@ -33,3 +33,4 @@
 - [Companion](https://github.com/CodeMusic/daemons-companion) ([wiki](https://github.com/CodeMusic/daemons-companion/wiki))
 - [Engine wiki](https://github.com/CodeMusic/pokefirered-daemons/wiki)
 - [EUDAIMONIA, and the playground](https://github.com/CodeMusic/daemons-eudaimonia) ([wiki](https://github.com/CodeMusic/daemons-eudaimonia/wiki))
+- [EMBODIED](https://github.com/CodeMusic/daemons-embodied) ([wiki](https://github.com/CodeMusic/daemons-embodied/wiki))
