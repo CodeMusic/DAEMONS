@@ -12,7 +12,8 @@ A model may draft a line's words; code sends them.
     python3 tools/commons.py call --lane game LINE-ID --passes
     python3 tools/commons.py call --lane game LINE-ID --objection "..."
     python3 tools/commons.py look-back --lane game LINE-ID kept|dropped|changed [--changed "..."]
-    python3 tools/commons.py table --lane game --culture field-1      # THE TABLE as Markdown, for a Fine-Tuning's doc
+    python3 tools/commons.py table --lane game --culture field-1      # THE TABLE as Markdown, for a Fine-Tuning's doc,
+                                                                      # each line with every member's hand (6.5: THE TALK)
     python3 tools/commons.py tools --lane ops [--file]                # 6.8: passed TOOL lines; --file opens a Backlog ticket each
     python3 tools/commons.py charter --lane game                      # 6.3: its Field's CHARTER, as a brief carries it
 
@@ -35,7 +36,11 @@ def line_md(l):
     """one line as a Markdown list row: its kind, its words, a dial's value, where it came from"""
     dial = f" ({l['dial']} = {l['value']})" if l.get("dial") else ""
     trial = f", on trial from {l['trial']}" if l.get("trial") else ""
-    return f"- **{l['kind'].upper()}** {l['line']}{dial} _({l['from']}{trial}; {l['id']})_"
+    out = f"- **{l['kind'].upper()}** {l['line']}{dial} _({l['from']}{trial}; {l['id']})_"
+    said = {"consent": "consents", "concern": "raises a hand", "object": "OBJECTS"}
+    if l.get("hands"):   # 6.5: each member's hand, from its nature and mood (the site's; no model)
+        out += "\n  - THE TALK: " + "; ".join(f"{h['lane']} {said.get(h['say'], h['say'])} ({h['why']})" for h in l["hands"])
+    return out
 
 
 def culture_md(c):
