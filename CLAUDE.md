@@ -174,6 +174,9 @@ Every one of these symlinks is gitignored and no fork is ever vendored: the engi
 Nintendo-derived graphics and this repo promises not to distribute copyrighted
 material. Work in them freely; just don't merge either one in here.
 
+**To bring every repository current, run `./pullDaemons.sh`** (`--both` does the other machine too, over ssh): DAEMONS and
+every linked repo, each `git pull --ff-only` on its own branch; one that can't simply move forward is named and left alone.
+
 **After a fresh clone, run `./setup.sh`** — it clones both forks, sets their
 `upstream` remotes, remakes the symlinks, and builds `agbcc` (which installs
 *into* `engineGba/tools/` and so does not survive a fresh clone either). It is
