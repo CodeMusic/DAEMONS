@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import retro as r  # noqa: E402
 

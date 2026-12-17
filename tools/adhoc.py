@@ -125,6 +125,8 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="no model: the reports and the question alone")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if not a.offline:
+        su.org.refresh()
     topic, question = " ".join(a.topic.split())[:TOPIC_MOST], " ".join(a.question.split())[:QUESTION_MOST]
     by = " ".join(a.by.split())[:40] or "the caller"
     if a.ticket and not re.fullmatch(r"[TCEB]-\d{1,6}", a.ticket):

@@ -2,11 +2,13 @@
 """python3 tools/test_oneone.py -- T-839: the 1:1s: when they fall, who meets whom, and the shape of what is written."""
 import datetime
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oneone as oo  # noqa: E402
 import syncup as su  # noqa: E402

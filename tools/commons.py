@@ -93,9 +93,10 @@ def charter_words(culture, dials):
 
 
 def lane_field(lane):
-    """the Field a lane is in (syncup's FIELDS), or ''"""
-    import syncup as su
-    return next((f for f, lanes in su.FIELDS.items() if lane in lanes), "")
+    """the Field a lane is in, as THE COMPANY page keeps it (org.py), or ''"""
+    import org
+    org.refresh()
+    return org.FIELD_OF.get(lane, "")
 
 
 def field_charter(lane, field):

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""tickets.py -- the TODO files as Redmine tickets, proof of concept (T-581).
+"""tickets.py -- the tickets, which PRAXIS keeps, and the TODO files that mirror them (T-581).
+
+PRAXIS has kept the tickets since 2026-12-16 (E-11) and answers as Redmine did, at its address and with its keys, so the
+names below that say Redmine (the class, ~/.redmine.env, --from-redmine, redmine-export.json) all mean PRAXIS now.
 
 The plan (the user, 2026-11-17, by multiple choice): Redmine on roverbyteseer holds the tickets of docs/TODO.md (T-)
 and the companion's TODO.md (C-); the ids stay T-/C- for good, in a Ticket field; both TODO files become a mirror
@@ -337,18 +340,18 @@ class Redmine:
             except urllib.error.HTTPError as e:
                 if e.code not in (502, 503, 504) or attempt >= retries:
                     msg = e.read().decode(errors="replace").replace(self._key, "<key>")
-                    raise SystemExit(f"Redmine {method} {path}: {e.code} {msg[:300]}")
+                    raise SystemExit(f"PRAXIS {method} {path}: {e.code} {msg[:300]}")
                 why = e.code
             # socket.timeout is an OSError and not a TimeoutError before Python 3.10 (the nightly's /usr/bin/python3 is
             # 3.9), so a read that timed out went past this as a traceback (28 and 30 November)
             except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
                 if attempt >= retries:
-                    print(f"Redmine unreachable at {self.url} ({getattr(e, 'reason', e)}): off the tailnet, or "
+                    print(f"PRAXIS unreachable at {self.url} ({getattr(e, 'reason', e)}): off the tailnet, or "
                           f"roverbyteseer is down", file=sys.stderr)
                     sys.exit(3)
                 why = getattr(e, "reason", e) or type(e).__name__
             wait = min(60, 5 * 2 ** attempt)
-            print(f"Redmine {method} {path.split('?')[0]}: {why}; again in {wait} s ({attempt + 1}/{retries})",
+            print(f"PRAXIS {method} {path.split('?')[0]}: {why}; again in {wait} s ({attempt + 1}/{retries})",
                   file=sys.stderr, flush=True)
             time.sleep(wait)
 
@@ -565,7 +568,7 @@ def mirror_from_redmine(write, save=None):
         path = Path(d["path"])
         if lost:
             ok = False
-            print(f"{path}: REFUSED -- {len(lost)} ticket(s) in the file are not in Redmine "
+            print(f"{path}: REFUSED -- {len(lost)} ticket(s) in the file are not in PRAXIS "
                   f"({' '.join(lost[:8])}{' ...' if len(lost) > 8 else ''}); nothing written")
             continue
         text = render(d["frame"], tickets)
@@ -575,10 +578,10 @@ def mirror_from_redmine(write, save=None):
             (Path(save) / f"{project}.md").write_text(text, encoding="utf-8")
             (Path(save) / f"{project}.at").write_text(began + "\n")
         if text == original:
-            print(f"{path}: current ({len(tickets)} tickets, identical to Redmine)")
+            print(f"{path}: current ({len(tickets)} tickets, identical to PRAXIS)")
             continue
         diff = list(difflib.unified_diff(original.split("\n"), text.split("\n"), "file", "redmine", lineterm="", n=0))
-        print(f"{path}: differs from Redmine, {len([l for l in diff if l[:1] in '+-'])} changed line(s)")
+        print(f"{path}: differs from PRAXIS, {len([l for l in diff if l[:1] in '+-'])} changed line(s)")
         for l in diff[:10]:
             print("    " + l[:160])
         if write:
@@ -633,7 +636,7 @@ def export(out, reuse=None):
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(out)
     n = sum(len(p['issues']) for p in doc['projects'].values())
-    print(f"export: {n} tickets -> {out}" + (f" ({asked} asked of Redmine, {n - asked} unchanged)" if reuse else ""))
+    print(f"export: {n} tickets -> {out}" + (f" ({asked} asked of PRAXIS, {n - asked} unchanged)" if reuse else ""))
 
 
 # ---- lanes: a session works as its lane (the user, 2026-11-17: tickets assigned to lanes, sessions pick them up) ----
@@ -663,7 +666,7 @@ def find(rm, key):
     hits = rm.call("GET", f"/issues.json?project_id={project}&status_id=*&cf_{p['fields']['Ticket']}={key}")["issues"]
     hits = [i for i in hits if cf(i).get("Ticket") == key]
     if len(hits) != 1:
-        raise SystemExit(f"{key}: {len(hits)} tickets in Redmine carry this id")
+        raise SystemExit(f"{key}: {len(hits)} tickets in PRAXIS carry this id")
     return p, rm.call("GET", f"/issues/{hits[0]['id']}.json?include=journals")["issue"]
 
 
@@ -1203,55 +1206,24 @@ LETTERS = ("request", "feedback", "complaint", "compliment", "rung-request")
 
 
 # THE ROUTE (EUDAIMONIA's src/routing.ts; the user, 2026-12-17): a ticket goes to a band, its Navigator gives it to a
-# Field, the Field's Resolution Conductor to a lane. EUDAIMONIA keeps where a ticket was SENT and writes nothing in
-# Redmine; a lane takes what it was sent here, which is what makes the ticket its own.
+# Field, the Field's Resolution Conductor to a lane. EUDAIMONIA writes where it went on
+# the ticket itself, in PRAXIS (E-119), so one sent to a lane is that lane's at once.
 def routed(rm, timeout=5):
-    """What THE ROUTE holds for this lane: {"sent": [...], "waiting": [...] or None (not a Conductor), "field": name}.
-    None when EUDAIMONIA does not answer or keeps no routes: a lane's tickets never wait on it."""
+    """What THE ROUTE holds for this lane: {"waiting": [...] or None (not a Conductor), "field": name}. None when EUDAIMONIA
+    does not answer or keeps no routes. A ticket sent to a lane is that lane's at once (E-119), so nothing waits to be taken."""
     try:
-        got = site(rm, EUDAIMONIA, "/api/routing", timeout=timeout)
+        field = site(rm, EUDAIMONIA, "/api/routing", timeout=timeout).get("field")
     except SystemExit:
         return None
-    field = got.get("field")
-    return {"sent": (got.get("sent") or {}).get("tickets", []), "field": field and field.get("name"),
-            "waiting": (field.get("waiting") or {}).get("tickets", []) if field else None}
+    return {"field": field and field.get("name"), "waiting": (field.get("waiting") or {}).get("tickets", []) if field else None}
 
 
 def route_lines(lane, r):
-    """`mine`'s lines for THE ROUTE: what was sent to the lane and not yet taken, and what waits at a Conductor's Field."""
-    out = []
-    if r and r["sent"]:
-        out.append(f"{len(r['sent'])} ticket(s) were sent to lane {lane} on THE ROUTE ({', '.join(t['id'] for t in r['sent'])}): "
-                   f"python3 tools/tickets.py take --lane {lane}")
-    if r and r["waiting"]:
-        out.append(f"{len(r['waiting'])} ticket(s) wait at {r['field']} for its Conductor "
-                   f"({', '.join(t['id'] for t in r['waiting'])}): python3 tools/tickets.py route T-n --lane {lane} --to <lane>")
-    return out
-
-
-def take(rm, only=()):
-    """A lane takes what THE ROUTE sent it: each ticket becomes the lane's own in Redmine, its status left as it is.
-    With ticket ids, only those (and only if they were sent to this lane)."""
-    r = routed(rm, timeout=30)
-    if r is None:
-        raise SystemExit(f"EUDAIMONIA does not answer at {EUDAIMONIA}, or keeps no routes: nothing taken")
-    want = {norm_key(k) for k in only}
-    sent = {t["id"]: t for t in r["sent"]}
-    missing = sorted(want - set(sent))
-    if missing:
-        raise SystemExit(f"not sent to lane {rm.lane} on THE ROUTE: {', '.join(missing)}")
-    me = rm.call("GET", "/users/current.json")["user"]
-    took = []
-    for key, t in sent.items():
-        if want and key not in want:
-            continue
-        by = (t.get("by") or "").split(":", 1)[-1] or "the Navigator"
-        update(rm, key, {"assigned_to_id": me["id"]}, f"Taken by {me['login']} from THE ROUTE (sent by {by}).")
-        took.append(key)
-        print(f"{key}: {me['login']}'s now ({t.get('status', '')}): {t.get('title', '')[:90]}")
-    if not took:
-        print(f"nothing was sent to lane {rm.lane} on THE ROUTE")
-    return took
+    """`mine`'s line for THE ROUTE: what waits at a Conductor's Field."""
+    if not r or not r["waiting"]:
+        return []
+    return [f"{len(r['waiting'])} ticket(s) wait at {r['field']} for its Conductor "
+            f"({', '.join(t['id'] for t in r['waiting'])}): python3 tools/tickets.py route T-n --lane {lane} --to <lane>"]
 
 
 def route(rm, key, to=None, back=False):
@@ -1260,7 +1232,7 @@ def route(rm, key, to=None, back=False):
         raise SystemExit("route: --to <lane>, or --back; one or the other")
     body = {"ticket": key, "back": True} if back else {"ticket": key, "lane": to}
     site(rm, EUDAIMONIA, "/api/routing", body)
-    print(f"{key}: " + ("back to wait at the Field" if back else f"sent to lane {to}; it takes it with `tickets.py take --lane {to}`"))
+    print(f"{key}: " + ("back to wait at the Field" if back else f"lane {to}'s now"))
 
 
 def site(rm, base, path, body=None, timeout=30):
@@ -1527,7 +1499,7 @@ def from_export():
     try:
         doc = json.loads(EXPORT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        raise SystemExit(f"Redmine is unreachable and {EXPORT} cannot be read either")
+        raise SystemExit(f"PRAXIS is unreachable and {EXPORT} cannot be read either")
     return [i for p in doc["projects"].values() for i in p["issues"]]
 
 
@@ -1541,7 +1513,7 @@ def consult_source(lane, key, days=consults.DAYS, mine_only=False):
         return rm, ticket, closed, lambda i: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"]
     except (SystemExit, OSError):
         every = from_export()
-        print(f"(Redmine unreachable: read {EXPORT.relative_to(ROOT)}, last night's export)", file=sys.stderr)
+        print(f"(PRAXIS unreachable: read {EXPORT.relative_to(ROOT)}, last night's export)", file=sys.stderr)
         ticket = next((i for i in every if cf(i).get("Ticket") == key), None)
         if not ticket:
             raise SystemExit(f"{key} is not in the export")
@@ -1676,15 +1648,15 @@ def main():
     mg.add_argument("--json", help="write the payload here")
     mr = sub.add_parser("mirror")
     mr.add_argument("--from", dest="src", help="a payload written by migrate --json")
-    mr.add_argument("--from-redmine", action="store_true", help="rebuild the files from Redmine (refuses a loss)")
+    mr.add_argument("--from-redmine", action="store_true", help="rebuild the files from PRAXIS (refuses a loss)")
     mr.add_argument("--write", action="store_true")
     mr.add_argument("--save", help="keep a copy of what was mirrored here (for `carry` next time)")
-    ca = sub.add_parser("carry", help="after the cut-over: carry rows edited by hand since the last mirror into Redmine")
+    ca = sub.add_parser("carry", help="after the cut-over: carry rows edited by hand since the last mirror into PRAXIS")
     ca.add_argument("--since", required=True, help="the folder `mirror --save` wrote")
     ca.add_argument("--write", action="store_true")
     sy = sub.add_parser("sync", help="files -> Redmine until the cut-over; creates and updates, never deletes")
     sy.add_argument("--write", action="store_true")
-    sy.add_argument("--only", nargs="+", help="after the cut-over: carry these rows' hand edits into Redmine (T-565 ...)")
+    sy.add_argument("--only", nargs="+", help="after the cut-over: carry these rows' hand edits into PRAXIS (T-565 ...)")
     sy.add_argument("--create-only", action="store_true", help="after the cut-over: add hand-written rows, touch nothing else")
     nw = sub.add_parser("new", help="a new ticket with the next id (after the cut-over)")
     nw.add_argument("--lane", required=True)
@@ -1760,15 +1732,12 @@ def main():
     rc.add_argument("--lane", required=True)
     rc.add_argument("--for", required=True, metavar="TICKET")
     rc.add_argument("--json", action="store_true")
-    tkp = sub.add_parser("take", help="THE ROUTE: take the tickets sent to this lane (they become its own in Redmine)")
-    tkp.add_argument("--lane", required=True)
-    tkp.add_argument("tickets", nargs="*", metavar="TICKET", help="only these (default: everything sent to the lane)")
     rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a lane")
     rt.add_argument("--lane", required=True, help="the Conductor's own lane")
     rt.add_argument("ticket")
     rt.add_argument("--to", help="the lane of its Field that is to work it")
     rt.add_argument("--back", action="store_true", help="send it back to wait at the Field")
-    ex = sub.add_parser("export", help="Redmine -> one JSON file with every ticket's history (for git)")
+    ex = sub.add_parser("export", help="PRAXIS -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
     ex.add_argument("--reuse", help="an earlier export: a ticket unchanged since it is copied, not asked for again"
                                     " (T-672)")
@@ -1846,7 +1815,7 @@ def main():
 
     if a.cmd == "cycle":
         if (a.make or a.add) and not a.lane:
-            ap.error("cycle --make and --add need --lane (who is changing Redmine)")
+            ap.error("cycle --make and --add need --lane (who is changing PRAXIS)")
         return cycle(Redmine(a.lane), a.name, a.make, a.add)
 
     if a.cmd == "mind":
@@ -1866,8 +1835,6 @@ def main():
         return whoknows(a)
     if a.cmd == "recall":
         return recall_cmd(a)
-    if a.cmd == "take":
-        return take(Redmine(a.lane), a.tickets) and None
     if a.cmd == "route":
         return route(Redmine(a.lane), norm_key(a.ticket), a.to, a.back)
 
@@ -2010,7 +1977,7 @@ def main():
             if bad:
                 raise SystemExit(f"review --commit: repo@sha, as close takes them, not {', '.join(bad)}")
             if "Code Review" not in statuses:
-                raise SystemExit("Redmine has no status Code Review: T-650's statuses first")
+                raise SystemExit("PRAXIS has no status Code Review")
             pair = reviewers(rm, key, a.lane, a.to, waiting_questions(rm, statuses))
             tags = [f"@lane-{l}" for l in pair] + ([f"@{USER_ACCOUNT}"] if a.user else [])
             note = (f"**Requesting Feedback From: {' '.join(tags)}**\nCode review, please: {', '.join(commits)}. Read the "

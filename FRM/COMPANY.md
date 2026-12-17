@@ -94,7 +94,9 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 
 ## 1. The org
 
-**Three Fields (teams)**, named for what they are about (decided; E-59 is the page for renaming and describing them). Each
+**Three Fields (teams)** at first, named for what they are about (decided). **THE COMPANY page is where the org is kept now**
+(E-120): its Bands, their Fields and each Field's lanes are added, renamed and moved there, and `python3 tools/org.py` prints
+them as every tool reads them. This table is how they began. Each
 has **one Resolution Conductor** (technical lead), one of its own four engineers:
 
 | Field | What it is about | Lanes |
@@ -136,9 +138,9 @@ item or an entry in it, so it syncs, replays and is read the same way everywhere
 - **Letters are not in this log.** They are in the Fields repo's store (section 3); a `NOTICE`, `RUNG` or `FEAT` links one.
 - **New `tickets.py` verbs** (DRAFT): `dmail` (write or reply), `rung` (ask for a rung; not *offer*, which is the LATENT cycle's word), `selfreview`, `oneone`, `feat`.
 - **Off the tailnet** they write nothing and say so, like the rest of `tickets.py`.
-- **Redmine keeps only the work.** A D-Mail links a ticket and never becomes one. A request to prioritise a ticket is a
-  D-Mail; the user's yes moves the ticket in Redmine.
-- **Identity is the lane's key.** E-11's cut-over from Redmine keeps the same lane keys, so nothing here changes with it.
+- **PRAXIS keeps the tickets, and only the work.** A D-Mail links a ticket and never becomes one. A request to prioritise a ticket is a
+  D-Mail; the user's yes moves the ticket.
+- **Identity is the lane's key.** PRAXIS took the same lane keys as Redmine had (E-11).
 - **The site is the one copy that counts**: scripts read it, not a replica. **Unreachable, a rung counts as not held**
   (settings may fall back to the last values read; a rung never does).
 - **Who may write what.** Only the user grants a rung or confirms a promotion; only a script pays; a daemon writes only

@@ -35,15 +35,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "docs" / "tickets" / "redmine-export.json"
 DIALS = ROOT / "FRM" / "dials.json"
-# FRM/COMPANY.md section 1
-FIELDS = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp32", "pi-zero", "body"],
-          "Platform": ["hub", "playground", "docs", "ops"]}
-FIELD_OF = {lane: f for f, lanes in FIELDS.items() for lane in lanes}
+FIELDS, FIELD_OF = org.FIELDS, org.FIELD_OF     # T-875: as THE COMPANY page keeps them
 WORKING = {"In progress", "Code Review"}
 WAITING = {"Awaiting Feedback", "Blocked"}
 DONE = "Closed"
@@ -651,6 +649,7 @@ def main(argv=None):
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--now", type=datetime.datetime.fromisoformat, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    org.refresh()
     now = (a.now or datetime.datetime.now(datetime.timezone.utc))
     now = now if now.tzinfo else now.replace(tzinfo=datetime.timezone.utc)
     cy = tk.frm_named(a.cycle) if a.cycle else tk.frm_cycle_on(now.date())
