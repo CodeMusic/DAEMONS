@@ -204,6 +204,7 @@ house server      daemons-server
 house blog        daemons-blog
 house perspective perspective-thinking
 house hermes      daemons-hermes
+house daemicom    daemons-DAEMICOM
 house hermes-skills daemons-hermes-skills private
 
 # ---- 10/10 the model proxy ------------------------------------------------

@@ -22,7 +22,7 @@ from pathlib import Path
 SHELF = Path(os.environ.get("DOCSHELF_DEST", "/Volumes/ROVER_DATA/DOCUMENTS"))
 HOME = Path.home() / "Projects"
 PROJECTS = {  # the shelf's folder: the repository. Public ones only.
-    "Blog": "daemons-blog", "Companion": "daemons-companion", "DAEMONS": "DAEMONS", "Embodied": "daemons-embodied",
+    "Blog": "daemons-blog", "Companion": "daemons-companion", "DAEMICOM": "daemons-DAEMICOM", "DAEMONS": "DAEMONS", "Embodied": "daemons-embodied",
     "Eudaimonia": "daemons-eudaimonia", "Game - AI player": "gpt-play-pokemon-firered-daemons",
     "Game - GBA": "pokefirered-daemons", "Game - Game Boy": "pokered-daemons", "Hermes": "daemons-hermes", "Praxis": "daemons-praxis",
     "Redmine": "daemons-redmine", "Server": "daemons-server", "Site": "daemons-site", "Tiiny Daemons": "the-tiiny-daemons",

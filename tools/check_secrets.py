@@ -11,7 +11,7 @@ prints the file, the line number and the section label, NEVER the matched text (
 into a log would be the leak). Where the patterns file is absent (a fresh clone, a cloud session, a worktree) it
 passes quietly and says so: the check cannot carry the patterns itself, because the patterns are the secrets.
 
-It greps the four other public repos too (T-741: the companion, eudaimonia, embodied and praxis), wherever each is
+It greps five other public repos too (T-741: the companion, eudaimonia, embodied, praxis and DAEMICOM), wherever each is
 cloned beside this one -- their tracked files as they stand in that checkout, whatever branch it is on.
 
 `--outgoing REPO BASE TIP` reads what a push would send instead (T-639): every line the commits in BASE..TIP add, their
@@ -31,7 +31,7 @@ TEXT = {".md", ".txt", ".json", ".html", ".css", ".py", ".sh", ".inc", ".c", ".h
         ".ts", ".tsx", ".js", ".mjs", ".jsx", ".cpp", ".ino", ".swift", ".kt", ".svg"}
 quiet = "--quiet" in sys.argv
 # the other public repos (T-741): beside the main checkout, which a worktree's own folder is not
-OTHERS = [Path.home() / "Projects" / r for r in ("daemons-companion", "daemons-eudaimonia", "daemons-embodied", "daemons-praxis")]
+OTHERS = [Path.home() / "Projects" / r for r in ("daemons-companion", "daemons-eudaimonia", "daemons-embodied", "daemons-praxis", "daemons-DAEMICOM")]
 
 # Lines a pattern matches that the user judged clues, not the secret (2026-11-14): two of CALLOW SCHOOL's chalkboard
 # rows in docs/school.md, each one dated in-game line on its own. Each is accepted only as that exact line in that file

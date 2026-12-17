@@ -78,6 +78,7 @@ blog
 perspective
 hermes
 hermes-skills
+/daemicom
 
 # the bridge venv -- rebuilt by ./bindDaemons.sh --ai when absent
 ai/bridgevenv/
