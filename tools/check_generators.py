@@ -20,7 +20,7 @@ Which tools: every one with a --write mode, found by reading them, not a list ke
 hand is the same class of thing that broke. A tool excused below says why in one line, and the excuse is itself
 checked: an excused tool that starts passing is reported, so nothing stays excused out of habit.
 """
-import os, subprocess, sys, time
+import glob, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, "tools")
@@ -170,6 +170,9 @@ ARGS = {
     #  T-490 step 3: gbasplit, the same shape -- its write writes APPROVED (contact is physical, with the user's ten
     #  keeps of 2026-11-18) into battle_moves.h's .split lines, so a sandboxed write changes nothing when the engine is right.
     "gbasplit": [["--approved"]],
+    #  These two print their help and exit 1 unless told what to report on: a cycle that is over, and each book.
+    "demoaudio": [["R1C1F"]],
+    "reviewpdf": [["review"], ["press"], ["lineage"], ["rovernet"]],
 }
 #  A tool given no runs above is SKIPPED, and says so (T-421): gbadocs used to vanish from the count without a word.
 SKIPPED = {name: "docs/private/notebook_docs.json is missing (private, not in git), and gbadocs without it is not a check"
@@ -194,6 +197,18 @@ SKIPPED["parallax"] = "its write is the day's PARALLAX and the year's plan, made
 #  T-852: resonance's write is the day's numbers (and, with --notes, a cycle's LINER NOTES by a model), made by THE
 #  METRONOME's first wake. tools/test_resonance.py is its check.
 SKIPPED["resonance"] = "its write is the day's RESONANCE numbers, made by THE METRONOME; tools/test_resonance.py checks it"
+#  metronome only passes --write on to the meetings' tools; it has no write mode of its own.
+SKIPPED["metronome"] = "it has no write of its own; tools/test_metronome.py checks it"
+
+
+def release_patches():
+    """The newest release's patches, which are gitignored: a worktree or a fresh clone has its notes and none of them."""
+    import ghrelease
+    return glob.glob(os.path.join(ghrelease.newest()[1], "PATCHES", "*.bps"))
+
+
+if not release_patches():
+    SKIPPED["ghrelease"] = "the newest release's patches are not here (gitignored: a worktree or a fresh clone), and it refuses without them"
 
 
 def generators(only):
@@ -329,6 +344,8 @@ SANDBOX_EXCUSED = {
     "check_reach":   "a check, not a generator",
     #  T-476: it draws each daemon from the BUILT front.4bpp and normal.gbapal, which a fresh worktree has none of.
     "manual":        "reads the build's .4bpp and .gbapal pictures (gitignored), and writes the manual's PDF",
+    "demoaudio":     "records a cycle's demo with the house's voices",
+    "reviewpdf":     "prints the reviews' PDFs in Chrome, from the build's pictures (gitignored)",
     "genscore":      "draws its sheet's daemons from the build's .4bpp and .gbapal pictures (gitignored)",
 }
 
