@@ -84,7 +84,7 @@ setup() {   # first run only: slim clones, and the links tickets.py and check_se
   fi
   # set on every run, so a file tickets.py comes to need reaches a clone made before it (T-795: FRM/statuses.json)
   git -C "$D" sparse-checkout set --no-cone /.gitignore /docs/TODO.md /docs/tickets/ /tools/tickets.py \
-    /tools/tickets_nightly.sh /tools/check_secrets.py /FRM/statuses.json || return 1
+    /tools/consults.py /tools/tickets_nightly.sh /tools/check_secrets.py /FRM/statuses.json || return 1
   [ -d "$C/.git" ] || git clone -q --depth 1 https://github.com/CodeMusic/daemons-companion.git "$C" || return 1
   if [ ! -d "$E/.git" ]; then
     git clone -q --depth 1 --filter=blob:none --sparse https://github.com/CodeMusic/daemons-eudaimonia.git "$E" || return 1
