@@ -321,7 +321,7 @@ def main():
         if only and f["ticket"] not in only:
             continue
         if not f["lead"] or not daemon_of(f["lead"]):
-            print("%-6s left out: no lane, or its lane has no daemon" % f["ticket"])
+            print("%-6s left out: no channel, or its channel has no daemon" % f["ticket"])
             continue
         print("%-6s %-10s %-11s %s%s" % (f["ticket"], f["lead"], daemon_of(f["lead"])[0], short(f["title"]), "".join(
             "  + %s (%s)" % (daemon_of(l)[0], l) for l in f["others"])), flush=True)

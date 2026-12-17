@@ -200,7 +200,7 @@ def main(argv=None):
     ap.add_argument("--doc", action="store_true", help="with --write: and each as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
     ap.add_argument("--request", metavar="REPORT", help="T-840: one asked for by hand, outside the rhythm")
     ap.add_argument("--with", dest="with_", metavar="MANAGER", help="with --request: its manager (it must be its reporting line)")
-    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
+    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every channel with the Navigator")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if not a.offline:

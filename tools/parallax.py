@@ -366,10 +366,10 @@ def main(argv=None):
     ap.add_argument("--again", action="store_true", help="make the plan anew from today; with --request, write over")
     ap.add_argument("--voice", action="store_true", help="with --write: voice each daemon-to-daemon Parallax")
     ap.add_argument("--request", metavar="A", help="REQUESTED: one asked for by hand, outside the plan")
-    ap.add_argument("--with", dest="with_", metavar="B", help="with --request: who with (a lane, or navigator for you)")
+    ap.add_argument("--with", dest="with_", metavar="B", help="with --request: who with (a channel, or navigator for you)")
     ap.add_argument("--frequency", choices=sorted(FREQS), help="instead of THE DIALS'")
     ap.add_argument("--file-ideas", action="store_true", help="the ideas you took, into the Backlog (needs PRAXIS)")
-    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
+    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every channel with the Navigator")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.file_ideas:
@@ -395,7 +395,7 @@ def main(argv=None):
     if a.request:
         b = a.with_ or "navigator"
         if b == a.request or (not oo.person(b) and b not in lanes()) or a.request not in lanes():
-            raise SystemExit("--request A --with B: two lanes, or a lane and navigator")
+            raise SystemExit("--request A --with B: two channels, or a channel and navigator")
         if frozenset((a.request, b)) in linked(lines):
             raise SystemExit(f"{a.request} and {b} have a reporting line: that is a 1:1 (tools/oneone.py)")
         x, y = (a.request, b) if oo.person(b) else tuple(sorted((a.request, b)))

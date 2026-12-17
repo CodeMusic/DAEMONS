@@ -263,7 +263,7 @@ def open_retro(cy, st, site, now):
             room["resonance"] = True
             save(st)
     if not st["rooms"]:
-        print(f"{cy['name']}: no lane had a ticket in it, so there is no retro")
+        print(f"{cy['name']}: no channel had a ticket in it, so there is no retro")
         st["finished"] = now
         return save(st)
     if not st.get("ticket"):

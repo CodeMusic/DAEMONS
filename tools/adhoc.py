@@ -46,11 +46,11 @@ def invited(names):
         f = next((f for f in su.FIELDS if f.lower() == n.lower()), None)
         for lane in su.FIELDS[f] if f else [n.lower()]:
             if lane not in [l for ls in su.FIELDS.values() for l in ls]:
-                raise SystemExit(f"no Field or lane {n!r}: {', '.join(su.FIELDS)} or a lane")
+                raise SystemExit(f"no Field or channel {n!r}: {', '.join(su.FIELDS)} or a channel")
             if lane not in out:
                 out.append(lane)
     if not out:
-        raise SystemExit("invite someone: a Field or a lane")
+        raise SystemExit("invite someone: a Field or a channel")
     return out
 
 
@@ -115,7 +115,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--topic", required=True)
     ap.add_argument("--question", required=True, help="the caller's question: the first hand")
-    ap.add_argument("--invite", required=True, help="Fields and lanes, by commas: Worlds,hub")
+    ap.add_argument("--invite", required=True, help="Fields and channels, by commas: Worlds,hub")
     ap.add_argument("--ticket", help="the ticket it is about, e.g. T-812")
     ap.add_argument("--by", default="the caller", help="who called it, as they are named on the site")
     ap.add_argument("--id", help="its name: EUDAIMONIA gives one; else the day and the topic")

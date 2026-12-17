@@ -316,7 +316,7 @@ class Redmine:
         env = dict(l.split("=", 1) for l in ENV.read_text().split("\n") if "=" in l and not l.startswith("#"))
         name = f"REDMINE_KEY_{lane.upper().replace('-', '_')}" if lane else "REDMINE_API_KEY"
         if name not in env:
-            raise SystemExit(f"no key for lane {lane!r} in {ENV} (lanes: "
+            raise SystemExit(f"no key for channel {lane!r} in {ENV} (channels: "
                              + ", ".join(k[12:].lower().replace("_", "-") for k in env if k.startswith("REDMINE_KEY_"))
                              + ")")
         self.url, self._key, self.lane = env["REDMINE_URL"].rstrip("/"), env[name].strip(), lane
@@ -831,9 +831,9 @@ def reviewers(rm, key, author, named, waiting):
     for t in named:
         lane = lane_of_tag(t, lanes)
         if not lane:
-            raise SystemExit(f"review --to {t}: a lane ({', '.join(sorted(lanes))})")
+            raise SystemExit(f"review --to {t}: a channel ({', '.join(sorted(lanes))})")
         if lane == author:
-            raise SystemExit(f"review --to {t}: a lane does not review its own work")
+            raise SystemExit(f"review --to {t}: a channel does not review its own work")
         if lane not in picked:
             picked.append(lane)
     if len(picked) > 2:
@@ -852,7 +852,7 @@ def asked_of(rm, lane):
     """T-653: the questions waiting on a lane, how to answer each, and the questions it asked that still wait."""
     waiting = waiting_questions(rm)
     mine_now = [w for w in waiting if w[2]["to"] == lane]
-    print(f"{len(mine_now)} question(s) wait on lane {lane}" + (":" if mine_now else ""))
+    print(f"{len(mine_now)} question(s) wait on channel {lane}" + (":" if mine_now else ""))
     for key, i, q in mine_now:
         print(f"  {i['subject'][:110]}  ({i['status']['name']})")
         print(f"    {'lane ' + q['from'] if q['from'] else q['by']} asked, {q['at'][:10]}: {q['words'][:700]}")
@@ -862,7 +862,7 @@ def asked_of(rm, lane):
               + (' --choice "..."' if q["choices"] else ""))
     theirs = [w for w in waiting if w[2]["from"] == lane]
     if theirs:
-        print(f"lane {lane} asked, still waiting ({len(theirs)}):")
+        print(f"channel {lane} asked, still waiting ({len(theirs)}):")
         for key, i, q in theirs:
             print(f"  {key} -> {'the user' if q['to'] == 'user' else 'lane ' + q['to']}, {q['at'][:10]}: "
                   f"{q['words'][:150]}")
@@ -878,7 +878,7 @@ def mine(rm, project=None):
     me = rm.call("GET", "/users/current.json")["user"]
     waiting = [w for w in waiting_questions(rm) if w[2]["to"] == rm.lane]
     if waiting:   # T-653: a lane's agent finds the questions put to it here, first
-        print(f"{len(waiting)} question(s) wait on lane {rm.lane} ({', '.join(w[0] for w in waiting)}): "
+        print(f"{len(waiting)} question(s) wait on channel {rm.lane} ({', '.join(w[0] for w in waiting)}): "
               f"python3 tools/tickets.py asked --lane {rm.lane}")
     for line in route_lines(rm.lane, routed(rm)):   # THE ROUTE: what was sent to this lane, before its own
         print(line)
@@ -906,7 +906,7 @@ def mine(rm, project=None):
     except (SystemExit, KeyError):
         return
     if n:
-        print(f"{n} letter(s) wait on lane {rm.lane}: python3 tools/tickets.py dmail --lane {rm.lane}")
+        print(f"{n} letter(s) wait on channel {rm.lane}: python3 tools/tickets.py dmail --lane {rm.lane}")
 
 
 def needs_cutover(what):
@@ -939,7 +939,7 @@ def new_ticket(a):
     if a.to:
         ids = lane_ids(rm)
         if a.to not in ids:
-            raise SystemExit(f"no lane {a.to!r}; lanes: {', '.join(sorted(ids))}")
+            raise SystemExit(f"no channel {a.to!r}; channels: {', '.join(sorted(ids))}")
         owner = ids[a.to]
     # the Ready table: the run of the open tickets (the companion, eudaimonia and embodied have one table)
     issues = rm.issues(a.project)
@@ -1195,7 +1195,7 @@ def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
     if hold and private and not held[0].get("private"):   # a site from before E-80 keeps it, but not private
         mind(rm, let_go=held[0]["about"])
         raise SystemExit("EUDAIMONIA can't keep a memory private yet, so it was let go")
-    print(f"lane {rm.lane} has in mind ({len(held)}):" if held else f"lane {rm.lane} has nothing in mind")
+    print(f"channel {rm.lane} has in mind ({len(held)}):" if held else f"channel {rm.lane} has nothing in mind")
     for h in held:
         print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}")
 
@@ -1232,7 +1232,7 @@ def route(rm, key, to=None, back=False):
         raise SystemExit("route: --to <lane>, or --back; one or the other")
     body = {"ticket": key, "back": True} if back else {"ticket": key, "lane": to}
     site(rm, EUDAIMONIA, "/api/routing", body)
-    print(f"{key}: " + ("back to wait at the Field" if back else f"lane {to}'s now"))
+    print(f"{key}: " + ("back to wait at the Field" if back else f"channel {to}'s now"))
 
 
 def site(rm, base, path, body=None, timeout=30):
@@ -1298,19 +1298,19 @@ def dmail(rm, a):
     woken = unattended(rm.lane)
     if woken and acts:   # T-797: nothing a woken lane writes may reach a person's address
         if a.all or "@" in (a.to or ""):
-            raise SystemExit(f"dmail: THE METRONOME woke lane {rm.lane}, and nobody is watching: no --all, nor a letter to an address")
+            raise SystemExit(f"dmail: THE METRONOME woke channel {rm.lane}, and nobody is watching: no --all, nor a letter to an address")
         if a.reply is not None:
             it = next((l for l in site(rm, FIELDS, "/api/dmail")["waiting"] if l["id"] == a.reply), None)
             if not it or outside(it):
-                raise SystemExit(f"dmail --reply {a.reply}: not a letter from a lane that waits on lane {rm.lane}, and nobody is watching")
+                raise SystemExit(f"dmail --reply {a.reply}: not a letter from a channel that waits on channel {rm.lane}, and nobody is watching")
     if not acts:
         box = site(rm, FIELDS, "/api/dmail")
         if woken:
             kept = [l for l in box["waiting"] if outside(l)]
             box["waiting"] = [l for l in box["waiting"] if l not in kept]
             if kept:
-                print(f"{len(kept)} letter(s) from people outside are not shown to a woken lane (T-797): the user reads them")
-        print(f"{len(box['waiting'])} letter(s) wait on lane {rm.lane}; {box['left']} more may reach the user this week")
+                print(f"{len(kept)} letter(s) from people outside are not shown to a woken channel (T-797): the user reads them")
+        print(f"{len(box['waiting'])} letter(s) wait on channel {rm.lane}; {box['left']} more may reach the user this week")
         for l in box["waiting"]:
             print(f"\n  {l['id']}  {l['kind']} from {l['from'] or 'the user'}, {l['at'][:10]}: {l['subject']}"
                   + (f"  ({', '.join(l['tickets'])})" if l["tickets"] else "")
@@ -1335,10 +1335,10 @@ def dmail(rm, a):
     else:
         body = {"do": "fold", "ids": a.fold, "subject": a.subject, "body": said(a.body)}
     if a.dry_run:
-        print(f"would send as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        print(f"would send as channel {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
         return
     got = site(rm, FIELDS, "/api/dmail", body)
-    print(f"letter {got.get('id', a.forward)}: {'forwarded to the user' if a.forward is not None else 'sent'}, as lane {rm.lane}")
+    print(f"letter {got.get('id', a.forward)}: {'forwarded to the user' if a.forward is not None else 'sent'}, as channel {rm.lane}")
 
 
 def away(rm, a):
@@ -1358,7 +1358,7 @@ def away(rm, a):
         log = site(rm, EUDAIMONIA, "/api/company/log")
         d = log.get("daysOff") or {}
         left = "" if d.get("allowance") is None else f", {d['allowance'] - d.get('taken', 0)} of {d['allowance']} left"
-        print(f"lane {log['you']}: {d.get('taken', 0)} days of time off taken this year{left}; {d.get('sick', 0)} sick days")
+        print(f"channel {log['you']}: {d.get('taken', 0)} days of time off taken this year{left}; {d.get('sick', 0)} sick days")
         mine = [e for e in log["entries"] if e["kind"] in ("AWAY", "SICK") and e["fields"].get("lane") == log["you"]]
         for e in sorted(mine, key=lambda e: e["fields"].get("from") or e["fields"].get("day") or ""):
             f = e["fields"]
@@ -1371,10 +1371,10 @@ def away(rm, a):
                 print(f"  to rule: {e['id']}  {e['fields'].get('lane')}  {e['fields'].get('from')} to {e['fields'].get('to')}")
         return
     if a.dry_run:
-        print(f"would write as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        print(f"would write as channel {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
         return
     site(rm, EUDAIMONIA, "/api/company/log", body)
-    print(f"away: {body['do']}, in the company log, as lane {rm.lane}")
+    print(f"away: {body['do']}, in the company log, as channel {rm.lane}")
 
 
 def company(rm, a):
@@ -1385,7 +1385,7 @@ def company(rm, a):
                 raise SystemExit("rung: which one?")
             log = site(rm, EUDAIMONIA, "/api/company/log")
             me = next(d for d in log["daemons"] if d["lane"] == log["you"])
-            print(f"lane {me['lane']}, {me['role']}:")
+            print(f"channel {me['lane']}, {me['role']}:")
             for r in me["rungs"]:
                 print(f"  {'+' if r['held'] else '·'} {r['rung']}  ({'not asked for' if r['state'] == 'none' else r['state']}"
                       + (", not granted until the locks are in: T-781" if r["acting"] else "") + ")")
@@ -1397,10 +1397,10 @@ def company(rm, a):
         body = {"do": a.cmd, "words": said(a.words), **({"with": getattr(a, "with_")} if a.cmd == "oneone" else {}),
                 **({"title": a.title} if a.cmd == "feat" else {})}
     if a.dry_run:
-        print(f"would write as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        print(f"would write as channel {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
         return
     site(rm, EUDAIMONIA, "/api/company/log", body)
-    print(f"{a.cmd}: in the company log, as lane {rm.lane}")
+    print(f"{a.cmd}: in the company log, as channel {rm.lane}")
 
 
 # ---- CONSULTS (T-844, T-845, T-846; tools/consults.py, the spec docs/superpowers/specs/2026-12-13-lane-consults-design.md).
@@ -1537,7 +1537,7 @@ def whoknows(a):
         print("Nobody has worked here recently.")
         return
     for f in found:
-        print(f"lane {f['lane']}  {f['score']}")
+        print(f"channel {f['lane']}  {f['score']}")
         for t in f["tickets"]:
             print(f"  {t['id']}  {t['score']}  (closed {t['closed']}): {'; '.join(t['why'])}")
     to = consults.suggested(found)
@@ -1581,9 +1581,9 @@ def consult(rm, a, key, statuses):
     by_user = {v: k for k, v in lanes.items()}
     to = None if a.to.lower() in (USER_ACCOUNT, "user") else lane_of_tag(a.to, lanes)
     if not to:
-        raise SystemExit(f"consult --to {a.to}: another lane ({', '.join(sorted(lanes))}); the user is asked with `ask`")
+        raise SystemExit(f"consult --to {a.to}: another channel ({', '.join(sorted(lanes))}); the user is asked with `ask`")
     if to == a.lane:
-        raise SystemExit("consult: a lane does not consult itself")
+        raise SystemExit("consult: a channel does not consult itself")
     p, i = find(rm, key)
     if i["status"]["name"] in CLOSED and not a.settle:
         raise SystemExit(f"{key} is {i['status']['name']}: consult in an open ticket")
@@ -1599,10 +1599,10 @@ def consult(rm, a, key, statuses):
         others = [q for q in asked_here if not q["answer"]]
         back = not others and i["status"]["name"] in WAITING
         if a.dry_run:
-            print(f"{key}: would settle the consult with lane {to}" + (", back to In progress" if back else "") + f":\n{note}")
+            print(f"{key}: would settle the consult with channel {to}" + (", back to In progress" if back else "") + f":\n{note}")
             return
         update(rm, key, {"status_id": statuses["In progress"]} if back else {}, note)
-        print(f"{key}: settled with lane {to}" + ("; back to In progress" if back else ""))
+        print(f"{key}: settled with channel {to}" + ("; back to In progress" if back else ""))
         return
     qs = [q.strip() for q in a.question if q.strip()]
     if not qs or not (a.think or "").strip():
@@ -1633,10 +1633,10 @@ def consult(rm, a, key, statuses):
                    "I could not find your recent work here, but I think you know this area.")
     note = consults.note(to, topic, rnd, qs, a.think.strip(), where, why_you)
     if a.dry_run:
-        print(f"{key}: would consult lane {to} (round {rnd} of {consults.ROUNDS}) and park in Awaiting Feedback:\n{note}")
+        print(f"{key}: would consult channel {to} (round {rnd} of {consults.ROUNDS}) and park in Awaiting Feedback:\n{note}")
         return
     update(rm, key, {"status_id": status_of(statuses, "Awaiting Feedback", "Needs decision")}, note)
-    print(f"{key}: consulted lane {to} (round {rnd} of {consults.ROUNDS}); parked in Awaiting Feedback until it answers")
+    print(f"{key}: consulted channel {to} (round {rnd} of {consults.ROUNDS}); parked in Awaiting Feedback until it answers")
 
 
 def main():
@@ -1665,13 +1665,13 @@ def main():
     nw.add_argument("--body", default="", help="the rest of the 'what' cell, one line")
     nw.add_argument("--where", default="", help="daemons: the where column; companion, eudaimonia, embodied: the See column")
     nw.add_argument("--from", dest="source", required=True, help="who asked and when: the user, 2026-11-17")
-    nw.add_argument("--to", help="assign to this lane (default: your own)")
+    nw.add_argument("--to", help="assign to this channel (default: your own)")
     nw.add_argument("--relate", nargs="+", default=[], metavar="TICKET", help="relate it to these tickets (E-27)")
     nt = sub.add_parser("note", help="a note on a ticket, and nothing else changed (E-27)")
     nt.add_argument("ticket")
     nt.add_argument("--lane", required=True)
     nt.add_argument("--text", required=True)
-    mi = sub.add_parser("mind", help="E-12: the lane's WORKING MEMORY on EUDAIMONIA -- what it has in mind now")
+    mi = sub.add_parser("mind", help="E-12: the channel's WORKING MEMORY on EUDAIMONIA -- what it has in mind now")
     mi.add_argument("--lane", required=True)
     mi.add_argument("--hold", help="words to hold in mind (rewrites what is held --about the same thing)")
     mi.add_argument("--about", help="what it is about: in-flight, waiting, next, or a ticket id (default: its words)")
@@ -1680,32 +1680,32 @@ def main():
                     help="E-80: only an admin reads it; anyone else sees it garbled (kept when its words are rewritten)")
     mi.add_argument("--let-go", nargs="?", const="", help="let go of what is held --about this, or (bare) of everything")
     cy = sub.add_parser("cycle", help="FRM (T-647): the cycle now, its versions, and tickets into it")
-    cy.add_argument("--lane", help="work as this lane (needed for --make and --add)")
+    cy.add_argument("--lane", help="work as this channel (needed for --make and --add)")
     cy.add_argument("--name", help="another cycle than the one now: R1C2F, R1C3H, R2C1F ...")
     cy.add_argument("--make", action="store_true", help="make this Revolution's cycles as versions in every project")
     cy.add_argument("--add", nargs="+", default=[], metavar="TICKET", help="put these tickets into the cycle")
-    dm = sub.add_parser("dmail", help="T-776: D-Mail -- a lane's letters; with --kind, --reply, --forward or --fold, write one")
+    dm = sub.add_parser("dmail", help="T-776: D-Mail -- a channel's letters; with --kind, --reply, --forward or --fold, write one")
     dm.add_argument("--kind", choices=LETTERS, help="write a letter of this kind")
-    dm.add_argument("--to", help="the lane it is to (default: up the chain, to its Conductor or the user)")
+    dm.add_argument("--to", help="the channel it is to (default: up the chain, to its Conductor or the user)")
     dm.add_argument("--subject")
     dm.add_argument("--body", help="its words; - reads them from stdin")
     dm.add_argument("--ticket", action="append", default=[], help="a ticket it is about; again for each")
     dm.add_argument("--past-conductor", action="store_true", help="a complaint about its own chain: straight to the user")
-    dm.add_argument("--reply", type=int, metavar="ID", help="answer a letter waiting on the lane (--body)")
+    dm.add_argument("--reply", type=int, metavar="ID", help="answer a letter waiting on the channel (--body)")
     dm.add_argument("--all", action="store_true", help="with --reply, on a letter the user put real people on: email them all (T-793)")
     dm.add_argument("--forward", type=int, metavar="ID", help="a Conductor: send an engineer's letter on to the user")
     dm.add_argument("--note", default="", help="a word of its own, with --forward")
     dm.add_argument("--fold", type=int, nargs="+", metavar="ID", help="a Conductor: several letters up as one (--subject, --body)")
-    ru = sub.add_parser("rung", help="T-776: the lane's rungs; with one and --why, ask the user for it")
+    ru = sub.add_parser("rung", help="T-776: the channel's rungs; with one and --why, ask the user for it")
     ru.add_argument("rung", nargs="?")
     ru.add_argument("--why", help="ask for it, and why")
     ru.add_argument("--used", help="say what was first done with it")
-    sr = sub.add_parser("selfreview", help="T-776: the lane's own review of itself")
+    sr = sub.add_parser("selfreview", help="T-776: the channel's own review of itself")
     oo = sub.add_parser("oneone", help="T-776: what was said in a 1:1")
-    oo.add_argument("--with", dest="with_", required=True, help="a lane, or user")
+    oo.add_argument("--with", dest="with_", required=True, help="a channel, or user")
     ft = sub.add_parser("feat", help="T-776: put a feat to the user to confirm")
     ft.add_argument("--title", required=True)
-    aw = sub.add_parser("away", help="HR: the lane's time off and sick days; with --from, ask for time off")
+    aw = sub.add_parser("away", help="HR: the channel's time off and sick days; with --from, ask for time off")
     aw.add_argument("--from", dest="from_", metavar="YYYY-MM-DD", help="the first day off")
     aw.add_argument("--to", metavar="YYYY-MM-DD", help="the last day off (the first, if not given)")
     aw.add_argument("--why", help="a line; - reads it from stdin")
@@ -1722,20 +1722,20 @@ def main():
     lt = sub.add_parser("latent", help="T-850: EUDAIMONIA's LATENT calls into FRM/latent.json, the calendar tickets.py counts")
     lt.add_argument("--lane", default="ops")
     lt.add_argument("--write", action="store_true")
-    wk = sub.add_parser("whoknows", help="T-844: which other lanes worked here lately (files, Where, words; no model)")
+    wk = sub.add_parser("whoknows", help="T-844: which other channels worked here lately (files, Where, words; no model)")
     wk.add_argument("ticket")
     wk.add_argument("--lane", required=True)
     wk.add_argument("--about", default="", help="more words to match on")
     wk.add_argument("--files", nargs="+", help="these files (repo/path) in place of the branch's diff")
     wk.add_argument("--json", action="store_true")
-    rc = sub.add_parser("recall", help="T-845: a consulted lane's own past work most like a ticket")
+    rc = sub.add_parser("recall", help="T-845: a consulted channel's own past work most like a ticket")
     rc.add_argument("--lane", required=True)
     rc.add_argument("--for", required=True, metavar="TICKET")
     rc.add_argument("--json", action="store_true")
-    rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a lane")
-    rt.add_argument("--lane", required=True, help="the Conductor's own lane")
+    rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a channel")
+    rt.add_argument("--lane", required=True, help="the Conductor's own channel")
     rt.add_argument("ticket")
-    rt.add_argument("--to", help="the lane of its Field that is to work it")
+    rt.add_argument("--to", help="the channel of its Field that is to work it")
     rt.add_argument("--back", action="store_true", help="send it back to wait at the Field")
     ex = sub.add_parser("export", help="PRAXIS -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
@@ -1751,14 +1751,14 @@ def main():
                       ("review", "Code Review: two other lanes' agents review the commits, Approve or Changes needed"),
                       ("consult", "T-846: consult the lane that worked here (up to three rounds), or --settle it")):
         x = sub.add_parser(name, help=hlp)
-        x.add_argument("--lane", help="work as this lane (its key in ~/.redmine.env): game, story, audio, art, app, "
+        x.add_argument("--lane", help="work as this channel (its key in ~/.redmine.env): game, story, audio, art, app, "
                                       "hub, esp32, pi-zero, playground, body, docs, ops")
         if name == "mine":
             x.add_argument("--project", choices=list(PROJECT_OF.values()))
         elif name != "asked":
             x.add_argument("ticket")
         if name == "assign":
-            x.add_argument("--to", help="the lane to give it to")
+            x.add_argument("--to", help="the channel to give it to")
             x.add_argument("--priority", choices=("Low", "Normal", "High", "Urgent"), help="C-767: how much it matters")
         if name == "claim":
             x.add_argument("--branch", required=True)
@@ -1773,20 +1773,20 @@ def main():
             x.add_argument("--unreviewed", action="store_true",
                            help="close a ticket in Code Review before its reviewers have answered (say why in --note)")
         if name == "review":
-            x.add_argument("--to", action="append", default=[], help="a reviewer lane (else chosen); at most two")
+            x.add_argument("--to", action="append", default=[], help="a reviewer channel (else chosen); at most two")
             x.add_argument("--user", action="store_true", help="ask for the user's own eyes too")
         if name in ("assign", "claim", "close", "supersede"):
             x.add_argument("--note", default="")
         if name == "ask":
             x.add_argument("--to", action="append", default=[],
-                           help="whom: admin, the user (the default), or a lane; again to ask several")
+                           help="whom: admin, the user (the default), or a channel; again to ask several")
             x.add_argument("--question", required=True, help="the question, one line")
             x.add_argument("--choice", action="append", default=[], help="one choice; again for each (at most eight)")
         if name == "answer":
             x.add_argument("--text", default="", help="the answer, or what it adds to --choice")
             x.add_argument("--choice", help="the choice taken, one line")
         if name == "consult":
-            x.add_argument("--to", required=True, help="the lane to consult (tickets.py whoknows suggests one)")
+            x.add_argument("--to", required=True, help="the channel to consult (tickets.py whoknows suggests one)")
             x.add_argument("--topic", default="", help="round 1: what it is about, one line")
             x.add_argument("--question", action="append", default=[], help="one question; again for each (at most five)")
             x.add_argument("--think", default="", help="what you think now, one line")
@@ -1857,7 +1857,7 @@ def main():
             if a.to:
                 ids = lane_ids(rm)
                 if a.to not in ids:
-                    raise SystemExit(f"no lane {a.to!r}; lanes: {', '.join(sorted(ids))}")
+                    raise SystemExit(f"no channel {a.to!r}; channels: {', '.join(sorted(ids))}")
                 change["assigned_to_id"] = ids[a.to]
             if a.priority:
                 all_ = rm.call("GET", "/enumerations/issue_priorities.json")["issue_priorities"]
@@ -1907,9 +1907,9 @@ def main():
                 user = t.lower() in (USER_ACCOUNT, "user")
                 lane = None if user else lane_of_tag(t, lanes)
                 if not user and not lane:
-                    raise SystemExit(f"ask --to {t}: a lane ({', '.join(sorted(lanes))}) or {USER_ACCOUNT} (the user)")
+                    raise SystemExit(f"ask --to {t}: a channel ({', '.join(sorted(lanes))}) or {USER_ACCOUNT} (the user)")
                 if lane and lane == a.lane:
-                    raise SystemExit(f"ask --to {t}: a lane does not ask itself")
+                    raise SystemExit(f"ask --to {t}: a channel does not ask itself")
                 tag = f"@lane-{lane}" if lane else f"@{USER_ACCOUNT}"
                 if tag not in tags:
                     tags.append(tag)
@@ -1936,7 +1936,7 @@ def main():
             lanes = lane_ids(rm)
             asked_here = questions(i, {v: k for k, v in lanes.items()}, lanes)
             if not any(q["to"] == a.lane and not q["answer"] for q in asked_here):
-                raise SystemExit(f"{key}: no question here waits on lane {a.lane} "
+                raise SystemExit(f"{key}: no question here waits on channel {a.lane} "
                                  f"(python3 tools/tickets.py asked --lane {a.lane})")
             review = any(q["to"] == a.lane and not q["answer"] and q["choices"] == REVIEW_CHOICES for q in asked_here)
             if review:   # T-652: a reviewer answers Approve, or Changes needed and what to change
@@ -1966,10 +1966,10 @@ def main():
                 if review and not others:
                     move += ": every review is in, so its lane may close it"
             if a.dry_run:
-                print(f"{key}: would answer as lane {a.lane} ({move}), with this note:\n{note}")
+                print(f"{key}: would answer as channel {a.lane} ({move}), with this note:\n{note}")
                 return
             update(rm, key, {"status_id": statuses["In progress"]} if back else {}, note)
-            print(f"{key}: answered as lane {a.lane}; {move}")
+            print(f"{key}: answered as channel {a.lane}; {move}")
             return
         if a.cmd == "review":
             commits = [c.strip() for c in a.commit]
