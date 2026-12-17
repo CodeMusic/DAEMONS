@@ -200,6 +200,7 @@ house comms       daemons-comms
 house server      daemons-server
 house blog        daemons-blog
 house perspective perspective-thinking
+house hermes      daemons-hermes
 
 # ---- 10/10 the model proxy ------------------------------------------------
 #

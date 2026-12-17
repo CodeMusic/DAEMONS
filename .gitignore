@@ -76,6 +76,7 @@ comms
 server
 blog
 perspective
+hermes
 
 # the bridge venv -- rebuilt by ./bindDaemons.sh --ai when absent
 ai/bridgevenv/

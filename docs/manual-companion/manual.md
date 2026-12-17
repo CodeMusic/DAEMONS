@@ -649,8 +649,8 @@ read anyone else's chats, and nothing made for a text costs money. If the hub ca
 runs it is answered.
 :::
 
-Setting it up takes a Mac with its own Messages account and the hub: `seer/hermes/README.md` in the companion's
-repository has the steps.
+Setting it up takes a Mac with its own Messages account and the hub: the README of the
+`daemons-hermes` repository has the steps.
 
 # Nights and dreams {#nights .t-OPAQUE}
 
