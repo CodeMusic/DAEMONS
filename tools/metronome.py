@@ -27,6 +27,8 @@ PARALLAX (T-841, tools/parallax.py) and the ideas you took from them into the Ba
 (T-852, tools/resonance.py), and once a cycle has ended its LINER NOTES (T-853):
 ~/.daemons/metronome/syncup-<day> says it was started, and syncup.log what it said.
 """
+import io
+import contextlib
 import argparse
 import datetime
 import fcntl
@@ -406,6 +408,22 @@ def syncups(day=None):
     return True
 
 
+def take_routed(lanes, redmine=None, take=None):
+    """THE ROUTE (EUDAIMONIA's routing.ts): each lane takes what a Navigator or its Conductor sent it, so the ticket is its
+    own in Redmine before anyone is woken. Its status is left alone: a ticket still wakes a lane only once it is Ready for
+    Development in this cycle. A lane with no key, or a site that is away, takes nothing and stops nothing."""
+    took = {}
+    for lane in sorted(lanes):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = (take or tk.take)((redmine or tk.Redmine)(lane))
+        except (SystemExit, Exception):   # no key for the lane, EUDAIMONIA away, Redmine refusing one ticket
+            continue
+        if got:
+            took[lane] = got
+    return took
+
+
 def due(args):
     if args.take:   # two runs at the same moment never take the same lane; let go when the process ends
         (HOME / "metronome").mkdir(parents=True, exist_ok=True)
@@ -427,6 +445,7 @@ def due(args):
     rm = tk.Redmine("ops")
     lanes = tk.lane_ids(rm)
     by_user = {u: l for l, u in lanes.items()}
+    routed = take_routed(lanes) if args.take else {}   # before the tickets are read, so what was taken is seen as the lane's
     issues = groom.all_issues(rm, "status_id=open&sort=id")
     full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
@@ -460,7 +479,7 @@ def due(args):
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), **({"taken from THE ROUTE": routed} if routed else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
                       "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 

@@ -43,6 +43,8 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   keys are in `~/.redmine.env`):
   ```sh
   python3 tools/tickets.py mine --lane game                 # your lane's open tickets, most important first
+  python3 tools/tickets.py take --lane game                 # THE ROUTE: take what was sent to your lane (mine says when)
+  python3 tools/tickets.py route T-581 --lane hub --to ops  # THE ROUTE: a Field's Conductor gives its Field's ticket to a lane
   python3 tools/tickets.py show T-581                       # one ticket, its fields and last notes
   python3 tools/tickets.py claim T-581 --lane game --branch main      # replaces the WIP mark
   python3 tools/tickets.py new --lane game --project daemons --title "..." --from "the user, 2026-11-18"
