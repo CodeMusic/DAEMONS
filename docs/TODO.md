@@ -825,6 +825,13 @@ was one `git log -S` away.*
 | **T-877** | **PRAXIS only: the docs, the tools' messages and the metronome's brief stop saying Redmine** (*the user, 2026-12-17*): Redmine was replaced on 16 December and verified against its final backup on the 17th (1,829 tickets, 2,104 notes and 60 relations, none lost). What a session reads still says Redmine in places, which sent cloud sessions wrong. Say PRAXIS wherever a live thing is meant; keep dated records and the API's own names. Also: lane body has no key on roverbyteseer, and redmine-db starts with Docker | FRM/README.md, tools/ | the user, 2026-12-17 |
 | ~~**T-878**~~ | **FRM Refinement: grooming's new name, and its apply waits for the Monday's deadline** (*the user, 2026-12-17*): The word is refinement everywhere a person reads it (the page, FRM/README.md, COMPANY.md, the tools' notes). THE METRONOME applied the picks from midnight; it now waits until two hours past the 8:00 deadline, as the fallback to the Monday session. File names (groom.py, grooming.json) stay. |  | the user, 2026-12-17 |
 | ~~**T-879**~~ | **tools/groom.py is tools/refinement.py, and its files say refinement; it reads the picks from EUDAIMONIA** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| **T-880** | **Direction: the user's goals, a short list, and every ticket linked to the goal it serves (THE SCORE, T-772)** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| **T-881** | **Meetings make tickets: a 1:1 and a Parallax open them, each tied to a goal and capped a cycle; one that serves no goal goes to the user** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| **T-882** | **Daemon Navigators, one a band: each writes its band's refinement proposal, the user approves; once it has earned it, the proposal goes in unless the user objects** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| **T-883** | **A lane is a CHANNEL: the word people read changes everywhere (pages, wikis, books, FRM's words); commands and stored keys keep lane** (*the user, 2026-12-17 (by multiple choice, over CHAIR, MODE and INSTRUMENT)*) |  | the user, 2026-12-17 (by multiple choice, over CHAIR, MODE and INSTRUMENT) |
+| ~~**T-884**~~ | **pullDaemons.sh: one command pulls DAEMONS and every linked repo, on this machine or both** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| ~~**T-885**~~ | **status.daemons.codemusic.ca: a live status page for every DAEMONS site, linked from the front door** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| **T-886** | **PERSPECTIVE: the figure (the whole, two parts, the veil, two-way arrows) written into perspective-thinking, and a page on the front door that explains it and how to apply it** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
 
 ---
 
