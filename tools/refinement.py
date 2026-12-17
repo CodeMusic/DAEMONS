@@ -244,7 +244,7 @@ def propose(cycle_name, out=None, today=None):
     path.write_text(head[:-2] + ',\n "tickets": [\n' + ",\n".join(" " + json.dumps(t, ensure_ascii=False)
                                                                   for t in doc["tickets"]) + "\n ]\n}\n", encoding="utf-8")
     print(f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)}): {len(ticket_list)} tickets to refine, "
-          f"{doc['unlaned']} with a suggested lane; pace since {PACE_FROM} over {weeks:.1f} weeks")
+          f"{doc['unlaned']} with a suggested channel; pace since {PACE_FROM} over {weeks:.1f} weeks")
     for b in doc["bands"]:
         its = [t for t in ticket_list if t["lane"] in b["lanes"]]
         print(f"{b['name'].upper()} REFINEMENT: {len(its)} tickets, {sum(t['place'] == 'cycle' for t in its)} proposed for the cycle")

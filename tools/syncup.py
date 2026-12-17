@@ -414,7 +414,7 @@ def main(argv=None):
     for field in [field_of(a.field)] if a.field else FIELDS:
         sync, p = make(issues, field, day, cy, conductors.get(field), since), path(cy, field, day)
         print(f"{field}  {cy['name']} W{sync['week']}D{sync['day']}  ({day}, since {since})"
-              + ("" if field in conductors else "  (no Conductor known: from the first lane)"))
+              + ("" if field in conductors else "  (no Conductor known: from the first channel)"))
         for s in sync["seats"]:
             print(f"  {'*' if s['conductor'] else ' '} {s['lane']:<11} " + " ".join(l["text"] for l in s["lines"]))
         for h in sync["hands"]:

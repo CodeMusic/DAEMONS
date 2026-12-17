@@ -112,7 +112,7 @@ def block_id(doc, n):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DOCS in THE MANIFOLD WORKSPACE, as a lane")
+    ap = argparse.ArgumentParser(description="DOCS in THE MANIFOLD WORKSPACE, as a channel")
     sub = ap.add_subparsers(dest="what", required=True)
     d = sub.add_parser("doc").add_subparsers(dest="act", required=True)
     for name in ("list", "new", "read", "add", "edit", "comment"):
@@ -128,7 +128,7 @@ def main(argv=None):
             p.add_argument("--file", help="Markdown to make its blocks from; - is stdin")
             p.add_argument("--everyone", action="store_true", help="share it with everyone signed in")
             p.add_argument("--field", action="append", help="share it with a Field (again for more)")
-            p.add_argument("--actor", action="append", help="share it with person:NAME or agent:LANE")
+            p.add_argument("--actor", action="append", help="share it with person:NAME or agent:CHANNEL")
             p.add_argument("--editor", action="append", help="of those, one who may edit")
         if name in ("add", "edit", "comment"):
             p.add_argument("--text", required=True, help="the words; - is stdin")

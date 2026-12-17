@@ -123,7 +123,7 @@ def pick(view, culture):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="THE COMMONS, as a lane")
+    ap = argparse.ArgumentParser(description="THE COMMONS, as a channel")
     sub = ap.add_subparsers(dest="act", required=True)
     for name in ("show", "table", "propose", "call", "look-back", "tools", "charter"):
         p = sub.add_parser(name)

@@ -113,7 +113,7 @@ def call_in_sick(lane):
         tk.site(tk.Redmine(lane), tk.EUDAIMONIA, "/api/company/log", {"do": "sick", "cause": "sessions-failing"}, timeout=10)
         return True
     except (SystemExit, OSError, http.client.HTTPException) as e:
-        print(f"lane {lane}: could not be called in sick: {e}", file=sys.stderr)
+        print(f"channel {lane}: could not be called in sick: {e}", file=sys.stderr)
         return False
 
 
@@ -515,7 +515,7 @@ def tidy(args):
     live = live_locks(now, beats)
     for f in (HOME / "metronome").glob("*.json"):
         if f.stem not in KEEPS and f.stem not in live:
-            print(f"lane {f.stem}: its lock is stale" + (", cleared" if args.act else ""))
+            print(f"channel {f.stem}: its lock is stale" + (", cleared" if args.act else ""))
             if args.act:
                 f.unlink()
                 ended(state, f.stem, False, now)   # it died without releasing: a failed session
@@ -563,11 +563,11 @@ def beat(args):
         sys.exit(4)
     lock = read(kept(args.lane), None)
     if not lock:
-        print(f"lane {args.lane} holds no lock: it went an hour without a beat and was cleared, or was never taken. "
+        print(f"channel {args.lane} holds no lock: it went an hour without a beat and was cleared, or was never taken. "
               f"Another session may have this ticket: stop here")
         sys.exit(5)
     write(kept(args.lane), {**lock, "at": time.time()})
-    print(f"lane {args.lane}: {lock['ticket']}, alive")
+    print(f"channel {args.lane}: {lock['ticket']}, alive")
 
 
 def release(args):
@@ -581,7 +581,7 @@ def release(args):
                 state["wakes"].remove(mine[-1])
         ended(state, args.lane, not args.not_started, time.time())
         write(kept("state"), state)
-    print(f"lane {args.lane}: released" if lock else f"lane {args.lane} held no lock")
+    print(f"channel {args.lane}: released" if lock else f"channel {args.lane} held no lock")
 
 
 def refined(args):
@@ -598,7 +598,7 @@ def main():
     d.add_argument("--usage-week", type=float, help="percent of the plan's week used; not given, nobody is woken")
     d.add_argument("--usage-5h", type=float, help="percent of the 5-hour window used, where the plan has one")
     d.add_argument("--usage-credit", type=float, help="percent of the usage credits spent, where they are on (E-88)")
-    d.add_argument("--take", action="store_true", help="take the lock of each lane to wake")
+    d.add_argument("--take", action="store_true", help="take the lock of each channel to wake")
     t = sub.add_parser("tidy")
     t.add_argument("--act", action="store_true")
     for name in ("beat", "release"):

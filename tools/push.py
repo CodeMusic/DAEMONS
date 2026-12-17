@@ -115,14 +115,14 @@ def say_risk(found, score, plan):
 def status(st):
     p = st["now"]
     if not p:
-        print("no push under way" + (f"; the last ended {st['past'][-1]['ended']} (lane {st['past'][-1]['lane']})" if st["past"] else ""))
+        print("no push under way" + (f"; the last ended {st['past'][-1]['ended']} (channel {st['past'][-1]['lane']})" if st["past"] else ""))
         return
-    print(f"push {p['id']}, lane {p['lane']}{', a release' if p['release'] else ''}, risk {p['risk']}")
+    print(f"push {p['id']}, channel {p['lane']}{', a release' if p['release'] else ''}, risk {p['risk']}")
     mark = {"passed": "x", "done": "x", "skipped": "-", "failed": "!"}
     for s in p["steps"]:
         d = p["did"].get(s["id"]) or {}
         print(f"  [{mark.get(d.get('result'), ' ')}] {s['part']} {s['id']}"
-              + (f"  {d['result']} {d['at']}, lane {d['lane']}" if d else "") + (f"  ({d['note']})" if d.get("note") else ""))
+              + (f"  {d['result']} {d['at']}, channel {d['lane']}" if d else "") + (f"  ({d['note']})" if d.get("note") else ""))
     s = at(p)
     print(f"next: {s['id']}" + (f" -- {s['hand']}" if "hand" in s else "") if s else "every step is done")
 
@@ -145,7 +145,7 @@ def mark(st, step, result, note="", took=None):
 
 def start(st, a):
     if st["now"]:
-        raise SystemExit(f"push {st['now']['id']} (lane {st['now']['lane']}) is under way: push.py status; run carries on, "
+        raise SystemExit(f"push {st['now']['id']} (channel {st['now']['lane']}) is under way: push.py status; run carries on, "
                          f"and drop --note lets it go")
     plan, since = json.loads(PLAN.read_text()), base(st)
     if not since:
@@ -261,7 +261,7 @@ def main():
     if a.cmd == "start":
         return start(st, a)
     if not st["now"]:
-        raise SystemExit("no push under way: push.py start --lane LANE")
+        raise SystemExit("no push under way: push.py start --lane CHANNEL")
     if a.cmd in ("run", "resume"):
         sys.exit(run(st, a.yes))
     if a.cmd == "drop":

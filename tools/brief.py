@@ -194,7 +194,7 @@ def _words(b, list_, on):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("role", choices=("engineer", "conductor", "navigator"))
-    ap.add_argument("who", nargs="?", help="the lane (engineer) or the Field (conductor)")
+    ap.add_argument("who", nargs="?", help="the channel (engineer) or the Field (conductor)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--live", action="store_true", help="read PRAXIS, not the nightly export")
     ap.add_argument("--offline", action="store_true", help="ask neither gh nor EUDAIMONIA")
@@ -221,7 +221,7 @@ def main(argv=None):
     if a.role == "engineer":
         lanes = [l for ls in su.FIELDS.values() for l in ls]
         if a.who not in lanes:
-            raise SystemExit(f"brief engineer: which lane? {', '.join(lanes)}")
+            raise SystemExit(f"brief engineer: which channel? {', '.join(lanes)}")
         b = engineer(issues, a.who, now, due, prs, (on or {}).get(a.who))
     elif a.role == "conductor":
         b = conductor(issues, su.field_of(a.who), now, due, on)
