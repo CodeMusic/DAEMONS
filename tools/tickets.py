@@ -877,6 +877,8 @@ def mine(rm, project=None):
     if waiting:   # T-653: a lane's agent finds the questions put to it here, first
         print(f"{len(waiting)} question(s) wait on lane {rm.lane} ({', '.join(w[0] for w in waiting)}): "
               f"python3 tools/tickets.py asked --lane {rm.lane}")
+    for line in route_lines(rm.lane, routed(rm)):   # THE ROUTE: what was sent to this lane, before its own
+        print(line)
     for proj in ([project] if project else PROJECT_OF.values()):
         issues = rm.call("GET", f"/issues.json?project_id={proj}&assigned_to_id=me&status_id=open"
                                 f"&sort=priority:desc,id&limit=100")["issues"]
@@ -1198,6 +1200,67 @@ def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
 # ---- T-776: the company's verbs (FRM/COMPANY.md). Each writes as its lane, whose key says which it is. ----
 FIELDS = os.environ.get("FIELDS_URL", "http://roverbyteseer:4743")   # D-Mail's letters (T-778)
 LETTERS = ("request", "feedback", "complaint", "compliment", "rung-request")
+
+
+# THE ROUTE (EUDAIMONIA's src/routing.ts; the user, 2026-12-17): a ticket goes to a band, its Navigator gives it to a
+# Field, the Field's Resolution Conductor to a lane. EUDAIMONIA keeps where a ticket was SENT and writes nothing in
+# Redmine; a lane takes what it was sent here, which is what makes the ticket its own.
+def routed(rm, timeout=5):
+    """What THE ROUTE holds for this lane: {"sent": [...], "waiting": [...] or None (not a Conductor), "field": name}.
+    None when EUDAIMONIA does not answer or keeps no routes: a lane's tickets never wait on it."""
+    try:
+        got = site(rm, EUDAIMONIA, "/api/routing", timeout=timeout)
+    except SystemExit:
+        return None
+    field = got.get("field")
+    return {"sent": (got.get("sent") or {}).get("tickets", []), "field": field and field.get("name"),
+            "waiting": (field.get("waiting") or {}).get("tickets", []) if field else None}
+
+
+def route_lines(lane, r):
+    """`mine`'s lines for THE ROUTE: what was sent to the lane and not yet taken, and what waits at a Conductor's Field."""
+    out = []
+    if r and r["sent"]:
+        out.append(f"{len(r['sent'])} ticket(s) were sent to lane {lane} on THE ROUTE ({', '.join(t['id'] for t in r['sent'])}): "
+                   f"python3 tools/tickets.py take --lane {lane}")
+    if r and r["waiting"]:
+        out.append(f"{len(r['waiting'])} ticket(s) wait at {r['field']} for its Conductor "
+                   f"({', '.join(t['id'] for t in r['waiting'])}): python3 tools/tickets.py route T-n --lane {lane} --to <lane>")
+    return out
+
+
+def take(rm, only=()):
+    """A lane takes what THE ROUTE sent it: each ticket becomes the lane's own in Redmine, its status left as it is.
+    With ticket ids, only those (and only if they were sent to this lane)."""
+    r = routed(rm, timeout=30)
+    if r is None:
+        raise SystemExit(f"EUDAIMONIA does not answer at {EUDAIMONIA}, or keeps no routes: nothing taken")
+    want = {norm_key(k) for k in only}
+    sent = {t["id"]: t for t in r["sent"]}
+    missing = sorted(want - set(sent))
+    if missing:
+        raise SystemExit(f"not sent to lane {rm.lane} on THE ROUTE: {', '.join(missing)}")
+    me = rm.call("GET", "/users/current.json")["user"]
+    took = []
+    for key, t in sent.items():
+        if want and key not in want:
+            continue
+        by = (t.get("by") or "").split(":", 1)[-1] or "the Navigator"
+        update(rm, key, {"assigned_to_id": me["id"]}, f"Taken by {me['login']} from THE ROUTE (sent by {by}).")
+        took.append(key)
+        print(f"{key}: {me['login']}'s now ({t.get('status', '')}): {t.get('title', '')[:90]}")
+    if not took:
+        print(f"nothing was sent to lane {rm.lane} on THE ROUTE")
+    return took
+
+
+def route(rm, key, to=None, back=False):
+    """A Field's Resolution Conductor gives one of its Field's tickets to one of its lanes, or sends it back to wait."""
+    if bool(to) == bool(back):
+        raise SystemExit("route: --to <lane>, or --back; one or the other")
+    body = {"ticket": key, "back": True} if back else {"ticket": key, "lane": to}
+    site(rm, EUDAIMONIA, "/api/routing", body)
+    print(f"{key}: " + ("back to wait at the Field" if back else f"sent to lane {to}; it takes it with `tickets.py take --lane {to}`"))
 
 
 def site(rm, base, path, body=None, timeout=30):
@@ -1697,6 +1760,14 @@ def main():
     rc.add_argument("--lane", required=True)
     rc.add_argument("--for", required=True, metavar="TICKET")
     rc.add_argument("--json", action="store_true")
+    tkp = sub.add_parser("take", help="THE ROUTE: take the tickets sent to this lane (they become its own in Redmine)")
+    tkp.add_argument("--lane", required=True)
+    tkp.add_argument("tickets", nargs="*", metavar="TICKET", help="only these (default: everything sent to the lane)")
+    rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a lane")
+    rt.add_argument("--lane", required=True, help="the Conductor's own lane")
+    rt.add_argument("ticket")
+    rt.add_argument("--to", help="the lane of its Field that is to work it")
+    rt.add_argument("--back", action="store_true", help="send it back to wait at the Field")
     ex = sub.add_parser("export", help="Redmine -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
     ex.add_argument("--reuse", help="an earlier export: a ticket unchanged since it is copied, not asked for again"
@@ -1795,6 +1866,10 @@ def main():
         return whoknows(a)
     if a.cmd == "recall":
         return recall_cmd(a)
+    if a.cmd == "take":
+        return take(Redmine(a.lane), a.tickets) and None
+    if a.cmd == "route":
+        return route(Redmine(a.lane), norm_key(a.ticket), a.to, a.back)
 
     if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "ask", "asked", "answer", "review", "consult"):
         if a.cmd in ("mine", "claim", "close", "supersede", "ask", "asked", "answer", "review", "consult") and not a.lane:
