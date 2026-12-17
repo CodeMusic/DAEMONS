@@ -2,10 +2,12 @@
 """python3 tools/test_route.py -- THE ROUTE in tickets.py on fakes: no Redmine, no network."""
 import contextlib
 import io
+import os
 import sys
 import unittest
 from pathlib import Path
 
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tickets as tk  # noqa: E402
 

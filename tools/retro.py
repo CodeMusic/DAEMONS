@@ -32,13 +32,13 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 KEPT = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons") / "retro"
 MAIN = Path.home() / "Projects" / "DAEMONS"      # the shared checkout: docs/private/ is only there
 SITE_ENV = Path.home() / ".eudaimonia-site.env"
-FIELDS = {"Worlds": ("game", "story", "audio", "art"), "Companions": ("app", "esp32", "pi-zero", "body"),
-          "Platform": ("hub", "playground", "docs", "ops")}
+FIELDS = org.FIELDS                              # T-875: as THE COMPANY page keeps them
 FIRST = 1                                        # R1C2F: the first cycle with a retro
 OPENS_WITHIN = datetime.timedelta(days=3)        # a cycle that ended longer ago than this is let be
 KEEP_OPEN = 20 * 3600                            # a room left alone for 24 hours is erased
@@ -459,6 +459,7 @@ def main():
     ap.add_argument("cmd", nargs="?", choices=["due"], default="due")
     ap.add_argument("--act", action="store_true", help="do what is due")
     a = ap.parse_args()
+    org.refresh()
     what, cy, st = due(time.time())
     if a.act:
         try:

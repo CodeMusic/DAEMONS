@@ -375,6 +375,8 @@ def main(argv=None):
     if a.file_ideas:
         file_ideas()
         return 0
+    if not a.offline:
+        su.org.refresh()
     day = a.day or datetime.date.today()
     now = datetime.datetime.combine(day, datetime.time(12), datetime.timezone.utc)
     cy = tk.frm_cycle_on(day)

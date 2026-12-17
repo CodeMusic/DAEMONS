@@ -203,6 +203,8 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if not a.offline:
+        su.org.refresh()
     day = a.day or datetime.date.today()
     now = datetime.datetime.combine(day, datetime.time(12), datetime.timezone.utc)
     cy = tk.frm_cycle_on(day)

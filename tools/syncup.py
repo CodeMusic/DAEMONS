@@ -13,7 +13,7 @@ A SyncUp is made at THE METRONOME's first wake of a working day (EUDAIMONIA's WO
 with --write --voice when the day's files are not there yet. A day that is not a working day has none.
 
 The seats go clockwise from the Field's Resolution Conductor (EUDAIMONIA's company log, T-777), then the Field's lanes in
-FRM/COMPANY.md's order. Each lane says three things, read from the tickets and never from a model: what it is WORKING ON
+the order THE COMPANY page keeps them in. Each lane says three things, read from the tickets and never from a model: what it is WORKING ON
 (In progress), what it FINISHED since the working day before (closed since), and what BLOCKS it (Blocked on, or waiting on
 an answer). A lane with nothing in any of them passes in one line. The words are fixed here and kept in the JSON, so a
 line may be edited by hand and voiced again; every word is DRAFT and every line is respelled (daymon) for the voice only.
@@ -40,13 +40,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "docs" / "tickets" / "redmine-export.json"
-# FRM/COMPANY.md section 1: the Fields and their lanes, in the order a SyncUp goes round when no Conductor is known
-FIELDS = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp32", "pi-zero", "body"],
-          "Platform": ["hub", "playground", "docs", "ops"]}
+FIELDS = org.FIELDS                                        # T-875: in the order a SyncUp goes round when no Conductor is known
 MOST = 3                                                   # tickets said of each kind; the rest are counted
 WAITING = {"Awaiting Feedback", "Blocked"}
 SAID = {"ops": "operations", "pi-zero": "pie zero", "esp32": "E S P thirty-two", "docs": "documents"}
@@ -399,6 +398,8 @@ def main(argv=None):
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--offline", action="store_true", help="don't ask EUDAIMONIA (no Conductors, every day a working day)")
     a = ap.parse_args(argv)
+    if not a.offline:
+        org.refresh()
     day = a.day or datetime.date.today()
     cy = tk.frm_cycle_on(day)
     if cy is None:

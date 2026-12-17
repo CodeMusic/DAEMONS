@@ -200,6 +200,8 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="ask neither gh nor EUDAIMONIA")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if not a.offline:
+        su.org.refresh()
     now = datetime.datetime.now(datetime.timezone.utc)
     data = json.loads(Path(a.export).read_text())
     issues = su.load_live() if a.live else [i for p in data["projects"].values() for i in p["issues"]]

@@ -9,6 +9,7 @@ import sys
 import unittest
 from pathlib import Path
 
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import resonance as rs  # noqa: E402
 import tickets as tk  # noqa: E402

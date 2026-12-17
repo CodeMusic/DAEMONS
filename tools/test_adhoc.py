@@ -2,10 +2,12 @@
 """python3 tools/test_adhoc.py -- T-843: an ad-hoc meeting: who is invited, the ticket's lane first, the caller's question
 the first hand, and what is refused."""
 import datetime
+import os
 import sys
 import unittest
 from pathlib import Path
 
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adhoc as ah  # noqa: E402
 import tickets as tk  # noqa: E402
