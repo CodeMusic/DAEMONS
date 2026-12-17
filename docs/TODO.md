@@ -831,7 +831,7 @@ was one `git log -S` away.*
 | **T-883** | **A lane is a CHANNEL: the word people read changes everywhere (pages, wikis, books, FRM's words); commands and stored keys keep lane** (*the user, 2026-12-17 (by multiple choice, over CHAIR, MODE and INSTRUMENT)*) |  | the user, 2026-12-17 (by multiple choice, over CHAIR, MODE and INSTRUMENT) |
 | ~~**T-884**~~ | **pullDaemons.sh: one command pulls DAEMONS and every linked repo, on this machine or both** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
 | ~~**T-885**~~ | **status.daemons.codemusic.ca: a live status page for every DAEMONS site, linked from the front door** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
-| **T-886** | **PERSPECTIVE: the figure (the whole, two parts, the veil, two-way arrows) written into perspective-thinking, and a page on the front door that explains it and how to apply it** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
+| ~~**T-886**~~ | **PERSPECTIVE: the figure (the whole, two parts, the veil, two-way arrows) written into perspective-thinking, and a page on the front door that explains it and how to apply it** (*the user, 2026-12-17*) |  | the user, 2026-12-17 |
 
 ---
 
