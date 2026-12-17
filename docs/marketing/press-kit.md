@@ -124,6 +124,7 @@ changed.* When in doubt, lead with that.
 ## Always
 
 - **Say it DAY-mons**, and spell it DAEMONS. Every voice the project uses respells it before it is spoken.
+- **Say first that the chart is the original's, renamed.** Its matchups are the classic game's own cells under new names, plus one added -- *the argument is in the mapping*. Say it before a critic calls it a reskin: it is the most surprising true sentence about the project (decided 2026-12-17).
 - **Say what is in testing.** The one app is in TestFlight; some boards are built and not yet run on the real thing.
   Promising less and delivering more is this project's whole register.
 - **Bring your own game.** Every post that says how to play says *a patch for the FireRed or LeafGreen you own*.
