@@ -35,4 +35,5 @@ repository is ever vendored in. DAEMONS is said DAY-mons.
 |---|---|
 | daemons-redmine, CodeMusic/redmine | Redmine's plugins and fork: retired now that PRAXIS holds the tickets (EUDAIMONIA takes over its front ends) |
 | daemons-n8n, CodeMusic/n8n | The n8n fork and its nodes: the house still runs that n8n, but its future is a workflow engine of its own beside EUDAIMONIA and PRAXIS |
+| the DAEMICOM | No repository of its own (the user, 2026-12-16): its program is the companion's shared Pi one (`companion/firmware/pizero/`), its books are in `docs/` here |
 | daemons-starr | A private early prototype of THE HOARD |
