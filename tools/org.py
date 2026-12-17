@@ -23,6 +23,7 @@ FIELDS = {f: list(ls) for f, ls in FIRST.items()}
 FIELD_OF = {lane: f for f, ls in FIRST.items() for lane in ls}
 CONDUCTORS = {}                                   # {Field: the lane its Resolution Conductor, a daemon, works in}, where one is known
 DAEMONS = {}                                      # {lane: its employed daemon's name}, E-123
+BANDS = []                                        # E-130: [{id, name, lanes}], the bands with a lane in them, as EUDAIMONIA orders them
 WORKERS = {}                                      # {lane: what works it}, E-121: claude unless it says another
 LANE = re.compile(r"[a-z][a-z0-9-]{0,19}")
 NAME = re.compile(r"[^\s./\\,][^/\\,\x00-\x1f]{0,39}")  # a folder too (FRM/<cycle>/syncups/<Field>), and listed by commas (adhoc.py)
@@ -53,6 +54,13 @@ def read(org):
     return (fields, conductors, workers, daemons) if fields else None
 
 
+def bands(org):
+    """The org's bands that have a lane, each with its lanes; [] where it names none."""
+    out = [{"id": b["id"], "name": b["name"], "lanes": [x for f in org["fields"] if f.get("band") == b["id"] for x in f["lanes"]]}
+           for b in org.get("bands") or []]
+    return [b for b in out if b["lanes"]]
+
+
 def use(got):
     for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1]), (WORKERS, got[2] if len(got) > 2 else {}),
                       (DAEMONS, got[3] if len(got) > 3 else {})):
@@ -74,20 +82,23 @@ def refresh():
         got = read(org)
         if got:
             use(got)
+            BANDS[:] = bands(org)
             p = kept()
             p.parent.mkdir(parents=True, exist_ok=True)
             tmp = p.with_name(f"org.json.{os.getpid()}")
             tmp.write_text(json.dumps(org, ensure_ascii=False))
             os.replace(tmp, p)
             return "site"
-    except (SystemExit, OSError, ValueError, AttributeError):
+    except (SystemExit, OSError, ValueError, AttributeError, KeyError, TypeError):
         pass                                      # away, or a site from before it: what was last said
     try:
-        got = read(json.loads(kept().read_text()))
+        org = json.loads(kept().read_text())
+        got = read(org)
         if got:
             use(got)
+            BANDS[:] = bands(org)
             return "kept"
-    except (OSError, ValueError):
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
         pass
     return "first"
 

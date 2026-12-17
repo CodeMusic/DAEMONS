@@ -52,6 +52,17 @@ class TheOrg(unittest.TestCase):
         with self.site(SystemExit(3)):
             self.assertEqual((org.refresh(), org.FIELD_OF["art"]), ("kept", "Forms"))
 
+    def test_the_bands_with_a_lane_and_their_lanes(self):   # E-130
+        said = {**NOW, "bands": [{"id": "band-1", "name": "Engineering"}, {"id": "band-2", "name": "Design"}, {"id": "band-3", "name": "Product"}],
+                "fields": [{**f, "band": b} for f, b in zip(NOW["fields"], ("band-1", "band-2", "band-3"))]}
+        with self.site(said):
+            org.refresh()
+        want = [{"id": "band-1", "name": "Engineering", "lanes": ["game", "story", "audio"]}, {"id": "band-2", "name": "Design", "lanes": ["art"]}]
+        self.assertEqual(org.BANDS, want)          # Product's only Field has no lane: nothing to refine
+        with self.site(NOW):
+            org.refresh()
+        self.assertEqual(org.BANDS, [])            # a site that names no bands
+
     def test_what_cannot_be_an_org_changes_nothing(self):
         bad = [{}, {"fields": []}, {"fields": [{"name": "A/B", "lanes": ["art"]}]}, {"fields": [{"name": "..", "lanes": ["art"]}]},
                {"fields": [{"name": "A", "lanes": ["art"]}, {"name": "B", "lanes": ["art"]}]}, {"fields": [{"name": "A", "lanes": ["../x"]}]}]
