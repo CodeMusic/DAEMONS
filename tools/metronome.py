@@ -9,8 +9,8 @@
     python3 tools/metronome.py groomed R1C2F                  # grooming's apply has been run for this cycle
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
-another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died), a ticket Ready for Development
-in this cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
+another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died),
+a ticket of this cycle left In progress and untouched for two days (T-876), a ticket Ready for Development in this cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
 lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
 
 Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (the
@@ -51,10 +51,13 @@ DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub")
 ENGINE_LANES = ("game", "story", "audio", "art")
 ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
 # DRAFT, the builder's to tune (FRM/README.md)
-AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 8, 60, 95, 2, 2
-USE_CREDIT = 95   # USE_WEEK and USE_CREDIT are the user's on EUDAIMONIA (E-88, 2026-12-09); these hold when it can't be read
+AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 20, 60, 95, 2, 2
+UNTOUCHED = 2 * 86400   # T-876: an In progress ticket of this cycle nobody has touched for this long is picked up again
+USE_CREDIT = 95   # USE_WEEK, USE_CREDIT and A_DAY are the user's on EUDAIMONIA (E-88, T-876); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
-KINDS = ("answer", "consult", "question", "unfinished", "ready")
+KINDS = ("answer", "consult", "question", "unfinished", "stalled", "ready")
+NEW_WORK = ("stalled", "ready")   # held back while the lane's PRs wait on the user
+KEEPS = ("state", "settings", "caps")   # the files beside the locks that are not locks
 ASKED = ("consult", "question")   # woken to answer another lane, not to work
 REPOS = {"DAEMONS": "DAEMONS", "engineGba": "pokefirered-daemons", "engineAi": "gpt-play-pokemon-firered-daemons",
          "companion": "daemons-companion", "eudaimonia": "daemons-eudaimonia", "embodied": "daemons-embodied",
@@ -179,7 +182,7 @@ def live_locks(now, beats):
     out = {}
     for f in (HOME / "metronome").glob("*.json"):
         lock = read(f, {})
-        if f.stem in ("state", "settings", "caps") or "ticket" not in lock:
+        if f.stem in KEEPS or "ticket" not in lock:
             continue
         # alive by its own beats, or by presence_beat.py's for any session of the lane on this machine
         if now - max(lock["at"], beats.get(f.stem, (0, 0))[0]) < STALE:
@@ -208,9 +211,9 @@ def candidate(kind, lane, issue, key):
             "issue": issue["id"]}
 
 
-def candidates(issues, full, waiting, by_user, cycle, state):
+def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=()):
     """Everything each lane could be woken for, and the Ready tickets reserved for the user.
-    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions()."""
+    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions(); `in_review`: tickets with a PR open."""
     out, reserved = [], []
     lanes = {l: u for u, l in by_user.items()}
     for i in issues:
@@ -240,6 +243,13 @@ def candidates(issues, full, waiting, by_user, cycle, state):
             continue
         if name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
             out.append(candidate("unfinished", lane, i, last[lane]["key"]))
+        elif (name == "In progress" and now and (i.get("fixed_version") or {}).get("name") == cycle
+              and now - stamp(i["updated_on"]) >= UNTOUCHED and key_of(i) not in in_review):
+            if "user" in groom.marks(i):
+                reserved.append(key_of(i))
+            else:
+                out.append(candidate("stalled", lane, i, f"stalled:{key_of(i)}:{cycle}"))
+                out[-1]["rank"] = (groom.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
         elif name == "Ready for Development" and (i.get("fixed_version") or {}).get("name") == cycle:
             if "user" in groom.marks(i):
                 reserved.append(key_of(i))
@@ -259,14 +269,26 @@ def caps(got, keep=False):
     out = tuple(c[k] if isinstance(c, dict) and ok(c.get(k)) else last[k] if isinstance(last, dict) and ok(last.get(k)) else d
                 for k, d in (("usage", USE_WEEK), ("credit", USE_CREDIT)))
     if keep and isinstance(c, dict) and all(ok(c.get(k)) for k in ("usage", "credit")):
-        write(kept("caps"), {"usage": c["usage"], "credit": c["credit"]})
+        write(kept("caps"), {**(last if isinstance(last, dict) else {}), "usage": c["usage"], "credit": c["credit"]})
     return out
 
 
-def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None):
+def daily(got, keep=False):
+    """The wakes a day, every lane together (T-876): THE COMPANY's, else the last it said, else A_DAY. Kept as caps() are."""
+    ok = lambda v: isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 99   # noqa: E731
+    c, last = got.get("caps") if isinstance(got, dict) else None, read(kept("caps"), {})
+    last = last if isinstance(last, dict) else {}
+    if isinstance(c, dict) and ok(c.get("wakes")):
+        if keep:
+            write(kept("caps"), {**last, "wakes": c["wakes"]})
+        return c["wakes"]
+    return last["wakes"] if ok(last.get("wakes")) else A_DAY
+
+
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None, a_day=A_DAY):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
     working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
-    cap, the credit usage cap), caps() above."""
+    cap, the credit usage cap), caps() above. a_day: the wakes a day, daily() above."""
     week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
     skip, gave_up, order = {}, [], []
     wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
@@ -305,7 +327,7 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         tried = [c for c in theirs if sum(w["key"] == c["key"] for w in state["wakes"]) >= TRIES]
         gave_up += tried
         # two PRs waiting hold back new work only: an answer or a review is how those PRs get finished
-        held = [c for c in theirs if c["kind"] == "ready" and prs.get(lane, 0) >= PRS]
+        held = [c for c in theirs if c["kind"] in NEW_WORK and prs.get(lane, 0) >= PRS]
         theirs = sorted((c for c in theirs if c not in tried and c not in held),
                         key=lambda c: (KINDS.index(c["kind"]), c.get("rank", (0, c["issue"]))))
         if theirs:
@@ -319,8 +341,8 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
     for c in order:
         if len(locks) + len(wake) >= AT_ONCE:
             skip[c["lane"]] = f"{AT_ONCE} lanes are already running"
-        elif wakes_today + len(wake) >= A_DAY:
-            skip[c["lane"]] = f"{A_DAY} wakes today already"
+        elif wakes_today + len(wake) >= a_day:
+            skip[c["lane"]] = f"the company's {a_day} wakes a day are used"
         elif c["engine"] and engine:
             skip[c["lane"]] = "another lane has the engine"
         else:
@@ -361,6 +383,8 @@ def brief(c):
              "consult": "another lane is consulting you about this area, where you have worked before",
              "question": "another lane's question or review in it waits on you",
              "unfinished": "you were woken for it before and it is still In progress",
+             "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
+                        "far it got: carry on from there, or ask the user if nothing is left that a session can do",
              "ready": "it is Ready for Development in this cycle"}[c["kind"]])
 
 
@@ -437,9 +461,9 @@ def due(args):
     issues = groom.all_issues(rm, "status_id=open&sort=id")
     full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
-    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state)
-    prs = {}
-    for p in lane_prs("open"):
+    opened, prs = lane_prs("open"), {}
+    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened})
+    for p in opened:
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
     closed, fermata = working_hours(rm, on)
@@ -454,7 +478,7 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take))
+        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take))
     if args.take and not closed and wake:
         syncups()
     if args.take:
@@ -480,7 +504,7 @@ def tidy(args):
     state, beats = load_state(now), presence(now)
     live = live_locks(now, beats)
     for f in (HOME / "metronome").glob("*.json"):
-        if f.stem not in ("state", "settings") and f.stem not in live:
+        if f.stem not in KEEPS and f.stem not in live:
             print(f"lane {f.stem}: its lock is stale" + (", cleared" if args.act else ""))
             if args.act:
                 f.unlink()
@@ -569,7 +593,7 @@ def main():
     t.add_argument("--act", action="store_true")
     for name in ("beat", "release"):
         x = sub.add_parser(name)
-        x.add_argument("lane", type=lambda l: l if re.fullmatch(r"[a-z0-9-]+", l) and l not in ("state", "settings")
+        x.add_argument("lane", type=lambda l: l if re.fullmatch(r"[a-z0-9-]+", l) and l not in KEEPS
                        else ap.error(f"not a lane: {l!r}"))
         if name == "release":
             x.add_argument("--not-started", action="store_true")

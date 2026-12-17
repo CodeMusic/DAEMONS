@@ -42,9 +42,9 @@ def woke(lane, key, ticket="T-1", kind="ready", at=NOW):
     return {"at": at, "lane": lane, "ticket": ticket, "kind": kind, "key": key}
 
 
-def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None, cap=None):
+def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None, cap=None, a_day=m.A_DAY):
     return m.decide(cs, LANES, locks or {}, set(busy), stop, set(stop_lanes), settings or {}, prs or {}, st or state(),
-                    {"week": 10} if usage is None else usage, NOW, away, closed, cap)
+                    {"week": 10} if usage is None else usage, NOW, away, closed, cap, a_day)
 
 
 def ready(lane, n=1, where=""):
@@ -128,6 +128,26 @@ class Candidates(unittest.TestCase):
         self.assertEqual([c["kind"] for c in cands([i], st=state(woke("ops", "k")))[0]], ["unfinished"])
 
 
+class Stalled(unittest.TestCase):   # T-876
+    def due(self, key="T-1", days=3, **k):
+        review = k.pop("in_review", ())
+        i = {**issue(key, status="In progress", **k), "updated_on": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - days * 86400))}
+        return m.candidates([i], {i["id"]: i}, (), BY_USER, "R1C2F", state(), NOW, review)
+
+    def test_this_cycles_and_untouched(self):
+        self.assertEqual([c["kind"] for c in self.due()[0]], ["stalled"])
+        self.assertEqual(self.due(days=1)[0], [])
+        self.assertEqual(self.due(cycle="R1C3H")[0], [])
+        self.assertEqual(self.due(in_review={"T-1"})[0], [])
+        self.assertEqual(self.due(desc="Waits on the user."), ([], ["T-1"]))
+
+    def test_before_ready_and_held_by_open_prs(self):
+        cs = self.due()[0] + [ready("ops", 2)]
+        self.assertEqual([c["ticket"] for c in decide(cs)[0]], ["T-1"])
+        self.assertEqual(decide(cs, prs={"ops": 2})[0], [])
+        self.assertIn("nobody has touched it", m.brief(cs[0]))
+
+
 class Decide(unittest.TestCase):
     def lanes(self, *a, **k):
         return [c["lane"] for c in decide(*a, **k)[0]]
@@ -195,9 +215,28 @@ class Decide(unittest.TestCase):
         self.assertEqual(len(self.lanes(cs)), 2)
         self.assertEqual(len(self.lanes(cs, locks={"art": {"ticket": "T-9"}})), 1)
 
-    def test_eight_a_day_and_yesterday_does_not_count(self):
-        self.assertEqual(self.lanes([ready("ops")], st=state(*[woke("hub", f"k{n}") for n in range(8)])), [])
-        self.assertEqual(self.lanes([ready("ops")], st=state(*[woke("hub", f"k{n}", at=NOW - 2 * 86400) for n in range(8)])), ["ops"])
+    def test_the_wakes_a_day_and_yesterday_does_not_count(self):
+        hub = lambda n, at=NOW: state(*[woke("hub", f"k{k}", at=at) for k in range(n)])   # noqa: E731
+        self.assertEqual(self.lanes([ready("ops")], st=hub(m.A_DAY)), [])
+        self.assertEqual(self.lanes([ready("ops")], st=hub(m.A_DAY - 1)), ["ops"])
+        self.assertEqual(self.lanes([ready("ops")], st=hub(m.A_DAY, NOW - 2 * 86400)), ["ops"])
+        self.assertEqual(self.lanes([ready("ops")], st=hub(8), a_day=8), [])
+        self.assertEqual(self.lanes([ready("ops")], a_day=0), [])
+
+    def test_the_wakes_a_day_are_the_users_and_the_last_ones_are_kept(self):
+        home = m.HOME
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                m.HOME = Path(d)
+                for bad in ({}, None, {"caps": {"wakes": "12"}}, {"caps": {"wakes": 100}}, {"caps": {"wakes": True}}):
+                    self.assertEqual(m.daily(bad), m.A_DAY, bad)
+                got = {"caps": {"usage": 50, "credit": 40, "wakes": 12}}
+                self.assertEqual((m.caps(got, True), m.daily(got, True)), ((50, 40), 12))
+                self.assertEqual((m.caps({}), m.daily({})), ((50, 40), 12))
+                self.assertEqual(m.caps({"caps": {"usage": 60, "credit": 40}}, True), (60, 40))
+                self.assertEqual(m.daily({}), 12)
+        finally:
+            m.HOME = home
 
     def test_a_lane_away_waits_and_the_others_do_not(self):
         wake, skip, _ = decide([ready('art'), ready('ops', 2)], away={'art': 'off shift or away'})
@@ -220,6 +259,20 @@ class Decide(unittest.TestCase):
 
 
 class Kept(unittest.TestCase):
+    def test_tidy_leaves_the_caps_alone(self):   # T-876: it took caps.json for a lane's stale lock
+        home, prs, beats = m.HOME, m.lane_prs, m.PRESENCE
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                m.HOME, m.lane_prs, m.PRESENCE = Path(d), lambda _: [], Path(d) / "presence"
+                m.write(m.kept("caps"), {"usage": 50, "credit": 40, "wakes": 12})
+                m.write(m.kept("ops"), {"at": 0, "ticket": "T-1"})
+                m.tidy(type("A", (), {"act": True}))
+                self.assertEqual(m.caps({}), (50, 40))
+                self.assertFalse(m.kept("ops").exists())
+                self.assertEqual([e["lane"] for e in m.read(m.kept("state"), {})["ends"]], ["ops"])
+        finally:
+            m.HOME, m.lane_prs, m.PRESENCE = home, prs, beats
+
     def test_a_lock_goes_stale_unless_it_beats(self):
         m.write(m.kept("hub"), {"ticket": "T-1", "at": NOW - m.STALE - 1})
         self.assertEqual(m.live_locks(NOW, {}), {})

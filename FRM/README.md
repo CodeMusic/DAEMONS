@@ -266,7 +266,8 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 - `metronome.py due [--usage-5h P --usage-week P]` prints, as JSON, the lanes to wake and why (the ticket, and
   whether it is an answered question, a review asked of the lane, or Ready work), and every lane skipped and why.
 - **A lane is due** when, in this order: a question it asked has been answered since its last run; a review or
-  question from another lane waits on it (`asked`); a ticket of its own is Ready for Development in this cycle. One
+  question from another lane waits on it (`asked`); a ticket of its own in this cycle is In progress and nobody has touched
+  it for two days, with no PR of it open (T-876; the user, 2026-12-17); a ticket of its own is Ready for Development in this cycle. One
   ticket per wake. Backlog and Revolution Backlog never wake anyone.
 - **A lane is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that lane); it is already running; it has two PRs
   or more waiting on the user (back-pressure: the lanes never outrun the user's review; new work only, since an answer or a
@@ -274,7 +275,8 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
   or the subscription is too full; or it is outside THE COMPANY's working days and hours, set on EUDAIMONIA (E-88:
   "outside working hours", for every lane). **FERMATA**, above those hours, keeps the daemons working until their
   tickets are done whatever the day or hour; it lifts the clock only, never STOP, the usage limits or the throttle. **Defaults (DRAFT, the builder's to tune):** at most two lane sessions at once,
-  eight a day, none while the 5-hour use is above 60% or the week's at its USAGE CAP or the usage credits at their CREDIT USAGE CAP, both set on EUDAIMONIA's THE COMPANY
+  twenty wakes a day for every lane together, reviews and answers counted (the user, 2026-12-17; WAKES A DAY on EUDAIMONIA's THE COMPANY, the last it gave
+  kept for when the site is unreachable), none while the 5-hour use is above 60% or the week's at its USAGE CAP or the usage credits at their CREDIT USAGE CAP, both set on EUDAIMONIA's THE COMPANY
   (E-88; 95% each until changed; with the site unreachable, the last caps it gave). FERMATA lifts neither.
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
   running lane may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
