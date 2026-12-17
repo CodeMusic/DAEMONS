@@ -43,7 +43,7 @@ coin; Fields itself (its own session, which also holds D-Mail's letters).
 |---|---|
 | What it is for | Most of it: a real trust ladder, colleagues, real consequences, and a world, as a sociological experiment |
 | Scope here | **The company now, the world sketched**: the world gets its own brainstorm next |
-| The structure | **The Manifold** is the whole company: every **Band** (department) plus the space they work in. **Engineering** is a Band, made of **Fields** (teams). **A Field (team) is several lanes, always more than one; a lane is one daemon's seat.** Three Fields: Worlds, Companions and Platform (section 1). Fields whose work affects each other are entangled, and all of a Band's Fields together are its **unified Field** |
+| The structure | **The Manifold** is the whole company: every **Band** (department) plus the space they work in. **Engineering** is a Band, made of **Fields** (teams). **A Field (team) is several lanes, always more than one; a lane is one daemon's seat.** Engineering's Fields are Worlds, Companions and Platform; the Design Band's is Appearances, an exception for now with one lane, art (section 1). Fields whose work affects each other are entangled, and all of a Band's Fields together are its **unified Field** |
 | The leads | Each Field has a **Resolution Conductor**: its technical lead, and also one of its engineers. Each Band has a **Cadence Conductor** (schedule lead) for schedule and alignment. The two meet at every cycle's end, where a phrase lands. A **Navigator** (manager) moves between Fields and talks deeply with the Conductors to see how the teams are doing: **one for all the Fields, and for now the user.** It is a setting: later one per Field, or one per Band |
 | 1:1s | A Resolution Conductor with each of its engineers **at least every cycle**; the user with each daemon **at least every Revolution** (half a quarter) |
 | D-Mail over the cap | **The chain carries it**: engineers write to their Resolution Conductor, the Conductors send letters up to the user, and **the software holds the weekly cap**. The rest is answered inside the company and stays readable |
@@ -96,7 +96,8 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 
 **Three Fields (teams)** at first, named for what they are about (decided). **THE COMPANY page is where the org is kept now**
 (E-120): its Bands, their Fields and each Field's lanes are added, renamed and moved there, and `python3 tools/org.py` prints
-them as every tool reads them. This table is how they began. Each
+them as every tool reads them. This table is how they began: on 2026-12-17 the user moved art to **Appearances** (what people
+see), a Field of the Design Band, and made game the Resolution Conductor of Worlds. Each
 has **one Resolution Conductor** (technical lead), one of its own four engineers:
 
 | Field | What it is about | Lanes |
