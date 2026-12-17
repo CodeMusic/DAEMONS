@@ -1626,7 +1626,7 @@ ICONS2 = [
     ("fresh_water", "FRESH WATER", ["ITEM_FRESH_WATER"], i_fresh_water, "own", "a clear bottle of water, an HP-green cap"),
     ("soda_pop", "SODA POP", ["ITEM_SODA_POP"], i_soda_pop, "own", "a can, its band HP green, bubbles"),
     ("lemonade", "LEMONADE", ["ITEM_LEMONADE"], i_lemonade, "own", "a glass of lemonade, an HP-green straw"),
-    ("token_case", "TOKEN CASE", ["ITEM_COIN_CASE"], i_token_case, "own", "a case open, its rows of tokens"),
+    ("token_case", "WALLET", ["ITEM_COIN_CASE"], i_token_case, "own", "a case open, its rows of tokens"),
     ("lift_key", "LIFT KEY", ["ITEM_LIFT_KEY"], i_lift_key, "own", "a brass barrel key, its fob marked up and down"),
     ("resolver", "RESOLVER", ["ITEM_SILPH_SCOPE"], i_resolver, "own", "a lens: noise in on one side, a shape clear on the other; its asset tag"),
     ("trap_table", "TRAP TABLE", ["ITEM_BERRY_POUCH"], i_trap_table, "own", "a table of slots, handlers set in some"),
@@ -3360,7 +3360,7 @@ def mocks2(out, made, texts):
     """Batch 2 in the BAG at 240x160: the ITEMS pocket and the KEY ITEMS pocket, ours above the engine's now."""
     by_name = {e[1]: e for e in ICONS2}
     pocket = [("TUNE ATTACK", 2), ("MEMORY", 1), ("AXIOM", 1), ("WAKE TONE", 1), ("CHARGE ALL", 2), ("FRESH WATER", 3)]
-    keys = [("TOKEN CASE", 0), ("RESOLVER", 0), ("S.S. TICKET", 0), ("OLD CORE", 0), ("PUBLIC KEY", 0), ("TRAP TABLE", 0)]
+    keys = [("WALLET", 0), ("RESOLVER", 0), ("S.S. TICKET", 0), ("OLD CORE", 0), ("PUBLIC KEY", 0), ("TRAP TABLE", 0)]
 
     def ours(nm):
         return rgba(*made[by_name[nm][0]])

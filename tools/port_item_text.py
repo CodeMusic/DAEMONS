@@ -516,7 +516,7 @@ USABLE = {
     "ITEM_VS_SEEKER":    ("ROLL CALL",    ["Asks who is listening. USERS who",
                                            "want to engage answer. The",
                                            "battery charges as you walk."]),
-    "ITEM_COIN_CASE":    ("TOKEN CASE",   ["Holds the tokens the DAEMICOM",
+    "ITEM_COIN_CASE":    ("WALLET",   ["Holds the tokens the DAEMICOM",
                                            "deals in. It holds up to 9,999."]),
 
     #  1.6 named the ten items that undo a STATE and stopped, and 1.6d named

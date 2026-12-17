@@ -3,7 +3,7 @@
  "about": "T-526 (built 2026-11-07, the user: \"Build all 16\"): the redrafted item descriptions in the BAG -- the KEY ITEMS pocket's TOKEN CASE, S.S. TICKET and BIKE VOUCHER, the ITEMS pocket's LAVA COOKIE and the scarves naming their day -- and THE SUBTLE LAYER's cover, \"a USER's handbook\". Items put in the theatre's debug scratch save with `bag`; nothing is saved, never the user's. And the TRAP TABLE (the user, 2026-11-07): THROTTLE TRAP's row whole with its x2 and the row below it intact (src/berry_pouch.c, a 32-byte row), and the ten TRAP descriptions in two lines. DRAFT words.",
  "stops": [
   {
-   "stop": "KEY ITEMS: TOKEN CASE, S.S. TICKET, BIKE VOUCHER",
+   "stop": "KEY ITEMS: WALLET, S.S. TICKET, BIKE VOUCHER",
    "timeout": 1200,
    "steps": [
     "load debug",

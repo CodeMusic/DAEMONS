@@ -73,7 +73,7 @@ a stop that needs longer than --stop-timeout (T-451):
     useitem ITEM_X [evolve]    T-433, DEBUG: the item used on party daemon 1 as the party menu would (gSpecialVar_ItemId
                                poked, then GAME EVENTS -> FEELINGS -> USE THE ITEM ON SLOT 1); evolve leaves the menu open
                                so an evolution item's scene plays (B would cancel it, T-605)
-    coins N                    set the TOKEN CASE's count (stored XOR the save's key, src/coins.c)
+    coins N                    set the WALLET's count (stored XOR the save's key, src/coins.c)
     keyitem ITEM_X             put a key item in the bag if it is not there (its count stored XOR the save's key), so
                                `register` and `press SELECT` can use it -- the BICYCLE for T-18's follower
     follower shown [DX DY]|hidden|absent   T-18: fail unless the follower is drawn (and, given DX DY, stands that many
@@ -92,7 +92,7 @@ a stop that needs longer than --stop-timeout (T-451):
     objectat WHO X Y|back      T-18 P3: put a person's coordinates on (X, Y) -- their sprite stays -- or back
     remember NAME SPEC 8|16|32 note a RAM value (SPEC as poke's) ...
     moved NAME                 ... and fail unless it has changed since (the GAME CORNER's take after a pull, T-427)
-    kept NAME COINS            ... or fail unless it has moved by just what the TOKEN CASE lost since `coins COINS`, at
+    kept NAME COINS            ... or fail unless it has moved by just what the WALLET lost since `coins COINS`, at
                                the counter's price (HOUSE_COIN_PRICE): a loss adds the bet, a win takes off the pay less
                                the bet, and a pull that paid the bet back (BET BACK, about one in six) moves neither
     poke SYMBOL[+OFF] 8|16|32 VALUE   write RAM: SYMBOL from the build's .map (a static from the .elf); *SYMBOL+OFF
