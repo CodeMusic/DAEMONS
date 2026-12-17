@@ -79,7 +79,7 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 | **Field** | A team: several lanes, always more than one. *Not PRAXIS's form fields; say "a form's field" for those* |
 | **Unified Field** | All of a Band's Fields together |
 | **Engineer** | A lane's daemon, one of its Field's engineers |
-| **Resolution Conductor** | A Field's technical lead, who also works in one of its lanes |
+| **Resolution Conductor** | A Field's technical lead: a daemon, who owns one of its lanes. The role is the daemon's: another daemon employed in that lane is an engineer (E-123) |
 | **Cadence Conductor** | A Band's schedule and alignment. THE METRONOME is its instrument: the script decides who wakes; the daemon speaks for it |
 | **Navigator** | A manager, moving between Fields: one for all of them, and for now the user. A setting |
 | **Stakeholders** | The layer above Navigators: the user too |
@@ -97,7 +97,8 @@ cadence**, shipping on time without solving the thing, is a named thing a review
 **Three Fields (teams)** at first, named for what they are about (decided). **THE COMPANY page is where the org is kept now**
 (E-120): its Bands, their Fields and each Field's lanes are added, renamed and moved there, and `python3 tools/org.py` prints
 them as every tool reads them. This table is how they began: on 2026-12-17 the user moved art to **Appearances** (what people
-see), a Field of the Design Band, and made game the Resolution Conductor of Worlds. Each
+see), a Field of the Design Band, and made BOOTROM (game) the Resolution Conductor
+of Worlds and PIXELBYTE (art) of Appearances. Each
 has **one Resolution Conductor** (technical lead), one of its own four engineers:
 
 | Field | What it is about | Lanes |
