@@ -868,7 +868,7 @@ def asked_of(rm, lane):
                   f"{q['words'][:150]}")
 
 
-def held_for_grooming(issue):
+def held_for_refinement(issue):
     """T-719: Hermes opens tickets from texts and transcripts, words nobody here wrote, so one is not decided work until
     the user or refinement moves it out of Backlog."""
     return issue["status"]["name"] == "Backlog" and issue["author"]["name"] == "Lane hermes"
@@ -888,7 +888,7 @@ def mine(rm, project=None):
         # T-651: a lane's cycle first -- what it is doing, then what is ready for it, then the backlogs
         issues.sort(key=lambda i: WORK_ORDER.index(i["status"]["name"]) if i["status"]["name"] in WORK_ORDER
                     else len(WORK_ORDER))
-        held = [i for i in issues if held_for_grooming(i)]
+        held = [i for i in issues if held_for_refinement(i)]
         issues = [i for i in issues if i not in held]
         print(f"{proj}: {len(issues)} open for {me['login']}"
               + (f" ({len(held)} more that Hermes opened, held until the user or refinement moves them)" if held else ""))

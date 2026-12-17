@@ -243,8 +243,8 @@ def measure(tix, cy, now, lanes, dial, prev=None):
 
 
 def paces(cy):
-    """{lane: its Agent Field Load, tickets finished a week} from the cycle's grooming.json; {} when it has none"""
-    got = read_json(folder(cy) / "grooming.json") or {}
+    """{lane: its Agent Field Load, tickets finished a week} from the cycle's refinement.json; {} when it has none"""
+    got = read_json(folder(cy) / "refinement.json") or {}
     return {l["lane"]: float(l.get("pace") or 0) for l in got.get("lanes", []) if l.get("lane") in FIELD_OF}
 
 

@@ -59,7 +59,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current (the flag's name is old: it reads PRAXIS)
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
-  python3 tools/groom.py propose --cycle R1C2F              # FRM refinement (T-651): the proposal the user picks from
+  python3 tools/refinement.py propose --cycle R1C2F         # FRM refinement (T-651): the proposal the user picks from
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it

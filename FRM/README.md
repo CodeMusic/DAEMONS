@@ -116,19 +116,18 @@ the dials, and the ShowCase shows what was finished. The user changes all three 
 THE COMPANY page; a Conductor with `tickets.py route T-n --lane theirs --to <lane>`. Work in hand moves only after a yes.
 
 **Refinement** (T-651): before each cycle the ops lane proposes what goes into the Cycle Backlog and the Revolution
-Backlog; the user picks on [FRM Refinement](https://claude.ai/artifact/NBjznGy4HbKQZBiAuSN35Y), a private page where a row
-left alone keeps the proposal. With no answer by the cycle's Monday, the proposal goes in as it stands.
+Backlog; the user picks on [FRM REFINEMENT](https://eudaimonia.daemons.codemusic.ca/refinement), an admin's page on EUDAIMONIA (E-129,
+T-879; in the CEREMONIES menu) where a row left alone keeps the proposal. With no answer by the cycle's Monday, the proposal goes in as it stands.
 
-- `python3 tools/groom.py propose --cycle R1C2F` ranks the backlog and writes `FRM/R1C2F Forward/grooming.json`, which is
-  published beside the page as `proposal.json` (the same page every cycle; its source is `FRM/grooming.html`).
+- `python3 tools/refinement.py propose --cycle R1C2F` ranks the backlog and writes `FRM/R1C2F Forward/refinement.json`,
+  which the page reads once it is on `main` here.
 - **The ranking**: the ticket's priority, then the marks a ticket already carries, then its age (the date it was asked for).
   A Forward cycle takes the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and
   waits for a check goes to the Horizon, which takes it first, with bugs; tickets that wait on the user and broad ones
   (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6, times the cycle's weeks), and the
   same number again for the Revolution, chosen the way its next cycle would choose.
-- **On the Monday** a session reads the page's `picks/<cycle>` and `picks/<cycle>/tickets` with ArtifactData, writes
-  them as `{"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}`, and runs
-  `python3 tools/groom.py apply --cycle R1C2F --picks P.json --write`: the cycle before's unfinished tickets carry
+- **On the Monday** a session runs `python3 tools/refinement.py apply --cycle R1C2F --write`, which reads the picks from
+  EUDAIMONIA and then shuts them: the cycle before's unfinished tickets carry
   over, a cycle pick becomes Ready for Development for its lane in the cycle's version, a Revolution pick becomes
   Revolution Backlog. It refuses to write before the Monday.
 - Lanes then see their cycle first: `tickets.py mine` lists In progress, Code Review, Ready for Development and then
@@ -289,7 +288,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 hour apart, following `tools/metronome_task.md`: `metronome.py tidy`; the plan's use (`get_usage`); `metronome.py due
 --take`, which gives the run one lane and takes its lock; and then **the run itself becomes that lane's session**, in its own
 worktree, titled `Lane <lane>: <ticket> <title>`, with the lane brief. With nothing due it ends. On a cycle's Monday the
-first run also does refinement's apply (`groom.py apply`, the picks read from the page as today).
+first run also does refinement's apply (`refinement.py apply`).
 *The spike (T-764, 2026-12-06)*: a scheduled run is not offered the tool that starts sessions. The design's fallback was a
 task per lane, but eight lanes every 20 minutes would be 576 sessions a day, nearly all of them with nothing to do; two tasks
 that each take whichever lane is due are 96, and two is the most that may run at once anyway.

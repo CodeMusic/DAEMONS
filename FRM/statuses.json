@@ -1,5 +1,5 @@
 {
-  "about": "T-757: Redmine's statuses, once (FRM/README.md, 'A ticket's way'). tickets.py, groom.py and EUDAIMONIA (its own copy, src/statuses.json) read this list instead of typing it; tools/check_statuses.py fails if Redmine or that copy differs. In the order a lane works them. group: working (in hand), queued (waiting to be picked up, nearest first), waiting (on an answer), blocked, aside, closed. phase: where it sits among PRAXIS's four. groom: place (grooming sorts it) or carry (it carries over from the cycle before). retired: a T-650 name kept for history.",
+  "about": "T-757: Redmine's statuses, once (FRM/README.md, 'A ticket's way'). tickets.py, refinement.py and EUDAIMONIA (its own copy, src/statuses.json) read this list instead of typing it; tools/check_statuses.py fails if Redmine or that copy differs. In the order a lane works them. group: working (in hand), queued (waiting to be picked up, nearest first), waiting (on an answer), blocked, aside, closed. phase: where it sits among PRAXIS's four. groom: place (grooming sorts it) or carry (it carries over from the cycle before). retired: a T-650 name kept for history.",
   "statuses": [
     { "name": "In progress", "group": "working", "phase": "doing", "groom": "carry" },
     { "name": "Code Review", "group": "working", "phase": "doing", "groom": "carry" },

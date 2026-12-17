@@ -103,9 +103,9 @@ class Numbers(unittest.TestCase):
         self.assertEqual((s[0]["scope"], s[0]["done"]), (3, 1))
         self.assertEqual((s[-1]["scope"], s[-1]["done"]), (4, 3))
 
-    def test_the_swells_pace_is_groomings_own_and_never_made_up(self):
+    def test_the_swells_pace_is_refinements_own_and_never_made_up(self):
         tix = [rs.Ticket(i, dict(VERSIONS), {v: k for k, v in ST.items()}) for i in world()]
-        self.assertNotIn("pace", rs.swell(tix, CY, NOW)[0])                   # no grooming, no line
+        self.assertNotIn("pace", rs.swell(tix, CY, NOW)[0])                   # no refinement, no line
         s = rs.swell(tix, CY, NOW, 14)
         self.assertEqual([d["pace"] for d in s], [2, 4, 6, 8, 10, 12, 14])    # its whole load by the last day
 

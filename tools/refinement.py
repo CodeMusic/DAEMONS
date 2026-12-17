@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""groom.py -- FRM refinement: what goes into the next cycle, and into the Revolution (T-651; FRM/README.md).
+"""refinement.py -- FRM refinement: what goes into the next cycle, and into the Revolution (T-651; FRM/README.md).
 
 The user, 2026-11-25: before each cycle the ops lane proposes, ranked by priority and then age, what goes into the
 Cycle Backlog and the Revolution Backlog; the user ticks it on a page; with no answer by the cycle's Monday, the top of
 the list goes in. Unfinished tickets of the cycle before carry into the new one.
 
-    python3 tools/groom.py propose --cycle R1C2F          # the proposal -> FRM/R1C2F Forward/grooming.json
-    python3 tools/groom.py apply --cycle R1C2F --picks P.json [--write]   # the user's picks into PRAXIS; dry run without --write
+    python3 tools/refinement.py propose --cycle R1C2F          # the proposal -> FRM/R1C2F Forward/refinement.json
+    python3 tools/refinement.py apply --cycle R1C2F [--write]   # the user's picks into PRAXIS; dry run without --write
 
-THE PAGE is FRM/grooming.html, published as a private artifact with the proposal beside it as proposal.json. The user's
-answers live in the artifact's db: `picks/<cycle>` (done: true when they finish) and `picks/<cycle>/tickets/<id>`
-({place: cycle | revolution | later, lane}). A session reads them with ArtifactData and writes them to P.json as
-{"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}, ...}}. A ticket with no pick keeps the proposal.
+THE PAGE is FRM REFINEMENT on EUDAIMONIA (/refinement, E-129): it reads the proposal from this checkout once it is on
+main, and keeps the user's picks. APPLY reads them there as the ops lane, and stops if it can't: a page that can't be read
+is never taken for one left unanswered. After writing it tells the page, which then takes no more. `--picks P.json` gives
+them from a file instead: {"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}, ...}}. A ticket with no
+pick keeps the proposal.
 
 THE PROPOSAL, per lane: its pace is what it closed since the cut-over to Redmine (PACE_FROM), per week. Half of that
 pace comes into the cycle as new tickets (at least 1, at most CYCLE_MOST); the other half is left for what the lane
@@ -120,7 +121,7 @@ def marks(issue):
         found.add("bug")
     if re.search(r"the user's call|waits? on the user|waiting on the user|for the user to |asks? the user", text, re.I):
         found.add("user")
-    if tk.held_for_grooming(issue):
+    if tk.held_for_refinement(issue):
         found.add("hermes")
     if ":" not in title and len(title.split()) <= 5:
         found.add("broad")
@@ -183,7 +184,7 @@ def propose(cycle_name, out=None, today=None):
         ticket_list.append({
             "id": key, "issue": i["id"], "project": project, "title": strip_id(i["subject"]),
             "lane": lane or suggest(i, project), "suggested": lane is None, "from": age(i),
-            "status": i["status"]["name"], "priority": i["priority"]["name"], "blocked": blocked or tk.held_for_grooming(i),   # T-719: never in by default, only by the user's pick
+            "status": i["status"]["name"], "priority": i["priority"]["name"], "blocked": blocked or tk.held_for_refinement(i),   # T-719: never in by default, only by the user's pick
             "version": (i.get("fixed_version") or {}).get("name"), "marks": marks(i),
         })
     number = lambda t: int(re.sub(r"\D", "", t["id"]) or 0)
@@ -230,7 +231,7 @@ def propose(cycle_name, out=None, today=None):
         "redmine": rm.url, "lanes": summary, "tickets": ticket_list,
         "unlaned": sum(t["suggested"] for t in ticket_list),
     }
-    path = Path(out) if out else cycle_folder(cy) / "grooming.json"
+    path = Path(out) if out else cycle_folder(cy) / "refinement.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     head = json.dumps({k: v for k, v in doc.items() if k != "tickets"}, ensure_ascii=False, indent=1)
     assert head.endswith("\n}")
@@ -259,10 +260,13 @@ def apply(cycle_name, picks_path, write, early=False):
         raise SystemExit(f"{cy['name']} starts {cy['start']}: applying now would carry {cycle_name}'s predecessor while it "
                          f"is still running. Wait for the Monday, or pass --early if the user asked for it.")
     prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
-    proposal = json.loads((cycle_folder(cy) / "grooming.json").read_text(encoding="utf-8"))
-    given = json.loads(Path(picks_path).read_text(encoding="utf-8")) if picks_path else {"done": False, "picks": {}}
-    picks = given.get("picks", {})
+    proposal = json.loads((cycle_folder(cy) / "refinement.json").read_text(encoding="utf-8"))
     rm = tk.Redmine("ops")
+    given = json.loads(Path(picks_path).read_text(encoding="utf-8")) if picks_path else \
+        tk.site(rm, tk.EUDAIMONIA, f"/api/refinement?cycle={cy['name']}")
+    if write and given.get("applied"):
+        raise SystemExit(f"{cy['name']}'s picks went into PRAXIS already ({given['applied']}): nothing written.")
+    picks = given["picks"]
     st, lanes = rm.statuses(), tk.lane_ids(rm)
     for want in ("Ready for Development",) + OPEN_PLACES:
         if want not in st:
@@ -338,6 +342,8 @@ def apply(cycle_name, picks_path, write, early=False):
     for key, issue_id, issue, note in plan:
         rm.call("PUT", f"/issues/{issue_id}.json", {"issue": {**issue, "notes": note}})
     print(f"written: {len(plan)} ticket(s)")
+    if not picks_path:
+        tk.site(rm, tk.EUDAIMONIA, "/api/refinement", {"cycle": cy["name"], "applied": True})
 
 
 def main():
@@ -345,10 +351,10 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("propose", help="rank the backlog and propose the next cycle and the Revolution")
     p.add_argument("--cycle", required=True, help="the cycle being refined: R1C2F, R1C3H, R2C1F ...")
-    p.add_argument("--out", help="where to write the proposal (default FRM/<cycle folder>/grooming.json)")
+    p.add_argument("--out", help="where to write the proposal (default FRM/<cycle folder>/refinement.json)")
     a = sub.add_parser("apply", help="the user's picks into PRAXIS (dry run without --write)")
     a.add_argument("--cycle", required=True)
-    a.add_argument("--picks", help='JSON {"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}')
+    a.add_argument("--picks", help='from a file, not from EUDAIMONIA: {"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}')
     a.add_argument("--write", action="store_true")
     a.add_argument("--early", action="store_true", help="apply before the cycle's Monday (only if the user asked)")
     # check_generators.py runs every tool bare and with --write: both only print what this tool does.
