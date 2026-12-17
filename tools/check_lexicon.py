@@ -1815,11 +1815,9 @@ def check_specialvar():
 
 
 #  T-707: FireRed's own nouns a player still reads. A reason means the user kept it; None means they have not said, and
-#  the check says so out loud each run without failing. UNNAMED is to be renamed, its new name not chosen yet: said,
-#  not failed. "rename" fails every place that still says it.
-UNNAMED = "unnamed"
+#  the check says so out loud each run without failing. "rename" fails every place that still says it.
 KEPT_NOUNS = {
-    "GAME CORNER": UNNAMED,
+    "GAME CORNER": "rename",     # DAEMICOM (the user, 2026-12-17)
     "S.S. ANNE": "an homage (the user, 2026-12-16)",
     "BIKE": "the user, 2026-12-16",
     "SAFARI": "THE WALLED GARDEN's old name, remembered (T-540)",
@@ -2172,7 +2170,6 @@ def main():
         print("  %s  %-12s %d time(s) in %d file(s): %s" % (
             "!!" if verdict == "rename" else "..", n, sum(where.values()), len(where),
             "to be renamed" if verdict == "rename"
-            else "to be renamed; the user has not picked its new name (T-707)" if verdict == UNNAMED
             else "kept: " + verdict if verdict
             else "FireRed's noun; the user has not said (T-707)"))
         if verdict == "rename":
