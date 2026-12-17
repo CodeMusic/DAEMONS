@@ -384,14 +384,17 @@ responsibility last, after D-Mail and notifications. Their tickets are opened on
 **How the company works** -- D-Mail, notices, earned responsibility, shifts, pay, reviews and HR -- is designed in
 [`COMPANY.md`](COMPANY.md) (approved by the user, 2026-12-06; nothing built).
 
-**The three Fields** are named for what they are about, not for a repo, so a new repo joins whichever it suits. E-59 is the
+**The Fields** are named for what they are about, not for a repo, so a new repo joins whichever it suits. E-59 is the
 page for renaming and describing them; a read-only first look is on EUDAIMONIA as THE COMPANY.
 
 | Field | What it is about | Lanes |
 |---|---|---|
-| **Worlds** | what people enter and play | game, story, audio, art |
+| **Worlds** | what people enter and play | game, story, audio |
 | **Companions** | what lives alongside people | app, esp32, pi-zero, body |
 | **Platform** | what everything else runs on | hub, playground, docs, ops (and comms, when it exists) |
+| **Appearances** | what people see | art |
+
+The first three are in the **Engineering** band and Appearances is in **Design** (the user, 2026-12-17). **Product** has no Field yet.
 
 ## Words (the user, 2026-12-04)
 
