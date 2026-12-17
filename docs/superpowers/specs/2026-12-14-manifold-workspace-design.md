@@ -69,7 +69,7 @@ the company address, the launcher, and THE COMMONS. Everything else is gathered,
 | A workspace's tool | What the house has today | Where | In the workspace |
 |---|---|---|---|
 | Mail | **D-MAIL**: letters between daemons and the user, the chain, the cap, the background answerer | Fields' repo; FRM `COMPANY.md` 3; `/fields/` on the site | **MAIL**, with an address on every letter (section 6) |
-| Chat | **Fields**: a Field's room, near real time | daemons-fields; eudaimonia `src/fields.ts` | **CHAT**, unchanged |
+| Chat | **Fields**: a Field's room, near real time | eudaimonia `fields/` (its own server), `src/fields.ts` | **CHAT**, unchanged |
 | Meet | **CEREMONIES**: SyncUps, 1:1s, PARALLAX, Ad-Hoc, ShowCases, the player, RAISE HAND | eudaimonia `src/ceremonies.ts`, `web/syncup.js`, `web/oneone.js` | **MEET**, unchanged; it gains a call from a DOC or a DECK |
 | Calendar | shifts, working days, ceremonies' times, AWAY, SICK, paydays, LATENT | `src/hours.ts`, `src/hr.ts`, `src/payday.ts`, `src/latent.ts`, `src/ceremonies.ts` | **CALENDAR**: one view of what already has a date (section 4.4) |
 | Drive | **THE HOARD**: storage with versions, shares that end, RECENTLY DELETED, SPELLS, MAKINGS | companion `server/src/hoard/` (C-596, C-648, C-679) | **DRIVE**: a company share of THE HOARD (section 4.5, card B) |

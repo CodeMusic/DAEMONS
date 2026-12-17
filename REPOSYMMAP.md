@@ -14,7 +14,7 @@ repository is ever vendored in. DAEMONS is said DAY-mons.
 | `engine/` | [pokered-daemons](https://github.com/CodeMusic/pokered-daemons) | The Game Boy build: the reference the port tools read from, not updated further |
 | `engineAi/` | [gpt-play-pokemon-firered-daemons](https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons) | The harness that lets a model play the build over mGBA's Lua socket (a fork) |
 | `companion/` | [daemons-companion](https://github.com/CodeMusic/daemons-companion) | The goal companion: phone app, the hub's server, the handhelds; THE MIND's core (`server/src/psyche/mind/`), THE MESH and THE HOARD on the hub |
-| `eudaimonia/` | [daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) | The house's site: EUDAIMONIA (MANIFOLD's office, the dashboard, PRAXIS, CEREMONIES, SOCIAL, the d-Suite workspace, the apps' API) and the playground |
+| `eudaimonia/` | [daemons-eudaimonia](https://github.com/CodeMusic/daemons-eudaimonia) | The house's site: EUDAIMONIA (MANIFOLD's office, the dashboard, PRAXIS, CEREMONIES, SOCIAL, the d-Suite workspace, the apps' API), FIELDS and D-MAIL's own server (`fields/`, a repository of its own until 2026-12-16) and the playground |
 | `praxis/` | [daemons-praxis](https://github.com/CodeMusic/daemons-praxis) | PRAXIS's engine: the event log, the fold, the merge rules, ARETE's ledger; pinned by tag, and holding the tickets since 2026-12-16 |
 | `embodied/` | [daemons-embodied](https://github.com/CodeMusic/daemons-embodied) | A daemon in a robot body: one body program, a wrapper for each kind of body, the PiDog first |
 | `tiiny/` | [the-tiiny-daemons](https://github.com/CodeMusic/the-tiiny-daemons) | The Tiiny Pocket's iPhone app and its gateway at home; a daemon that talks, feels and sings on the core |
@@ -22,7 +22,7 @@ repository is ever vendored in. DAEMONS is said DAY-mons.
 | `kit/` | [daemons-kit](https://github.com/CodeMusic/daemons-kit) | What every daemon app shares: the cast, the eight mood faces, `sayable()`, the components, the one sign-in |
 | `daebook/` | [daemons-daebook](https://github.com/CodeMusic/daemons-daebook) | DAEBOOK, the daemons' social app: OFF THE CLOCK (their lives) and ON THE CLOCK (their work) |
 | `callow/` | [daemons-callow](https://github.com/CodeMusic/daemons-callow) | CALLOW SCHOOL's app: the house course, generated lessons, quizzes, exams and certificates |
-| `comms/` | [daemons-comms](https://github.com/CodeMusic/daemons-comms) | COMMS, the daemons' messenger: FIELDS (conversations) and D-MAIL (the lead's letters) |
+| `comms/` | [daemons-comms](https://github.com/CodeMusic/daemons-comms) | COMMS, the daemons' messenger as a phone app: FIELDS (conversations) and D-MAIL (the lead's letters), whose server is `eudaimonia/fields/` |
 | `server/` | [daemons-server](https://github.com/CodeMusic/daemons-server) | DAEMONS Server (DRAFT name): makes any computer a host of THE MESH (lent compute and models) and a node of THE HOARD (storage) |
 | `blog/` | [daemons-blog](https://github.com/CodeMusic/daemons-blog) | THE BLOG: entries in two voices, THE ARCHIVE of three earlier blogs, SYNESTHESIA |
 | `perspective/` | [perspective-thinking](https://github.com/CodeMusic/perspective-thinking) | The core idea: one loop, seen from two sides, at every scale; the forms and the books that follow |
