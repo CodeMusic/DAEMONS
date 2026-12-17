@@ -32627,6 +32627,24 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-17T03:50:02Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1000005,
+       "notes": "**The user's answer** (*the user, 2026-12-16, on THE DASHBOARD*): **Keep it open and design NFC and LoRa links here**",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
+       }
       }
      ],
      "priority": {
@@ -32639,9 +32657,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 13,
+      "id": 2,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "In progress"
      },
      "subject": "C-222 A lobby beyond the tailnet, and proximity links",
      "total_estimated_hours": null,
@@ -32649,7 +32667,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-16T16:57:10Z",
+     "updated_on": "2026-12-17T03:50:02Z",
      "watchers": []
     },
     {
@@ -75467,7 +75485,6 @@
        "id": 926,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:53:54Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -75492,7 +75509,6 @@
        "id": 1371,
        "notes": "Claimed by lane-app on c489-book.",
        "private_notes": false,
-       "updated_on": "2026-12-01T04:32:51Z",
        "user": {
         "id": 10,
         "name": "Lane app"
@@ -75511,7 +75527,6 @@
        "id": 1490,
        "notes": "**Requesting Feedback From: @admin**\nA finished save opens THE FULL BOOK with no code, so the code must sit in the public app. Which?\n\nChoices:\n- The hub holds the book and checks the code or the flag\n- A soft easter egg; accept it\n- Drop the code; finishing the game opens it",
        "private_notes": false,
-       "updated_on": "2026-12-04T23:38:04Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -75530,10 +75545,20 @@
        "id": 1547,
        "notes": "The user, 2026-12-04, by multiple choice: **The hub holds the book and checks the code or the finished-save flag**; the app never carries the code.",
        "private_notes": false,
-       "updated_on": "2026-12-06T00:02:38Z",
        "user": {
         "id": 5,
         "name": "Claude sessions"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:54:25Z",
+       "details": [],
+       "id": 0,
+       "notes": "Merged to companion main (7f1a7de2): THE BOOK OF QUOTATIONS stands on YOUR OWN PAGES, filled as far as summoning has sung it. Left: THE FULL BOOK, held by the hub behind the code or the finished-save flag (the user, 2026-12-04). Not in a TestFlight build or on the hub yet.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
        }
       }
      ],
@@ -75557,7 +75582,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-06T00:02:38Z",
+     "updated_on": "2026-12-17T03:54:25Z",
      "watchers": []
     },
     {
@@ -109912,7 +109937,19 @@
      "estimated_hours": null,
      "id": 1479,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-17T03:54:27Z",
+       "details": [],
+       "id": 0,
+       "notes": "The design, docs/RETROID.md, is on companion main (93cbbf6d). Design only: no Android build or handheld mode is written yet.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -109933,7 +109970,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T04:30:54Z",
+     "updated_on": "2026-12-17T03:54:27Z",
      "watchers": []
     },
     {
@@ -120061,7 +120098,17 @@
        "id": 1971,
        "notes": "Claimed by lane-hub on c763-answerer.",
        "private_notes": false,
-       "updated_on": "2026-12-07T17:41:35Z",
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-17T02:24:35Z",
+       "details": [],
+       "id": 0,
+       "notes": "FIELDS lives in daemons-eudaimonia's fields/ now (T-790). This ticket's unfinished branch is on GitHub as daemons-eudaimonia lane/hub/C-763, as it was in daemons-fields (3 commits, files at the root). To carry on: from a new branch off main, git merge -X subtree=fields origin/lane/hub/C-763. Four files conflict: fields/LAYOUT.md, src/eudaimonia.ts, src/server.ts, web/dmail.css.",
+       "private_notes": false,
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -120088,7 +120135,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T17:41:35Z",
+     "updated_on": "2026-12-17T02:24:35Z",
      "watchers": []
     },
     {
@@ -127440,6 +127487,421 @@
       "name": "Job"
      },
      "updated_on": "2026-12-16T04:55:51Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "attachments": [],
+     "author": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "closed_on": "2026-12-17T03:33:37Z",
+     "created_on": "2026-12-17T03:31:52Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-810"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "808"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-hermes@5368f30d\ndaemons-companion@17c262d0\nDAEMONS@e66be503\ndaemons-eudaimonia@aacb49bc"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "daemons-hermes, daemons-hermes-skills, REPOSYMMAP.md"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**Hermes has a repository of its own** (*the user, 2026-12-16*): daemons-hermes (public, with its history) holds the two plugins, the MCP server, the brief and the design, out of the companion's seer/hermes; daemons-hermes-skills (private) holds the six creative skills, which were in no repository. Both clones, the link, the map and Hermes's config point there.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000009,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-17T03:33:37Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-hermes@5368f30d\ndaemons-companion@17c262d0\nDAEMONS@e66be503\ndaemons-eudaimonia@aacb49bc",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000004,
+       "notes": "Closed by lane-hub: daemons-hermes@5368f30d, daemons-companion@17c262d0, DAEMONS@e66be503, daemons-eudaimonia@aacb49bc.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "start_date": "2026-12-17",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "C-810 Hermes has a repository of its own",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-17T03:33:37Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "attachments": [],
+     "author": {
+      "id": 13,
+      "name": "Lane pi-zero"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-17T04:05:16Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-811"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "809"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "main"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "C-512, C-564 to C-568; daemons-DAEMICOM"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**The DAEMICOM's own program, for the TV: in daemons-DAEMICOM, its familiars in daemon-familiars/ (design first)** (*the user, 2026-12-16*): The user: it is a Pi device with a TV interface very different from the companion's, and the handhelds with screens work with it. Design the TV interface, what the familiars run and how they link, and whether the Pi boards' program moves out of companion/firmware/pizero or is shared. Takes in C-564, C-565, C-567 and C-568.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000011,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-17T04:05:20Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1159",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000012,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 13,
+        "name": "Lane pi-zero"
+       }
+      },
+      {
+       "created_on": "2026-12-17T04:05:21Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1220",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000014,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 13,
+        "name": "Lane pi-zero"
+       }
+      },
+      {
+       "created_on": "2026-12-17T04:05:21Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1221",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000016,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 13,
+        "name": "Lane pi-zero"
+       }
+      },
+      {
+       "created_on": "2026-12-17T04:05:22Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1223",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000018,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 13,
+        "name": "Lane pi-zero"
+       }
+      },
+      {
+       "created_on": "2026-12-17T04:05:23Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1224",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000020,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 13,
+        "name": "Lane pi-zero"
+       }
+      },
+      {
+       "created_on": "2026-12-17T04:12:25Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000022,
+       "notes": "Claimed by lane-pi-zero on main.",
+       "private_notes": false,
+       "user": {
+        "id": 13,
+        "name": "Lane pi-zero"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000011,
+       "issue_to_id": 1159,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000011,
+       "issue_to_id": 1220,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000011,
+       "issue_to_id": 1221,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000011,
+       "issue_to_id": 1223,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000011,
+       "issue_to_id": 1224,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-17",
+     "status": {
+      "id": 2,
+      "is_closed": false,
+      "name": "In progress"
+     },
+     "subject": "C-811 The DAEMICOM's own program, for the TV: in daemons-DAEMICOM, its familiars in daemon-familiars/ (design first)",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-17T04:12:25Z",
      "watchers": []
     }
    ],
@@ -178133,7 +178595,7 @@
       {
        "id": 4,
        "name": "Shown as",
-       "value": ""
+       "value": null
       },
       {
        "id": 5,
@@ -178183,12 +178645,12 @@
       {
        "id": 14,
        "name": "Extra cells",
-       "value": ""
+       "value": null
       },
       {
        "id": 15,
        "name": "Row tail",
-       "value": ""
+       "value": null
       }
      ],
      "description": "**ITS DREAMS: the companion's dreams reach the game** (*C-200, the user by multiple choice, 2026-10-28*) A third NOTEBOOK dream page beside YOUR DREAMS and HER DREAMS (bible 3.8): the carried daemon's dreams, each filed under a title of its own and **never explained**. **The words are a fixed DRAFT set in the ROM** (`docs/its_dreams.json`, exported to the companion) -- the companion writes only a dream's NUMBER at SYNC; the hub's AI dreams stay in the companion's journal. **They are dreamt while SUSPENDED** (SLEEP is SUSPENDED: never \"slept\"; suspension and resuming). Save: VAR_0x40D4 ITS_DREAM_PENDING (written by the companion, 0 none), 0x40D5 ITS_DREAM_NIGHTS (nights counted), 0x40D6-0x40D7 a 32-dream filed bitmap (the game's); filed at the first dawn after it arrives, as YOUR DREAMS are. Every word DRAFT, the titles approved by the user one by one. The companion's save write stays off until this lands. ***DRAFT BUILT 2026-10-28 (engine 6d04ef3df), for the user's review on the device***: *the save as agreed with the companion (C-200) replaces the layout above -- 0x40D4-0x40D7 are the COMPANION's (VAR_ITS_DREAM quality",
@@ -178215,7 +178677,6 @@
        "id": 807,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:53:40Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -178240,7 +178701,6 @@
        "id": 1811,
        "notes": "Groomed into the Revolution Backlog of R1 (the proposal, unanswered), for lane game.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:19Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -178265,7 +178725,6 @@
        "id": 2753,
        "notes": "Groomed into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026) (the proposal, unanswered), for lane game.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:55Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -178290,7 +178749,6 @@
        "id": 2782,
        "notes": "Claimed by lane-game on lane/game/T-462.",
        "private_notes": false,
-       "updated_on": "2026-12-14T14:45:03Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -178309,10 +178767,27 @@
        "id": 2783,
        "notes": "**Requesting Feedback From: @admin**\nITS DREAMS is built and current (16 dreams, every line fits, its_dreams.h matches). What is left is taking the DRAFT marks off once you have seen them on the device. Have you, and should they come off?\n\nChoices:\n- Seen it: take DRAFT off\n- Not yet: I'll look first\n- Seen it: some words change (say which)",
        "private_notes": false,
-       "updated_on": "2026-12-14T14:45:07Z",
        "user": {
         "id": 6,
         "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:51:04Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1000007,
+       "notes": "**The user's answer** (*the user, 2026-12-16, on THE DASHBOARD*): **Seen it: take DRAFT off**",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
        }
       }
      ],
@@ -178326,9 +178801,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 13,
+      "id": 2,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "In progress"
      },
      "subject": "T-462 ITS DREAMS: the companion's dreams reach the game",
      "total_estimated_hours": null,
@@ -178336,7 +178811,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T14:45:07Z",
+     "updated_on": "2026-12-17T03:51:04Z",
      "watchers": []
     },
     {
@@ -213435,7 +213910,6 @@
        "id": 754,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:53:35Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -213454,7 +213928,6 @@
        "id": 1795,
        "notes": "Groomed into the Revolution Backlog of R1 (the proposal, unanswered), for lane playground.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:17Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -213479,7 +213952,6 @@
        "id": 2764,
        "notes": "Groomed into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026) (the proposal, unanswered), for lane playground.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:55Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -213498,10 +213970,27 @@
        "id": 2784,
        "notes": "**Requesting Feedback From: @admin**\ndaemons-starr already holds everything this ticket names (the cake, the gate, the gallery, speaking photos, films, the keeper; 11 commits, last 0571a96 on 2026-12-03, no TODOs left in it). Close T-655 against those commits, or is something still to do?\n\nChoices:\n- Close it: it is done\n- Something remains (I will say what)\n- Leave it for me",
        "private_notes": false,
-       "updated_on": "2026-12-14T14:56:45Z",
        "user": {
         "id": 14,
         "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:50:47Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1000006,
+       "notes": "**The user's answer** (*the user, 2026-12-16, on THE DASHBOARD*): **Close it: it is done**",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
        }
       }
      ],
@@ -213515,9 +214004,9 @@
      },
      "start_date": "2026-11-26",
      "status": {
-      "id": 13,
+      "id": 2,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "In progress"
      },
      "subject": "T-655 STARR: a private gift site on the daemon network (daemons-starr, private repo) -- a cake that plays its song, a gated gallery, speaking photos and magic movies, every model on our own machines",
      "total_estimated_hours": null,
@@ -213525,7 +214014,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T14:56:45Z",
+     "updated_on": "2026-12-17T03:50:47Z",
      "watchers": []
     },
     {
@@ -214904,10 +215393,9 @@
       {
        "created_on": "2026-11-30T16:57:44Z",
        "details": [],
-       "id": 608,
+       "id": 0,
        "notes": "The user's choice, 2026-11-29 (companion docs/PROJECTS.md 14): grow PRAXIS into EUDAIMONIA rather than fork Redmine; Redmine stays the working tool until E-11. Build THE COPILOT and the persona library so they move across into EUDAIMONIA unchanged (no Redmine-only state).",
        "private_notes": false,
-       "updated_on": "2026-11-30T16:57:44Z",
        "user": {
         "id": 10,
         "name": "Lane app"
@@ -214926,7 +215414,6 @@
        "id": 750,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:53:35Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -214951,7 +215438,17 @@
        "id": 1380,
        "notes": "The user, 2026-11-30, by multiple choice: the hub thinks, in seconds (the companion's own persona; /api/ai/say now carries a talk's last six turns: companion e5ba8579, deployed to the hub); each person's talks kept privately in EUDAIMONIA (a PRAXIS space per person, reach HOME). Built and rehearsed 2026-12-01, NOT live: EUDAIMONIA's /api/copilot/say and /talks (src/copilot.ts, 5 tests; 130 pass, sandbox.test's 'a real run' failing before this too) and the plugin redmine_daemons_copilot (the pane at the right of every project page: a team member's Daemon or any by number, sprite from the people plugin, earlier talks to carry on). On a throwaway copy with the real hub: ROVERCUB on T-662 answered in 3.5 s and carried the talk on (1.2 s, remembered the question); ARTSAI by number about DAEMONS in 7.5 s, in its own voice. The rehearsal caught a 500 on every ticket page (a placeholder shorter than the route allows) and a 502 for someone else's talk (now 404): both fixed. Throwaway removed. To go live: merge the branch into eudaimonia main and restart the site; copy the plugin into ~/musai-services/redmine/plugins, restart redmine-app, turn the module on in the four projects.",
        "private_notes": false,
-       "updated_on": "2026-12-01T06:15:21Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:54:28Z",
+       "details": [],
+       "id": 0,
+       "notes": "The server half is on daemons-eudaimonia main (0815173), asked with the site's own sign-in instead of a Redmine key. There is no pane: Redmine's is retired, and EUDAIMONIA's is designed first under E-116. The old commit e88cd8f is kept on kept/copilot-redmine-key.",
+       "private_notes": false,
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -214978,7 +215475,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-01T06:15:21Z",
+     "updated_on": "2026-12-17T03:54:28Z",
      "watchers": []
     },
     {
@@ -222527,7 +223024,6 @@
        "id": 1915,
        "notes": "Claimed by lane-ops on main.",
        "private_notes": false,
-       "updated_on": "2026-12-07T17:19:15Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -222546,10 +223042,27 @@
        "id": 1922,
        "notes": "**Requesting Feedback From: @admin**\nFour of FireRed's own nouns are still in the game: GAME CORNER (10 lines), S.S. ANNE (15), BIKE (31) and SAFARI (2). check_lexicon now lists them every run. Which should be renamed?\n\nChoices:\n- Keep all four\n- Rename SAFARI only (THE WALLED GARDEN, T-540)\n- Rename SAFARI and S.S. ANNE\n- Rename all four",
        "private_notes": false,
-       "updated_on": "2026-12-07T17:19:46Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:52:58Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1000008,
+       "notes": "**The user's answer** (*the user, 2026-12-16, on THE DASHBOARD*): rename all but S.S. ANNA that is an omage, we can leave bike I guess too, so just rename game-corner, and safari",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
        }
       }
      ],
@@ -222563,9 +223076,9 @@
      },
      "start_date": "2026-12-01",
      "status": {
-      "id": 13,
+      "id": 2,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "In progress"
      },
      "subject": "T-707 checklexicon says the unrenamed nouns out loud",
      "total_estimated_hours": null,
@@ -222573,7 +223086,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T17:19:46Z",
+     "updated_on": "2026-12-17T03:52:58Z",
      "watchers": []
     },
     {
@@ -228196,7 +228709,6 @@
        "id": 1954,
        "notes": "Claimed by lane-ops on main.",
        "private_notes": false,
-       "updated_on": "2026-12-07T17:33:47Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -228215,10 +228727,27 @@
        "id": 2008,
        "notes": "**Requesting Feedback From: @admin**\nThe public companion repo holds every NOTEBOOK page, the dated ones included, as one readable data file (server/data/notebook.json), where the game has the player find them one by one: may it stay?\n\nChoices:\n- It may stay: they are the game's own words\n- Take the dated pages out of the public file: the companion reads them from a save's own game\n- Keep the titles, take every page's words out",
        "private_notes": false,
-       "updated_on": "2026-12-07T20:36:25Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:53:18Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1000009,
+       "notes": "**The user's answer** (*the user, 2026-12-16, on THE DASHBOARD*): **It may stay: they are the game's own words**",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
        }
       }
      ],
@@ -228232,9 +228761,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 13,
+      "id": 2,
       "is_closed": false,
-      "name": "Awaiting Feedback"
+      "name": "In progress"
      },
      "subject": "T-741 checksecrets over the four other public repos",
      "total_estimated_hours": null,
@@ -228242,7 +228771,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T20:36:25Z",
+     "updated_on": "2026-12-17T03:53:18Z",
      "watchers": []
     },
     {
@@ -236561,7 +237090,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-17T02:24:35Z",
      "created_on": "2026-12-07T03:35:08Z",
      "custom_fields": [
       {
@@ -236587,7 +237116,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@ecc67b399\nDAEMONS@99927616b"
       },
       {
        "id": 6,
@@ -236646,7 +237175,43 @@
      "estimated_hours": null,
      "id": 1678,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-17T02:24:34Z",
+       "details": [],
+       "id": 0,
+       "notes": "The user, 2026-12-16: FIELDS moves into daemons-eudaimonia as fields/ instead of a repository of its own (this reverses 6 December's choice). Moved with its history in PR 76, every version scanned first; the login agent runs it from there on 4743, its conversations and letters copied and counted the same. ./bindEudaimonia.sh fields starts it.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-17T02:24:35Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@ecc67b399\nDAEMONS@99927616b",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000003,
+       "notes": "Closed by lane-playground: daemons-eudaimonia@ecc67b399, DAEMONS@99927616b.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -236657,9 +237222,9 @@
      },
      "start_date": "2026-12-07",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "T-790 FIELDS: the public repo and running it always",
      "total_estimated_hours": null,
@@ -236667,7 +237232,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-07T03:35:08Z",
+     "updated_on": "2026-12-17T02:24:35Z",
      "watchers": []
     },
     {
@@ -275950,7 +276515,19 @@
      "estimated_hours": null,
      "id": 1000008,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-17T03:54:29Z",
+       "details": [],
+       "id": 0,
+       "notes": "THE COPILOT's server half is ready on main (0815173): POST /api/copilot/say, GET /api/copilot/talks. Only its pane needs the design.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -275971,7 +276548,181 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-17T01:35:36Z",
+     "updated_on": "2026-12-17T03:54:29Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": "2026-12-17T03:54:24Z",
+     "created_on": "2026-12-17T03:51:50Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-117"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "117"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@da4f3b9\nDAEMONS@5a71251e"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      }
+     ],
+     "description": "**RESONANCE: the Revolution and the year, the expected pace on THE SWELL, DID IT HELP?, and 1:1s kept to an admin** (*the user, 2026-12-16*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000010,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-17T03:54:22Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000010,
+       "notes": "Claimed by lane-playground on main.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-17T03:54:24Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@da4f3b9\nDAEMONS@5a71251e",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000011,
+       "notes": "Closed by lane-playground: eudaimonia@da4f3b9, DAEMONS@5a71251e.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-17",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "E-117 RESONANCE: the Revolution and the year, the expected pace on THE SWELL, DID IT HELP?, and 1:1s kept to an admin",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-17T03:54:24Z",
      "watchers": []
     }
    ],
