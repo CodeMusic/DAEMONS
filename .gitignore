@@ -67,6 +67,15 @@ embodied
 tiiny
 # daemons-site (2026-11-30): the public front door at daemons.codemusic.ca, its own repo, symlinked too
 site
+# the rest of the house (the user, 2026-12-16; REPOSYMMAP.md): each its own repo, symlinked by setup.sh step 9
+praxis
+kit
+daebook
+callow
+comms
+server
+blog
+perspective
 
 # the bridge venv -- rebuilt by ./bindDaemons.sh --ai when absent
 ai/bridgevenv/
