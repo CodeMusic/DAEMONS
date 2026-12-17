@@ -870,7 +870,7 @@ def asked_of(rm, lane):
 
 def held_for_grooming(issue):
     """T-719: Hermes opens tickets from texts and transcripts, words nobody here wrote, so one is not decided work until
-    the user or grooming moves it out of Backlog."""
+    the user or refinement moves it out of Backlog."""
     return issue["status"]["name"] == "Backlog" and issue["author"]["name"] == "Lane hermes"
 
 
@@ -891,7 +891,7 @@ def mine(rm, project=None):
         held = [i for i in issues if held_for_grooming(i)]
         issues = [i for i in issues if i not in held]
         print(f"{proj}: {len(issues)} open for {me['login']}"
-              + (f" ({len(held)} more that Hermes opened, held until the user or grooming moves them)" if held else ""))
+              + (f" ({len(held)} more that Hermes opened, held until the user or refinement moves them)" if held else ""))
         try:   # T-844: a hint where another lane worked lately; never a reason for `mine` to fail
             hints = mine_hints(rm, issues)
         except Exception:

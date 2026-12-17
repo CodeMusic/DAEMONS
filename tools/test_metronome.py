@@ -307,6 +307,12 @@ class Kept(unittest.TestCase):
         self.assertIsNone(m.to_groom("R1C2F", {**state(), "groomed": ["R1C2F"]}))
         self.assertIsNone(m.to_groom("R9C1F", state()))
 
+    def test_refinement_waits_for_the_picks_deadline(self):
+        at = m.datetime.datetime.fromisoformat
+        self.assertIsNone(m.to_groom("R2C1F", state(), at("2026-12-21T00:05")))
+        self.assertIsNone(m.to_groom("R2C1F", state(), at("2026-12-21T09:59")))
+        self.assertEqual(m.to_groom("R2C1F", state(), at("2026-12-21T10:00")), "R2C1F")
+
     def test_the_brief_fills_in(self):
         for kind in m.KINDS:
             b = m.brief(m.candidate(kind, "ops", issue("T-1"), "k"))

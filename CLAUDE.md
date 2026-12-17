@@ -59,7 +59,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current (the flag's name is old: it reads PRAXIS)
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
-  python3 tools/groom.py propose --cycle R1C2F              # FRM grooming (T-651): the proposal the user picks from
+  python3 tools/groom.py propose --cycle R1C2F              # FRM refinement (T-651): the proposal the user picks from
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
@@ -73,7 +73,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   question waits, `asked` lists it, and a session that finds one waiting on its lane answers it with `answer`. Work that
   needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits.
   **A ticket's way** (T-650,
-  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; grooming moves it to *Revolution Backlog*, *Cycle Backlog*
+  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; refinement moves it to *Revolution Backlog*, *Cycle Backlog*
   and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
   decision are retired names, kept only for history.
   Off the tailnet (a cloud session) the tool says the tracker is unreachable: read the mirror, change nothing, and say
