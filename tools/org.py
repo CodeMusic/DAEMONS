@@ -22,8 +22,9 @@ FIRST = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp
 FIELDS = {f: list(ls) for f, ls in FIRST.items()}
 FIELD_OF = {lane: f for f, ls in FIRST.items() for lane in ls}
 CONDUCTORS = {}                                   # {Field: its Resolution Conductor's lane}, where one is known
+WORKERS = {}                                      # {lane: what works it}, E-121: claude unless it says another
 LANE = re.compile(r"[a-z][a-z0-9-]{0,19}")
-NAME = re.compile(r"[^\s./\\][^/\\\x00-\x1f]{0,39}")  # a Field's name is a folder's too (FRM/<cycle>/syncups/<Field>)
+NAME = re.compile(r"[^\s./\\,][^/\\,\x00-\x1f]{0,39}")  # a folder too (FRM/<cycle>/syncups/<Field>), and listed by commas (adhoc.py)
 
 
 def kept():
@@ -31,7 +32,7 @@ def kept():
 
 
 def read(org):
-    """({Field: lanes}, {Field: conductor}) from what the site says; None unless every lane in it is in one Field only.
+    """({Field: lanes}, {Field: conductor}, {lane: worker}) from what the site says; None unless every lane in it is in one Field only.
     A Field with no lane yet has nobody to seat, so it is left out."""
     fields, conductors, seen = {}, {}, set()
     try:
@@ -44,19 +45,20 @@ def read(org):
                 fields[name] = lanes
                 if f.get("conductor") in lanes:
                     conductors[name] = f["conductor"]
-    except (KeyError, TypeError):
+        workers = {str(l): str(w) for l, w in (org.get("workers") or {}).items()}
+    except (AttributeError, KeyError, TypeError):
         return None
-    return (fields, conductors) if fields else None
+    return (fields, conductors, workers) if fields else None
 
 
 def use(got):
-    for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1])):
+    for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1]), (WORKERS, got[2] if len(got) > 2 else {})):
         mine.clear()
         mine.update(new)
 
 
 def refresh():
-    """Bring FIELDS, FIELD_OF and CONDUCTORS current. Says where from: site, kept or first."""
+    """Bring FIELDS, FIELD_OF, CONDUCTORS and WORKERS current. Says where from: site, kept or first."""
     if os.environ.get("DAEMONS_ORG") == "first":
         return "first"
     try:

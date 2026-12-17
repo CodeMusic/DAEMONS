@@ -48,7 +48,7 @@ the month, and it spends a credit. Each call takes off the first planned month a
 | Revolution 2, Cycle 1 (Forward) | R2C1F |
 
 Presentations and demos say the long name, with the dates the cycle ran in smaller text beneath it. Each cycle is a
-Redmine version (T-582's "a version per loop"), and every ticket reviewed in a demo carries its cycle. **Made by
+version in PRAXIS (T-582's "a version per loop"), and every ticket reviewed in a demo carries its cycle. **Made by
 T-647**: a version of the cycle's short name in each of the four projects (one shared across projects needs an admin),
 due on its Sunday, its long name and dates in the description; R1's three were made on 30 November.
 
@@ -103,10 +103,17 @@ Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Pr
 | **Awaiting Feedback** | a question is posted (below); it returns to In Progress with the answer as a comment |
 
 Blocked, Deferred, Closed and Superseded stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
-2026**: the new statuses in Redmine (`tools/redmine_setup_tickets.rb`, Backlog the default), every Ready ticket moved to
+2026**: the new statuses (`FRM/statuses.json`, Backlog the default), every Ready ticket moved to
 Backlog and every Needs decision to Awaiting Feedback; `tickets.py new` opens in Backlog and `ask` sets Awaiting
 Feedback, and EUDAIMONIA's dashboard counts Code Review as work in hand and lists the backlogs as NEXT, nearest first.
-Redmine keeps the name *In progress* (one word changed in five places for nothing).
+The tracker keeps the name *In progress* (one word changed in five places for nothing).
+
+**Where a ticket goes** (DRAFT, E-119; the user, 2026-12-17): PRAXIS holds the tickets, and each says which **band**, **Field**
+and **lane** it is with. Product says which band it is for, the band's Navigator which Field, and that Field's Resolution
+Conductor puts it in the current cycle if there is room, or in a backlog. Grooming moves it from the Backlog to the
+Revolution Backlog and the Cycle Backlog (the game plan gives it points); by then it has a lane. The Retro's feedback turns
+the dials, and the ShowCase shows what was finished. The user changes all three on the ticket's page in EUDAIMONIA, or on
+THE COMPANY page; a Conductor with `tickets.py route T-n --lane theirs --to <lane>`. Work in hand moves only after a yes.
 
 **Grooming** (T-651): before each cycle the ops lane proposes what goes into the Cycle Backlog and the Revolution
 Backlog; the user picks on [FRM Grooming](https://claude.ai/artifact/NBjznGy4HbKQZBiAuSN35Y), a private page where a row
@@ -114,7 +121,7 @@ left alone keeps the proposal. With no answer by the cycle's Monday, the proposa
 
 - `python3 tools/groom.py propose --cycle R1C2F` ranks the backlog and writes `FRM/R1C2F Forward/grooming.json`, which is
   published beside the page as `proposal.json` (the same page every cycle; its source is `FRM/grooming.html`).
-- **The ranking**: Redmine's priority, then the marks a ticket already carries, then its age (the date it was asked for).
+- **The ranking**: the ticket's priority, then the marks a ticket already carries, then its age (the date it was asked for).
   A Forward cycle takes the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and
   waits for a check goes to the Horizon, which takes it first, with bugs; tickets that wait on the user and broad ones
   (a short name with no task in it) come last. Each lane is offered half its weekly pace as new tickets (1 to 6, times the cycle's weeks), and the
@@ -174,7 +181,7 @@ to close it anyway). Not yet on THE DASHBOARD: a Code Review that tags the user 
 **Agents talking, on the dashboard.** A small widget with the number of active agent-to-agent questions. A click opens
 a modal listing them (**active**, or **all** by a toggle): one row each, thick enough for two lines -- the question,
 truncated, with the asking daemon's sprite to its left, and under it the answer, truncated, beside the answering
-daemon's sprite. The ticket's small number heads the row and links to Redmine. A click on a row shows it in full in the
+daemon's sprite. The ticket's small number heads the row and opens the ticket. A click on a row shows it in full in the
 same modal, a back arrow top left to the list; every modal has an **X** top right and **[Full View]** to open it in a
 new tab.
 
@@ -254,7 +261,7 @@ piling up work faster than the user can review it; two sessions edit one checkou
 ### The three parts
 
 **1. `tools/metronome.py`: the decision, with no model.** Everything the metronome decides, a script decides, so it
-is cheap, testable and the same every time. It reads Redmine through `tickets.py`'s own functions.
+is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`'s own functions.
 
 - `metronome.py due [--usage-5h P --usage-week P]` prints, as JSON, the lanes to wake and why (the ticket, and
   whether it is an answered question, a review asked of the lane, or Ready work), and every lane skipped and why.
@@ -515,7 +522,7 @@ each area.
 
 ## QA
 
-Three QA lanes, each its own Redmine user and daemon, for areas that do not block each other: **the game** (the ROMs),
+Three QA lanes, each its own PRAXIS user and daemon, for areas that do not block each other: **the game** (the ROMs),
 **the companion** (app, hub, boards) and **the site** (EUDAIMONIA). A QA lane reads a closed ticket and its acceptance
 criteria and tests it -- a sanity check, a scripted play route, or a full feature check -- **after** the release, never
 holding it; a failure reopens the ticket or opens a bug. Its notes appear in the cycle's demo.

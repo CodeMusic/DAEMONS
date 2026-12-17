@@ -196,7 +196,7 @@ def main(argv=None):
     ap.add_argument("role", choices=("engineer", "conductor", "navigator"))
     ap.add_argument("who", nargs="?", help="the lane (engineer) or the Field (conductor)")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--live", action="store_true", help="read Redmine, not the nightly export")
+    ap.add_argument("--live", action="store_true", help="read PRAXIS, not the nightly export")
     ap.add_argument("--offline", action="store_true", help="ask neither gh nor EUDAIMONIA")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)

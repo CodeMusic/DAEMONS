@@ -14,7 +14,7 @@ import resonance  # noqa: E402
 import retro  # noqa: E402
 import syncup  # noqa: E402
 
-NOW = {"fields": [{"name": "Worlds", "lanes": ["game", "story", "audio"], "conductor": "game"},
+NOW = {"workers": {"art": "tiiny", "game": "claude"}, "fields": [{"name": "Worlds", "lanes": ["game", "story", "audio"], "conductor": "game"},
                   {"name": "Forms", "lanes": ["art"], "conductor": None},
                   {"name": "Intake", "lanes": []}]}
 
@@ -40,6 +40,7 @@ class TheOrg(unittest.TestCase):
         for tool in (syncup, retro, resonance):
             self.assertEqual(tool.FIELDS, {"Worlds": ["game", "story", "audio"], "Forms": ["art"]})
         self.assertEqual((resonance.FIELD_OF["art"], syncup.field_of("forms"), org.CONDUCTORS), ("Forms", "Forms", {"Worlds": "game"}))
+        self.assertEqual(org.WORKERS["art"], "tiiny")
 
     def test_away_it_is_as_last_said_then_as_first_named(self):
         with self.site(SystemExit(3)):

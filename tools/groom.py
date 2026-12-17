@@ -6,7 +6,7 @@ Cycle Backlog and the Revolution Backlog; the user ticks it on a page; with no a
 the list goes in. Unfinished tickets of the cycle before carry into the new one.
 
     python3 tools/groom.py propose --cycle R1C2F          # the proposal -> FRM/R1C2F Forward/grooming.json
-    python3 tools/groom.py apply --cycle R1C2F --picks P.json [--write]   # the user's picks into Redmine; dry run without --write
+    python3 tools/groom.py apply --cycle R1C2F --picks P.json [--write]   # the user's picks into PRAXIS; dry run without --write
 
 THE PAGE is FRM/grooming.html, published as a private artifact with the proposal beside it as proposal.json. The user's
 answers live in the artifact's db: `picks/<cycle>` (done: true when they finish) and `picks/<cycle>/tickets/<id>`
@@ -266,7 +266,7 @@ def apply(cycle_name, picks_path, write, early=False):
     st, lanes = rm.statuses(), tk.lane_ids(rm)
     for want in ("Ready for Development",) + OPEN_PLACES:
         if want not in st:
-            raise SystemExit(f"Redmine has no status {want!r}: T-650's statuses first (tools/redmine_setup_tickets.rb)")
+            raise SystemExit(f"PRAXIS has no status {want!r} (FRM/statuses.json)")
     versions = {p: rm.versions(p) for p in tk.PROJECT_OF.values()}
     missing = [p for p, v in versions.items() if cy["name"] not in v]
     if missing:
@@ -346,7 +346,7 @@ def main():
     p = sub.add_parser("propose", help="rank the backlog and propose the next cycle and the Revolution")
     p.add_argument("--cycle", required=True, help="the cycle being groomed: R1C2F, R1C3H, R2C1F ...")
     p.add_argument("--out", help="where to write the proposal (default FRM/<cycle folder>/grooming.json)")
-    a = sub.add_parser("apply", help="the user's picks into Redmine (dry run without --write)")
+    a = sub.add_parser("apply", help="the user's picks into PRAXIS (dry run without --write)")
     a.add_argument("--cycle", required=True)
     a.add_argument("--picks", help='JSON {"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}}}')
     a.add_argument("--write", action="store_true")

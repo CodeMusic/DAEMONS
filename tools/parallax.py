@@ -31,7 +31,7 @@ WHAT: no status, three questions (the FRM book, World 4); made as a 1:1 is, reco
 time from each daemon's brief (tools/brief.py). With a person only the daemon's opener is made; the rest is live on the
 site. Each ends with what each carries home, and whether it sparked anything. A carry-home line that sparked is offered
 to the user in WAITING ON YOU as an idea for the next ThinkUp (the company log's IDEA, written as the daemon's lane);
-one the user takes becomes a ticket in the Backlog (--file-ideas, run by the metronome where Redmine answers). A
+one the user takes becomes a ticket in the Backlog (--file-ideas, run by the metronome where PRAXIS answers). A
 Parallax decides nothing. Every word DRAFT; every line respelled (daymon) for the voice only.
 """
 import argparse
@@ -368,7 +368,7 @@ def main(argv=None):
     ap.add_argument("--request", metavar="A", help="REQUESTED: one asked for by hand, outside the plan")
     ap.add_argument("--with", dest="with_", metavar="B", help="with --request: who with (a lane, or navigator for you)")
     ap.add_argument("--frequency", choices=sorted(FREQS), help="instead of THE DIALS'")
-    ap.add_argument("--file-ideas", action="store_true", help="the ideas you took, into the Backlog (needs Redmine)")
+    ap.add_argument("--file-ideas", action="store_true", help="the ideas you took, into the Backlog (needs PRAXIS)")
     ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)

@@ -51,17 +51,17 @@ def ready(lane, n=1, where=""):
     return m.candidate("ready", lane, issue(f"T-{n}", lane, n=n, where=where), f"ready:T-{n}:R1C2F")
 
 
-class TakeRouted(unittest.TestCase):
-    def test_each_lane_takes_its_own_and_a_failure_stops_nobody(self):
-        def redmine(lane):
-            if lane == "art":
-                raise SystemExit("no key")
-            return lane
-        def take(rm):
-            if rm == "hub":
-                raise RuntimeError("EUDAIMONIA is away")
-            return ["T-1"] if rm == "story" else []
-        self.assertEqual(m.take_routed({"story": 1, "art": 2, "hub": 3, "game": 4}, redmine, take), {"story": ["T-1"]})
+class Unrun(unittest.TestCase):
+    def test_only_claudes_seats_are_woken(self):
+        m.org.WORKERS.update({"art": "tiiny", "ops": "claude"})
+        try:
+            away = m.unrun()
+        finally:
+            m.org.WORKERS.clear()
+        self.assertEqual(list(away), ["art"])
+        wake, skip, _ = decide([ready("art", 1), ready("ops", 2)], away=away)
+        self.assertEqual([c["lane"] for c in wake], ["ops"])
+        self.assertIn("no runner", skip["art"])
 
 
 class Candidates(unittest.TestCase):

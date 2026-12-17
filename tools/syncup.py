@@ -19,7 +19,7 @@ an answer). A lane with nothing in any of them passes in one line. The words are
 line may be edited by hand and voiced again; every word is DRAFT and every line is respelled (daymon) for the voice only.
 
 The tickets are read from the nightly export (docs/tickets/redmine-export.json, T-581), which the metronome's first wake
-comes after; --live reads Redmine itself.
+comes after; --live reads PRAXIS itself.
 
 W is the week of the cycle, from 1; D the day of the week, from 0 (Sunday), as the site colours them (the user,
 2026-12-13).
@@ -394,7 +394,7 @@ def main(argv=None):
     ap.add_argument("--voice", action="store_true", help="with --write: and the voices")
     ap.add_argument("--park", action="store_true", help="with --voice: a talk left parked opens a CONSULT in its ticket (T-837)")
     ap.add_argument("--doc", action="store_true", help="with --write: and the minutes as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
-    ap.add_argument("--live", action="store_true", help="read Redmine, not the nightly export")
+    ap.add_argument("--live", action="store_true", help="read PRAXIS, not the nightly export")
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--offline", action="store_true", help="don't ask EUDAIMONIA (no Conductors, every day a working day)")
     a = ap.parse_args(argv)

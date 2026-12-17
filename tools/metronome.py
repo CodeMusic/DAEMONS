@@ -27,8 +27,6 @@ PARALLAX (T-841, tools/parallax.py) and the ideas you took from them into the Ba
 (T-852, tools/resonance.py), and once a cycle has ended its LINER NOTES (T-853):
 ~/.daemons/metronome/syncup-<day> says it was started, and syncup.log what it said.
 """
-import io
-import contextlib
 import argparse
 import datetime
 import fcntl
@@ -43,6 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import groom  # noqa: E402
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
@@ -408,20 +407,10 @@ def syncups(day=None):
     return True
 
 
-def take_routed(lanes, redmine=None, take=None):
-    """THE ROUTE (EUDAIMONIA's routing.ts): each lane takes what a Navigator or its Conductor sent it, so the ticket is its
-    own in Redmine before anyone is woken. Its status is left alone: a ticket still wakes a lane only once it is Ready for
-    Development in this cycle. A lane with no key, or a site that is away, takes nothing and stops nothing."""
-    took = {}
-    for lane in sorted(lanes):
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                got = (take or tk.take)((redmine or tk.Redmine)(lane))
-        except (SystemExit, Exception):   # no key for the lane, EUDAIMONIA away, Redmine refusing one ticket
-            continue
-        if got:
-            took[lane] = got
-    return took
+def unrun():
+    """E-121: the lanes whose seat on THE COMPANY is worked by something other than Claude. Nothing runs those yet."""
+    org.refresh()
+    return {lane: f"worked by {who}, which has no runner yet" for lane, who in org.WORKERS.items() if who != "claude"}
 
 
 def due(args):
@@ -445,7 +434,6 @@ def due(args):
     rm = tk.Redmine("ops")
     lanes = tk.lane_ids(rm)
     by_user = {u: l for l, u in lanes.items()}
-    routed = take_routed(lanes) if args.take else {}   # before the tickets are read, so what was taken is seen as the lane's
     issues = groom.all_issues(rm, "status_id=open&sort=id")
     full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
@@ -455,7 +443,7 @@ def due(args):
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
     closed, fermata = working_hours(rm, on)
-    away = away_lanes(rm, on)
+    away = {**away_lanes(rm, on), **unrun()}
     for lane in sorted(lanes):
         if failing(state, lane, now):
             if args.take and call_in_sick(lane):
@@ -479,7 +467,7 @@ def due(args):
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), **({"taken from THE ROUTE": routed} if routed else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
                       "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
