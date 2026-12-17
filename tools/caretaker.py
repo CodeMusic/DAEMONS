@@ -20,6 +20,8 @@
 It never touches conversations, uncommitted work, or any folder not named here. This Mac's choices are in
 ~/.daemons/caretaker.json: {"archive": "/Volumes/X/Folder", "volume": "/Volumes/X", "share": "smb://user@host/X",
 "song_maker": true, "alerts": "user@host"} -- "alerts" is where a warning is left for Hermes to send; left out, it is this Mac.
+"python" is the one launchd runs, for a Mac where macOS refuses the usual one the files: with Xcode chosen, /usr/bin/python3
+counts as Xcode in Full Disk Access.
 """
 import argparse
 import filecmp
@@ -318,13 +320,14 @@ def downloads(conf, folder=None, now=None):
 
 # ---- launchd ---------------------------------------------------------------------------------------------------------
 def install():
+    python = read(HOME / "caretaker.json", {}).get("python", "/usr/bin/python3")
     agents, log = Path.home() / "Library" / "LaunchAgents", str(Path.home() / "Library" / "Logs" / "caretaker.log")
     for label, args, when in (("ca.codemusic.caretaker", ["--act"], {"StartInterval": 1800, "RunAtLoad": True}),
                               ("ca.codemusic.caretaker-night", ["--night", "--act"],
                                {"StartCalendarInterval": {"Hour": 4, "Minute": 10}})):
         path = agents / f"{label}.plist"
         path.write_bytes(plistlib.dumps({
-            "Label": label, "ProgramArguments": ["/usr/bin/python3", str(Path(__file__).resolve()), *args], **when,
+            "Label": label, "ProgramArguments": [python, str(Path(__file__).resolve()), *args], **when,
             "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"}, "LowPriorityIO": True,
             "ProcessType": "Background", "StandardOutPath": log, "StandardErrorPath": log}))
         run("launchctl", "bootout", f"gui/{os.getuid()}/{label}")
