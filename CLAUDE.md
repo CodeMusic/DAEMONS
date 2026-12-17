@@ -156,10 +156,10 @@ and a DAEMONS mode, and the gateway beside the Tiiny that it reaches home throug
 CodeMusic/the-tiiny-daemons -- **nothing personal goes in it, and no key.** Its tickets are the companion's `C-` ids.
 
 **daemons-praxis** (2026-11-20, C-435) is PRAXIS's engine, out of the companion with its history: the event log, the
-fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It has **no symlink here and needs
-none**: the companion's server and app pin it by tag (`@daemons/praxis` in their `package.json`), and npm fetches it.
-To change the engine, work in `~/Projects/daemons-praxis` (its `CLAUDE.md`), tag it, then move both of the companion's
-pins in one commit; EUDAIMONIA will pin it the same way. Every event carries its format, so a phone and a hub on
+fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It is linked here as `praxis/`, but
+**the companion does not read it through the link**: its server and app pin it by tag (`@daemons/praxis` in their
+`package.json`), and npm fetches it. To change the engine, work in `praxis/` (its `CLAUDE.md`), tag it, then move both
+of the companion's pins in one commit; EUDAIMONIA will pin it the same way. Every event carries its format, so a phone and a hub on
 different builds can still sync. Public at CodeMusic/daemons-praxis -- **nothing personal goes in it.** Its tickets are
 the companion's `C-` ids.
 
