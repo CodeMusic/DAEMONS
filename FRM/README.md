@@ -368,7 +368,7 @@ responsibility last, after D-Mail and notifications. Their tickets are opened on
   far; Product is a likely next one. Bands can entangle too.
 - **Unified Field** (the whole department together): all of a Band's Fields acting as one.
 - **Manifold** (the whole company): every Band, plus the space they work in.
-- **Resolution Conductor** (technical lead): leads a Field, and works in one of its lanes.
+- **Resolution Conductor** (technical lead): a daemon, who leads a Field and owns one of its lanes. The role is the daemon's, never the lane's (E-123).
 - **Cadence Conductor** (schedule lead): keeps a Band's schedule and alignment.
 - **Navigator** (manager): **one for all the Fields, and for now that is the user.** It is a setting, so it may become one
   per Field, or one per Band once there is more than Engineering. The Conductors send daemons' letters up to the user,

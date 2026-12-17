@@ -21,7 +21,8 @@ FIRST = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp
          "Platform": ["hub", "playground", "docs", "ops"]}
 FIELDS = {f: list(ls) for f, ls in FIRST.items()}
 FIELD_OF = {lane: f for f, ls in FIRST.items() for lane in ls}
-CONDUCTORS = {}                                   # {Field: its Resolution Conductor's lane}, where one is known
+CONDUCTORS = {}                                   # {Field: the lane its Resolution Conductor, a daemon, works in}, where one is known
+DAEMONS = {}                                      # {lane: its employed daemon's name}, E-123
 WORKERS = {}                                      # {lane: what works it}, E-121: claude unless it says another
 LANE = re.compile(r"[a-z][a-z0-9-]{0,19}")
 NAME = re.compile(r"[^\s./\\,][^/\\,\x00-\x1f]{0,39}")  # a folder too (FRM/<cycle>/syncups/<Field>), and listed by commas (adhoc.py)
@@ -32,7 +33,7 @@ def kept():
 
 
 def read(org):
-    """({Field: lanes}, {Field: conductor}, {lane: worker}) from what the site says; None unless every lane in it is in one Field only.
+    """({Field: lanes}, {Field: conductor}, {lane: worker}, {lane: daemon}) from what the site says; None unless every lane in it is in one Field only.
     A Field with no lane yet has nobody to seat, so it is left out."""
     fields, conductors, seen = {}, {}, set()
     try:
@@ -46,19 +47,26 @@ def read(org):
                 if f.get("conductor") in lanes:
                     conductors[name] = f["conductor"]
         workers = {str(l): str(w) for l, w in (org.get("workers") or {}).items()}
+        daemons = {str(l): str(n) for l, n in (org.get("daemons") or {}).items()}
     except (AttributeError, KeyError, TypeError):
         return None
-    return (fields, conductors, workers) if fields else None
+    return (fields, conductors, workers, daemons) if fields else None
 
 
 def use(got):
-    for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1]), (WORKERS, got[2] if len(got) > 2 else {})):
+    for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1]), (WORKERS, got[2] if len(got) > 2 else {}),
+                      (DAEMONS, got[3] if len(got) > 3 else {})):
         mine.clear()
         mine.update(new)
 
 
+def who(lane):
+    """A lane's daemon by name, its lane beside it: BOOTROM (game)."""
+    return f"{DAEMONS[lane]} ({lane})" if lane in DAEMONS else lane
+
+
 def refresh():
-    """Bring FIELDS, FIELD_OF, CONDUCTORS and WORKERS current. Says where from: site, kept or first."""
+    """Bring FIELDS, FIELD_OF, CONDUCTORS, WORKERS and DAEMONS current. Says where from: site, kept or first."""
     if os.environ.get("DAEMONS_ORG") == "first":
         return "first"
     try:
@@ -87,6 +95,6 @@ def refresh():
 if __name__ == "__main__":
     came = refresh()
     for field, lanes in FIELDS.items():
-        print(f"{field:<14} {', '.join(lanes)}" + (f"   (conducted by {CONDUCTORS[field]})" if field in CONDUCTORS else ""))
+        print(f"{field:<14} {', '.join(lanes)}" + (f"   (conducted by {who(CONDUCTORS[field])})" if field in CONDUCTORS else ""))
     print({"site": "read from EUDAIMONIA", "kept": "EUDAIMONIA did not answer: as it last said",
            "first": "as first named (FRM/COMPANY.md)"}[came])
