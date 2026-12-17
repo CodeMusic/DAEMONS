@@ -1,0 +1,1020 @@
+{
+ "cycle": "R2C1F",
+ "long": "Revolution 2, Cycle 1 (Forward)",
+ "dates": "21 December 2026 - 3 January 2027",
+ "start": "2026-12-21",
+ "end": "2027-01-03",
+ "previous": "R1C3H",
+ "revolution": "R2",
+ "made": "2026-12-17T15:03-05:00",
+ "deadline": "2026-12-21T08:00",
+ "paceFrom": "2026-11-18",
+ "weeks": 4.14,
+ "cycleMost": 12,
+ "cycleWeeks": 2,
+ "redmine": "http://127.0.0.1:3333",
+ "lanes": [
+  {
+   "lane": "app",
+   "pace": 15.4,
+   "closedSince": 64,
+   "cycle": 11,
+   "revolution": 13,
+   "backlog": 121,
+   "carry": [
+    {
+     "id": "C-666",
+     "title": "A paired phone keeps its own copy of the household's GOALS",
+     "status": "In progress"
+    },
+    {
+     "id": "C-592",
+     "title": "SYNESTHESIA, felt: a daemon's three notes as colour, sound, light and pulse",
+     "status": "In progress"
+    },
+    {
+     "id": "C-591",
+     "title": "DRIFT DOWN through the PULSETTO and the LUMENATE NOVA, with headphones or without",
+     "status": "In progress"
+    },
+    {
+     "id": "C-590",
+     "title": "THE STUDIO: where the daemon sings, paints and drifts, redrawn",
+     "status": "In progress"
+    },
+    {
+     "id": "C-583",
+     "title": "Care sounds: the menu sound quieter, the eating and drinking jingles louder",
+     "status": "In progress"
+    },
+    {
+     "id": "C-580",
+     "title": "Tab5: the status bar overlaps itself when held upright",
+     "status": "In progress"
+    },
+    {
+     "id": "C-579",
+     "title": "Tab5: tapping a tab you are already on takes you to its top",
+     "status": "In progress"
+    },
+    {
+     "id": "C-578",
+     "title": "Tab5: scrolling is slow and flickers",
+     "status": "In progress"
+    },
+    {
+     "id": "C-555",
+     "title": "A reverie plays with its daemon on screen, spirals turning in its eyes",
+     "status": "In progress"
+    },
+    {
+     "id": "C-554",
+     "title": "Make a REVERIE: yours or a daemon's, by a daemon, with an optional prompt for the sound and the style",
+     "status": "In progress"
+    },
+    {
+     "id": "C-553",
+     "title": "A daemon's drift sounds like a machine: square waves, glitch pulses, a beat that wavers",
+     "status": "In progress"
+    },
+    {
+     "id": "C-552",
+     "title": "Four new drifts for each kind, yours and a daemon's",
+     "status": "In progress"
+    },
+    {
+     "id": "C-551",
+     "title": "The library sorted, renamed and researched: every drift reviewed on a picking page",
+     "status": "In progress"
+    },
+    {
+     "id": "C-550",
+     "title": "REVERIE's door: you or a daemon, then the four kinds of each",
+     "status": "In progress"
+    },
+    {
+     "id": "C-507",
+     "title": "downdrift.daemons.codemusic.ca: make a drift, give it music, save it to the hub",
+     "status": "In progress"
+    },
+    {
+     "id": "C-506",
+     "title": "Drifts are files: DOWN DRIFT from any PulseEntrain session, the 93 programs the starter library",
+     "status": "In progress"
+    },
+    {
+     "id": "C-493",
+     "title": "THE APP and THE SITE report the game in play, and show IN PLAY",
+     "status": "In progress"
+    },
+    {
+     "id": "C-488",
+     "title": "THE SPELL LEFT RUNNING: the day's SPELL CHECK beside TODAY's word",
+     "status": "In progress"
+    },
+    {
+     "id": "C-484",
+     "title": "Inside a daemon's dream book: the seven days, and SIGNS & SYMBOLS under each dream",
+     "status": "In progress"
+    },
+    {
+     "id": "C-483",
+     "title": "DAEMON DREAMS: one book, and a shelf of every daemon's dreams inside it",
+     "status": "In progress"
+    },
+    {
+     "id": "C-477",
+     "title": "THE VAULT on the phone: its keys at pairing, its own backup",
+     "status": "In progress"
+    },
+    {
+     "id": "C-470",
+     "title": "Your daemon, not the save's first: a request that names no device",
+     "status": "In progress"
+    },
+    {
+     "id": "C-454",
+     "title": "RESEARCH beside the journal and the dreams",
+     "status": "In progress"
+    },
+    {
+     "id": "C-423",
+     "title": "A battle's end plays what each daemon's song has learned",
+     "status": "In progress"
+    },
+    {
+     "id": "C-419",
+     "title": "SONG for CRY in the companion: the INDEX, the daemon's page, freestyle summons",
+     "status": "In progress"
+    },
+    {
+     "id": "C-365",
+     "title": "The hub holds the true save; trading is true",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-364",
+     "title": "One save, and its trail in THE ENGINE ROOM",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-176",
+     "title": "The rest of the Ultra: NFC, haptics, the SD card",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-159",
+     "title": "Each device's own settings, its sound off on the device, and the wake jingle on power-up",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-158",
+     "title": "THE CASINO in context: odds that move with the world and the player, the real world through the companion, the reels from the INDEX, and an admin page",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-137",
+     "title": "The Tab5 catches up: GAME EVENTS, GROVES, the MARKS' wisdom, and a SCHOOL tab",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-66",
+     "title": "Talk to your daemon, push to talk",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-65",
+     "title": "The INDEX, spoken",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-82",
+     "title": "Always connected, wherever there is internet",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-70",
+     "title": "Radio experiments, one at a time",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-45",
+     "title": "It grows with you, and comes home grown",
+     "status": "Ready for Development"
+    }
+   ]
+  },
+  {
+   "lane": "art",
+   "pace": 0.0,
+   "closedSince": 0,
+   "cycle": 1,
+   "revolution": 1,
+   "backlog": 15,
+   "carry": [
+    {
+     "id": "T-395",
+     "title": "THE NEXUS, through the singing fir",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "T-447",
+     "title": "The landmarks get art of their own, drawn from the story",
+     "status": "Awaiting Feedback"
+    }
+   ]
+  },
+  {
+   "lane": "audio",
+   "pace": 3.1,
+   "closedSince": 13,
+   "cycle": 3,
+   "revolution": 2,
+   "backlog": 5,
+   "carry": [
+    {
+     "id": "T-521",
+     "title": "PLAY made playable: every note heard on the phone, the buttons shown, the songs memorable",
+     "status": "In progress"
+    },
+    {
+     "id": "T-319",
+     "title": "The AI playtester knows the game as it is now",
+     "status": "In progress"
+    },
+    {
+     "id": "T-428",
+     "title": "The game in a browser, for beta testing",
+     "status": "Awaiting Feedback"
+    }
+   ]
+  },
+  {
+   "lane": "body",
+   "pace": 2.4,
+   "closedSince": 10,
+   "cycle": 2,
+   "revolution": 2,
+   "backlog": 27,
+   "carry": [
+    {
+     "id": "B-14",
+     "title": "C: the PiDog's 48 given actions",
+     "status": "In progress"
+    },
+    {
+     "id": "B-13",
+     "title": "C: wrappers/pidog, its sheet and its driver",
+     "status": "In progress"
+    },
+    {
+     "id": "B-16",
+     "title": "D: its name, and the stop word",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "B-1",
+     "title": "DAEMONS EMBODIED: the reviewed design, kept true as it is built",
+     "status": "Ready for Development"
+    }
+   ]
+  },
+  {
+   "lane": "docs",
+   "pace": 8.7,
+   "closedSince": 36,
+   "cycle": 4,
+   "revolution": 0,
+   "backlog": 7,
+   "carry": [
+    {
+     "id": "C-800",
+     "title": "THE COMPANION manual: CHAT, writing to the daemons you have brought out",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-826",
+     "title": "The player's manual tells v11.425.1's news: the bedroom console's four DAEMICOM books and PENUMBRA on ROUTE 23; and THE COMPANION covers the two app pages no chapter names",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-615",
+     "title": "THE HOARD in the READMEs, the wiki and THE COMPANION's manual, once it has been seen on a phone",
+     "status": "Awaiting Feedback"
+    }
+   ]
+  },
+  {
+   "lane": "esp32",
+   "pace": 0.5,
+   "closedSince": 2,
+   "cycle": 1,
+   "revolution": 1,
+   "backlog": 20,
+   "carry": [
+    {
+     "id": "C-479",
+     "title": "TRAIN sings on the watch too (C-418): its part as it knows it in coloured notes, the green binary carried back -- and a board's TRAIN teaches",
+     "status": "In progress"
+    },
+    {
+     "id": "C-473",
+     "title": "Away with the phone linked, the watch asks the hub through the phone (ASK/ANSWER over Bluetooth) instead of the relay",
+     "status": "In progress"
+    },
+    {
+     "id": "C-443",
+     "title": "The Ultra's clock falls behind (2 h, then 14 min) and a button freezes it for a while",
+     "status": "In progress"
+    },
+    {
+     "id": "C-425",
+     "title": "LODESTONE (125 kHz): read, keep and play the author's own tags",
+     "status": "In progress"
+    },
+    {
+     "id": "C-424",
+     "title": "The Kode Dot (ESP32-P4 + C5)",
+     "status": "In progress"
+    },
+    {
+     "id": "C-414",
+     "title": "The watch faces: TOGETHER keeps the daemon full size with the season's sky; every face shows the season and the weather together; the Ultra's steps counted (they never moved) and the day's tallies kept across restarts",
+     "status": "In progress"
+    },
+    {
+     "id": "C-63",
+     "title": "A battery indicator on the handheld",
+     "status": "Code Review"
+    }
+   ]
+  },
+  {
+   "lane": "game",
+   "pace": 17.1,
+   "closedSince": 71,
+   "cycle": 11,
+   "revolution": 4,
+   "backlog": 15,
+   "carry": [
+    {
+     "id": "T-50",
+     "title": "Read playtest.json and act on it.",
+     "status": "In progress"
+    },
+    {
+     "id": "T-462",
+     "title": "ITS DREAMS: the companion's dreams reach the game",
+     "status": "Code Review"
+    },
+    {
+     "id": "T-677",
+     "title": "Depth, not sameness: two daemons who saw differently and land together -- the convergence question read through two eyes",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-676",
+     "title": "Self-alignment over a run: a daemon's body type leans toward its streaks -- mimicry, resonance, reinforcement, identity",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-633",
+     "title": "THE WIRE on a Pi: RetroArch's network commands as the host, and an on-device model measured",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-540",
+     "title": "THE WALLED GARDEN: the SAFARI ZONE becomes a curated, walled platform run as a sandbox",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-449",
+     "title": "The region map rebranded: same shape, our look",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "T-336",
+     "title": "Review the whole private record with the user",
+     "status": "Awaiting Feedback"
+    }
+   ]
+  },
+  {
+   "lane": "hub",
+   "pace": 14.0,
+   "closedSince": 58,
+   "cycle": 12,
+   "revolution": 12,
+   "backlog": 40,
+   "carry": [
+    {
+     "id": "C-627",
+     "title": "Sharing by load: take work under 30% of the owner's own use, finish only to 70%, hand off above, checkpoint or cancel at 80%",
+     "status": "In progress"
+    },
+    {
+     "id": "C-547",
+     "title": "DAEMONS Server: the tray, packaging and signed updates (Mac, then Linux, Windows)",
+     "status": "In progress"
+    },
+    {
+     "id": "C-319",
+     "title": "THE MIND AT WORK: every task in the mind mesh, seen and managed",
+     "status": "In progress"
+    },
+    {
+     "id": "C-170",
+     "title": "The hub serves the site, and pairs from its own screen",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-475",
+     "title": "Flash a board from the browser (Web Serial)",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-569",
+     "title": "THE WIRE: POST /api/wire/line, and the nightly gamifying job, on the hub",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "C-250",
+     "title": "One unit: the hub and the Tiiny in a printed stand",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "C-222",
+     "title": "A lobby beyond the tailnet, and proximity links",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "C-168",
+     "title": "The CoreMP135 as the home hub",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "C-64",
+     "title": "DAEMONS AI on n8n",
+     "status": "Awaiting Feedback"
+    }
+   ]
+  },
+  {
+   "lane": "ops",
+   "pace": 19.1,
+   "closedSince": 79,
+   "cycle": 9,
+   "revolution": 12,
+   "backlog": 46,
+   "carry": [
+    {
+     "id": "T-710",
+     "title": "THE WORDS, the ones not named: a version, the label Tracker, and the kinds Job and Bug",
+     "status": "In progress"
+    },
+    {
+     "id": "T-635",
+     "title": "Private files kept in step between this Mac and roverbyteseer: a sync job (nightly to start, then both ways), and the ROM groups older than two weeks moved off the laptop (once roverbyteseer has room)",
+     "status": "Code Review"
+    },
+    {
+     "id": "T-645",
+     "title": "The local risk question: a System One Noul on each ticket's commit titles, answered by the Tiiny",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-638",
+     "title": "roverbyteseer as a second Claude environment",
+     "status": "Awaiting Feedback"
+    },
+    {
+     "id": "C-441",
+     "title": "Crashes fixed by an agent end to end: a reported crash (TestFlight/App Store Connect crash reports, the app's own report) is picked up automatically, triaged to a ticket in Redmine if new (or matched to an open one), and a fix developed, teste…",
+     "status": "Awaiting Feedback"
+    }
+   ]
+  },
+  {
+   "lane": "pi-zero",
+   "pace": 3.1,
+   "closedSince": 13,
+   "cycle": 3,
+   "revolution": 3,
+   "backlog": 37,
+   "carry": [
+    {
+     "id": "C-628",
+     "title": "One front for all of it: on a board that starts in DAEMONS, every app and the board's own settings are reached from inside, no console needed (the HackberryPi first)",
+     "status": "In progress"
+    },
+    {
+     "id": "C-593",
+     "title": "The HackberryPi: a Pi Zero 2 W in a BlackBerry body, a sixth Linux board (hackberry) -- its 720x720 square screen, the BlackBerry keys and trackpad, THE THRESHOLD at boot",
+     "status": "In progress"
+    },
+    {
+     "id": "C-514",
+     "title": "The ClockworkPi uConsole: a fourth Linux board (uconsole) -- its 1280x720 screen, keyboard and trackball, sound and microphone, its cell; its radios (the SDR receive only, LoRa into THE MESH, the cellular modem as a way online) in CAPS",
+     "status": "In progress"
+    },
+    {
+     "id": "C-512",
+     "title": "The Raspberry Pi 5 as a DAEMONS device of its own: a pi5 board (its 3.5-inch touch screen, touch as a new input kind in the board layer), local AI a placeholder naming its models",
+     "status": "In progress"
+    },
+    {
+     "id": "C-461",
+     "title": "Talk offline on the Zero: SAY answered by the carried daemon on the Kit",
+     "status": "In progress"
+    },
+    {
+     "id": "C-459",
+     "title": "The Kit's power: off, standby or on by demand, with the asks, the override and the refusal",
+     "status": "In progress"
+    },
+    {
+     "id": "C-458",
+     "title": "The cable between the Zero and its Kit: a network over USB",
+     "status": "In progress"
+    },
+    {
+     "id": "C-447",
+     "title": "LONGWAVE ROLL CALL: radio tests between the user's own devices",
+     "status": "In progress"
+    },
+    {
+     "id": "C-397",
+     "title": "One save on the Cardputer Zero, and RECEIVED when a daemon is sent from the game",
+     "status": "Code Review"
+    },
+    {
+     "id": "C-391",
+     "title": "The Cap CC1101 + NFC on the Cardputer Zero (and the ADV)",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-381",
+     "title": "The companion on the Cardputer Zero",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-194",
+     "title": "The LLM630 Compute Kit and its camera",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "C-76",
+     "title": "The LLM630 Compute Kit (AX630C) behind a T-Embed",
+     "status": "Ready for Development"
+    }
+   ]
+  },
+  {
+   "lane": "playground",
+   "pace": 18.6,
+   "closedSince": 77,
+   "cycle": 12,
+   "revolution": 12,
+   "backlog": 36,
+   "carry": [
+    {
+     "id": "T-673",
+     "title": "DAEMONS' front door at daemons.codemusic.ca",
+     "status": "In progress"
+    },
+    {
+     "id": "E-84",
+     "title": "CEREMONIES: the home screen's panel and page, with every kind",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "E-37",
+     "title": "SETTINGS > MIND: the game's choices (mind hub, Tiiny, seer, OpenRouter paid and asked, a direct URL), a site default with a per-agent override, and FILL-IN from one line",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "E-36",
+     "title": "ONE DAEMON, ONE CHARACTER, and PERSON SPRITES drawn as animals: upload, a generated set, or one made to order",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "E-34",
+     "title": "AUTOMATIONS: a model call, n8n by adapter (called, never forked), a Playwright runner on a household machine, and the approval step",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "E-33",
+     "title": "SPACES, TENANCIES and VOCABULARY, and PARALLAX links, in daemons-praxis",
+     "status": "Ready for Development"
+    }
+   ]
+  },
+  {
+   "lane": "story",
+   "pace": 1.4,
+   "closedSince": 6,
+   "cycle": 1,
+   "revolution": 1,
+   "backlog": 5,
+   "carry": [
+    {
+     "id": "T-599",
+     "title": "THE QUOTATIONS: a hidden one for every daemon, its style by type",
+     "status": "In progress"
+    },
+    {
+     "id": "T-870",
+     "title": "SCORN's CALLOW speech stops at noticing",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-867",
+     "title": "SUBSTRATE and FEELING attributed, as THE SUBTLE LAYER does",
+     "status": "Ready for Development"
+    },
+    {
+     "id": "T-865",
+     "title": "The mended book bound as facing pages, with no third voice",
+     "status": "Ready for Development"
+    }
+   ]
+  }
+ ],
+ "unlaned": 82,
+ "tickets": [
+ {"id": "C-67", "issue": 651, "project": "companion", "title": "One firmware base for every board", "lane": "esp32", "suggested": true, "from": "2026-10-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["priority"], "place": "cycle", "rank": 1},
+ {"id": "C-186", "issue": 770, "project": "companion", "title": "One app: the game, the companion, the LIBRARY and the NOTEBOOK -- iPad first, then the phone", "lane": "app", "suggested": true, "from": "2026-10-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "cycle", "rank": 1},
+ {"id": "C-192", "issue": 776, "project": "companion", "title": "The AX630 dev board's camera sees real animals", "lane": "esp32", "suggested": true, "from": "2026-10-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "revolution", "rank": 2},
+ {"id": "C-193", "issue": 777, "project": "companion", "title": "A Module LLM on a Core", "lane": "app", "suggested": true, "from": "2026-10-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "cycle", "rank": 2},
+ {"id": "C-209", "issue": 793, "project": "companion", "title": "The GUIDE's abilities on the app and the Ultra", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built", "decided"], "place": "cycle", "rank": 3},
+ {"id": "C-608", "issue": 1354, "project": "companion", "title": "THE HOARD on the handhelds: ASK A FILE typed on the T-Deck, spoken on a board with no keys; JOBS and CREATIONS where the screen allows", "lane": "esp32", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "later", "rank": 3},
+ {"id": "C-694", "issue": 1477, "project": "companion", "title": "CAUSE AND EFFECT in the companion: mark a cause, watch its effects", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "cycle", "rank": 4},
+ {"id": "T-686", "issue": 1476, "project": "daemons", "title": "Bring MUSAI's features into DAEMONS: the university, the research", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "cycle", "rank": 1},
+ {"id": "E-76", "issue": 1735, "project": "eudaimonia", "title": "Making a company: the CEO seat, named seats linked to tenancies, and the org chart drawn from them", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "cycle", "rank": 2},
+ {"id": "E-60", "issue": 1654, "project": "eudaimonia", "title": "Company settings: working hours, overtime, sick days and time off", "lane": "playground", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided"], "place": "cycle", "rank": 3},
+ {"id": "C-804", "issue": 1816, "project": "companion", "title": "ONE MIND: the companion's adapter", "lane": "app", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided", "not ready yet"], "place": "revolution", "rank": 5},
+ {"id": "C-117", "issue": 701, "project": "companion", "title": "Easier to learn: the three buttons tend it, A+C opens the menu", "lane": "app", "suggested": true, "from": "2026-10-12", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 6},
+ {"id": "C-156", "issue": 738, "project": "companion", "title": "The companion rearranged: six tabs", "lane": "app", "suggested": true, "from": "2026-10-18", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 7},
+ {"id": "C-157", "issue": 739, "project": "companion", "title": "The companion's code health, from the review", "lane": "app", "suggested": true, "from": "2026-10-18", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 8},
+ {"id": "C-177", "issue": 761, "project": "companion", "title": "The Tab5 moves only what changed, and PLACES stops falling over", "lane": "esp32", "suggested": true, "from": "2026-10-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 4},
+ {"id": "C-180", "issue": 764, "project": "companion", "title": "Talk that never makes a device wait, ready for the hub's Module LLM", "lane": "hub", "suggested": true, "from": "2026-10-22", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "C-185", "issue": 769, "project": "companion", "title": "Daemons that evolve only with you", "lane": "app", "suggested": true, "from": "2026-10-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 9},
+ {"id": "C-195", "issue": 779, "project": "companion", "title": "SOUNDINGS: the signal and the view", "lane": "app", "suggested": true, "from": "2026-10-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 10},
+ {"id": "C-197", "issue": 781, "project": "companion", "title": "The Ultra's voice: phone, then hub, and two AX630s", "lane": "hub", "suggested": true, "from": "2026-10-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "C-198", "issue": 782, "project": "companion", "title": "The CASINO on the Ultra, enhanced", "lane": "app", "suggested": true, "from": "2026-10-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 11},
+ {"id": "C-214", "issue": 798, "project": "companion", "title": "DAEMONS played on the Ultra: the classic build in a Game Boy emulator", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 12},
+ {"id": "C-216", "issue": 800, "project": "companion", "title": "The DEBUG build in the app's game", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 13},
+ {"id": "C-228", "issue": 812, "project": "companion", "title": "It all just works: no Tailscale, pre-flashed devices, firmware over the air", "lane": "esp32", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 5},
+ {"id": "T-509", "issue": 425, "project": "daemons", "title": "The tarot decks in both books, app and GBA", "lane": "art", "suggested": true, "from": "2026-11-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "C-277", "issue": 861, "project": "companion", "title": "LISTEN inside every book that has a recording, and SHARE", "lane": "app", "suggested": true, "from": "2026-11-03", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 14},
+ {"id": "C-278", "issue": 862, "project": "companion", "title": "Off the tailnet: api.daemons.codemusic.ca, the public exchange on roverbyteseer", "lane": "hub", "suggested": true, "from": "2026-11-03", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 3},
+ {"id": "C-298", "issue": 880, "project": "companion", "title": "JOURNEY: GOALS and a JOURNAL, and its one page to print", "lane": "app", "suggested": true, "from": "2026-11-05", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 15},
+ {"id": "T-522", "issue": 429, "project": "daemons", "title": "IN ITS OWN WORDS: each daemon's first-person telling, in the companion only", "lane": "audio", "suggested": true, "from": "2026-11-05", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "T-523", "issue": 430, "project": "daemons", "title": "The text window frames and the more-text arrow are still FireRed's", "lane": "art", "suggested": true, "from": "2026-11-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 2},
+ {"id": "T-524", "issue": 431, "project": "daemons", "title": "The battle UI is still FireRed's: the message box, the healthboxes, the level-up banner, the party row", "lane": "art", "suggested": true, "from": "2026-11-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 3},
+ {"id": "T-525", "issue": 432, "project": "daemons", "title": "The item icons are still FireRed's: 336 of 376 table entries draw a vanilla picture", "lane": "art", "suggested": false, "from": "2026-11-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 4},
+ {"id": "T-527", "issue": 433, "project": "daemons", "title": "The battle backgrounds are still Nintendo's drawing: all 9 terrains and their entry strips", "lane": "art", "suggested": true, "from": "2026-11-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 5},
+ {"id": "T-528", "issue": 434, "project": "daemons", "title": "The aurora: the mended book lights the sky", "lane": "audio", "suggested": true, "from": "2026-11-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "T-530", "issue": 435, "project": "daemons", "title": "The menus are still FireRed's: the party screen, the SUMMARY's bars, the item screens, the PC", "lane": "art", "suggested": true, "from": "2026-11-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 6},
+ {"id": "T-531", "issue": 436, "project": "daemons", "title": "A day's symbol, and a dream's title and symbol", "lane": "art", "suggested": true, "from": "2026-11-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 7},
+ {"id": "T-532", "issue": 437, "project": "daemons", "title": "The MUSAI branch keeps the seasons, and CODEMUSAI's tongue", "lane": "art", "suggested": true, "from": "2026-11-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 8},
+ {"id": "T-536", "issue": 439, "project": "daemons", "title": "FOUNDRY CO. and CORPUS's rooms get interiors of their own", "lane": "art", "suggested": true, "from": "2026-11-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 9},
+ {"id": "T-537", "issue": 440, "project": "daemons", "title": "The desks and machines: what batch D left vanilla in primary/building", "lane": "audio", "suggested": true, "from": "2026-11-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 3},
+ {"id": "T-541", "issue": 444, "project": "daemons", "title": "SLATE's MUSEUM OF ERRATA inside, drawn from the story", "lane": "art", "suggested": true, "from": "2026-11-10", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 10},
+ {"id": "T-542", "issue": 445, "project": "daemons", "title": "The primary general tileset's last Nintendo drawings", "lane": "art", "suggested": true, "from": "2026-11-10", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 11},
+ {"id": "C-338", "issue": 920, "project": "companion", "title": "THE EASEL: the daemon paints what you ask, and a gallery of what it painted", "lane": "app", "suggested": true, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": "2026-11-12 the mind and the Tiiny", "marks": [], "place": "revolution", "rank": 16},
+ {"id": "T-546", "issue": 446, "project": "daemons", "title": "THE BLACKOUT in digital purple and green threads, card and cave", "lane": "art", "suggested": true, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 12},
+ {"id": "T-554", "issue": 450, "project": "daemons", "title": "The menu leftovers: the Nintendo art every menu still shows", "lane": "art", "suggested": true, "from": "2026-11-14", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 13},
+ {"id": "C-390", "issue": 972, "project": "companion", "title": "HARDWARE.md and the Boards wiki tell what build 984 brought to the boards", "lane": "esp32", "suggested": true, "from": "2026-11-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 6},
+ {"id": "C-196", "issue": 780, "project": "companion", "title": "The boards say the written lines", "lane": "esp32", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 7},
+ {"id": "C-382", "issue": 964, "project": "companion", "title": "The Cardputer Zero's radios and the rest", "lane": "pi-zero", "suggested": false, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "C-426", "issue": 1039, "project": "companion", "title": "The Kode Dot's den and the companion's API", "lane": "esp32", "suggested": false, "from": "2026-11-19", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 8},
+ {"id": "C-427", "issue": 1040, "project": "companion", "title": "FLARE, TOUCHSTONE, WHISPER and the Dot's senses", "lane": "esp32", "suggested": false, "from": "2026-11-19", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 9},
+ {"id": "C-445", "issue": 1064, "project": "companion", "title": "TOUCHSTONE on the Cardputer Zero: the CC1101 + NFC cap's ST25R3916", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "C-448", "issue": 1067, "project": "companion", "title": "The cap layer on the Cardputer ADV", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 3},
+ {"id": "C-450", "issue": 1069, "project": "companion", "title": "The keys between two screens, and a pointer without a mouse", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 4},
+ {"id": "C-451", "issue": 1070, "project": "companion", "title": "TELEPATHY: the daemon's device as another computer's mouse and keyboard", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 5},
+ {"id": "C-453", "issue": 1072, "project": "companion", "title": "The LLM630 Compute Kit on the back of the Cardputer Zero", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 6},
+ {"id": "C-460", "issue": 1083, "project": "companion", "title": "The Kit's hotspot by charge, and the daemon's site on it with two passwords", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 7},
+ {"id": "C-463", "issue": 1086, "project": "companion", "title": "The daemon sees: the INDEX from life, and the room as context (the SC850SL, with C-194)", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 8},
+ {"id": "C-464", "issue": 1087, "project": "companion", "title": "What the daemon sees shapes its songs and its paintings", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 9},
+ {"id": "C-465", "issue": 1088, "project": "companion", "title": "The Kit hosts the companion: the pair its own hub away from home", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 10},
+ {"id": "C-466", "issue": 1089, "project": "companion", "title": "The Kit as a node in THE MESH", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 11},
+ {"id": "C-467", "issue": 1090, "project": "companion", "title": "The Zero's back for its Kit: the bare board measured, then a 3D-printed housing with a cell bay", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 12},
+ {"id": "C-468", "issue": 1094, "project": "companion", "title": "The Waveshare Game HAT on a full Raspberry Pi (3 or 4): a third Linux board (gamehat) -- its 3.5-inch 480x320 IPS on HDMI (640x480 sent, the canvas at twice its size), its twelve buttons on GPIO as one gpio-keys device, sound over HDMI; the ca…", "lane": "pi-zero", "suggested": false, "from": "2026-11-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 13},
+ {"id": "C-481", "issue": 1114, "project": "companion", "title": "The keyboard you prototyped writes into the same PRAXIS record", "lane": "pi-zero", "suggested": false, "from": "2026-11-22", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 14},
+ {"id": "C-495", "issue": 1138, "project": "companion", "title": "THE WATCH shows a game in play", "lane": "esp32", "suggested": false, "from": "2026-11-22", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 10},
+ {"id": "C-498", "issue": 1144, "project": "companion", "title": "THE HANDS on roverbyteseer, the always-on computer", "lane": "hub", "suggested": false, "from": "2026-11-23", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 4},
+ {"id": "C-775", "issue": 1696, "project": "companion", "title": "ALMOST in PLAY FREELY: a daemon's hook in the right shape but the wrong key is answered", "lane": "app", "suggested": false, "from": "2026-11-23", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 17},
+ {"id": "C-501", "issue": 1148, "project": "companion", "title": "THE HOARD in the app: the household's drive as a tab, a daemon on every computer", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 18},
+ {"id": "C-502", "issue": 1149, "project": "companion", "title": "A daemon wants to share: gamified sharing between friends, with words for each other and what each word allows", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 19},
+ {"id": "C-505", "issue": 1152, "project": "companion", "title": "REVERIE: sleep sounds grow into sleep, meditation, nature and TINCTURES", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 20},
+ {"id": "C-516", "issue": 1163, "project": "companion", "title": "THE ROUTER: System One questions in front of the talker, answered locally", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 21},
+ {"id": "C-517", "issue": 1164, "project": "companion", "title": "THE BRAIN: one brain-shaped architecture for every AI harness (parent)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 22},
+ {"id": "C-519", "issue": 1166, "project": "companion", "title": "BRAIN region: BRAINSTEM (vitals, reflex, sleep, wake)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 23},
+ {"id": "C-520", "issue": 1167, "project": "companion", "title": "BRAIN region: HYPOTHALAMUS (drives, the circadian clock)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 24},
+ {"id": "C-522", "issue": 1169, "project": "companion", "title": "BRAIN region: SALIENCE NETWORK and AMYGDALA, the low road (System One)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 25},
+ {"id": "C-523", "issue": 1170, "project": "companion", "title": "BRAIN region: CORTEX, the high road (prefrontal, language)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 26},
+ {"id": "C-524", "issue": 1171, "project": "companion", "title": "BRAIN region: the sensory and motor cortices (hear, see, imagine, voice)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 27},
+ {"id": "C-525", "issue": 1172, "project": "companion", "title": "BRAIN region: HIPPOCAMPUS (encode, recall, consolidate)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 28},
+ {"id": "C-526", "issue": 1173, "project": "companion", "title": "BRAIN region: BASAL GANGLIA (repertoire, select, act, stop)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 29},
+ {"id": "C-527", "issue": 1174, "project": "companion", "title": "BRAIN region: CEREBELLUM (predict, learn, tempo)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 30},
+ {"id": "C-528", "issue": 1175, "project": "companion", "title": "BRAIN host: ESP32 boards (brainstem, cerebellum, a hotword low road, their own basal ganglia)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 31},
+ {"id": "C-529", "issue": 1176, "project": "companion", "title": "BRAIN host: Pi Zero devices (Cardputer Zero, GamePi20)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 32},
+ {"id": "C-531", "issue": 1178, "project": "companion", "title": "BRAIN host: the AX630C boards (LLM630 Kit, the hub's Module LLM, any AX630 HAT) by the neurocortical bridge", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 33},
+ {"id": "C-532", "issue": 1179, "project": "companion", "title": "BRAIN host: the phone (hosting alone, lending its model)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 34},
+ {"id": "C-534", "issue": 1181, "project": "companion", "title": "BRAIN host: the Tiiny (cortex, low road, hippocampus's night)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 35},
+ {"id": "C-535", "issue": 1182, "project": "companion", "title": "BRAIN host: roverbyteseer (LiteLLM, n8n, ComfyUI, THE MESH node)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 36},
+ {"id": "C-536", "issue": 1183, "project": "companion", "title": "BRAIN host: THE HANDS' Mac and the AI playtester (engineAi)", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 37},
+ {"id": "C-537", "issue": 1184, "project": "companion", "title": "BRAIN host: the cloud (OpenRouter, Jev), ring world only", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 38},
+ {"id": "C-538", "issue": 1186, "project": "companion", "title": "DAEMONS Server: any computer a host of the house's mind, rewarded in ARETE", "lane": "hub", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 5},
+ {"id": "C-545", "issue": 1193, "project": "companion", "title": "DAEMONS Server: THE COMMONS -- terms on first networked use, then invited, signed jobs", "lane": "hub", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 6},
+ {"id": "C-557", "issue": 1208, "project": "companion", "title": "DAEMONS Server on Linux and Windows: try the probes and bwrap, a Windows sandbox, metered networks", "lane": "hub", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 7},
+ {"id": "C-558", "issue": 1209, "project": "companion", "title": "DAEMONS Server: carry ARETE onto the household's PRAXIS ledger", "lane": "hub", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 8},
+ {"id": "C-562", "issue": 1213, "project": "companion", "title": "TWILIGHT: a reverie for night visions that starts from where your mind is", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 39},
+ {"id": "C-564", "issue": 1220, "project": "companion", "title": "THE THRESHOLD: the Pi program's launcher, full-screen at boot on every board, and DEPART to the plain desktop", "lane": "pi-zero", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 15},
+ {"id": "C-565", "issue": 1221, "project": "companion", "title": "The SHEWSTONE modes: DUET (default), SPLIT, MIRROR, OFF -- one setting when a TV is plugged in", "lane": "pi-zero", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 16},
+ {"id": "C-567", "issue": 1223, "project": "companion", "title": "The DAEMICOM's own screen: the damagotchi, and the hub's features from afar", "lane": "pi-zero", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 17},
+ {"id": "C-568", "issue": 1224, "project": "companion", "title": "The CIRCLE: a FAMILIAR joins a DAEMICOM as its second screen", "lane": "pi-zero", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 18},
+ {"id": "C-570", "issue": 1278, "project": "companion", "title": "Bodies in the app: more than one linked device, and a body's page", "lane": "app", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 40},
+ {"id": "C-774", "issue": 1695, "project": "companion", "title": "The GamePi20's speed measured, and the game streamed from a household host when a Pi Zero is too slow", "lane": "pi-zero", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 19},
+ {"id": "B-17", "issue": 1257, "project": "embodied", "title": "D: the daemon's turn, on the MESH", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "B-18", "issue": 1258, "project": "embodied", "title": "D: what the body gives back", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "B-19", "issue": 1259, "project": "embodied", "title": "E: Bluetooth on a Pi", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 3},
+ {"id": "B-20", "issue": 1260, "project": "embodied", "title": "E: joining the house, and dialling out", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 4},
+ {"id": "B-21", "issue": 1261, "project": "embodied", "title": "F: the Zero and its kit, on the bench", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 5},
+ {"id": "B-22", "issue": 1262, "project": "embodied", "title": "F: ON BOARD", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 6},
+ {"id": "B-23", "issue": 1263, "project": "embodied", "title": "F: a body lends its mind", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 7},
+ {"id": "B-24", "issue": 1264, "project": "embodied", "title": "G: where it thinks, a setting on every body", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 8},
+ {"id": "B-25", "issue": 1265, "project": "embodied", "title": "G: HYBRID", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 9},
+ {"id": "B-26", "issue": 1266, "project": "embodied", "title": "G: a frontier model, on request and approval", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 10},
+ {"id": "B-27", "issue": 1267, "project": "embodied", "title": "H: the words a daemon has", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 11},
+ {"id": "B-28", "issue": 1268, "project": "embodied", "title": "H: lines kept in its own voice", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 12},
+ {"id": "B-29", "issue": 1269, "project": "embodied", "title": "I: the trial harness, and the rules of practice", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 13},
+ {"id": "B-31", "issue": 1271, "project": "embodied", "title": "J: what it can measure", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 14},
+ {"id": "B-32", "issue": 1272, "project": "embodied", "title": "J: TRIED", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 15},
+ {"id": "B-33", "issue": 1273, "project": "embodied", "title": "J: FOUND, and the night", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 16},
+ {"id": "B-34", "issue": 1274, "project": "embodied", "title": "K: a body you command", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 17},
+ {"id": "B-35", "issue": 1275, "project": "embodied", "title": "THE BRAIN's interface, in a repository of its own", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 18},
+ {"id": "B-36", "issue": 1276, "project": "embodied", "title": "Keys, privacy, and what was sent", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 19},
+ {"id": "C-574", "issue": 1305, "project": "companion", "title": "THE CLOUD moves files by the best path, as THE MIND routes thought", "lane": "hub", "suggested": false, "from": "2026-11-25", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 9},
+ {"id": "C-576", "issue": 1307, "project": "companion", "title": "To the cloud: COPY (a backup) or MOVE (free the space here), and each file PRIVATE or HOUSEHOLD", "lane": "app", "suggested": false, "from": "2026-11-25", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 41},
+ {"id": "T-646", "issue": 1292, "project": "daemons", "title": "Three QA lanes: qa-game, qa-companion, qa-site -- Redmine users, keys, tickets.py lanes, a QA daemon each", "lane": "ops", "suggested": false, "from": "2026-11-25", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "T-654", "issue": 1308, "project": "daemons", "title": "Both machines on the newest macOS: roverbyteseer first, after a full Time Machine backup, then this laptop", "lane": "ops", "suggested": false, "from": "2026-11-25", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "B-45", "issue": 1690, "project": "embodied", "title": "The PiDog session's findings against the design: decide each, then the book", "lane": "body", "suggested": false, "from": "2026-11-25", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 20},
+ {"id": "C-577", "issue": 1310, "project": "companion", "title": "THE MIND: a reusable photo-to-voice synesthesia layer -- from a photo a tag, a voice persona and a phrase, spoken (lip-synced where there is a face); faces grouped across a set; a sequenced film as a queued job. Local models only", "lane": "hub", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 10},
+ {"id": "C-581", "issue": 1315, "project": "companion", "title": "Tab5: the LIBRARY shows the DIPLOMA, THE TEXTBOOK and every book the app has", "lane": "app", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 42},
+ {"id": "C-582", "issue": 1316, "project": "companion", "title": "Tab5: the DAEMON tab draws its sprite, and FEED, WATER and TRAIN show their animations and new songs", "lane": "app", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 43},
+ {"id": "C-586", "issue": 1320, "project": "companion", "title": "Each MARK and each root speaks, in the INDEX's grown voice, with PRESS AND HOLD TO ASK", "lane": "app", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 44},
+ {"id": "C-587", "issue": 1321, "project": "companion", "title": "TRAIN: unknown notes sound as their superposition, not as noise", "lane": "app", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 45},
+ {"id": "C-588", "issue": 1322, "project": "companion", "title": "SETTINGS: a PERSPECTIVE THINKING group on every device", "lane": "app", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 46},
+ {"id": "T-656", "issue": 1311, "project": "daemons", "title": "roverbyteseer's Docker lost every image and container (volumes kept): Redmine rebuilt 2026-11-26; n8n, Home Assistant, musaisearch, morty, rovervault and firecrawl still down", "lane": "ops", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 3},
+ {"id": "T-659", "issue": 1330, "project": "daemons", "title": "Install the bought RedmineUP plugins on roverbyteseer's Redmine as the iMac's projects.codemusic.ca has them: redmineagile (scrum/agile) and redminechecklists -- versions for Redmine 6.1, the licence checked to cover a second installation; the…", "lane": "ops", "suggested": false, "from": "2026-11-26", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "later", "rank": 4},
+ {"id": "C-594", "issue": 1339, "project": "companion", "title": "The volunteers' build of the Pi program for a card on Debian 12 (the HackberryPi)", "lane": "pi-zero", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 20},
+ {"id": "C-595", "issue": 1340, "project": "companion", "title": "The Pi program says on HOME when it has no keyboard (the HackberryPi's USB hub has a power button, and switched off there are no keys and nothing says why)", "lane": "pi-zero", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 21},
+ {"id": "C-596", "issue": 1342, "project": "companion", "title": "THE HOARD: the household's own local cloud storage, the storage twin of THE MIND", "lane": "hub", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 11},
+ {"id": "C-601", "issue": 1347, "project": "companion", "title": "THE HOARD's WHEN: take part at any time, only on Wi-Fi, and/or only while plugged in", "lane": "app", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 47},
+ {"id": "C-602", "issue": 1348, "project": "companion", "title": "THE HOARD's files looked at in the app: audio and video play, a text file is read, any file saved or shared as the original", "lane": "app", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 48},
+ {"id": "C-603", "issue": 1349, "project": "companion", "title": "A text file read aloud: a voice drafted from the file, a daemon you pick as the reader, or the daemon on your device", "lane": "app", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 49},
+ {"id": "C-604", "issue": 1350, "project": "companion", "title": "MAGIC VIDEOS: a sequence of chosen images, each speaking by magic, in your words, or as a daemon you have caught, with music under them or a song", "lane": "hub", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 12},
+ {"id": "C-606", "issue": 1352, "project": "companion", "title": "ASK A FILE: type or speak to a creation, a photo or an audio file, and it answers in its persona's voice", "lane": "hub", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 13},
+ {"id": "C-607", "issue": 1353, "project": "companion", "title": "THE HOARD on the Linux boards: its files, JOBS and CREATIONS, and ASK A FILE typed on the HackberryPi's keys or spoken", "lane": "pi-zero", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 22},
+ {"id": "C-609", "issue": 1355, "project": "companion", "title": "The standalone server lends storage to THE HOARD, and lending compute or storage opens some of the AI features", "lane": "hub", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 14},
+ {"id": "C-610", "issue": 1356, "project": "companion", "title": "The standalone server installed from inside the companion app on a computer", "lane": "app", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 50},
+ {"id": "C-612", "issue": 1358, "project": "companion", "title": "Later: real cloud hosting as another kind of hoard (AWS, Azure, Google Cloud)", "lane": "ops", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "later", "rank": 5},
+ {"id": "C-614", "issue": 1360, "project": "companion", "title": "The Pi boards' own canvases seen on each device: the GamePi20 (320x240), the Game HAT (320x240 twice over), the uConsole (320x180 four times over) and the DAEMICOM (480x320) were drawn unseen when every board got its whole screen (C-593, compa…", "lane": "pi-zero", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 23},
+ {"id": "T-663", "issue": 1335, "project": "daemons", "title": "THE COPILOT's ROUND TABLE: a topic (ticket, feature, epic, project, release, roadmap, the game itself, or an attached .md such as the design bible), up to 4 participants, you speaking or only observing; turns go clockwise by seat, a daemon nam…", "lane": "ops", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 6},
+ {"id": "T-664", "issue": 1336, "project": "daemons", "title": "THE COPILOT's CLARIFY mode: two daemons (or one and you) -- the first describes a ticket, the second asks to clarify it, back and forth until the two perspectives hold a full view of the ticket; the outcome written back to it", "lane": "ops", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 7},
+ {"id": "T-665", "issue": 1337, "project": "daemons", "title": "THE COPILOT's look: iMessage-style coloured bubbles with each participant's name (or nickname) and small sprite, the monkey beside you; above them a STAGE where the daemons in the scene stand (front sprites, a turn-around to the back sprite), …", "lane": "ops", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 8},
+ {"id": "T-666", "issue": 1338, "project": "daemons", "title": "One shared daemon-persona library for the companion, EUDAIMONIA and the Redmine plugin: a daemon's first-person INDEX entry, type and name -> its persona system message (how it thinks, behaves, talks) and its voice-persona message; reuse the c…", "lane": "ops", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 9},
+ {"id": "T-667", "issue": 1341, "project": "daemons", "title": "Move everything off Tailscale before the user removes it: what still reaches a machine by its tailnet name moves to a local address or name, without breaking a site", "lane": "ops", "suggested": false, "from": "2026-11-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 10},
+ {"id": "C-616", "issue": 1362, "project": "companion", "title": "DAEMONS SERVER becomes the household's one server: THE HOARD, the sites, the hub's image, on every platform (DRAFT, to be walked through with the user)", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 15},
+ {"id": "C-617", "issue": 1363, "project": "companion", "title": "The server's releases: Mac (Apple silicon), Mac (Intel), Windows x64, Linux, and a firmware image to flash to an SD card", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 16},
+ {"id": "C-619", "issue": 1365, "project": "companion", "title": "Setting up the server: drives, peripherals, an optional benchmark, suggestions, the household's name, or no hub at all", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 17},
+ {"id": "C-621", "issue": 1371, "project": "companion", "title": "Reason or Instinct names the app: DAEMONS Server or DAEMONS Neuron, and the other term is its tooltip", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 18},
+ {"id": "C-626", "issue": 1381, "project": "companion", "title": "Households: one install holds several, and any of them, or one site cut from it, exports as a complete web bundle", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 19},
+ {"id": "C-630", "issue": 1385, "project": "companion", "title": "The household's site: everything in THE HOARD, its creations, Find My, the day's virtues, and pulling content to a device", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 20},
+ {"id": "C-632", "issue": 1387, "project": "companion", "title": "DAEMON-BUCKS: what a host earns for storage and compute, back into the game (low priority; a real token is research only)", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 21},
+ {"id": "C-634", "issue": 1390, "project": "companion", "title": "The host's daemon: a role daemon for whoever runs the server, with its own profile and a song it does not know yet", "lane": "hub", "suggested": false, "from": "2026-11-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 22},
+ {"id": "C-620", "issue": 1370, "project": "companion", "title": "THE MEALS: 63 foods, each with an emoji and a sprite, kept in THE HOARD", "lane": "app", "suggested": false, "from": "2026-11-29", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 51},
+ {"id": "C-636", "issue": 1392, "project": "companion", "title": "THE MEALS: HEALTH, ENERGY and MANA beside FED and WATERED, each meal's gift and price shown up front", "lane": "app", "suggested": false, "from": "2026-11-29", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 52},
+ {"id": "T-670", "issue": 1369, "project": "daemons", "title": "The iMac becomes one of the daemon servers", "lane": "ops", "suggested": false, "from": "2026-11-29", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 11},
+ {"id": "C-637", "issue": 1393, "project": "companion", "title": "GATES: the way into a household or site is a gate chosen from several, its answer set in admin", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 23},
+ {"id": "C-638", "issue": 1394, "project": "companion", "title": "Screen time on the dashboard: what share of the day went to which application, from screen sampling", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 24},
+ {"id": "C-640", "issue": 1396, "project": "companion", "title": "THE THRESHOLD as a place that is walked: a small room in the game's look where each door is a feature (after C-628's doors)", "lane": "pi-zero", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 24},
+ {"id": "C-645", "issue": 1402, "project": "companion", "title": "SOUND in THE SANCTUM: a Bluetooth speaker or headset paired and chosen from inside DAEMONS (the HackberryPi has no speaker of its own)", "lane": "pi-zero", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 25},
+ {"id": "C-646", "issue": 1406, "project": "companion", "title": "DAEMONS as the uConsole's whole operating system, an AI one: it boots right into it, a way out to the desktop and back, and the BRAIN embedded", "lane": "pi-zero", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 26},
+ {"id": "C-648", "issue": 1408, "project": "companion", "title": "THE HOARD's own site: the household's gallery at /hoard/, signed into with a name and a passkey, at hoard.daemons.codemusic.ca", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 25},
+ {"id": "C-651", "issue": 1420, "project": "companion", "title": "The hippocampus offline on a Pi: the day's episodes kept as PRAXIS events on the device, taken in by the hub when home is in reach", "lane": "pi-zero", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 27},
+ {"id": "C-652", "issue": 1421, "project": "companion", "title": "The DAEMONS OS image: a flashable card for the uConsole built by pi-gen from the shell, the session, HANDS and the low road, with its own boot picture", "lane": "pi-zero", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 28},
+ {"id": "C-653", "issue": 1425, "project": "companion", "title": "Feelings as model updates: each push scaled by surprise against what the daemon expected of this person at this hour", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 53},
+ {"id": "C-654", "issue": 1426, "project": "companion", "title": "A health check for every daemon: rigidity or sprawl read from its own replies, shown on its face, never a number", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 54},
+ {"id": "C-655", "issue": 1427, "project": "companion", "title": "A person's goals in the FRM's rhythm, offered: Forward, Forward, Horizon", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 55},
+ {"id": "C-656", "issue": 1430, "project": "companion", "title": "JOURNEY learns from the old life-tracking: areas, walk-and-think entries, programmes, the month's entry, statuses with a voice", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 56},
+ {"id": "C-657", "issue": 1432, "project": "companion", "title": "WATCH LIST (from the old TrackFlix): shows and films to see, found in a film and TV database, with the daemon recommending from what you liked", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 57},
+ {"id": "C-658", "issue": 1433, "project": "companion", "title": "Reflection: tell the daemon what happened and how it felt, it answers; and a journal entry turned into a song or a little play", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 58},
+ {"id": "C-659", "issue": 1434, "project": "companion", "title": "THE IDENTITY MAKER: imagine and make your own daemon, or let a daemon take another's form (a place, a character, a voice)", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 59},
+ {"id": "C-661", "issue": 1439, "project": "companion", "title": "A daemon's ABILITIES as cards: each one a schema the model fills (from the user's 2024 AI sandbox)", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 60},
+ {"id": "C-668", "issue": 1447, "project": "companion", "title": "Two daemons talk: several turns, each with its own system message (from PERSONIFY)", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 26},
+ {"id": "C-673", "issue": 1452, "project": "companion", "title": "THE AETHER: the household's cloud, holding THE HOARD (files), FIND MY DAEMON and FRIENDS", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 27},
+ {"id": "C-681", "issue": 1460, "project": "companion", "title": "DAEMONS Server's dashboard port 4770 is also daemons-starr's on roverbyteseer", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 28},
+ {"id": "C-685", "issue": 1464, "project": "companion", "title": "Double-tap the daemon: it tells you how it is, from everything it knows", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 61},
+ {"id": "C-686", "issue": 1465, "project": "companion", "title": "The widget opens the app on the daemon's own page", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 62},
+ {"id": "C-687", "issue": 1466, "project": "companion", "title": "The app's push-to-talk sits right under the daemon", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 63},
+ {"id": "C-692", "issue": 1474, "project": "companion", "title": "THE SEVEN SWITCHES: the day's seven slide toggles on TODAY (red X to green check), each one gladdening the daemon and kept in its persona; a reward sound per switch, a success jingle when all seven are done", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 64},
+ {"id": "C-696", "issue": 1479, "project": "companion", "title": "The Retroid Pocket 5: the companion app built for Android with a handheld mode -- buttons through every screen, landscape, the pad into the game, a setting for what opens at launch", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 65},
+ {"id": "C-771", "issue": 1689, "project": "companion", "title": "A volunteers' build taken by a real Pi device", "lane": "pi-zero", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 29},
+ {"id": "T-679", "issue": 1431, "project": "daemons", "title": "Personal journeys tracked in our Redmine, private, read by JOURNEY through PRAXIS", "lane": "ops", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "later", "rank": 12},
+ {"id": "T-680", "issue": 1435, "project": "daemons", "title": "THE COPILOT's first test: a viability review of every old project in the user's archive (T-661's ASK THE PROJECT)", "lane": "ops", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 13},
+ {"id": "T-681", "issue": 1436, "project": "daemons", "title": "RECIPE WALLET: its own site and repo, built from a 2024 design", "lane": "ops", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 14},
+ {"id": "T-684", "issue": 1469, "project": "daemons", "title": "Digitize the user's 2011 paper on minds and operating systems, review its mappings, then write an edition for people and daemons", "lane": "docs", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "T-685", "issue": 1472, "project": "daemons", "title": "YOU CAN REMEMBER!: digitize a memory course (private), then write our own edition for the DAEMONS library", "lane": "docs", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "B-39", "issue": 1399, "project": "embodied", "title": "A body's page: its daemon, what it brings, and tricks taught once for every body", "lane": "body", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 21},
+ {"id": "E-38", "issue": 1412, "project": "eudaimonia", "title": "RUN MODES acted on: all human, hybrid, all AI -- routine alone inside the walls, outward acts asked; WAITING ON YOU across tenancies, the SPELL CARD gate, and STOP", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 4},
+ {"id": "E-39", "issue": 1413, "project": "eudaimonia", "title": "PLAYWRIGHT on real sites: an allowlist per tenancy, reading free, writing asked; our own sites free to test; Redmine piloted where its API stops", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 5},
+ {"id": "E-40", "issue": 1414, "project": "eudaimonia", "title": "COMPANY on types: functions linking running tenancies, seats held by a person or a daemon, PARALLAX pairing and meetings, the BREATH, and READ IN THEIR WORDS (E-33's second slice)", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 6},
+ {"id": "E-42", "issue": 1416, "project": "eudaimonia", "title": "DRAFTED BY DESCRIPTION: a type from a sentence, and HIRE AN AGENT from a role -- a free daemon, a persona voice, walls and a mind, approved before it exists", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 7},
+ {"id": "E-43", "issue": 1417, "project": "eudaimonia", "title": "BACKEND ON REQUEST: an agent makes an n8n workflow through n8n's API, tests it on sample data, and proposes it with its webhook and spell card", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 8},
+ {"id": "E-44", "issue": 1428, "project": "eudaimonia", "title": "Each lane's health on the dashboard: rigidity or sprawl read from its own notes, shown on its daemon's face", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 9},
+ {"id": "C-701", "issue": 1505, "project": "companion", "title": "The phone's saves pruned, and written atomically", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 66},
+ {"id": "C-712", "issue": 1519, "project": "companion", "title": "THE SHADOW in the companion: an area for shadow work (the user's content to follow)", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 67},
+ {"id": "C-772", "issue": 1691, "project": "companion", "title": "The companion, with the game, on Apple TV", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 68},
+ {"id": "C-776", "issue": 1699, "project": "companion", "title": "A device's signal asking the world, with a budget", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 69},
+ {"id": "C-785", "issue": 1725, "project": "companion", "title": "A host's ask carries its memory and disk too, and the hub keeps the newest for each host", "lane": "hub", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 29},
+ {"id": "C-786", "issue": 1728, "project": "companion", "title": "A host beside the Tiiny that speaks for it", "lane": "hub", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 30},
+ {"id": "C-787", "issue": 1729, "project": "companion", "title": "The hub's bridge added to the Tiiny as a custom MCP connector", "lane": "hub", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 31},
+ {"id": "C-788", "issue": 1730, "project": "companion", "title": "The house's agent as a Hermes plugin on a fork pinned at upstream's tag: one seat, a spike", "lane": "ops", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 15},
+ {"id": "T-813", "issue": 1737, "project": "daemons", "title": "CLAUDE.md: opening a folder with GitHub Desktop raises a dialog, it does not add the repository", "lane": "ops", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 16},
+ {"id": "T-815", "issue": 1739, "project": "daemons", "title": "The method's design repository linked in as context, once the user has ruled on its name and its reach", "lane": "docs", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "later", "rank": 3},
+ {"id": "B-46", "issue": 1692, "project": "embodied", "title": "A walk is not halted when something comes near, and the room asked does not grow with its steps", "lane": "body", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 22},
+ {"id": "E-70", "issue": 1726, "project": "eudaimonia", "title": "THE MACHINES read from the hub's hosts: what each offers, and why it rests", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 10},
+ {"id": "E-71", "issue": 1727, "project": "eudaimonia", "title": "THE MACHINES draws the Tiiny's own load and loaded models with its key", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 11},
+ {"id": "E-72", "issue": 1731, "project": "eudaimonia", "title": "THE BREATH as a tenancy's setting: a cycle's length, cycles to a Revolution, when the demo falls", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 12},
+ {"id": "E-73", "issue": 1732, "project": "eudaimonia", "title": "Two components more on a type, pages and discussion; two starter types more, SALES and MARKETING", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 13},
+ {"id": "E-74", "issue": 1733, "project": "eudaimonia", "title": "The demo's agenda and clips; the live showing, its chat kept in the demo where it happened", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 14},
+ {"id": "E-75", "issue": 1734, "project": "eudaimonia", "title": "The MANAGER seat, and the tree link that keeps its 1:1s", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 15},
+ {"id": "E-77", "issue": 1736, "project": "eudaimonia", "title": "The roster of lanes and who holds each now; letting an agent go; lanes retired at a project's end", "lane": "playground", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 16},
+ {"id": "T-716", "issue": 1541, "project": "daemons", "title": "The Mac mini's Redmine gets a nightly dump", "lane": "ops", "suggested": false, "from": "2026-12-03", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 17},
+ {"id": "T-717", "issue": 1542, "project": "daemons", "title": "The Mac mini's spare 1 TB: an archive volume, if it is safe", "lane": "ops", "suggested": false, "from": "2026-12-03", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 18},
+ {"id": "C-728", "issue": 1550, "project": "companion", "title": "Hermes's dead wiring: the Home Assistant platform off until T-656, a memory provider that exists, a vision model that sees", "lane": "ops", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 19},
+ {"id": "C-731", "issue": 1553, "project": "companion", "title": "The plus-address test: does Apple take a +name address on the bot's account, and does the Mac record which address was texted", "lane": "ops", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 20},
+ {"id": "C-732", "issue": 1554, "project": "companion", "title": "The switchboard's Hermes side: every text forwarded to the hub before Hermes's agent loop", "lane": "ops", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 21},
+ {"id": "C-735", "issue": 1569, "project": "companion", "title": "HANDS' SUMMON has no key on the Cardputer Zero", "lane": "pi-zero", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 30},
+ {"id": "C-755", "issue": 1628, "project": "companion", "title": "THE WIRE's setting mirrored in the companion app: read and write FLAGWIREON on SYNC", "lane": "app", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 70},
+ {"id": "T-720", "issue": 1548, "project": "daemons", "title": "T-667's inventory gains the Hermes bridge and the hub's Tiiny route, with no bearer key in clear on the LAN", "lane": "ops", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 22},
+ {"id": "T-721", "issue": 1549, "project": "daemons", "title": "roverbyteseer's open listeners bound to loopback or the tailnet, and inbound IPv6 tested from outside", "lane": "ops", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 23},
+ {"id": "T-731", "issue": 1564, "project": "daemons", "title": "THE WATCH: FIND MY DAEMON on the wrist", "lane": "docs", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "later", "rank": 4},
+ {"id": "B-42", "issue": 1573, "project": "embodied", "title": "What class has {TICKETS}, which reads outside the body?", "lane": "body", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 23},
+ {"id": "B-43", "issue": 1574, "project": "embodied", "title": "Is a streaming turn still the one new thing?", "lane": "body", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 24},
+ {"id": "B-44", "issue": 1599, "project": "embodied", "title": "Embodied's own docs are behind the build", "lane": "body", "suggested": false, "from": "2026-12-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 25},
+ {"id": "E-55", "issue": 1621, "project": "eudaimonia", "title": "EUDAIMONIA: the HERMES area (persona, people, requests, types, commands)", "lane": "playground", "suggested": false, "from": "2026-12-05", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 17},
+ {"id": "E-56", "issue": 1624, "project": "eudaimonia", "title": "THE HOARD's front door: a landing page in daemons.codemusic.ca's look, a proto sign-in (remember 30 days), its items in categories, and SAVES by household member with sharing permissions", "lane": "playground", "suggested": false, "from": "2026-12-05", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 18},
+ {"id": "C-764", "issue": 1669, "project": "companion", "title": "D-Mail and NOTICES in the companion app, minimally", "lane": "app", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 71},
+ {"id": "C-768", "issue": 1683, "project": "companion", "title": "FIELDS in the companion app, minimal: the comms and a text 1:1", "lane": "app", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 72},
+ {"id": "T-768", "issue": 1638, "project": "daemons", "title": "After a merge, acted on: ops builds and the user releases, the push routine as today, ops runs it all", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 24},
+ {"id": "T-769", "issue": 1639, "project": "daemons", "title": "Earned responsibility: the after-a-merge mode the daemons grow into", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 25},
+ {"id": "T-772", "issue": 1642, "project": "daemons", "title": "THE SCORE: the year's roadmap, set by the user with the Navigators and Conductors", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 26},
+ {"id": "T-774", "issue": 1645, "project": "daemons", "title": "THE WIRE: measure the Tiiny's Qwen3.5-9B when it is loaded (wirebridge.py --measure 30 --model tiiny-9b; T-632 measured the 35B)", "lane": "game", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "T-777", "issue": 1657, "project": "daemons", "title": "The company's roles: three Resolution Conductors and a Cadence Conductor", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 27},
+ {"id": "T-779", "issue": 1660, "project": "daemons", "title": "The Conductors' sessions: three a cycle, for their 1:1s and their Field's letters", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 28},
+ {"id": "T-780", "issue": 1663, "project": "daemons", "title": "Shifts in THE METRONOME: lanes woken in their hours, with overtime and time away", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 29},
+ {"id": "T-781", "issue": 1664, "project": "daemons", "title": "The locks: a bot account that alone merges and publishes, before any rung is granted", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 30},
+ {"id": "T-783", "issue": 1668, "project": "daemons", "title": "A daemon's year: the self-review, the review, and the user's signature", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 31},
+ {"id": "T-784", "issue": 1670, "project": "daemons", "title": "THE DAEMONS' WORLD, designed: where they live off shift", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 32},
+ {"id": "T-787", "issue": 1674, "project": "daemons", "title": "A daemon's hidden state, designed: overwhelmed, confused, lost, and calling in sick", "lane": "ops", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 33},
+ {"id": "T-789", "issue": 1677, "project": "daemons", "title": "FIELDS: the comms lane and the fields project", "lane": "playground", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 19},
+ {"id": "T-792", "issue": 1680, "project": "daemons", "title": "FIELDS: voices and the speaking sprite in 1:1s and groups", "lane": "playground", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 20},
+ {"id": "E-62", "issue": 1659, "project": "eudaimonia", "title": "D-MAIL on EUDAIMONIA: the inbox, IN THE COMPANY, the chain and the cap", "lane": "playground", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 21},
+ {"id": "C-782", "issue": 1713, "project": "companion", "title": "The Pi asks the hub's mind which action to take (HANDS' select), its word match kept as the low road", "lane": "pi-zero", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 31},
+ {"id": "C-789", "issue": 1750, "project": "companion", "title": "ENGAGEMENT and EXCITEMENT: two more feelings", "lane": "app", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 73},
+ {"id": "C-790", "issue": 1753, "project": "companion", "title": "OCEAN: a daemon's personality, and how long strong feelings change it", "lane": "app", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 74},
+ {"id": "C-791", "issue": 1754, "project": "companion", "title": "THE MIND'S MAP in every daemon repository", "lane": "app", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 75},
+ {"id": "T-803", "issue": 1712, "project": "daemons", "title": "The guardrails' slowdown check: the scripted route's frames against the last release's", "lane": "ops", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 34},
+ {"id": "T-804", "issue": 1716, "project": "daemons", "title": "The books say TEACH for TRAIN, once C-663 ships", "lane": "docs", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "later", "rank": 5},
+ {"id": "T-816", "issue": 1741, "project": "daemons", "title": "THE PROFILE: a CORPUS battle against the record of your own habits", "lane": "game", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 2},
+ {"id": "T-817", "issue": 1745, "project": "daemons", "title": "privatesync.py: a conflict copy of a single private file reaches both machines", "lane": "ops", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 35},
+ {"id": "T-819", "issue": 1747, "project": "daemons", "title": "engineAi's macrun.sh resumes from a savestate unchecked (half-written, or another ROM's), and stop can kill the agent while it writes its notes", "lane": "game", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 3},
+ {"id": "T-820", "issue": 1751, "project": "daemons", "title": "ENGAGEMENT and EXCITEMENT in the game: two more feelings", "lane": "game", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 4},
+ {"id": "T-821", "issue": 1752, "project": "daemons", "title": "OCEAN: every daemon has a personality, from its types and its INDEX entry", "lane": "game", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 5},
+ {"id": "T-822", "issue": 1755, "project": "daemons", "title": "Two of the attendant's dreams cannot be read in the NOTEBOOK", "lane": "game", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 6},
+ {"id": "T-823", "issue": 1758, "project": "daemons", "title": "ExtraLife++: the ceremony for learning from something that went wrong", "lane": "ops", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 36},
+ {"id": "T-824", "issue": 1759, "project": "daemons", "title": "PowerUp++ (DRAFT name): another set of eyes on a ticket before it is worked", "lane": "ops", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 37},
+ {"id": "T-825", "issue": 1760, "project": "daemons", "title": "The ceremonies' schedule as settings: which retro follows which cycle, together or apart, and who leads", "lane": "ops", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 38},
+ {"id": "E-79", "issue": 1742, "project": "eudaimonia", "title": "Choose the ticket system: Redmine, Linear, Azure DevOps or built-in, and migrate between them", "lane": "playground", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 22},
+ {"id": "E-83", "issue": 1749, "project": "eudaimonia", "title": "THE UNIFIED FIELD (DRAFT name): the whole company's meeting, in FIELDS", "lane": "playground", "suggested": false, "from": "2026-12-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 23},
+ {"id": "C-797", "issue": 1770, "project": "companion", "title": "A damaged save can take the hub down when someone talks", "lane": "hub", "suggested": false, "from": "2026-12-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 32},
+ {"id": "C-798", "issue": 1771, "project": "companion", "title": "THE MIND's ring: the places outside CHAT that do not follow it yet", "lane": "hub", "suggested": false, "from": "2026-12-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 33},
+ {"id": "T-827", "issue": 1764, "project": "daemons", "title": "The clean-up list after the release", "lane": "ops", "suggested": false, "from": "2026-12-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 39},
+ {"id": "C-805", "issue": 1817, "project": "companion", "title": "ONE MIND: the four new moods in the portal", "lane": "app", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 76},
+ {"id": "C-806", "issue": 1818, "project": "companion", "title": "ONE MIND: the widget's fade, and what the body is sent", "lane": "app", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 77},
+ {"id": "C-807", "issue": 1819, "project": "companion", "title": "ONE MIND: the Tiiny's adapter", "lane": "app", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 78},
+ {"id": "C-808", "issue": 1820, "project": "companion", "title": "ONE MIND: the DAEMICOM's adapter", "lane": "app", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 79},
+ {"id": "T-831", "issue": 1780, "project": "daemons", "title": "THE DAEMON'S MIND: one mind for every daemon, on every platform (a Quest; design first)", "lane": "game", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 7},
+ {"id": "T-849", "issue": 1815, "project": "daemons", "title": "ONE MIND: the game's adapter", "lane": "game", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["not ready yet"], "place": "revolution", "rank": 8},
+ {"id": "B-47", "issue": 1822, "project": "embodied", "title": "ONE MIND: the body's adapter", "lane": "body", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 26},
+ {"id": "E-105", "issue": 1821, "project": "eudaimonia", "title": "ONE MIND: the mind page and the R&D teaser", "lane": "playground", "suggested": false, "from": "2026-12-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 24},
+ {"id": "T-833", "issue": 1782, "project": "daemons", "title": "Playtest: a memory tip the map contradicts keeps steering the agent", "lane": "game", "suggested": false, "from": "2026-12-10", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 9},
+ {"id": "T-834", "issue": 1787, "project": "daemons", "title": "CEREMONIES 1.3: ShowCases, by name (the words in demopage.py and the wiki)", "lane": "docs", "suggested": false, "from": "2026-12-13", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 6},
+ {"id": "C-809", "issue": 1837, "project": "companion", "title": "Choose the Tiiny Daemons repo's licence (none for now; MIT is the leaning)", "lane": "app", "suggested": false, "from": "2026-12-15", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 80},
+ {"id": "C-812", "issue": 1000012, "project": "companion", "title": "The rhythm of rapid review response without losing pace.", "lane": "app", "suggested": false, "from": "2026-12-15", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 81},
+ {"id": "T-860", "issue": 1836, "project": "daemons", "title": "Turn off guest access on ROVERDATA and IM1ACDATA, once what needed it is known", "lane": "ops", "suggested": false, "from": "2026-12-15", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 40},
+ {"id": "T-862", "issue": 1000013, "project": "daemons", "title": "The idea of splitting ties before they accumulate.", "lane": "ops", "suggested": false, "from": "2026-12-15", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 41},
+ {"id": "T-861", "issue": 1838, "project": "daemons", "title": "The tickets nightly sees a release running under macOS's Python", "lane": "ops", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 42},
+ {"id": "E-109", "issue": 1000001, "project": "eudaimonia", "title": "PRAXIS: issue relations and subtasks (blocks, follows, parent)", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 25},
+ {"id": "E-110", "issue": 1000002, "project": "eudaimonia", "title": "PRAXIS: watchers and notifications on a ticket's changes", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 26},
+ {"id": "E-111", "issue": 1000003, "project": "eudaimonia", "title": "PRAXIS: saved queries and filters (lane, status, cycle)", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 27},
+ {"id": "E-112", "issue": 1000004, "project": "eudaimonia", "title": "PRAXIS: link commits to tickets as they land, not only at close", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 28},
+ {"id": "E-113", "issue": 1000005, "project": "eudaimonia", "title": "PRAXIS: time tracking on tickets, feeding HR pay and RESONANCE", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 29},
+ {"id": "E-114", "issue": 1000006, "project": "eudaimonia", "title": "PRAXIS: attachments on tickets, kept in the d-Suite drive", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 30},
+ {"id": "E-115", "issue": 1000007, "project": "eudaimonia", "title": "PRAXIS: a roadmap page for FRM cycles and versions", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 31},
+ {"id": "E-116", "issue": 1000008, "project": "eudaimonia", "title": "PRAXIS: port the daemons-redmine plugins (quest words, PEOPLE, persona library T-666, ROUND TABLE, COPILOT)", "lane": "playground", "suggested": false, "from": "2026-12-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 32},
+ {"id": "C-813", "issue": 1000026, "project": "companion", "title": "One app: the store's path through the server handshake", "lane": "app", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 82},
+ {"id": "T-863", "issue": 1000014, "project": "daemons", "title": "The books say DAEMICOM where they said GAME CORNER", "lane": "docs", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 7},
+ {"id": "T-866", "issue": 1000017, "project": "daemons", "title": "The mended book's thesis pages open only after the envelope", "lane": "game", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 10},
+ {"id": "T-868", "issue": 1000019, "project": "daemons", "title": "A silent TY in the QUICKSILVER ruins", "lane": "game", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 11},
+ {"id": "T-869", "issue": 1000020, "project": "daemons", "title": "TY seen once on the pier, at the first crossing", "lane": "game", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 12},
+ {"id": "T-871", "issue": 1000022, "project": "daemons", "title": "The REVIEW BOARD everywhere the player reads DAEMON LEAGUE", "lane": "story", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "cycle", "rank": 1},
+ {"id": "T-872", "issue": 1000023, "project": "daemons", "title": "CRYSTAL's Hall of Fame line points past the ending", "lane": "story", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "revolution", "rank": 2},
+ {"id": "T-873", "issue": 1000024, "project": "daemons", "title": "THE CASINO's near-miss made CORPUS's: an easy number, optimised", "lane": "story", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 3},
+ {"id": "T-874", "issue": 1000025, "project": "daemons", "title": "First appearances counted, the first two hours", "lane": "ops", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 43},
+ {"id": "E-118", "issue": 1000027, "project": "eudaimonia", "title": "THE ORG and THE ROUTE: bands and Fields on THE COMPANY, and a ticket sent down the chain", "lane": "playground", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 33},
+ {"id": "E-122", "issue": 1000031, "project": "eudaimonia", "title": "PRODUCT: a conversation becomes a drafted ticket, reviewed if you like, filed into PRAXIS with its band", "lane": "playground", "suggested": false, "from": "2026-12-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": [], "place": "later", "rank": 34},
+ {"id": "C-136", "issue": 722, "project": "companion", "title": "The M5Stack Cardputer and Cardputer ADV (with the Cap LoRa-1262)", "lane": "esp32", "suggested": true, "from": "2026-10-16", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 11},
+ {"id": "C-174", "issue": 758, "project": "companion", "title": "Where the daemon has been: the GNSS on the Ultra", "lane": "app", "suggested": true, "from": "2026-10-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 83},
+ {"id": "C-175", "issue": 759, "project": "companion", "title": "LoRa on every chip and band", "lane": "esp32", "suggested": false, "from": "2026-10-21", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 12},
+ {"id": "C-207", "issue": 791, "project": "companion", "title": "The daemon looks how you live", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 84},
+ {"id": "C-234", "issue": 818, "project": "companion", "title": "The GameSir Pocket Taco: the game played like a GBA on the iPhone", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 85},
+ {"id": "C-241", "issue": 825, "project": "companion", "title": "The face's daemon still missing for minutes after C-231", "lane": "app", "suggested": true, "from": "2026-10-29", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 86},
+ {"id": "C-331", "issue": 913, "project": "companion", "title": "What the app gained, on the Ultra's card", "lane": "esp32", "suggested": true, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": "2026-11-12 the watches", "marks": ["built"], "place": "later", "rank": 13},
+ {"id": "C-335", "issue": 917, "project": "companion", "title": "The watch updated from its card", "lane": "esp32", "suggested": true, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 14},
+ {"id": "C-359", "issue": 941, "project": "companion", "title": "A daemon is spoken of as its own gender", "lane": "app", "suggested": true, "from": "2026-11-14", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built"], "place": "later", "rank": 87},
+ {"id": "C-88", "issue": 684, "project": "companion", "title": "The relay reaches the companion wherever the Mac is", "lane": "app", "suggested": true, "from": "2026-10-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 88},
+ {"id": "C-206", "issue": 790, "project": "companion", "title": "The Ultra's faces and its main view, made yours", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built", "user"], "place": "later", "rank": 89},
+ {"id": "C-210", "issue": 794, "project": "companion", "title": "The one app on the Mac, and TestFlight for all three", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["decided", "user"], "place": "later", "rank": 90},
+ {"id": "C-225", "issue": 809, "project": "companion", "title": "Long work to roverbyteseer by its own address; the module for the rest", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 91},
+ {"id": "T-538", "issue": 441, "project": "daemons", "title": "The other interiors: what is still vanilla indoors", "lane": "audio", "suggested": true, "from": "2026-11-10", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "revolution", "rank": 4},
+ {"id": "C-332", "issue": 914, "project": "companion", "title": "The game's music on the watch", "lane": "esp32", "suggested": true, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["built", "decided", "user"], "place": "later", "rank": 15},
+ {"id": "C-406", "issue": 1006, "project": "companion", "title": "Flash and link a board from THE ENGINE ROOM", "lane": "hub", "suggested": false, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 34},
+ {"id": "T-552", "issue": 448, "project": "daemons", "title": "The ROVER line reads as one flow again: most machine, then a server, then a dog", "lane": "art", "suggested": true, "from": "2026-11-14", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 14},
+ {"id": "T-553", "issue": 449, "project": "daemons", "title": "The MUSAI branch, creature first: each season's vehicle carried in the anatomy", "lane": "art", "suggested": true, "from": "2026-11-14", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 15},
+ {"id": "C-497", "issue": 1143, "project": "companion", "title": "THE AI run-through tried on roverbyteseer, then the user asked whether to move it there", "lane": "hub", "suggested": false, "from": "2026-11-23", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 35},
+ {"id": "T-615", "issue": 1141, "project": "daemons", "title": "A daemon's second type in its three notes and colours, after a field test", "lane": "game", "suggested": false, "from": "2026-11-23", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "revolution", "rank": 13},
+ {"id": "B-30", "issue": 1270, "project": "embodied", "title": "I: SHOWN", "lane": "body", "suggested": false, "from": "2026-11-24", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 27},
+ {"id": "C-664", "issue": 1443, "project": "companion", "title": "StoryForge in two layers: a shared story engine, and the site in front of it", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 36},
+ {"id": "C-665", "issue": 1444, "project": "companion", "title": "DAEMONS' own search: daemons' agents search the web, and the news reaches the companion and the game", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 37},
+ {"id": "C-667", "issue": 1446, "project": "companion", "title": "A daemon remembers: each AI keeps its own memories, so a daemon you've met before remembers you", "lane": "hub", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 38},
+ {"id": "E-41", "issue": 1415, "project": "eudaimonia", "title": "REDMINE as a SOFTWARE TICKETS tenancy, a LOSSLESS CHECK before E-11, and IMPORT from CSV, GitHub issues and Trello", "lane": "playground", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 35},
+ {"id": "C-709", "issue": 1515, "project": "companion", "title": "THE ENGINE ROOM from outside looped between the hub key and the door's password; at home the public names do not answer", "lane": "hub", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 39},
+ {"id": "C-713", "issue": 1527, "project": "companion", "title": "The mood engine: a feeling is the gap between what the daemon expected and what came", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 92},
+ {"id": "C-714", "issue": 1528, "project": "companion", "title": "Memories re-told through today, the original always shown", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 93},
+ {"id": "C-715", "issue": 1529, "project": "companion", "title": "Causes in PRAXIS, and MARK A CAUSE on every device", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 94},
+ {"id": "C-716", "issue": 1530, "project": "companion", "title": "THE WEEK: a Sunday radio recap of the household's week, hosted by two daemons", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 95},
+ {"id": "C-717", "issue": 1531, "project": "companion", "title": "THE MANDATE page, and a soul card for every daemon", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 96},
+ {"id": "C-718", "issue": 1532, "project": "companion", "title": "A resonance check for daemon dialogues", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 97},
+ {"id": "C-719", "issue": 1533, "project": "companion", "title": "The daemon as translator between friends' daemons", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 98},
+ {"id": "C-720", "issue": 1534, "project": "companion", "title": "THE COUNT: the DAEMICOM's first mini-game, Markov's chain", "lane": "pi-zero", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 32},
+ {"id": "C-721", "issue": 1535, "project": "companion", "title": "THE FOLD: bend the spectrum into a ring until the missing colour appears", "lane": "pi-zero", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 33},
+ {"id": "C-722", "issue": 1536, "project": "companion", "title": "DEPTH: shapes that swell and shrink, until the view turns sideways", "lane": "pi-zero", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 34},
+ {"id": "C-723", "issue": 1537, "project": "companion", "title": "THE LITANY suggests the next command from the board's own history", "lane": "pi-zero", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 35},
+ {"id": "C-724", "issue": 1538, "project": "companion", "title": "The household STOP reaches every node, over LoRa too (RoverNet, the household ring)", "lane": "hub", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 40},
+ {"id": "T-713", "issue": 1524, "project": "daemons", "title": "The magic-square door: a contextuality puzzle no fixed setting opens", "lane": "game", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "revolution", "rank": 14},
+ {"id": "T-714", "issue": 1525, "project": "daemons", "title": "A dream in four rooms, ending at a watcher with the player's face", "lane": "story", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 4},
+ {"id": "T-814", "issue": 1738, "project": "daemons", "title": "T-639: every repository is defined from the folders or a kept list, never from GitHub Desktop's list", "lane": "ops", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 44},
+ {"id": "T-794", "issue": 1688, "project": "daemons", "title": "The DSM book's Claude project: its title, description and instructions, and a DSM-V folder for its context files", "lane": "story", "suggested": false, "from": "2026-12-06", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["user"], "place": "later", "rank": 5},
+ {"id": "T-265", "issue": 126, "project": "daemons", "title": "Read the cartridge's clock", "lane": "game", "suggested": true, "from": "2026-09-25", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "revolution", "rank": 15},
+ {"id": "C-7", "issue": 591, "project": "companion", "title": "The ESP32-S3 handheld firmware", "lane": "esp32", "suggested": true, "from": "2026-10-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "decided"], "place": "later", "rank": 16},
+ {"id": "C-8", "issue": 592, "project": "companion", "title": "The Pi Zero device", "lane": "pi-zero", "suggested": true, "from": "2026-10-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 36},
+ {"id": "C-27", "issue": 611, "project": "companion", "title": "A phone as the device", "lane": "app", "suggested": true, "from": "2026-10-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "decided"], "place": "later", "rank": 99},
+ {"id": "C-54", "issue": 638, "project": "companion", "title": "The companion on the internet", "lane": "app", "suggested": true, "from": "2026-10-04", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 100},
+ {"id": "C-75", "issue": 659, "project": "companion", "title": "The M5Stack Cores", "lane": "app", "suggested": true, "from": "2026-10-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built"], "place": "later", "rank": 101},
+ {"id": "C-77", "issue": 661, "project": "companion", "title": "The Tab5 (ESP32-P4)", "lane": "esp32", "suggested": true, "from": "2026-10-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": "2026-10-15 the devices", "marks": ["broad", "built"], "place": "later", "rank": 17},
+ {"id": "C-84", "issue": 668, "project": "companion", "title": "Voices for the daemons", "lane": "app", "suggested": true, "from": "2026-10-07", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 102},
+ {"id": "C-89", "issue": 669, "project": "companion", "title": "What the first flashing found", "lane": "app", "suggested": true, "from": "2026-10-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": "2026-10-15 the devices", "marks": ["broad"], "place": "later", "rank": 103},
+ {"id": "C-104", "issue": 688, "project": "companion", "title": "The T-Deck Plus", "lane": "app", "suggested": true, "from": "2026-10-10", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built", "user"], "place": "later", "rank": 104},
+ {"id": "C-105", "issue": 689, "project": "companion", "title": "The T-Display-S3 Pro", "lane": "app", "suggested": true, "from": "2026-10-10", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built"], "place": "later", "rank": 105},
+ {"id": "C-119", "issue": 703, "project": "companion", "title": "Expressions on any daemon's sprite", "lane": "app", "suggested": true, "from": "2026-10-12", "status": "Backlog", "priority": "Normal", "blocked": false, "version": "2026-10-15 the devices", "marks": ["broad"], "place": "later", "rank": 106},
+ {"id": "C-191", "issue": 775, "project": "companion", "title": "The planner", "lane": "app", "suggested": true, "from": "2026-10-27", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 107},
+ {"id": "C-202", "issue": 786, "project": "companion", "title": "The watches' instrument, played well", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built"], "place": "later", "rank": 108},
+ {"id": "C-224", "issue": 808, "project": "companion", "title": "Battles between players", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 109},
+ {"id": "C-226", "issue": 810, "project": "companion", "title": "Personal accounts for players", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built"], "place": "later", "rank": 110},
+ {"id": "C-227", "issue": 811, "project": "companion", "title": "A lobby like Nintendo's", "lane": "app", "suggested": true, "from": "2026-10-28", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 111},
+ {"id": "C-245", "issue": 829, "project": "companion", "title": "Meetings on the boards", "lane": "esp32", "suggested": true, "from": "2026-10-29", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 18},
+ {"id": "C-246", "issue": 830, "project": "companion", "title": "Meeting nearby", "lane": "app", "suggested": true, "from": "2026-10-29", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 112},
+ {"id": "T-534", "issue": 438, "project": "daemons", "title": "The MUSAI branch, with grace", "lane": "audio", "suggested": true, "from": "2026-11-09", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "user"], "place": "revolution", "rank": 5},
+ {"id": "C-340", "issue": 922, "project": "companion", "title": "The local cloud, packaged", "lane": "app", "suggested": true, "from": "2026-11-11", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built"], "place": "later", "rank": 113},
+ {"id": "C-370", "issue": 952, "project": "companion", "title": "Meetings tell speakers apart", "lane": "app", "suggested": true, "from": "2026-11-15", "status": "Backlog", "priority": "Normal", "blocked": false, "version": "2026-11-15 the Tiiny's update", "marks": ["broad"], "place": "later", "rank": 114},
+ {"id": "C-377", "issue": 959, "project": "companion", "title": "The Cardputer Zero", "lane": "pi-zero", "suggested": false, "from": "2026-11-15", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 37},
+ {"id": "C-11", "issue": 595, "project": "companion", "title": "Many users", "lane": "app", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 115},
+ {"id": "C-16", "issue": 599, "project": "companion", "title": "The LoRa epic", "lane": "app", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 116},
+ {"id": "C-17", "issue": 600, "project": "companion", "title": "Trading and battling between devices.", "lane": "app", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 117},
+ {"id": "C-78", "issue": 662, "project": "companion", "title": "The Cardputer", "lane": "esp32", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 19},
+ {"id": "C-181", "issue": 765, "project": "companion", "title": "The boards talk without waiting", "lane": "esp32", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "decided"], "place": "later", "rank": 20},
+ {"id": "C-187", "issue": 771, "project": "companion", "title": "The game in the app", "lane": "app", "suggested": true, "from": "2026-11-17", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad", "built"], "place": "later", "rank": 118},
+ {"id": "C-409", "issue": 1009, "project": "companion", "title": "Let's Encrypt renews itself", "lane": "ops", "suggested": false, "from": "2026-11-18", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 45},
+ {"id": "C-410", "issue": 1010, "project": "companion", "title": "One place for every key", "lane": "ops", "suggested": false, "from": "2026-11-18", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 46},
+ {"id": "C-688", "issue": 1467, "project": "companion", "title": "Spoken commands to the daemon", "lane": "app", "suggested": false, "from": "2026-11-30", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 119},
+ {"id": "C-704", "issue": 1508, "project": "companion", "title": "patches.json pinned or signed", "lane": "app", "suggested": false, "from": "2026-12-01", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 120},
+ {"id": "C-799", "issue": 1772, "project": "companion", "title": "Small leftovers beside CHAT", "lane": "app", "suggested": false, "from": "2026-12-08", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 121},
+ {"id": "E-104", "issue": 1814, "project": "eudaimonia", "title": "INITIATIVES and ENHANCE", "lane": "playground", "suggested": false, "from": "2026-12-13", "status": "Backlog", "priority": "Normal", "blocked": false, "version": null, "marks": ["broad"], "place": "later", "rank": 36}
+ ]
+}
