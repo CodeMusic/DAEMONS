@@ -170,6 +170,10 @@ add it to GitHub Desktop on both with `open -a "GitHub Desktop" "$HOME/Projects/
 roverbyteseer, which needs its console login; the `x-github-client://openLocalRepo/` link silently does nothing), and tell the user the repo's name. Build-only working copies (e.g.
 roverbyteseer's `~/Projects/game-build/`) are not added.
 
+**A new public subdomain gets its row in `site/status/sites.json`** (T-885, the user 2026-12-17), in the same change that
+adds its vhost on the Mac mini; a removed one loses its row. https://status.daemons.codemusic.ca checks every row once a
+minute and flags any name Apache serves that has no row.
+
 Every one of these symlinks is gitignored and no fork is ever vendored: the engines carry
 Nintendo-derived graphics and this repo promises not to distribute copyrighted
 material. Work in them freely; just don't merge either one in here.
