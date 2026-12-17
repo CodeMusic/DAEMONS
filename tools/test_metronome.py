@@ -302,16 +302,16 @@ class Kept(unittest.TestCase):
             m.release(type("A", (), {"lane": "hub", "not_started": not_started})())
         self.assertEqual([e["ok"] for e in m.load_state(NOW)["ends"] if e["lane"] == "hub"][-2:], [True, False])
 
-    def test_grooming_waits_once(self):
-        self.assertEqual(m.to_groom("R1C2F", state()), "R1C2F")
-        self.assertIsNone(m.to_groom("R1C2F", {**state(), "groomed": ["R1C2F"]}))
-        self.assertIsNone(m.to_groom("R9C1F", state()))
+    def test_refinement_waits_once(self):
+        self.assertEqual(m.to_refine("R1C2F", state()), "R1C2F")
+        self.assertIsNone(m.to_refine("R1C2F", {**state(), "groomed": ["R1C2F"]}))
+        self.assertIsNone(m.to_refine("R9C1F", state()))
 
     def test_refinement_waits_for_the_picks_deadline(self):
         at = m.datetime.datetime.fromisoformat
-        self.assertIsNone(m.to_groom("R2C1F", state(), at("2026-12-21T00:05")))
-        self.assertIsNone(m.to_groom("R2C1F", state(), at("2026-12-21T09:59")))
-        self.assertEqual(m.to_groom("R2C1F", state(), at("2026-12-21T10:00")), "R2C1F")
+        self.assertIsNone(m.to_refine("R2C1F", state(), at("2026-12-21T00:05")))
+        self.assertIsNone(m.to_refine("R2C1F", state(), at("2026-12-21T09:59")))
+        self.assertEqual(m.to_refine("R2C1F", state(), at("2026-12-21T10:00")), "R2C1F")
 
     def test_the_brief_fills_in(self):
         for kind in m.KINDS:

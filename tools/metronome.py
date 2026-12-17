@@ -6,7 +6,7 @@
     python3 tools/metronome.py tidy [--act]                   # merged PRs close their tickets; rejected ones ask the user
     python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
     python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
-    python3 tools/metronome.py groomed R1C2F                  # refinement's apply has been run for this cycle
+    python3 tools/metronome.py refined R1C2F                  # refinement's apply has been run for this cycle
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
 another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died),
@@ -40,7 +40,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import groom  # noqa: E402
+import refinement  # noqa: E402
 import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
@@ -206,7 +206,7 @@ def is_ticket(issue):
 def candidate(kind, lane, issue, key):
     text = " ".join(str(tk.cf(issue).get(n) or "") for n in ("Where", "See"))
     engine = kind not in ASKED and (lane in ENGINE_LANES or bool(ENGINE.search(text)))
-    title = groom.strip_id(issue["subject"])
+    title = refinement.strip_id(issue["subject"])
     return {"kind": kind, "lane": lane, "ticket": key_of(issue), "title": title, "key": key, "engine": engine,
             "issue": issue["id"]}
 
@@ -238,24 +238,24 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
         if w["kind"] not in ASKED:
             last[w["lane"]] = w
     for i in issues:
-        lane, name = groom.lane_of(i), i["status"]["name"]
+        lane, name = refinement.lane_of(i), i["status"]["name"]
         if not lane or not is_ticket(i):
             continue
         if name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
             out.append(candidate("unfinished", lane, i, last[lane]["key"]))
         elif (name == "In progress" and now and (i.get("fixed_version") or {}).get("name") == cycle
               and now - stamp(i["updated_on"]) >= UNTOUCHED and key_of(i) not in in_review):
-            if "user" in groom.marks(i):
+            if "user" in refinement.marks(i):
                 reserved.append(key_of(i))
             else:
                 out.append(candidate("stalled", lane, i, f"stalled:{key_of(i)}:{cycle}"))
-                out[-1]["rank"] = (groom.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
+                out[-1]["rank"] = (refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
         elif name == "Ready for Development" and (i.get("fixed_version") or {}).get("name") == cycle:
-            if "user" in groom.marks(i):
+            if "user" in refinement.marks(i):
                 reserved.append(key_of(i))
             else:
                 out.append(candidate("ready", lane, i, f"ready:{key_of(i)}:{cycle}"))
-                out[-1]["rank"] = (groom.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
+                out[-1]["rank"] = (refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
     return out, reserved
 
 
@@ -408,11 +408,11 @@ def ask_user(lane, key, question):
 GRACE = datetime.timedelta(hours=2)   # past the picks' deadline, so a session sent to apply them goes first
 
 
-def to_groom(cycle, state, at=None):
+def to_refine(cycle, state, at=None):
     """The cycle whose refinement waits to be applied, if any: it was proposed, and its picks' deadline is GRACE past."""
     if not cycle or cycle in state.get("groomed", ()):
         return None
-    page = groom.cycle_folder(tk.frm_named(cycle)) / "grooming.json"
+    page = refinement.cycle_folder(tk.frm_named(cycle)) / "refinement.json"
     if not page.exists():
         return None
     deadline = json.loads(page.read_text(encoding="utf-8")).get("deadline")
@@ -468,7 +468,7 @@ def due(args):
     rm = tk.Redmine("ops")
     lanes = tk.lane_ids(rm)
     by_user = {u: l for l, u in lanes.items()}
-    issues = groom.all_issues(rm, "status_id=open&sort=id")
+    issues = refinement.all_issues(rm, "status_id=open&sort=id")
     full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
     opened, prs = lane_prs("open"), {}
@@ -501,7 +501,7 @@ def due(args):
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, **({"groom": cycle} if to_groom(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+    print(json.dumps({"cycle": cycle, **({"refine": cycle} if to_refine(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
                       "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
@@ -584,11 +584,11 @@ def release(args):
     print(f"lane {args.lane}: released" if lock else f"lane {args.lane} held no lock")
 
 
-def groomed(args):
+def refined(args):
     state = load_state(time.time())
     state["groomed"] = sorted({*state.get("groomed", ()), tk.frm_named(args.cycle)["name"]})
     write(kept("state"), state)
-    print(f"{args.cycle}: groomed")
+    print(f"{args.cycle}: refined")
 
 
 def main():
@@ -607,9 +607,9 @@ def main():
                        else ap.error(f"not a lane: {l!r}"))
         if name == "release":
             x.add_argument("--not-started", action="store_true")
-    sub.add_parser("groomed").add_argument("cycle")
+    sub.add_parser("refined").add_argument("cycle")
     a = ap.parse_args()
-    {"due": due, "tidy": tidy, "beat": beat, "release": release, "groomed": groomed}[a.cmd](a)
+    {"due": due, "tidy": tidy, "beat": beat, "release": release, "refined": refined}[a.cmd](a)
 
 
 if __name__ == "__main__":
