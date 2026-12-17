@@ -102,6 +102,31 @@ class Numbers(unittest.TestCase):
         self.assertEqual((s[0]["scope"], s[0]["done"]), (3, 1))
         self.assertEqual((s[-1]["scope"], s[-1]["done"]), (4, 3))
 
+    def test_the_swells_pace_is_groomings_own_and_never_made_up(self):
+        tix = [rs.Ticket(i, dict(VERSIONS), {v: k for k, v in ST.items()}) for i in world()]
+        self.assertNotIn("pace", rs.swell(tix, CY, NOW)[0])                   # no grooming, no line
+        s = rs.swell(tix, CY, NOW, 14)
+        self.assertEqual([d["pace"] for d in s], [2, 4, 6, 8, 10, 12, 14])    # its whole load by the last day
+
+    def test_the_revolution_and_the_year_add_the_cycles_up(self):
+        rev, year = self.r["ranges"]["revolution"], self.r["ranges"]["year"]
+        self.assertEqual((rev["start"], rev["end"], rev["cycles"]), (tk.frm_cycle(0)["start"].isoformat(), "2026-12-13", 2))
+        self.assertEqual(sorted(rev["unified"]["phrase"]["tickets"]), ["T-1", "T-3", "T-4"])
+        self.assertEqual(rev["unified"]["sustain"]["hours"], self.u["sustain"]["hours"])
+        self.assertEqual(rev["unified"]["ties"]["in"], ["T-4"])
+        self.assertEqual(set(rev["fields"]), set(rs.FIELDS))
+        self.assertEqual(year["unified"]["phrase"], rev["unified"]["phrase"])  # the FRM is younger than a year
+        for span in (rev, year):
+            self.assertNotIn("lanes", span)                                     # a range never holds a lane's numbers
+
+    def test_a_year_is_a_year(self):
+        cy = tk.frm_cycle(40)
+        tix = [rs.Ticket(i, dict(VERSIONS), {v: k for k, v in ST.items()}) for i in world()]
+        now = datetime.datetime.combine(cy["end"], datetime.time(20), datetime.timezone.utc)
+        year = rs.ranges(tix, cy, now, 2)["year"]
+        self.assertLessEqual((cy["end"] - datetime.date.fromisoformat(year["start"])).days, 364)
+        self.assertEqual(year["unified"]["phrase"]["count"], 0)
+
     def test_health_says_why(self):
         self.assertEqual(self.r["fields"]["Worlds"]["health"], "TENSE")       # PITCH 50%: not under half
         self.assertIn("PITCH", self.r["fields"]["Worlds"]["why"])

@@ -244,8 +244,15 @@ def measure(tix, cy, now, lanes, dial, prev=None):
     }
 
 
-def swell(tix, cy, now):
-    """THE SWELL: at each day's end, the cycle's scope, how much of it had started, and how much was done"""
+def paces(cy):
+    """{lane: its Agent Field Load, tickets finished a week} from the cycle's grooming.json; {} when it has none"""
+    got = read_json(folder(cy) / "grooming.json") or {}
+    return {l["lane"]: float(l.get("pace") or 0) for l in got.get("lanes", []) if l.get("lane") in FIELD_OF}
+
+
+def swell(tix, cy, now, a_week=None):
+    """THE SWELL: at each day's end, the cycle's scope, how much of it had started, and how much was done; and, when
+    grooming said it, where the Agent Field Load would have it (`a_week` tickets): the expected pace, never a lane's."""
     start, until, _end = bounds(cy, now)
     out, d = [], start
     while d < until:
@@ -253,7 +260,10 @@ def swell(tix, cy, now):
         scope = [t for t in tix if t.version_at(t_end) == cy["name"]]
         started = [t for t in scope if (t.claimed() and t.claimed() < t_end) or (t.done_at() and t.done_at() < t_end)]
         done = [t for t in scope if t.done_at() and t.done_at() < t_end]
-        out.append({"day": d.date().isoformat(), "scope": len(scope), "started": len(started), "done": len(done)})
+        day = {"day": d.date().isoformat(), "scope": len(scope), "started": len(started), "done": len(done)}
+        if a_week:
+            day["pace"] = round(a_week / 7 * (len(out) + 1), 1)
+        out.append(day)
         d += datetime.timedelta(days=1)
     return out
 
@@ -277,6 +287,42 @@ def health(m, lanes_n):
     return "CONSONANT", "in tune: PITCH, CHORD, RESTS and OVERTONES all within their lines"
 
 
+def over_range(tix, cycles, now, lanes, dial):
+    """measure() over several cycles together (a Revolution, or the year). What is dated (PHRASE, SUSTAIN, RING, ECHOES,
+    RESPONSE, TIMBRE) is counted over the whole span; what belongs to a cycle (PITCH, TIES, OVERTONES) is each cycle's,
+    added up, so a ticket groomed into two cycles counts in both. TEMPO's mean is closes a week over the span."""
+    span = {"name": None, "start": cycles[0]["start"], "end": cycles[-1]["end"]}
+    m = measure(tix, span, now, lanes, dial)
+    each = [measure(tix, c, now, lanes, dial, tk.frm_cycle(c["n"] - 1) if c["n"] > 0 else None) for c in cycles]
+    groomed, landed = ([i for e in each for i in e["pitch"][k]] for k in ("groomed", "landed"))
+    m["pitch"] = {"share": round(len(landed) / len(groomed), 2) if groomed else None, "landed": landed, "groomed": groomed}
+    m["ties"] = {"in": [i for e in each for i in e["ties"]["in"]], "out": each[-1]["ties"]["out"]}
+    late = [i for e in each for i in e["overtones"]["tickets"]]
+    m["overtones"] = {"count": len(late), "tickets": late}
+    start, until, _end = bounds(span, now)
+    weeks = max(1, (until - start).total_seconds() / (7 * 86400))
+    m["tempo"]["mean"] = round(m["phrase"]["count"] / weeks, 1)
+    return m
+
+
+def ranges(tix, cy, now, dial):
+    """{"revolution": ..., "year": ...}: the same numbers over this cycle's Revolution so far, and over a year of cycles
+    ending with it (the spec's section 4). The Unified Field and the Fields only: no lane has a range."""
+    year_from = cy["end"] - datetime.timedelta(days=364)
+    upto = []
+    for c in tk.frm_cycles():
+        if c["n"] > cy["n"]:
+            break
+        upto.append(c)
+    out = {}
+    for name, cycles in (("revolution", [c for c in upto if c["revolution"] == cy["revolution"]]),
+                         ("year", [c for c in upto if c["start"] >= year_from])):
+        out[name] = {"start": cycles[0]["start"].isoformat(), "end": cycles[-1]["end"].isoformat(), "cycles": len(cycles),
+                     "unified": over_range(tix, cycles, now, list(FIELD_OF), dial),
+                     "fields": {f: over_range([t for t in tix if t.field == f], cycles, now, lanes, dial) for f, lanes in FIELDS.items()}}
+    return out
+
+
 def resonance(issues, versions, statuses, cy, now, dial=None):
     """The whole file for one cycle."""
     dial = at_once_dial() if dial is None else dial
@@ -289,7 +335,8 @@ def resonance(issues, versions, statuses, cy, now, dial=None):
            "at": now.isoformat(timespec="minutes"), "final": now.date() > cy["end"], "dial": {"at-once": dial}}
     all_lanes = [lane for lanes in FIELDS.values() for lane in lanes]
     out["unified"] = measure(tix, cy, now, all_lanes, dial, prev)
-    out["unified"]["swell"] = swell(tix, cy, now)
+    pace = paces(cy)
+    out["unified"]["swell"] = swell(tix, cy, now, sum(pace.values()))
     if prev:
         before = measure(tix, prev, now, all_lanes, dial)
         out["unified"]["phrase"]["before"] = before["phrase"]["count"]
@@ -298,7 +345,7 @@ def resonance(issues, versions, statuses, cy, now, dial=None):
     for f, lanes in FIELDS.items():
         ft = [t for t in tix if t.field == f]
         m = measure(ft, cy, now, lanes, dial, prev)
-        m["swell"] = swell(ft, cy, now)
+        m["swell"] = swell(ft, cy, now, sum(pace.get(lane, 0) for lane in lanes))
         if prev:
             b = measure(ft, prev, now, lanes, dial)["phrase"]["count"]
             m["phrase"]["before"], m["phrase"]["accelerando"] = b, change(m["phrase"]["count"], b)
@@ -311,6 +358,7 @@ def resonance(issues, versions, statuses, cy, now, dial=None):
         m["field"] = FIELD_OF[lane]
         m["quiet"] = sum(1 for t in lt if t.done_at() and t.done_at() >= four) < QUIET
         out["lanes"][lane] = m
+    out["ranges"] = ranges(tix, cy, now, dial)
     return out
 
 
