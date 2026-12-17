@@ -104,7 +104,7 @@ DAEMONS/             <- ALWAYS root sessions here (memory lives here)
   eudaimonia/ ---->  symlink to ../daemons-eudaimonia  (EUDAIMONIA to come; the game in a browser today)
   embodied/ ----->  symlink to ../daemons-embodied    (a daemon in a robot body; designed, nothing built yet)
   tiiny/ -------->  symlink to ../the-tiiny-daemons   (the Tiiny's iPhone app and its gateway; being built)
-  site/ praxis/ kit/ daebook/ callow/ comms/ server/ blog/ perspective/ hermes/   (REPOSYMMAP.md)
+  site/ praxis/ kit/ daebook/ callow/ comms/ server/ blog/ perspective/ hermes/ hermes-skills/   (REPOSYMMAP.md)
 ```
 
 `engineAi/` is a fork of Clad3815/gpt-play-pokemon-firered: it drives mGBA over

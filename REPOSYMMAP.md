@@ -27,6 +27,7 @@ repository is ever vendored in. DAEMONS is said DAY-mons.
 | `blog/` | [daemons-blog](https://github.com/CodeMusic/daemons-blog) | THE BLOG: entries in two voices, THE ARCHIVE of three earlier blogs, SYNESTHESIA |
 | `perspective/` | [perspective-thinking](https://github.com/CodeMusic/perspective-thinking) | The core idea: one loop, seen from two sides, at every scale; the forms and the books that follow |
 | `hermes/` | [daemons-hermes](https://github.com/CodeMusic/daemons-hermes) | Hermes, the texting agent on roverbyteseer: our plugins (who may text it, each chat's memory, email) and its MCP server, for Nous Research's Hermes Agent |
+| `hermes-skills/` | [daemons-hermes-skills](https://github.com/CodeMusic/daemons-hermes-skills) | Private: the six creative skills Hermes runs from `~/.hermes/skills/`, kept in git by its `install.sh`; `setup.sh` passes over it where a machine has no access |
 
 ## Not linked, on purpose
 
@@ -35,4 +36,3 @@ repository is ever vendored in. DAEMONS is said DAY-mons.
 | daemons-redmine, CodeMusic/redmine | Redmine's plugins and fork: retired now that PRAXIS holds the tickets (EUDAIMONIA takes over its front ends) |
 | daemons-n8n, CodeMusic/n8n | The n8n fork and its nodes: the house still runs that n8n, but its future is a workflow engine of its own beside EUDAIMONIA and PRAXIS |
 | daemons-starr | A private early prototype of THE HOARD |
-| daemons-hermes-skills | Private: the six creative skills Hermes runs from `~/.hermes/skills/`, kept in git by its `install.sh` |

@@ -182,10 +182,13 @@ echo "     tiiny -> ../the-tiiny-daemons  ($(git -C ../the-tiiny-daemons branch 
 # through a gitignored symlink here. These are plain public clones on main, no upstream, like the companion's.
 # REPOSYMMAP.md is the map; a new repository gets a row there, a line in .gitignore and a line below, in one commit.
 say "9/10  the rest of the house"
-house() { # link  repo
+house() { # link  repo  [private: skipped where this machine may not read it]
   local link="$1" repo="$2" dir="../$2"
   if [[ ! -d "$dir/.git" ]]; then
-    git clone --quiet "https://github.com/CodeMusic/$repo.git" "$dir"
+    if ! GIT_TERMINAL_PROMPT=0 git clone --quiet "https://github.com/CodeMusic/$repo.git" "$dir" 2>/dev/null; then
+      [[ "${3:-}" == private ]] || { echo "     $link: could not clone $repo" >&2; return 1; }
+      echo "     $link is private, and this machine has no access to it: not linked"; return 0
+    fi
     echo "     $link cloned"
   fi
   ln -sfn "$dir" "$link"
@@ -201,6 +204,7 @@ house server      daemons-server
 house blog        daemons-blog
 house perspective perspective-thinking
 house hermes      daemons-hermes
+house hermes-skills daemons-hermes-skills private
 
 # ---- 10/10 the model proxy ------------------------------------------------
 #
