@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.425**
+**A total conversion — the living design bible, v11.426**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -2305,7 +2305,9 @@ Three names grew, and only VERDIGRIS actually broke a line. That is the opposite
 
 ***ITS DREAMS, the third part*** (*T-462, C-200, the user by multiple choice, 2026-10-28; built the same day*): **the carried daemon's dreams.** *While a daemon is AWAY on the companion it is SUSPENDED — never "asleep" — and what it dreams comes home in the save: at each SYNC the companion writes only a dream's number (one of sixteen images) and how the night went.* **The words are a fixed set in the ROM**, *so the companion's own AI dreams stay in its journal and nothing it writes is ever printed.* **At the first dawn after one arrives the game says** *"Far away, [NAME] resumed. / It had been dreaming."* — **and files it under ITS DREAMS, under a title of its own, its page ending as that night ended: broken, quiet or vivid.** ***Never explained***, *like the other two.* ***All sixteen titles approved by the user*** (*2026-10-28, as drafted*) — **THE HUMMING GRASS, THE LIT CITY, THE NAMED WAVES, THE BOOKS ALOUD, THE OPEN DOOR, FALLING UPWARD, LEAVES FOR ROADS, A NAME ON WATER, THE SUNLIT SHELF, THE LONG WALK, RAIN FALLING UP, THE MOONLIT BRIDGE, A WAVE FROM FAR, THE WORD GARDEN, THE HOUSE HUMMING, THE WALKING MAP.** ***The hum is a motif, on purpose***: *three of them hum, as a suspended process might hear one.* **The user has seen them on the device, and the words are no longer a DRAFT** (*2026-12-16*). *`docs/its_dreams.json`, `tools/gbaitsdreams.py`.*
 
-### 3.9 THE GAME CORNER — the companion's CASINO (T-422, the user, 2026-10-18)
+### 3.9 THE DAEMICOM — the companion's CASINO (T-422, the user, 2026-10-18)
+
+**The GAME CORNER is called DAEMICOM** (*T-707, the user, 2026-12-17*), *after the real arcade version being made, which will carry various games and not only the main one.* CORPUS's in VERDIGRIS is the CORPUS DAEMICOM and TWO ISLAND's the JOYFUL DAEMICOM. S.S. ANNE stays, an homage, and so does BIKE (*2026-12-16*). *DRAFT.*
 
 **The reels are daemons**: *the player's lead the jackpot, the rest from the INDEX seen, a coin, the season's piece, the season falling over the reels, a holiday's hats; one line pays. The return is 90 to 100 back of every 100 bet, moved by the GAME's own day -- its holiday, weather, watch and season by edition -- with the companion's cat-and-string reach and near misses, the same numbers as the devices (`tools/gencasino.py` holds the two together). Its tunes play on the day's note. Its people say a daemon can go home to a phone and play these same reels there.* **The devices follow the real world; the game follows its own.**
 
@@ -9894,6 +9896,21 @@ Kept here because the reasoning is worth more than the outcome.
 
 ### Open
 
+- ~~**The Fourth Review's fourteen questions**~~ ***Decided 2026-12-17 by the user, by multiple choice; every recommendation but two, in the user's own words below*** (*`docs/daemons-review-4.md`, its findings by number; the jobs follow as tickets*):
+  1. **The third book's exception is narrowed, not restored** (finding 4): *the mended book is bound as facing pages -- the night page left, the dawn page right -- with no third voice, no attestation, no balance section and no "most honest".* 4.37's second joining, rhymed.
+  2. **SUBSTRATE and FEELING are attributed** (finding 5): *"some trainers say…", as THE SUBTLE LAYER already does. 4.33 stands: nothing in the game agrees with him.*
+  3. **A silent TY at QUICKSILVER** (finding 20): *a man in the burned lab, "not doing anything in particular" -- 4.3's design, staged. 4.3 is kept, not swept.*
+  4. **SCORN's CALLOW speech stops at noticing** (finding 24): *"…It could not have." is cut, so the warehouse's "No. Still correct." is a step and not a step back.*
+  5. **The institution is the REVIEW BOARD** (finding 26; the Open question below): *one body, one name -- DAEMON LEAGUE swept from what the player reads.*
+  6. **The small hours need a real clock, and the game says so** (finding 6): *the manual and the USER card say it; play time gets no hour of its own.*
+  7. **CRYSTAL at the Hall of Fame points past the ending** (finding 16): *one line that leaves the door open. The payload stays post-game; the hook does not.*
+  8. **TY is seen once, on the pier** (finding 17): *at the first crossing to ONE ISLAND, from behind, gone before the player reaches him. Unspoken.*
+  9. **The vocabulary question is counted, then ruled** (finding 18): *first appearances per screen in the first two hours, measured; the ruling waits on the numbers.*
+  10. **The first ferry is a first crossing** (finding 25): *a look across the margin before the bridge reverses; the pier's sighting is what is seeded there.*
+  11. **The exception comes after the silence** (finding 43): *the mended book's thesis pages open only once CRYSTAL has read the envelope.*
+  12. **THE CASINO's near-miss is CORPUS's** (finding 44), *with the user's note: "SCORN is not a villain in the traditional sense -- he isn't aware until he is; he is just optimizing for a metric that is easy to measure." The staff say it sideways, as an easy number, never as malice; no sign ever does.*
+  13. **One app: the companion and the game stay together** (findings 12, 13; **the review's recommendation refused**), *in the user's words: "as soon as companion is online and you connect with the server you get handshake, then allowing you to use the companion; the emulator still is within the game, and its info says if you have legally backed up your own carts you can select them here and make the DAEMONS game."*
+  14. **Lead with the chart's mapping** (finding 45): *the press kit and the launch post say it first -- vanilla's cells, renamed, plus one; the argument is in the mapping.*
 - **The daemons' world** (*T-784; the user, 2026-12-06*): **where they live off shift, spend what they earn, craft, and write their own goals and journals, a sociological experiment about what emerges.** *Its engine, its cost, its clock, and how a daemon taken out to the companion still shows there.* `FRM/COMPANY.md` section 9.
 - **What THE COMPANY still leaves open** (*2026-12-06*): **whether QA's three lanes go one to a Field; the first daemon for a 1:1.**
 - ~~**How the two ways of speaking are built**~~ ***Decided 2026-11-30 by multiple choice, every recommendation*** (*T-657*): **the islands' people in emoji, their signs in words; never translated; the islands' groves in the mirror alphabet; PARALLAX placed later.** 9.40. ***Placed 2026-12-05 by multiple choice, the recommendation***: *a new check, `Parallax_Held()`, both ways of speaking heard.*
@@ -9969,7 +9986,7 @@ Kept here because the reasoning is worth more than the outcome.
 - ~~The STREAM has no overworld notification~~ **Built 2026-09-10 (T-12).** *Nine told-flags out of T-17's block and the same per-step hook the VS SEEKER uses* — **told, not seen: a show you skipped does not nag, and a new MARK still announces**
 - ~~`PC` → `PORT` is decided and not swept~~ ***Decided is not a question.*** **Moved to TODO T-31** — *four menu strings, ~25 dialogue lines, and `\nPC` has no word boundary in front of it*
 - ~~Open~~ ***closed 2026-10-29 (an audit of this log): PkRS became MEME (T-258).*** **PKRS still says PKRS** (9.15). Its tile no longer borrows LEAKING's colour, but the name is vanilla and the condition has no place in the lexicon yet
-- **DAEMON LEAGUE beside REVIEW BOARD** (T-702): the ROM uses both -- the LEAGUE for the institution and its champion, the BOARD for the four. *Is that one body with two names, or two things? Only the user can say.*
+- ~~**DAEMON LEAGUE beside REVIEW BOARD**~~ ***Decided 2026-12-17 by the user: the REVIEW BOARD, one body with one name*** (*the Fourth Review's fourteen questions, 5, above*). (T-702): the ROM uses both -- the LEAGUE for the institution and its champion, the BOARD for the four. *Is that one body with two names, or two things? Only the user can say.*
 - ~~Does the player meet Scorn before Halftone Tower?~~ ***Settled long ago and left here by mistake: yes, at the bottom of the Verdigris basement, where he hands over the RESOLVER (8.6, closed 2026-10-29).***
 - ~~Does RECURSION justify engine work in the slice, or defer?~~ **Built 2026-09-13 (4.7)**, *and it was never engine work on GBA: Fury Cutter's counter already did it*
 - ~~Open~~ ***closed 2026-10-29 (an audit of this log): 4.7 tells the backstory in the game's own terms and 7.5 keeps the opera to leitmotifs, so it need not be legible; how legible it is, only a playtest says.*** How legible is S.T.A.R.R.'s SHC backstory to a player who has not heard the rock opera — and does it need to be?

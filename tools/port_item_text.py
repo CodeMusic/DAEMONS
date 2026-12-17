@@ -516,7 +516,7 @@ USABLE = {
     "ITEM_VS_SEEKER":    ("ROLL CALL",    ["Asks who is listening. USERS who",
                                            "want to engage answer. The",
                                            "battery charges as you walk."]),
-    "ITEM_COIN_CASE":    ("TOKEN CASE",   ["Holds the tokens the GAME CORNER",
+    "ITEM_COIN_CASE":    ("WALLET",   ["Holds the tokens the DAEMICOM",
                                            "deals in. It holds up to 9,999."]),
 
     #  1.6 named the ten items that undo a STATE and stopped, and 1.6d named
@@ -713,9 +713,9 @@ NAMED.update(BERRIES)
 #  as the engine has them, so a plain --write now changes nothing -- and main() reports any row it would move.
 T526 = {
     "ITEM_COIN_CASE":    (["A token spends only where it was",
-                           "issued. Holds the GAME CORNER's",
+                           "issued. Holds the DAEMICOM's",
                            "COINS, up to 9,999."],
-                          "it said 'tokens', and the GAME CORNER deals in COINS"),
+                          "it said 'tokens', and the DAEMICOM deals in COINS"),
     "ITEM_SS_TICKET":    (["Passage on the S.S. ANNE, at",
                            "ARDOR CITY. Made out to HOLT,",
                            "who gave it to you instead."],
