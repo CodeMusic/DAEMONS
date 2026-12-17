@@ -248,8 +248,8 @@ to rule.
 |---|---|
 | **Engineer** | 1. open tickets of its own into Backlog (today only the user and sessions do); 2. **merge its own PR** once two lanes have approved and its checks pass, in its own repo, never the engine; 3. the same for the engine |
 | **Ops** (the release ladder, THE METRONOME's *after a merge*) | 1. **ops builds**: all four ROMs, the checks, the review sheets after a merge; 2. **ops releases**: the whole push routine, release included (*ops runs it all*) |
-| **Resolution Conductor** (technical lead) | 1. propose its Field's share of grooming (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog; 3. approve its engineers' time off |
-| **Navigator** (*when there is a daemon Navigator*) | 1. send the cycle's grooming proposal itself; 2. move a ticket between Fields (teams) |
+| **Resolution Conductor** (technical lead) | 1. propose its Field's share of refinement (the user still picks); 2. answer its engineers' requests to reprioritise within its Field's Cycle Backlog; 3. approve its engineers' time off |
+| **Navigator** (*when there is a daemon Navigator*) | 1. send the cycle's refinement proposal itself; 2. move a ticket between Fields (teams) |
 | **Cadence Conductor** (schedule lead) | 1. call an off-shift daemon in for an urgent ticket (section 6); 2. move a lane's shift |
 
 **Enforced outside any model.** A rung is a fact in the log that a script reads:

@@ -6,7 +6,7 @@
     python3 tools/metronome.py tidy [--act]                   # merged PRs close their tickets; rejected ones ask the user
     python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
     python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
-    python3 tools/metronome.py groomed R1C2F                  # grooming's apply has been run for this cycle
+    python3 tools/metronome.py groomed R1C2F                  # refinement's apply has been run for this cycle
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
 another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died),
@@ -405,10 +405,20 @@ def ask_user(lane, key, question):
     return r.returncode == 0
 
 
-def to_groom(cycle, state):
-    """The cycle whose grooming waits to be applied, if any: it has begun, and it was proposed."""
-    if cycle and cycle not in state.get("groomed", ()) and (groom.cycle_folder(tk.frm_named(cycle)) / "grooming.json").exists():
-        return cycle
+GRACE = datetime.timedelta(hours=2)   # past the picks' deadline, so a session sent to apply them goes first
+
+
+def to_groom(cycle, state, at=None):
+    """The cycle whose refinement waits to be applied, if any: it was proposed, and its picks' deadline is GRACE past."""
+    if not cycle or cycle in state.get("groomed", ()):
+        return None
+    page = groom.cycle_folder(tk.frm_named(cycle)) / "grooming.json"
+    if not page.exists():
+        return None
+    deadline = json.loads(page.read_text(encoding="utf-8")).get("deadline")
+    if deadline and (at or datetime.datetime.now()) < datetime.datetime.fromisoformat(deadline) + GRACE:
+        return None
+    return cycle
 
 
 def syncups(day=None):

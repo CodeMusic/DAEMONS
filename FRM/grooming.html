@@ -1,4 +1,5 @@
-<title>FRM Grooming</title>
+<title>FRM Refinement</title>
+<meta name="claude:search" content="The refinement board for one FRM cycle: every waiting ticket, lane by lane, ranked, with a proposed place. A person picks this cycle, the Revolution or later for each, filters by lane, searches, and marks the picks done. A dense working ledger. Also called backlog refinement or sprint planning.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,7 +144,7 @@ input[type="search"] { width: 15em; max-width: 100%; }
 
 <div class="wrap">
   <header class="head">
-    <div class="eyebrow">FRM grooming</div>
+    <div class="eyebrow">FRM Refinement</div>
     <h1 id="long">Revolution 1, Cycle 2 (Forward)</h1>
     <div class="dates" id="dates">Loading the proposal...</div>
     <p class="lede" id="lede">Pick where each ticket goes: <strong>this cycle</strong>, <strong>the Revolution</strong> (the cycles after it), or <strong>later</strong>. Rows you don't touch keep the proposal.</p>
@@ -311,7 +312,7 @@ input[type="search"] { width: 15em; max-width: 100%; }
       sec.append(Object.assign(el("div", "empty", "Nothing proposed here. Choose All to see this lane's whole backlog."), { hidden: true }));
       main.append(sec);
     }
-    $("foot").textContent = "Proposal made " + new Date(P.made).toLocaleString() + " by tools/groom.py from Redmine; " + P.tickets.length + " tickets to groom, " + P.unlaned + " with a suggested lane.";
+    $("foot").textContent = "Proposal made " + new Date(P.made).toLocaleString() + " by tools/groom.py from PRAXIS; " + P.tickets.length + " tickets to refine, " + P.unlaned + " with a suggested lane.";
     counts(); applyFilters();
   }
 

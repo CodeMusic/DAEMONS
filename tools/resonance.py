@@ -250,7 +250,7 @@ def paces(cy):
 
 def swell(tix, cy, now, a_week=None):
     """THE SWELL: at each day's end, the cycle's scope, how much of it had started, and how much was done; and, when
-    grooming said it, where the Agent Field Load would have it (`a_week` tickets): the expected pace, never a lane's."""
+    refinement said it, where the Agent Field Load would have it (`a_week` tickets): the expected pace, never a lane's."""
     start, until, _end = bounds(cy, now)
     out, d = [], start
     while d < until:

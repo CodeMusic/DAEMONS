@@ -69,7 +69,7 @@ only in the Horizon will be a setting.
   It is also where each Field's culture holds THE CALL and THE LOOK BACK on its charter (`COMMONS.md`; `tools/commons.py`).
 
 **Before R1C1F** work goes on as it does now. In the days before Monday 30 November the Revolution Backlog is
-groomed and the first Cycle Backlog drawn from it.
+refined and the first Cycle Backlog drawn from it.
 
 ## THE SCORE (DRAFT -- the user, 2026-12-06; nothing built)
 
@@ -110,13 +110,13 @@ The tracker keeps the name *In progress* (one word changed in five places for no
 
 **Where a ticket goes** (DRAFT, E-119; the user, 2026-12-17): PRAXIS holds the tickets, and each says which **band**, **Field**
 and **lane** it is with. Product says which band it is for, the band's Navigator which Field, and that Field's Resolution
-Conductor puts it in the current cycle if there is room, or in a backlog. Grooming moves it from the Backlog to the
+Conductor puts it in the current cycle if there is room, or in a backlog. Refinement moves it from the Backlog to the
 Revolution Backlog and the Cycle Backlog (the game plan gives it points); by then it has a lane. The Retro's feedback turns
 the dials, and the ShowCase shows what was finished. The user changes all three on the ticket's page in EUDAIMONIA, or on
 THE COMPANY page; a Conductor with `tickets.py route T-n --lane theirs --to <lane>`. Work in hand moves only after a yes.
 
-**Grooming** (T-651): before each cycle the ops lane proposes what goes into the Cycle Backlog and the Revolution
-Backlog; the user picks on [FRM Grooming](https://claude.ai/artifact/NBjznGy4HbKQZBiAuSN35Y), a private page where a row
+**Refinement** (T-651): before each cycle the ops lane proposes what goes into the Cycle Backlog and the Revolution
+Backlog; the user picks on [FRM Refinement](https://claude.ai/artifact/NBjznGy4HbKQZBiAuSN35Y), a private page where a row
 left alone keeps the proposal. With no answer by the cycle's Monday, the proposal goes in as it stands.
 
 - `python3 tools/groom.py propose --cycle R1C2F` ranks the backlog and writes `FRM/R1C2F Forward/grooming.json`, which is
@@ -254,7 +254,7 @@ always wait for the user; STOP lives outside any model.
 **Goals.** A lane with Ready work or an answered question is working within half an hour, without the user. Every
 change reaches the user as a PR on a ticket, reviewed by two lanes. Nothing waits on the user that a script could do.
 **Non-goals.** Releasing (the push routine stays a session the user or the ops lane starts; T-640 to T-644 come
-later); grooming's choices (the user still picks); QA lanes (T-646). **Anti-goals** -- a failure even if it works:
+later); refinement's choices (the user still picks); QA lanes (T-646). **Anti-goals** -- a failure even if it works:
 the metronome merges, pushes to `main` or releases; the user's subscription is spent out by idle checks or by lanes
 piling up work faster than the user can review it; two sessions edit one checkout; a lane runs while STOP is on.
 
@@ -289,7 +289,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 hour apart, following `tools/metronome_task.md`: `metronome.py tidy`; the plan's use (`get_usage`); `metronome.py due
 --take`, which gives the run one lane and takes its lock; and then **the run itself becomes that lane's session**, in its own
 worktree, titled `Lane <lane>: <ticket> <title>`, with the lane brief. With nothing due it ends. On a cycle's Monday the
-first run also does grooming's apply (`groom.py apply`, the picks read from the page as today).
+first run also does refinement's apply (`groom.py apply`, the picks read from the page as today).
 *The spike (T-764, 2026-12-06)*: a scheduled run is not offered the tool that starts sessions. The design's fallback was a
 task per lane, but eight lanes every 20 minutes would be 576 sessions a day, nearly all of them with nothing to do; two tasks
 that each take whichever lane is due are 96, and two is the most that may run at once anyway.
@@ -401,7 +401,7 @@ The first three are in the **Engineering** band and Appearances is in **Design**
 - **The bracket rule** (the user, 2026-12-06): the first time a section uses a special word, the plain word follows it in
   brackets. After that it stands alone.
 
-- **Ceremony**: a gathering that recurs -- the demo, the retro, grooming, THE OFFERINGS. A title carries the word
+- **Ceremony**: a gathering that recurs -- the demo, the retro, refinement, THE OFFERINGS. A title carries the word
   (the Demo Ceremony); running text may drop it. "Meeting" describes a gathering and never names one.
 - **Agent Field Load (AFL)** (one lane's share of the work): what a Field (team) finishes in a week, divided by its lanes.
   Times a cycle's weeks, it is that cycle's share. Anything larger than a cycle's share is split. It is never a score for
@@ -556,7 +556,7 @@ a slowdown only **notifies**), a clean-up list after each release, and the lane 
 | E-28 | Ask about this feature (playground) |
 | E-29 | the dashboard's daemons speak (playground) |
 | T-650 | Redmine's new statuses and workflow (ops) |
-| T-651 | grooming the Revolution and Cycle Backlogs (ops) |
+| T-651 | refining the Revolution and Cycle Backlogs (ops) |
 | T-652 | Code Review by two lanes' agents (ops) |
 | T-653 | Requesting Feedback From: agents ask agents (ops) |
 | E-30 | Awaiting Feedback answered on the dashboard (playground) |

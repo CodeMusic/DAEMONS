@@ -13,13 +13,13 @@ You start in the shared checkout, `~/Projects/DAEMONS`. Never edit in it or swit
    plan has a 5-hour window. Add `--usage-credit C`, C being `plan.extraUsage.percentUsed`, only when
    `plan.extraUsage.enabled` is true and that percent is there; otherwise leave `--usage-credit` out (there is then no
    credit check). If the week's use could not be read, leave `--usage-week` out: nobody is woken.
-4. If it says `"groom"`, do grooming's apply first (below).
+4. If it says `"groom"`, do refinement's apply first (below).
 5. If `"wake"` is empty, end at once, in one line. Keep no task list.
 6. Otherwise it names one lane, whose lock is now taken. Give this session its `session_title`
    (`mcp__ccd_session_mgmt__set_session_title`), make your own worktree with `EnterWorktree`, and follow its `prompt`. If you
    cannot begin, `python3 tools/metronome.py release LANE --not-started` and end.
 
-**Grooming's apply**, once a cycle, from its Monday. Read the user's picks from FRM Grooming's database (the page's link is in
+**Refinement's apply**, once a cycle, from two hours past its Monday's 8:00 deadline (a session may have done it first). Read the user's picks from FRM Refinement's database (the page's link is in
 FRM/README.md; `picks/<cycle>` and `picks/<cycle>/tickets/<id>`) into a file in the scratchpad, in the form `tools/groom.py`
 gives. Run `python3 tools/groom.py apply --cycle CYCLE --picks FILE --write`, then `python3 tools/metronome.py groomed CYCLE`.
 If the database could not be read, do neither: never take a page you could not read for a page left unanswered.

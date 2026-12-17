@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""groom.py -- FRM grooming: what goes into the next cycle, and into the Revolution (T-651; FRM/README.md).
+"""groom.py -- FRM refinement: what goes into the next cycle, and into the Revolution (T-651; FRM/README.md).
 
 The user, 2026-11-25: before each cycle the ops lane proposes, ranked by priority and then age, what goes into the
 Cycle Backlog and the Revolution Backlog; the user ticks it on a page; with no answer by the cycle's Monday, the top of
@@ -24,9 +24,9 @@ saved for the HORIZON, which takes it first, with bugs. Last in both: tickets th
 (a short name with no task in it, like "The Pi Zero device": an area, not a job). Within a mark, oldest first:
 the date in its From field or the start of its description (most tickets moved from the TODO files on 2026-11-17, so
 Redmine's own created date says nothing about them), then its number. Redmine's priority comes before all of it, and
-inside a Revolution what the user put in its Revolution Backlog at the last grooming comes before that.
+inside a Revolution what the user put in its Revolution Backlog at the last refinement comes before that.
 
-APPLY leaves alone any ticket that moved on after the proposal was made (closed, claimed, asked, groomed by hand).
+APPLY leaves alone any ticket that moved on after the proposal was made (closed, claimed, asked, refined by hand).
 """
 import argparse
 import datetime
@@ -41,7 +41,7 @@ import tickets as tk  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PACE_FROM = datetime.date(2026, 11, 18)   # the day after the cut-over's mass closes (T-581)
 CYCLE_MOST = 6                            # a lane's new tickets, for each of the cycle's weeks
-# FRM/statuses.json (T-757): the backlogs grooming sorts, and the statuses that carry over from the cycle before
+# FRM/statuses.json (T-757): the backlogs refinement sorts, and the statuses that carry over from the cycle before
 OPEN_PLACES = tuple(s["name"] for s in reversed(tk.STATUSES) if s.get("groom") == "place")
 CARRIED = tuple(s["name"] for s in tk.STATUSES if s.get("groom") == "carry")
 PRIORITY = {"Urgent": 0, "High": 1, "Normal": 2, "Low": 3}
@@ -188,7 +188,7 @@ def propose(cycle_name, out=None, today=None):
         })
     number = lambda t: int(re.sub(r"\D", "", t["id"]) or 0)
     kind = HORIZON if cy["name"].endswith("H") else FORWARD
-    # Inside a Revolution, what the user put in its Revolution Backlog at the last grooming comes first; at a new
+    # Inside a Revolution, what the user put in its Revolution Backlog at the last refinement comes first; at a new
     # Revolution's first cycle the old one's leftovers are ranked like everything else.
     mid = cy["place"] > 1
     picked = lambda t: not (mid and t["status"] == "Revolution Backlog")
@@ -236,7 +236,7 @@ def propose(cycle_name, out=None, today=None):
     assert head.endswith("\n}")
     path.write_text(head[:-2] + ',\n "tickets": [\n' + ",\n".join(" " + json.dumps(t, ensure_ascii=False)
                                                                   for t in doc["tickets"]) + "\n ]\n}\n", encoding="utf-8")
-    print(f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)}): {len(ticket_list)} tickets to groom, "
+    print(f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)}): {len(ticket_list)} tickets to refine, "
           f"{doc['unlaned']} with a suggested lane; pace since {PACE_FROM} over {weeks:.1f} weeks")
     print(f"{'lane':<12}{'pace/wk':>8}{'cycle':>7}{'revol.':>7}{'backlog':>8}{'carries':>8}")
     for s in summary:
@@ -252,8 +252,8 @@ def strip_id(subject):
 def apply(cycle_name, picks_path, write, early=False):
     """The user's picks (a ticket with no pick keeps the proposal) into Redmine, and the cycle before carried over.
 
-    The proposal is a week old by the Monday: a ticket that moved on since (closed, claimed, asked, groomed by hand)
-    is left as it is, so grooming never reopens a closed ticket or takes one back from the lane working on it."""
+    The proposal is a week old by the Monday: a ticket that moved on since (closed, claimed, asked, refined by hand)
+    is left as it is, so refinement never reopens a closed ticket or takes one back from the lane working on it."""
     cy = tk.frm_named(cycle_name)
     if write and datetime.date.today() < cy["start"] and not early:
         raise SystemExit(f"{cy['name']} starts {cy['start']}: applying now would carry {cycle_name}'s predecessor while it "
@@ -306,17 +306,17 @@ def apply(cycle_name, picks_path, write, early=False):
         if place == "cycle":
             issue = {"status_id": st["Ready for Development" if lane_id else "Cycle Backlog"],
                      "fixed_version_id": versions[t["project"]][cy["name"]]}
-            note = f"Groomed into {stamp} ({whose})" + (f", for lane {lane}." if lane_id else ".")
+            note = f"Refined into {stamp} ({whose})" + (f", for lane {lane}." if lane_id else ".")
         elif place == "revolution":
             issue = {"status_id": st["Revolution Backlog"]}
-            note = f"Groomed into the Revolution Backlog of {proposal['revolution']} ({whose})" + \
+            note = f"Refined into the Revolution Backlog of {proposal['revolution']} ({whose})" + \
                    (f", for lane {lane}." if lane_id else ".")
         else:
             if status == "Backlog" and not pick.get("lane"):
                 counts["later"] = counts.get("later", 0) + 1
                 continue   # stays where it is
             issue = {"status_id": st["Backlog"]}
-            note = f"Back to the Backlog at grooming for {cy['name']} ({whose})."
+            note = f"Back to the Backlog at refinement for {cy['name']} ({whose})."
         if lane_id:
             issue["assigned_to_id"] = lane_id
         plan.append((t["id"], t["issue"], issue, note))
@@ -344,7 +344,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("propose", help="rank the backlog and propose the next cycle and the Revolution")
-    p.add_argument("--cycle", required=True, help="the cycle being groomed: R1C2F, R1C3H, R2C1F ...")
+    p.add_argument("--cycle", required=True, help="the cycle being refined: R1C2F, R1C3H, R2C1F ...")
     p.add_argument("--out", help="where to write the proposal (default FRM/<cycle folder>/grooming.json)")
     a = sub.add_parser("apply", help="the user's picks into PRAXIS (dry run without --write)")
     a.add_argument("--cycle", required=True)
