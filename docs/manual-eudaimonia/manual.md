@@ -201,7 +201,7 @@ ticket's number a link to it in Redmine -- **ACTIVE**, the ones still waiting, o
 ## THE CHANGES, THE TESTS, THE MACHINES and THE RELEASES {#changes}
 
 **THE CHANGES** is what was pushed lately in each of the project's public repositories, and the **pull requests** open
-on GitHub. Each pull request names a ticket, and so a lane: **that channel's daemon reviews it** and THE CHANGES shows its
+on GitHub. Each pull request names a ticket, and so a channel: **that channel's daemon reviews it** and THE CHANGES shows its
 verdict -- **LOOKS RIGHT**, **NEEDS CHANGES** or **QUESTIONS** -- with a link to the review. A daemon's review is a
 **DRAFT**: a person decides.
 
@@ -438,7 +438,7 @@ for the trial and closed after it; a mirrored ticket is never changed here.
    *You should see:* what it held, as it said it -- and nothing, signed out.
 
 **When every step has been seen to work**, and the trial has run long enough to trust -- a week of use is a good
-measure -- tell a session the cut-over can go. Until then, nothing changes for the lanes: they write in Redmine, and the
+measure -- tell a session the cut-over can go. Until then, nothing changes for the channels: they write in Redmine, and the
 site reads it.
 
 **What stays the same at the cut-over**: every ticket and its id, its notes and history, the channels and their keys, the
