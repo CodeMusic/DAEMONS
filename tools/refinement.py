@@ -14,6 +14,9 @@ is never taken for one left unanswered. After writing it tells the page, which t
 them from a file instead: {"done": bool, "picks": {"T-640": {"place": "cycle", "lane": "ops"}, ...}}. A ticket with no
 pick keeps the proposal.
 
+EACH BAND HAS ITS OWN REFINEMENT (E-130): the proposal says the bands with a lane in them and their lanes, as EUDAIMONIA has
+the org that day, and the page shows one for each. Without them (the org could not be read) it is one whole.
+
 THE PROPOSAL, per lane: its pace is what it closed since the cut-over to Redmine (PACE_FROM), per week. Half of that
 pace comes into the cycle as new tickets (at least 1, at most CYCLE_MOST); the other half is left for what the lane
 already has in progress. The same number again is proposed for the Revolution, chosen the way its Horizon cycle would
@@ -37,6 +40,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -153,6 +157,8 @@ def propose(cycle_name, out=None, today=None):
     today = today or datetime.date.today()
     prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
     rm = tk.Redmine("ops")
+    if org.refresh() == "first":
+        print("EUDAIMONIA's org could not be read: one proposal, not one a band")
     st = rm.statuses()
     weeks = max((today - PACE_FROM).days, 7) / 7
 
@@ -228,7 +234,7 @@ def propose(cycle_name, out=None, today=None):
         "made": datetime.datetime.now().astimezone().isoformat(timespec="minutes"),
         "deadline": f"{cy['start'].isoformat()}T08:00",
         "paceFrom": PACE_FROM.isoformat(), "weeks": round(weeks, 2), "cycleMost": CYCLE_MOST * cy["weeks"], "cycleWeeks": cy["weeks"],
-        "redmine": rm.url, "lanes": summary, "tickets": ticket_list,
+        "redmine": rm.url, "bands": [dict(b) for b in org.BANDS], "lanes": summary, "tickets": ticket_list,
         "unlaned": sum(t["suggested"] for t in ticket_list),
     }
     path = Path(out) if out else cycle_folder(cy) / "refinement.json"
@@ -239,6 +245,9 @@ def propose(cycle_name, out=None, today=None):
                                                                   for t in doc["tickets"]) + "\n ]\n}\n", encoding="utf-8")
     print(f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)}): {len(ticket_list)} tickets to refine, "
           f"{doc['unlaned']} with a suggested lane; pace since {PACE_FROM} over {weeks:.1f} weeks")
+    for b in doc["bands"]:
+        its = [t for t in ticket_list if t["lane"] in b["lanes"]]
+        print(f"{b['name'].upper()} REFINEMENT: {len(its)} tickets, {sum(t['place'] == 'cycle' for t in its)} proposed for the cycle")
     print(f"{'lane':<12}{'pace/wk':>8}{'cycle':>7}{'revol.':>7}{'backlog':>8}{'carries':>8}")
     for s in summary:
         print(f"{s['lane']:<12}{s['pace']:>8}{s['cycle']:>7}{s['revolution']:>7}{s['backlog']:>8}{len(s['carry']):>8}")

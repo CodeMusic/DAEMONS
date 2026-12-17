@@ -121,6 +121,9 @@ T-879; in the CEREMONIES menu) where a row left alone keeps the proposal. With n
 
 - `python3 tools/refinement.py propose --cycle R1C2F` ranks the backlog and writes `FRM/R1C2F Forward/refinement.json`,
   which the page reads once it is on `main` here.
+- **Each band has its own** (E-130; the user, 2026-12-17): ENGINEERING REFINEMENT, DESIGN REFINEMENT, and any band once it has
+  a lane. The proposal names the bands as the org stands that day, and each is picked and finished by itself. Cycles up to
+  R2C1F were refined as one whole.
 - **The ranking**: the ticket's priority, then the marks a ticket already carries, then its age (the date it was asked for).
   A Forward cycle takes the user's PRIORITY marks first, then what is DECIDED, then the rest; work that is BUILT and
   waits for a check goes to the Horizon, which takes it first, with bugs; tickets that wait on the user and broad ones
