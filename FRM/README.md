@@ -430,6 +430,9 @@ FRM/
 
 Each cycle's folder also holds the demo's screenshots, slides and one audio file per feature.
 
+The ceremonies' own files (`syncups/`, `oneones/`, `parallax/`, `adhoc/`, `resonance.json`, `liner.json`) are for the signed in on
+EUDAIMONIA: gitignored, never in this public repository.
+
 *`python3 tools/demopage.py --write` makes `index.html` and each cycle's `demo.html` (T-648) from that cycle's
 presentations, an .mp3 and a .json a feature: what is said and when, and when each picture or slide shows
 (`tools/demoaudio.py`, T-649; the model's words are checked by a session before each demo is recorded, and the tool

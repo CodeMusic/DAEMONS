@@ -101,3 +101,13 @@ gfx/drafts/crystal_back_*
 .stignore
 .stfolder/
 .stversions/
+
+# what the ceremonies make (SyncUps, 1:1s, PARALLAX, AD-HOC MEETINGS, RESONANCE): EUDAIMONIA shows them to the signed in, so
+# they stay on the machine that made them and never in this public repository
+/FRM/*/syncups/
+/FRM/*/oneones/
+/FRM/*/parallax/
+/FRM/*/adhoc/
+/FRM/*/resonance.json
+/FRM/*/liner.json
+/FRM/parallax/
