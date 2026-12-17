@@ -14,6 +14,10 @@
 # T-795: on the machine the drive is plugged into, ROM_ARCHIVE_HOST=local copies straight to it. ROM_ARCHIVE_TRIM=0 copies
 # and removes nothing here.
 set -uo pipefail
+# Hold the Mac awake while it runs: with its lid closed the laptop wakes for 45 seconds at a time and slept mid-copy (T-635)
+if [[ -z "${ROM_ARCHIVE_AWAKE:-}" ]] && command -v caffeinate >/dev/null; then
+  export ROM_ARCHIVE_AWAKE=1; exec caffeinate -i -s /bin/bash "$0" "$@"
+fi
 HOST="${ROM_ARCHIVE_HOST:-roverbyte@roverbyteseer}"
 DEST="${ROM_ARCHIVE_DEST:-/Volumes/ROVER_DATA/ARCHIVES/DAEMONS ROM ARCHIVE}"   # moves to THE HOARD once it exists (C-500)
 KEEP_DAYS="${ROM_ARCHIVE_KEEP_DAYS:-14}"
@@ -39,7 +43,10 @@ if (( DRY )); then
   say "would copy: $(rsync -a --dry-run --itemize-changes --exclude 'CART BACKUPS' --exclude .DS_Store ${E[@]+"${E[@]}"} \
       "$R/" "$TO" | grep -c '^[<>]f') files"
 else
-  rsync -a --exclude 'CART BACKUPS' --exclude .DS_Store ${E[@]+"${E[@]}"} "$R/" "$TO"; rc=$?
+  for try in 1 2 3; do   # a dropped connection (255, 12, 30) is tried again: rsync carries on from the files already there
+    rsync -a --exclude 'CART BACKUPS' --exclude .DS_Store ${E[@]+"${E[@]}"} "$R/" "$TO"; rc=$?
+    case $rc in 255|12|30) (( try < 3 )) && { say "the connection dropped (rsync $rc); trying again"; sleep "${ROM_ARCHIVE_WAIT:-30}"; } ;; *) break ;; esac
+  done
   # 24: a file vanished mid-copy (a release sealing its group meanwhile) -- harmless, the SHA-1 check below decides
   (( rc == 0 || rc == 24 )) || { say "the copy failed (rsync $rc); nothing removed here"; exit 1; }
 fi
