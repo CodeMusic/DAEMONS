@@ -4,7 +4,7 @@
 
 **The answers.** A quotation is **a saying anyone could carry** (no "I"; SWARM's chorus speaks as WE), **up to three lines** of the 208px message box, the place a daemon is native to shown **in the images only**, **a line's quotations growing as they are read in order** (each is its form's VERSE QUOTE, T-613), a dual-type daemon in **its first type's style**, the second only shading it, and MISSINGNO in **ORACLE's**. Every quotation is checked against the daemon's SAID line and measured with `tools/fontwidth.py`.
 
-**How this file is read.** Each daemon is a `**NNN NAME**` line followed by one `>` quote, so `tools/genverses.py` can read it as it reads the draft. A batch is one type, by the first type of each line's first form; the user keeps or redrafts each quote on a private picking page. **Every one of the 400 has one (2026-11-30), all DRAFT**: a form whose own first type differs from its line's speaks in its own type's style, and a form in two lines (PENPHIN) is written once.
+**How this file is read.** Each daemon is a `**NNN NAME**` line followed by one `>` quote, so `tools/genverses.py` can read it as it reads the draft. `tools/genquotations.py --write` puts every quote into the game (a summoned daemon says it, and its INDEX page keeps it); run it, and `tools/gensongs.py --write`, after any quote changes. A batch is one type, by the first type of each line's first form; the user keeps or redrafts each quote on a private picking page. **Every one of the 400 has one (2026-11-30), all DRAFT**: a form whose own first type differs from its line's speaks in its own type's style, and a form in two lines (PENPHIN) is written once.
 
 ## The eighteen styles
 
