@@ -54,6 +54,8 @@ due on its Sunday, its long name and dates in the description; R1's three were m
 
 ```sh
 python3 tools/tickets.py cycle                                # the cycle now, its dates, its tickets in every project
+python3 tools/tickets.py goals --lane ops                     # T-880: the CEO's goals, each with its progress (DRAFT)
+python3 tools/tickets.py goal T-640 G-1 --lane ops            # the goal a ticket serves, in its Goal field; none takes it away
 python3 tools/tickets.py cycle --lane ops --make              # this Revolution's cycles, made where missing
 python3 tools/tickets.py cycle --lane ops --add T-640 C-516   # tickets into the cycle now (--name R1C2F: another)
 ```
