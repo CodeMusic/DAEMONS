@@ -3,14 +3,15 @@
 
     python3 tools/metronome.py due --usage-week 50            # who would be woken, who not, and why (changes nothing)
     python3 tools/metronome.py due --usage-week 50 --take     # the same, and takes the first lane's lock: be its session now
-    python3 tools/metronome.py tidy [--act]                   # merged PRs close their tickets; rejected ones ask the user
+    python3 tools/metronome.py tidy [--act]                   # reviews move on (reviews.py); merged PRs close their tickets; rejected ones ask the user
     python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
     python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
     python3 tools/metronome.py refined R1C2F                  # refinement's apply has been run for this cycle
     python3 tools/metronome.py planned R2C2F                  # and GAMEPLAN's (T-894)
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
-another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died),
+another lane opened with it (T-847), a question or review another lane put to it, its own pull request
+no longer merging cleanly (T-896), its own woken ticket left In progress (its session died),
 a ticket of this cycle left In progress and untouched for two days (T-876), a ticket Ready for Development in this cycle,
 and, with none of those, a ticket it takes for itself (T-895): from this cycle's Cycle Backlog, its own and then its Field's,
 then the same from what the user chose for the next cycle. A Field with nothing left to take has its Conductor write to
@@ -59,7 +60,7 @@ AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 20, 60, 95, 2, 2
 UNTOUCHED = 2 * 86400   # T-876: an In progress ticket of this cycle nobody has touched for this long is picked up again
 USE_CREDIT = 95   # USE_WEEK, USE_CREDIT and A_DAY are the user's on EUDAIMONIA (E-88, T-876); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
-KINDS = ("answer", "consult", "question", "unfinished", "stalled", "ready", "pull")
+KINDS = ("answer", "consult", "question", "conflict", "unfinished", "stalled", "ready", "pull")
 NEW_WORK = ("stalled", "ready", "pull")   # held back while the lane's PRs wait on the user
 KEEPS = ("state", "settings", "caps")   # the files beside the locks that are not locks
 ASKED = ("consult", "question")   # woken to answer another lane, not to work
@@ -215,9 +216,10 @@ def candidate(kind, lane, issue, key):
             "issue": issue["id"]}
 
 
-def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=()):
+def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=(), conflicts=()):
     """Everything each lane could be woken for, and the Ready tickets reserved for the user.
-    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions(); `in_review`: tickets with a PR open."""
+    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions(); `in_review`: tickets with a PR open;
+    `conflicts`: {ticket: the head of its PR that no longer merges cleanly}."""
     out, reserved = [], []
     lanes = {l: u for u, l in by_user.items()}
     for i in issues:
@@ -228,7 +230,7 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
             a, lane = q["answer"], q["from"]
             if not a or not lane or stamp(a["at"]) <= state["since"]:
                 continue
-            if q["choices"] == tk.REVIEW_CHOICES and not re.match(r"\W*changes needed", a["text"], re.I):
+            if q["choices"] in (tk.REVIEW_CHOICES, tk.SIGN_CHOICES) and not re.match(r"\W*(changes needed|not yet)\b", a["text"], re.I):
                 continue   # an approval asks nothing more of the lane
             if any(by_user.get(j["user"]["id"]) == lane and j["created_on"] > a["at"] for j in f.get("journals", [])):
                 continue   # the lane has been back since
@@ -245,7 +247,9 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
         lane, name = refinement.lane_of(i), i["status"]["name"]
         if not lane or not is_ticket(i):
             continue
-        if name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
+        if key_of(i) in conflicts and name in ("In progress", "Code Review"):
+            out.append(candidate("conflict", lane, i, f"conflict:{key_of(i)}:{conflicts[key_of(i)]}"))
+        elif name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
             out.append(candidate("unfinished", lane, i, last[lane]["key"]))
         elif (name == "In progress" and now and (i.get("fixed_version") or {}).get("name") == cycle
               and now - stamp(i["updated_on"]) >= UNTOUCHED and key_of(i) not in in_review):
@@ -497,7 +501,7 @@ def lane_prs(state):
     out = []
     for repo, name in REPOS.items():
         r = subprocess.run(["gh", "pr", "list", "--repo", f"CodeMusic/{name}", "--state", state, "--search",
-                            "head:lane/", "--limit", "100", "--json", "number,headRefName,state,url,isCrossRepository"],
+                            "head:lane/", "--limit", "100", "--json", "number,headRefName,headRefOid,mergeable,state,url,isCrossRepository"],
                            capture_output=True, text=True, timeout=60)
         if r.returncode:
             raise SystemExit(f"gh pr list {name}: {r.stderr.strip()[:200]}")
@@ -519,9 +523,11 @@ def pr_commits(pr):
 def brief(c):
     return BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip().format(
         lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}",
-        why={"answer": "a question you asked in it has been answered, or its review asked for changes",
+        why={"answer": "a question you asked in it has been answered, or its review or its Conductor asked for changes",
              "consult": "another lane is consulting you about this area, where you have worked before",
-             "question": "another lane's question or review in it waits on you",
+             "question": "another lane's question, review or sign-off in it waits on you",
+             "conflict": "its pull request no longer merges cleanly: bring the branch it goes into (main, or context-content) into yours, "
+                         "run the tests, push, and ask for review again",
              "unfinished": "you were woken for it before and it is still In progress",
              "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
                         "far it got: carry on from there, or ask the user if nothing is left that a session can do",
@@ -634,7 +640,8 @@ def due(args):
     full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
     opened, prs = lane_prs("open"), {}
-    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened})
+    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened},
+                                 {p["ticket"]: p["headRefOid"] for p in opened if p["mergeable"] == "CONFLICTING"})
     for p in opened:
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
@@ -696,6 +703,11 @@ def tidy(args):
             if args.act:
                 f.unlink()
                 ended(state, f.stem, False, now)   # it died without releasing: a failed session
+    import reviews
+    try:   # T-896: reviews handed on, sign-offs asked, what is ready told, and merged where the user lets it be
+        reviews.turn(args.act, state, live)
+    except reviews.AWAY as e:
+        print(f"reviews: left for the next run: {e}", file=sys.stderr)
     by_ticket = {}
     for p in lane_prs("all"):
         by_ticket.setdefault(p["ticket"], []).append(p)
@@ -716,7 +728,8 @@ def tidy(args):
             ok = args.act and ask_user(lane, key, f"You closed {rejected[0]['url']} without merging it. What should change?")
         else:
             lanes = tk.lane_ids(rm)
-            unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes) if not q["answer"]]
+            unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes)
+                          if not q["answer"] and q["choices"] != tk.SIGN_CHOICES]   # merged without the sign-off: the user's to do
             if unanswered:
                 print(f"{key}: merged, and still waits on {', '.join(unanswered)}")
                 continue
