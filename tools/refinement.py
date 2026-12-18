@@ -259,6 +259,21 @@ def strip_id(subject):
     return re.sub(r"^[TCEB]-\d+[a-z]?\s+", "", subject)
 
 
+def is_cycle(version):
+    return bool(re.fullmatch(r"R\d+(C\d+[FH]|L)", version or ""))
+
+
+def placed_elsewhere(issue, cy):
+    """True where the user put a ticket on another cycle to come, or in another Revolution's backlog (THE ALMANAC, E-134)."""
+    rev = lambda name: (re.match(r"R\d+", name or "") or [""])[0]
+    try:
+        later = tk.frm_named((issue.get("fixed_version") or {}).get("name"))
+    except SystemExit:   # no version, or one that is no cycle
+        later = None
+    said = tk.cf(issue).get("Revolution") or ""
+    return bool(later and later["start"] > cy["start"]) or bool(said and said != rev(cy["name"]))
+
+
 def apply(cycle_name, picks_path, write, early=False):
     """The user's picks (a ticket with no pick keeps the proposal) into Redmine, and the cycle before carried over.
 
@@ -299,20 +314,26 @@ def apply(cycle_name, picks_path, write, early=False):
                 counts["carried"] = counts.get("carried", 0) + 1
                 carried.add(i["id"])
 
+    at, elsewhere = {}, set()
+    fields = {p: rm.project(p)["fields"] for p in tk.PROJECT_OF.values()}
     now = {}   # each open ticket's status today; a proposed ticket missing from it was closed since
     for project in sorted({t["project"] for t in proposal["tickets"]}):
         for i in all_issues(rm, f"project_id={project}&status_id=open"):
             now[i["id"]] = i["status"]["name"]
+            at[i["id"]] = (i.get("fixed_version") or {}).get("name") or ""
+            if placed_elsewhere(i, cy):
+                elsewhere.add(i["id"])
 
     for t in proposal["tickets"]:
         if t["issue"] in carried:
             continue   # the cycle before's own unfinished work: carried above, and that wins
         status = now.get(t["issue"])
-        if status not in OPEN_PLACES:
+        pick = picks.get(t["id"]) or {}
+        # a pick of this cycle or Revolution is the user's own; "later" and no pick leave what they placed further on
+        if status not in OPEN_PLACES or (t["issue"] in elsewhere and pick.get("place") in (None, "later")):
             counts["moved on"] = counts.get("moved on", 0) + 1
             moved.append(f"{t['id']} ({status or 'closed'})")
             continue
-        pick = picks.get(t["id"]) or {}
         place, lane = pick.get("place") or t["place"], pick.get("lane") or t["lane"]
         whose = "the user's pick" if pick.get("place") else "the proposal, unanswered"
         lane_id = lanes.get(lane)
@@ -322,14 +343,21 @@ def apply(cycle_name, picks_path, write, early=False):
             note = f"Refined into {stamp} ({whose})" + (f", for lane {lane}." if lane_id else ".")
         elif place == "revolution":
             issue = {"status_id": st["Revolution Backlog"]}
+            if is_cycle(at.get(t["issue"])):
+                issue["fixed_version_id"] = ""
             note = f"Refined into the Revolution Backlog of {proposal['revolution']} ({whose})" + \
                    (f", for lane {lane}." if lane_id else ".")
         else:
-            if status == "Backlog" and not pick.get("lane"):
+            if status == "Backlog" and not pick.get("lane") and not is_cycle(at.get(t["issue"])):
                 counts["later"] = counts.get("later", 0) + 1
                 continue   # stays where it is
             issue = {"status_id": st["Backlog"]}
+            if is_cycle(at.get(t["issue"])):
+                issue["fixed_version_id"] = ""
             note = f"Back to the Backlog at refinement for {cy['name']} ({whose})."
+        field = fields[t["project"]].get("Revolution")   # E-134; none before PRAXIS has it
+        if field:
+            issue["custom_fields"] = [{"id": field, "value": proposal["revolution"] if place == "revolution" else ""}]
         if lane_id:
             issue["assigned_to_id"] = lane_id
         plan.append((t["id"], t["issue"], issue, note))
