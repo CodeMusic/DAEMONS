@@ -299,8 +299,17 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
   whether it is an answered question, a review asked of the channel, or Ready work), and every channel skipped and why.
 - **A channel is due** when, in this order: a question it asked has been answered since its last run; a review or
   question from another channel waits on it (`asked`); a ticket of its own in this cycle is In progress and nobody has touched
-  it for two days, with no PR of it open (T-876; the user, 2026-12-17); a ticket of its own is Ready for Development in this cycle. One
-  ticket per wake. Backlog and Revolution Backlog never wake anyone.
+  it for two days, with no PR of it open (T-876; the user, 2026-12-17); a ticket of its own is Ready for Development in this cycle;
+  and, with none of those, it takes one for itself (below). One ticket per wake. Backlog and Revolution Backlog never wake anyone.
+- **Out of work, a channel takes its own** (T-895; the user, 2026-12-18), in this order: its own ticket in this cycle's
+  Cycle Backlog; its Field's; then the same two from the next cycle, and there only what the user chose: picked for it on
+  REFINEMENT, or placed in it on THE ALMANAC. A proposal nobody answered is never started early, and nothing crosses Fields.
+  An idle owner has its ticket before an idle Field-mate. The ticket becomes the channel's, Ready for Development in the
+  running cycle, with a note saying where it came from. A channel with work of this cycle in hand, or two PRs waiting, takes
+  nothing; nor does anyone until the Monday's refinement and GAMEPLAN are in, and Manual allows only the tickets opted in.
+  Tickets that wait on the user are left. On **Desk channels only** a hardware channel's ticket is never taken.
+- **When a Field has nothing left to take**, its Resolution Conductor sends the user one D-Mail a cycle, naming the top of its
+  Revolution Backlog. Moving any of it into the Cycle Backlog is the user's, the Navigator's part for now; the Field rests.
 - **A channel is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that channel); it is already running; it has two PRs
   or more waiting on the user (back-pressure: the channels never outrun the user's review; new work only, since an answer or a
   review is how those PRs get finished); the day's cap is reached;
