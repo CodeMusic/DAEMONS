@@ -73,6 +73,8 @@ PLACES = [
     #  simply never applied to the agent's copies.
     ("COOLTRAINER", "COOLUSER"), ("TRAINER_TOWER", "USER_TOWER"),
     ("TRAINER_TIPS", "USER_TIPS"), ("TRAINER", "USER"),
+    #  T-707 renamed the GAME CORNER the DAEMICOM everywhere a player reads it.
+    ("GAME_CORNER", "DAEMICOM"),
     ("POKEDEX", "INDEX"),
     ("POKEMON", "DAEMON"),          # last: anything else that still says it
 ]
@@ -425,7 +427,7 @@ def main():
     #  PLACES and forgetting the guard is no longer possible.
     VANILLA = ["POKEMON", "PALLET", "VIRIDIAN", "PEWTER", "CERULEAN",
                "VERMILION", "LAVENDER", "CELADON", "FUCHSIA", "SAFFRON",
-               "CINNABAR", "INDIGO", "SEAFOAM", "MART", "CENTER", "OAK"]
+               "CINNABAR", "INDIGO", "SEAFOAM", "MART", "CENTER", "OAK", "GAME_CORNER"]
     left = [n for m in raw["MAP_NAME_TABLE"].values() for n in m.values()
             if re.search("|".join(VANILLA), n)]
     print("  vanilla place names left: %s" % (", ".join(sorted(set(left))[:4]) if left else "none"))
