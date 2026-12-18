@@ -103,3 +103,21 @@ T-897: a Challenge can't be finished while a Waystep is open, and the page says 
 T-897: a Waystep's own page on a phone
 
 ![18Dec2026 - T897 - a Waystep on a phone, on a copy - 17](18Dec2026%20-%20T897%20-%20a%20Waystep%20on%20a%20phone%2C%20on%20a%20copy%20-%2017.jpg)
+
+### 18Dec2026 - E131 - Finished work rising into the form - 18
+
+E-131: who is building THE COMPANION, as its finished Challenges rise into the form
+
+![18Dec2026 - E131 - Finished work rising into the form - 18](18Dec2026%20-%20E131%20-%20Finished%20work%20rising%20into%20the%20form%20-%2018.jpg)
+
+### 18Dec2026 - E131 - One daemons part - 19
+
+E-131: a daemon chosen, with its part beside the chart
+
+![18Dec2026 - E131 - One daemons part - 19](18Dec2026%20-%20E131%20-%20One%20daemons%20part%20-%2019.jpg)
+
+### 18Dec2026 - E131 - On a phone - 20
+
+E-131: the same chart on a phone
+
+![18Dec2026 - E131 - On a phone - 20](18Dec2026%20-%20E131%20-%20On%20a%20phone%20-%2020.jpg)
