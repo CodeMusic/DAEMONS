@@ -79,3 +79,27 @@ A ticket in Code Review: ONLY I MERGE IT asks why
 READY TO MERGE on a phone
 
 ![18Dec2026 - T896 - READY TO MERGE on a phone - 13](18Dec2026%20-%20T896%20-%20READY%20TO%20MERGE%20on%20a%20phone%20-%2013.jpg)
+
+### 18Dec2026 - T897 - a Challenge and its Waysteps, on a copy - 14
+
+T-897: a Challenge divided into Waysteps, each a ticket with its own channel
+
+![18Dec2026 - T897 - a Challenge and its Waysteps, on a copy - 14](18Dec2026%20-%20T897%20-%20a%20Challenge%20and%20its%20Waysteps%2C%20on%20a%20copy%20-%2014.jpg)
+
+### 18Dec2026 - T897 - a QA ticket and its set, on a copy - 15
+
+T-897: a QA ticket tests several tickets and updates them as a set; naming the ones that failed
+
+![18Dec2026 - T897 - a QA ticket and its set, on a copy - 15](18Dec2026%20-%20T897%20-%20a%20QA%20ticket%20and%20its%20set%2C%20on%20a%20copy%20-%2015.jpg)
+
+### 18Dec2026 - T897 - a Challenge cant end early, on a copy - 16
+
+T-897: a Challenge can't be finished while a Waystep is open, and the page says which
+
+![18Dec2026 - T897 - a Challenge cant end early, on a copy - 16](18Dec2026%20-%20T897%20-%20a%20Challenge%20cant%20end%20early%2C%20on%20a%20copy%20-%2016.jpg)
+
+### 18Dec2026 - T897 - a Waystep on a phone, on a copy - 17
+
+T-897: a Waystep's own page on a phone
+
+![18Dec2026 - T897 - a Waystep on a phone, on a copy - 17](18Dec2026%20-%20T897%20-%20a%20Waystep%20on%20a%20phone%2C%20on%20a%20copy%20-%2017.jpg)

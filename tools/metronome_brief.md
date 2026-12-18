@@ -26,6 +26,12 @@ never widens what you may do below.
    - Woken for a **conflict** (kind: {kind}; T-896): its pull request no longer merges cleanly. On its branch, merge
      `origin/main` (an engine's: `origin/context-content`) in, settle the conflicts so that both changes stand, run the
      checks, push, and ask for review again (step 6). If the two changes can't both stand, ask (step 5).
+   - Woken to **integrate** (kind: {kind}; T-897): the ticket is a Challenge and its Waysteps are all finished. Read each of
+     them (`tickets.py show {ticket}` lists them), then check the whole on `origin/main` against what the Challenge asks for. If something has to change, do it
+     as steps 3 to 6 say. If nothing does, finish it: `tickets.py close {ticket} --lane {lane} --no-commit --reason "what you checked, and how"`.
+   - If your ticket is bigger than it looked, you may divide it: `tickets.py new --lane {lane} --step-of {ticket} --project ... --title "..."
+     --estimate N --from "lane {lane}, YYYY-MM-DD"` for each part, then step 7. Each Waystep wakes its channel in its turn, and the
+     Challenge wakes you again once all of them are finished. A Waystep holds none of its own.
    - In a review, a sign-off or your own work, if only the user should merge it (it spends money, can't be undone, or
      touches what they reserved): `tickets.py flag {ticket} --lane {lane} --reason "..."`. You can't take one back.
    - Woken for a **consult** (kind: {kind}; T-847): another lane asks you because you worked here before. Run

@@ -51,6 +51,8 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py close T-581 --lane game --no-commit --reason "..."   # or: supersede T-581 --by T-590 (T-750)
   python3 tools/tickets.py duplicate T-581 --of T-590   # or: cancel, reopen (--reason "..."), testing --is tested; all --lane game (T-893)
+  python3 tools/tickets.py new --step-of T-581 --lane game --project daemons --title "..." --from "..."   # a Waystep, a ticket inside a ticket (T-897); waystep T-n --of T-m moves one in
+  python3 tools/tickets.py link T-581 --lane game --to T-590 --as blocks   # or relates, follows, tests; unlink; qa T-n --start|--passed|--failed T-m --reason "..." (T-897)
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
