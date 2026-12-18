@@ -121,3 +121,21 @@ E-131: a daemon chosen, with its part beside the chart
 E-131: the same chart on a phone
 
 ![18Dec2026 - E131 - On a phone - 20](18Dec2026%20-%20E131%20-%20On%20a%20phone%20-%2020.jpg)
+
+### 18Dec2026 - E132 - YOURS and SHARED in DOCS - 21
+
+DOCS parted into YOURS, SHARED and an admin's EVERYTHING; the SHARE box with READ or EDIT on each line; the same on a phone. A trial on a copy.
+
+![18Dec2026 - E132 - YOURS and SHARED in DOCS - 21](18Dec2026%20-%20E132%20-%20YOURS%20and%20SHARED%20in%20DOCS%20-%2021.jpg)
+
+### 18Dec2026 - E132 - YOURS and SHARED in DOCS - 22
+
+DOCS parted into YOURS, SHARED and an admin's EVERYTHING; the SHARE box with READ or EDIT on each line; the same on a phone. A trial on a copy.
+
+![18Dec2026 - E132 - YOURS and SHARED in DOCS - 22](18Dec2026%20-%20E132%20-%20YOURS%20and%20SHARED%20in%20DOCS%20-%2022.jpg)
+
+### 18Dec2026 - E132 - YOURS and SHARED in DOCS - 23
+
+DOCS parted into YOURS, SHARED and an admin's EVERYTHING; the SHARE box with READ or EDIT on each line; the same on a phone. A trial on a copy.
+
+![18Dec2026 - E132 - YOURS and SHARED in DOCS - 23](18Dec2026%20-%20E132%20-%20YOURS%20and%20SHARED%20in%20DOCS%20-%2023.jpg)
