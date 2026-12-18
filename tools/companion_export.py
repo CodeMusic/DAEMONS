@@ -996,7 +996,7 @@ def its_dreams_layout(sb1, sb2, daemons_start):
                       "writer: filed = the day + 1 of the last dream filed (0 none); kinds / kinds_2 = the quality "
                       "last filed for images 0-7 / 8-15, two bits each, image 0 lowest (0 never filed); and "
                       "image n is filed when DAEMONS flag filed_flag_first + n is set (a bit in sb2 daemons_flags, as "
-                      "profile_layout explains). titles: each image's title in the NOTEBOOK, in image order. DRAFT.",
+                      "profile_layout explains). titles: each image's title in the NOTEBOOK, in image order.",
             "vars_start": v["VARS_START"], "vars": sb1["vars"],
             "write": {n: {"var": v[k], "sb1": at(k)} for n, k in
                       (("dream", "VAR_ITS_DREAM"), ("hours", "VAR_ITS_DREAM_HOURS"),
