@@ -10,6 +10,7 @@
     { "name": "Ready", "group": "queued", "phase": "open", "retired": true },
     { "name": "Revolution Backlog", "group": "queued", "phase": "open", "groom": "place" },
     { "name": "Backlog", "group": "queued", "phase": "open", "groom": "place" },
+    { "name": "Latent Backlog", "group": "aside", "phase": "aside" },
     { "name": "Needs decision", "group": "waiting", "phase": "open", "retired": true },
     { "name": "Deferred", "group": "aside", "phase": "aside" },
     { "name": "Closed", "group": "closed", "phase": "done" },
