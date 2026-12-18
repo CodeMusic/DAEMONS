@@ -1,0 +1,21 @@
+# QA screenshots, 2026-12-18
+
+In the order they were taken, each with the caption it was sent with. Every word in them is a DRAFT until approved.
+
+### 18Dec2026 - E135 - REFINEMENT backlogs - 1
+
+REFINEMENT's four backlog buttons, the BACKLOG list with a menu on each ticket, and the same list on a phone (a test copy)
+
+![18Dec2026 - E135 - REFINEMENT backlogs - 1](18Dec2026%20-%20E135%20-%20REFINEMENT%20backlogs%20-%201.jpg)
+
+### 18Dec2026 - E135 - REFINEMENT backlogs - 2
+
+REFINEMENT's four backlog buttons, the BACKLOG list with a menu on each ticket, and the same list on a phone (a test copy)
+
+![18Dec2026 - E135 - REFINEMENT backlogs - 2](18Dec2026%20-%20E135%20-%20REFINEMENT%20backlogs%20-%202.jpg)
+
+### 18Dec2026 - E135 - REFINEMENT backlogs - 3
+
+REFINEMENT's four backlog buttons, the BACKLOG list with a menu on each ticket, and the same list on a phone (a test copy)
+
+![18Dec2026 - E135 - REFINEMENT backlogs - 3](18Dec2026%20-%20E135%20-%20REFINEMENT%20backlogs%20-%203.jpg)

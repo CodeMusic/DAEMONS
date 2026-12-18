@@ -973,6 +973,9 @@ def new_ticket(a):
     goal = goal_named(rm, a.goal) if a.goal else ""   # T-880
     if goal and "Goal" not in p["fields"]:
         raise SystemExit("PRAXIS's tickets have no Goal field yet: its replica needs EUDAIMONIA's T-880 version")
+    if a.latent and "Latent Backlog" not in statuses:
+        raise SystemExit("PRAXIS has no Latent Backlog yet: its replica needs EUDAIMONIA's E-135 version")
+    opens = "Latent Backlog" if a.latent else "Backlog"
     prefix = {v: k for k, v in PROJECT_OF.items()}[a.project]
     me = rm.call("GET", "/users/current.json")["user"]
     owner = me["id"]
@@ -999,12 +1002,12 @@ def new_ticket(a):
             vals.update({"State": EMPTY, "See": a.where or EMPTY})
         made = rm.call("POST", "/issues.json", {"issue": {
             "project_id": p["id"], "tracker_id": next(x["id"] for x in p["trackers"] if x["name"] == "Job"),
-            "status_id": status_of(statuses, "Backlog", "Ready"), "assigned_to_id": owner, "subject": subject_of(desc, key),
+            "status_id": status_of(statuses, opens, "Ready"), "assigned_to_id": owner, "subject": subject_of(desc, key),
             "description": desc, "notes": f"Opened by {me['login']}.",
             "custom_fields": [{"id": p["fields"][n], "value": v} for n, v in vals.items()]}})["issue"]
         twins = sorted(i["id"] for i in rm.issues(a.project) if cf(i).get("Ticket") == key)
         if twins == [made["id"]] or twins[0] == made["id"]:
-            print(f"{key}: opened, {'Backlog' if 'Backlog' in statuses else 'Ready'}, for {a.to or me['login']}  "
+            print(f"{key}: opened, {opens if opens in statuses else 'Ready'}, for {a.to or me['login']}  "
                   f"{rm.url}/issues/{made['id']}")
             for other in a.relate:   # E-27; the ticket is open by now, so a relation that fails is said and no more
                 try:
@@ -1707,6 +1710,7 @@ def main():
     nw.add_argument("--from", dest="source", required=True, help="who asked and when: the user, 2026-11-17")
     nw.add_argument("--to", help="assign to this channel (default: your own)")
     nw.add_argument("--relate", nargs="+", default=[], metavar="TICKET", help="relate it to these tickets (E-27)")
+    nw.add_argument("--latent", action="store_true", help="E-135: a daemon's own idea, nobody's request: into the Latent Backlog, where the user finds it")
     nw.add_argument("--goal", help="T-880: the user's goal it serves, G-1 and so on (tickets.py goals lists them)")
     nt = sub.add_parser("note", help="a note on a ticket, and nothing else changed (E-27)")
     nt.add_argument("ticket")

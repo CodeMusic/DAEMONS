@@ -97,6 +97,7 @@ Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Pr
 | Status | Means |
 |---|---|
 | **Backlog** | uncategorised; every ticket that was Ready on 2026-11-25 starts here |
+| **Latent Backlog** | a daemon's own idea, asked for by nobody (DRAFT, E-135): `tickets.py new --latent` opens one here. Refinement does not propose it and no channel is handed it, until the user moves it to another backlog on [FRM REFINEMENT](https://eudaimonia.daemons.codemusic.ca/refinement) |
 | **Revolution Backlog** | wanted within this Revolution's cycles |
 | **Cycle Backlog** | drawn from the Revolution Backlog for this cycle: can be assigned and picked up. Unfinished at the cycle's end, it carries into the next cycle, which is then topped up from the Revolution Backlog |
 | **Ready for Development** | a channel is assigned |
