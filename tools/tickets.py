@@ -670,6 +670,43 @@ def find(rm, key):
     return p, rm.call("GET", f"/issues/{hits[0]['id']}.json?include=journals")["issue"]
 
 
+GOAL_ID = re.compile(r"G-\d{1,4}")
+
+
+def goals_now(rm):
+    """T-880: the user's goals, as EUDAIMONIA keeps them, read as the channel."""
+    return site(rm, EUDAIMONIA, "/api/goals")["goals"]
+
+
+def goal_named(rm, g):
+    """A goal a ticket may name: an open one of the user's; none (or "") takes a ticket's goal away."""
+    if g in ("none", ""):
+        return ""
+    if not GOAL_ID.fullmatch(g):
+        raise SystemExit(f"{g!r} is no goal: G-1, G-2 and so on, or none")
+    known = {x["id"]: x for x in goals_now(rm)}
+    if g not in known:
+        raise SystemExit(f"no goal {g}; the open goals: " + (", ".join(f"{i} {x['title']}" for i, x in known.items() if not x["done"]) or "none yet"))
+    if known[g]["done"]:
+        raise SystemExit(f"{g} is done: a ticket serves an open goal")
+    return g
+
+
+def give_goal(rm, key, g):
+    """T-880: the goal a ticket serves, in its Goal field, with a note saying so."""
+    p, issue = find(rm, key)
+    if "Goal" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Goal field yet: its replica needs EUDAIMONIA's T-880 version")
+    was = cf(issue).get("Goal") or ""
+    if was == g:
+        print(f"{key}: already {'serves ' + g if g else 'names no goal'}")
+        return 0
+    rm.call("PUT", f"/issues/{issue['id']}.json", {"issue": {"custom_fields": [{"id": p["fields"]["Goal"], "value": g}],
+                                                           "notes": f"Serves {g}." if g else f"No longer serves {was}."}})
+    print(f"{key}: " + (f"serves {g}" if g else f"no longer serves {was}"))
+    return 0
+
+
 def lane_ids(rm):
     out = {}
     for project in PROJECT_OF.values():
@@ -933,6 +970,9 @@ def new_ticket(a):
             raise SystemExit("a ticket is one table row: no newlines and no ' | ' in its text")
     rm = Redmine(a.lane)
     p, statuses = rm.project(a.project), rm.statuses()
+    goal = goal_named(rm, a.goal) if a.goal else ""   # T-880
+    if goal and "Goal" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Goal field yet: its replica needs EUDAIMONIA's T-880 version")
     prefix = {v: k for k, v in PROJECT_OF.items()}[a.project]
     me = rm.call("GET", "/users/current.json")["user"]
     owner = me["id"]
@@ -952,7 +992,7 @@ def new_ticket(a):
                                           for c in map(cf, issues)) if m]
         order = max(int(c["Order"]) for c in map(cf, issues) if c.get("Order")) + 1
         key = f"{prefix}-{max(nums) + 1}"
-        vals = {"Ticket": key, "Run": str(run), "Order": str(order)}
+        vals = {"Ticket": key, "Run": str(run), "Order": str(order), **({"Goal": goal} if goal else {})}
         if a.project == "daemons":   # | | what | where | from |
             vals.update({"Where": a.where or EMPTY, "From": a.source})
         else:                        # | | Ticket | State | See |  (companion, eudaimonia, embodied: a state line, then related tickets)
@@ -1667,6 +1707,7 @@ def main():
     nw.add_argument("--from", dest="source", required=True, help="who asked and when: the user, 2026-11-17")
     nw.add_argument("--to", help="assign to this channel (default: your own)")
     nw.add_argument("--relate", nargs="+", default=[], metavar="TICKET", help="relate it to these tickets (E-27)")
+    nw.add_argument("--goal", help="T-880: the user's goal it serves, G-1 and so on (tickets.py goals lists them)")
     nt = sub.add_parser("note", help="a note on a ticket, and nothing else changed (E-27)")
     nt.add_argument("ticket")
     nt.add_argument("--lane", required=True)
@@ -1732,6 +1773,12 @@ def main():
     rc.add_argument("--lane", required=True)
     rc.add_argument("--for", required=True, metavar="TICKET")
     rc.add_argument("--json", action="store_true")
+    gs = sub.add_parser("goals", help="T-880: the user's goals, each with its progress")
+    gs.add_argument("--lane", required=True, help="read as this channel")
+    gl = sub.add_parser("goal", help="T-880: the goal a ticket serves (or none)")
+    gl.add_argument("ticket")
+    gl.add_argument("goal", help="G-1 and so on, or none")
+    gl.add_argument("--lane", required=True, help="work as this channel")
     rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a channel")
     rt.add_argument("--lane", required=True, help="the Conductor's own channel")
     rt.add_argument("ticket")
@@ -1835,6 +1882,14 @@ def main():
         return whoknows(a)
     if a.cmd == "recall":
         return recall_cmd(a)
+    if a.cmd == "goals":
+        for g in goals_now(Redmine(a.lane)):
+            print(f"{g['id']:<5} {g['horizon'].upper():<6} {'DONE ' if g['done'] else ''}{g['title']}  "
+                  f"({g['progress']['closed']} of {g['progress']['total']} tickets done, {g['progress']['velocity']:.1f} a week)")
+        return 0
+    if a.cmd == "goal":
+        rm = Redmine(a.lane)
+        return give_goal(rm, norm_key(a.ticket), goal_named(rm, a.goal))
     if a.cmd == "route":
         return route(Redmine(a.lane), norm_key(a.ticket), a.to, a.back)
 
