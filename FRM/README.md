@@ -101,7 +101,7 @@ Done -> Re-Open -> In Progress        Duplicate and Cancelled, from anywhere bef
 | **Latent Backlog** | a daemon's own idea, asked for by nobody (DRAFT, E-135): `tickets.py new --latent` opens one here. Refinement does not propose it and no channel is handed it, until the user moves it to another backlog on [FRM REFINEMENT](https://eudaimonia.daemons.codemusic.ca/refinement) |
 | **Revolution Backlog** | wanted within this Revolution's cycles |
 | **Cycle Backlog** | drawn from the Revolution Backlog for this cycle: can be assigned and picked up. Unfinished at the cycle's end, it carries into the next cycle, which is then topped up from the Revolution Backlog |
-| **Ready for Development** | a channel is assigned |
+| **Ready for Development** | a channel is assigned, and from R2C2F on GAMEPLAN has estimated it and its Field's TEMPO has room for it |
 | **In Progress** | the channel's agent has started |
 | **Code Review** | needs more eyes: **two other channels' agents** each review the diff and post a note in the ticket (approve, or the changes needed). Also how a ticket asks for the user's own eyes |
 | **Awaiting Feedback** | a question is posted (below); it returns to In Progress with the answer as a comment |
@@ -125,7 +125,7 @@ The tracker keeps the name *In progress* (one word changed in five places for no
 **Where a ticket goes** (DRAFT, E-119; the user, 2026-12-17): PRAXIS holds the tickets, and each says which **band**, **Field**
 and **channel** it is with. Product says which band it is for, the band's Navigator which Field, and that Field's Resolution
 Conductor puts it in the current cycle if there is room, or in a backlog. Refinement moves it from the Backlog to the
-Revolution Backlog and the Cycle Backlog (the game plan gives it points); by then it has a channel. The Retro's feedback turns
+Revolution Backlog and the Cycle Backlog; by then it has a channel. GAMEPLAN gives it its estimate and makes it Ready (below). The Retro's feedback turns
 the dials, and the ShowCase shows what was finished. The user changes all three on the ticket's page in EUDAIMONIA, or on
 THE COMPANY page; a Conductor with `tickets.py route T-n --lane theirs --to <lane>`. Work in hand moves only after a yes.
 
@@ -145,10 +145,26 @@ T-879; in the CEREMONIES menu) where a row left alone keeps the proposal. With n
   same number again for the Revolution, chosen the way its next cycle would choose.
 - **On the Monday** a session runs `python3 tools/refinement.py apply --cycle R1C2F --write`, which reads the picks from
   EUDAIMONIA and then shuts them: the cycle before's unfinished tickets carry
-  over, a cycle pick becomes Ready for Development for its channel in the cycle's version, a Revolution pick becomes
-  Revolution Backlog. It refuses to write before the Monday.
+  over, a cycle pick becomes Ready for Development for its channel in the cycle's version (from R2C2F on it goes to the Cycle
+  Backlog, for GAMEPLAN), a Revolution pick becomes Revolution Backlog. It refuses to write before the Monday.
 - Channels then see their cycle first: `tickets.py mine` lists In progress, Code Review, Ready for Development and then
   the backlogs, each ticket with its cycle.
+
+**GAMEPLAN** (DRAFT, T-894; the user, 2026-12-18): from R2C2F (4 January 2027) on, each of the cycle's tickets gets an **Estimate**,
+and as many become Ready for Development as each Field's **TEMPO** has room for. The rest stay in the Cycle Backlog.
+
+- **The daemons vote.** From the Thursday before the cycle, THE METRONOME runs `python3 tools/gameplan.py vote --write` once a day:
+  every daemon of a Field picks a card (1, 2, 3, 5, 8, 13 or 21) for each ticket its Field has in the cycle, with the house's own
+  model. The most picked card is the estimate; on a tie, the higher.
+- **The user may change any of them** before the Monday on [GAMEPLAN](https://eudaimonia.daemons.codemusic.ca/gameplan), an admin's page
+  on EUDAIMONIA (in the CEREMONIES menu), which shows every vote and what would become Ready. It waits for nobody.
+- **On the Monday**, right after refinement's apply, `python3 tools/gameplan.py apply --cycle R2C2F --write` writes the estimates and
+  fills each Field up to its TEMPO (what it finishes a week, times the cycle's weeks). What it carries from the cycle before
+  counts first; then, in order, come tickets that waited in that cycle's backlog, the user's own picks, and the proposal's ranking.
+  A ticket too big for what is left is passed over for a smaller one. A Field with nothing in hand always gets one.
+- **TEMPO is counted in tickets** until a Field has finished one whole cycle of estimated tickets, and in points after that, where a
+  ticket without an estimate counts as that Field's usual one.
+- A missing vote stops nothing. An estimate is changed later on the ticket's own page in EUDAIMONIA.
 
 **Awaiting Feedback.** The agent's comment starts **`Requesting Feedback From: @<account>`**. Tagging the admin
 account asks the user; tagging a channel's account asks that channel's agent, which answers in the ticket, the way sessions
@@ -305,7 +321,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 hour apart, following `tools/metronome_task.md`: `metronome.py tidy`; the plan's use (`get_usage`); `metronome.py due
 --take`, which gives the run one channel and takes its lock; and then **the run itself becomes that channel's session**, in its own
 worktree, titled `Lane <lane>: <ticket> <title>`, with the channel brief. With nothing due it ends. On a cycle's Monday the
-first run also does refinement's apply (`refinement.py apply`).
+first run also does refinement's apply (`refinement.py apply`) and then GAMEPLAN's (`gameplan.py apply`, T-894).
 *The spike (T-764, 2026-12-06)*: a scheduled run is not offered the tool that starts sessions. The design's fallback was a
 task per channel, but eight channels every 20 minutes would be 576 sessions a day, nearly all of them with nothing to do; two tasks
 that each take whichever channel is due are 96, and two is the most that may run at once anyway.

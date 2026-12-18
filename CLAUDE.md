@@ -62,6 +62,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
   python3 tools/tickets.py goals --lane game                # T-880: the user's goals (EUDAIMONIA's GOALS); goal T-581 G-2 --lane game: what it serves
   python3 tools/refinement.py propose --cycle R1C2F         # FRM refinement (T-651): the proposal the user picks from
+  python3 tools/gameplan.py apply --cycle R2C2F             # GAMEPLAN (T-894), a dry run: the estimates, and what fits each Field's TEMPO
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
