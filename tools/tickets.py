@@ -670,7 +670,7 @@ def find(rm, key):
     hits = [i for i in hits if cf(i).get("Ticket") == key]
     if len(hits) != 1:
         raise SystemExit(f"{key}: {len(hits)} tickets in PRAXIS carry this id")
-    return p, rm.call("GET", f"/issues/{hits[0]['id']}.json?include=journals")["issue"]
+    return p, rm.call("GET", f"/issues/{hits[0]['id']}.json?include=journals,relations")["issue"]
 
 
 GOAL_ID = re.compile(r"G-\d{1,4}")
@@ -730,6 +730,9 @@ def show(rm, key):
     for n in ("Branch", "Commits", "Pull request", "Needs approval", "Where", "From", "Blocked on"):
         if c.get(n):
             print(f"  {n}: {c[n][:200]}")
+    import waysteps
+    for line in waysteps.ties(rm, key, i):   # T-897
+        print(line)
     print("  " + (i.get("description") or "")[:600])
     for j in [j for j in i.get("journals", []) if j.get("notes")][-3:]:
         print(f"  -- {j['user']['name']}, {j['created_on'][:10]}: {j['notes'][:200]}")
@@ -820,7 +823,7 @@ def questions(issue, lane_by_user, lanes):
                 reply = next((x for x in notes[k + 1:] if x["user"]["id"] not in lane_by_user), None)
             else:
                 reply = next((x for x in notes[k + 1:] if lane_by_user.get(x["user"]["id"]) == to
-                              and not x["notes"].startswith(FLAGGED)), None)
+                              and not x["notes"].startswith((FLAGGED, WHOLE))), None)
             out.append({"at": j["created_on"], "from": asker, "by": j["user"]["name"], "to": to, "words": q["words"],
                         "choices": q["choices"],
                         "answer": {"at": reply["created_on"], "text": reply["notes"]} if reply else None})
@@ -855,6 +858,7 @@ def waiting_questions(rm, statuses=None):
 # the Field's Conductor signs (Ready to merge, or Not yet), and then it waits to be merged.
 REVIEW_CHOICES = ["Approve", "Changes needed"]
 SIGN_CHOICES = ["Ready to merge", "Not yet"]
+WHOLE = "Its Waysteps are all finished"   # T-897: PRAXIS's door says it on a Challenge; no answer either
 FLAGGED = "Needs the user's approval before it is merged:"   # a flag is no answer to what its channel was asked
 IN_PLACE = re.compile(r"\bIn place of: ([a-z0-9-]+)\.")
 
@@ -909,7 +913,8 @@ def mine(rm, project=None):
             hints = {}
         for i in issues:
             cycle = f", {i['fixed_version']['name']}" if i.get("fixed_version") else ""
-            print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']})")
+            of = cf(i).get("Waystep of")
+            print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']}{', a Waystep of ' + of if of else ''})")
             if i["id"] in hints:
                 print(hints[i["id"]])
     try:   # T-776: and its letters, if D-Mail answers; a lane's tickets never wait on it for long
@@ -991,15 +996,25 @@ def new_ticket(a):
             raise SystemExit("a ticket is one table row: no newlines and no ' | ' in its text")
     rm = Redmine(a.lane)
     p, statuses = rm.project(a.project), rm.statuses()
+    start, parent = {"status": "Backlog", "fields": {}}, None
+    if a.step_of:   # T-897
+        import waysteps
+        if a.latent:
+            raise SystemExit("a Waystep starts where its Challenge is: --step-of or --latent, not both")
+        start, parent = waysteps.starts_with(rm, a.step_of, p, a.lane)
+    if a.estimate:
+        if "Estimate" not in p["fields"]:
+            raise SystemExit("PRAXIS's tickets have no Estimate field yet: its replica needs EUDAIMONIA's T-894 version")
+        start["fields"]["Estimate"] = a.estimate
     goal = goal_named(rm, a.goal) if a.goal else ""   # T-880
     if goal and "Goal" not in p["fields"]:
         raise SystemExit("PRAXIS's tickets have no Goal field yet: its replica needs EUDAIMONIA's T-880 version")
     if a.latent and "Latent Backlog" not in statuses:
         raise SystemExit("PRAXIS has no Latent Backlog yet: its replica needs EUDAIMONIA's E-135 version")
-    opens = "Latent Backlog" if a.latent else "Backlog"
+    opens = "Latent Backlog" if a.latent else start["status"]
     prefix = {v: k for k, v in PROJECT_OF.items()}[a.project]
     me = rm.call("GET", "/users/current.json")["user"]
-    owner = me["id"]
+    owner = parent or me["id"]
     if a.to:
         ids = lane_ids(rm)
         if a.to not in ids:
@@ -1016,19 +1031,20 @@ def new_ticket(a):
                                           for c in map(cf, issues)) if m]
         order = max(int(c["Order"]) for c in map(cf, issues) if c.get("Order")) + 1
         key = f"{prefix}-{max(nums) + 1}"
-        vals = {"Ticket": key, "Run": str(run), "Order": str(order), **({"Goal": goal} if goal else {})}
+        vals = {"Ticket": key, "Run": str(run), "Order": str(order), **start["fields"], **({"Goal": goal} if goal else {})}
         if a.project == "daemons":   # | | what | where | from |
             vals.update({"Where": a.where or EMPTY, "From": a.source})
         else:                        # | | Ticket | State | See |  (companion, eudaimonia, embodied: a state line, then related tickets)
             vals.update({"State": EMPTY, "See": a.where or EMPTY})
         made = rm.call("POST", "/issues.json", {"issue": {
             "project_id": p["id"], "tracker_id": next(x["id"] for x in p["trackers"] if x["name"] == "Job"),
-            "status_id": status_of(statuses, opens, "Ready"), "assigned_to_id": owner, "subject": subject_of(desc, key),
+            "status_id": status_of(statuses, opens, "Ready"), "assigned_to_id": owner, **({"fixed_version_id": start["version"]} if "version" in start else {}), "subject": subject_of(desc, key),
             "description": desc, "notes": f"Opened by {me['login']}.",
             "custom_fields": [{"id": p["fields"][n], "value": v} for n, v in vals.items()]}})["issue"]
         twins = sorted(i["id"] for i in rm.issues(a.project) if cf(i).get("Ticket") == key)
         if twins == [made["id"]] or twins[0] == made["id"]:
-            print(f"{key}: opened, {opens if opens in statuses else 'Ready'}, for {a.to or me['login']}  "
+            whose = a.to or (f"{a.step_of}'s channel" if parent else me["login"])
+            print(f"{key}: opened, {opens if opens in statuses else 'Ready'}, for {whose}  "
                   f"{rm.url}/issues/{made['id']}")
             for other in a.relate:   # E-27; the ticket is open by now, so a relation that fails is said and no more
                 try:
@@ -1732,6 +1748,8 @@ def main():
     nw.add_argument("--to", help="assign to this channel (default: your own)")
     nw.add_argument("--relate", nargs="+", default=[], metavar="TICKET", help="relate it to these tickets (E-27)")
     nw.add_argument("--latent", action="store_true", help="E-135: a daemon's own idea, nobody's request: into the Latent Backlog, where the user finds it")
+    nw.add_argument("--step-of", type=norm_key, metavar="TICKET", help="T-897: a Waystep of this Challenge; it starts with its channel, Quest, goal and cycle")
+    nw.add_argument("--estimate", choices=("1", "2", "3", "5", "8", "13", "21"), help="T-897: how big it is, on GAMEPLAN's cards")
     nw.add_argument("--goal", help="T-880: the user's goal it serves, G-1 and so on (tickets.py goals lists them)")
     nt = sub.add_parser("note", help="a note on a ticket, and nothing else changed (E-27)")
     nt.add_argument("ticket")
@@ -1813,6 +1831,27 @@ def main():
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
     ex.add_argument("--reuse", help="an earlier export: a ticket unchanged since it is copied, not asked for again"
                                     " (T-672)")
+    ws = sub.add_parser("waystep", help="T-897: put a ticket inside a Challenge as its Waystep (--of T-n), or take it out (--none)")
+    ws.add_argument("ticket")
+    ws.add_argument("--lane", required=True)
+    g = ws.add_mutually_exclusive_group(required=True)
+    g.add_argument("--of", type=norm_key)
+    g.add_argument("--none", action="store_true")
+    for name, hlp in (("link", "T-897: link a ticket to others"), ("unlink", "T-897: take those links away")):
+        x = sub.add_parser(name, help=hlp)
+        x.add_argument("ticket")
+        x.add_argument("--lane", required=True)
+        x.add_argument("--to", required=True, nargs="+", type=norm_key, metavar="TICKET")
+        x.add_argument("--as", dest="as_", choices=("relates", "blocks", "follows", "tests"), default="relates",
+                       help="tests: this is a QA ticket, and they are tested together (tickets.py qa); for unlink, tests or any other")
+    q = sub.add_parser("qa", help="T-897: a QA ticket's set, updated together: --start, --passed, or --failed T-n ... --reason")
+    q.add_argument("ticket")
+    q.add_argument("--lane", required=True)
+    g = q.add_mutually_exclusive_group(required=True)
+    g.add_argument("--start", action="store_true", help="its finished tickets are Testing in progress")
+    g.add_argument("--passed", action="store_true", help="every ticket of the set is Tested")
+    g.add_argument("--failed", nargs="+", type=norm_key, metavar="TICKET", help="these are opened again, and the rest are Tested")
+    q.add_argument("--reason", default="", help="with --failed: what is wrong")
     fg = sub.add_parser("flag", help="T-896: this change needs the user's own approval before it is merged: say why")
     fg.add_argument("ticket")
     fg.add_argument("--lane", required=True, help="work as this channel")
@@ -1931,6 +1970,14 @@ def main():
     if a.cmd == "goal":
         rm = Redmine(a.lane)
         return give_goal(rm, norm_key(a.ticket), goal_named(rm, a.goal))
+    if a.cmd in ("waystep", "link", "unlink", "qa"):   # T-897
+        import waysteps
+        rm, key = Redmine(a.lane), norm_key(a.ticket)
+        if a.cmd == "waystep":
+            return waysteps.waystep(rm, key, "" if a.none else a.of)
+        if a.cmd != "qa":
+            return waysteps.link(rm, key, a.to, a.as_, a.cmd == "unlink")
+        return waysteps.qa(rm, key, "start" if a.start else "passed" if a.passed else "failed", a.failed or (), " ".join(a.reason.split()))
     if a.cmd == "flag":
         return flag(Redmine(a.lane), norm_key(a.ticket), a.reason)
     if a.cmd == "route":
@@ -1977,7 +2024,8 @@ def main():
             if by == key:
                 raise SystemExit(f"{key} cannot replace itself")
             other = find(rm, by)[1]   # it has to be there
-            update(rm, key, {"status_id": status_of(statuses, "Duplicate", "Superseded")},
+            twin = p["fields"].get("Duplicate of")   # T-897
+            update(rm, key, {"status_id": status_of(statuses, "Duplicate", "Superseded"), **({"custom_fields": [{"id": twin, "value": by}]} if twin else {})},
                    (f"Replaced by {by}." if a.cmd == "supersede" else f"Duplicate of {by}.") + (f" {a.note}" if a.note else ""))
             try:
                 rm.call("POST", f"/issues/{i['id']}/relations.json", {"relation": {"issue_to_id": other["id"], "relation_type": "relates"}})

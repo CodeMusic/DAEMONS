@@ -13,7 +13,8 @@ APPLY writes the estimates into PRAXIS, then fills each Field up to its TEMPO (w
 weeks). What it carries counts first; then, in order, what waited in the cycle before, the user's own picks, and the
 proposal's ranking. What fits becomes Ready for Development, assigned to its channel; the rest stays in the Cycle Backlog.
 TEMPO is counted in tickets until a Field has finished a whole cycle of estimated ones, then in points. A Field with nothing
-in hand always gets one. No votes stop nothing: a ticket without an estimate counts as a usual one.
+in hand always gets one. The same work is never counted twice (T-897): a Challenge counts, or its Waysteps do, and what is
+counted elsewhere becomes Ready with what it is counted in. No votes stop nothing: a ticket without an estimate counts as a usual one.
 """
 import argparse
 import datetime
@@ -31,6 +32,7 @@ import refinement  # noqa: E402
 import resonance  # noqa: E402
 import retro  # noqa: E402
 import tickets as tk  # noqa: E402
+import waysteps  # noqa: E402
 
 FIRST = refinement.PLANNED_FROM
 OPENS = datetime.timedelta(days=4)          # the voting, before the cycle's Monday
@@ -63,6 +65,7 @@ def estimate(t, picks):
 
 def fits(f, its, picks):
     """The ids that become Ready. EUDAIMONIA's src/gameplan.ts fits() is the same."""
+    its = [t for t in its if not t.get("in")]
     left = f["room"] - sum(size(t, f, picks) for t in its if t["held"])
     waits, got = [t for t in its if not t["held"]], []
     for t in waits:
@@ -72,6 +75,43 @@ def fits(f, its, picks):
     return got or ([waits[0]["id"]] if waits and len(waits) == len(its) else [])
 
 
+def ready(plan, picks):
+    """The ids that become Ready in every Field: what fits, and what goes with it (T-897): a Waystep with the Challenge it is
+    counted in, a Challenge with the first of its Waysteps. EUDAIMONIA's src/gameplan.ts ready() is the same."""
+    its = plan["tickets"]
+    got = {k for f in plan["fields"] for k in fits(f, [t for t in its if t["field"] == f["name"]], picks)}
+    by_held, out = {t["id"]: t["held"] for t in its}, set(got)
+    for t in its:
+        if t.get("in") and not t["held"]:
+            kin = [x["id"] for x in its if (x.get("of") == t["id"] if t["in"] == "steps" else x["id"] == t["in"])]
+            if not kin or any(by_held[k] or k in got for k in kin):
+                out.add(t["id"])
+    return out
+
+
+def once(its, steps):
+    """Mark what is counted elsewhere: `in` is "steps" for a Challenge whose Waysteps count, or the Challenge a Waystep is
+    counted in. `steps`: every Waystep PRAXIS has, as waysteps.row()s. With no estimate on either side, the Waysteps in this
+    cycle are the ones voted on."""
+    live, by = {}, {t["id"]: t for t in its}
+    for key, status, of, e in steps:
+        if of and not waysteps.set_aside(status):
+            live.setdefault(of, {})[key] = e
+    sizes = {of: [int(e) for e in s.values() if e in CARDS] for of, s in live.items()}
+    for of, s in live.items():
+        c, here = by.get(of), [by[k] for k in s if k in by]
+        split = bool(sizes[of]) or (bool(here) and not (c and c["own"]))
+        if c and split:
+            c["in"] = "steps"
+        for t in here:
+            t["of"] = of
+            if not split:
+                t["in"] = of
+            elif sizes[of] and not t["own"]:
+                t["own"] = waysteps.nearest(sizes[of])
+    return its
+
+
 def tempo(tix, sizes, weeks, now):
     """One Field's: {by, tempo, room, typical}. `sizes` is {ticket: its estimate}."""
     full = [w["count"] for w in resonance.tempo_weeks(tix, now) if not w["so_far"]][-4:]
@@ -79,7 +119,7 @@ def tempo(tix, sizes, weeks, now):
     first, end = tk.frm_named(FIRST), resonance.week_start(now)
     if end.date() > first["end"]:
         start = max(end - datetime.timedelta(weeks=4), datetime.datetime.combine(first["start"], datetime.time(), datetime.timezone.utc))
-        done = [sizes.get(t.id) for t in tix if t.done_at() and start <= t.done_at() < end]
+        done = [sizes.get(t.id) for t in tix if t.counts and t.done_at() and start <= t.done_at() < end]
         known = [int(x) for x in done if x in CARDS]
         if known:
             by, typical = "points", statistics.median(known)
@@ -90,8 +130,8 @@ def tempo(tix, sizes, weeks, now):
 def fields_now(cy, now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     issues, versions, statuses = resonance.load_export()
-    tix = [resonance.Ticket(i, versions, statuses) for i in issues]
-    sizes = {tk.cf(i).get("Ticket"): tk.cf(i).get("Estimate") for i in issues}
+    tix = resonance.once([resonance.Ticket(i, versions, statuses) for i in issues])
+    sizes = {t.id: t.estimate for t in tix}
     return [{"name": f, **tempo([t for t in tix if t.field == f], sizes, cy["weeks"], now)} for f in org.FIELDS]
 
 
@@ -130,7 +170,9 @@ def gather(cy, rm):
     given = tk.site(rm, tk.EUDAIMONIA, f"/api/refinement?cycle={cy['name']}") if proposal else {}
     kept = tk.site(rm, tk.EUDAIMONIA, f"/api/gameplan?cycle={cy['name']}")
     votes = {t["id"]: t["votes"] for t in (kept.get("plan") or {}).get("tickets", [])}
-    its = in_cycle([i for p in tk.PROJECT_OF.values() for i in refinement.all_issues(rm, f"project_id={p}&status_id=open")], cy, prev, proposal, given)
+    issues = [i for p in tk.PROJECT_OF.values() for i in refinement.all_issues(rm, f"project_id={p}&status_id=open")]
+    steps = [waysteps.row(i) for i in issues + waysteps.ended(rm, refinement)]
+    its = once(in_cycle(issues, cy, prev, proposal, given), steps)
     for t in its:
         t["votes"] = dict(votes.get(t["id"], {}))
     lost = [t["id"] for t in its if not t["field"]]
@@ -142,8 +184,8 @@ def gather(cy, rm):
 
 
 def tell(plan, rm):
-    keep = ("id", "title", "field", "lane", "held", "own", "votes")
-    tk.site(rm, tk.EUDAIMONIA, "/api/gameplan", {**{k: v for k, v in plan.items() if k != "tickets"}, "tickets": [{k: t[k] for k in keep} for t in plan["tickets"]]})
+    keep = ("id", "title", "field", "lane", "held", "own", "votes", "in", "of")
+    tk.site(rm, tk.EUDAIMONIA, "/api/gameplan", {**{k: v for k, v in plan.items() if k != "tickets"}, "tickets": [{k: t[k] for k in keep if k in t} for t in plan["tickets"]]})
 
 
 # ---- the votes -----------------------------------------------------------------------------------------------------
@@ -160,7 +202,7 @@ def batches(plan):
     """(lane, its tickets) still to ask, what waits first and every daemon of a Field on the same tickets in turn"""
     for held in (False, True):
         for field, lanes in org.FIELDS.items():
-            its = [t for t in plan["tickets"] if t["field"] == field and t["held"] == held and not t["own"]]
+            its = [t for t in plan["tickets"] if t["field"] == field and t["held"] == held and not t["own"] and not t.get("in")]
             for n in range(0, len(its), AT_ONCE):
                 for lane in lanes:
                     left = [t for t in its[n:n + AT_ONCE] if lane not in t["votes"]]
@@ -192,11 +234,12 @@ def ask(plan, rm, until=None):
 
 
 def show(plan, picks):
+    goes = ready(plan, picks)
     for f in plan["fields"]:
         its = [t for t in plan["tickets"] if t["field"] == f["name"]]
-        held, ready = sum(size(t, f, picks) for t in its if t["held"]), fits(f, its, picks)
-        print(f"{f['name']:<12} TEMPO {f['tempo']} {f['by']} a week, room for {f['room']}: {held} in hand, {len(ready)} Ready, "
-              f"{sum(not t['held'] for t in its) - len(ready)} stay in the Cycle Backlog; {sum(not estimate(t, picks) for t in its)} without an estimate")
+        held, n = sum(size(t, f, picks) for t in its if t["held"] and not t.get("in")), sum(t["id"] in goes for t in its)
+        print(f"{f['name']:<12} TEMPO {f['tempo']} {f['by']} a week, room for {f['room']}: {held} in hand, {n} Ready, "
+              f"{sum(not t['held'] for t in its) - n} stay in the Cycle Backlog; {sum(not estimate(t, picks) and not t.get('in') for t in its)} without an estimate")
 
 
 def vote(cycle_name, write, today=None):
@@ -222,12 +265,12 @@ def vote(cycle_name, write, today=None):
 # ---- the Monday ----------------------------------------------------------------------------------------------------
 def changes(plan, picks):
     """(ticket, its estimate if that is new, whether it becomes Ready, the note) for each ticket something changes on"""
+    all_ready = ready(plan, picks)
     for f in plan["fields"]:
         its = [t for t in plan["tickets"] if t["field"] == f["name"]]
-        ready = set(fits(f, its, picks))
         for t in its:
-            e = estimate(t, picks)
-            new, goes = e if e != t["own"] else None, t["id"] in ready
+            e = None if t.get("in") else estimate(t, picks)
+            new, goes = e if e and e != t["own"] else None, t["id"] in all_ready
             if not new and not goes:
                 continue
             whose = "the user's" if t["id"] in picks else ", ".join(f"{l} {c}" for l, c in t["votes"].items())

@@ -11,7 +11,8 @@
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
 another lane opened with it (T-847), a question or review another lane put to it, its own pull request
-no longer merging cleanly (T-896), its own woken ticket left In progress (its session died),
+no longer merging cleanly (T-896), its own woken ticket left In progress (its session died), a Challenge whose Waysteps
+are all finished, to check that they work together (T-897; until then the Challenge itself wakes nobody),
 a ticket of this cycle left In progress and untouched for two days (T-876), a ticket Ready for Development in this cycle,
 and, with none of those, a ticket it takes for itself (T-895): from this cycle's Cycle Backlog, its own and then its Field's,
 then the same from what the user chose for the next cycle. A Field with nothing left to take has its Conductor write to
@@ -48,6 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import refinement  # noqa: E402
 import org  # noqa: E402
 import tickets as tk  # noqa: E402
+import waysteps  # noqa: E402
 
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
 PRESENCE = Path.home() / ".cache" / "daemons" / "presence"   # tools/presence_beat.py's, for sessions on this machine
@@ -60,7 +62,7 @@ AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 20, 60, 95, 2, 2
 UNTOUCHED = 2 * 86400   # T-876: an In progress ticket of this cycle nobody has touched for this long is picked up again
 USE_CREDIT = 95   # USE_WEEK, USE_CREDIT and A_DAY are the user's on EUDAIMONIA (E-88, T-876); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
-KINDS = ("answer", "consult", "question", "conflict", "unfinished", "stalled", "ready", "pull")
+KINDS = ("answer", "consult", "question", "conflict", "unfinished", "integrate", "stalled", "ready", "pull")
 NEW_WORK = ("stalled", "ready", "pull")   # held back while the lane's PRs wait on the user
 KEEPS = ("state", "settings", "caps")   # the files beside the locks that are not locks
 ASKED = ("consult", "question")   # woken to answer another lane, not to work
@@ -216,10 +218,10 @@ def candidate(kind, lane, issue, key):
             "issue": issue["id"]}
 
 
-def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=(), conflicts=()):
+def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=(), conflicts=(), ended=()):
     """Everything each lane could be woken for, and the Ready tickets reserved for the user.
     `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions(); `in_review`: tickets with a PR open;
-    `conflicts`: {ticket: the head of its PR that no longer merges cleanly}."""
+    `conflicts`: {ticket: the head of its PR that no longer merges cleanly}; `ended`: the closed Waysteps."""
     out, reserved = [], []
     lanes = {l: u for u, l in by_user.items()}
     for i in issues:
@@ -239,6 +241,7 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
         if q["to"] in lanes and is_ticket(i):   # T-847: a consult (its Consult: line) is woken as its own kind
             kind = "consult" if tk.consults.consult_of(q.get("words")) else "question"
             out.append(candidate(kind, q["to"], i, f"question:{key_of(i)}:{q['to']}:{q['at']}"))
+    going, whole = waysteps.open_steps(issues), whole_now(issues, ended)
     last = {}
     for w in state["wakes"]:
         if w["kind"] not in ASKED:
@@ -249,6 +252,14 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
             continue
         if key_of(i) in conflicts and name in ("In progress", "Code Review"):
             out.append(candidate("conflict", lane, i, f"conflict:{key_of(i)}:{conflicts[key_of(i)]}"))
+        elif key_of(i) in going:
+            continue   # T-897: its Waysteps are the work
+        elif key_of(i) in whole and key_of(i) not in in_review and (name == "In progress" or (
+                name in ("Cycle Backlog", "Ready for Development", "Re-Open") and (i.get("fixed_version") or {}).get("name") == cycle)):
+            if "user" in refinement.marks(i):
+                reserved.append(key_of(i))
+            else:
+                out.append(candidate("integrate", lane, i, f"integrate:{key_of(i)}:{whole[key_of(i)]}"))
         elif name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
             out.append(candidate("unfinished", lane, i, last[lane]["key"]))
         elif (name == "In progress" and now and (i.get("fixed_version") or {}).get("name") == cycle
@@ -265,6 +276,18 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
                 out.append(candidate("ready", lane, i, f"ready:{key_of(i)}:{cycle}"))
                 out[-1]["rank"] = (refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
     return out, reserved
+
+
+def whole_now(issues, ended):
+    """{Challenge: when its last Waystep ended}, of those with none open and at least one Done (T-897)"""
+    going, out, done = waysteps.open_steps(issues), {}, set()
+    for i in ended:
+        _, status, of, _ = waysteps.row(i)
+        if of and of not in going:
+            out[of] = max(out.get(of, ""), i.get("closed_on") or i["updated_on"])
+            if status in tk.DONE:
+                done.add(of)
+    return {of: at for of, at in out.items() if of in done}
 
 
 # ---- out of work, a lane takes its own (T-895) -----------------------------------------------------------------------
@@ -292,17 +315,19 @@ def chosen(rm, nxt):
 
 
 def in_hand(issues, cycle, in_review=()):
-    """The lanes with a ticket of this cycle In progress and no PR of it open: not out of work, whoever is at it."""
-    return {refinement.lane_of(i) for i in issues if i["status"]["name"] == "In progress" and key_of(i) not in in_review
+    """The lanes with a ticket of this cycle In progress and no PR of it open: not out of work, whoever is at it. A Challenge
+    with Waysteps still open is none of it (T-897)."""
+    going = waysteps.open_steps(issues)
+    return {refinement.lane_of(i) for i in issues if i["status"]["name"] == "In progress" and key_of(i) not in in_review and key_of(i) not in going
             and (i.get("fixed_version") or {}).get("name") == cycle and "user" not in refinement.marks(i)}
 
 
 def pulls(issues, cycle, nxt, picks, field_of, busy=(), in_review=()):
     """Pure: what each lane could take for itself. rank: this cycle's before the next's, its own before its Field's."""
-    out = []
+    out, going = [], waysteps.open_steps(issues)
     for i in issues:
         key, name, at = key_of(i), i["status"]["name"], (i.get("fixed_version") or {}).get("name")
-        if not is_ticket(i) or key in in_review:
+        if not is_ticket(i) or key in in_review or key in going:
             continue
         pick = (picks or {}).get(key) or {}
         owner = refinement.lane_of(i)
@@ -529,6 +554,8 @@ def brief(c):
              "conflict": "its pull request no longer merges cleanly: bring the branch it goes into (main, or context-content) into yours, "
                          "run the tests, push, and ask for review again",
              "unfinished": "you were woken for it before and it is still In progress",
+             "integrate": "its Waysteps are all finished. Check that they work together as the whole it asks for, fix what does not, "
+                          "then finish it (step 6)",
              "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
                         "far it got: carry on from there, or ask the user if nothing is left that a session can do",
              "ready": "it is Ready for Development, or opened again, in this cycle",
@@ -641,7 +668,8 @@ def due(args):
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
     opened, prs = lane_prs("open"), {}
     cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened},
-                                 {p["ticket"]: p["headRefOid"] for p in opened if p["mergeable"] == "CONFLICTING"})
+                                 {p["ticket"]: p["headRefOid"] for p in opened if p["mergeable"] == "CONFLICTING"},
+                                 waysteps.ended(rm, refinement))
     for p in opened:
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
@@ -734,6 +762,14 @@ def tidy(args):
                 print(f"{key}: merged, and still waits on {', '.join(unanswered)}")
                 continue
             commits = [c for p in prs if p["state"] == "MERGED" for c in pr_commits(p)]
+            left = waysteps.open_steps(refinement.all_issues(rm, "status_id=open")).get(key)
+            if left:   # T-897: a Challenge is finished after its Waysteps
+                print(f"{key}: merged, and its Waysteps {', '.join(left)} are still open, so not closed")
+                if args.act:
+                    tk.update(rm, key, {"status_id": rm.statuses()["In progress"]},
+                              f"Merged ({', '.join(commits)}). It stays open until its Waysteps are finished: {', '.join(left)}.")
+                    state["handled"] += [p["url"] for p in new]
+                continue
             print(f"{key}: merged, so closed with {', '.join(commits)}")
             if args.act:
                 tool = str(Path(__file__).resolve().parent / "tickets.py")

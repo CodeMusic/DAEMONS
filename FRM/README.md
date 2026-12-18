@@ -116,6 +116,23 @@ says, and cleared when the ticket leaves Done. The user changes all of this on t
 A duplicate or cancelled ticket earns no ARETE and counts in no goal's progress. Tickets finished before T-893 keep **Closed** and
 **Superseded**, read as Done and Duplicate everywhere.
 
+**Waysteps** (DRAFT, T-897; the user, 2026-12-18): a Challenge that looks complex as a whole is divided into Waysteps, the steps on
+the way to it (elsewhere: sub-tickets). A Waystep is a full ticket with its own number, channel, status and review. It starts with its
+Challenge's channel, Quest and cycle, and any of them can be changed. It holds no Waysteps of its own.
+
+- **Open one** with `new --step-of T-n`, or move a ticket there is already with `waystep T-n --of T-m` (`--none` takes it out).
+- **A Challenge is finished last.** It can't be ended while a Waystep is open. When the last one finishes, PRAXIS says so on the
+  Challenge and THE METRONOME wakes its channel, which checks that they work together and then finishes it. It never closes by itself.
+- **Testing** is usually of the Challenge, after that check. A Waystep can be tested on its own where that makes sense.
+- **Work is counted once.** If any Waystep has an estimate, the Waysteps count and the Challenge does not; one without takes the card
+  nearest its siblings' average. If none has one, only the Challenge counts.
+
+**Links** (T-897): `link T-n --to T-m --as relates`, `blocks`, `follows` or `tests`, and `unlink`. `duplicate` names the ticket it repeats.
+
+**Tested together** (T-897): a QA ticket names the tickets it tests (`link T-n --to T-a E-b --as tests`) and they are updated as a set.
+`qa T-n --start` marks its finished tickets Testing in progress; `--passed` marks them all Tested; `--failed E-b --reason "..."` opens
+those again with the reason, and the rest are Tested.
+
 Blocked and Deferred stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
 2026**: the new statuses (`FRM/statuses.json`, Backlog the default), every Ready ticket moved to
 Backlog and every Needs decision to Awaiting Feedback; `tickets.py new` opens in Backlog and `ask` sets Awaiting
@@ -311,7 +328,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 - `metronome.py due [--usage-5h P --usage-week P]` prints, as JSON, the channels to wake and why (the ticket, and
   whether it is an answered question, a review asked of the channel, or Ready work), and every channel skipped and why.
 - **A channel is due** when, in this order: a question it asked has been answered since its last run; a review or
-  question from another channel waits on it (`asked`); its own pull request no longer merges cleanly (T-896); a ticket of its own in this cycle is In progress and nobody has touched
+  question from another channel waits on it (`asked`); its own pull request no longer merges cleanly (T-896); every Waystep of its Challenge is finished, so the whole waits for its check (T-897); a ticket of its own in this cycle is In progress and nobody has touched
   it for two days, with no PR of it open (T-876; the user, 2026-12-17); a ticket of its own is Ready for Development in this cycle;
   and, with none of those, it takes one for itself (below). One ticket per wake. Backlog and Revolution Backlog never wake anyone.
 - **Out of work, a channel takes its own** (T-895; the user, 2026-12-18), in this order: its own ticket in this cycle's
