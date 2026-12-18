@@ -7,6 +7,7 @@
     python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
     python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
     python3 tools/metronome.py refined R1C2F                  # refinement's apply has been run for this cycle
+    python3 tools/metronome.py planned R2C2F                  # and GAMEPLAN's (T-894)
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
 another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died),
@@ -421,6 +422,26 @@ def to_refine(cycle, state, at=None):
     return cycle
 
 
+def to_plan(cycle, state):
+    """T-894: the cycle whose GAMEPLAN waits to be applied, if any: its refinement is in."""
+    if not cycle or cycle not in state.get("groomed", ()) or cycle in state.get("planned", ()):
+        return None
+    return cycle if tk.frm_named(cycle)["start"] >= tk.frm_named(refinement.PLANNED_FROM)["start"] else None
+
+
+def votes(day=None):
+    """T-894: once a day, the daemons' votes for a cycle about to start, in the background. gameplan.py knows if one is."""
+    mark = HOME / "metronome" / "gameplan-votes"
+    today = (day or datetime.date.today()).isoformat()
+    if read(mark, None) == today:
+        return False
+    write(mark, today)
+    with open(HOME / "metronome" / "gameplan.log", "a") as log:
+        subprocess.Popen([sys.executable, "tools/gameplan.py", "vote", "--write"], cwd=str(Path(__file__).resolve().parent.parent),
+                         stdout=log, stderr=log, start_new_session=True)
+    return True
+
+
 def syncups(day=None):
     """T-835: the first wake of a working day makes each Field's SyncUp (tools/syncup.py), in the background so no lane
     waits on its voices. Started once a day: the marker says it was, whatever became of it (its log beside it)."""
@@ -489,6 +510,8 @@ def due(args):
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
         {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take))
+    if args.take:
+        votes()
     if args.take and not closed and wake:
         syncups()
     if args.take:
@@ -501,7 +524,7 @@ def due(args):
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, **({"refine": cycle} if to_refine(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+    print(json.dumps({"cycle": cycle, **({"refine": cycle} if to_refine(cycle, state) else {}), **({"gameplan": cycle} if to_plan(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
                       "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])}
                       for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
@@ -585,10 +608,11 @@ def release(args):
 
 
 def refined(args):
+    kind = "groomed" if args.cmd == "refined" else "planned"
     state = load_state(time.time())
-    state["groomed"] = sorted({*state.get("groomed", ()), tk.frm_named(args.cycle)["name"]})
+    state[kind] = sorted({*state.get(kind, ()), tk.frm_named(args.cycle)["name"]})
     write(kept("state"), state)
-    print(f"{args.cycle}: refined")
+    print(f"{args.cycle}: {args.cmd}")
 
 
 def main():
@@ -608,8 +632,9 @@ def main():
         if name == "release":
             x.add_argument("--not-started", action="store_true")
     sub.add_parser("refined").add_argument("cycle")
+    sub.add_parser("planned").add_argument("cycle")
     a = ap.parse_args()
-    {"due": due, "tidy": tidy, "beat": beat, "release": release, "refined": refined}[a.cmd](a)
+    {"due": due, "tidy": tidy, "beat": beat, "release": release, "refined": refined, "planned": refined}[a.cmd](a)
 
 
 if __name__ == "__main__":

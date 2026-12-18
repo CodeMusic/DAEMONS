@@ -115,12 +115,12 @@ class Site:
                 for l in board.get("lanes", []) if l.get("daemon")}
 
 
-def say(daemon, how, about, tokens=250):
+def say(daemon, how, about, tokens=250, **more):
     """What the hub's persona of a daemon says, or nothing."""
     try:
         env = dict(l.split("=", 1) for l in SITE_ENV.read_text().splitlines() if "=" in l and not l.startswith("#"))
         got, _ = fetch(env["DAEMONS_HUB_URL"].strip().rstrip("/") + "/api/ai/say",
-                       {"species": daemon["species"], "nickname": daemon["name"], "how": how[:2000], "about": about[:8000], "tokens": tokens},
+                       {"species": daemon["species"], "nickname": daemon["name"], "how": how[:2000], "about": about[:8000], "tokens": tokens, **more},
                        {"Authorization": f"Bearer {env['DAEMONS_HUB_KEY'].strip()}"}, timeout=180)
         return str(got.get("answer") or "")
     except (OSError, ValueError, KeyError) as e:

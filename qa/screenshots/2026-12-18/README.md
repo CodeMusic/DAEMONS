@@ -37,3 +37,21 @@ A ticket's page: Testing and RE-OPEN once it is Done, End it while it is open, a
 A ticket's page: Testing and RE-OPEN once it is Done, End it while it is open, and on a phone (isolated copy)
 
 ![18Dec2026 - T893 - ending a ticket - 6](18Dec2026%20-%20T893%20-%20ending%20a%20ticket%20-%206.jpg)
+
+### 18Dec2026 - T894 - GAMEPLAN - 7
+
+GAMEPLAN on a copy of the tickets: the daemons' votes for R2C2F, a Field with room, a Field that is full (one card changed by hand), and on a phone
+
+![18Dec2026 - T894 - GAMEPLAN - 7](18Dec2026%20-%20T894%20-%20GAMEPLAN%20-%207.jpg)
+
+### 18Dec2026 - T894 - GAMEPLAN - 8
+
+GAMEPLAN on a copy of the tickets: the daemons' votes for R2C2F, a Field with room, a Field that is full (one card changed by hand), and on a phone
+
+![18Dec2026 - T894 - GAMEPLAN - 8](18Dec2026%20-%20T894%20-%20GAMEPLAN%20-%208.jpg)
+
+### 18Dec2026 - T894 - GAMEPLAN - 9
+
+GAMEPLAN on a copy of the tickets: the daemons' votes for R2C2F, a Field with room, a Field that is full (one card changed by hand), and on a phone
+
+![18Dec2026 - T894 - GAMEPLAN - 9](18Dec2026%20-%20T894%20-%20GAMEPLAN%20-%209.jpg)

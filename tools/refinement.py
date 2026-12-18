@@ -30,6 +30,9 @@ the date in its From field or the start of its description (most tickets moved f
 Redmine's own created date says nothing about them), then its number. Redmine's priority comes before all of it, and
 inside a Revolution what the user put in its Revolution Backlog at the last refinement comes before that.
 
+A pick of this cycle becomes Ready for Development; from R2C2F on it waits in the Cycle Backlog, where GAMEPLAN estimates it
+and makes Ready what fits its Field's TEMPO (tools/gameplan.py, T-894: run its apply after this one).
+
 APPLY leaves alone any ticket that moved on after the proposal was made (closed, claimed, asked, refined by hand).
 """
 import argparse
@@ -50,6 +53,7 @@ CYCLE_MOST = 6                            # a lane's new tickets, for each of th
 OPEN_PLACES = tuple(s["name"] for s in reversed(tk.STATUSES) if s.get("groom") == "place")
 CARRIED = tuple(s["name"] for s in tk.STATUSES if s.get("groom") == "carry")
 PRIORITY = {"Urgent": 0, "High": 1, "Normal": 2, "Low": 3}
+PLANNED_FROM = "R2C2F"                    # T-894: from here a cycle's picks wait in the Cycle Backlog for GAMEPLAN
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
 
 # A lane suggested from a ticket's words, for tickets the migration left without one. First match wins, in order;
@@ -300,6 +304,7 @@ def apply(cycle_name, picks_path, write, early=False):
     if missing:
         raise SystemExit(f"no version {cy['name']} in {', '.join(missing)}: tickets.py cycle --lane ops --make")
     stamp = f"{cy['name']} ({cy['long']}, {tk.frm_dates(cy)})"
+    planned = cy["start"] >= tk.frm_named(PLANNED_FROM)["start"]
     plan, counts, carried, moved = [], {}, set(), []
 
     if prev:   # the cycle before: what is unfinished carries into this one
@@ -338,7 +343,7 @@ def apply(cycle_name, picks_path, write, early=False):
         whose = "the user's pick" if pick.get("place") else "the proposal, unanswered"
         lane_id = lanes.get(lane)
         if place == "cycle":
-            issue = {"status_id": st["Ready for Development" if lane_id else "Cycle Backlog"],
+            issue = {"status_id": st["Ready for Development" if lane_id and not planned else "Cycle Backlog"],
                      "fixed_version_id": versions[t["project"]][cy["name"]]}
             note = f"Refined into {stamp} ({whose})" + (f", for lane {lane}." if lane_id else ".")
         elif place == "revolution":
