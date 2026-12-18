@@ -133,7 +133,7 @@ def features(cy):
         if not vid:
             continue
         for i in rm.in_version(vid):
-            if i["status"]["name"] != "Closed":
+            if i["status"]["name"] not in tickets.DONE:
                 continue
             i = rm.call("GET", "/issues/%d.json?include=journals" % i["id"])["issue"]
             lead = lane_of(i.get("assigned_to"))

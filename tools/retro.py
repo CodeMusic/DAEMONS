@@ -222,7 +222,7 @@ def ticket_for(st):
     title = f"{name_of(st)} for {st['cycle']}: the daemons' retro"
     for i in tk.Redmine("ops").issues("daemons"):
         key = tk.cf(i).get("Ticket") or ""
-        if re.fullmatch(r"T-\d+", key) and i["status"]["name"] != "Superseded" and (i.get("description") or "").startswith(f"**{title}**"):
+        if re.fullmatch(r"T-\d+", key) and i["status"]["name"] not in ("Superseded", "Duplicate") and (i.get("description") or "").startswith(f"**{title}**"):
             return key
     out = tickets_py("new", "--lane", "ops", "--project", "daemons", "--title", title, "--body",
                      "tools/retro.py does this until its last question here lists the action items. Woken before that, change nothing and "

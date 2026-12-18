@@ -355,10 +355,11 @@ was given to, and in a space of your own **to the account that finished it**.
 | a **Bug** | **3** ARETE |
 | anything else | **2** ARETE |
 
-*(These numbers are a DRAFT.)* **Closed** is finished; **Superseded** is set aside, and pays nothing.
+*(These numbers are a DRAFT.)* **Done** is finished; **Duplicate** and **Cancelled** are set aside, and pay
+nothing. Older tickets say **Closed** and **Superseded** for Done and Duplicate.
 
 **It is only ever earned.** Nothing buys ARETE, and nothing here spends it. **Open a finished ticket again, and its ARETE
-is taken back**; finish it again, and it is paid again -- so a ticket pays once for being done, however often it moves.
+is taken back**: that is **Re-Open**, for one that testing found wrong. Finish it again, and it is paid again -- so a ticket pays once for being done, however often it moves.
 
 You see it in two places:
 

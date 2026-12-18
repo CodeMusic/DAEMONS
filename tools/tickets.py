@@ -81,8 +81,8 @@ TICKET_TABLES = ("what", "ticket")  # the first column a table of tickets is hea
 STATUS = [("Ready", "Ready"), ("Blocked", "Blocked"), ("Wants a decision", "Needs decision"),
           ("Deferred", "Deferred"), ("Closed", "Closed")]
 # T-650 (FRM/README.md, "A ticket's way"): Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development ->
-# In progress -> (Code Review) -> Closed, and Awaiting Feedback for a question. Ready and Needs decision are the old
-# names, used only where Redmine has not got the new ones yet.
+# In progress -> (Code Review) -> Done, and Awaiting Feedback for a question. Ready, Needs decision, Closed and Superseded
+# are older names.
 # The list itself is FRM/statuses.json (T-757), in the order a lane works them.
 STATUSES = json.loads((ROOT / "FRM" / "statuses.json").read_text(encoding="utf-8"))["statuses"]
 
@@ -92,6 +92,9 @@ def grouped(*groups):
 
 
 QUEUED, CLOSED, WAITING = grouped("queued"), grouped("closed"), grouped("waiting")
+# T-893: finished (Done, once Closed); the other closed ones are set aside for good (Duplicate, Cancelled, once Superseded)
+DONE = tuple(s["name"] for s in STATUSES if s["group"] == "closed" and s["phase"] == "done")
+TESTING = {"none": "Does not require testing", "progress": "Testing in progress", "tested": "Tested", "unsaid": ""}
 WORK_ORDER = [s["name"] for s in STATUSES if s["group"] != "closed"]
 
 
@@ -961,6 +964,37 @@ def update(rm, key, issue, note):
     return p, i
 
 
+def testing_field(p, said):
+    if "Testing" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Testing field yet: its replica needs EUDAIMONIA's T-893 version")
+    return {"id": p["fields"]["Testing"], "value": TESTING[said]}
+
+
+def finish(rm, a, key, p, now, statuses):
+    """T-893: cancel, reopen and testing. PRAXIS's door clears Testing when a ticket leaves Done."""
+    if a.cmd == "testing":
+        if now not in DONE:
+            raise SystemExit(f"{key} is {now}: Testing is for a ticket that is Done")
+        update(rm, key, {"custom_fields": [testing_field(p, a.testing)]}, f"Testing: {TESTING[a.testing] or 'not said'}.")
+        print(f"{key}: testing: {TESTING[a.testing] or 'not said'}")
+        return
+    state = "Cancelled" if a.cmd == "cancel" else "Re-Open"
+    if state not in statuses:
+        raise SystemExit(f"PRAXIS has no status {state} yet: its replica needs EUDAIMONIA's T-893 version")
+    if a.cmd == "cancel" and now in CLOSED:
+        raise SystemExit(f"{key} is {now} already")
+    if a.cmd == "reopen" and now not in DONE:
+        raise SystemExit(f"{key} is {now}: only a ticket that was Done is opened again")
+    change = {"status_id": statuses[state]}
+    if a.cmd == "reopen":
+        cy = frm_cycle_on()
+        vid = cy and rm.versions(p["identifier"]).get(cy["name"])
+        if vid:
+            change["fixed_version_id"] = vid
+    update(rm, key, change, f"{state}: {a.reason}")
+    print(f"{key}: {state}")
+
+
 def new_ticket(a):
     """A new ticket, given the next id. Redmine has no per-project sequence, so: take max+1, create, read back; if
     another session took the same id at the same moment, the later-created one moves up and tries again."""
@@ -1018,7 +1052,7 @@ def new_ticket(a):
             return key   # d-Suite 6.8: tools/commons.py marks a culture's TOOL line with it
         # we lost the race: leave this issue superseded under a note, and take the next id
         rm.call("PUT", f"/issues/{made['id']}.json", {"issue": {
-            "status_id": statuses["Superseded"], "subject": f"(id clash, see {key}) {a.title}"[:250],
+            "status_id": status_of(statuses, "Duplicate", "Superseded"), "subject": f"(id clash, see {key}) {a.title}"[:250],
             "custom_fields": [{"id": p["fields"]["Ticket"], "value": f"{key}-clash-{made['id']}"}],
             "notes": f"Another session took {key} at the same moment; opened again under the next id."}})
     raise SystemExit("could not get an id after five tries")
@@ -1560,7 +1594,7 @@ def consult_source(lane, key, days=consults.DAYS, mine_only=False):
         ticket = next((i for i in every if cf(i).get("Ticket") == key), None)
         if not ticket:
             raise SystemExit(f"{key} is not in the export")
-        return None, ticket, [i for i in every if i["status"]["name"] in ("Closed", "Superseded") or i.get("closed_on")], None
+        return None, ticket, [i for i in every if i["status"]["name"] in CLOSED], None
 
 
 def asker_files(ticket, files=None):
@@ -1795,7 +1829,11 @@ def main():
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
                       ("assign", "give a ticket to a lane"), ("claim", "take a ticket: In progress, yours, a branch"),
                       ("close", "close a ticket with the commit that closed it (or --no-commit --reason)"),
-                      ("supersede", "close a ticket another one replaces: Superseded, --by T-n"),
+                      ("duplicate", "T-893: another ticket has the same work: Duplicate, --of T-n, the two related"),
+                      ("supersede", "the same, said as before: --by T-n replaces it"),
+                      ("cancel", "T-893: the work is no longer needed: Cancelled, --reason"),
+                      ("reopen", "T-893: it was Done and testing found it wrong: Re-Open, --reason, in the cycle running now"),
+                      ("testing", "T-893: how a Done ticket's testing stands: --is none, progress, tested or unsaid"),
                       ("ask", "put a question to the user, or with --to to a lane's agent: Awaiting Feedback"),
                       ("asked", "the questions waiting on a lane, and those it asked that still wait (T-653)"),
                       ("answer", "answer a question put to a lane: back to In progress once none waits (T-653)"),
@@ -1818,15 +1856,22 @@ def main():
                            help="repo@sha; more than once for several")
         if name == "supersede":
             x.add_argument("--by", required=True, help="the ticket that replaces it")
+        if name == "duplicate":
+            x.add_argument("--of", dest="by", required=True, help="the ticket it repeats")
+        if name in ("cancel", "reopen"):
+            x.add_argument("--reason", required=True, help="why it is no longer needed, or what is wrong with it")
+        if name == "testing":
+            x.add_argument("--is", dest="testing", required=True, choices=list(TESTING), help="none: it does not require testing")
         if name == "close":
             x.add_argument("--no-commit", action="store_true", help="nothing was committed for it: --reason says why (T-750)")
             x.add_argument("--reason", default="", help="with --no-commit: why it closes without one")
             x.add_argument("--unreviewed", action="store_true",
                            help="close a ticket in Code Review before its reviewers have answered (say why in --note)")
+            x.add_argument("--testing", choices=list(TESTING), help="T-893: how its testing stands (none: it does not require testing)")
         if name == "review":
             x.add_argument("--to", action="append", default=[], help="a reviewer channel (else chosen); at most two")
             x.add_argument("--user", action="store_true", help="ask for the user's own eyes too")
-        if name in ("assign", "claim", "close", "supersede"):
+        if name in ("assign", "claim", "close", "supersede", "duplicate"):
             x.add_argument("--note", default="")
         if name == "ask":
             x.add_argument("--to", action="append", default=[],
@@ -1897,8 +1942,8 @@ def main():
     if a.cmd == "route":
         return route(Redmine(a.lane), norm_key(a.ticket), a.to, a.back)
 
-    if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "ask", "asked", "answer", "review", "consult"):
-        if a.cmd in ("mine", "claim", "close", "supersede", "ask", "asked", "answer", "review", "consult") and not a.lane:
+    if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "duplicate", "cancel", "reopen", "testing", "ask", "asked", "answer", "review", "consult"):
+        if a.cmd in ("mine", "claim", "close", "supersede", "duplicate", "cancel", "reopen", "testing", "ask", "asked", "answer", "review", "consult") and not a.lane:
             ap.error(f"{a.cmd} needs --lane (whose tickets, who is working)")
         rm = Redmine(a.lane)
         if a.cmd == "mine":
@@ -1927,17 +1972,24 @@ def main():
         needs_cutover(a.cmd)
         me = rm.call("GET", "/users/current.json")["user"]
         p, i = find(rm, key)
-        if i["status"]["name"] == "Superseded":
-            raise SystemExit(f"{key} is Superseded ({cf(i).get('State') or 'see its last note'}): "
+        now = i["status"]["name"]
+        if a.cmd in ("cancel", "reopen", "testing"):   # T-893
+            return finish(rm, a, key, p, now, statuses)
+        if now in ("Superseded", "Duplicate"):
+            raise SystemExit(f"{key} is {now} ({cf(i).get('State') or 'see its last note'}): "
                              f"claim or close the ticket that replaced it")
-        if a.cmd == "supersede":   # T-750
+        if a.cmd in ("supersede", "duplicate"):   # T-750, T-893
             by = norm_key(a.by)
             if by == key:
                 raise SystemExit(f"{key} cannot replace itself")
-            find(rm, by)   # it has to be there
-            update(rm, key, {"status_id": statuses["Superseded"]},
-                   f"Superseded by {by}." + (f" {a.note}" if a.note else ""))
-            print(f"{key}: Superseded by {by}")
+            other = find(rm, by)[1]   # it has to be there
+            update(rm, key, {"status_id": status_of(statuses, "Duplicate", "Superseded")},
+                   (f"Replaced by {by}." if a.cmd == "supersede" else f"Duplicate of {by}.") + (f" {a.note}" if a.note else ""))
+            try:
+                rm.call("POST", f"/issues/{i['id']}/relations.json", {"relation": {"issue_to_id": other["id"], "relation_type": "relates"}})
+            except (Exception, SystemExit) as e:   # related already, or said and no more
+                print(f"{key}: not related to {by} ({e})")
+            print(f"{key}: {'Duplicate' if 'Duplicate' in statuses else 'Superseded'}, of {by}")
             return
         if a.cmd == "close" and bool(a.commit) == a.no_commit:
             raise SystemExit("close: --commit repo@sha, or --no-commit with --reason; one or the other")
@@ -2062,12 +2114,13 @@ def main():
                                  f"close --unreviewed and say why in --note")
         old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
         commits = old + [c for c in a.commit if c not in old]
-        update(rm, key, {"status_id": statuses["Closed"],
-                         "custom_fields": [{"id": p["fields"]["Commits"], "value": "\n".join(commits)},
-                                           {"id": p["fields"]["Branch"], "value": ""}]},
+        fields = [{"id": p["fields"]["Commits"], "value": "\n".join(commits)}, {"id": p["fields"]["Branch"], "value": ""}]
+        if a.testing:
+            fields.append(testing_field(p, a.testing))
+        update(rm, key, {"status_id": status_of(statuses, "Done", "Closed"), "custom_fields": fields},
                " ".join(x for x in (f"Closed by {me['login']} without a commit: {a.reason}" if a.no_commit else "", a.note) if x)
                or f"Closed by {me['login']}: {', '.join(a.commit)}.")
-        print(f"{key}: Closed ({', '.join(a.commit) or a.reason})")
+        print(f"{key}: {'Done' if 'Done' in statuses else 'Closed'} ({', '.join(a.commit) or a.reason})")
         return
     if a.cmd == "export":
         export(a.out, a.reuse)

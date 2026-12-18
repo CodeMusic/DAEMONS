@@ -44,13 +44,13 @@ DIALS = ROOT / "FRM" / "dials.json"
 FIELDS, FIELD_OF = org.FIELDS, org.FIELD_OF     # T-875: as THE COMPANY page keeps them
 WORKING = {"In progress", "Code Review"}
 WAITING = {"Awaiting Feedback", "Blocked"}
-DONE = "Closed"
-CLOSED = {"Closed", "Superseded"}
+DONE, CLOSED = set(tk.DONE), set(tk.CLOSED)
 QUIET = 5                                       # closes in four weeks below which a lane is quiet
 WEEKS = 6                                       # TEMPO's weeks
 # THE ids of statuses as Redmine numbers them (the export holds only the ones some ticket stands in now)
 KNOWN_STATUS = {2: "In progress", 5: "Deferred", 6: "Closed", 7: "Superseded", 8: "Backlog", 9: "Revolution Backlog",
-                11: "Ready for Development", 12: "Code Review", 13: "Awaiting Feedback"}
+                11: "Ready for Development", 12: "Code Review", 13: "Awaiting Feedback",
+                101: "Latent Backlog", 102: "Re-Open", 103: "Done", 104: "Duplicate", 105: "Cancelled"}
 # Which way is better, for "did it help?" (T-858): +1 higher is better, -1 lower is better
 BETTER = {"tempo": 1, "phrase": 1, "pitch": 1, "sustain": -1, "ring": -1, "chord": -1, "ties": -1, "overtones": -1,
           "echoes": -1, "rests": -1, "response": -1}
@@ -128,10 +128,10 @@ class Ticket:
         return next((t for t, _o, new in self.status_ev if new in WORKING), None)
 
     def done_at(self):
-        """when it was closed as done (Closed, not Superseded), the last time; None if it is not done now"""
-        if self.status != DONE:
+        """when it was closed as done (not a duplicate, not cancelled), the last time; None if it is not done now"""
+        if self.status not in DONE:
             return None
-        ts = [t for t, _o, new in self.status_ev if new == DONE]
+        ts = [t for t, _o, new in self.status_ev if new in DONE]
         return ts[-1] if ts else self.closed
 
     def reopened_after(self, t):
