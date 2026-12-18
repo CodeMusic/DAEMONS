@@ -194,7 +194,7 @@ new tab.
 Now and then, **between two Revolutions**, a cycle (sprint) is given to the channels' own ideas: what is latent in the game and has not been asked for. The
 cycle's name is DRAFT -- **LATENT** (the user offered *Latent Cycle* and *Emergence Cycle*; a model's ideas live in
 its latent space, so the word is already the channels' own). One of its tickets is an **OFFERING** and the ceremony
-where they are shown is **THE OFFERINGS** (both the user's, 2026-12-04). It is this project's form of what a team of people would call an innovation cycle,
+where they are shown is **💡ThinkUp** (THE OFFERINGS until 2026-12-17, renamed by the user to match the people's FRM; T-891). It is this project's form of what a team of people would call an innovation cycle,
 changed in one way: **no selection ceremony**. The channels are told to bring exactly one cycle's worth.
 
 **How the offerings are made.** Before the cycle, each channel's agent looks at the game through its own daemon's persona
@@ -202,7 +202,7 @@ changed in one way: **no selection ceremony**. The channels are told to bring ex
 through in the tickets (`Requesting Feedback From:`, T-653) and settle on one cycle's worth, each channel within its
 **Agent Field Load**. Short of that, the cycle is topped up from the OFFERINGS kept from earlier cycles.
 
-**THE OFFERINGS** (a ceremony, on EUDAIMONIA). One screen per OFFERING, built from the demo's parts:
+**💡ThinkUp** (a ceremony, on EUDAIMONIA). One screen per OFFERING, built from the demo's parts:
 
 - the ticket itself on screen, and its **presentation**: a description the channel's daemon wrote, spoken in its own
   voice (the same persona and voice-recipe functions as the demos). **Play** to hear it again; while it speaks, **HUSH**;
@@ -407,7 +407,7 @@ The first three are in the **Engineering** band and Appearances is in **Design**
 - **The bracket rule** (the user, 2026-12-06): the first time a section uses a special word, the plain word follows it in
   brackets. After that it stands alone.
 
-- **Ceremony**: a gathering that recurs -- the demo, the retro, refinement, THE OFFERINGS. A title carries the word
+- **Ceremony**: a gathering that recurs -- the demo, the retro, refinement, 💡ThinkUp. A title carries the word
   (the Demo Ceremony); running text may drop it. "Meeting" describes a gathering and never names one.
 - **Agent Field Load (AFL)** (one channel's share of the work): what a Field (team) finishes in a week, divided by its channels.
   Times a cycle's weeks, it is that cycle's share. Anything larger than a cycle's share is split. It is never a score for
@@ -570,5 +570,5 @@ a slowdown only **notifies**), a clean-up list after each release, and the chann
 | E-44 | each channel's health on the dashboard, read from its own notes (playground; 2026-11-30) |
 
 **Proposed 2026-12-04, not yet opened** (the ids come from `tickets.py new`): the FRM settings page; cycles read from
-the settings; the channels' offerings; THE OFFERINGS; the four rulings and the OFFERINGS backlog; the offerings' audio;
+the settings; the channels' offerings; 💡ThinkUp; the four rulings and the OFFERINGS backlog; the offerings' audio;
 the dazzling look; these words in the dashboard's glossary.
