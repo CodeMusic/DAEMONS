@@ -50,6 +50,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py note T-581 --lane game --text "..."   # a note and nothing else; new takes --relate T-n (E-27)
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py close T-581 --lane game --no-commit --reason "..."   # or: supersede T-581 --by T-590 (T-750)
+  python3 tools/tickets.py duplicate T-581 --of T-590   # or: cancel, reopen (--reason "..."), testing --is tested; all --lane game (T-893)
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
@@ -75,8 +76,8 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits.
   **A ticket's way** (T-650,
   2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; refinement moves it to *Revolution Backlog*, *Cycle Backlog*
-  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
-  decision are retired names, kept only for history.
+  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Done* (or *Duplicate*,
+  *Cancelled*; *Re-Open* when testing finds it wrong). Ready, Needs decision, Closed and Superseded are retired names, kept for history.
   Off the tailnet (a cloud session) the tool says the tracker is unreachable: read the mirror, change nothing, and say
   what you would have filed in the handoff.
 - **`docs/lineage.md`** is where the ideas came from — three blogs, 2011–2026.

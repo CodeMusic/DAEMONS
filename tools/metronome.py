@@ -250,7 +250,7 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
             else:
                 out.append(candidate("stalled", lane, i, f"stalled:{key_of(i)}:{cycle}"))
                 out[-1]["rank"] = (refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
-        elif name == "Ready for Development" and (i.get("fixed_version") or {}).get("name") == cycle:
+        elif name in ("Ready for Development", "Re-Open") and (i.get("fixed_version") or {}).get("name") == cycle:
             if "user" in refinement.marks(i):
                 reserved.append(key_of(i))
             else:
@@ -385,7 +385,7 @@ def brief(c):
              "unfinished": "you were woken for it before and it is still In progress",
              "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
                         "far it got: carry on from there, or ask the user if nothing is left that a session can do",
-             "ready": "it is Ready for Development in this cycle"}[c["kind"]])
+             "ready": "it is Ready for Development, or opened again, in this cycle"}[c["kind"]])
 
 
 def with_charter(prompt, lane):

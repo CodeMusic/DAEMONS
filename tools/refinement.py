@@ -166,7 +166,7 @@ def propose(cycle_name, out=None, today=None):
     pace = {}
     for i in closed:
         lane = lane_of(i)
-        if lane and i["status"]["name"] == "Closed":
+        if lane and i["status"]["name"] in tk.DONE:
             pace[lane] = pace.get(lane, 0) + 1
 
     working = [i for name in CARRIED

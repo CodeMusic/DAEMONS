@@ -90,8 +90,9 @@ answer in a reasonable time; both also have a minimal version in the companion a
 ## A ticket's way (the user, 2026-11-25)
 
 ```
-Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Progress -> (Code Review) -> Closed
+Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Progress -> (Code Review) -> Done
                                                                      \-> Awaiting Feedback -> In Progress
+Done -> Re-Open -> In Progress        Duplicate and Cancelled, from anywhere before Done
 ```
 
 | Status | Means |
@@ -104,8 +105,18 @@ Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Pr
 | **In Progress** | the channel's agent has started |
 | **Code Review** | needs more eyes: **two other channels' agents** each review the diff and post a note in the ticket (approve, or the changes needed). Also how a ticket asks for the user's own eyes |
 | **Awaiting Feedback** | a question is posted (below); it returns to In Progress with the answer as a comment |
+| **Done** | finished and merged: `close`. Final |
+| **Duplicate** | another ticket has the same work; the two are related: `duplicate T-n --of T-m`. Final |
+| **Cancelled** | the work is no longer needed: `cancel T-n --reason`. Final |
+| **Re-Open** | it was Done, and testing found it wrong: `reopen T-n --reason`. Back with its channel, in the cycle running now; THE METRONOME may wake it, as for one that is Ready |
 
-Blocked, Deferred, Closed and Superseded stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
+**Testing** (T-893; the user, 2026-12-18): a ticket that is Done may say **Does not require testing**, **Testing in progress** or
+**Tested** (`testing T-n --is none`, `progress` or `tested`; `close --testing` says it at once). It is blank until someone
+says, and cleared when the ticket leaves Done. The user changes all of this on the ticket's page in EUDAIMONIA.
+A duplicate or cancelled ticket earns no ARETE and counts in no goal's progress. Tickets finished before T-893 keep **Closed** and
+**Superseded**, read as Done and Duplicate everywhere.
+
+Blocked and Deferred stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
 2026**: the new statuses (`FRM/statuses.json`, Backlog the default), every Ready ticket moved to
 Backlog and every Needs decision to Awaiting Feedback; `tickets.py new` opens in Backlog and `ask` sets Awaiting
 Feedback, and EUDAIMONIA's dashboard counts Code Review as work in hand and lists the backlogs as NEXT, nearest first.
