@@ -55,3 +55,27 @@ GAMEPLAN on a copy of the tickets: the daemons' votes for R2C2F, a Field with ro
 GAMEPLAN on a copy of the tickets: the daemons' votes for R2C2F, a Field with room, a Field that is full (one card changed by hand), and on a phone
 
 ![18Dec2026 - T894 - GAMEPLAN - 9](18Dec2026%20-%20T894%20-%20GAMEPLAN%20-%209.jpg)
+
+### 18Dec2026 - T896 - READY TO MERGE, on a copy - 10
+
+READY TO MERGE on a copy of the tracker: what waits for your merge, and what is on its way
+
+![18Dec2026 - T896 - READY TO MERGE, on a copy - 10](18Dec2026%20-%20T896%20-%20READY%20TO%20MERGE%2C%20on%20a%20copy%20-%2010.jpg)
+
+### 18Dec2026 - T896 - AUTO MERGE on, on a copy - 11
+
+AUTO MERGE turned on, on the copy only: what it takes, and what it leaves to you
+
+![18Dec2026 - T896 - AUTO MERGE on, on a copy - 11](18Dec2026%20-%20T896%20-%20AUTO%20MERGE%20on%2C%20on%20a%20copy%20-%2011.jpg)
+
+### 18Dec2026 - T896 - ONLY I MERGE IT on a ticket - 12
+
+A ticket in Code Review: ONLY I MERGE IT asks why
+
+![18Dec2026 - T896 - ONLY I MERGE IT on a ticket - 12](18Dec2026%20-%20T896%20-%20ONLY%20I%20MERGE%20IT%20on%20a%20ticket%20-%2012.jpg)
+
+### 18Dec2026 - T896 - READY TO MERGE on a phone - 13
+
+READY TO MERGE on a phone
+
+![18Dec2026 - T896 - READY TO MERGE on a phone - 13](18Dec2026%20-%20T896%20-%20READY%20TO%20MERGE%20on%20a%20phone%20-%2013.jpg)

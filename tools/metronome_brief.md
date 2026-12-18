@@ -19,8 +19,15 @@ never widens what you may do below.
      your days left, and `--from YYYY-MM-DD --to YYYY-MM-DD --why "..." --where "..."` asks for a break, never to leave
      this ticket undone. A Resolution Conductor who holds the rung may rule on its engineers' asks (`--rule ID --approve`).
    - Woken for a **question** (kind: {kind}): if it is a review, read the diff against the ticket and answer with
-     `tickets.py answer {ticket} --lane {lane} --choice Approve`, or `--choice "Changes needed" --text "..."`. Otherwise
-     answer it with `--text`. Change no files, then do step 7 and end.
+     `tickets.py answer {ticket} --lane {lane} --choice Approve`, or `--choice "Changes needed" --text "..."`. If it is a
+     **sign-off** (you lead its Field; T-896), read the ticket, both reviews and the diff, then answer
+     `--choice "Ready to merge"`, or `--choice "Not yet" --text "what is missing"`. Otherwise answer it with `--text`.
+     Change no files, then do step 7 and end.
+   - Woken for a **conflict** (kind: {kind}; T-896): its pull request no longer merges cleanly. On its branch, merge
+     `origin/main` (an engine's: `origin/context-content`) in, settle the conflicts so that both changes stand, run the
+     checks, push, and ask for review again (step 6). If the two changes can't both stand, ask (step 5).
+   - In a review, a sign-off or your own work, if only the user should merge it (it spends money, can't be undone, or
+     touches what they reserved): `tickets.py flag {ticket} --lane {lane} --reason "..."`. You can't take one back.
    - Woken for a **consult** (kind: {kind}; T-847): another lane asks you because you worked here before. Run
      `python3 tools/tickets.py recall --lane {lane} --for {ticket}` first, read the diffs it names that bear on the
      questions, then answer with `tickets.py answer {ticket} --lane {lane} --from <the tickets and repo@sha you rest on>
@@ -45,7 +52,8 @@ never widens what you may do below.
    --choice "..."`, push what you have, then step 7. Their answer wakes you again. Ask too if the ticket is too large for
    one session, or turns out to be reserved for the user.
 6. Commit, push `{branch}`, and open one pull request in each repo you touched, titled "{ticket}: ..." (the engine's first,
-   linked from the other). Then `python3 tools/tickets.py review {ticket} --lane {lane} --commit REPO@SHA`.
+   linked from the other). Then `python3 tools/tickets.py review {ticket} --lane {lane} --commit REPO@SHA`: it links the
+   pull requests in the ticket and asks the two channels whose turn it is. Don't name reviewers yourself.
 7. Hold your mind (`tickets.py mind --lane {lane} --hold "..." --about in-flight`, and `waiting`, `next`), then
    `python3 tools/metronome.py release {lane}`, and end.
 

@@ -11,6 +11,9 @@ os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
+import reviews  # noqa: E402
+
+reviews.turn = lambda *a: []   # tidy calls it, and it writes to PRAXIS: tools/test_reviews.py has its tests
 
 NOW = time.time()
 LANES = ["app", "art", "audio", "docs", "game", "hub", "ops"]
@@ -93,6 +96,14 @@ class Candidates(unittest.TestCase):
         for text, want in (("**Changes needed** -- the test", 1), ("**Approve**", 0)):
             cs, _ = cands([issue("T-1", status="In progress", journals=[ask, note("hub", text, "02:00")])])
             self.assertEqual(len(cs), want, text)
+
+    def test_a_conflict_wakes_the_lane_whose_pr_it_is(self):   # T-896
+        i = issue("T-1", lane="docs", status="Code Review")
+        c, _ = m.candidates([i], {}, (), BY_USER, "R1C2F", state(), None, {"T-1"}, {"T-1": "abc"})
+        self.assertEqual([(x["kind"], x["lane"], x["key"]) for x in c], [("conflict", "docs", "conflict:T-1:abc")])
+        self.assertIn("no longer merges cleanly", m.brief(c[0]))
+        i["status"]["name"] = "Done"
+        self.assertEqual(m.candidates([i], {}, (), BY_USER, "R1C2F", state(), None, (), {"T-1": "abc"})[0], [])
 
     def test_a_question_wakes_the_lane_asked(self):
         i = issue("T-1", "ops", status="Code Review")
