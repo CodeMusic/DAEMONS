@@ -38,7 +38,7 @@ wait
 failed=0
 for ((k = 0; k < i; k++)); do
   IFS='|' read -r name branch said <"$tmp/$k"
-  printf '  %-14s %-16s %s\n' "$name" "$branch" "$said"
+  printf '  %-27s %-16s %s\n' "$name" "$branch" "$said"
   [[ $said == NOT* ]] && failed=1
 done
 
