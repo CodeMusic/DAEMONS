@@ -29,6 +29,7 @@ repository is ever vendored in. DAEMONS is said DAY-mons.
 | `daemicom/` | [daemons-DAEMICOM](https://github.com/CodeMusic/daemons-DAEMICOM) | The DAEMICOM: the Raspberry Pi 5 console with its own TV interface (`console/`) and the handhelds that work with it (`daemon-familiars/`), both still to be designed (C-811); its four books (copies of `docs/`), build guide and setup script. Today it borrows the companion's shared Pi program |
 | `hermes/` | [daemons-hermes](https://github.com/CodeMusic/daemons-hermes) | Hermes, the texting agent on roverbyteseer: our plugins (who may text it, each chat's memory, email) and its MCP server, for Nous Research's Hermes Agent |
 | `hermes-skills/` | [daemons-hermes-skills](https://github.com/CodeMusic/daemons-hermes-skills) | Private: the six creative skills Hermes runs from `~/.hermes/skills/`, kept in git by its `install.sh`; `setup.sh` passes over it where a machine has no access |
+| `field-resonance-methodology/` | [field-resonance-methodology](https://github.com/CodeMusic/field-resonance-methodology) | Private: the two general editions of The Book of Field Resonance (People and Daemon), their shared rules and their earlier versions. How this house itself works stays in `FRM/`; `setup.sh` passes over it where a machine has no access |
 
 ## Not linked, on purpose
 
