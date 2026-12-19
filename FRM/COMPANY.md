@@ -258,6 +258,8 @@ to rule.
   two approvals and the checks, then merges.
 - `romrelease.py` and `ghrelease.py` refuse an unattended run whose channel does not hold the release rung.
 - A model never runs `gh pr merge` or a release itself.
+- **AUTO MERGE is the user's switch, not a rung** (T-896, 2026-12-18): it merges for every channel alike, by the same script
+  and the same checks, and a rung still decides nothing while it is on.
 - **The acting rungs are hardened** (decided), because woken channels run in auto mode on a machine signed in as the user:
   - merges and releases are made by **a separate bot account**, the only one besides the user that branch protection
     lets merge or publish;

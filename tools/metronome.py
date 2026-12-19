@@ -3,15 +3,20 @@
 
     python3 tools/metronome.py due --usage-week 50            # who would be woken, who not, and why (changes nothing)
     python3 tools/metronome.py due --usage-week 50 --take     # the same, and takes the first lane's lock: be its session now
-    python3 tools/metronome.py tidy [--act]                   # merged PRs close their tickets; rejected ones ask the user
+    python3 tools/metronome.py tidy [--act]                   # reviews move on (reviews.py); merged PRs close their tickets; rejected ones ask the user
     python3 tools/metronome.py beat LANE                      # a woken session is alive; exits 4 when STOP is on
     python3 tools/metronome.py release LANE [--not-started]   # the session is done (or could not begin)
     python3 tools/metronome.py refined R1C2F                  # refinement's apply has been run for this cycle
     python3 tools/metronome.py planned R2C2F                  # and GAMEPLAN's (T-894)
 
 A lane is DUE for, in this order: an answer to a question it asked (Changes needed on its review is one), a consult
-another lane opened with it (T-847), a question or review another lane put to it, its own woken ticket left In progress (its session died),
-a ticket of this cycle left In progress and untouched for two days (T-876), a ticket Ready for Development in this cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
+another lane opened with it (T-847), a question or review another lane put to it, its own pull request
+no longer merging cleanly (T-896), its own woken ticket left In progress (its session died), a Challenge whose Waysteps
+are all finished, to check that they work together (T-897; until then the Challenge itself wakes nobody),
+a ticket of this cycle left In progress and untouched for two days (T-876), a ticket Ready for Development in this cycle,
+and, with none of those, a ticket it takes for itself (T-895): from this cycle's Cycle Backlog, its own and then its Field's,
+then the same from what the user chose for the next cycle. A Field with nothing left to take has its Conductor write to
+the user, once a cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
 lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
 
 Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (the
@@ -44,6 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import refinement  # noqa: E402
 import org  # noqa: E402
 import tickets as tk  # noqa: E402
+import waysteps  # noqa: E402
 
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
 PRESENCE = Path.home() / ".cache" / "daemons" / "presence"   # tools/presence_beat.py's, for sessions on this machine
@@ -56,8 +62,8 @@ AT_ONCE, A_DAY, USE_5H, USE_WEEK, PRS, TRIES = 2, 20, 60, 95, 2, 2
 UNTOUCHED = 2 * 86400   # T-876: an In progress ticket of this cycle nobody has touched for this long is picked up again
 USE_CREDIT = 95   # USE_WEEK, USE_CREDIT and A_DAY are the user's on EUDAIMONIA (E-88, T-876); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
-KINDS = ("answer", "consult", "question", "unfinished", "stalled", "ready")
-NEW_WORK = ("stalled", "ready")   # held back while the lane's PRs wait on the user
+KINDS = ("answer", "consult", "question", "conflict", "unfinished", "integrate", "stalled", "ready", "pull")
+NEW_WORK = ("stalled", "ready", "pull")   # held back while the lane's PRs wait on the user
 KEEPS = ("state", "settings", "caps")   # the files beside the locks that are not locks
 ASKED = ("consult", "question")   # woken to answer another lane, not to work
 REPOS = {"DAEMONS": "DAEMONS", "engineGba": "pokefirered-daemons", "engineAi": "gpt-play-pokemon-firered-daemons",
@@ -212,9 +218,10 @@ def candidate(kind, lane, issue, key):
             "issue": issue["id"]}
 
 
-def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=()):
+def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review=(), conflicts=(), ended=()):
     """Everything each lane could be woken for, and the Ready tickets reserved for the user.
-    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions(); `in_review`: tickets with a PR open."""
+    `full`: {issue id: the issue with its journals}; `waiting`: tk.waiting_questions(); `in_review`: tickets with a PR open;
+    `conflicts`: {ticket: the head of its PR that no longer merges cleanly}; `ended`: the closed Waysteps."""
     out, reserved = [], []
     lanes = {l: u for u, l in by_user.items()}
     for i in issues:
@@ -225,7 +232,7 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
             a, lane = q["answer"], q["from"]
             if not a or not lane or stamp(a["at"]) <= state["since"]:
                 continue
-            if q["choices"] == tk.REVIEW_CHOICES and not re.match(r"\W*changes needed", a["text"], re.I):
+            if q["choices"] in (tk.REVIEW_CHOICES, tk.SIGN_CHOICES) and not re.match(r"\W*(changes needed|not yet)\b", a["text"], re.I):
                 continue   # an approval asks nothing more of the lane
             if any(by_user.get(j["user"]["id"]) == lane and j["created_on"] > a["at"] for j in f.get("journals", [])):
                 continue   # the lane has been back since
@@ -234,6 +241,7 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
         if q["to"] in lanes and is_ticket(i):   # T-847: a consult (its Consult: line) is woken as its own kind
             kind = "consult" if tk.consults.consult_of(q.get("words")) else "question"
             out.append(candidate(kind, q["to"], i, f"question:{key_of(i)}:{q['to']}:{q['at']}"))
+    going, whole = waysteps.open_steps(issues), whole_now(issues, ended)
     last = {}
     for w in state["wakes"]:
         if w["kind"] not in ASKED:
@@ -242,7 +250,17 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
         lane, name = refinement.lane_of(i), i["status"]["name"]
         if not lane or not is_ticket(i):
             continue
-        if name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
+        if key_of(i) in conflicts and name in ("In progress", "Code Review"):
+            out.append(candidate("conflict", lane, i, f"conflict:{key_of(i)}:{conflicts[key_of(i)]}"))
+        elif key_of(i) in going:
+            continue   # T-897: its Waysteps are the work
+        elif key_of(i) in whole and key_of(i) not in in_review and (name == "In progress" or (
+                name in ("Cycle Backlog", "Ready for Development", "Re-Open") and (i.get("fixed_version") or {}).get("name") == cycle)):
+            if "user" in refinement.marks(i):
+                reserved.append(key_of(i))
+            else:
+                out.append(candidate("integrate", lane, i, f"integrate:{key_of(i)}:{whole[key_of(i)]}"))
+        elif name == "In progress" and lane in last and last[lane]["ticket"] == key_of(i):
             out.append(candidate("unfinished", lane, i, last[lane]["key"]))
         elif (name == "In progress" and now and (i.get("fixed_version") or {}).get("name") == cycle
               and now - stamp(i["updated_on"]) >= UNTOUCHED and key_of(i) not in in_review):
@@ -258,6 +276,144 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
                 out.append(candidate("ready", lane, i, f"ready:{key_of(i)}:{cycle}"))
                 out[-1]["rank"] = (refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"])
     return out, reserved
+
+
+def whole_now(issues, ended):
+    """{Challenge: when its last Waystep ended}, of those with none open and at least one Done (T-897)"""
+    going, out, done = waysteps.open_steps(issues), {}, set()
+    for i in ended:
+        _, status, of, _ = waysteps.row(i)
+        if of and of not in going:
+            out[of] = max(out.get(of, ""), i.get("closed_on") or i["updated_on"])
+            if status in tk.DONE:
+                done.add(of)
+    return {of: at for of, at in out.items() if of in done}
+
+
+# ---- out of work, a lane takes its own (T-895) -----------------------------------------------------------------------
+def settled(cycle, state):
+    """Is the cycle's plan in? Until the Monday's refinement and GAMEPLAN are, its Cycle Backlog still waits for them."""
+    if not cycle:
+        return False
+    cy = tk.frm_named(cycle)
+    if not (refinement.cycle_folder(cy) / "refinement.json").exists():
+        return True
+    planned = cy["start"] < tk.frm_named(refinement.PLANNED_FROM)["start"] or cycle in state.get("planned", ())
+    return cycle in state.get("groomed", ()) and planned
+
+
+def chosen(rm, nxt):
+    """The user's own picks for the next cycle, {} before it is proposed; None when they cannot be read, and then nothing
+    of the next cycle is taken."""
+    if not (refinement.cycle_folder(nxt) / "refinement.json").exists():
+        return {}
+    try:
+        picks = tk.site(rm, tk.EUDAIMONIA, f"/api/refinement?cycle={nxt['name']}", timeout=10)["picks"]
+        return picks if isinstance(picks, dict) else None
+    except (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError):
+        return None
+
+
+def in_hand(issues, cycle, in_review=()):
+    """The lanes with a ticket of this cycle In progress and no PR of it open: not out of work, whoever is at it. A Challenge
+    with Waysteps still open is none of it (T-897)."""
+    going = waysteps.open_steps(issues)
+    return {refinement.lane_of(i) for i in issues if i["status"]["name"] == "In progress" and key_of(i) not in in_review and key_of(i) not in going
+            and (i.get("fixed_version") or {}).get("name") == cycle and "user" not in refinement.marks(i)}
+
+
+def pulls(issues, cycle, nxt, picks, field_of, busy=(), in_review=()):
+    """Pure: what each lane could take for itself. rank: this cycle's before the next's, its own before its Field's."""
+    out, going = [], waysteps.open_steps(issues)
+    for i in issues:
+        key, name, at = key_of(i), i["status"]["name"], (i.get("fixed_version") or {}).get("name")
+        if not is_ticket(i) or key in in_review or key in going:
+            continue
+        pick = (picks or {}).get(key) or {}
+        owner = refinement.lane_of(i)
+        if at == cycle and name == "Cycle Backlog":
+            later = 0
+        elif picks is None or name not in refinement.OPEN_PLACES + ("Ready for Development", "Re-Open"):
+            continue
+        elif pick.get("place") == "cycle" or (at == nxt and name != "Backlog" and not pick.get("place")):
+            later, owner = 2, pick.get("lane") or owner
+        else:
+            continue
+        if not owner or "user" in refinement.marks(i):
+            continue
+        field = field_of.get(owner)
+        for lane in [owner] + [l for l, f in field_of.items() if field and f == field and l != owner]:
+            if lane in busy:
+                continue
+            c = candidate("pull", lane, i, f"ready:{key}:{cycle}")   # Ready once taken, so its tries count on
+            c.update(of=owner, engine=c["engine"] or owner in ENGINE_LANES, where="next cycle" if later else "Cycle Backlog",
+                     rank=(later + (lane != owner), refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"]),
+                     was=(name, refinement.lane_of(i)))
+            out.append(c)
+    return out
+
+
+def take(c, cycle):
+    """Make a pulled ticket the lane's own and Ready in this cycle, with the lane's key. False if it moved since."""
+    try:
+        rm = tk.Redmine(c["lane"])
+        p, i = tk.find(rm, c["ticket"])
+        if (i["status"]["name"], refinement.lane_of(i)) != c["was"]:
+            raise SystemExit("it moved on since")
+        issue = {"status_id": rm.statuses()["Ready for Development"], "assigned_to_id": tk.lane_ids(rm)[c["lane"]],
+                 "fixed_version_id": rm.versions(p["identifier"])[cycle]}
+        if "Revolution" in p["fields"]:
+            issue["custom_fields"] = [{"id": p["fields"]["Revolution"], "value": ""}]
+        whose = "" if c["of"] == c["lane"] else f", from channel {c['of']}"
+        tk.update(rm, c["ticket"], issue, f"Taken into {cycle} by channel {c['lane']}{whose}: out of work, from the "
+                                          + ("next cycle's chosen tickets." if c["where"] == "next cycle" else "Cycle Backlog."))
+        return True
+    except (SystemExit, KeyError) as e:
+        print(f"channel {c['lane']}: could not take {c['ticket']}: {e}", file=sys.stderr)
+        return False
+
+
+def dry(skip, busy, field_of):
+    """Pure: {Field: its lanes out of work}, where a lane found nothing, its Field's included."""
+    out = {}
+    for lane, why in skip.items():
+        if why == "nothing due" and lane not in busy and field_of.get(lane):
+            out.setdefault(field_of[lane], []).append(lane)
+    return out
+
+
+def dry_letter(field, lanes, issues, field_of, cycle):
+    """Pure: (subject, body, tickets) of the Conductor's letter."""
+    top = [i for i in issues if i["status"]["name"] == "Revolution Backlog" and is_ticket(i)
+           and field_of.get(refinement.lane_of(i)) == field]
+    top.sort(key=lambda i: (tk.cf(i).get("Revolution") or "", refinement.PRIORITY.get((i.get("priority") or {}).get("name"), 2), i["id"]))
+    body = (f"Out of work in {cycle}: {', '.join(sorted(lanes))}. The Cycle Backlog has nothing left for {field}, nor has what you "
+            f"chose for the next cycle.\n\n")
+    if top:
+        body += "The top of our Revolution Backlog:\n" + "\n".join(
+            f"- {key_of(i)} {refinement.strip_id(i['subject'])[:100]} ({refinement.lane_of(i)})" for i in top[:5]) + \
+            "\n\nIf you want any of them now, move them to the Cycle Backlog from REFINEMENT's backlog buttons. Until then we rest."
+    else:
+        body += "Our Revolution Backlog is empty too. If you want something from the Backlog now, REFINEMENT's backlog buttons move it. Until then we rest."
+    return f"{field} is out of work in {cycle}", body, [key_of(i) for i in top[:5]]
+
+
+def tell_dry(found, issues, field_of, cycle, state):
+    """Each dry Field's Conductor writes to the user, once a cycle."""
+    tool = str(Path(__file__).resolve().parent / "tickets.py")
+    for field, lanes in found.items():
+        mark, lead = f"{cycle}:{field}", org.CONDUCTORS.get(field)
+        if not lead or mark in state.get("dry", ()):
+            continue
+        subject, body, about = dry_letter(field, lanes, issues, field_of, cycle)
+        cmd = [sys.executable, tool, "dmail", "--lane", lead, "--kind", "request", "--subject", subject, "--body", body]
+        for t in about:
+            cmd += ["--ticket", t]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:
+            print(f"{field}: its letter was not sent: {(r.stderr or r.stdout).strip()}", file=sys.stderr)
+        else:
+            state["dry"] = [*state.get("dry", ()), mark][-50:]
 
 
 def caps(got, keep=False):
@@ -291,7 +447,7 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
     working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
     cap, the credit usage cap), caps() above. a_day: the wakes a day, daily() above."""
     week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
-    skip, gave_up, order = {}, [], []
+    skip, gave_up, order, others = {}, [], [], {}
     wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
     every = None
     if stop:
@@ -325,6 +481,8 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         theirs = [c for c in cands if c["lane"] == lane]
         if mode == "manual":
             theirs = [c for c in theirs if c["ticket"] in settings.get("tickets", ())]
+        if mode == "desk":   # a desk lane does not take a hardware lane's ticket
+            theirs = [c for c in theirs if c.get("of", lane) in DESK]
         tried = [c for c in theirs if sum(w["key"] == c["key"] for w in state["wakes"]) >= TRIES]
         gave_up += tried
         # two PRs waiting hold back new work only: an answer or a review is how those PRs get finished
@@ -333,13 +491,22 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
                         key=lambda c: (KINDS.index(c["kind"]), c.get("rank", (0, c["issue"]))))
         if theirs:
             order.append(theirs[0])
+            others[lane] = theirs[1:]
         else:
             skip[lane] = (f"{prs[lane]} PRs wait on the user" if held else
                           f"tried twice: {', '.join(c['ticket'] for c in tried)}" if tried else "nothing due")
     last = {w["lane"]: w["at"] for w in state["wakes"]}
-    order.sort(key=lambda c: (KINDS.index(c["kind"]), last.get(c["lane"], 0), c["lane"]))
+    # an idle lane's own ticket is its own before a Field-mate's
+    order.sort(key=lambda c: (KINDS.index(c["kind"]), c.get("of", c["lane"]) != c["lane"], last.get(c["lane"], 0), c["lane"]))
     wake, engine = [], any(l.get("engine") for l in locks.values())
+    taken = {l["ticket"] for l in locks.values()}
     for c in order:
+        if c["kind"] == "pull":   # two idle lanes of a Field never take the same one
+            free = [x for x in [c] + others[c["lane"]] if x["ticket"] not in taken and not (x["engine"] and engine)]
+            if not free:
+                skip[c["lane"]] = "another lane has the engine, or what it would take"
+                continue
+            c = free[0]
         if len(locks) + len(wake) >= AT_ONCE:
             skip[c["lane"]] = f"{AT_ONCE} lanes are already running"
         elif wakes_today + len(wake) >= a_day:
@@ -348,6 +515,7 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
             skip[c["lane"]] = "another lane has the engine"
         else:
             wake.append(c)
+            taken.add(c["ticket"])
             engine = engine or c["engine"]
     return wake, skip, gave_up
 
@@ -358,7 +526,7 @@ def lane_prs(state):
     out = []
     for repo, name in REPOS.items():
         r = subprocess.run(["gh", "pr", "list", "--repo", f"CodeMusic/{name}", "--state", state, "--search",
-                            "head:lane/", "--limit", "100", "--json", "number,headRefName,state,url,isCrossRepository"],
+                            "head:lane/", "--limit", "100", "--json", "number,headRefName,headRefOid,mergeable,state,url,isCrossRepository"],
                            capture_output=True, text=True, timeout=60)
         if r.returncode:
             raise SystemExit(f"gh pr list {name}: {r.stderr.strip()[:200]}")
@@ -380,13 +548,19 @@ def pr_commits(pr):
 def brief(c):
     return BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip().format(
         lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}",
-        why={"answer": "a question you asked in it has been answered, or its review asked for changes",
+        why={"answer": "a question you asked in it has been answered, or its review or its Conductor asked for changes",
              "consult": "another lane is consulting you about this area, where you have worked before",
-             "question": "another lane's question or review in it waits on you",
+             "question": "another lane's question, review or sign-off in it waits on you",
+             "conflict": "its pull request no longer merges cleanly: bring the branch it goes into (main, or context-content) into yours, "
+                         "run the tests, push, and ask for review again",
              "unfinished": "you were woken for it before and it is still In progress",
+             "integrate": "its Waysteps are all finished. Check that they work together as the whole it asks for, fix what does not, "
+                          "then finish it (step 6)",
              "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
                         "far it got: carry on from there, or ask the user if nothing is left that a session can do",
-             "ready": "it is Ready for Development, or opened again, in this cycle"}[c["kind"]])
+             "ready": "it is Ready for Development, or opened again, in this cycle",
+             "pull": "you were out of work, so you took it: the next ticket waiting for you or for your Field. It is Ready for "
+                     "Development in this cycle and yours"}[c["kind"]])
 
 
 def with_charter(prompt, lane):
@@ -493,7 +667,9 @@ def due(args):
     full = {i["id"]: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"] for i in issues
             if i["status"]["name"] == "In progress" and stamp(i["updated_on"]) > state["since"]}
     opened, prs = lane_prs("open"), {}
-    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened})
+    cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened},
+                                 {p["ticket"]: p["headRefOid"] for p in opened if p["mergeable"] == "CONFLICTING"},
+                                 waysteps.ended(rm, refinement))
     for p in opened:
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
@@ -506,16 +682,29 @@ def due(args):
                 away[lane] = "called in sick: its last two sessions failed"
             elif not args.take:
                 away[lane] = "its last two sessions failed: would be called in sick"
+    mode, field_of, full_hands, picks = settings(rm, args.take), dict(org.FIELD_OF), set(), None
+    if settled(cycle, state):
+        reviewed = {p["ticket"] for p in opened}
+        nxt, full_hands = tk.frm_cycle(tk.frm_named(cycle)["n"] + 1), in_hand(issues, cycle, reviewed)
+        picks = chosen(rm, nxt)
+        cands += pulls(issues, cycle, nxt["name"], picks, field_of, full_hands, reviewed)
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
-        {l for l in lanes if stopped(l)}, settings(rm, args.take), prs, state,
+        {l for l in lanes if stopped(l)}, mode, prs, state,
         {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take))
     if args.take:
         votes()
     if args.take and not closed and wake:
         syncups()
     if args.take:
-        wake = wake[:1]
+        first = next((c for c in wake if c["kind"] != "pull" or take(c, cycle)), None)
+        for c in wake:
+            if c is first:
+                break
+            skip[c["lane"]] = f"could not take {c['ticket']}"
+        wake = [first] if first else []
+        if picks is not None and mode.get("lanes") != "manual":
+            tell_dry(dry(skip, full_hands, field_of), issues, field_of, cycle, state)
         for c in wake:
             write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}})
             state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
@@ -542,6 +731,11 @@ def tidy(args):
             if args.act:
                 f.unlink()
                 ended(state, f.stem, False, now)   # it died without releasing: a failed session
+    import reviews
+    try:   # T-896: reviews handed on, sign-offs asked, what is ready told, and merged where the user lets it be
+        reviews.turn(args.act, state, live)
+    except reviews.AWAY as e:
+        print(f"reviews: left for the next run: {e}", file=sys.stderr)
     by_ticket = {}
     for p in lane_prs("all"):
         by_ticket.setdefault(p["ticket"], []).append(p)
@@ -562,11 +756,20 @@ def tidy(args):
             ok = args.act and ask_user(lane, key, f"You closed {rejected[0]['url']} without merging it. What should change?")
         else:
             lanes = tk.lane_ids(rm)
-            unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes) if not q["answer"]]
+            unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes)
+                          if not q["answer"] and q["choices"] != tk.SIGN_CHOICES]   # merged without the sign-off: the user's to do
             if unanswered:
                 print(f"{key}: merged, and still waits on {', '.join(unanswered)}")
                 continue
             commits = [c for p in prs if p["state"] == "MERGED" for c in pr_commits(p)]
+            left = waysteps.open_steps(refinement.all_issues(rm, "status_id=open")).get(key)
+            if left:   # T-897: a Challenge is finished after its Waysteps
+                print(f"{key}: merged, and its Waysteps {', '.join(left)} are still open, so not closed")
+                if args.act:
+                    tk.update(rm, key, {"status_id": rm.statuses()["In progress"]},
+                              f"Merged ({', '.join(commits)}). It stays open until its Waysteps are finished: {', '.join(left)}.")
+                    state["handled"] += [p["url"] for p in new]
+                continue
             print(f"{key}: merged, so closed with {', '.join(commits)}")
             if args.act:
                 tool = str(Path(__file__).resolve().parent / "tickets.py")

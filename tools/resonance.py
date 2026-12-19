@@ -37,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import org  # noqa: E402
 import tickets as tk  # noqa: E402
+import waysteps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "docs" / "tickets" / "redmine-export.json"
@@ -84,6 +85,7 @@ class Ticket:
         cf = {c["name"]: c.get("value") for c in issue.get("custom_fields", [])}
         self.id = cf.get("Ticket") or f"#{issue['id']}"
         who = (issue.get("assigned_to") or {}).get("name", "")
+        self.of, self.estimate, self.counts = cf.get("Waystep of"), cf.get("Estimate"), True
         self.lane = who[5:] if who.startswith("Lane ") else None
         self.field = FIELD_OF.get(self.lane)
         self.title = re.sub(r"^[A-Z]-\d+\s+", "", issue.get("subject", ""))
@@ -155,6 +157,14 @@ class Ticket:
         return "features"
 
 
+def once(tix):
+    """T-897: the same work is never counted twice: a Challenge counts in TEMPO, or its Waysteps do"""
+    said = waysteps.counted([(t.id, t.status, t.of, t.estimate) for t in tix])
+    for t in tix:
+        t.counts, t.estimate = said[t.id]
+    return tix
+
+
 def at_once_dial(p=DIALS):
     try:
         return next(int(d["start"]) for d in json.loads(Path(p).read_text())["dials"] if d["id"] == "at-once")
@@ -191,7 +201,7 @@ def tempo_weeks(tix, now, weeks=WEEKS):
     out = []
     for k in range(weeks):
         a, b = first + datetime.timedelta(weeks=k), first + datetime.timedelta(weeks=k + 1)
-        ids = [t.id for t in tix if t.done_at() and a <= t.done_at() < b]
+        ids = [t.id for t in tix if t.counts and t.done_at() and a <= t.done_at() < b]
         out.append({"week": a.date().isoformat(), "count": len(ids), "tickets": ids, "so_far": b > now})
     return out
 
@@ -324,7 +334,7 @@ def ranges(tix, cy, now, dial):
 def resonance(issues, versions, statuses, cy, now, dial=None):
     """The whole file for one cycle."""
     dial = at_once_dial() if dial is None else dial
-    tix = [Ticket(i, versions, statuses) for i in issues]
+    tix = once([Ticket(i, versions, statuses) for i in issues])
     tix = [t for t in tix if t.lane]                          # a lane's work only: the sessions' own tickets are not a Field's
     prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
     four = now - datetime.timedelta(weeks=4)
