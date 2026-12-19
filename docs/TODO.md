@@ -840,9 +840,9 @@ was one `git log -S` away.*
 | **T-892** | **FRM v2: the MANIFOLD's FRM brought to the Book of Field Resonance's terms** (*the user, 2026-12-17*): Campaign, Quest, Challenge, Waystep; Harvest Map and Almanac; ceremonies; each MANIFOLD addition marked both, game only or removed; the prompt is in docs/private |  | the user, 2026-12-17 |
 | ~~**T-893**~~ | **A ticket's final states and testing: Done, Duplicate and Cancelled are final; Re-Open for one QA found wrong; LATENT BACKLOG as a status; a Testing field (Does not require testing, Testing in progress, Tested) once Done** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
 | ~~**T-894**~~ | **GamePlan fills a cycle: each ticket gets an estimate, and up to its Field's TEMPO of them are assigned and made Ready for Development; REFINEMENT's This cycle puts a ticket in the Cycle Backlog, not Ready** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
-| **T-895** | **Out of work, a daemon takes from the Cycle Backlog, then from what is slotted for the next cycle; a Navigator may move the Revolution Backlog into it** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
-| **T-896** | **Code Review carries its pull request: the link on the ticket, two daemons set round robin to review, then the Conductor, the Navigator or the user merges; the user is waited for only when it is flagged for admin approval** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
-| **T-897** | **Waysteps and links in PRAXIS: a ticket inside a ticket (parent and child), duplicate of, related to; a QA ticket linked to several that are tested together and updated as a set** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
+| ~~**T-895**~~ | **Out of work, a daemon takes from the Cycle Backlog, then from what is slotted for the next cycle; a Navigator may move the Revolution Backlog into it** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
+| ~~**T-896**~~ | **Code Review carries its pull request: the link on the ticket, two daemons set round robin to review, then the Conductor, the Navigator or the user merges; the user is waited for only when it is flagged for admin approval** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
+| ~~**T-897**~~ | **Waysteps and links in PRAXIS: a ticket inside a ticket (parent and child), duplicate of, related to; a QA ticket linked to several that are tested together and updated as a set** (*the user, 2026-12-18*) |  | the user, 2026-12-18 |
 
 ---
 
