@@ -139,3 +139,21 @@ DOCS parted into YOURS, SHARED and an admin's EVERYTHING; the SHARE box with REA
 DOCS parted into YOURS, SHARED and an admin's EVERYTHING; the SHARE box with READ or EDIT on each line; the same on a phone. A trial on a copy.
 
 ![18Dec2026 - E132 - YOURS and SHARED in DOCS - 23](18Dec2026%20-%20E132%20-%20YOURS%20and%20SHARED%20in%20DOCS%20-%2023.jpg)
+
+### 18Dec2026 - E133 - the DAEMONS tab - 24
+
+THE ALMANAC's fourth tab, an admin's: the daemons by Field (a copy of the data)
+
+![18Dec2026 - E133 - the DAEMONS tab - 24](18Dec2026%20-%20E133%20-%20the%20DAEMONS%20tab%20-%2024.jpg)
+
+### 18Dec2026 - E133 - a daemons card - 25
+
+The Campaigns it serves, its pace this cycle beside the last, and what it has shared (the Campaigns are made up for the trial)
+
+![18Dec2026 - E133 - a daemons card - 25](18Dec2026%20-%20E133%20-%20a%20daemons%20card%20-%2025.jpg)
+
+### 18Dec2026 - E133 - a daemons card on a phone - 26
+
+The same card at phone width
+
+![18Dec2026 - E133 - a daemons card on a phone - 26](18Dec2026%20-%20E133%20-%20a%20daemons%20card%20on%20a%20phone%20-%2026.jpg)
