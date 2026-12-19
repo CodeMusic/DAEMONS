@@ -104,8 +104,8 @@ def report(issues, lane, since, until):
         key, title = title_of(i)
         status, closed = i["status"]["name"], when(i.get("closed_on"))
         row = {"id": key, "title": title}
-        if status == "Closed":
-            if closed and since <= closed < until:
+        if status in tk.CLOSED:
+            if status in tk.DONE and closed and since <= closed < until:
                 out["finished"].append(row)
             continue
         on = cf(i, "Blocked on").strip()
@@ -159,7 +159,7 @@ def own(issues, lane):
     for i in issues:
         if lane_of(i) == lane:
             key, title = title_of(i)
-            out.append({"id": key, "title": title, "open": i["status"]["name"] != "Closed"})
+            out.append({"id": key, "title": title, "open": i["status"]["name"] not in tk.CLOSED})
     return out
 
 

@@ -50,17 +50,23 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py note T-581 --lane game --text "..."   # a note and nothing else; new takes --relate T-n (E-27)
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py close T-581 --lane game --no-commit --reason "..."   # or: supersede T-581 --by T-590 (T-750)
+  python3 tools/tickets.py duplicate T-581 --of T-590   # or: cancel, reopen (--reason "..."), testing --is tested; all --lane game (T-893)
+  python3 tools/tickets.py new --step-of T-581 --lane game --project daemons --title "..." --from "..."   # a Waystep, a ticket inside a ticket (T-897); waystep T-n --of T-m moves one in
+  python3 tools/tickets.py link T-581 --lane game --to T-590 --as blocks   # or relates, follows, tests; unlink; qa T-n --start|--passed|--failed T-m --reason "..." (T-897)
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
   python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
   python3 tools/tickets.py dmail --lane game                # D-Mail (T-776; FRM/COMPANY.md 3): the letters waiting on your lane
-  python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes (T-652)
+  python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes, in turn (T-652, T-896)
+  python3 tools/tickets.py flag T-581 --lane game --reason "it spends money"   # only the user merges it (T-896)
+  python3 tools/reviews.py                                   # T-896: how each pull request in review stands; changes nothing
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current (the flag's name is old: it reads PRAXIS)
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
   python3 tools/tickets.py goals --lane game                # T-880: the user's goals (EUDAIMONIA's GOALS); goal T-581 G-2 --lane game: what it serves
   python3 tools/refinement.py propose --cycle R1C2F         # FRM refinement (T-651): the proposal the user picks from
+  python3 tools/gameplan.py apply --cycle R2C2F             # GAMEPLAN (T-894), a dry run: the estimates, and what fits each Field's TEMPO
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
@@ -72,11 +78,12 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   their answer comes back as a note and the ticket returns to In progress for its lane. **Lanes ask lanes the same
   way** (T-653): `ask --to <lane>` heads the note `Requesting Feedback From: @lane-<lane>`; that lane's `mine` says a
   question waits, `asked` lists it, and a session that finds one waiting on its lane answers it with `answer`. Work that
-  needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits.
+  needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits. Its
+  Field's Conductor then signs it (Ready to merge, or Not yet), and it waits on EUDAIMONIA's `/ready` for the user (T-896).
   **A ticket's way** (T-650,
   2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; refinement moves it to *Revolution Backlog*, *Cycle Backlog*
-  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
-  decision are retired names, kept only for history.
+  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Done* (or *Duplicate*,
+  *Cancelled*; *Re-Open* when testing finds it wrong). Ready, Needs decision, Closed and Superseded are retired names, kept for history.
   Off the tailnet (a cloud session) the tool says the tracker is unreachable: read the mirror, change nothing, and say
   what you would have filed in the handoff.
 - **`docs/lineage.md`** is where the ideas came from — three blogs, 2011–2026.

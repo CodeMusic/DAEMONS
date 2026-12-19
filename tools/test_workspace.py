@@ -2,6 +2,7 @@
 """python3 tools/test_workspace.py -- d-Suite 3.5: Markdown into DOCS' blocks, a doc read back, and write_doc never fatal."""
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,6 +43,17 @@ class Blocks(unittest.TestCase):
         self.assertIn("- art at game (question, T-1): which boards?", md)
         self.assertEqual(ws.lines_md([{"speaker": "game", "text": "Hi."}, {"speaker": "hub", "text": "Hello."}]), "**game**: Hi.\n\n**hub**: Hello.")
         self.assertEqual(ws.liner_md({"lines": [{"section": "SOLOS", "text": "art shipped T-9."}, {"text": "Steady."}]}), "- [SOLOS] art shipped T-9.\n- Steady.")
+
+    def test_share(self):
+        sent = []
+        def site(rm, base, path, body=None, **k):
+            sent.append((path, body))
+            return {"doc": {"share": {**body["share"], "fields": ["field-1"]}}}
+        with mock.patch.object(ws.tk, "Redmine"), mock.patch.object(ws.tk, "site", site), mock.patch("builtins.print") as said:
+            ws.main(["doc", "share", "--lane", "game", "DOC-3", "--field", "Worlds", "--band", "MANIFOLD", "--editor", "field:Worlds"])
+        self.assertEqual(sent, [("/api/workspace/docs/DOC-3", {"do": "share", "share": {
+            "everyone": False, "fields": ["Worlds"], "bands": ["MANIFOLD"], "actors": [], "editors": ["field:Worlds"]}})])
+        said.assert_called_with("DOC-3: shared with MANIFOLD, field-1")
 
     def test_write_doc_is_never_fatal(self):
         sent = []

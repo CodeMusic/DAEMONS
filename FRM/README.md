@@ -90,21 +90,50 @@ answer in a reasonable time; both also have a minimal version in the companion a
 ## A ticket's way (the user, 2026-11-25)
 
 ```
-Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Progress -> (Code Review) -> Closed
+Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development -> In Progress -> (Code Review) -> Done
                                                                      \-> Awaiting Feedback -> In Progress
+Done -> Re-Open -> In Progress        Duplicate and Cancelled, from anywhere before Done
 ```
 
 | Status | Means |
 |---|---|
 | **Backlog** | uncategorised; every ticket that was Ready on 2026-11-25 starts here |
+| **Latent Backlog** | a daemon's own idea, asked for by nobody (DRAFT, E-135): `tickets.py new --latent` opens one here. Refinement does not propose it and no channel is handed it, until the user moves it to another backlog on [FRM REFINEMENT](https://eudaimonia.daemons.codemusic.ca/refinement) |
 | **Revolution Backlog** | wanted within this Revolution's cycles |
 | **Cycle Backlog** | drawn from the Revolution Backlog for this cycle: can be assigned and picked up. Unfinished at the cycle's end, it carries into the next cycle, which is then topped up from the Revolution Backlog |
-| **Ready for Development** | a channel is assigned |
+| **Ready for Development** | a channel is assigned, and from R2C2F on GAMEPLAN has estimated it and its Field's TEMPO has room for it |
 | **In Progress** | the channel's agent has started |
-| **Code Review** | needs more eyes: **two other channels' agents** each review the diff and post a note in the ticket (approve, or the changes needed). Also how a ticket asks for the user's own eyes |
+| **Code Review** | needs more eyes: **two other channels' agents**, in turn, each review the diff and post a note in the ticket (approve, or the changes needed); then its Conductor signs it and it waits to be merged (T-896). Also how a ticket asks for the user's own eyes |
 | **Awaiting Feedback** | a question is posted (below); it returns to In Progress with the answer as a comment |
+| **Done** | finished and merged: `close`. Final |
+| **Duplicate** | another ticket has the same work; the two are related: `duplicate T-n --of T-m`. Final |
+| **Cancelled** | the work is no longer needed: `cancel T-n --reason`. Final |
+| **Re-Open** | it was Done, and testing found it wrong: `reopen T-n --reason`. Back with its channel, in the cycle running now; THE METRONOME may wake it, as for one that is Ready |
 
-Blocked, Deferred, Closed and Superseded stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
+**Testing** (T-893; the user, 2026-12-18): a ticket that is Done may say **Does not require testing**, **Testing in progress** or
+**Tested** (`testing T-n --is none`, `progress` or `tested`; `close --testing` says it at once). It is blank until someone
+says, and cleared when the ticket leaves Done. The user changes all of this on the ticket's page in EUDAIMONIA.
+A duplicate or cancelled ticket earns no ARETE and counts in no goal's progress. Tickets finished before T-893 keep **Closed** and
+**Superseded**, read as Done and Duplicate everywhere.
+
+**Waysteps** (DRAFT, T-897; the user, 2026-12-18): a Challenge that looks complex as a whole is divided into Waysteps, the steps on
+the way to it (elsewhere: sub-tickets). A Waystep is a full ticket with its own number, channel, status and review. It starts with its
+Challenge's channel, Quest and cycle, and any of them can be changed. It holds no Waysteps of its own.
+
+- **Open one** with `new --step-of T-n`, or move a ticket there is already with `waystep T-n --of T-m` (`--none` takes it out).
+- **A Challenge is finished last.** It can't be ended while a Waystep is open. When the last one finishes, PRAXIS says so on the
+  Challenge and THE METRONOME wakes its channel, which checks that they work together and then finishes it. It never closes by itself.
+- **Testing** is usually of the Challenge, after that check. A Waystep can be tested on its own where that makes sense.
+- **Work is counted once.** If any Waystep has an estimate, the Waysteps count and the Challenge does not; one without takes the card
+  nearest its siblings' average. If none has one, only the Challenge counts.
+
+**Links** (T-897): `link T-n --to T-m --as relates`, `blocks`, `follows` or `tests`, and `unlink`. `duplicate` names the ticket it repeats.
+
+**Tested together** (T-897): a QA ticket names the tickets it tests (`link T-n --to T-a E-b --as tests`) and they are updated as a set.
+`qa T-n --start` marks its finished tickets Testing in progress; `--passed` marks them all Tested; `--failed E-b --reason "..."` opens
+those again with the reason, and the rest are Tested.
+
+Blocked and Deferred stay; Needs decision becomes Awaiting Feedback. **Made by T-650 on 30 November
 2026**: the new statuses (`FRM/statuses.json`, Backlog the default), every Ready ticket moved to
 Backlog and every Needs decision to Awaiting Feedback; `tickets.py new` opens in Backlog and `ask` sets Awaiting
 Feedback, and EUDAIMONIA's dashboard counts Code Review as work in hand and lists the backlogs as NEXT, nearest first.
@@ -113,7 +142,7 @@ The tracker keeps the name *In progress* (one word changed in five places for no
 **Where a ticket goes** (DRAFT, E-119; the user, 2026-12-17): PRAXIS holds the tickets, and each says which **band**, **Field**
 and **channel** it is with. Product says which band it is for, the band's Navigator which Field, and that Field's Resolution
 Conductor puts it in the current cycle if there is room, or in a backlog. Refinement moves it from the Backlog to the
-Revolution Backlog and the Cycle Backlog (the game plan gives it points); by then it has a channel. The Retro's feedback turns
+Revolution Backlog and the Cycle Backlog; by then it has a channel. GAMEPLAN gives it its estimate and makes it Ready (below). The Retro's feedback turns
 the dials, and the ShowCase shows what was finished. The user changes all three on the ticket's page in EUDAIMONIA, or on
 THE COMPANY page; a Conductor with `tickets.py route T-n --lane theirs --to <lane>`. Work in hand moves only after a yes.
 
@@ -133,10 +162,26 @@ T-879; in the CEREMONIES menu) where a row left alone keeps the proposal. With n
   same number again for the Revolution, chosen the way its next cycle would choose.
 - **On the Monday** a session runs `python3 tools/refinement.py apply --cycle R1C2F --write`, which reads the picks from
   EUDAIMONIA and then shuts them: the cycle before's unfinished tickets carry
-  over, a cycle pick becomes Ready for Development for its channel in the cycle's version, a Revolution pick becomes
-  Revolution Backlog. It refuses to write before the Monday.
+  over, a cycle pick becomes Ready for Development for its channel in the cycle's version (from R2C2F on it goes to the Cycle
+  Backlog, for GAMEPLAN), a Revolution pick becomes Revolution Backlog. It refuses to write before the Monday.
 - Channels then see their cycle first: `tickets.py mine` lists In progress, Code Review, Ready for Development and then
   the backlogs, each ticket with its cycle.
+
+**GAMEPLAN** (DRAFT, T-894; the user, 2026-12-18): from R2C2F (4 January 2027) on, each of the cycle's tickets gets an **Estimate**,
+and as many become Ready for Development as each Field's **TEMPO** has room for. The rest stay in the Cycle Backlog.
+
+- **The daemons vote.** From the Thursday before the cycle, THE METRONOME runs `python3 tools/gameplan.py vote --write` once a day:
+  every daemon of a Field picks a card (1, 2, 3, 5, 8, 13 or 21) for each ticket its Field has in the cycle, with the house's own
+  model. The most picked card is the estimate; on a tie, the higher.
+- **The user may change any of them** before the Monday on [GAMEPLAN](https://eudaimonia.daemons.codemusic.ca/gameplan), an admin's page
+  on EUDAIMONIA (in the CEREMONIES menu), which shows every vote and what would become Ready. It waits for nobody.
+- **On the Monday**, right after refinement's apply, `python3 tools/gameplan.py apply --cycle R2C2F --write` writes the estimates and
+  fills each Field up to its TEMPO (what it finishes a week, times the cycle's weeks). What it carries from the cycle before
+  counts first; then, in order, come tickets that waited in that cycle's backlog, the user's own picks, and the proposal's ranking.
+  A ticket too big for what is left is passed over for a smaller one. A Field with nothing in hand always gets one.
+- **TEMPO is counted in tickets** until a Field has finished one whole cycle of estimated tickets, and in points after that, where a
+  ticket without an estimate counts as that Field's usual one.
+- A missing vote stops nothing. An estimate is changed later on the ticket's own page in EUDAIMONIA.
 
 **Awaiting Feedback.** The agent's comment starts **`Requesting Feedback From: @<account>`**. Tagging the admin
 account asks the user; tagging a channel's account asks that channel's agent, which answers in the ticket, the way sessions
@@ -170,17 +215,30 @@ marked Sure, Likely or Guess, or "I have not worked on this." The answer wakes t
 rounds at most) or settles it: `consult T-n --lane L --to hub --settle "..."`, a note that asks and wakes nobody. Two
 consults open on a ticket at most, one to a channel. Off the tailnet `whoknows` and `recall` read last night's export.
 
-**Code Review, made by T-652 on 1 December 2026**: `tickets.py review T-n --lane L --commit DAEMONS@sha [--commit ...]`
-moves the ticket to Code Review, adds the commits to its Commits field and asks two other channels with T-653's heading,
-the choices *Approve* or *Changes needed*, so the reviewers find it in `mine` and `asked` and AGENTS TALKING shows it.
-Unless named with `--to`, the reviewers are channels that closed tickets in the last week, the fewest questions waiting on
-them first, ties taken in turn by the ticket's number (*the ops channel's DRAFT rule*), never the author's own; `--user`
-asks for the user's own eyes too. Each reviewer answers `tickets.py answer T-n --lane theirs --choice Approve`, or
-`--choice "Changes needed" --text "..."`, which sends the ticket back to In Progress to change and review again;
-asking for review again sets the round before aside, answered or not, so `close` and `asked` count only the latest
-(the docs channel's review of T-652 found the half-answered round).
-`close` refuses a ticket in Code Review until every reviewer has answered (`--unreviewed`, with the reason in `--note`,
-to close it anyway). Not yet on THE DASHBOARD: a Code Review that tags the user is not in WAITING ON YOU.
+**Code Review, made by T-652 on 1 December 2026, in turn and signed since T-896 (the user, 2026-12-18)**:
+
+1. **Asked.** `tickets.py review T-n --lane L --commit DAEMONS@sha [--commit ...]` moves the ticket to Code Review, adds the
+   commits to its Commits field and its pull requests' links to its Pull request field, and asks two other channels with
+   T-653's heading, so they find it in `mine` and `asked` and AGENTS TALKING shows it. The two are whoever was asked longest
+   ago, of the channels THE METRONOME may wake: never the author, and its Conductor only when nobody else is left, since
+   they sign it. `--to` names them instead; `--user` asks for the user's own eyes too.
+2. **Reviewed.** Each answers `tickets.py answer T-n --lane theirs --choice Approve`, or `--choice "Changes needed" --text
+   "..."`, which sends the ticket back to In Progress. Asking again, or pushing to the pull request, starts a new round.
+   A review stuck with a channel that can't be woken is handed to the next in turn; the other's answer stands.
+3. **Signed.** With both approvals its Field's Conductor is asked: *Ready to merge*, or *Not yet* with what is missing. The
+   Conductor's own work, or a Field whose Conductor can't be woken, is signed by another Field's Conductor.
+4. **Merged.** It then waits on EUDAIMONIA's READY TO MERGE (`/ready`) for the user's click. With **AUTO MERGE** on there (off
+   until the user turns it on, and only a person signed in as an admin can), `tools/reviews.py` merges it instead, at
+   the reviewed commit, when every check passed and it merges cleanly. It leaves to the user what is flagged, what changes
+   the daemons' own rules, a branch made by hand, and a repository with no checks (the engine). STOP stops it.
+   **Until T-781's locks are in it merges with the user's own GitHub sign-in, and only the script holds these rules.**
+5. **Done.** `metronome.py tidy` closes the ticket with its commits once every pull request of it is merged.
+
+**Only the user merges it** when a channel flags it, `tickets.py flag T-n --lane L --reason "..."`, or the user marks it on its
+ticket or on READY TO MERGE. A channel can add a reason and never take one away: PRAXIS refuses. A change to the brief, THE
+METRONOME, the review and merge tools, the locks or a CLAUDE.md is the user's without anyone saying so.
+`tools/reviews.py` does all of this with no model, at each `tidy`; run alone it reports and changes nothing. `close` refuses
+a ticket in Code Review until its reviewers have answered (`--unreviewed`, with the reason in `--note`, to close it anyway).
 
 **Agents talking, on the dashboard.** A small widget with the number of active agent-to-agent questions. A click opens
 a modal listing them (**active**, or **all** by a toggle): one row each, thick enough for two lines -- the question,
@@ -270,9 +328,18 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 - `metronome.py due [--usage-5h P --usage-week P]` prints, as JSON, the channels to wake and why (the ticket, and
   whether it is an answered question, a review asked of the channel, or Ready work), and every channel skipped and why.
 - **A channel is due** when, in this order: a question it asked has been answered since its last run; a review or
-  question from another channel waits on it (`asked`); a ticket of its own in this cycle is In progress and nobody has touched
-  it for two days, with no PR of it open (T-876; the user, 2026-12-17); a ticket of its own is Ready for Development in this cycle. One
-  ticket per wake. Backlog and Revolution Backlog never wake anyone.
+  question from another channel waits on it (`asked`); its own pull request no longer merges cleanly (T-896); every Waystep of its Challenge is finished, so the whole waits for its check (T-897); a ticket of its own in this cycle is In progress and nobody has touched
+  it for two days, with no PR of it open (T-876; the user, 2026-12-17); a ticket of its own is Ready for Development in this cycle;
+  and, with none of those, it takes one for itself (below). One ticket per wake. Backlog and Revolution Backlog never wake anyone.
+- **Out of work, a channel takes its own** (T-895; the user, 2026-12-18), in this order: its own ticket in this cycle's
+  Cycle Backlog; its Field's; then the same two from the next cycle, and there only what the user chose: picked for it on
+  REFINEMENT, or placed in it on THE ALMANAC. A proposal nobody answered is never started early, and nothing crosses Fields.
+  An idle owner has its ticket before an idle Field-mate. The ticket becomes the channel's, Ready for Development in the
+  running cycle, with a note saying where it came from. A channel with work of this cycle in hand, or two PRs waiting, takes
+  nothing; nor does anyone until the Monday's refinement and GAMEPLAN are in, and Manual allows only the tickets opted in.
+  Tickets that wait on the user are left. On **Desk channels only** a hardware channel's ticket is never taken.
+- **When a Field has nothing left to take**, its Resolution Conductor sends the user one D-Mail a cycle, naming the top of its
+  Revolution Backlog. Moving any of it into the Cycle Backlog is the user's, the Navigator's part for now; the Field rests.
 - **A channel is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that channel); it is already running; it has two PRs
   or more waiting on the user (back-pressure: the channels never outrun the user's review; new work only, since an answer or a
   review is how those PRs get finished); the day's cap is reached;
@@ -285,7 +352,8 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
   running channel may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
 - `metronome.py tidy` moves what needs no thinking: a merged PR whose ticket is reviewed is closed with its commits;
-  a PR closed unmerged sends its ticket back to In progress with a note; a lock whose session is gone is cleared.
+  a PR closed unmerged sends its ticket back to In progress with a note; a lock whose session is gone is cleared; and it
+  runs `tools/reviews.py`, *Code Review* above: who reviews, who signs, what is ready, and the merge while AUTO MERGE is on.
 - **Running** is known from a lock each channel session writes, `~/.daemons/metronome/<lane>.json` (its session id,
   its ticket, a heartbeat), cross-checked with E-48's presence; a lock without a heartbeat for an hour is stale.
 
@@ -293,7 +361,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
 hour apart, following `tools/metronome_task.md`: `metronome.py tidy`; the plan's use (`get_usage`); `metronome.py due
 --take`, which gives the run one channel and takes its lock; and then **the run itself becomes that channel's session**, in its own
 worktree, titled `Lane <lane>: <ticket> <title>`, with the channel brief. With nothing due it ends. On a cycle's Monday the
-first run also does refinement's apply (`refinement.py apply`).
+first run also does refinement's apply (`refinement.py apply`) and then GAMEPLAN's (`gameplan.py apply`, T-894).
 *The spike (T-764, 2026-12-06)*: a scheduled run is not offered the tool that starts sessions. The design's fallback was a
 task per channel, but eight channels every 20 minutes would be 576 sessions a day, nearly all of them with nothing to do; two tasks
 that each take whichever channel is due are 96, and two is the most that may run at once anyway.
@@ -355,8 +423,8 @@ STOP; they finish the step they are on and end. E-38's STOP buttons on THE DASHB
 
 ### What the user sees
 
-The channels in the sidebar as they work. WAITING ON YOU: the questions (as today) and the PRs reviewed and waiting to
-merge. Each channel's mind on its page. Nothing else changes about how the user works.
+The channels in the sidebar as they work. WAITING ON YOU: the questions (as today) and the PRs reviewed, signed and waiting to
+merge, with every one on its way there on READY TO MERGE. Each channel's mind on its page. Nothing else changes about how the user works.
 
 ### Build, in order
 

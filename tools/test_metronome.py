@@ -11,6 +11,9 @@ os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
+import reviews  # noqa: E402
+
+reviews.turn = lambda *a: []   # tidy calls it, and it writes to PRAXIS: tools/test_reviews.py has its tests
 
 NOW = time.time()
 LANES = ["app", "art", "audio", "docs", "game", "hub", "ops"]
@@ -20,7 +23,7 @@ USER = 99
 
 def issue(key, lane="ops", status="Ready for Development", cycle="R1C2F", n=1, desc="", where="", journals=(), prio="Normal"):
     return {"id": n, "subject": f"{key} A thing to do: now", "status": {"name": status}, "description": desc,
-            "priority": {"name": prio}, "assigned_to": {"name": f"Lane {lane}"}, "fixed_version": {"name": cycle},
+            "priority": {"name": prio}, "author": {"name": "admin"}, "assigned_to": {"name": f"Lane {lane}"}, "fixed_version": {"name": cycle},
             "custom_fields": [{"name": "Ticket", "value": key}, {"name": "Where", "value": where}],
             "journals": list(journals)}
 
@@ -94,6 +97,14 @@ class Candidates(unittest.TestCase):
             cs, _ = cands([issue("T-1", status="In progress", journals=[ask, note("hub", text, "02:00")])])
             self.assertEqual(len(cs), want, text)
 
+    def test_a_conflict_wakes_the_lane_whose_pr_it_is(self):   # T-896
+        i = issue("T-1", lane="docs", status="Code Review")
+        c, _ = m.candidates([i], {}, (), BY_USER, "R1C2F", state(), None, {"T-1"}, {"T-1": "abc"})
+        self.assertEqual([(x["kind"], x["lane"], x["key"]) for x in c], [("conflict", "docs", "conflict:T-1:abc")])
+        self.assertIn("no longer merges cleanly", m.brief(c[0]))
+        i["status"]["name"] = "Done"
+        self.assertEqual(m.candidates([i], {}, (), BY_USER, "R1C2F", state(), None, (), {"T-1": "abc"})[0], [])
+
     def test_a_question_wakes_the_lane_asked(self):
         i = issue("T-1", "ops", status="Code Review")
         cs, _ = cands([i], [("T-1", i, {"to": "hub", "at": "x"}), ("T-1", i, {"to": "user", "at": "x"})])
@@ -146,6 +157,121 @@ class Stalled(unittest.TestCase):   # T-876
         self.assertEqual([c["ticket"] for c in decide(cs)[0]], ["T-1"])
         self.assertEqual(decide(cs, prs={"ops": 2})[0], [])
         self.assertIn("nobody has touched it", m.brief(cs[0]))
+
+
+class Pull(unittest.TestCase):   # T-895
+    FIELD = {"game": "Worlds", "audio": "Worlds", "ops": "Platform", "docs": "Platform", "hub": "Platform", "app": "Companions"}
+
+    def got(self, *issues, picks=None, **k):
+        return m.pulls(issues, "R1C2F", "R1C3H", {} if picks is None else picks, self.FIELD, **k)
+
+    def back(self, key="T-1", lane="ops", n=1, cycle="R1C2F", status="Cycle Backlog", **k):
+        return issue(key, lane, status, cycle, n, **k)
+
+    def test_its_own_then_its_fields_and_never_across(self):
+        cs = self.got(self.back(), self.back("T-2", "docs", 2))
+        self.assertEqual({c["lane"] for c in cs}, {"ops", "docs", "hub"})
+        wake = {c["lane"]: c["ticket"] for c in decide(cs)[0]}
+        self.assertEqual(wake, {"docs": "T-2", "ops": "T-1"})   # hub, as idle, waits: each is its owner's first
+        self.assertEqual([c["lane"] for c in decide(cs[:3], away={"ops": "off shift"})[0]], ["docs"])   # its owner away
+
+    def test_this_cycle_before_the_next_and_priority_within(self):
+        cs = self.got(self.back("T-1", cycle="R1C3H", prio="Urgent"), self.back("T-2", "docs", 2), self.back("T-3", n=3),
+                      self.back("T-4", n=4, prio="High"))
+        mine = sorted((c for c in cs if c["lane"] == "ops"), key=lambda c: c["rank"])
+        self.assertEqual([c["ticket"] for c in mine], ["T-4", "T-3", "T-2", "T-1"])
+
+    def test_of_the_next_cycle_only_what_the_user_chose(self):
+        b = lambda **k: self.back(status="Backlog", cycle="", **k)   # noqa: E731
+        self.assertEqual(self.got(b()), [])   # proposed and unanswered
+        self.assertEqual(self.got(b(), picks={"T-1": {"place": "revolution"}}), [])
+        self.assertEqual(self.got(b(), picks={"T-1": {"place": "cycle", "lane": "app"}})[0]["lane"], "app")
+        self.assertEqual(len(self.got(self.back(cycle="R1C3H"))), 3)   # placed there on THE ALMANAC
+        self.assertEqual(self.got(self.back(cycle="R1C3H"), picks={"T-1": {"place": "later"}}), [])
+        self.assertEqual(self.got(self.back(status="Deferred"), picks={"T-1": {"place": "cycle"}}), [])
+
+    def test_picks_unread_take_nothing_of_the_next_cycle(self):
+        cs = m.pulls([self.back(), self.back("T-2", cycle="R1C3H", n=2)], "R1C2F", "R1C3H", None, self.FIELD)
+        self.assertEqual({c["ticket"] for c in cs}, {"T-1"})
+
+    def test_left_alone(self):
+        self.assertEqual(self.got(self.back(desc="Waits on the user.")), [])
+        self.assertEqual(self.got(self.back(), in_review={"T-1"}), [])
+        self.assertEqual(self.got(self.back(status="In progress")), [])
+        self.assertEqual({c["lane"] for c in self.got(self.back(), busy={"ops"})}, {"docs", "hub"})
+
+    def test_in_hand(self):
+        i = self.back(status="In progress")
+        self.assertEqual(m.in_hand([i], "R1C2F"), {"ops"})
+        self.assertEqual(m.in_hand([i], "R1C2F", {"T-1"}), set())
+        self.assertEqual(m.in_hand([i], "R1C3H"), set())
+
+    def test_last_of_all_and_held_as_new_work(self):
+        cs = self.got(self.back(prio="Urgent"))
+        self.assertEqual([(c["ticket"], c["kind"]) for c in decide(cs + [ready("ops", 2)])[0] if c["lane"] == "ops"], [("T-2", "ready")])
+        ops = [c for c in cs if c["lane"] == "ops"]
+        self.assertEqual(decide(ops, prs={"ops": 2})[0], [])
+        self.assertEqual(decide(ops, settings={"lanes": "manual"})[0], [])
+
+    def test_never_the_same_ticket_twice(self):
+        wake, skip, _ = decide(self.got(self.back()))
+        self.assertEqual(len(wake), 1)
+        self.assertEqual(decide(self.got(self.back()), locks={"art": {"ticket": "T-1"}})[0], [])
+
+    def test_the_engine_and_a_desk_lane(self):
+        self.assertTrue(all(c["engine"] for c in self.got(self.back(lane="game"))))
+        cs = self.got(self.back(lane="game"), self.back("T-2", "audio", 2))
+        self.assertEqual(decide(cs, locks={"art": {"ticket": "T-9", "engine": True}})[0], [])
+        mixed = m.pulls([self.back(lane="app")], "R1C2F", "R1C3H", {}, {"app": "One", "ops": "One"})
+        self.assertEqual(decide(mixed)[0], [])
+        self.assertEqual(len(decide(mixed, settings={"lanes": "every"})[0]), 1)
+
+    def test_not_before_the_mondays_plan_is_in(self):
+        self.assertFalse(m.settled("R1C2F", state()))
+        self.assertTrue(m.settled("R1C2F", {**state(), "groomed": ["R1C2F"]}))
+        self.assertFalse(m.settled(None, state()))
+
+    def test_a_dry_field_is_told_of_once(self):
+        skip = {"ops": "nothing due", "docs": "nothing due", "hub": "PRs", "game": "nothing due"}
+        found = m.dry(skip, {"game"}, self.FIELD)
+        self.assertEqual(found, {"Platform": ["ops", "docs"]})
+        sent, was, leads = [], m.subprocess.run, dict(m.org.CONDUCTORS)
+        m.org.CONDUCTORS.clear()
+        m.org.CONDUCTORS.update(Platform="ops")
+        m.subprocess.run = lambda cmd, **k: sent.append(cmd) or type("R", (), {"returncode": 0})
+        try:
+            st, tix = state(), [self.back("T-7", status="Revolution Backlog", cycle=""), self.back("T-8", "game", 2, status="Revolution Backlog")]
+            for cycle in ("R1C2F", "R1C2F", "R1C3H"):
+                m.tell_dry(found, tix, self.FIELD, cycle, st)
+            self.assertEqual(len(sent), 2)
+            self.assertIn("T-7", sent[0][-1])
+            self.assertNotIn("T-8", " ".join(sent[0]))
+            m.subprocess.run = lambda cmd, **k: type("R", (), {"returncode": 1, "stderr": "no", "stdout": ""})
+            st = state()
+            m.tell_dry(found, tix, self.FIELD, "R1C2F", st)
+            self.assertNotIn("dry", st)   # not sent: the next run tries again
+        finally:
+            m.subprocess.run = was
+            m.org.CONDUCTORS.clear()
+            m.org.CONDUCTORS.update(leads)
+
+    def test_taking_it(self):
+        puts, was = [], (m.tk.Redmine, m.tk.find, m.tk.lane_ids, m.tk.update)
+        rm = type("RM", (), {"statuses": lambda s: {"Ready for Development": 5}, "versions": lambda s, p: {"R1C2F": 9}})
+        i = self.back(lane="hub")
+        m.tk.Redmine, m.tk.lane_ids = (lambda lane: rm()), (lambda r: {"ops": 7})
+        m.tk.find = lambda r, k: ({"identifier": "daemons", "fields": {"Revolution": 3}}, i)
+        m.tk.update = lambda r, k, change, note: puts.append((change, note))
+        try:
+            c = next(c for c in self.got(i) if c["lane"] == "ops")
+            self.assertTrue(m.take(c, "R1C2F"))
+            self.assertEqual((puts[0][0]["assigned_to_id"], puts[0][0]["fixed_version_id"], puts[0][0]["status_id"]), (7, 9, 5))
+            self.assertIn("from channel hub", puts[0][1])
+            i["status"] = {"name": "In progress"}
+            self.assertFalse(m.take(c, "R1C2F"))
+            self.assertEqual(len(puts), 1)
+        finally:
+            m.tk.Redmine, m.tk.find, m.tk.lane_ids, m.tk.update = was
 
 
 class Decide(unittest.TestCase):

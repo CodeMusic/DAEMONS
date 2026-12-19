@@ -13,7 +13,7 @@ You start in the shared checkout, `~/Projects/DAEMONS`. Never edit in it or swit
    plan has a 5-hour window. Add `--usage-credit C`, C being `plan.extraUsage.percentUsed`, only when
    `plan.extraUsage.enabled` is true and that percent is there; otherwise leave `--usage-credit` out (there is then no
    credit check). If the week's use could not be read, leave `--usage-week` out: nobody is woken.
-4. If it says `"refine"`, do refinement's apply first (below).
+4. If it says `"refine"`, do refinement's apply first, and then GAMEPLAN's; if it says `"gameplan"`, do GAMEPLAN's (both below).
 5. If `"wake"` is empty, end at once, in one line. Keep no task list.
 6. Otherwise it names one lane, whose lock is now taken. Give this session its `session_title`
    (`mcp__ccd_session_mgmt__set_session_title`), make your own worktree with `EnterWorktree`, and follow its `prompt`. If you
@@ -23,3 +23,8 @@ You start in the shared checkout, `~/Projects/DAEMONS`. Never edit in it or swit
 `python3 tools/refinement.py apply --cycle CYCLE --write`, which reads the user's picks from EUDAIMONIA, then
 `python3 tools/metronome.py refined CYCLE`. If it stops because the picks could not be read, do neither: never take a page you
 could not read for a page left unanswered. If it says they went in already, run only the second.
+
+**GAMEPLAN's apply** (T-894), right after refinement's, from R2C2F on; for an earlier cycle skip it. Run
+`python3 tools/gameplan.py apply --cycle CYCLE --write` (it may take ten minutes: the daemons vote on what they have not yet), then
+`python3 tools/metronome.py planned CYCLE`. If it stops for any other reason than having gone in already, do not run the second: the
+next run tries again.
