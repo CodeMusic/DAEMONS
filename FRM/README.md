@@ -50,7 +50,9 @@ the month, and it spends a credit. Each call takes off the first planned month a
 Presentations and demos say the long name, with the dates the cycle ran in smaller text beneath it. Each cycle is a
 version in PRAXIS (T-582's "a version per loop"), and every ticket reviewed in a demo carries its cycle. **Made by
 T-647**: a version of the cycle's short name in each of the four projects (one shared across projects needs an admin),
-due on its Sunday, its long name and dates in the description; R1's three were made on 30 November.
+due on its Sunday, its long name and dates in the description; R1's three were made on 30 November. On EUDAIMONIA
+a version reads **Cycle** and a ticket's tracker reads **Kind** (T-710, the user's pick, DRAFT); the tools and the API keep
+`version` and `tracker`.
 
 ```sh
 python3 tools/tickets.py cycle                                # the cycle now, its dates, its tickets in every project
