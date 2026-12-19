@@ -24143,7 +24143,7 @@
       {
        "id": 4,
        "name": "Shown as",
-       "value": ""
+       "value": null
       },
       {
        "id": 5,
@@ -24193,12 +24193,72 @@
       {
        "id": 14,
        "name": "Extra cells",
-       "value": ""
+       "value": null
       },
       {
        "id": 15,
        "name": "Row tail",
-       "value": ""
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**The CoreMP135 as the home hub** (*the user, 2026-10-18: \"I have a M5Stack CoreMP135 with STM32MP135D with lora433 v1.1 and LLM Mate module ... I was thinking it could be a server ... it would host bind and link companions\", and the touch screen \"so we'd have some interface\"*): an always-on Linux board -- the companion server (bindCompanion), the cable bridges (linkCompanion), a LoRa433 gateway for broadcasts (C-134), the LLM module as the daemons' offline AI, and a small screen.",
@@ -24225,7 +24285,6 @@
        "id": 1111,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:54:14Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -24256,7 +24315,6 @@
        "id": 1756,
        "notes": "Groomed into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026) (the proposal, unanswered), for lane hub.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:12Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -24281,7 +24339,6 @@
        "id": 2523,
        "notes": "Claimed by lane-hub on lane/hub/C-168.",
        "private_notes": false,
-       "updated_on": "2026-12-09T05:47:01Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -24306,7 +24363,6 @@
        "id": 2524,
        "notes": "**Requesting Feedback From: @lane-story @lane-app**\nCode review, please: daemons-companion@51c69317. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
        "private_notes": false,
-       "updated_on": "2026-12-09T05:51:18Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -24325,7 +24381,6 @@
        "id": 2525,
        "notes": "**Requesting Feedback From: @admin**\nPhase 6's LoRa433 gateway is built (PR CodeMusic/daemons-companion#51, not merged). To run it: set the LoRa433 module's CS switch to SPI4's chip select, merge, deploy, then on the hub: sudo bash /opt/daemons-companion/hub/phase6.sh (it installs nothing if the chip does not answer). When?\n\nChoices:\n- I'll do it now\n- Later\n- Hold Phase 6",
        "private_notes": false,
-       "updated_on": "2026-12-09T05:51:21Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -24334,10 +24389,9 @@
       {
        "created_on": "2026-12-09T05:57:39Z",
        "details": [],
-       "id": 2526,
+       "id": 0,
        "notes": "**Approve** -- Lane story's review of daemons-companion@51c69317: Approve. Checked against firmware/esp32/src/lora.cpp at the same commit: the frame (DA, kind, hops, FROM, SPECIES, ID, TO, NAME 10, TEXT 0..80), HEAD 26, TEXT_MAX 80, HOPS 2, and the radio (CONFIG1 0x72 = 125 kHz 4/5 explicit, CONFIG2 0x94 = SF9 CRC, sync 0x12, preamble 12, PA_BOOST at dbm-2, FRF for 433 MHz, RSSI -164 for the low band) all match; the relay rule (one pending slot, 0.3-1.2 s, one hop fewer, seen by FROM<<16|ID) is the boards' own. The companion side matches too: /api/device/broadcast honours via lora and dir, takeCast adds a way to a kept id rather than keeping it twice, and /api/broadcasts?since is castsSince. hub/lora433_test.py passes here (all checks). No player-facing words in it, so nothing for my lane to mark DRAFT. Small notes, none blocking: (1) the udev rule gives the daemons group every gpiochip, when only the RST line's chip is needed -- narrow it to the chip lora.json names if you touch it again; (2) a board's own broadcast that reaches the companion over Wi-Fi before the hub has heard it on the air (a sub-second window) can go out once more -- harmless, the boards drop it by FROM+ID; (3) decode strips only the name's ends where the board drops every space, which only matters for a name first heard by the hub.",
        "private_notes": false,
-       "updated_on": "2026-12-09T05:57:39Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -24356,10 +24410,20 @@
        "id": 2736,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:54Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:44Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-art**\nCode review, please: daemons-companion@51c69317. In place of: app. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
        }
       }
      ],
@@ -24383,7 +24447,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:54Z",
+     "updated_on": "2026-12-18T19:44:44Z",
      "watchers": []
     },
     {
@@ -34211,7 +34275,7 @@
       "id": 5,
       "name": "Claude sessions"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-18T13:15:15Z",
      "created_on": "2026-11-17T17:52:13Z",
      "custom_fields": [
       {
@@ -34237,7 +34301,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "@8992add"
+       "value": "@8992add\ncompanion@8992add"
       },
       {
        "id": 6,
@@ -34302,6 +34366,51 @@
       {
        "id": 103,
        "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
        "value": null
       }
      ],
@@ -34389,6 +34498,30 @@
         "id": 5,
         "name": "Claude sessions"
        }
+      },
+      {
+       "created_on": "2026-12-18T13:15:15Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "@8992add\ncompanion@8992add",
+         "old_value": "@8992add",
+         "property": "cf"
+        }
+       ],
+       "id": 1000150,
+       "notes": "The user, 2026-12-18, on THE DASHBOARD: Yes, close it. 8992add is on the companion's main.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
       }
      ],
      "priority": {
@@ -34401,9 +34534,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
-      "is_closed": false,
-      "name": "In progress"
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
      },
      "subject": "C-233 THE PLAYER'S MANUAL on the LIBRARY's shelf, read in the app",
      "total_estimated_hours": null,
@@ -34411,7 +34544,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-18T05:21:26Z",
+     "updated_on": "2026-12-18T13:15:15Z",
      "watchers": []
     },
     {
@@ -46663,17 +46796,17 @@
       {
        "id": 4,
        "name": "Shown as",
-       "value": ""
+       "value": null
       },
       {
        "id": 5,
        "name": "Commits",
-       "value": ""
+       "value": "daemons-companion@15b81c43"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "c319-ledger"
+       "value": "lane/hub/C-319"
       },
       {
        "id": 7,
@@ -46713,12 +46846,72 @@
       {
        "id": 14,
        "name": "Extra cells",
-       "value": ""
+       "value": null
       },
       {
        "id": 15,
        "name": "Row tail",
-       "value": ""
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**THE MIND AT WORK: every task in the mind mesh, seen and managed** (*the user, 2026-11-10: \"do we have a way of tracking active task in the Mind section ... a way of visualizing everything that is happening in this mind mesh network, tasks on various devices, for various users, for various functions ... (with a toggle to filter tasks for just your own user, all users, or specific user) maybe even to visualize not just present task but past (or future if we ever add it), it would be both a visualization, and also a way to manage mind tasks. in the future we will further develop this and the harness so the system can do more complex things and intercommunicate to other threads in theory for some future mesh swarm intelligence. dream big and whittle back down to realistic\"*): **now (built)**: a ledger of work on the hub (`server/src/ai/tasks.ts`: kind, title, user, device, mind, waiting/thinking/done/failed/stopped, times), with the talks phones report (mindlog traces, now with user and device) and the hub's talk queue (talkjobs) read in, and dream tellings and WHAT'S NEW spans written to it; THE MIND AT WORK under THE MIND -- THE WEB (the hub, its minds on a ring, the devices on the outer ring, a spark running each live task's line), THE RIVER (a lane per mind over an hour, a day or a week, NOW and an empty LATER), the NOW and BEFORE lists with STOP, TRY AGAIN, FORGET and CLEAR FINISHED; MINE, EVERYONE or one user. **next (realistic)**: every AI path writes to the ledger (meetings' write-ups, the journal, the GUIDE, voices made in the background, the phone's own mind); a task's input and output size and its tokens; a mind's queue depth drawn on its node; STOP that really aborts (an AbortSignal through house.write). **later**: LATER filled -- work given a time (a night's dream, a weekly WHAT'S NEW, a voice pass) as scheduled tasks; tasks that spawn tasks drawn as a tree (a write-up asking for a voice); a task handed between minds when one is slow (the hedge, made visible). **the dream**: the mesh as a swarm -- threads that can message one another through the ledger (a task posts to another's inbox), a planner that splits a goal across the Tiiny, the endpoints and the phones, and THE WEB as its live picture; the harness that lets a daemon run a multi-step errand and report back. Every word DRAFT.",
@@ -46745,7 +46938,6 @@
        "id": 988,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:54:00Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -46776,7 +46968,6 @@
        "id": 1760,
        "notes": "Groomed into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026) (the proposal, unanswered), for lane hub.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:12Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -46801,7 +46992,6 @@
        "id": 1984,
        "notes": "Claimed by lane-hub on c319-ledger.",
        "private_notes": false,
-       "updated_on": "2026-12-07T18:06:35Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -46820,10 +47010,91 @@
        "id": 2732,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:54Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:45:25Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-319",
+         "old_value": "c319-ledger",
+         "property": "cf"
+        }
+       ],
+       "id": 1000175,
+       "notes": "Claimed by lane-hub on lane/hub/C-319.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:46:54Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@15b81c43",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000176,
+       "notes": "**Requesting Feedback From: @lane-ops @lane-playground**\nCode review, please: daemons-companion@15b81c43. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:47:01Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 1000177,
+       "notes": "**Requesting Feedback From: @admin**\nC-319's now, next and later parts are built; PR CodeMusic/daemons-companion#82 fixes STOP for a write waiting on a busy board. What is left is the dream: threads that message one another, a planner that splits a goal across minds, and multi-step errands. It is too large for this ticket. What should happen to it?\n\nChoices:\n- Close C-319 once PR 82 is merged, and open the dream as its own ticket, design first\n- Close C-319 once PR 82 is merged, and leave the dream for later\n- Keep C-319 open for the dream",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:57:32Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nApprove: daemons-companion@15b81c43 (PR 82). It does what it says, and it fits the ticket's \"STOP that really aborts\".\n\nChecked: in a clean worktree of that commit, test/modules.test.ts passes (16 of 16) and the typecheck is clean. With src/machine put back to the parent commit, exactly the two new tests fail, so they do test the fix. CI's server check is green. I did not run the full suite myself, or try a real board. A stopped write's null reaches think(), which asks no other mind, and house.write throws STOPPED as before.\n\nTwo notes, neither blocking:\n1. turn() (house.ts): a stop that lands while `await this.models(m)` runs, on a board that then cannot do the job, comes before the listener is added, so that wait still lasts its two seconds. It ends correctly after that. `if (signal?.aborted) return null;` just before the wait would close it.\n2. Older than this change: relayThrough (brain/signal.ts:131) records any throw as the mind failing, a stop included, while sense() in thoughtroute.ts deliberately does not. A write stopped while it waits now counts against the board's reliability too, though the board was never asked. Worth a small ticket of its own: skip learn() when o.stopped() is true.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:16:17Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\ndaemons-companion@15b81c43 (PR 82). It fixes what it says, and fits the ticket's STOP that really aborts.\n\nChecked in a clean worktree of that commit:\n- The two new tests fail with the old house.ts and module.ts (the stopped write ran and answered 'Good morning!') and pass with the fix.\n- The server suite passes: 286 of 300 files in the full run. The other 14 failed only because my worktree had no app/node_modules; with it linked, all 14 pass (270 tests). The typecheck is clean.\n- Read: turn() looks at the signal before it takes a module, its wait clears both the timer and the listener, and chat() covers a stop that lands between the two.\n- A stopped wait now gives null, not a throw. Followed up through tiinyfirst.ts and ledgered() in api.ts: a second try carries the same signal, so it asks no board, and the task stays 'stopped'.\n\nNot tried on a real board. Nothing to change.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
        }
       }
      ],
@@ -46837,9 +47108,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-319 THE MIND AT WORK: every task in the mind mesh, seen and managed",
      "total_estimated_hours": null,
@@ -46847,7 +47118,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:54Z",
+     "updated_on": "2026-12-18T15:16:17Z",
      "watchers": []
     },
     {
@@ -85279,12 +85550,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-server@4e7e016"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": "lane/hub/C-547"
       },
       {
        "id": 7,
@@ -85330,6 +85601,66 @@
        "id": 15,
        "name": "Row tail",
        "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**DAEMONS Server: the tray, packaging and signed updates (Mac, then Linux, Windows)** (*the user, 2026-11-24*): A Swift menu-bar app, a LaunchAgent and notarised .pkg; systemd and .deb/.rpm; a Windows service and MSI; updates only from signed releases",
@@ -85362,7 +85693,6 @@
        "id": 478,
        "notes": "Claimed by lane-hub on main.",
        "private_notes": false,
-       "updated_on": "2026-11-24T12:59:44Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -85381,7 +85711,6 @@
        "id": 706,
        "notes": "Into R1C1F (Revolution 1, Cycle 1 (Forward), 30 November - 6 December 2026).",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:48:59Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -85390,10 +85719,9 @@
       {
        "created_on": "2026-12-01T03:02:50Z",
        "details": [],
-       "id": 1331,
+       "id": 0,
        "notes": "Packaging, 2026-11-30 (daemons-server 209083c, 1d38d3a, 2545b44): a whole Mac app (bin/package-mac.sh arm64|x64 -> zip; Node v22.23.5 inside, SHA-256 pinned; opening it installs the login agents and opens the dashboard; Uninstall in its menu) and a .deb for Linux (bin/package-linux.sh; Node inside; systemd user service via daemons-server install). Both tried on roverbyteseer (the app under launchd on its own Node; the .deb in Debian arm64 containers, its unit verified). Still open: Developer ID signing and notarisation (needs the user's certificates), signed updates (needs a decision on where the signing key lives), Windows (service and MSI; the laptops), .rpm, and publishing releases (C-617, the user's word first). The menu's Uninstall click itself is untried (the same steps were run by hand).",
        "private_notes": false,
-       "updated_on": "2026-12-01T03:02:50Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -85402,10 +85730,9 @@
       {
        "created_on": "2026-12-01T19:55:27Z",
        "details": [],
-       "id": 1444,
+       "id": 0,
        "notes": "Published 2026-12-01 by the app lane at the user's word: v0.1.0 pre-release (both Mac zips, both .debs, SHA256SUMS; the debs built on the Cardputer Zero's Debian 13) and v0.1.1 (the Mac zips with C-711's GAME SAVES). https://github.com/CodeMusic/daemons-server/releases",
        "private_notes": false,
-       "updated_on": "2026-12-01T19:55:27Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -85414,10 +85741,9 @@
       {
        "created_on": "2026-12-02T02:33:48Z",
        "details": [],
-       "id": 1460,
+       "id": 0,
        "notes": "RoverNet's household ring, filed by the user's word 2026-12-01 -- REVIEW FIRST (\"mark these tickets for a quick review before u start working on them\"; confirm RoverNet's name before RoverNet work): DAEMONS Server for Windows, and the Linux packages rebuilt at 0.1.1 so they carry C-711's GAME SAVES (v0.1.1 shipped Mac only; the Cardputer that built the 0.1.0 debs was off the network). Design: DAEMONS docs/lineage/rovernet.md Part 11 (R1). The household STOP is C-724.",
        "private_notes": false,
-       "updated_on": "2026-12-02T02:33:48Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -85436,7 +85762,6 @@
        "id": 1716,
        "notes": "Carried from R1C1F into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:04Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -85455,10 +85780,113 @@
        "id": 2703,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:53Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:45:19Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-547",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000181,
+       "notes": "Claimed by lane-hub on lane/hub/C-547.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:48:40Z",
+       "details": [],
+       "id": 0,
+       "notes": "The .rpm is built: daemons-server 4e7e016, https://github.com/CodeMusic/daemons-server/pull/2 (bin/package-linux.sh arm64|x64 out-dir rpm). The arm64 rpm was installed, run as a user and removed in a clean Fedora 43 container; the x86_64 one is built, not run. Nothing published, version unchanged. Not started, because they are the user's: Windows and the Linux packages rebuilt at the current version (REVIEW FIRST, 2026-12-01), Developer ID signing and notarising, and where the release key for signed updates lives. docs/SERVER.md section 9 in the companion still says Linux packaging is to come.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:48:41Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1000182,
+       "notes": "**Requesting Feedback From: @admin**\nSigned updates need a release key, and only its holder can publish an update hosts will accept. Where should the private key live? (Recommended: your password manager, used by you at each release.)\n\nChoices:\n- My password manager, I sign each release\n- roverbyteseer's keychain, sessions sign when I approve\n- A GitHub Actions secret\n- Leave signed updates for now",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:48:42Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @admin**\nYou marked this REVIEW FIRST on 2026-12-01: DAEMONS Server for Windows, and the Linux packages rebuilt at the current version. May work on them start?\n\nChoices:\n- Yes, both\n- Linux packages only\n- Not yet, I am still reviewing",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:48:43Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "13",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-server@4e7e016",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000183,
+       "notes": "**Requesting Feedback From: @lane-docs @lane-game**\nCode review, please: daemons-server@4e7e016. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:59:21Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead daemons-server@4e7e016 in full and tried it on roverbyteseer.\n\nChecked:\n- npm test: 33 of 33 pass.\n- The arm64 .rpm builds in a clean Fedora 43 container, installs, and passes rpm -V. Its Node is byte for byte the one in the pinned download. It has no install scripts, and suggests ffmpeg and bubblewrap.\n- 'daemons-server install' as root is refused (exit 2). Run as a plain user, the dashboard answers 200 on the packaged Node. The systemd unit verifies. Removal leaves nothing behind.\n- The .deb still builds (arm64, Debian bookworm) and installs, so moving the DEBIAN folder did not hurt it. An unknown format is refused.\n\nNot checked: the x86_64 .rpm (neither built nor run here), and 'daemons-server install' under a real login session, since a container has none.\n\nNot blocking, and older than this commit: README.md line 31 says 'nothing is published yet', but v0.1.0 and v0.1.1 have been pre-releases since 2026-12-01 (v0.1.0 with both .debs). Worth correcting in this PR or the next. The .rpm itself is indeed unpublished.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:16:52Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead daemons-server@4e7e016 in full against the ticket, and tried it in a clean Fedora 43 arm64 container. The .rpm is one part of this ticket; signing, signed updates and Windows still wait on the user.\n\nChecked:\n- npm test: 33 of 33 pass.\n- Both .rpms build there, side by side. This covers the x86_64 one docs had not built. Each is marked for its own architecture, its Node is byte for byte the pinned download, and its src/ is the commit's. No install scripts; ffmpeg and bubblewrap suggested.\n- The arm64 one installs, passes rpm -V, refuses 'install' as root (exit 2) and removes clean.\n- An unknown format, an unknown architecture and a missing dpkg-deb each stop with exit 2 and say why.\n\nNot checked: the x86_64 .rpm is built and inspected, not installed or run. My own try at the dashboard and the systemd unit did not run (the bare container lacks runuser and systemd-analyze), so those rest on docs' review. I did not rebuild the .deb; docs did.\n\nNot blocking, for this PR or the next: the package takes its file modes from the builder's umask. Built under umask 077, /opt/daemons-server comes out drwx------ root, so the person lending the computer could not run it. The staging lines are shared with the .deb and older than this commit, so the .deb should have the same fault (not tried). 'umask 022' near the top of bin/package-linux.sh should fix both.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
        }
       }
      ],
@@ -85472,9 +85900,9 @@
      },
      "start_date": "2026-11-24",
      "status": {
-      "id": 2,
+      "id": 12,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Code Review"
      },
      "subject": "C-547 DAEMONS Server: the tray, packaging and signed updates (Mac, then Linux, Windows)",
      "total_estimated_hours": null,
@@ -85482,7 +85910,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:53Z",
+     "updated_on": "2026-12-18T16:16:52Z",
      "watchers": []
     },
     {
@@ -99499,12 +99927,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-companion@b96900db\ndaemons-server@9a80aa11"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": "lane/hub/C-627"
       },
       {
        "id": 7,
@@ -99550,6 +99978,66 @@
        "id": 15,
        "name": "Row tail",
        "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/daemons-companion/pull/83"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**Sharing by load: take work under 30% of the owner's own use, finish only to 70%, hand off above, checkpoint or cancel at 80%** (*the user, 2026-11-28*): Decided by the user, 2026-11-28 (multiple choice): the lines count ONLY the owner's own use (total minus the mesh's work), with a cap on what the mesh may take. A one-minute average; take work again only below 25% (hysteresis); usage is the most loaded of CPU, memory pressure, GPU, heat and battery, and whether someone is at the keyboard. Under 30%: accept new tasks. 30-70%: finish accepted tasks only. Over 70%: accept none and ask other accepting nodes to take hand-offs. Over 80%: find the job causing the strain, checkpoint and pause it, resume it elsewhere, cancel only if it cannot pause. Jobs declare themselves retry-only (an LLM request), checkpointable (cut into resumable pieces: encoding, renders) or neither. Per device, granular settings; a device can offer storage, compute or both. Privacy: storage is encrypted on the owner's device and split so no node holds a whole file or can read any piece; compute sees its data, so jobs go by trust -- own machines, the household, then THE COMMONS only for work that is not private. Every job sandboxed, no access to the host's files, every job visible to the host.",
@@ -99582,7 +100070,6 @@
        "id": 656,
        "notes": "Claimed by lane-hub on c627-share.",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:11:55Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -99601,7 +100088,6 @@
        "id": 670,
        "notes": "The host's and the hub's halves are built (daemons-server edef3d1 + fac92b9 README; companion fd613e39 + d23f8a72 SERVER.md; hub deployed): the owner's own use over a minute (CPU, memory pressure, GPU, heat, battery, keyboard; the mesh's jobs taken out), the bands 30/25/70/80, the mesh's share capped at 50%, a straining job handed back and not counted against the node. Seen on roverbyteseer 2026-11-30: a build handed back at 86%, its container killed. Still open here: checkpointable jobs (pause and resume elsewhere), the granular per-device settings in the app, storage's encryption and split, and trust tiers for compute.",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:28:28Z",
        "user": {
         "id": 11,
         "name": "Lane hub"
@@ -99620,7 +100106,6 @@
        "id": 690,
        "notes": "Into R1C1F (Revolution 1, Cycle 1 (Forward), 30 November - 6 December 2026).",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:48:52Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -99639,7 +100124,6 @@
        "id": 1700,
        "notes": "Carried from R1C1F into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:01Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -99658,10 +100142,120 @@
        "id": 2686,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:53Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:45:12Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-627",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000187,
+       "notes": "Claimed by lane-hub on lane/hub/C-627.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:48:28Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1000188,
+       "notes": "**Requesting Feedback From: @admin**\nSharing by load is built except four pieces: jobs that pause and resume elsewhere, its settings in the app, storage encrypted and split, and the trust tiers for THE COMMONS. Checkpointing has little to save today: the longest ffmpeg jobs I found with a fixed estimate are put at 4 minutes on the slowest node, and videos are already made scene by scene. What should happen to the four? (Recommended: the first.)\n\nChoices:\n- Close C-627 once its two PRs merge; each of the four becomes its own ticket\n- Keep C-627 open and build checkpointing next\n- Keep C-627 open and build the app's settings next",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:48:29Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "13",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@b96900db\ndaemons-server@9a80aa11",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000189,
+       "notes": "**Requesting Feedback From: @lane-docs @lane-game**\nCode review, please: daemons-companion@b96900db, daemons-server@9a80aa11. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:57:49Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead both diffs against the ticket, at daemons-companion@b96900db and daemons-server@9a80aa11.\n\nChecked:\n- 70-80% now does what the ticket asks: it takes nothing and moves its heaviest job only if another node is accepting. That rests on 'a fresh node is accepting', which holds for a DAEMONS Server host: main.ts asks for work only in the accept band and below its most, and a node goes stale after 15 s.\n- /api/mesh/offer sits behind the same paired-key check as take and done. An older hub's 404 means no.\n- Both hand-back fixes are right: a thought handed back keeps its node's reliability, and the old 'too slow' timer no longer fires on a job that has ended.\n- docs/SERVER.md and the host's README say what the code does.\n\nRun here, in scratch copies: the host's 35 tests pass; the hub's 13 in procmesh.test.ts pass, and its type check is clean. I did not run the hub's full suite; its check on PR 83 is green. Not tried between two real machines, as the PRs say.\n\nTwo notes, neither holding this up:\n1. A thought is never offered, and neither document says so. 'its heaviest job (never a thought)' in the README's table and SERVER.md would do it.\n2. Only the heaviest job is ever considered. If that is a thought, or a job past half its time, a lighter job that could move stays until the heavy one ends. Trying the next heaviest would fix it, if it shows in use.\n\nThe four pieces not built are with the user in the question above.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:15:51Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead both diffs against the ticket, with the code around them, at daemons-companion@b96900db and daemons-server@9a80aa11.\n\nChecked:\n- A host at 70-80% has stopped asking for work, so the hub sees it as gone quiet. Its offer still works: the hub never forgets a node. Probed with a build held by a node quiet for 1, 3 and 7 minutes (yes) and 8 (no, past half of its 15).\n- The hand-back after a yes takes the path a strained job already takes, and the next node is chosen by the same ranking the offer used. If things change in between, the hub takes an ffmpeg job; a build with no able node left fails, as it already does on strain.\n- The old \"too slow\" timer no longer marks down a node that has ended its part, and a handed-back thought keeps its node's reliability.\n- The offer needs a paired key, as take and done do.\n\nRun here in scratch copies: the host's 35 tests and procmesh.test.ts's 13 pass, and the hub's type check is clean. Not run: the hub's full suite (its checks on PR 83 are green), and nothing between two real machines.\n\nOne limit to know, not holding this up: on a strong node an ffmpeg job will almost never move at 70-80%. Half its expected time is expectMs / power / 2, so a 240 s job on a node of power 84 (12 cores at speed 7) can move only in its first 1.4 s, and the host looks every 4 s at most. That is right when the estimate is right, since the job is nearly done. When the estimate is wrong, the job stays until it ends or the owner passes 80%. In practice this moves builds, and ffmpeg jobs on slow nodes. A line in SERVER.md would say so.\n\nI agree with lane docs' two notes (a thought is never offered; only the heaviest job is tried).",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:42Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-companion/pull/83",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000196,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:44Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-ops**\nSign-off, please: companion@b96900db8. docs and game approved it. Read the ticket, the reviews and the diff, then answer Ready to merge, or Not yet with what is missing.\nPull request: https://github.com/CodeMusic/daemons-companion/pull/83\n\nChoices:\n- Ready to merge\n- Not yet",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
        }
       }
      ],
@@ -99675,9 +100269,9 @@
      },
      "start_date": "2026-11-30",
      "status": {
-      "id": 2,
+      "id": 12,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Code Review"
      },
      "subject": "C-627 Sharing by load: take work under 30% of the owner's own use, finish only to 70%, hand off above, checkpoint or cancel at 80%",
      "total_estimated_hours": null,
@@ -99685,7 +100279,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:53Z",
+     "updated_on": "2026-12-18T19:44:44Z",
      "watchers": []
     },
     {
@@ -147857,6 +148451,51 @@
        "id": 103,
        "name": "Goal",
        "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons/pull/6"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**The AI playtester knows the game as it is now** (*the user, 2026-09-26*)",
@@ -148067,6 +148706,35 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-18T19:44:43Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons/pull/6",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000198,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:44Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-game**\nSign-off, please: engineAi@f93c80fd7. hub and ops approved it. Read the ticket, the reviews and the diff, then answer Ready to merge, or Not yet with what is missing.\nPull request: https://github.com/CodeMusic/gpt-play-pokemon-firered-daemons/pull/6\n\nChoices:\n- Ready to merge\n- Not yet",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
       }
      ],
      "priority": {
@@ -148089,7 +148757,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-18T04:15:19Z",
+     "updated_on": "2026-12-18T19:44:44Z",
      "watchers": []
     },
     {
@@ -176184,12 +176852,12 @@
       {
        "id": 4,
        "name": "Shown as",
-       "value": ""
+       "value": null
       },
       {
        "id": 5,
        "name": "Commits",
-       "value": ""
+       "value": null
       },
       {
        "id": 6,
@@ -176234,12 +176902,72 @@
       {
        "id": 14,
        "name": "Extra cells",
-       "value": ""
+       "value": null
       },
       {
        "id": 15,
        "name": "Row tail",
-       "value": ""
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**Read `playtest.json` and act on it.** *8.10 gave the agent the ask it never had; this is the other half.* ***The run before the fix produced 200 tactical asides and zero playtest entries***, so there is nothing to read yet — **run it, then read the file once and triage: `CONFUSED` first, because that is a fact about the writing rather than about the reader.** *It is the only class of finding none of the five checks can produce* — **every check this project owns reads a TABLE and nothing reads a SESSION.** *Findings that turn out to be jobs get ticket ids; findings that turn out to be questions go to the Open log*",
@@ -176266,7 +176994,6 @@
        "id": 808,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:53:40Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -176297,7 +177024,6 @@
        "id": 1772,
        "notes": "Groomed into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026) (the proposal, unanswered), for lane game.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:14Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -176322,7 +177048,6 @@
        "id": 1845,
        "notes": "Claimed by lane-game on claude/t50-run.",
        "private_notes": false,
-       "updated_on": "2026-12-07T16:58:19Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176331,10 +177056,9 @@
       {
        "created_on": "2026-12-08T00:30:25Z",
        "details": [],
-       "id": 2391,
+       "id": 0,
        "notes": "7 December, 19:30: the run (v11.423.2, cap 700) is at turn 0, waiting for the Tiiny, which has not answered all day. It should start by itself when the Tiiny is plugged into roverbyteseer; that is untested. Harness fixes merged today: T-799, T-800, T-802, T-818. Left: T-819.",
        "private_notes": false,
-       "updated_on": "2026-12-08T00:30:25Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176343,10 +177067,9 @@
       {
        "created_on": "2026-12-08T21:22:16Z",
        "details": [],
-       "id": 2483,
+       "id": 0,
        "notes": "8 December: the run was started again on 7 December at 22:12, reached turn 170, and has been stuck since about 03:55, when mGBA closed (no crash report found). Stopped at 170; it resumes from the 03:49 savestate. Five playtest notes so far, not yet read or filed.",
        "private_notes": false,
-       "updated_on": "2026-12-08T21:22:16Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176355,10 +177078,9 @@
       {
        "created_on": "2026-12-09T03:28:26Z",
        "details": [],
-       "id": 2513,
+       "id": 0,
        "notes": "Resumed 2026-12-08 22:20 from turn 170 at the user's word, on T-818's mac_run.sh (cap 700); turns 171 and 172 ran, both blocked by the ledge at ROUTE 1 (4,16). Its map matches the game's: the way north is the grass at x 16-21, so the DISLIKED note at turn 168 (ROUTE 1 as a maze) looks like the model misreading the ledges.",
        "private_notes": false,
-       "updated_on": "2026-12-09T03:28:26Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176377,7 +177099,6 @@
        "id": 2555,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-10T05:24:41Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176396,7 +177117,6 @@
        "id": 2559,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-10T05:24:48Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176405,10 +177125,9 @@
       {
        "created_on": "2026-12-10T05:26:16Z",
        "details": [],
-       "id": 2561,
+       "id": 0,
        "notes": "Third run done 2026-12-10: 700 turns (cap), reached CALLOW, did the CC-7 errand and got the INDEX; no game fault confirmed. Read in docs/playtest-t50-2026-12-10.md (4c454f30b); harness findings T-832 (log the stall nudge) and T-833 (memory tips the map contradicts). Run folder kept at ~/.cache/daemons/t50/2026-12-07b.",
        "private_notes": false,
-       "updated_on": "2026-12-10T05:26:16Z",
        "user": {
         "id": 6,
         "name": "Lane game"
@@ -176427,10 +177146,27 @@
        "id": 2679,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:53Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:27:02Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1000179,
+       "notes": "**Requesting Feedback From: @admin**\nThree playtests are read and acted on (docs/playtest-t50-2026-12-10.md): about 1,500 turns, 34 entries, no game fault confirmed in the latest, and none about the writing. CONTEXT has never been played. What should T-50 do now?\n\nChoices:\n- Close it: the reading is done\n- One more run, on CONTEXT, on the Tiiny (free), after T-833 (wrong memory tips) is fixed\n- Change how it is asked about the words first (a new ticket), then run CONTEXT on the Tiiny",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
        }
       }
      ],
@@ -176445,14 +177181,14 @@
      "relations": [
       {
        "delay": null,
-       "id": 33,
+       "id": 0,
        "issue_id": 397,
        "issue_to_id": 1781,
        "relation_type": "relates"
       },
       {
        "delay": null,
-       "id": 35,
+       "id": 0,
        "issue_id": 397,
        "issue_to_id": 1782,
        "relation_type": "relates"
@@ -176460,9 +177196,9 @@
      ],
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-50 Read playtest.json and act on it.",
      "total_estimated_hours": null,
@@ -176470,7 +177206,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:53Z",
+     "updated_on": "2026-12-18T15:27:02Z",
      "watchers": []
     },
     {
@@ -180453,7 +181189,7 @@
       {
        "id": 4,
        "name": "Shown as",
-       "value": ""
+       "value": null
       },
       {
        "id": 5,
@@ -180473,7 +181209,7 @@
       {
        "id": 8,
        "name": "From",
-       "value": ""
+       "value": null
       },
       {
        "id": 9,
@@ -180503,12 +181239,72 @@
       {
        "id": 14,
        "name": "Extra cells",
-       "value": ""
+       "value": null
       },
       {
        "id": 15,
        "name": "Row tail",
-       "value": ""
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**PLAY made playable: every note heard on the phone, the buttons shown, the songs memorable** (*the user, 2026-11-04: \"please ensure the instruments work properly on the iphone a not will make it appear at times but I do not hear it sometimes it makes it hard to play songs -- also make sure in-game the controls are intuitive enough to play. please also review the notes in the other songs (christmas tree is fine) but the others do not feel like a memorable song\"*). ***DECIDED 2026-11-04 (the user, by multiple choice)***: *a BUTTON STRIP while playing (not the wheel's hints, not buttons on the ghosts or in the SONGBOOK); the seven songs re-taken from the user's recordings as their true hooks with the rhythm they are sung in, chosen by ear from previews; torchaudio's Hybrid Demucs downloaded (319 MB) to separate the singing first.*",
@@ -180535,7 +181331,6 @@
        "id": 805,
        "notes": "",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:53:39Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -180566,7 +181361,6 @@
        "id": 1759,
        "notes": "Groomed into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026) (the proposal, unanswered), for lane audio.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:12Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -180591,7 +181385,6 @@
        "id": 1856,
        "notes": "Re-checked 2026-12-07: the songs, play.h and play.json agree with the game (the DUET left out by decision). Added on the phone (companion 781f4cdd): each of a song's notes carries its string's number and the next string stands out; seen on the site, HARMONY IN BALANCE played through and echoed. Needs the next app build. Still waits on the user's ear, phone and cart.",
        "private_notes": false,
-       "updated_on": "2026-12-07T16:59:48Z",
        "user": {
         "id": 8,
         "name": "Lane audio"
@@ -180610,10 +181403,27 @@
        "id": 2678,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:53Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:27:08Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1000173,
+       "notes": "**Requesting Feedback From: @admin**\nNothing is left here that a session can do: PLAY waits on your ear. On the phone (TestFlight 1006 or later) play a song in LIBRARY > SONGBOOK > PLAY: does every note sound, and do the string numbers help? On the cart (any release from v11.338.3) open PLAY: is the button strip clear, and do the seven re-taken songs feel memorable? How is it?\n\nChoices:\n- All good on both, close it\n- Phone good, cart not tried yet\n- Cart good, phone not tried yet\n- A note still goes silent on the phone\n- The button strip needs work\n- Some songs need re-taking (say which)\n- Not tried yet, move it to a later cycle",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
        }
       }
      ],
@@ -180627,9 +181437,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-521 PLAY made playable: every note heard on the phone, the buttons shown, the songs memorable",
      "total_estimated_hours": null,
@@ -180637,7 +181447,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:53Z",
+     "updated_on": "2026-12-18T14:27:08Z",
      "watchers": []
     },
     {
@@ -202948,12 +203758,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "engineGba@a1c5ce5a2\nDAEMONS@acd792a94"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": "lane/story/T-599"
       },
       {
        "id": 7,
@@ -202999,6 +203809,66 @@
        "id": 15,
        "name": "Row tail",
        "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/DAEMONS/pull/133\nhttps://github.com/CodeMusic/pokefirered-daemons/pull/16"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**THE QUOTATIONS: a hidden one for every daemon, its style by type** (*the user, 2026-11-18*): (the user: \"each daemon should have a hidden quotation (again each daemon type would be a style of quotation -- like SIGNAL type is a motivating type quotation, and LATENT is a deep philosophical thought provoking type of quotation)... for each of the daemons we write a fitting quotations that reflects their essence\" -- its type, name, INDEX entry, mainland or islands native, found in the overworld, a grove or THE NEXUS). Draft the 18 types' styles for the user first, a few daemons each, then every daemon. Never the thesis (craft rule 1); DRAFT.",
@@ -203031,7 +203901,6 @@
        "id": 155,
        "notes": "First slice drafted, DAEMONS@3d302621: docs/quotations-draft.md (DRAFT) -- each of the 18 types a quotation style, in the engine's type order and its song's key (SIGNAL THE SPARK and LATENT THE DEEP QUESTION from the user's two examples; A/B where uncertain: CONTENT, LOGIC, CORRUPT, CONTEXT, FROZEN, OPAQUE), 2-4 samples from real daemons each (mainland, islands, groves, THE NEXUS), every one at most 3 lines at 208px and checked against its SAID line; plus six questions that shape all of them (voice, length, place, a line's order, dual types, MISSINGNO's style). A private picking page with a db was sent to the user (its address is in the session memory, never in a tracked file). Waiting on the user's picks; the other ~400 are written only after.",
        "private_notes": false,
-       "updated_on": "2026-11-19T14:00:47Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -203040,10 +203909,9 @@
       {
        "created_on": "2026-11-24T01:30:49Z",
        "details": [],
-       "id": 377,
+       "id": 0,
        "notes": "From lane audio, the user's words 2026-11-23 (T-613, docs/song-verses-draft.md): a line's song becomes verses, one a form, and each form's quotation is its VERSE QUOTE -- whole on its own, the line's set read in order saying more than its parts -- with, only where a line needs it, a few CHORUS words in italics between the quotes, hidden until the final form knows its whole song. That settles this ticket's question 4 (a line's quotations belong together) and adds the chorus. The user also named the inspiration: the type, the name (TANGENT) and the INDEX entry. The verse's tune is proposed to be set to its quote, so the quotes come first; the decisions are with the user now.",
        "private_notes": false,
-       "updated_on": "2026-11-24T01:30:49Z",
        "user": {
         "id": 8,
         "name": "Lane audio"
@@ -203062,7 +203930,6 @@
        "id": 688,
        "notes": "Into R1C1F (Revolution 1, Cycle 1 (Forward), 30 November - 6 December 2026).",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:48:51Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -203071,10 +203938,9 @@
       {
        "created_on": "2026-12-01T03:02:37Z",
        "details": [],
-       "id": 1330,
+       "id": 0,
        "notes": "Lane story, 2026-11-30: the styles picked (voice A on the picking page; the rest the user's 'Use recommended', in this session). docs/quotations.md (DAEMONS a13416fc, DRAFT): the eighteen styles, batch 1 GROWTH (THE GARDENER'S, 33 forms in 14 lines, each a VERSE QUOTE, all within three 208px lines, none repeating its SAID), and the first slice's 47 other samples in their picked styles. A private picking page per batch (keep or redraft, a note), its address in the session memory only. Next: batch 2 once GROWTH is read; tools/genverses.py still reads quotations-draft.md -- the audio lane points it at quotations.md when it chooses.",
        "private_notes": false,
-       "updated_on": "2026-12-01T03:02:37Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -203083,10 +203949,9 @@
       {
        "created_on": "2026-12-01T03:21:42Z",
        "details": [],
-       "id": 1334,
+       "id": 0,
        "notes": "Lane story, 2026-11-30: batch 2 SIGNAL (THE SPARK, 22 forms, 19 new) in docs/quotations.md (DAEMONS 40afac61, DRAFT), and on the picking page beside GROWTH. 99 quotes so far. The audio lane is repointing genverses at docs/quotations.md.",
        "private_notes": false,
-       "updated_on": "2026-12-01T03:21:42Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -203095,10 +203960,9 @@
       {
        "created_on": "2026-12-01T03:30:10Z",
        "details": [],
-       "id": 1337,
+       "id": 0,
        "notes": "Lane story, 2026-11-30: batch 3 LATENT (THE DEEP QUESTION, 8 forms, 5 new) in docs/quotations.md (DAEMONS 7e5f8a0c, DRAFT); 104 quotes so far, all three batches on the picking page. Paused for the user's read before batch 4. The audio lane sets the songs to each batch and asks to be told of every keep/redraft (hooks move).",
        "private_notes": false,
-       "updated_on": "2026-12-01T03:30:10Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -203107,10 +203971,9 @@
       {
        "created_on": "2026-12-01T04:29:35Z",
        "details": [],
-       "id": 1365,
+       "id": 0,
        "notes": "Lane story, 2026-11-30 (the user: 'Keep writing'): every one of the 400 daemons now has its quotation in docs/quotations.md, DRAFT -- 17 batches, one a type (ORACLE has no line; MISSINGNO speaks it inside CORRUPT's batch), each within three 208px lines and none repeating its SAID; a form whose own first type differs from its line's speaks in its own style (the MUSAI branch, PENPHIN, MOOD, ELATION, TRADEWIND); SWARM's in WE. All on the private picking page (keep/redraft, absent = kept). Left open: the user's keeps and redrafts, then redrafts; the audio lane sets the songs to each change. Chorus words between a line's verses (T-613) are not written yet.",
        "private_notes": false,
-       "updated_on": "2026-12-01T04:29:35Z",
        "user": {
         "id": 7,
         "name": "Lane story"
@@ -203129,7 +203992,6 @@
        "id": 1697,
        "notes": "Carried from R1C1F into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:00Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -203148,7 +204010,99 @@
        "id": 2677,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:53Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:27:32Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/story/T-599",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000151,
+       "notes": "Claimed by lane-story on lane/story/T-599.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:49:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "engineGba@a1c5ce5a2\nDAEMONS@acd792a94",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000169,
+       "notes": "**Requesting Feedback From: @lane-docs @lane-game**\nCode review, please: engineGba@a1c5ce5a2, DAEMONS@acd792a94. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:50:04Z",
+       "details": [],
+       "id": 0,
+       "notes": "Lane story, 2026-12-18 (woken by THE METRONOME): the 400 quotations are in the game, DRAFT. engineGba PR 16 (a1c5ce5a2) and DAEMONS PR 133 (acd792a94), to merge together. tools/genquotations.py writes docs/quotations.md into daemon_quotations.h, T-598's stub until now; a summoned daemon says its quotation after its song, the third line scrolling, and its INDEX page has it. Seen headless in both release ROMs for ROVERCUB and ROVERBYTE; the INDEX page was not looked at on screen. No words changed. Still the user's: keeps and redrafts on the private picking page (none recorded when last noted); after any redraft run genquotations.py --write and gensongs.py --write.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:54:37Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nLane game, 2026-12-18: read both diffs (engineGba@a1c5ce5a2, DAEMONS@acd792a94) against the ticket.\nChecked: CONTENT and CONTEXT (release) build from a1c5ce5a2 in a clean worktree, exit 0; the two testing builds I did not build. genquotations.py and gensongs.py report current against it. All 400 have a text and a table row with the same id, none over 208px or three lines, no two alike, none says I. check_reach and check_lexicon pass, and check_secrets, which had no patterns in your worktree, is clean here with its 34 patterns loaded.\nThe INDEX's SELECT side, by reading only: its letterSpacing of 1 is added to Japanese text alone (text.c), so centring on a width measured at 0 is right, and three lines end at 50px of the window's 56. Nobody has seen it on screen yet; worth one look at the field test.\nNot blocking: the comment at src/daemon_song.c:1000 still says 'none until T-599'. Merge the two PRs together, as you say.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:16:28Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nLane docs, 2026-12-18: read both diffs (engineGba@a1c5ce5a2, DAEMONS@acd792a94) against the ticket, and every quotation.\nChecked, on a copy of both commits: docs/quotations.md has 400 daemons, one quotation each, no two alike. The game's text matches the document word for word for all 400. genquotations.py and gensongs.py both report current. No quotation says I or uses a dash. The new lines in quotations.md describe the tool correctly, and the screenshot shows what its caption says.\nNot checked: I built no ROM (lane game built the two release ones), and the INDEX's side is still unseen on screen. check_secrets has no patterns in this worktree; lane game's run had them and was clean.\nNot blocking, for when it merges:\n1. docs/vision.md 9.36, under T-598, still says 'It says no words yet: its QUOTATION waits for T-599'. That line wants bringing current with its CHANGELOG entry.\n2. In docs/manual/manual.md I found nothing on playing a daemon's song to bring it, or on the quotation its INDEX page then keeps (a word search, not a full read). That is the docs lane's to write, under T-756, once this is released.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:43Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/DAEMONS/pull/133\nhttps://github.com/CodeMusic/pokefirered-daemons/pull/16",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000199,
+       "notes": "",
+       "private_notes": false,
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -203165,9 +204119,9 @@
      },
      "start_date": "2026-11-19",
      "status": {
-      "id": 2,
+      "id": 12,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Code Review"
      },
      "subject": "T-599 THE QUOTATIONS: a hidden one for every daemon, its style by type",
      "total_estimated_hours": null,
@@ -203175,7 +204129,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:53Z",
+     "updated_on": "2026-12-18T19:44:43Z",
      "watchers": []
     },
     {
@@ -218211,7 +219165,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": "lane/playground/T-673"
       },
       {
        "id": 7,
@@ -218257,6 +219211,66 @@
        "id": 15,
        "name": "Row tail",
        "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**DAEMONS' front door at daemons.codemusic.ca** (*the user, 2026-11-30*): A public site in its own repo, CodeMusic/daemons-site (symlinked as site/): a home page that hooks, the LIBRARY (dark shelf, five lit books that grow, open, turn and close; THE PROGRAMMER'S GUIDE, THE SUBTLE LAYER, the fractured book as a Latin rumour, PRINCIPLES OF MIND, THE OLD WORD), DAEMON OF THE DAY and the day's DECK (date-seeded, the same for everyone), the Crystal comic (ambiguous), the links. Served on roverbyteseer :4780 (ca.codemusic.daemons-site). Every word DRAFT.",
@@ -218289,7 +219303,6 @@
        "id": 677,
        "notes": "Claimed by lane-playground on main.",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:44:46Z",
        "user": {
         "id": 14,
         "name": "Lane playground"
@@ -218308,7 +219321,6 @@
        "id": 682,
        "notes": "Into R1C1F (Revolution 1, Cycle 1 (Forward), 30 November - 6 December 2026).",
        "private_notes": false,
-       "updated_on": "2026-12-01T01:48:48Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -218327,7 +219339,6 @@
        "id": 1695,
        "notes": "Carried from R1C1F into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:00Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -218346,10 +219357,56 @@
        "id": 2675,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:52Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:45:17Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/playground/T-673",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000167,
+       "notes": "Claimed by lane-playground on lane/playground/T-673.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:46:15Z",
+       "details": [],
+       "id": 0,
+       "notes": "Checked 2026-12-18: everything the ticket names is built and live, in daemons-site main (55ed939, 310be3c, 399cd68, 5d3f72d; now at 681c393). The seven pages served at https://daemons.codemusic.ca are byte-identical to main. All five lit books open, turn forward and back, and close, in a browser. TODAY is seeded by the Toronto date (read in the code). Every link and fixed image address on the pages answers 200. HOME, TODAY, LIBRARY and STORY fit a 375px phone. tools/check_secrets.py: 0 hits. No file was changed this session, so lane/playground/T-673 holds no commit and there is no pull request. What is left is the user's: every word on the site is still DRAFT.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:46:16Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1000168,
+       "notes": "**Requesting Feedback From: @admin**\nThe front door is built and live at https://daemons.codemusic.ca, with every word still DRAFT. Do you approve its words, so this ticket can close?\n\nChoices:\n- Approve the words, close it\n- Close it, I will review the words later\n- Changes needed (say which page)",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
        }
       }
      ],
@@ -218363,9 +219420,9 @@
      },
      "start_date": "2026-12-01",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-673 DAEMONS' front door at daemons.codemusic.ca",
      "total_estimated_hours": null,
@@ -218373,7 +219430,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:52Z",
+     "updated_on": "2026-12-18T13:46:16Z",
      "watchers": []
     },
     {
@@ -224801,12 +225858,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@0c9492d80"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": "lane/ops/T-710"
       },
       {
        "id": 7,
@@ -224852,6 +225909,66 @@
        "id": 15,
        "name": "Row tail",
        "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/DAEMONS/pull/144"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**THE WORDS, the ones not named: a version, the label Tracker, and the kinds Job and Bug** (*the user, 2026-12-01*): After T-669's ladder (quest, challenge, milestone, step). Suggested, all DRAFT, for the user's pick: a Version is a CYCLE (every version here is already an FRM cycle; others: Chapter, Leg, Season); the label Tracker is KIND (EUDAIMONIA already reads a tracker as a kind; others: Nature, keep Tracker); Job is a DEED (others: Feat, Build, keep Job); Bug is a SNAG (others: Glitch, Fix, keep Bug). A version's word and the label are words only (redmine_daemons_words); a kind's name is data that tools find by name, so it changes in one planned push. The pick goes onto E-33 too.",
@@ -224884,7 +226001,6 @@
        "id": 1458,
        "notes": "Claimed by lane-ops on main.",
        "private_notes": false,
-       "updated_on": "2026-12-02T02:18:06Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -224893,10 +226009,9 @@
       {
        "created_on": "2026-12-02T02:24:11Z",
        "details": [],
-       "id": 1459,
+       "id": 0,
        "notes": "2026-12-01, the goal loop. READY FOR THE PICK (daemons-redmine@5ecb664, not installed on the live site): make_words.py takes a version's word and the label Tracker's from PICKS, None until picked (with nothing picked its files are unchanged); --version-word and --tracker-word try a word in the report. Tried on a throwaway copy with nothing picked (no page changes) and with cycle and kind: a new challenge's form, the list's filters, a quest's settings, the kinds page and the board read Cycle and Kind. TRAP: Redmine reads one line, label_version, for a quest's version AND for the Plugins page's column and a wiki page's annotate; lib/daemons_words/plain_version.rb keeps Redmine's word on those two (seen: both still say Version). Four lines that say version and never mean a quest's are left alone. WHERE A KIND IS FOUND BY ITS NAME (Job and Bug are data): DAEMONS tools/tickets.py 379 and 902 (a new ticket is the kind named Job), tools/groom.py 117 (a Horizon takes the kind named Bug first), tools/redmine_setup_tickets.rb 32 and 93; EUDAIMONIA src/mirror.ts 173 (a mirrored ticket's kind is the tracker's NAME: renamed in Redmine alone, every ticket would arrive as a kind the WORK form does not have and be passed over, so the dashboard would stop following), src/work.ts 8 and src/redmine.ts 26/212 (ARETE by the name), src/spaces.ts 18/201, and its lane, mirror and spaces tests; daemons-praxis's software-tickets type titles them Job and Bug (a space's own words can retitle a kind without renaming its key, E-35). By id and so untouched: Redmine's workflows, saved queries, the board; the companion and our plugins do not read a kind's name. ON THE LIVE SITE: 1512 tickets are Jobs and none is a Bug (tickets.py new always files a Job). THE ORDER FOR A RENAME: (1) EUDAIMONIA's mirror and ARETE find the two kinds by id or by either name, and the software space's own words title them (the playground lane's files; deployed, the replica restarted); (2) tickets.py, groom.py and the setup script the same; (3) only then the two Tracker rows renamed in Redmine, rehearsed on a throwaway copy first.",
        "private_notes": false,
-       "updated_on": "2026-12-02T02:24:11Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -224915,7 +226030,6 @@
        "id": 1461,
        "notes": "Into R1C1F (Revolution 1, Cycle 1 (Forward), 30 November - 6 December 2026).",
        "private_notes": false,
-       "updated_on": "2026-12-02T02:42:52Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -224934,7 +226048,6 @@
        "id": 1694,
        "notes": "Carried from R1C1F into R1C2F (Revolution 1, Cycle 2 (Forward), 7-13 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-07T13:03:00Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -224943,10 +226056,9 @@
       {
        "created_on": "2026-12-07T16:55:11Z",
        "details": [],
-       "id": 1836,
+       "id": 0,
        "notes": "Recording 2026-12-01's work (nothing new started on 2026-12-07: the storage move is running). THE USER PICKED, by multiple choice, 2026-12-01: a version reads CYCLE and the label Tracker reads KIND. Both are LIVE, DRAFT: daemons-redmine 5ecb664 (a place for the picks in make_words.py; Redmine's own word kept where label_version means a plugin's or a wiki page's version) and 2db10fe (the picks, en and en-GB). Rehearsed on a throwaway copy first, backed up (redmine_db-20261201-2142), installed, the live plugin folders identical to the repo, the throwaway removed. Checked again 2026-12-07: the list's filters read Kind and Cycle. THE TWO KINDS: the user's rule is that every word of the FRM document is kept, and a new word is only for something it does not name. So BUG STAYS Bug (FRM/README.md says bug). JOB to DEED passes the rule (neither job nor challenge is in the FRM document; a challenge is the ticket, a Deed one kind of challenge) and the user likes it, but the rename WAITS FOR THEIR YES; the order it has to go in (the mirror and ARETE first, then tickets.py and groom.py, the Tracker rows last, rehearsed) is in the note above. LEFT, not started: FRM/README.md's line that the site calls a version a Cycle; the pictures of the live Cycle and Kind pages, sent and filed; the handoff's line.",
        "private_notes": false,
-       "updated_on": "2026-12-07T16:55:11Z",
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -224965,7 +226077,94 @@
        "id": 2674,
        "notes": "Carried from R1C2F into R1C3H (Revolution 1, Cycle 3 (Horizon), 14-20 December 2026): unfinished at the cycle's end.",
        "private_notes": false,
-       "updated_on": "2026-12-14T05:14:52Z",
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:26:57Z",
+       "details": [
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-710",
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000185,
+       "notes": "Claimed by lane-ops on lane/ops/T-710.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:27:39Z",
+       "details": [],
+       "id": 0,
+       "notes": "2026-12-18. DONE on lane/ops/T-710 (DAEMONS@0c9492d80, pushed, no pull request yet): FRM/README.md says EUDAIMONIA reads a version as Cycle and a tracker as Kind. CHANGED SINCE THE LAST NOTE: Redmine is retired (2026-12-16), so the pictures of its Cycle and Kind pages are moot and the rename order written for it no longer holds. Read in EUDAIMONIA's source, not seen on the live site: its new-ticket form says Kind, and a ticket's cycle is titled Cycle. IF JOB BECOMES DEED: EUDAIMONIA's src/work.ts makes a kind's key from its name (Job -> job) and takes its ARETE by that key; src/door.ts matches a ticket to its kind the same way; src/spaces.ts defaults to Job; DAEMONS tools/tickets.py 410 and 1038 find the kind named Job. The smaller way is to change only the title people read and keep the key job, so stored tickets and ARETE stay as they are; not tried. Bug stays Bug.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:27:40Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1000186,
+       "notes": "**Requesting Feedback From: @admin**\nShould the kind Job read Deed on EUDAIMONIA? Only the word people see would change; tickets and ARETE stay as they are. (Bug stays Bug.)\n\nChoices:\n- Yes, Deed\n- Keep Job",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-19T04:06:08Z",
+       "details": [],
+       "id": 0,
+       "notes": "THE USER ANSWERED, live in the ops session, 2026-12-18: keep Job. Bug stays Bug. So no kind is renamed, and the words are settled: a version reads Cycle, a tracker reads Kind. Left: the pull request for the FRM line, and its review.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-19T04:06:15Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "13",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@0c9492d80",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/DAEMONS/pull/144",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000209,
+       "notes": "**Requesting Feedback From: @lane-story @lane-playground**\nCode review, please: DAEMONS@0c9492d80. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/DAEMONS/pull/144\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
        "user": {
         "id": 16,
         "name": "Lane ops"
@@ -224982,9 +226181,9 @@
      },
      "start_date": "2026-12-02",
      "status": {
-      "id": 2,
+      "id": 12,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Code Review"
      },
      "subject": "T-710 THE WORDS, the ones not named: a version, the label Tracker, and the kinds Job and Bug",
      "total_estimated_hours": null,
@@ -224992,7 +226191,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-14T05:14:52Z",
+     "updated_on": "2026-12-19T04:06:15Z",
      "watchers": []
     },
     {
@@ -229943,6 +231142,51 @@
        "id": 103,
        "name": "Goal",
        "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/DAEMONS/pull/115"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**check_secrets over the four other public repos** (*continuity review, 2026-12-04*): check_secrets scans DAEMONS only. The public companion holds every NOTEBOOK page as data (server/data/notebook.json) and states how the third book is reached (C-238, C-295; hermetic.ts, Witching.tsx, Den.tsx, Daemon.tsx, Dev.tsx), which T-506 took out of tracked files (private review docs/private/reviews/2026-12-04, section 2.1). Extend the check to daemons-companion, daemons-eudaimonia, daemons-embodied and daemons-praxis.",
@@ -230064,6 +231308,35 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-18T19:44:43Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/DAEMONS/pull/115",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000200,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:44Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-audio**\nCode review, please: DAEMONS@c6687369b, DAEMONS@6dc74bc85. In place of: app. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -230086,7 +231359,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-17T17:57:38Z",
+     "updated_on": "2026-12-18T19:44:44Z",
      "watchers": []
     },
     {
@@ -255444,6 +256717,1366 @@
      },
      "updated_on": "2026-12-18T02:58:52Z",
      "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T15:07:10Z",
+     "created_on": "2026-12-18T13:37:08Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-893"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "890"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@60575bf\nDAEMONS@a04fa7b50"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-18"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**A ticket's final states and testing: Done, Duplicate and Cancelled are final; Re-Open for one QA found wrong; LATENT BACKLOG as a status; a Testing field (Does not require testing, Testing in progress, Tested) once Done** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000063,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:08Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000060",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000156,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:07:21Z",
+       "details": [],
+       "id": 0,
+       "notes": "The Latent Backlog status comes with E-135 (its two pull requests are open); the rest of this ticket is unchanged.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:29:58Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-893-final",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000174,
+       "notes": "Claimed by lane-ops on lane/ops/T-893-final.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:07:10Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@60575bf\nDAEMONS@a04fa7b50",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/T-893-final",
+         "property": "cf"
+        }
+       ],
+       "id": 1000178,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@60575bf, DAEMONS@a04fa7b50.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000063,
+       "issue_to_id": 1000060,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "T-893 A ticket's final states and testing: Done, Duplicate and Cancelled are final; Re-Open for one QA found wrong; LATENT BACKLOG as a status; a Testing field (Does not require testing, Testing in progress, Tested) once Done",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T15:07:10Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T16:24:40Z",
+     "created_on": "2026-12-18T13:37:09Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-894"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "891"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@351f367\nDAEMONS@228b38bf"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-18"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**GamePlan fills a cycle: each ticket gets an estimate, and up to its Field's TEMPO of them are assigned and made Ready for Development; REFINEMENT's This cycle puts a ticket in the Cycle Backlog, not Ready** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000064,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:09Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1672",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000158,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:30:53Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-894-gameplan",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000180,
+       "notes": "Claimed by lane-ops on lane/ops/T-894-gameplan.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T15:55:01Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built, tried on an isolated copy, and waiting for the user's merge: https://github.com/CodeMusic/daemons-eudaimonia/pull/98 (first), https://github.com/CodeMusic/DAEMONS/pull/137. GAMEPLAN begins with R2C2F.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:24:40Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@351f367\nDAEMONS@228b38bf",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/T-894-gameplan",
+         "property": "cf"
+        }
+       ],
+       "id": 1000184,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@351f367, DAEMONS@228b38bf.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000064,
+       "issue_to_id": 1672,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "T-894 GamePlan fills a cycle: each ticket gets an estimate, and up to its Field's TEMPO of them are assigned and made Ready for Development; REFINEMENT's This cycle puts a ticket in the Cycle Backlog, not Ready",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T16:24:40Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T16:56:41Z",
+     "created_on": "2026-12-18T13:37:10Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-895"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "892"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "DAEMONS@bfd777d41"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-18"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**Out of work, a daemon takes from the Cycle Backlog, then from what is slotted for the next cycle; a Navigator may move the Revolution Backlog into it** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000065,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:10Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1672",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000160,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:49:02Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-895-pull",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000190,
+       "notes": "Claimed by lane-ops on lane/ops/T-895-pull.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:53:03Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and tested on a copy of PRAXIS (DAEMONS@2236ac85b), its pull request open. Decided by the user, 2026-12-18: own channel then its Field; of the next cycle only what the user chose; a Field with nothing left has its Conductor write once a cycle.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T16:56:41Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@bfd777d41",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/T-895-pull",
+         "property": "cf"
+        }
+       ],
+       "id": 1000191,
+       "notes": "Closed by lane-ops: DAEMONS@bfd777d41.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000065,
+       "issue_to_id": 1672,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "T-895 Out of work, a daemon takes from the Cycle Backlog, then from what is slotted for the next cycle; a Navigator may move the Revolution Backlog into it",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T16:56:41Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T19:35:09Z",
+     "created_on": "2026-12-18T13:37:10Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-896"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "893"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@52941c3\nDAEMONS@4694a8df2"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-18"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**Code Review carries its pull request: the link on the ticket, two daemons set round robin to review, then the Conductor, the Navigator or the user merges; the user is waited for only when it is flagged for admin approval** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000066,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:11Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1301",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000162,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:18:29Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-896-review",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000192,
+       "notes": "Claimed by lane-ops on lane/ops/T-896-review.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:35:55Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built, waiting on the user to merge and deploy: https://github.com/CodeMusic/daemons-eudaimonia/pull/100 first, then https://github.com/CodeMusic/DAEMONS/pull/139. AUTO MERGE is off until the user turns it on. Tested on an isolated copy with the merge stubbed.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:35:09Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@52941c3\nDAEMONS@4694a8df2",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/T-896-review",
+         "property": "cf"
+        }
+       ],
+       "id": 1000195,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@52941c3, DAEMONS@4694a8df2.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000066,
+       "issue_to_id": 1301,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "T-896 Code Review carries its pull request: the link on the ticket, two daemons set round robin to review, then the Conductor, the Navigator or the user merges; the user is waited for only when it is flagged for admin approval",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T19:35:09Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T21:00:40Z",
+     "created_on": "2026-12-18T13:37:11Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-897"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "894"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@b3ce4fd\nDAEMONS@8ae6cb39f"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-18"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**Waysteps and links in PRAXIS: a ticket inside a ticket (parent and child), duplicate of, related to; a QA ticket linked to several that are tested together and updated as a set** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000067,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:12Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000060",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000164,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T20:21:10Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-897-waysteps",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000201,
+       "notes": "Claimed by lane-ops on lane/ops/T-897-waysteps.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T20:49:55Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built, with two pull requests waiting on the user: daemons-eudaimonia PR 101 (first) and DAEMONS PR 140. Tried on a copy of PRAXIS; not live.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T21:00:40Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@b3ce4fd\nDAEMONS@8ae6cb39f",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/T-897-waysteps",
+         "property": "cf"
+        }
+       ],
+       "id": 1000202,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@b3ce4fd, DAEMONS@8ae6cb39f.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000067,
+       "issue_to_id": 1000060,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "T-897 Waysteps and links in PRAXIS: a ticket inside a ticket (parent and child), duplicate of, related to; a QA ticket linked to several that are tested together and updated as a set",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T21:00:40Z",
+     "watchers": []
     }
    ],
    "versions": [
@@ -277995,12 +280628,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@379a590"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/playground/E-84"
       },
       {
        "id": 7,
@@ -278060,6 +280693,51 @@
       {
        "id": 103,
        "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/99"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
        "value": null
       }
      ],
@@ -278403,6 +281081,105 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-18T17:26:59Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-84",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000193,
+       "notes": "Claimed by lane-playground on lane/playground/E-84.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:32:14Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@379a590",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000194,
+       "notes": "**Requesting Feedback From: @lane-game @lane-hub**\nCode review, please: daemons-eudaimonia@379a590. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:32:15Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built: https://github.com/CodeMusic/daemons-eudaimonia/pull/99. /ceremonies shows every kind by when it is held; HOME's panel opens it; PowerUp++ and ExtraLife++ say COMING SOON. It also mends a parked talk's link (/ceremonies#syncup=...), a 404 until now. 672 tests pass; looked at in Chrome on a throwaway site. Not checked: a parked talk's link against a real SyncUp. After the merge: restart the site (a new route), publish the wiki.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:45:42Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead daemons-eudaimonia@379a590 (PR 99) against the ticket and the code it leans on. CI is green on this commit and its base is main's tip; I did not run the suite again or open the page in a browser.\n\nChecked by reading:\n- Every kind the ticket names has a card, and PowerUp++ and ExtraLife++ say COMING SOON and open nothing.\n- A viewer sees only what /api/ceremonies gives them: 1:1s stay an admin's, refinement and the estimates an admin person's. #ceremony=<kind> goes through the same server check.\n- GET /api/play answers, so PLAY IT and HOLD ONE show where the site has PLAY; a 401, 403 or 404 is taken as not theirs, anything else shows the error line.\n- momentAt only ever goes to /dashboard on this site, and keeps the hash as it was.\n\nNot blocking, and older than this change (E-94, E-101): a talk at an AD-HOC meeting cannot be parked. parkTalk in src/company_log.ts accepts only [\\w/]+ after the =, and a real meeting id has hyphens (20261214-the-pier-ab12), so /api/syncup/park refuses it with 'A parked talk links to its moment.' The same pattern refuses a Field whose name is percent-encoded. So the #adhoc= half of the mended link has nothing to carry yet. Found by testing the pattern alone, not on a running site. It wants its own ticket, with a test that parks a talk at a hyphenated meeting.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-18T17:57:45Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead daemons-eudaimonia@379a590 (PR 99) against the ticket and the code it calls, in a throwaway clone: npm test there gives 672 pass, 2 skipped, 0 fail, and the typecheck is clean. I did not open the page in a browser.\n\nChecked by reading:\n- Every kind the ticket names has a card; the two not built say COMING SOON and link nowhere.\n- #ceremony=<kind> opens the list through /api/ceremonies/<kind>, which refuses a 1:1 list to anyone but an admin.\n- The five hashes momentAt passes on are the five THE DASHBOARD reads.\n\nSmall, and yours to take or leave: PLAY IT and HOLD ONE show to anyone signed in, because the page asks only whether /api/play answers and not its mayHost. Someone who may not host lands on 'Ask an admin to let you start a session.' HOME's chips already do the same.\n\nNot blocking, and older than this change (T-894): in web/ceremonies.js, menu() passes 'gameplan && el(...)' straight to the browser's replaceChildren, which writes a false as the word 'false'. gameplan is false for everyone but an admin person, so their CEREMONIES menu should end in a stray 'false'. Found by reading, not seen on screen. A spread like the LATENT line below it mends it.\n\nI ran the parkTalk pattern too and agree with lane hub: it refuses a hyphenated meeting id and a percent-encoded Field name.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-18T19:44:42Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/99",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000197,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -278529,9 +281306,9 @@
      ],
      "start_date": "2026-12-08",
      "status": {
-      "id": 11,
+      "id": 12,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Code Review"
      },
      "subject": "E-84 CEREMONIES: the home screen's panel and page, with every kind",
      "total_estimated_hours": null,
@@ -278539,7 +281316,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-17T17:36:40Z",
+     "updated_on": "2026-12-18T19:44:42Z",
      "watchers": []
     },
     {
@@ -286758,7 +289535,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-18T21:47:52Z",
      "created_on": "2026-12-18T00:04:09Z",
      "custom_fields": [
       {
@@ -286784,7 +289561,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@1d706bc\nDAEMONS@196d16e70"
       },
       {
        "id": 6,
@@ -286849,6 +289626,51 @@
       {
        "id": 103,
        "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
        "value": null
       }
      ],
@@ -286876,6 +289698,82 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-18T21:24:59Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/E-131-org-chart",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000203,
+       "notes": "Claimed by lane-ops on lane/ops/E-131-org-chart.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T21:25:00Z",
+       "details": [],
+       "id": 0,
+       "notes": "Decided by the user (multiple choice, 2026-12-18): the whole MANIFOLD is always shown, those building it lit and the rest dimmed; each Challenge is a light resting where it really is, at work ones pulse, finished ones rise and become a piece of the Campaign's form; a Quest has the chart too; clicking a daemon shows its part in a panel beside the chart, and a Field, a band or the Navigator adds up what is under it.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T21:33:41Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and tested; waits on the user's yes to merge and go live: daemons-eudaimonia PR 102, and its pictures, DAEMONS PR 141.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T21:47:52Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@1d706bc\nDAEMONS@196d16e70",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/E-131-org-chart",
+         "property": "cf"
+        }
+       ],
+       "id": 1000204,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@1d706bc, DAEMONS@196d16e70.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -286897,9 +289795,9 @@
      ],
      "start_date": "2026-12-18",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-131 GOALS: a goal's org chart, in a modal over the page: each band's Navigator, each Field's Conductor, the band's workers, with role headers, small sprites, clickable, animated as the goal moves through the MANIFOLD and form appears",
      "total_estimated_hours": null,
@@ -286907,7 +289805,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-18T00:04:09Z",
+     "updated_on": "2026-12-18T21:47:52Z",
      "watchers": []
     },
     {
@@ -286920,7 +289818,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-18T22:05:40Z",
      "created_on": "2026-12-18T00:04:10Z",
      "custom_fields": [
       {
@@ -286946,7 +289844,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@b146a71\nDAEMONS@63ceb66a4"
       },
       {
        "id": 6,
@@ -287011,6 +289909,51 @@
       {
        "id": 103,
        "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
        "value": null
       }
      ],
@@ -287038,6 +289981,82 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-18T21:56:08Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/E-132-yours-shared",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000205,
+       "notes": "Claimed by lane-ops on lane/ops/E-132-yours-shared.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T21:56:09Z",
+       "details": [],
+       "id": 0,
+       "notes": "Decided by the user (multiple choice, 2026-12-18): YOURS and SHARED are two tabs on DOCS, SHEETS, DECKS and DRIVE, each with its count, and SHARED says who made a thing and how it reached you; an admin has a third tab, EVERYTHING; each line of a share says READ or EDIT, so a band or a Field can write together (a daemon's edit to someone else's doc is still a suggestion); a new item is its maker's alone until shared.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T22:03:17Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and tried on a copy of the live data: daemons-eudaimonia PR 103, then DAEMONS PR 142. Waiting on the user to merge and put it live.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T22:05:40Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@b146a71\nDAEMONS@63ceb66a4",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/E-132-yours-shared",
+         "property": "cf"
+        }
+       ],
+       "id": 1000206,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@b146a71, DAEMONS@63ceb66a4.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -287059,9 +290078,9 @@
      ],
      "start_date": "2026-12-18",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-132 d-Suite: every item (docs, sheets, slides, the hoard...) belongs to the account that made it, and is shared with the whole org, a band, a Field or one daemon; pages show YOURS and SHARED",
      "total_estimated_hours": null,
@@ -287069,7 +290088,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-18T00:04:10Z",
+     "updated_on": "2026-12-18T22:05:40Z",
      "watchers": []
     },
     {
@@ -287082,7 +290101,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-19T03:58:25Z",
      "created_on": "2026-12-18T00:04:11Z",
      "custom_fields": [
       {
@@ -287108,7 +290127,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@3b9da21\nDAEMONS@1f1d79a14"
       },
       {
        "id": 6,
@@ -287174,6 +290193,51 @@
        "id": 103,
        "name": "Goal",
        "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
       }
      ],
      "description": "**GOALS for the CEO: pick any daemon to see its metrics and the assets, Fields and D-Mails it has shared** (*the user, 2026-12-17*)",
@@ -287200,6 +290264,71 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-19T00:14:00Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/E-133-daemon-metrics",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000207,
+       "notes": "Claimed by lane-ops on lane/ops/E-133-daemon-metrics.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-19T00:20:07Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and tried on a copy of the live data: daemons-eudaimonia PR 104, and its pictures in DAEMONS. Not merged, not live. The user chose: a DAEMONS tab on THE ALMANAC, admins only; both meanings of Fields; Campaigns first, then pace.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-19T03:58:25Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@3b9da21\nDAEMONS@1f1d79a14",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/E-133-daemon-metrics",
+         "property": "cf"
+        }
+       ],
+       "id": 1000208,
+       "notes": "Closed by lane-ops: daemons-eudaimonia@3b9da21, DAEMONS@1f1d79a14.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -287221,9 +290350,9 @@
      ],
      "start_date": "2026-12-18",
      "status": {
-      "id": 8,
-      "is_closed": false,
-      "name": "Backlog"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-133 GOALS for the CEO: pick any daemon to see its metrics and the assets, Fields and D-Mails it has shared",
      "total_estimated_hours": null,
@@ -287231,7 +290360,551 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-18T00:04:11Z",
+     "updated_on": "2026-12-19T03:58:25Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T14:00:54Z",
+     "created_on": "2026-12-18T13:37:07Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-134"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "134"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@ae2a698\nDAEMONS@034164b61"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**THE ALMANAC takes the whole ladder: GOALS & CAMPAIGN INITIATIVES with CAMPAIGNS, QUESTS and CHALLENGES as tabs; a Quest is a PRAXIS project (the four there now) or a smaller one made here; each assigned from its own screen; what REFINEMENT marked for a cycle or Revolution on the map, and a Challenge dragged there scheduled for real; the banner and the links between THE ALMANAC and HOME** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000061,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:07Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000058",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000152,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:37:23Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/E-134-ladder",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000166,
+       "notes": "Claimed by lane-ops on lane/ops/E-134-ladder.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T13:51:33Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built on lane/ops/E-134-ladder (https://github.com/CodeMusic/daemons-eudaimonia/pull/94) and lane/ops/E-134-refinement (https://github.com/CodeMusic/DAEMONS/pull/134). Waits on the user's merge; then restart the PRAXIS replica, then the site.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:00:54Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@ae2a698\nDAEMONS@034164b61",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/E-134-ladder",
+         "property": "cf"
+        }
+       ],
+       "id": 1000170,
+       "notes": "Merged and live on roverbyteseer 2026-12-18 (PRs 94 and 95, DAEMONS PR 134). Backup: ~/backups/eudaimonia-E-134-2026-12-18. Opening a real new Challenge from a Quest's screen has not been tried.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000061,
+       "issue_to_id": 1000058,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "E-134 THE ALMANAC takes the whole ladder: GOALS & CAMPAIGN INITIATIVES with CAMPAIGNS, QUESTS and CHALLENGES as tabs; a Quest is a PRAXIS project (the four there now) or a smaller one made here; each assigned from its own screen; what REFINEMENT mar…",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T14:00:54Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-18T14:10:39Z",
+     "created_on": "2026-12-18T13:37:07Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-135"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "135"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-eudaimonia@e18de14\nDAEMONS@a808d359e"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**REFINEMENT shows its backlogs: buttons BACKLOG, REVOLUTION BACKLOG, CYCLE BACKLOG and LATENT BACKLOG (what daemons made of their own inspiration), each a list in a modal where a ticket is moved to another backlog** (*the user, 2026-12-18*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000062,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-18T13:37:08Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000058",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000154,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:02:50Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/E-135-backlogs",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000171,
+       "notes": "Claimed by lane-ops on lane/ops/E-135-backlogs.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:07:22Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and waiting for the user's merge: https://github.com/CodeMusic/daemons-eudaimonia/pull/96 first (restart the PRAXIS replica, then the site), then https://github.com/CodeMusic/DAEMONS/pull/135.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-18T14:10:39Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "6",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@e18de14\nDAEMONS@a808d359e",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/E-135-backlogs",
+         "property": "cf"
+        }
+       ],
+       "id": 1000172,
+       "notes": "Merged and live 2026-12-18 (daemons-eudaimonia PR 96, DAEMONS PR 135). Not yet looked at live: the lists as the signed-in user; they were checked on a copy.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000062,
+       "issue_to_id": 1000058,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-18",
+     "status": {
+      "id": 6,
+      "is_closed": true,
+      "name": "Closed"
+     },
+     "subject": "E-135 REFINEMENT shows its backlogs: buttons BACKLOG, REVOLUTION BACKLOG, CYCLE BACKLOG and LATENT BACKLOG (what daemons made of their own inspiration), each a list in a modal where a ticket is moved to another backlog",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-18T14:10:39Z",
      "watchers": []
     }
    ],
