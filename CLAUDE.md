@@ -421,7 +421,8 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
 *"Keep going"* means: take the next decided TODO work and release each batch this way. **Nothing here is optional.**
 `tools/push.py` runs it as a plan (T-640, `tools/push_plan.json`): `start --lane L [--release]`, `run` (it stops at a
 failure, at a step by hand, and before anything that goes out to the world), `done STEP`, `status`. The files changed
-since the last push decide its checks (T-641: `push.py risk`); a release runs all of them.
+since the last push decide its checks (T-641: `push.py risk`); a release runs all of them. Where no save file was touched,
+the Tiiny reads the engine's commit titles and may add the save's checks, never remove one (T-645, `tools/noul.py`).
 
 1. **Build all four ROMs and check each exit code** (`firered`, `leafgreen`, `firered_debug`, `leafgreen_debug`).
 2. **Run the checks** -- `check_lexicon.py`, `check_reach.py`, `check_agent_vocab.py`, `companion_export.py --check`

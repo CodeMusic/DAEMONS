@@ -621,7 +621,7 @@ a slowdown only **notifies**), a clean-up list after each release, and the chann
 | T-642 | guardrails: budget and smoke test halt; save layout and slowdown notify (ops) |
 | T-643 | the smoke test on every ROM release (ops) |
 | T-644 | the clean-up list after each release (ops) |
-| T-645 | the local risk question, after C-516 (ops) |
+| T-645 | the local risk question: the Tiiny reads the commit titles and may add the save's checks (ops) |
 | T-646 | the three QA channels (ops) |
 | T-647 | cycles as Redmine versions (ops; builds on T-582) |
 | T-648 | the FRM pages: demos, retros and the index (ops) |
