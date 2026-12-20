@@ -41,10 +41,7 @@ ACCEPTED = {
     ("docs/school.md", "33a20e530ad7e6260c1102eb43f4b4dfcd9fbbbcaf4b1377e8473720b3c173b2"),
     # a daemon's face, drawn by coordinates: a run of numbers that only looks like §1 (T-741)
     ("daemons-companion/server/data/faces.json", "fc3724eabad14303b642a2dbbab27f2a0cdaced573fb904f3d8a87cd3221a01e"),
-}
-# Asked of the user on T-741: may the companion carry the NOTEBOOK's dated pages as plain data? The game's own words, so
-# the line is named and does not fail the check until they answer.
-ASKED = {
+    # the NOTEBOOK's dated pages: the game's own words, which the companion may hold as data (the user, 2026-12-16, T-741)
     ("daemons-companion/server/data/notebook.json", "36b17d0f64dfe2453c4af3de8627715a4bf80f77dba6277d41c0c36e6a4d6ce6"),
     ("daemons-companion/server/data/notebook.json", "887d2b1d6267b8445f4c81eb6b0c48df5e53021872aa0289b90aa1ddfe5b0498"),
 }
@@ -111,7 +108,7 @@ def outgoing(repo, base, tip):
             elif body and line.startswith("+"):
                 text = line[1:].rstrip("\r")
                 lab = label_of(text)
-                if lab and (name + path, hashlib.sha256(text.encode("utf-8")).hexdigest()) not in ACCEPTED | ASKED:
+                if lab and (name + path, hashlib.sha256(text.encode("utf-8")).hexdigest()) not in ACCEPTED:
                     found.append((f"{at} {'a file' if label_of(path) else path}", lab))
     return found
 
@@ -141,10 +138,7 @@ for name, root in repos:
         for n, line in enumerate(text.split("\n"), 1):
             for lab, rx in patterns:
                 if rx.search(line):
-                    it = (name + rel, hashlib.sha256(line.encode("utf-8")).hexdigest())
-                    if it in ASKED:
-                        print(f"asked {name + rel}:{n}  {lab}: waits on the user (T-741)")
-                    elif it not in ACCEPTED:
+                    if (name + rel, hashlib.sha256(line.encode("utf-8")).hexdigest()) not in ACCEPTED:
                         hits.append((name + rel, n, lab))
                     break
 
