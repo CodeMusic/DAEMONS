@@ -202,7 +202,7 @@ house callow      daemons-callow
 house comms       daemons-comms
 house server      daemons-server
 house blog        daemons-blog
-house perspective perspective-thinking
+house perspective perspective-thinking-paradigm private
 house hermes      daemons-hermes
 house daemicom    daemons-DAEMICOM
 house hermes-skills daemons-hermes-skills private
