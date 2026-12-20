@@ -15,6 +15,10 @@ for the guardrails and the smoke test; documents alone, no ROM builds and no gen
 The type chart is read out of both built ROMs: different between the editions, it fails (invariant 3); different from the
 last push's, it stops for the user, who lets it by with `done chart --note "the user: ..."`.
 
+THE QUESTION (T-645): when no save file was touched, the Tiiny reads each ticket's engine commit titles and says how likely
+it is that what a save holds has changed. A yes adds the save's checks; nothing it says takes one away or stops a push, and
+with no Tiiny the files decide alone. Measured on 850 tickets: it misses most, and most of what it flags is nothing.
+
 The state is ~/.cache/daemons/push-state.json (the push under way, and the last twenty): the step, the result, when, and
 the lane that ran it.
 """
@@ -29,12 +33,20 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import noul  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 GBA = ROOT / "engineGba"
 PLAN = ROOT / "tools/push_plan.json"
 STATE = Path(os.environ.get("PUSH_STATE") or Path.home() / ".cache/daemons/push-state.json")
 REPOS = {"DAEMONS": ROOT, "engineGba": GBA}
 KEPT = 20
+ASK = ("Does this change make the game remember something new in the player's save file, or move or resize anything already "
+       "kept there (a new flag or variable, a field in the save, a new item, daemon or record to keep)?")
+ASKED_AS = "You review changes to a Game Boy Advance game. You see only the commit titles of one ticket."
+YES = 0.5
+ASK_FOR = 20   # seconds, for every ticket together
 
 
 def load():
@@ -97,6 +109,52 @@ def risk(files, plan):
     return found, sum(k["score"] for k in plan["kinds"] if k["kind"] in found)
 
 
+def titles(since):
+    """{ticket: its engine commit titles}, newest first; a commit that names no ticket stands alone."""
+    out = {}
+    for l in git("engineGba", "log", "--no-merges", "--format=%h %s", f"{since['engineGba']}..HEAD").split("\n"):
+        if l:
+            h, _, title = l.partition(" ")
+            named = re.search(r"\b[TCEB]-\d+\b", title)
+            out.setdefault(named.group() if named else h, []).append(title)
+    return out
+
+
+def question(found, since):
+    """What the file rules may miss: {"flagged": {ticket: p}, "asked": n, "of": n, "why": what cut it short}, or None."""
+    if "save" in found or "engine" not in found:
+        return None
+    its, flagged, asked, why, end = titles(since), {}, 0, "", time.monotonic() + ASK_FOR
+    for t, said in its.items():
+        left = end - time.monotonic()
+        if left <= 0:
+            why = f"{ASK_FOR} s were up"
+            break
+        try:
+            p = noul.noul(ASK, "Commit titles:\n" + "\n".join("- " + x[:300] for x in said[:12]), ASKED_AS, left)
+        except noul.Away as e:
+            why = str(e)
+            break
+        asked += 1
+        if p >= YES:
+            flagged[t] = round(p, 2)
+    return {"flagged": flagged, "asked": asked, "of": len(its), "why": why}
+
+
+def with_question(found, q):
+    return {**found, "save": []} if q and q["flagged"] else found
+
+
+def say_question(q):
+    if not q:
+        return
+    print(f"the Tiiny read {q['asked']} of {q['of']} ticket(s)' titles" + (f" ({q['why']})" if q["why"] else ""))
+    for t, p in sorted(q["flagged"].items(), key=lambda x: -x[1]):
+        print(f"  {t} may change what a save holds ({p:.0%})")
+    if q["flagged"]:
+        print("  so the save's checks are in. It is often wrong: look at each one")
+
+
 def wanted(plan, kinds, release):
     return [s for s in plan["steps"]
             if release or (not s.get("release") and ("if" not in s or set(s["if"]) & set(kinds)))]
@@ -151,10 +209,13 @@ def start(st, a):
     if not since:
         raise SystemExit("no push or release to count from")
     found, score = risk(changed(since), plan)
+    q = None if a.release else question(found, since)
     st["now"] = {"id": datetime.datetime.now().strftime("%Y-%m-%d-%H%M"), "lane": a.lane, "release": a.release, "risk": score,
-                 "kinds": {k: len(v) for k, v in found.items()}, "from": since, "steps": wanted(plan, found, a.release), "did": {}}
+                 "kinds": {k: len(v) for k, v in found.items()}, "from": since, "steps": wanted(plan, with_question(found, q), a.release), "did": {},
+                 **({"question": q} if q else {})}
     save(st)
     say_risk(found, score, plan)
+    say_question(q)
     status(st)
 
 
@@ -252,7 +313,9 @@ def main():
             raise SystemExit("no push or release to count from")
         found, score = risk(changed(since), plan)
         say_risk(found, score, plan)
-        print("steps: " + ", ".join(x["id"] for x in wanted(plan, found, False)))
+        q = question(found, since)
+        say_question(q)
+        print("steps: " + ", ".join(x["id"] for x in wanted(plan, with_question(found, q), False)))
         return
     if a.cmd == "chart":
         return chart(st)
