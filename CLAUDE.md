@@ -43,7 +43,6 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   keys are in `~/.redmine.env`):
   ```sh
   python3 tools/tickets.py mine --lane game                 # your lane's open tickets, most important first
-  python3 tools/tickets.py take --lane game                 # THE ROUTE: take what was sent to your lane (mine says when)
   python3 tools/tickets.py route T-581 --lane hub --to ops  # THE ROUTE: a Field's Conductor gives its Field's ticket to a lane
   python3 tools/tickets.py show T-581                       # one ticket, its fields and last notes
   python3 tools/tickets.py claim T-581 --lane game --branch main      # replaces the WIP mark
@@ -51,16 +50,23 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py note T-581 --lane game --text "..."   # a note and nothing else; new takes --relate T-n (E-27)
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py close T-581 --lane game --no-commit --reason "..."   # or: supersede T-581 --by T-590 (T-750)
+  python3 tools/tickets.py duplicate T-581 --of T-590   # or: cancel, reopen (--reason "..."), testing --is tested; all --lane game (T-893)
+  python3 tools/tickets.py new --step-of T-581 --lane game --project daemons --title "..." --from "..."   # a Waystep, a ticket inside a ticket (T-897); waystep T-n --of T-m moves one in
+  python3 tools/tickets.py link T-581 --lane game --to T-590 --as blocks   # or relates, follows, tests; unlink; qa T-n --start|--passed|--failed T-m --reason "..." (T-897)
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
   python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
   python3 tools/tickets.py dmail --lane game                # D-Mail (T-776; FRM/COMPANY.md 3): the letters waiting on your lane
-  python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes (T-652)
+  python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes, in turn (T-652, T-896)
+  python3 tools/tickets.py flag T-581 --lane game --reason "it spends money"   # only the user merges it (T-896)
+  python3 tools/reviews.py                                   # T-896: how each pull request in review stands; changes nothing
   python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current (the flag's name is old: it reads PRAXIS)
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
-  python3 tools/groom.py propose --cycle R1C2F              # FRM grooming (T-651): the proposal the user picks from
+  python3 tools/tickets.py goals --lane game                # T-880: the user's goals (EUDAIMONIA's GOALS); goal T-581 G-2 --lane game: what it serves
+  python3 tools/refinement.py propose --cycle R1C2F         # FRM refinement (T-651): the proposal the user picks from
+  python3 tools/gameplan.py apply --cycle R2C2F             # GAMEPLAN (T-894), a dry run: the estimates, and what fits each Field's TEMPO
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
@@ -72,11 +78,12 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   their answer comes back as a note and the ticket returns to In progress for its lane. **Lanes ask lanes the same
   way** (T-653): `ask --to <lane>` heads the note `Requesting Feedback From: @lane-<lane>`; that lane's `mine` says a
   question waits, `asked` lists it, and a session that finds one waiting on its lane answers it with `answer`. Work that
-  needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits.
+  needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits. Its
+  Field's Conductor then signs it (Ready to merge, or Not yet), and it waits on EUDAIMONIA's `/ready` for the user (T-896).
   **A ticket's way** (T-650,
-  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; grooming moves it to *Revolution Backlog*, *Cycle Backlog*
-  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
-  decision are retired names, kept only for history.
+  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; refinement moves it to *Revolution Backlog*, *Cycle Backlog*
+  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Done* (or *Duplicate*,
+  *Cancelled*; *Re-Open* when testing finds it wrong). Ready, Needs decision, Closed and Superseded are retired names, kept for history.
   Off the tailnet (a cloud session) the tool says the tracker is unreachable: read the mirror, change nothing, and say
   what you would have filed in the handoff.
 - **`docs/lineage.md`** is where the ideas came from — three blogs, 2011–2026.
@@ -106,7 +113,8 @@ DAEMONS/             <- ALWAYS root sessions here (memory lives here)
   eudaimonia/ ---->  symlink to ../daemons-eudaimonia  (EUDAIMONIA to come; the game in a browser today)
   embodied/ ----->  symlink to ../daemons-embodied    (a daemon in a robot body; designed, nothing built yet)
   tiiny/ -------->  symlink to ../the-tiiny-daemons   (the Tiiny's iPhone app and its gateway; being built)
-  site/ praxis/ kit/ daebook/ callow/ comms/ server/ blog/ perspective/ hermes/ hermes-skills/ daemicom/   (REPOSYMMAP.md)
+  site/ praxis/ kit/ daebook/ callow/ comms/ server/ blog/ perspective/ hermes/ hermes-skills/ daemicom/
+  field-resonance-methodology/   (REPOSYMMAP.md)
 ```
 
 `engineAi/` is a fork of Clad3815/gpt-play-pokemon-firered: it drives mGBA over
@@ -157,10 +165,10 @@ and a DAEMONS mode, and the gateway beside the Tiiny that it reaches home throug
 CodeMusic/the-tiiny-daemons -- **nothing personal goes in it, and no key.** Its tickets are the companion's `C-` ids.
 
 **daemons-praxis** (2026-11-20, C-435) is PRAXIS's engine, out of the companion with its history: the event log, the
-fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It has **no symlink here and needs
-none**: the companion's server and app pin it by tag (`@daemons/praxis` in their `package.json`), and npm fetches it.
-To change the engine, work in `~/Projects/daemons-praxis` (its `CLAUDE.md`), tag it, then move both of the companion's
-pins in one commit; EUDAIMONIA will pin it the same way. Every event carries its format, so a phone and a hub on
+fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It is linked here as `praxis/`, but
+**the companion does not read it through the link**: its server and app pin it by tag (`@daemons/praxis` in their
+`package.json`), and npm fetches it. To change the engine, work in `praxis/` (its `CLAUDE.md`), tag it, then move both
+of the companion's pins in one commit; EUDAIMONIA will pin it the same way. Every event carries its format, so a phone and a hub on
 different builds can still sync. Public at CodeMusic/daemons-praxis -- **nothing personal goes in it.** Its tickets are
 the companion's `C-` ids.
 
@@ -171,9 +179,16 @@ add it to GitHub Desktop on both with `open -a "GitHub Desktop" "$HOME/Projects/
 roverbyteseer, which needs its console login; the `x-github-client://openLocalRepo/` link silently does nothing), and tell the user the repo's name. Build-only working copies (e.g.
 roverbyteseer's `~/Projects/game-build/`) are not added.
 
+**A new public subdomain gets its row in `site/status/sites.json`** (T-885, the user 2026-12-17), in the same change that
+adds its vhost on the Mac mini; a removed one loses its row. https://status.daemons.codemusic.ca checks every row once a
+minute and flags any name Apache serves that has no row.
+
 Every one of these symlinks is gitignored and no fork is ever vendored: the engines carry
 Nintendo-derived graphics and this repo promises not to distribute copyrighted
 material. Work in them freely; just don't merge either one in here.
+
+**To bring every repository current, run `./pullDaemons.sh`** (`--both` does the other machine too, over ssh): DAEMONS and
+every linked repo, each `git pull --ff-only` on its own branch; one that can't simply move forward is named and left alone.
 
 **After a fresh clone, run `./setup.sh`** — it clones both forks, sets their
 `upstream` remotes, remakes the symlinks, and builds `agbcc` (which installs
@@ -407,7 +422,8 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
 *"Keep going"* means: take the next decided TODO work and release each batch this way. **Nothing here is optional.**
 `tools/push.py` runs it as a plan (T-640, `tools/push_plan.json`): `start --lane L [--release]`, `run` (it stops at a
 failure, at a step by hand, and before anything that goes out to the world), `done STEP`, `status`. The files changed
-since the last push decide its checks (T-641: `push.py risk`); a release runs all of them.
+since the last push decide its checks (T-641: `push.py risk`); a release runs all of them. Where no save file was touched,
+the Tiiny reads the engine's commit titles and may add the save's checks, never remove one (T-645, `tools/noul.py`).
 
 1. **Build all four ROMs and check each exit code** (`firered`, `leafgreen`, `firered_debug`, `leafgreen_debug`).
 2. **Run the checks** -- `check_lexicon.py`, `check_reach.py`, `check_agent_vocab.py`, `companion_export.py --check`

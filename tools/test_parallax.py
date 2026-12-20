@@ -3,10 +3,12 @@
 reporting line, the same plan every time), the user's swaps and drops, repeats for a spark, and what is written."""
 import collections
 import datetime
+import os
 import sys
 import unittest
 from pathlib import Path
 
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parallax as px  # noqa: E402
 import tickets as tk  # noqa: E402

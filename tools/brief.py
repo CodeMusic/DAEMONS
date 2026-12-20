@@ -39,7 +39,7 @@ RECENT = 14                                               # days of "lately"
 SHOWN = 8                                                 # tickets listed of each kind; the rest are counted
 ARCHITECTURE = re.compile(r"\b(architecture|architectural|design|layout|alignment|aligned|boundar(?:y|ies)|coupling|"
                           r"interface|contract|refactor|structure)\b", re.I)
-OPEN = {"In progress", "Code Review", "Awaiting Feedback", "Ready for Development", "Cycle Backlog"}
+OPEN = {"In progress", "Code Review", "Awaiting Feedback", "Ready for Development", "Re-Open", "Cycle Backlog"}
 
 
 def utc(s):
@@ -90,9 +90,9 @@ def engineer(issues, lane, now, due=None, prs=None, on=None, notes=None):
     since = now - datetime.timedelta(days=RECENT)
     working = [row(i, due) for i in mine if i["status"]["name"] == "In progress"]
     waiting = [row(i, due) for i in mine if i["status"]["name"] in ("Code Review", "Awaiting Feedback")]
-    cycle = [row(i, due) for i in mine if i["status"]["name"] in ("Cycle Backlog", "Ready for Development")]
-    finished = [row(i) for i in mine if i["status"]["name"] == "Closed" and (utc(i.get("closed_on")) or now) >= since]
-    commits = [c for i in mine if i["status"]["name"] == "Closed" and (utc(i.get("closed_on")) or now) >= since
+    cycle = [row(i, due) for i in mine if i["status"]["name"] in ("Cycle Backlog", "Ready for Development", "Re-Open")]
+    finished = [row(i) for i in mine if i["status"]["name"] in tk.DONE and (utc(i.get("closed_on")) or now) >= since]
+    commits = [c for i in mine if i["status"]["name"] in tk.DONE and (utc(i.get("closed_on")) or now) >= since
                for c in su.cf(i, "Commits").split()]
     projects = {}
     for r in working + waiting + cycle:
@@ -126,10 +126,10 @@ def conductor(issues, field, now, due=None, on=None, notes=None):
                     "working": capped([row(i, due) for i in mine if i["status"]["name"] == "In progress"]),
                     "load": sum(1 for i in mine if i["status"]["name"] in OPEN)})
     blocked = [{**row(i, due), "lane": su.lane_of(i), "on": su.cf(i, "Blocked on") or "an answer"}
-               for i in issues if su.lane_of(i) in lanes and i["status"]["name"] != "Closed"
+               for i in issues if su.lane_of(i) in lanes and i["status"]["name"] not in tk.CLOSED
                and (su.cf(i, "Blocked on") or i["status"]["name"] == "Awaiting Feedback")]
     backlog = [{**row(i, due), "lane": su.lane_of(i)} for i in issues if su.lane_of(i) in lanes
-               and i["status"]["name"] in ("Cycle Backlog", "Ready for Development")]
+               and i["status"]["name"] in ("Cycle Backlog", "Ready for Development", "Re-Open")]
     return {"role": "conductor", "field": field, "lanes": out, "blocked": capped(blocked), "cycle backlog": capped(backlog),
             "initiative": None, "initiative note": "No Initiative is recorded yet.", "resonance": liner(f"conductor:{field}", notes)}
 
@@ -138,7 +138,7 @@ def navigator(issues, now, cy=None, notes=None):
     fields = []
     for field, lanes in su.FIELDS.items():
         in_cycle = [i for i in issues if su.lane_of(i) in lanes and cy and (i.get("fixed_version") or {}).get("name") == cy["name"]]
-        done = sum(1 for i in in_cycle if i["status"]["name"] == "Closed")
+        done = sum(1 for i in in_cycle if i["status"]["name"] in tk.DONE)
         fields.append({"field": field, "cycle tickets": len(in_cycle), "closed": done,
                        "who is on what": {lane: [su.title_of(i)[0] for i in issues if su.lane_of(i) == lane
                                                  and i["status"]["name"] == "In progress"][:SHOWN] for lane in lanes}})
@@ -194,12 +194,14 @@ def _words(b, list_, on):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("role", choices=("engineer", "conductor", "navigator"))
-    ap.add_argument("who", nargs="?", help="the lane (engineer) or the Field (conductor)")
+    ap.add_argument("who", nargs="?", help="the channel (engineer) or the Field (conductor)")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--live", action="store_true", help="read Redmine, not the nightly export")
+    ap.add_argument("--live", action="store_true", help="read PRAXIS, not the nightly export")
     ap.add_argument("--offline", action="store_true", help="ask neither gh nor EUDAIMONIA")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if not a.offline:
+        su.org.refresh()
     now = datetime.datetime.now(datetime.timezone.utc)
     data = json.loads(Path(a.export).read_text())
     issues = su.load_live() if a.live else [i for p in data["projects"].values() for i in p["issues"]]
@@ -219,7 +221,7 @@ def main(argv=None):
     if a.role == "engineer":
         lanes = [l for ls in su.FIELDS.values() for l in ls]
         if a.who not in lanes:
-            raise SystemExit(f"brief engineer: which lane? {', '.join(lanes)}")
+            raise SystemExit(f"brief engineer: which channel? {', '.join(lanes)}")
         b = engineer(issues, a.who, now, due, prs, (on or {}).get(a.who))
     elif a.role == "conductor":
         b = conductor(issues, su.field_of(a.who), now, due, on)

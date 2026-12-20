@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""file_tickets_the_whole.py -- the tickets of docs/plans/2026-12-01-the-whole.md, for Redmine.
+"""file_tickets_the_whole.py -- the tickets of docs/plans/2026-12-01-the-whole.md, all filed on 2026-12-07.
+
+A record now: --write refuses, since it would file every one of them twice (T-877).
 
 Written 2026-12-01 in a cloud session that cannot reach Redmine, in the manner of docs/review-4/file_tickets.py.
 Run it from the repo root on a machine that can (it calls tools/tickets.py new, which needs ~/.redmine.env):
@@ -138,6 +140,8 @@ def main():
     ap.add_argument("--lane", default="ops", help="the lane filing them (default: ops)")
     ap.add_argument("--skip", type=int, default=0, help="leave out the first N (already filed by a run that stopped)")
     a = ap.parse_args()
+    if a.write:
+        raise SystemExit("all of these were filed on 2026-12-07 (T-722): nothing filed")
     for project, to, title, body, where in TICKETS[a.skip:]:
         cmd = [sys.executable, "tools/tickets.py", "new", "--lane", a.lane, "--project", project,
                "--title", title, "--body", body, "--where", where, "--from", FROM, "--to", to]

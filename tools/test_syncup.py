@@ -2,11 +2,13 @@
 """python3 tools/test_syncup.py -- T-835: a Field's SyncUp, from a slice of the export (no Redmine, no site, no voice)."""
 import datetime
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import syncup as su  # noqa: E402
 import tickets as tk  # noqa: E402

@@ -6,8 +6,8 @@
  ],
  "shots": {
   "front": {
-   "about": "THE DASHBOARD's top, signed out: each project's progress and THE LANES",
-   "clip": "section.dashboard",
+   "about": "THE DASHBOARD's top, signed out: each project's progress and THE CHANNELS",
+   "clip": "section#dashboard",
    "height": 640
   },
   "waiting": {
@@ -46,7 +46,7 @@
   "spaces": {
    "about": "THE SPACES, signed in: the four mirrored, one of the site's own and one public",
    "signin": true,
-   "clip": "article.panel:has(h3:text-is(\"THE SPACES\"))"
+   "clip": "article.panel:has(h3:text-is(\"PRAXIS: THE SPACES\"))"
   },
   "board": {
    "about": "DAEMONS' tickets as a BOARD, in full view, in BLANCHE's colours",
@@ -153,7 +153,7 @@
    "height": 900
   },
   "talking": {
-   "about": "AGENTS TALKING: a question one lane put to another",
+   "about": "AGENTS TALKING: a question one channel put to another",
    "clip": "article.panel:has(h3:text-is(\"AGENTS TALKING\"))"
   },
   "types": {

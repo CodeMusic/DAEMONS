@@ -1369,15 +1369,24 @@ def targets_of(name):
     return out
 
 
+def same(a, b):
+    """Whether two files hold the same art: a .png by its pixels and palette (its bytes change with the machine's zlib),
+    any other file by its bytes."""
+    if a.endswith(".png"):
+        with Image.open(a) as x, Image.open(b) as y:
+            return (x.mode, x.size, x.getpalette(), x.tobytes()) == (y.mode, y.size, y.getpalette(), y.tobytes())
+    return open(a, "rb").read() == open(b, "rb").read()
+
+
 def differs(tmp):
-    """Every engine file that is not byte for byte what the approved write makes (the drafts already made in tmp)."""
+    """Every engine file that does not hold what the approved write makes (the drafts already made in tmp)."""
     off = []
     for name, d in sorted(APPROVED.items()):
         dd = os.path.join(tmp, d, name)
         for tgt, files in targets_of(name):
             for f in files:
                 src, dst = os.path.join(dd, f), os.path.join(TERR, tgt, f)
-                if not os.path.exists(dst) or open(src, "rb").read() != open(dst, "rb").read():
+                if not os.path.exists(dst) or not same(src, dst):
                     off.append(os.path.join(tgt, f))
     return off
 
@@ -1402,7 +1411,9 @@ def write(picks):
             return 1
         for tgt, files in targets_of(name):
             for f in files:
-                shutil.copyfile(os.path.join(dd, f), os.path.join(TERR, tgt, f))
+                src, dst = os.path.join(dd, f), os.path.join(TERR, tgt, f)
+                if not os.path.exists(dst) or not same(src, dst):
+                    shutil.copyfile(src, dst)
         print("  wrote %s (%s)" % (name, d))
     # the calendar's tables are measured off the art: regenerate them now
     return subprocess.call([sys.executable, os.path.join(TOOLS, "gbabattlebg.py"), "--write", "--approved"])

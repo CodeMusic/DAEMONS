@@ -7,7 +7,8 @@ in anyone else's its edit arrives as a SUGGESTION, which someone who may edit ac
 Nothing here writes a ticket, pay or a dial: the workspace never changes the record.
 
     python3 tools/workspace.py doc list --lane game [--folder WORLDS]
-    python3 tools/workspace.py doc new --lane game --title "Pier notes" [--folder WORLDS] [--field WORLDS] [--everyone] [--file notes.md | --file -]
+    python3 tools/workspace.py doc new --lane game --title "Pier notes" [--folder WORLDS] [--field WORLDS] [--band MANIFOLD] [--everyone] [--file notes.md | --file -]
+    python3 tools/workspace.py doc share --lane game DOC-3 --field WORLDS --actor agent:audio [--editor agent:audio | field:WORLDS | band:MANIFOLD | everyone]   # its whole share, anew; none given: only its maker (E-132)
     python3 tools/workspace.py doc read --lane game DOC-3
     python3 tools/workspace.py doc add --lane game DOC-3 --text "..." [--type paragraph]
     python3 tools/workspace.py doc edit --lane game DOC-3 --block 2 --text "..."     # the 2nd block; a suggestion where it may not edit
@@ -68,7 +69,7 @@ def markdown(doc):
 
 
 def share_of(a):
-    return {"everyone": bool(a.everyone), "fields": list(a.field or []), "actors": list(a.actor or []), "editors": list(a.editor or [])}
+    return {"everyone": bool(a.everyone), "fields": list(a.field or []), "bands": list(a.band or []), "actors": list(a.actor or []), "editors": list(a.editor or [])}
 
 
 def write_doc(lane, title, md, folder="", share=None, base=None):
@@ -112,10 +113,10 @@ def block_id(doc, n):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DOCS in THE MANIFOLD WORKSPACE, as a lane")
+    ap = argparse.ArgumentParser(description="DOCS in THE MANIFOLD WORKSPACE, as a channel")
     sub = ap.add_subparsers(dest="what", required=True)
     d = sub.add_parser("doc").add_subparsers(dest="act", required=True)
-    for name in ("list", "new", "read", "add", "edit", "comment"):
+    for name in ("list", "new", "read", "share", "add", "edit", "comment"):
         p = d.add_parser(name)
         p.add_argument("--lane", required=True)
         if name not in ("list", "new"):
@@ -126,10 +127,12 @@ def main(argv=None):
             p.add_argument("--title", required=True)
             p.add_argument("--folder", default="")
             p.add_argument("--file", help="Markdown to make its blocks from; - is stdin")
-            p.add_argument("--everyone", action="store_true", help="share it with everyone signed in")
-            p.add_argument("--field", action="append", help="share it with a Field (again for more)")
-            p.add_argument("--actor", action="append", help="share it with person:NAME or agent:LANE")
-            p.add_argument("--editor", action="append", help="of those, one who may edit")
+        if name in ("new", "share"):
+            p.add_argument("--everyone", action="store_true", help="share it with the whole org: everyone signed in")
+            p.add_argument("--field", action="append", help="share it with a Field, by name (again for more)")
+            p.add_argument("--band", action="append", help="share it with a band, by name (again for more)")
+            p.add_argument("--actor", action="append", help="share it with person:NAME or agent:CHANNEL")
+            p.add_argument("--editor", action="append", help="of those, who may edit: agent:CHANNEL, field:NAME, band:NAME or everyone")
         if name in ("add", "edit", "comment"):
             p.add_argument("--text", required=True, help="the words; - is stdin")
         if name in ("edit", "comment"):
@@ -144,11 +147,16 @@ def main(argv=None):
     if a.act == "list":
         q = f"?folder={quote(a.folder)}" if a.folder else ""
         for x in say(DOCS + q)["docs"]:
-            print(f"{x['handle']:<8} {x['title']}  ({x['maker']}{', ' + x['folder'] if x['folder'] else ''})")
+            whose = "YOURS" if x.get("yours") else "SHARED"
+            print(f"{x['handle']:<8} {whose:<6} {x['title']}  ({x['maker']}{', ' + x['folder'] if x['folder'] else ''})")
     elif a.act == "new":
         md = tk.said(a.file) if a.file == "-" else open(a.file, encoding="utf8").read() if a.file else ""
         r = say(DOCS, {"title": a.title, "folder": a.folder, "share": share_of(a), "blocks": blocks(md)})
         print(r["handle"])
+    elif a.act == "share":
+        s = say(f"{DOCS}/{a.handle}", {"do": "share", "share": share_of(a)})["doc"]["share"]
+        to = (["the org"] if s["everyone"] else []) + s.get("bands", []) + s["fields"] + s["actors"]
+        print(f"{a.handle}: shared with {', '.join(to)}" if to else f"{a.handle}: only its maker")
     elif a.act == "read":
         sys.stdout.write(markdown(say(f"{DOCS}/{a.handle}")["doc"]))
     else:

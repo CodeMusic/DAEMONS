@@ -148,7 +148,7 @@ opens a song.
 **The DREAM LOG.** After a milestone, at the next dawn, you say *"I had a dream."* -- and the dream is filed, as an
 image, with a title and no interpretation. Someone else's dreams are kept there too. And a daemon carried on a watch
 dreams while it sleeps there: at the next SYNC its dream comes home, and is filed under **ITS DREAMS** at the next dawn
--- titled, never explained (draft).
+-- titled, never explained.
 
 **THE LOG**, once you hold [THE SUBTLE LAYER](Books#the-subtle-layer-a-users-handbook), counts the reads and leans
 you were given and which of them landed.

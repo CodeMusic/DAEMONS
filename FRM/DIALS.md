@@ -50,8 +50,8 @@ Starred ones are new ideas, kept by the user (2026-12-07).
 | * Eyes on a ticket in PowerUp++ | 1 | 1 to 3 |
 | * 🍄 ExtraLife++ is called | when the live site or a release breaks | also for any bug that comes back; only by hand |
 | **Work** | | |
-| New tickets a lane, each week of a cycle | 6 | 1 to 10 |
-| * Tickets a lane works at once | 2 | 1 to 4 |
+| New tickets a channel, each week of a cycle | 6 | 1 to 10 |
+| * Tickets a channel works at once | 2 | 1 to 4 |
 | * A ticket carried over twice | is split | is split, is dropped to the backlog, or stays |
 | * A Forward cycle's room for bugs | 20% | 0 to 50% |
 | Reviewers of a change (only a person turns it) | 2 | 1 to 3 |

@@ -206,6 +206,7 @@ house perspective perspective-thinking
 house hermes      daemons-hermes
 house daemicom    daemons-DAEMICOM
 house hermes-skills daemons-hermes-skills private
+house field-resonance-methodology field-resonance-methodology private
 
 # ---- 10/10 the model proxy ------------------------------------------------
 #

@@ -35,24 +35,23 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
+import waysteps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "docs" / "tickets" / "redmine-export.json"
 DIALS = ROOT / "FRM" / "dials.json"
-# FRM/COMPANY.md section 1
-FIELDS = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp32", "pi-zero", "body"],
-          "Platform": ["hub", "playground", "docs", "ops"]}
-FIELD_OF = {lane: f for f, lanes in FIELDS.items() for lane in lanes}
+FIELDS, FIELD_OF = org.FIELDS, org.FIELD_OF     # T-875: as THE COMPANY page keeps them
 WORKING = {"In progress", "Code Review"}
 WAITING = {"Awaiting Feedback", "Blocked"}
-DONE = "Closed"
-CLOSED = {"Closed", "Superseded"}
+DONE, CLOSED = set(tk.DONE), set(tk.CLOSED)
 QUIET = 5                                       # closes in four weeks below which a lane is quiet
 WEEKS = 6                                       # TEMPO's weeks
 # THE ids of statuses as Redmine numbers them (the export holds only the ones some ticket stands in now)
 KNOWN_STATUS = {2: "In progress", 5: "Deferred", 6: "Closed", 7: "Superseded", 8: "Backlog", 9: "Revolution Backlog",
-                11: "Ready for Development", 12: "Code Review", 13: "Awaiting Feedback"}
+                11: "Ready for Development", 12: "Code Review", 13: "Awaiting Feedback",
+                101: "Latent Backlog", 102: "Re-Open", 103: "Done", 104: "Duplicate", 105: "Cancelled"}
 # Which way is better, for "did it help?" (T-858): +1 higher is better, -1 lower is better
 BETTER = {"tempo": 1, "phrase": 1, "pitch": 1, "sustain": -1, "ring": -1, "chord": -1, "ties": -1, "overtones": -1,
           "echoes": -1, "rests": -1, "response": -1}
@@ -86,6 +85,7 @@ class Ticket:
         cf = {c["name"]: c.get("value") for c in issue.get("custom_fields", [])}
         self.id = cf.get("Ticket") or f"#{issue['id']}"
         who = (issue.get("assigned_to") or {}).get("name", "")
+        self.of, self.estimate, self.counts = cf.get("Waystep of"), cf.get("Estimate"), True
         self.lane = who[5:] if who.startswith("Lane ") else None
         self.field = FIELD_OF.get(self.lane)
         self.title = re.sub(r"^[A-Z]-\d+\s+", "", issue.get("subject", ""))
@@ -130,10 +130,10 @@ class Ticket:
         return next((t for t, _o, new in self.status_ev if new in WORKING), None)
 
     def done_at(self):
-        """when it was closed as done (Closed, not Superseded), the last time; None if it is not done now"""
-        if self.status != DONE:
+        """when it was closed as done (not a duplicate, not cancelled), the last time; None if it is not done now"""
+        if self.status not in DONE:
             return None
-        ts = [t for t, _o, new in self.status_ev if new == DONE]
+        ts = [t for t, _o, new in self.status_ev if new in DONE]
         return ts[-1] if ts else self.closed
 
     def reopened_after(self, t):
@@ -155,6 +155,14 @@ class Ticket:
             if rx.search(self.title):
                 return k
         return "features"
+
+
+def once(tix):
+    """T-897: the same work is never counted twice: a Challenge counts in TEMPO, or its Waysteps do"""
+    said = waysteps.counted([(t.id, t.status, t.of, t.estimate) for t in tix])
+    for t in tix:
+        t.counts, t.estimate = said[t.id]
+    return tix
 
 
 def at_once_dial(p=DIALS):
@@ -193,7 +201,7 @@ def tempo_weeks(tix, now, weeks=WEEKS):
     out = []
     for k in range(weeks):
         a, b = first + datetime.timedelta(weeks=k), first + datetime.timedelta(weeks=k + 1)
-        ids = [t.id for t in tix if t.done_at() and a <= t.done_at() < b]
+        ids = [t.id for t in tix if t.counts and t.done_at() and a <= t.done_at() < b]
         out.append({"week": a.date().isoformat(), "count": len(ids), "tickets": ids, "so_far": b > now})
     return out
 
@@ -245,14 +253,14 @@ def measure(tix, cy, now, lanes, dial, prev=None):
 
 
 def paces(cy):
-    """{lane: its Agent Field Load, tickets finished a week} from the cycle's grooming.json; {} when it has none"""
-    got = read_json(folder(cy) / "grooming.json") or {}
+    """{lane: its Agent Field Load, tickets finished a week} from the cycle's refinement.json; {} when it has none"""
+    got = read_json(folder(cy) / "refinement.json") or {}
     return {l["lane"]: float(l.get("pace") or 0) for l in got.get("lanes", []) if l.get("lane") in FIELD_OF}
 
 
 def swell(tix, cy, now, a_week=None):
     """THE SWELL: at each day's end, the cycle's scope, how much of it had started, and how much was done; and, when
-    grooming said it, where the Agent Field Load would have it (`a_week` tickets): the expected pace, never a lane's."""
+    refinement said it, where the Agent Field Load would have it (`a_week` tickets): the expected pace, never a lane's."""
     start, until, _end = bounds(cy, now)
     out, d = [], start
     while d < until:
@@ -326,7 +334,7 @@ def ranges(tix, cy, now, dial):
 def resonance(issues, versions, statuses, cy, now, dial=None):
     """The whole file for one cycle."""
     dial = at_once_dial() if dial is None else dial
-    tix = [Ticket(i, versions, statuses) for i in issues]
+    tix = once([Ticket(i, versions, statuses) for i in issues])
     tix = [t for t in tix if t.lane]                          # a lane's work only: the sessions' own tickets are not a Field's
     prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
     four = now - datetime.timedelta(weeks=4)
@@ -651,6 +659,7 @@ def main(argv=None):
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--now", type=datetime.datetime.fromisoformat, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    org.refresh()
     now = (a.now or datetime.datetime.now(datetime.timezone.utc))
     now = now if now.tzinfo else now.replace(tzinfo=datetime.timezone.utc)
     cy = tk.frm_named(a.cycle) if a.cycle else tk.frm_cycle_on(now.date())

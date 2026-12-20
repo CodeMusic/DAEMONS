@@ -88,6 +88,8 @@ BANNED = [
     (r"\b(?:Team Rocket|TEAM ROCKET|Rocket HQ)\b", "CORPUS"),
     (r"\b(?:Kanto|KANTO)\b",         "GAMUT"),
     (r"\b(?:Sevii|SEVII)\b",         "THE MARGINS"),
+    (r"(?i)\bgame[ _]corner\b",      "THE DAEMICOM"),
+    (r"(?i)\b(?:token|coin)[ _]case\b", "WALLET"),
     (r"(?i)DAEMON Centers?\b|Pok[eé] ?Centers?\b|\bNurse Joy\b", "CHECKPOINT"),
     (r"\bMarts?\b|\bMARTS?\b",      "THE REPO"),
     (r"\bHMs?\b",                    "DRIVER"),

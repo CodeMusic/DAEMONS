@@ -18,7 +18,7 @@ A line is one of five kinds:
 
 ## Its way
 
-1. **THE TABLE.** Any lane's daemon (`tools/commons.py propose`) or anyone signed in proposes a line. A line may also come
+1. **THE TABLE.** Any channel's daemon (`tools/commons.py propose`) or anyone signed in proposes a line. A line may also come
    from a retro, an offering, LINER NOTES, a line another culture kept (it **spreads**), or a change at THE LOOK BACK.
 2. **THE CALL**, at each Revolution's 🪉 Fine-Tuning (MANIFOLD's, quarterly): by **consent**. A line passes unless an
    objection stands, and the objections are written down either way. One that does not pass is PARKED, and stays on the table.
@@ -37,7 +37,7 @@ asked, and its own copy only when this file is not beside it.
 - pay, wages and the bank
 - rungs, and what a daemon is trusted to do
 - reviews, by evidence, by the record
-- no lane scored by throughput; nothing ranked (`COMPANY.md`'s anti-goal)
+- no channel scored by throughput; nothing ranked (`COMPANY.md`'s anti-goal)
 - the safety rules: STOP, THE METRONOME's caps, the D-MAIL cap
 - a model's words never act
 - the never-lists: nothing personal, no key, no secret

@@ -13,7 +13,7 @@ bridge. Guessing them cost time once already. This asks.
 Every vision-capable model becomes a named entry, so trying one is
 ./bindDaemons.sh --ai --model <name> rather than a config edit and a reload.
 """
-import json, os, re, subprocess, sys, urllib.request
+import json, os, re, socket, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG  = os.path.join(ROOT, "ai", "litellm", "config.yaml")
@@ -25,10 +25,16 @@ VISION = re.compile(r"(vl|-v-|minicpm-o|gemma-3)", re.I)
 
 
 def lmstudio_models():
-    url = "http://%s:1234/api/v0/models" % HOST
-    try:
-        d = json.load(urllib.request.urlopen(url, timeout=8))
-    except Exception:
+    d = None
+    #  LM Studio binds loopback: on HOST itself only 127.0.0.1 answers, not the machine's own name
+    here = socket.gethostname().split(".")[0].lower() == HOST.split(".")[0].lower()
+    for host in (["127.0.0.1"] if here else []) + [HOST]:
+        try:
+            d = json.load(urllib.request.urlopen("http://%s:1234/api/v0/models" % host, timeout=8))
+            break
+        except Exception:
+            pass
+    if d is None:
         #  LM Studio binds loopback, so ask over ssh when we are not on the box
         r = subprocess.run(["ssh", "-o", "BatchMode=yes", "roverbyte@" + HOST,
                             "curl -fsS --max-time 8 http://127.0.0.1:1234/api/v0/models"],

@@ -178,7 +178,7 @@ voice.*
   his door, is INIT. The book never names him. **The spot** (*the user, 2026-11-21, by multiple choice*): **on the top
   floor, where INIT knelt to calm the spirit, once the tower is cleared and he has gone home** -- found, not given,
   and never naming him. The third book is mended at the same tower (4.40) and the two do not touch; the Unity Book
-  lane's two cautions for the wiring: the pickup's message must not open during the mending's HALFTONE burst (it
+  channel's two cautions for the wiring: the pickup's message must not open during the mending's HALFTONE burst (it
   fires on the first step inside any floor with both halves held -- test once so), and BOOK_SHADOW carries nothing
   that reads as a half (the torn-page tint is keyed on the halves' items).
 - **The companion.** *On the LIBRARY shelf* (C-474, closed): FOUND IN THE GAME once the save holds it, the game's own

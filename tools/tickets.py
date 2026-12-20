@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""tickets.py -- the TODO files as Redmine tickets, proof of concept (T-581).
+"""tickets.py -- the tickets, which PRAXIS keeps, and the TODO files that mirror them (T-581).
+
+PRAXIS has kept the tickets since 2026-12-16 (E-11) and answers as Redmine did, at its address and with its keys, so the
+names below that say Redmine (the class, ~/.redmine.env, --from-redmine, redmine-export.json) all mean PRAXIS now.
 
 The plan (the user, 2026-11-17, by multiple choice): Redmine on roverbyteseer holds the tickets of docs/TODO.md (T-)
 and the companion's TODO.md (C-); the ids stay T-/C- for good, in a Ticket field; both TODO files become a mirror
@@ -78,8 +81,8 @@ TICKET_TABLES = ("what", "ticket")  # the first column a table of tickets is hea
 STATUS = [("Ready", "Ready"), ("Blocked", "Blocked"), ("Wants a decision", "Needs decision"),
           ("Deferred", "Deferred"), ("Closed", "Closed")]
 # T-650 (FRM/README.md, "A ticket's way"): Backlog -> Revolution Backlog -> Cycle Backlog -> Ready for Development ->
-# In progress -> (Code Review) -> Closed, and Awaiting Feedback for a question. Ready and Needs decision are the old
-# names, used only where Redmine has not got the new ones yet.
+# In progress -> (Code Review) -> Done, and Awaiting Feedback for a question. Ready, Needs decision, Closed and Superseded
+# are older names.
 # The list itself is FRM/statuses.json (T-757), in the order a lane works them.
 STATUSES = json.loads((ROOT / "FRM" / "statuses.json").read_text(encoding="utf-8"))["statuses"]
 
@@ -89,6 +92,9 @@ def grouped(*groups):
 
 
 QUEUED, CLOSED, WAITING = grouped("queued"), grouped("closed"), grouped("waiting")
+# T-893: finished (Done, once Closed); the other closed ones are set aside for good (Duplicate, Cancelled, once Superseded)
+DONE = tuple(s["name"] for s in STATUSES if s["group"] == "closed" and s["phase"] == "done")
+TESTING = {"none": "Does not require testing", "progress": "Testing in progress", "tested": "Tested", "unsaid": ""}
 WORK_ORDER = [s["name"] for s in STATUSES if s["group"] != "closed"]
 
 
@@ -313,7 +319,7 @@ class Redmine:
         env = dict(l.split("=", 1) for l in ENV.read_text().split("\n") if "=" in l and not l.startswith("#"))
         name = f"REDMINE_KEY_{lane.upper().replace('-', '_')}" if lane else "REDMINE_API_KEY"
         if name not in env:
-            raise SystemExit(f"no key for lane {lane!r} in {ENV} (lanes: "
+            raise SystemExit(f"no key for channel {lane!r} in {ENV} (channels: "
                              + ", ".join(k[12:].lower().replace("_", "-") for k in env if k.startswith("REDMINE_KEY_"))
                              + ")")
         self.url, self._key, self.lane = env["REDMINE_URL"].rstrip("/"), env[name].strip(), lane
@@ -337,18 +343,18 @@ class Redmine:
             except urllib.error.HTTPError as e:
                 if e.code not in (502, 503, 504) or attempt >= retries:
                     msg = e.read().decode(errors="replace").replace(self._key, "<key>")
-                    raise SystemExit(f"Redmine {method} {path}: {e.code} {msg[:300]}")
+                    raise SystemExit(f"PRAXIS {method} {path}: {e.code} {msg[:300]}")
                 why = e.code
             # socket.timeout is an OSError and not a TimeoutError before Python 3.10 (the nightly's /usr/bin/python3 is
             # 3.9), so a read that timed out went past this as a traceback (28 and 30 November)
             except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
                 if attempt >= retries:
-                    print(f"Redmine unreachable at {self.url} ({getattr(e, 'reason', e)}): off the tailnet, or "
+                    print(f"PRAXIS unreachable at {self.url} ({getattr(e, 'reason', e)}): off the tailnet, or "
                           f"roverbyteseer is down", file=sys.stderr)
                     sys.exit(3)
                 why = getattr(e, "reason", e) or type(e).__name__
             wait = min(60, 5 * 2 ** attempt)
-            print(f"Redmine {method} {path.split('?')[0]}: {why}; again in {wait} s ({attempt + 1}/{retries})",
+            print(f"PRAXIS {method} {path.split('?')[0]}: {why}; again in {wait} s ({attempt + 1}/{retries})",
                   file=sys.stderr, flush=True)
             time.sleep(wait)
 
@@ -565,7 +571,7 @@ def mirror_from_redmine(write, save=None):
         path = Path(d["path"])
         if lost:
             ok = False
-            print(f"{path}: REFUSED -- {len(lost)} ticket(s) in the file are not in Redmine "
+            print(f"{path}: REFUSED -- {len(lost)} ticket(s) in the file are not in PRAXIS "
                   f"({' '.join(lost[:8])}{' ...' if len(lost) > 8 else ''}); nothing written")
             continue
         text = render(d["frame"], tickets)
@@ -575,10 +581,10 @@ def mirror_from_redmine(write, save=None):
             (Path(save) / f"{project}.md").write_text(text, encoding="utf-8")
             (Path(save) / f"{project}.at").write_text(began + "\n")
         if text == original:
-            print(f"{path}: current ({len(tickets)} tickets, identical to Redmine)")
+            print(f"{path}: current ({len(tickets)} tickets, identical to PRAXIS)")
             continue
         diff = list(difflib.unified_diff(original.split("\n"), text.split("\n"), "file", "redmine", lineterm="", n=0))
-        print(f"{path}: differs from Redmine, {len([l for l in diff if l[:1] in '+-'])} changed line(s)")
+        print(f"{path}: differs from PRAXIS, {len([l for l in diff if l[:1] in '+-'])} changed line(s)")
         for l in diff[:10]:
             print("    " + l[:160])
         if write:
@@ -633,7 +639,7 @@ def export(out, reuse=None):
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(out)
     n = sum(len(p['issues']) for p in doc['projects'].values())
-    print(f"export: {n} tickets -> {out}" + (f" ({asked} asked of Redmine, {n - asked} unchanged)" if reuse else ""))
+    print(f"export: {n} tickets -> {out}" + (f" ({asked} asked of PRAXIS, {n - asked} unchanged)" if reuse else ""))
 
 
 # ---- lanes: a session works as its lane (the user, 2026-11-17: tickets assigned to lanes, sessions pick them up) ----
@@ -663,8 +669,45 @@ def find(rm, key):
     hits = rm.call("GET", f"/issues.json?project_id={project}&status_id=*&cf_{p['fields']['Ticket']}={key}")["issues"]
     hits = [i for i in hits if cf(i).get("Ticket") == key]
     if len(hits) != 1:
-        raise SystemExit(f"{key}: {len(hits)} tickets in Redmine carry this id")
-    return p, rm.call("GET", f"/issues/{hits[0]['id']}.json?include=journals")["issue"]
+        raise SystemExit(f"{key}: {len(hits)} tickets in PRAXIS carry this id")
+    return p, rm.call("GET", f"/issues/{hits[0]['id']}.json?include=journals,relations")["issue"]
+
+
+GOAL_ID = re.compile(r"G-\d{1,4}")
+
+
+def goals_now(rm):
+    """T-880: the user's goals, as EUDAIMONIA keeps them, read as the channel."""
+    return site(rm, EUDAIMONIA, "/api/goals")["goals"]
+
+
+def goal_named(rm, g):
+    """A goal a ticket may name: an open one of the user's; none (or "") takes a ticket's goal away."""
+    if g in ("none", ""):
+        return ""
+    if not GOAL_ID.fullmatch(g):
+        raise SystemExit(f"{g!r} is no goal: G-1, G-2 and so on, or none")
+    known = {x["id"]: x for x in goals_now(rm)}
+    if g not in known:
+        raise SystemExit(f"no goal {g}; the open goals: " + (", ".join(f"{i} {x['title']}" for i, x in known.items() if not x["done"]) or "none yet"))
+    if known[g]["done"]:
+        raise SystemExit(f"{g} is done: a ticket serves an open goal")
+    return g
+
+
+def give_goal(rm, key, g):
+    """T-880: the goal a ticket serves, in its Goal field, with a note saying so."""
+    p, issue = find(rm, key)
+    if "Goal" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Goal field yet: its replica needs EUDAIMONIA's T-880 version")
+    was = cf(issue).get("Goal") or ""
+    if was == g:
+        print(f"{key}: already {'serves ' + g if g else 'names no goal'}")
+        return 0
+    rm.call("PUT", f"/issues/{issue['id']}.json", {"issue": {"custom_fields": [{"id": p["fields"]["Goal"], "value": g}],
+                                                           "notes": f"Serves {g}." if g else f"No longer serves {was}."}})
+    print(f"{key}: " + (f"serves {g}" if g else f"no longer serves {was}"))
+    return 0
 
 
 def lane_ids(rm):
@@ -684,9 +727,12 @@ def show(rm, key):
           f"{'  -> ' + i['assigned_to']['name'] if i.get('assigned_to') else ''}"
           f"{'  [' + i['fixed_version']['name'] + ']' if i.get('fixed_version') else ''}")
     print(i["subject"])
-    for n in ("Branch", "Commits", "Where", "From", "Blocked on"):
+    for n in ("Branch", "Commits", "Pull request", "Needs approval", "Where", "From", "Blocked on"):
         if c.get(n):
             print(f"  {n}: {c[n][:200]}")
+    import waysteps
+    for line in waysteps.ties(rm, key, i):   # T-897
+        print(line)
     print("  " + (i.get("description") or "")[:600])
     for j in [j for j in i.get("journals", []) if j.get("notes")][-3:]:
         print(f"  -- {j['user']['name']}, {j['created_on'][:10]}: {j['notes'][:200]}")
@@ -753,23 +799,31 @@ def asks(text, lanes):
 def questions(issue, lane_by_user, lanes):
     """A ticket's questions, oldest first, one for each account asked, each with its answer once there is one. Of its
     review requests (T-652) only the latest round counts: asking for review again sets aside the round before, half
-    answered or not (lane docs' review of T-652, 1 December)."""
+    answered or not (lane docs' review of T-652, 1 December); and of its sign-offs (T-896), the newest since that round."""
     notes = [j for j in issue.get("journals", []) if (j.get("notes") or "").strip()]
     asked = [asks(j["notes"], lanes) for j in notes]
-    rounds = [k for k, q in enumerate(asked) if q and q["choices"] == REVIEW_CHOICES]
+    kind = [q and ("review" if q["choices"] == REVIEW_CHOICES else "sign" if q["choices"] == SIGN_CHOICES else None) for q in asked]
+    # T-896: a review handed on ("In place of: app.") adds to its round, and takes its place there
+    instead = {k: m[1] for k, q in enumerate(asked) if kind[k] == "review" and (m := IN_PLACE.search(q["words"]))}
+    first = max([k for k, x in enumerate(kind) if x == "review" and k not in instead] or [0])
+    replaced = {l for k, l in instead.items() if k > first}
+    signs = [k for k, x in enumerate(kind) if x == "sign"]
     out = []
     for k, j in enumerate(notes):
         q = asked[k]
-        if not q or (q["choices"] == REVIEW_CHOICES and k != rounds[-1]):
+        if not q or (kind[k] == "review" and k < first) or (kind[k] == "sign" and (k < first or k != signs[-1])):
             continue
         asker = lane_by_user.get(j["user"]["id"])
         for to in q["to"]:
             if to == asker:
                 continue   # a lane does not ask itself
+            if kind[k] == "review" and to in replaced:
+                continue
             if to == "user":
                 reply = next((x for x in notes[k + 1:] if x["user"]["id"] not in lane_by_user), None)
             else:
-                reply = next((x for x in notes[k + 1:] if lane_by_user.get(x["user"]["id"]) == to), None)
+                reply = next((x for x in notes[k + 1:] if lane_by_user.get(x["user"]["id"]) == to
+                              and not x["notes"].startswith((FLAGGED, WHOLE))), None)
             out.append({"at": j["created_on"], "from": asker, "by": j["user"]["name"], "to": to, "words": q["words"],
                         "choices": q["choices"],
                         "answer": {"at": reply["created_on"], "text": reply["notes"]} if reply else None})
@@ -800,56 +854,20 @@ def waiting_questions(rm, statuses=None):
 
 # T-652: Code Review by two other lanes' agents (FRM/README.md): `review` asks them with T-653's heading, so they find it
 # in `mine` and `asked` and AGENTS TALKING shows it; each answers Approve, or Changes needed with what to change, which
-# sends the ticket back to In progress. Reviewers, unless named: lanes that closed tickets this week, the fewest
-# questions waiting on them first, ties by a turn of the ticket's number so reviews spread (DRAFT, the ops lane's rule).
+# sends the ticket back to In progress. Whose turn it is, and what follows the approvals, is tools/reviews.py (T-896):
+# the Field's Conductor signs (Ready to merge, or Not yet), and then it waits to be merged.
 REVIEW_CHOICES = ["Approve", "Changes needed"]
-
-
-def lanes_at_work(rm, days=7):
-    """How many tickets each lane closed in the last `days` days."""
-    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
-    out, offset = {}, 0
-    while True:
-        page = rm.call("GET", f"/issues.json?status_id=closed&closed_on=%3E%3D{since}&limit=100&offset={offset}")
-        for i in page["issues"]:
-            name = (i.get("assigned_to") or {}).get("name", "")
-            if name.startswith("Lane "):
-                out[name[5:]] = out.get(name[5:], 0) + 1
-        offset += 100
-        if offset >= page["total_count"]:
-            return out
-
-
-def reviewers(rm, key, author, named, waiting):
-    """Two lanes to review a ticket: any named, then the lanes at work with the fewest questions waiting on them; never
-    the author's own."""
-    lanes = lane_ids(rm)
-    picked = []
-    for t in named:
-        lane = lane_of_tag(t, lanes)
-        if not lane:
-            raise SystemExit(f"review --to {t}: a lane ({', '.join(sorted(lanes))})")
-        if lane == author:
-            raise SystemExit(f"review --to {t}: a lane does not review its own work")
-        if lane not in picked:
-            picked.append(lane)
-    if len(picked) > 2:
-        raise SystemExit("review: two reviewers, not more")
-    busy = {}
-    for _, _, q in waiting:
-        busy[q["to"]] = busy.get(q["to"], 0) + 1
-    at_work, every = lanes_at_work(rm), sorted(lanes)
-    turn = int(re.sub(r"\D", "", key) or 0)
-    pool = sorted((l for l in every if l != author and l not in picked),
-                  key=lambda l: (l not in at_work, busy.get(l, 0), (every.index(l) - turn) % len(every)))
-    return picked + pool[:2 - len(picked)]
+SIGN_CHOICES = ["Ready to merge", "Not yet"]
+WHOLE = "Its Waysteps are all finished"   # T-897: PRAXIS's door says it on a Challenge; no answer either
+FLAGGED = "Needs the user's approval before it is merged:"   # a flag is no answer to what its channel was asked
+IN_PLACE = re.compile(r"\bIn place of: ([a-z0-9-]+)\.")
 
 
 def asked_of(rm, lane):
     """T-653: the questions waiting on a lane, how to answer each, and the questions it asked that still wait."""
     waiting = waiting_questions(rm)
     mine_now = [w for w in waiting if w[2]["to"] == lane]
-    print(f"{len(mine_now)} question(s) wait on lane {lane}" + (":" if mine_now else ""))
+    print(f"{len(mine_now)} question(s) wait on channel {lane}" + (":" if mine_now else ""))
     for key, i, q in mine_now:
         print(f"  {i['subject'][:110]}  ({i['status']['name']})")
         print(f"    {'lane ' + q['from'] if q['from'] else q['by']} asked, {q['at'][:10]}: {q['words'][:700]}")
@@ -859,15 +877,15 @@ def asked_of(rm, lane):
               + (' --choice "..."' if q["choices"] else ""))
     theirs = [w for w in waiting if w[2]["from"] == lane]
     if theirs:
-        print(f"lane {lane} asked, still waiting ({len(theirs)}):")
+        print(f"channel {lane} asked, still waiting ({len(theirs)}):")
         for key, i, q in theirs:
             print(f"  {key} -> {'the user' if q['to'] == 'user' else 'lane ' + q['to']}, {q['at'][:10]}: "
                   f"{q['words'][:150]}")
 
 
-def held_for_grooming(issue):
+def held_for_refinement(issue):
     """T-719: Hermes opens tickets from texts and transcripts, words nobody here wrote, so one is not decided work until
-    the user or grooming moves it out of Backlog."""
+    the user or refinement moves it out of Backlog."""
     return issue["status"]["name"] == "Backlog" and issue["author"]["name"] == "Lane hermes"
 
 
@@ -875,7 +893,7 @@ def mine(rm, project=None):
     me = rm.call("GET", "/users/current.json")["user"]
     waiting = [w for w in waiting_questions(rm) if w[2]["to"] == rm.lane]
     if waiting:   # T-653: a lane's agent finds the questions put to it here, first
-        print(f"{len(waiting)} question(s) wait on lane {rm.lane} ({', '.join(w[0] for w in waiting)}): "
+        print(f"{len(waiting)} question(s) wait on channel {rm.lane} ({', '.join(w[0] for w in waiting)}): "
               f"python3 tools/tickets.py asked --lane {rm.lane}")
     for line in route_lines(rm.lane, routed(rm)):   # THE ROUTE: what was sent to this lane, before its own
         print(line)
@@ -885,17 +903,18 @@ def mine(rm, project=None):
         # T-651: a lane's cycle first -- what it is doing, then what is ready for it, then the backlogs
         issues.sort(key=lambda i: WORK_ORDER.index(i["status"]["name"]) if i["status"]["name"] in WORK_ORDER
                     else len(WORK_ORDER))
-        held = [i for i in issues if held_for_grooming(i)]
+        held = [i for i in issues if held_for_refinement(i)]
         issues = [i for i in issues if i not in held]
         print(f"{proj}: {len(issues)} open for {me['login']}"
-              + (f" ({len(held)} more that Hermes opened, held until the user or grooming moves them)" if held else ""))
+              + (f" ({len(held)} more that Hermes opened, held until the user or refinement moves them)" if held else ""))
         try:   # T-844: a hint where another lane worked lately; never a reason for `mine` to fail
             hints = mine_hints(rm, issues)
         except Exception:
             hints = {}
         for i in issues:
             cycle = f", {i['fixed_version']['name']}" if i.get("fixed_version") else ""
-            print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']})")
+            of = cf(i).get("Waystep of")
+            print(f"  {i['subject'][:110]}  ({i['status']['name']}{cycle}, {i['priority']['name']}{', a Waystep of ' + of if of else ''})")
             if i["id"] in hints:
                 print(hints[i["id"]])
     try:   # T-776: and its letters, if D-Mail answers; a lane's tickets never wait on it for long
@@ -903,7 +922,7 @@ def mine(rm, project=None):
     except (SystemExit, KeyError):
         return
     if n:
-        print(f"{n} letter(s) wait on lane {rm.lane}: python3 tools/tickets.py dmail --lane {rm.lane}")
+        print(f"{n} letter(s) wait on channel {rm.lane}: python3 tools/tickets.py dmail --lane {rm.lane}")
 
 
 def needs_cutover(what):
@@ -921,6 +940,53 @@ def update(rm, key, issue, note):
     return p, i
 
 
+def testing_field(p, said):
+    if "Testing" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Testing field yet: its replica needs EUDAIMONIA's T-893 version")
+    return {"id": p["fields"]["Testing"], "value": TESTING[said]}
+
+
+def flag(rm, key, reason):
+    """T-896: a change only the user may merge. A channel adds a reason and never takes one away: PRAXIS's door holds it to that."""
+    reason = " ".join(reason.split())
+    if not 3 <= len(reason) <= 200:
+        raise SystemExit("flag --reason: why, in 3 to 200 letters")
+    p, i = find(rm, key)
+    if "Needs approval" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Needs approval field yet: its replica needs EUDAIMONIA's T-896 version")
+    if i["status"]["name"] in CLOSED:
+        raise SystemExit(f"{key} is {i['status']['name']} already")
+    old = [x for x in (cf(i).get("Needs approval") or "").split("\n") if x]
+    update(rm, key, {"custom_fields": [{"id": p["fields"]["Needs approval"], "value": "\n".join(old + [f"{rm.lane}: {reason}"])}]},
+           f"{FLAGGED} {reason}")
+    print(f"{key}: only the user merges it now: {reason}")
+
+
+def finish(rm, a, key, p, now, statuses):
+    """T-893: cancel, reopen and testing. PRAXIS's door clears Testing when a ticket leaves Done."""
+    if a.cmd == "testing":
+        if now not in DONE:
+            raise SystemExit(f"{key} is {now}: Testing is for a ticket that is Done")
+        update(rm, key, {"custom_fields": [testing_field(p, a.testing)]}, f"Testing: {TESTING[a.testing] or 'not said'}.")
+        print(f"{key}: testing: {TESTING[a.testing] or 'not said'}")
+        return
+    state = "Cancelled" if a.cmd == "cancel" else "Re-Open"
+    if state not in statuses:
+        raise SystemExit(f"PRAXIS has no status {state} yet: its replica needs EUDAIMONIA's T-893 version")
+    if a.cmd == "cancel" and now in CLOSED:
+        raise SystemExit(f"{key} is {now} already")
+    if a.cmd == "reopen" and now not in DONE:
+        raise SystemExit(f"{key} is {now}: only a ticket that was Done is opened again")
+    change = {"status_id": statuses[state]}
+    if a.cmd == "reopen":
+        cy = frm_cycle_on()
+        vid = cy and rm.versions(p["identifier"]).get(cy["name"])
+        if vid:
+            change["fixed_version_id"] = vid
+    update(rm, key, change, f"{state}: {a.reason}")
+    print(f"{key}: {state}")
+
+
 def new_ticket(a):
     """A new ticket, given the next id. Redmine has no per-project sequence, so: take max+1, create, read back; if
     another session took the same id at the same moment, the later-created one moves up and tries again."""
@@ -930,13 +996,29 @@ def new_ticket(a):
             raise SystemExit("a ticket is one table row: no newlines and no ' | ' in its text")
     rm = Redmine(a.lane)
     p, statuses = rm.project(a.project), rm.statuses()
+    start, parent = {"status": "Backlog", "fields": {}}, None
+    if a.step_of:   # T-897
+        import waysteps
+        if a.latent:
+            raise SystemExit("a Waystep starts where its Challenge is: --step-of or --latent, not both")
+        start, parent = waysteps.starts_with(rm, a.step_of, p, a.lane)
+    if a.estimate:
+        if "Estimate" not in p["fields"]:
+            raise SystemExit("PRAXIS's tickets have no Estimate field yet: its replica needs EUDAIMONIA's T-894 version")
+        start["fields"]["Estimate"] = a.estimate
+    goal = goal_named(rm, a.goal) if a.goal else ""   # T-880
+    if goal and "Goal" not in p["fields"]:
+        raise SystemExit("PRAXIS's tickets have no Goal field yet: its replica needs EUDAIMONIA's T-880 version")
+    if a.latent and "Latent Backlog" not in statuses:
+        raise SystemExit("PRAXIS has no Latent Backlog yet: its replica needs EUDAIMONIA's E-135 version")
+    opens = "Latent Backlog" if a.latent else start["status"]
     prefix = {v: k for k, v in PROJECT_OF.items()}[a.project]
     me = rm.call("GET", "/users/current.json")["user"]
-    owner = me["id"]
+    owner = parent or me["id"]
     if a.to:
         ids = lane_ids(rm)
         if a.to not in ids:
-            raise SystemExit(f"no lane {a.to!r}; lanes: {', '.join(sorted(ids))}")
+            raise SystemExit(f"no channel {a.to!r}; channels: {', '.join(sorted(ids))}")
         owner = ids[a.to]
     # the Ready table: the run of the open tickets (the companion, eudaimonia and embodied have one table)
     issues = rm.issues(a.project)
@@ -949,19 +1031,20 @@ def new_ticket(a):
                                           for c in map(cf, issues)) if m]
         order = max(int(c["Order"]) for c in map(cf, issues) if c.get("Order")) + 1
         key = f"{prefix}-{max(nums) + 1}"
-        vals = {"Ticket": key, "Run": str(run), "Order": str(order)}
+        vals = {"Ticket": key, "Run": str(run), "Order": str(order), **start["fields"], **({"Goal": goal} if goal else {})}
         if a.project == "daemons":   # | | what | where | from |
             vals.update({"Where": a.where or EMPTY, "From": a.source})
         else:                        # | | Ticket | State | See |  (companion, eudaimonia, embodied: a state line, then related tickets)
             vals.update({"State": EMPTY, "See": a.where or EMPTY})
         made = rm.call("POST", "/issues.json", {"issue": {
             "project_id": p["id"], "tracker_id": next(x["id"] for x in p["trackers"] if x["name"] == "Job"),
-            "status_id": status_of(statuses, "Backlog", "Ready"), "assigned_to_id": owner, "subject": subject_of(desc, key),
+            "status_id": status_of(statuses, opens, "Ready"), "assigned_to_id": owner, **({"fixed_version_id": start["version"]} if "version" in start else {}), "subject": subject_of(desc, key),
             "description": desc, "notes": f"Opened by {me['login']}.",
             "custom_fields": [{"id": p["fields"][n], "value": v} for n, v in vals.items()]}})["issue"]
         twins = sorted(i["id"] for i in rm.issues(a.project) if cf(i).get("Ticket") == key)
         if twins == [made["id"]] or twins[0] == made["id"]:
-            print(f"{key}: opened, {'Backlog' if 'Backlog' in statuses else 'Ready'}, for {a.to or me['login']}  "
+            whose = a.to or (f"{a.step_of}'s channel" if parent else me["login"])
+            print(f"{key}: opened, {opens if opens in statuses else 'Ready'}, for {whose}  "
                   f"{rm.url}/issues/{made['id']}")
             for other in a.relate:   # E-27; the ticket is open by now, so a relation that fails is said and no more
                 try:
@@ -972,7 +1055,7 @@ def new_ticket(a):
             return key   # d-Suite 6.8: tools/commons.py marks a culture's TOOL line with it
         # we lost the race: leave this issue superseded under a note, and take the next id
         rm.call("PUT", f"/issues/{made['id']}.json", {"issue": {
-            "status_id": statuses["Superseded"], "subject": f"(id clash, see {key}) {a.title}"[:250],
+            "status_id": status_of(statuses, "Duplicate", "Superseded"), "subject": f"(id clash, see {key}) {a.title}"[:250],
             "custom_fields": [{"id": p["fields"]["Ticket"], "value": f"{key}-clash-{made['id']}"}],
             "notes": f"Another session took {key} at the same moment; opened again under the next id."}})
     raise SystemExit("could not get an id after five tries")
@@ -1192,7 +1275,7 @@ def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
     if hold and private and not held[0].get("private"):   # a site from before E-80 keeps it, but not private
         mind(rm, let_go=held[0]["about"])
         raise SystemExit("EUDAIMONIA can't keep a memory private yet, so it was let go")
-    print(f"lane {rm.lane} has in mind ({len(held)}):" if held else f"lane {rm.lane} has nothing in mind")
+    print(f"channel {rm.lane} has in mind ({len(held)}):" if held else f"channel {rm.lane} has nothing in mind")
     for h in held:
         print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}")
 
@@ -1203,55 +1286,24 @@ LETTERS = ("request", "feedback", "complaint", "compliment", "rung-request")
 
 
 # THE ROUTE (EUDAIMONIA's src/routing.ts; the user, 2026-12-17): a ticket goes to a band, its Navigator gives it to a
-# Field, the Field's Resolution Conductor to a lane. EUDAIMONIA keeps where a ticket was SENT and writes nothing in
-# Redmine; a lane takes what it was sent here, which is what makes the ticket its own.
+# Field, the Field's Resolution Conductor to a lane. EUDAIMONIA writes where it went on
+# the ticket itself, in PRAXIS (E-119), so one sent to a lane is that lane's at once.
 def routed(rm, timeout=5):
-    """What THE ROUTE holds for this lane: {"sent": [...], "waiting": [...] or None (not a Conductor), "field": name}.
-    None when EUDAIMONIA does not answer or keeps no routes: a lane's tickets never wait on it."""
+    """What THE ROUTE holds for this lane: {"waiting": [...] or None (not a Conductor), "field": name}. None when EUDAIMONIA
+    does not answer or keeps no routes. A ticket sent to a lane is that lane's at once (E-119), so nothing waits to be taken."""
     try:
-        got = site(rm, EUDAIMONIA, "/api/routing", timeout=timeout)
+        field = site(rm, EUDAIMONIA, "/api/routing", timeout=timeout).get("field")
     except SystemExit:
         return None
-    field = got.get("field")
-    return {"sent": (got.get("sent") or {}).get("tickets", []), "field": field and field.get("name"),
-            "waiting": (field.get("waiting") or {}).get("tickets", []) if field else None}
+    return {"field": field and field.get("name"), "waiting": (field.get("waiting") or {}).get("tickets", []) if field else None}
 
 
 def route_lines(lane, r):
-    """`mine`'s lines for THE ROUTE: what was sent to the lane and not yet taken, and what waits at a Conductor's Field."""
-    out = []
-    if r and r["sent"]:
-        out.append(f"{len(r['sent'])} ticket(s) were sent to lane {lane} on THE ROUTE ({', '.join(t['id'] for t in r['sent'])}): "
-                   f"python3 tools/tickets.py take --lane {lane}")
-    if r and r["waiting"]:
-        out.append(f"{len(r['waiting'])} ticket(s) wait at {r['field']} for its Conductor "
-                   f"({', '.join(t['id'] for t in r['waiting'])}): python3 tools/tickets.py route T-n --lane {lane} --to <lane>")
-    return out
-
-
-def take(rm, only=()):
-    """A lane takes what THE ROUTE sent it: each ticket becomes the lane's own in Redmine, its status left as it is.
-    With ticket ids, only those (and only if they were sent to this lane)."""
-    r = routed(rm, timeout=30)
-    if r is None:
-        raise SystemExit(f"EUDAIMONIA does not answer at {EUDAIMONIA}, or keeps no routes: nothing taken")
-    want = {norm_key(k) for k in only}
-    sent = {t["id"]: t for t in r["sent"]}
-    missing = sorted(want - set(sent))
-    if missing:
-        raise SystemExit(f"not sent to lane {rm.lane} on THE ROUTE: {', '.join(missing)}")
-    me = rm.call("GET", "/users/current.json")["user"]
-    took = []
-    for key, t in sent.items():
-        if want and key not in want:
-            continue
-        by = (t.get("by") or "").split(":", 1)[-1] or "the Navigator"
-        update(rm, key, {"assigned_to_id": me["id"]}, f"Taken by {me['login']} from THE ROUTE (sent by {by}).")
-        took.append(key)
-        print(f"{key}: {me['login']}'s now ({t.get('status', '')}): {t.get('title', '')[:90]}")
-    if not took:
-        print(f"nothing was sent to lane {rm.lane} on THE ROUTE")
-    return took
+    """`mine`'s line for THE ROUTE: what waits at a Conductor's Field."""
+    if not r or not r["waiting"]:
+        return []
+    return [f"{len(r['waiting'])} ticket(s) wait at {r['field']} for its Conductor "
+            f"({', '.join(t['id'] for t in r['waiting'])}): python3 tools/tickets.py route T-n --lane {lane} --to <lane>"]
 
 
 def route(rm, key, to=None, back=False):
@@ -1260,7 +1312,7 @@ def route(rm, key, to=None, back=False):
         raise SystemExit("route: --to <lane>, or --back; one or the other")
     body = {"ticket": key, "back": True} if back else {"ticket": key, "lane": to}
     site(rm, EUDAIMONIA, "/api/routing", body)
-    print(f"{key}: " + ("back to wait at the Field" if back else f"sent to lane {to}; it takes it with `tickets.py take --lane {to}`"))
+    print(f"{key}: " + ("back to wait at the Field" if back else f"channel {to}'s now"))
 
 
 def site(rm, base, path, body=None, timeout=30):
@@ -1326,19 +1378,19 @@ def dmail(rm, a):
     woken = unattended(rm.lane)
     if woken and acts:   # T-797: nothing a woken lane writes may reach a person's address
         if a.all or "@" in (a.to or ""):
-            raise SystemExit(f"dmail: THE METRONOME woke lane {rm.lane}, and nobody is watching: no --all, nor a letter to an address")
+            raise SystemExit(f"dmail: THE METRONOME woke channel {rm.lane}, and nobody is watching: no --all, nor a letter to an address")
         if a.reply is not None:
             it = next((l for l in site(rm, FIELDS, "/api/dmail")["waiting"] if l["id"] == a.reply), None)
             if not it or outside(it):
-                raise SystemExit(f"dmail --reply {a.reply}: not a letter from a lane that waits on lane {rm.lane}, and nobody is watching")
+                raise SystemExit(f"dmail --reply {a.reply}: not a letter from a channel that waits on channel {rm.lane}, and nobody is watching")
     if not acts:
         box = site(rm, FIELDS, "/api/dmail")
         if woken:
             kept = [l for l in box["waiting"] if outside(l)]
             box["waiting"] = [l for l in box["waiting"] if l not in kept]
             if kept:
-                print(f"{len(kept)} letter(s) from people outside are not shown to a woken lane (T-797): the user reads them")
-        print(f"{len(box['waiting'])} letter(s) wait on lane {rm.lane}; {box['left']} more may reach the user this week")
+                print(f"{len(kept)} letter(s) from people outside are not shown to a woken channel (T-797): the user reads them")
+        print(f"{len(box['waiting'])} letter(s) wait on channel {rm.lane}; {box['left']} more may reach the user this week")
         for l in box["waiting"]:
             print(f"\n  {l['id']}  {l['kind']} from {l['from'] or 'the user'}, {l['at'][:10]}: {l['subject']}"
                   + (f"  ({', '.join(l['tickets'])})" if l["tickets"] else "")
@@ -1363,10 +1415,10 @@ def dmail(rm, a):
     else:
         body = {"do": "fold", "ids": a.fold, "subject": a.subject, "body": said(a.body)}
     if a.dry_run:
-        print(f"would send as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        print(f"would send as channel {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
         return
     got = site(rm, FIELDS, "/api/dmail", body)
-    print(f"letter {got.get('id', a.forward)}: {'forwarded to the user' if a.forward is not None else 'sent'}, as lane {rm.lane}")
+    print(f"letter {got.get('id', a.forward)}: {'forwarded to the user' if a.forward is not None else 'sent'}, as channel {rm.lane}")
 
 
 def away(rm, a):
@@ -1386,7 +1438,7 @@ def away(rm, a):
         log = site(rm, EUDAIMONIA, "/api/company/log")
         d = log.get("daysOff") or {}
         left = "" if d.get("allowance") is None else f", {d['allowance'] - d.get('taken', 0)} of {d['allowance']} left"
-        print(f"lane {log['you']}: {d.get('taken', 0)} days of time off taken this year{left}; {d.get('sick', 0)} sick days")
+        print(f"channel {log['you']}: {d.get('taken', 0)} days of time off taken this year{left}; {d.get('sick', 0)} sick days")
         mine = [e for e in log["entries"] if e["kind"] in ("AWAY", "SICK") and e["fields"].get("lane") == log["you"]]
         for e in sorted(mine, key=lambda e: e["fields"].get("from") or e["fields"].get("day") or ""):
             f = e["fields"]
@@ -1399,10 +1451,10 @@ def away(rm, a):
                 print(f"  to rule: {e['id']}  {e['fields'].get('lane')}  {e['fields'].get('from')} to {e['fields'].get('to')}")
         return
     if a.dry_run:
-        print(f"would write as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        print(f"would write as channel {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
         return
     site(rm, EUDAIMONIA, "/api/company/log", body)
-    print(f"away: {body['do']}, in the company log, as lane {rm.lane}")
+    print(f"away: {body['do']}, in the company log, as channel {rm.lane}")
 
 
 def company(rm, a):
@@ -1413,7 +1465,7 @@ def company(rm, a):
                 raise SystemExit("rung: which one?")
             log = site(rm, EUDAIMONIA, "/api/company/log")
             me = next(d for d in log["daemons"] if d["lane"] == log["you"])
-            print(f"lane {me['lane']}, {me['role']}:")
+            print(f"channel {me['lane']}, {me['role']}:")
             for r in me["rungs"]:
                 print(f"  {'+' if r['held'] else '·'} {r['rung']}  ({'not asked for' if r['state'] == 'none' else r['state']}"
                       + (", not granted until the locks are in: T-781" if r["acting"] else "") + ")")
@@ -1425,10 +1477,10 @@ def company(rm, a):
         body = {"do": a.cmd, "words": said(a.words), **({"with": getattr(a, "with_")} if a.cmd == "oneone" else {}),
                 **({"title": a.title} if a.cmd == "feat" else {})}
     if a.dry_run:
-        print(f"would write as lane {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
+        print(f"would write as channel {rm.lane}:\n{json.dumps(body, ensure_ascii=False, indent=1)}")
         return
     site(rm, EUDAIMONIA, "/api/company/log", body)
-    print(f"{a.cmd}: in the company log, as lane {rm.lane}")
+    print(f"{a.cmd}: in the company log, as channel {rm.lane}")
 
 
 # ---- CONSULTS (T-844, T-845, T-846; tools/consults.py, the spec docs/superpowers/specs/2026-12-13-lane-consults-design.md).
@@ -1527,7 +1579,7 @@ def from_export():
     try:
         doc = json.loads(EXPORT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        raise SystemExit(f"Redmine is unreachable and {EXPORT} cannot be read either")
+        raise SystemExit(f"PRAXIS is unreachable and {EXPORT} cannot be read either")
     return [i for p in doc["projects"].values() for i in p["issues"]]
 
 
@@ -1541,11 +1593,11 @@ def consult_source(lane, key, days=consults.DAYS, mine_only=False):
         return rm, ticket, closed, lambda i: rm.call("GET", f"/issues/{i['id']}.json?include=journals")["issue"]
     except (SystemExit, OSError):
         every = from_export()
-        print(f"(Redmine unreachable: read {EXPORT.relative_to(ROOT)}, last night's export)", file=sys.stderr)
+        print(f"(PRAXIS unreachable: read {EXPORT.relative_to(ROOT)}, last night's export)", file=sys.stderr)
         ticket = next((i for i in every if cf(i).get("Ticket") == key), None)
         if not ticket:
             raise SystemExit(f"{key} is not in the export")
-        return None, ticket, [i for i in every if i["status"]["name"] in ("Closed", "Superseded") or i.get("closed_on")], None
+        return None, ticket, [i for i in every if i["status"]["name"] in CLOSED], None
 
 
 def asker_files(ticket, files=None):
@@ -1565,7 +1617,7 @@ def whoknows(a):
         print("Nobody has worked here recently.")
         return
     for f in found:
-        print(f"lane {f['lane']}  {f['score']}")
+        print(f"channel {f['lane']}  {f['score']}")
         for t in f["tickets"]:
             print(f"  {t['id']}  {t['score']}  (closed {t['closed']}): {'; '.join(t['why'])}")
     to = consults.suggested(found)
@@ -1609,9 +1661,9 @@ def consult(rm, a, key, statuses):
     by_user = {v: k for k, v in lanes.items()}
     to = None if a.to.lower() in (USER_ACCOUNT, "user") else lane_of_tag(a.to, lanes)
     if not to:
-        raise SystemExit(f"consult --to {a.to}: another lane ({', '.join(sorted(lanes))}); the user is asked with `ask`")
+        raise SystemExit(f"consult --to {a.to}: another channel ({', '.join(sorted(lanes))}); the user is asked with `ask`")
     if to == a.lane:
-        raise SystemExit("consult: a lane does not consult itself")
+        raise SystemExit("consult: a channel does not consult itself")
     p, i = find(rm, key)
     if i["status"]["name"] in CLOSED and not a.settle:
         raise SystemExit(f"{key} is {i['status']['name']}: consult in an open ticket")
@@ -1627,10 +1679,10 @@ def consult(rm, a, key, statuses):
         others = [q for q in asked_here if not q["answer"]]
         back = not others and i["status"]["name"] in WAITING
         if a.dry_run:
-            print(f"{key}: would settle the consult with lane {to}" + (", back to In progress" if back else "") + f":\n{note}")
+            print(f"{key}: would settle the consult with channel {to}" + (", back to In progress" if back else "") + f":\n{note}")
             return
         update(rm, key, {"status_id": statuses["In progress"]} if back else {}, note)
-        print(f"{key}: settled with lane {to}" + ("; back to In progress" if back else ""))
+        print(f"{key}: settled with channel {to}" + ("; back to In progress" if back else ""))
         return
     qs = [q.strip() for q in a.question if q.strip()]
     if not qs or not (a.think or "").strip():
@@ -1661,10 +1713,10 @@ def consult(rm, a, key, statuses):
                    "I could not find your recent work here, but I think you know this area.")
     note = consults.note(to, topic, rnd, qs, a.think.strip(), where, why_you)
     if a.dry_run:
-        print(f"{key}: would consult lane {to} (round {rnd} of {consults.ROUNDS}) and park in Awaiting Feedback:\n{note}")
+        print(f"{key}: would consult channel {to} (round {rnd} of {consults.ROUNDS}) and park in Awaiting Feedback:\n{note}")
         return
     update(rm, key, {"status_id": status_of(statuses, "Awaiting Feedback", "Needs decision")}, note)
-    print(f"{key}: consulted lane {to} (round {rnd} of {consults.ROUNDS}); parked in Awaiting Feedback until it answers")
+    print(f"{key}: consulted channel {to} (round {rnd} of {consults.ROUNDS}); parked in Awaiting Feedback until it answers")
 
 
 def main():
@@ -1676,15 +1728,15 @@ def main():
     mg.add_argument("--json", help="write the payload here")
     mr = sub.add_parser("mirror")
     mr.add_argument("--from", dest="src", help="a payload written by migrate --json")
-    mr.add_argument("--from-redmine", action="store_true", help="rebuild the files from Redmine (refuses a loss)")
+    mr.add_argument("--from-redmine", action="store_true", help="rebuild the files from PRAXIS (refuses a loss)")
     mr.add_argument("--write", action="store_true")
     mr.add_argument("--save", help="keep a copy of what was mirrored here (for `carry` next time)")
-    ca = sub.add_parser("carry", help="after the cut-over: carry rows edited by hand since the last mirror into Redmine")
+    ca = sub.add_parser("carry", help="after the cut-over: carry rows edited by hand since the last mirror into PRAXIS")
     ca.add_argument("--since", required=True, help="the folder `mirror --save` wrote")
     ca.add_argument("--write", action="store_true")
     sy = sub.add_parser("sync", help="files -> Redmine until the cut-over; creates and updates, never deletes")
     sy.add_argument("--write", action="store_true")
-    sy.add_argument("--only", nargs="+", help="after the cut-over: carry these rows' hand edits into Redmine (T-565 ...)")
+    sy.add_argument("--only", nargs="+", help="after the cut-over: carry these rows' hand edits into PRAXIS (T-565 ...)")
     sy.add_argument("--create-only", action="store_true", help="after the cut-over: add hand-written rows, touch nothing else")
     nw = sub.add_parser("new", help="a new ticket with the next id (after the cut-over)")
     nw.add_argument("--lane", required=True)
@@ -1693,13 +1745,17 @@ def main():
     nw.add_argument("--body", default="", help="the rest of the 'what' cell, one line")
     nw.add_argument("--where", default="", help="daemons: the where column; companion, eudaimonia, embodied: the See column")
     nw.add_argument("--from", dest="source", required=True, help="who asked and when: the user, 2026-11-17")
-    nw.add_argument("--to", help="assign to this lane (default: your own)")
+    nw.add_argument("--to", help="assign to this channel (default: your own)")
     nw.add_argument("--relate", nargs="+", default=[], metavar="TICKET", help="relate it to these tickets (E-27)")
+    nw.add_argument("--latent", action="store_true", help="E-135: a daemon's own idea, nobody's request: into the Latent Backlog, where the user finds it")
+    nw.add_argument("--step-of", type=norm_key, metavar="TICKET", help="T-897: a Waystep of this Challenge; it starts with its channel, Quest, goal and cycle")
+    nw.add_argument("--estimate", choices=("1", "2", "3", "5", "8", "13", "21"), help="T-897: how big it is, on GAMEPLAN's cards")
+    nw.add_argument("--goal", help="T-880: the user's goal it serves, G-1 and so on (tickets.py goals lists them)")
     nt = sub.add_parser("note", help="a note on a ticket, and nothing else changed (E-27)")
     nt.add_argument("ticket")
     nt.add_argument("--lane", required=True)
     nt.add_argument("--text", required=True)
-    mi = sub.add_parser("mind", help="E-12: the lane's WORKING MEMORY on EUDAIMONIA -- what it has in mind now")
+    mi = sub.add_parser("mind", help="E-12: the channel's WORKING MEMORY on EUDAIMONIA -- what it has in mind now")
     mi.add_argument("--lane", required=True)
     mi.add_argument("--hold", help="words to hold in mind (rewrites what is held --about the same thing)")
     mi.add_argument("--about", help="what it is about: in-flight, waiting, next, or a ticket id (default: its words)")
@@ -1708,32 +1764,32 @@ def main():
                     help="E-80: only an admin reads it; anyone else sees it garbled (kept when its words are rewritten)")
     mi.add_argument("--let-go", nargs="?", const="", help="let go of what is held --about this, or (bare) of everything")
     cy = sub.add_parser("cycle", help="FRM (T-647): the cycle now, its versions, and tickets into it")
-    cy.add_argument("--lane", help="work as this lane (needed for --make and --add)")
+    cy.add_argument("--lane", help="work as this channel (needed for --make and --add)")
     cy.add_argument("--name", help="another cycle than the one now: R1C2F, R1C3H, R2C1F ...")
     cy.add_argument("--make", action="store_true", help="make this Revolution's cycles as versions in every project")
     cy.add_argument("--add", nargs="+", default=[], metavar="TICKET", help="put these tickets into the cycle")
-    dm = sub.add_parser("dmail", help="T-776: D-Mail -- a lane's letters; with --kind, --reply, --forward or --fold, write one")
+    dm = sub.add_parser("dmail", help="T-776: D-Mail -- a channel's letters; with --kind, --reply, --forward or --fold, write one")
     dm.add_argument("--kind", choices=LETTERS, help="write a letter of this kind")
-    dm.add_argument("--to", help="the lane it is to (default: up the chain, to its Conductor or the user)")
+    dm.add_argument("--to", help="the channel it is to (default: up the chain, to its Conductor or the user)")
     dm.add_argument("--subject")
     dm.add_argument("--body", help="its words; - reads them from stdin")
     dm.add_argument("--ticket", action="append", default=[], help="a ticket it is about; again for each")
     dm.add_argument("--past-conductor", action="store_true", help="a complaint about its own chain: straight to the user")
-    dm.add_argument("--reply", type=int, metavar="ID", help="answer a letter waiting on the lane (--body)")
+    dm.add_argument("--reply", type=int, metavar="ID", help="answer a letter waiting on the channel (--body)")
     dm.add_argument("--all", action="store_true", help="with --reply, on a letter the user put real people on: email them all (T-793)")
     dm.add_argument("--forward", type=int, metavar="ID", help="a Conductor: send an engineer's letter on to the user")
     dm.add_argument("--note", default="", help="a word of its own, with --forward")
     dm.add_argument("--fold", type=int, nargs="+", metavar="ID", help="a Conductor: several letters up as one (--subject, --body)")
-    ru = sub.add_parser("rung", help="T-776: the lane's rungs; with one and --why, ask the user for it")
+    ru = sub.add_parser("rung", help="T-776: the channel's rungs; with one and --why, ask the user for it")
     ru.add_argument("rung", nargs="?")
     ru.add_argument("--why", help="ask for it, and why")
     ru.add_argument("--used", help="say what was first done with it")
-    sr = sub.add_parser("selfreview", help="T-776: the lane's own review of itself")
+    sr = sub.add_parser("selfreview", help="T-776: the channel's own review of itself")
     oo = sub.add_parser("oneone", help="T-776: what was said in a 1:1")
-    oo.add_argument("--with", dest="with_", required=True, help="a lane, or user")
+    oo.add_argument("--with", dest="with_", required=True, help="a channel, or user")
     ft = sub.add_parser("feat", help="T-776: put a feat to the user to confirm")
     ft.add_argument("--title", required=True)
-    aw = sub.add_parser("away", help="HR: the lane's time off and sick days; with --from, ask for time off")
+    aw = sub.add_parser("away", help="HR: the channel's time off and sick days; with --from, ask for time off")
     aw.add_argument("--from", dest="from_", metavar="YYYY-MM-DD", help="the first day off")
     aw.add_argument("--to", metavar="YYYY-MM-DD", help="the last day off (the first, if not given)")
     aw.add_argument("--why", help="a line; - reads it from stdin")
@@ -1750,46 +1806,78 @@ def main():
     lt = sub.add_parser("latent", help="T-850: EUDAIMONIA's LATENT calls into FRM/latent.json, the calendar tickets.py counts")
     lt.add_argument("--lane", default="ops")
     lt.add_argument("--write", action="store_true")
-    wk = sub.add_parser("whoknows", help="T-844: which other lanes worked here lately (files, Where, words; no model)")
+    wk = sub.add_parser("whoknows", help="T-844: which other channels worked here lately (files, Where, words; no model)")
     wk.add_argument("ticket")
     wk.add_argument("--lane", required=True)
     wk.add_argument("--about", default="", help="more words to match on")
     wk.add_argument("--files", nargs="+", help="these files (repo/path) in place of the branch's diff")
     wk.add_argument("--json", action="store_true")
-    rc = sub.add_parser("recall", help="T-845: a consulted lane's own past work most like a ticket")
+    rc = sub.add_parser("recall", help="T-845: a consulted channel's own past work most like a ticket")
     rc.add_argument("--lane", required=True)
     rc.add_argument("--for", required=True, metavar="TICKET")
     rc.add_argument("--json", action="store_true")
-    tkp = sub.add_parser("take", help="THE ROUTE: take the tickets sent to this lane (they become its own in Redmine)")
-    tkp.add_argument("--lane", required=True)
-    tkp.add_argument("tickets", nargs="*", metavar="TICKET", help="only these (default: everything sent to the lane)")
-    rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a lane")
-    rt.add_argument("--lane", required=True, help="the Conductor's own lane")
+    gs = sub.add_parser("goals", help="T-880: the user's goals, each with its progress")
+    gs.add_argument("--lane", required=True, help="read as this channel")
+    gl = sub.add_parser("goal", help="T-880: the goal a ticket serves (or none)")
+    gl.add_argument("ticket")
+    gl.add_argument("goal", help="G-1 and so on, or none")
+    gl.add_argument("--lane", required=True, help="work as this channel")
+    rt = sub.add_parser("route", help="THE ROUTE: a Field's Resolution Conductor gives one of its Field's tickets to a channel")
+    rt.add_argument("--lane", required=True, help="the Conductor's own channel")
     rt.add_argument("ticket")
-    rt.add_argument("--to", help="the lane of its Field that is to work it")
+    rt.add_argument("--to", help="the channel of its Field that is to work it")
     rt.add_argument("--back", action="store_true", help="send it back to wait at the Field")
-    ex = sub.add_parser("export", help="Redmine -> one JSON file with every ticket's history (for git)")
+    ex = sub.add_parser("export", help="PRAXIS -> one JSON file with every ticket's history (for git)")
     ex.add_argument("--out", default=str(ROOT / "docs/tickets/redmine-export.json"))
     ex.add_argument("--reuse", help="an earlier export: a ticket unchanged since it is copied, not asked for again"
                                     " (T-672)")
+    ws = sub.add_parser("waystep", help="T-897: put a ticket inside a Challenge as its Waystep (--of T-n), or take it out (--none)")
+    ws.add_argument("ticket")
+    ws.add_argument("--lane", required=True)
+    g = ws.add_mutually_exclusive_group(required=True)
+    g.add_argument("--of", type=norm_key)
+    g.add_argument("--none", action="store_true")
+    for name, hlp in (("link", "T-897: link a ticket to others"), ("unlink", "T-897: take those links away")):
+        x = sub.add_parser(name, help=hlp)
+        x.add_argument("ticket")
+        x.add_argument("--lane", required=True)
+        x.add_argument("--to", required=True, nargs="+", type=norm_key, metavar="TICKET")
+        x.add_argument("--as", dest="as_", choices=("relates", "blocks", "follows", "tests"), default="relates",
+                       help="tests: this is a QA ticket, and they are tested together (tickets.py qa); for unlink, tests or any other")
+    q = sub.add_parser("qa", help="T-897: a QA ticket's set, updated together: --start, --passed, or --failed T-n ... --reason")
+    q.add_argument("ticket")
+    q.add_argument("--lane", required=True)
+    g = q.add_mutually_exclusive_group(required=True)
+    g.add_argument("--start", action="store_true", help="its finished tickets are Testing in progress")
+    g.add_argument("--passed", action="store_true", help="every ticket of the set is Tested")
+    g.add_argument("--failed", nargs="+", type=norm_key, metavar="TICKET", help="these are opened again, and the rest are Tested")
+    q.add_argument("--reason", default="", help="with --failed: what is wrong")
+    fg = sub.add_parser("flag", help="T-896: this change needs the user's own approval before it is merged: say why")
+    fg.add_argument("ticket")
+    fg.add_argument("--lane", required=True, help="work as this channel")
+    fg.add_argument("--reason", required=True, help="why, one line")
     for name, hlp in (("show", "one ticket, its fields and its last notes"), ("mine", "the open tickets of a lane"),
                       ("assign", "give a ticket to a lane"), ("claim", "take a ticket: In progress, yours, a branch"),
                       ("close", "close a ticket with the commit that closed it (or --no-commit --reason)"),
-                      ("supersede", "close a ticket another one replaces: Superseded, --by T-n"),
+                      ("duplicate", "T-893: another ticket has the same work: Duplicate, --of T-n, the two related"),
+                      ("supersede", "the same, said as before: --by T-n replaces it"),
+                      ("cancel", "T-893: the work is no longer needed: Cancelled, --reason"),
+                      ("reopen", "T-893: it was Done and testing found it wrong: Re-Open, --reason, in the cycle running now"),
+                      ("testing", "T-893: how a Done ticket's testing stands: --is none, progress, tested or unsaid"),
                       ("ask", "put a question to the user, or with --to to a lane's agent: Awaiting Feedback"),
                       ("asked", "the questions waiting on a lane, and those it asked that still wait (T-653)"),
                       ("answer", "answer a question put to a lane: back to In progress once none waits (T-653)"),
                       ("review", "Code Review: two other lanes' agents review the commits, Approve or Changes needed"),
                       ("consult", "T-846: consult the lane that worked here (up to three rounds), or --settle it")):
         x = sub.add_parser(name, help=hlp)
-        x.add_argument("--lane", help="work as this lane (its key in ~/.redmine.env): game, story, audio, art, app, "
+        x.add_argument("--lane", help="work as this channel (its key in ~/.redmine.env): game, story, audio, art, app, "
                                       "hub, esp32, pi-zero, playground, body, docs, ops")
         if name == "mine":
             x.add_argument("--project", choices=list(PROJECT_OF.values()))
         elif name != "asked":
             x.add_argument("ticket")
         if name == "assign":
-            x.add_argument("--to", help="the lane to give it to")
+            x.add_argument("--to", help="the channel to give it to")
             x.add_argument("--priority", choices=("Low", "Normal", "High", "Urgent"), help="C-767: how much it matters")
         if name == "claim":
             x.add_argument("--branch", required=True)
@@ -1798,26 +1886,34 @@ def main():
                            help="repo@sha; more than once for several")
         if name == "supersede":
             x.add_argument("--by", required=True, help="the ticket that replaces it")
+        if name == "duplicate":
+            x.add_argument("--of", dest="by", required=True, help="the ticket it repeats")
+        if name in ("cancel", "reopen"):
+            x.add_argument("--reason", required=True, help="why it is no longer needed, or what is wrong with it")
+        if name == "testing":
+            x.add_argument("--is", dest="testing", required=True, choices=list(TESTING), help="none: it does not require testing")
         if name == "close":
             x.add_argument("--no-commit", action="store_true", help="nothing was committed for it: --reason says why (T-750)")
             x.add_argument("--reason", default="", help="with --no-commit: why it closes without one")
             x.add_argument("--unreviewed", action="store_true",
                            help="close a ticket in Code Review before its reviewers have answered (say why in --note)")
+            x.add_argument("--testing", choices=list(TESTING), help="T-893: how its testing stands (none: it does not require testing)")
         if name == "review":
-            x.add_argument("--to", action="append", default=[], help="a reviewer lane (else chosen); at most two")
+            x.add_argument("--to", action="append", default=[], help="a reviewer channel (else chosen); at most two")
             x.add_argument("--user", action="store_true", help="ask for the user's own eyes too")
-        if name in ("assign", "claim", "close", "supersede"):
+            x.add_argument("--pr", action="append", default=[], help="its pull request's link (else found on GitHub by the commit)")
+        if name in ("assign", "claim", "close", "supersede", "duplicate"):
             x.add_argument("--note", default="")
         if name == "ask":
             x.add_argument("--to", action="append", default=[],
-                           help="whom: admin, the user (the default), or a lane; again to ask several")
+                           help="whom: admin, the user (the default), or a channel; again to ask several")
             x.add_argument("--question", required=True, help="the question, one line")
             x.add_argument("--choice", action="append", default=[], help="one choice; again for each (at most eight)")
         if name == "answer":
             x.add_argument("--text", default="", help="the answer, or what it adds to --choice")
             x.add_argument("--choice", help="the choice taken, one line")
         if name == "consult":
-            x.add_argument("--to", required=True, help="the lane to consult (tickets.py whoknows suggests one)")
+            x.add_argument("--to", required=True, help="the channel to consult (tickets.py whoknows suggests one)")
             x.add_argument("--topic", default="", help="round 1: what it is about, one line")
             x.add_argument("--question", action="append", default=[], help="one question; again for each (at most five)")
             x.add_argument("--think", default="", help="what you think now, one line")
@@ -1846,7 +1942,7 @@ def main():
 
     if a.cmd == "cycle":
         if (a.make or a.add) and not a.lane:
-            ap.error("cycle --make and --add need --lane (who is changing Redmine)")
+            ap.error("cycle --make and --add need --lane (who is changing PRAXIS)")
         return cycle(Redmine(a.lane), a.name, a.make, a.add)
 
     if a.cmd == "mind":
@@ -1866,13 +1962,29 @@ def main():
         return whoknows(a)
     if a.cmd == "recall":
         return recall_cmd(a)
-    if a.cmd == "take":
-        return take(Redmine(a.lane), a.tickets) and None
+    if a.cmd == "goals":
+        for g in goals_now(Redmine(a.lane)):
+            print(f"{g['id']:<5} {g['horizon'].upper():<6} {'DONE ' if g['done'] else ''}{g['title']}  "
+                  f"({g['progress']['closed']} of {g['progress']['total']} tickets done, {g['progress']['velocity']:.1f} a week)")
+        return 0
+    if a.cmd == "goal":
+        rm = Redmine(a.lane)
+        return give_goal(rm, norm_key(a.ticket), goal_named(rm, a.goal))
+    if a.cmd in ("waystep", "link", "unlink", "qa"):   # T-897
+        import waysteps
+        rm, key = Redmine(a.lane), norm_key(a.ticket)
+        if a.cmd == "waystep":
+            return waysteps.waystep(rm, key, "" if a.none else a.of)
+        if a.cmd != "qa":
+            return waysteps.link(rm, key, a.to, a.as_, a.cmd == "unlink")
+        return waysteps.qa(rm, key, "start" if a.start else "passed" if a.passed else "failed", a.failed or (), " ".join(a.reason.split()))
+    if a.cmd == "flag":
+        return flag(Redmine(a.lane), norm_key(a.ticket), a.reason)
     if a.cmd == "route":
         return route(Redmine(a.lane), norm_key(a.ticket), a.to, a.back)
 
-    if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "ask", "asked", "answer", "review", "consult"):
-        if a.cmd in ("mine", "claim", "close", "supersede", "ask", "asked", "answer", "review", "consult") and not a.lane:
+    if a.cmd in ("show", "mine", "assign", "claim", "close", "supersede", "duplicate", "cancel", "reopen", "testing", "ask", "asked", "answer", "review", "consult"):
+        if a.cmd in ("mine", "claim", "close", "supersede", "duplicate", "cancel", "reopen", "testing", "ask", "asked", "answer", "review", "consult") and not a.lane:
             ap.error(f"{a.cmd} needs --lane (whose tickets, who is working)")
         rm = Redmine(a.lane)
         if a.cmd == "mine":
@@ -1890,7 +2002,7 @@ def main():
             if a.to:
                 ids = lane_ids(rm)
                 if a.to not in ids:
-                    raise SystemExit(f"no lane {a.to!r}; lanes: {', '.join(sorted(ids))}")
+                    raise SystemExit(f"no channel {a.to!r}; channels: {', '.join(sorted(ids))}")
                 change["assigned_to_id"] = ids[a.to]
             if a.priority:
                 all_ = rm.call("GET", "/enumerations/issue_priorities.json")["issue_priorities"]
@@ -1901,17 +2013,25 @@ def main():
         needs_cutover(a.cmd)
         me = rm.call("GET", "/users/current.json")["user"]
         p, i = find(rm, key)
-        if i["status"]["name"] == "Superseded":
-            raise SystemExit(f"{key} is Superseded ({cf(i).get('State') or 'see its last note'}): "
+        now = i["status"]["name"]
+        if a.cmd in ("cancel", "reopen", "testing"):   # T-893
+            return finish(rm, a, key, p, now, statuses)
+        if now in ("Superseded", "Duplicate"):
+            raise SystemExit(f"{key} is {now} ({cf(i).get('State') or 'see its last note'}): "
                              f"claim or close the ticket that replaced it")
-        if a.cmd == "supersede":   # T-750
+        if a.cmd in ("supersede", "duplicate"):   # T-750, T-893
             by = norm_key(a.by)
             if by == key:
                 raise SystemExit(f"{key} cannot replace itself")
-            find(rm, by)   # it has to be there
-            update(rm, key, {"status_id": statuses["Superseded"]},
-                   f"Superseded by {by}." + (f" {a.note}" if a.note else ""))
-            print(f"{key}: Superseded by {by}")
+            other = find(rm, by)[1]   # it has to be there
+            twin = p["fields"].get("Duplicate of")   # T-897
+            update(rm, key, {"status_id": status_of(statuses, "Duplicate", "Superseded"), **({"custom_fields": [{"id": twin, "value": by}]} if twin else {})},
+                   (f"Replaced by {by}." if a.cmd == "supersede" else f"Duplicate of {by}.") + (f" {a.note}" if a.note else ""))
+            try:
+                rm.call("POST", f"/issues/{i['id']}/relations.json", {"relation": {"issue_to_id": other["id"], "relation_type": "relates"}})
+            except (Exception, SystemExit) as e:   # related already, or said and no more
+                print(f"{key}: not related to {by} ({e})")
+            print(f"{key}: {'Duplicate' if 'Duplicate' in statuses else 'Superseded'}, of {by}")
             return
         if a.cmd == "close" and bool(a.commit) == a.no_commit:
             raise SystemExit("close: --commit repo@sha, or --no-commit with --reason; one or the other")
@@ -1940,9 +2060,9 @@ def main():
                 user = t.lower() in (USER_ACCOUNT, "user")
                 lane = None if user else lane_of_tag(t, lanes)
                 if not user and not lane:
-                    raise SystemExit(f"ask --to {t}: a lane ({', '.join(sorted(lanes))}) or {USER_ACCOUNT} (the user)")
+                    raise SystemExit(f"ask --to {t}: a channel ({', '.join(sorted(lanes))}) or {USER_ACCOUNT} (the user)")
                 if lane and lane == a.lane:
-                    raise SystemExit(f"ask --to {t}: a lane does not ask itself")
+                    raise SystemExit(f"ask --to {t}: a channel does not ask itself")
                 tag = f"@lane-{lane}" if lane else f"@{USER_ACCOUNT}"
                 if tag not in tags:
                     tags.append(tag)
@@ -1969,9 +2089,16 @@ def main():
             lanes = lane_ids(rm)
             asked_here = questions(i, {v: k for k, v in lanes.items()}, lanes)
             if not any(q["to"] == a.lane and not q["answer"] for q in asked_here):
-                raise SystemExit(f"{key}: no question here waits on lane {a.lane} "
+                raise SystemExit(f"{key}: no question here waits on channel {a.lane} "
                                  f"(python3 tools/tickets.py asked --lane {a.lane})")
             review = any(q["to"] == a.lane and not q["answer"] and q["choices"] == REVIEW_CHOICES for q in asked_here)
+            sign = not review and any(q["to"] == a.lane and not q["answer"] and q["choices"] == SIGN_CHOICES for q in asked_here)
+            if sign:   # T-896: its Conductor says it is ready, or what is missing
+                choice = next((c for c in SIGN_CHOICES if c.lower() == choice.lower()), choice)
+                if choice not in SIGN_CHOICES:
+                    raise SystemExit(f"{key}: a sign-off -- answer --choice 'Ready to merge', or --choice 'Not yet' with --text")
+                if choice == "Not yet" and not text:
+                    raise SystemExit("answer: say what is missing (--text)")
             if review:   # T-652: a reviewer answers Approve, or Changes needed and what to change
                 choice = next((c for c in REVIEW_CHOICES if c.lower() == choice.lower()), choice)
                 if choice not in REVIEW_CHOICES:
@@ -1990,19 +2117,21 @@ def main():
                 raise SystemExit("answer --from: only for a consult")
             others = sorted({"the user" if q["to"] == "user" else f"lane {q['to']}"
                              for q in asked_here if not q["answer"] and q["to"] != a.lane})
-            if review and choice == "Changes needed":
-                back, move = True, "back to In progress: changes needed"
+            if (review and choice == "Changes needed") or (sign and choice == "Not yet"):
+                back, move = True, f"back to In progress: {choice.lower()}"
             else:
                 back = not others and i["status"]["name"] in WAITING
                 move = "back to In progress" if back else (f"still waits on {', '.join(others)}" if others
                                                            else f"stays {i['status']['name']}")
                 if review and not others:
-                    move += ": every review is in, so its lane may close it"
+                    move += ": every review is in, so its Conductor is asked to sign it next"
+                if sign and not others:
+                    move += ": signed, so it waits to be merged"
             if a.dry_run:
-                print(f"{key}: would answer as lane {a.lane} ({move}), with this note:\n{note}")
+                print(f"{key}: would answer as channel {a.lane} ({move}), with this note:\n{note}")
                 return
             update(rm, key, {"status_id": statuses["In progress"]} if back else {}, note)
-            print(f"{key}: answered as lane {a.lane}; {move}")
+            print(f"{key}: answered as channel {a.lane}; {move}")
             return
         if a.cmd == "review":
             commits = [c.strip() for c in a.commit]
@@ -2010,20 +2139,28 @@ def main():
             if bad:
                 raise SystemExit(f"review --commit: repo@sha, as close takes them, not {', '.join(bad)}")
             if "Code Review" not in statuses:
-                raise SystemExit("Redmine has no status Code Review: T-650's statuses first")
-            pair = reviewers(rm, key, a.lane, a.to, waiting_questions(rm, statuses))
-            tags = [f"@lane-{l}" for l in pair] + ([f"@{USER_ACCOUNT}"] if a.user else [])
-            note = (f"**Requesting Feedback From: {' '.join(tags)}**\nCode review, please: {', '.join(commits)}. Read the "
-                    f"diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n"
-                    + "\n".join(f"- {c}" for c in REVIEW_CHOICES))
+                raise SystemExit("PRAXIS has no status Code Review")
+            import reviews
+            pair = reviews.reviewers(rm, key, a.lane, a.to, waiting_questions(rm, statuses))
+            links = list(a.pr)
+            try:
+                links = links or [x["url"] for x in reviews.prs_of(commits, key)]
+            except reviews.AWAY as e:
+                print(f"{key}: GitHub could not be read for its pull request ({e}): name it with --pr URL", file=sys.stderr)
+            else:
+                if not links:
+                    print(f"{key}: no open pull request of it has one of these commits at its head, so none is linked")
+            note = reviews.review_note(pair, commits, links, user=a.user)
             whom = " and ".join([f"lane {l}" for l in pair] + (["the user"] if a.user else []))
             if a.dry_run:
                 print(f"{key}: would move to Code Review and ask {whom}, with this note:\n{note}")
                 return
             old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
-            update(rm, key, {"status_id": statuses["Code Review"],
-                             "custom_fields": [{"id": p["fields"]["Commits"],
-                                                "value": "\n".join(old + [c for c in commits if c not in old])}]}, note)
+            fields = [{"id": p["fields"]["Commits"], "value": "\n".join(old + [c for c in commits if c not in old])}]
+            if links and "Pull request" in p["fields"]:
+                had = [x for x in (cf(i).get("Pull request") or "").split("\n") if x]
+                fields.append({"id": p["fields"]["Pull request"], "value": "\n".join(had + [x for x in links if x not in had])})
+            update(rm, key, {"status_id": statuses["Code Review"], "custom_fields": fields}, note)
             print(f"{key}: Code Review, asked {whom}; each answers with "
                   f"python3 tools/tickets.py answer {key} --lane <theirs> --choice Approve (or 'Changes needed' --text ...)")
             return
@@ -2036,12 +2173,13 @@ def main():
                                  f"close --unreviewed and say why in --note")
         old = [x for x in (cf(i).get("Commits") or "").split("\n") if x]
         commits = old + [c for c in a.commit if c not in old]
-        update(rm, key, {"status_id": statuses["Closed"],
-                         "custom_fields": [{"id": p["fields"]["Commits"], "value": "\n".join(commits)},
-                                           {"id": p["fields"]["Branch"], "value": ""}]},
+        fields = [{"id": p["fields"]["Commits"], "value": "\n".join(commits)}, {"id": p["fields"]["Branch"], "value": ""}]
+        if a.testing:
+            fields.append(testing_field(p, a.testing))
+        update(rm, key, {"status_id": status_of(statuses, "Done", "Closed"), "custom_fields": fields},
                " ".join(x for x in (f"Closed by {me['login']} without a commit: {a.reason}" if a.no_commit else "", a.note) if x)
                or f"Closed by {me['login']}: {', '.join(a.commit)}.")
-        print(f"{key}: Closed ({', '.join(a.commit) or a.reason})")
+        print(f"{key}: {'Done' if 'Done' in statuses else 'Closed'} ({', '.join(a.commit) or a.reason})")
         return
     if a.cmd == "export":
         export(a.out, a.reuse)
