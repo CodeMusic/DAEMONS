@@ -1088,6 +1088,12 @@ there next time. When a newer reading comes out, **LISTEN** fetches it.
   stood on it in the game (*Not yet stood on* until then). **THE PAPER, TO SIT AGAIN**: the whole paper, a question at a
   time, **MARKED** here with every miss shown with its answer. It is practice: your save is never written. Under the
   seventh floor, **FULL TEXTBOOK ›** opens **PRINCIPLES OF MIND**, the school's textbook written out in full.
+- **THE STREAM** -- the lectures of the MARKS and the ROOTS, each one as the game gives it and then taught in full, a
+  sibling volume to the school's textbook. It can be read and heard. (The **STREAM** on YOUR OWN PAGES is a different
+  book: it holds only the lessons your own save has opened.)
+- **SUNG INTO BEING** -- a book of enchantments: every daemon's song by its key, with its words, its notes in their
+  colours, and what the song does. In its recording the pages are read aloud and each daemon sings its own verse; it
+  runs for hours, so its bar shows the keys, and **‹ Chapter** and **Chapter ›** step a daemon at a time.
 
 {{pictures school | CALLOW SCHOOL: the DIPLOMA, THE FLOORS, and THE PAPER, TO SIT AGAIN.}}
 
