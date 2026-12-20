@@ -154,4 +154,4 @@ they are listed here, not filed.
    none.
 4. **The property's name**: FACULTY (recommended) · CALLING · MAJOR.
 
-*Decided so far: nothing.*
+*Decided so far:* **1, the icon: B, the Owl at the board** (the user, 2026-12-20).
