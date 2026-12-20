@@ -46,6 +46,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brief as br  # noqa: E402
+import dials as dl  # noqa: E402
 import resonance as rs  # noqa: E402  (T-856: the Fields' contrasts)
 import oneone as oo  # noqa: E402
 import syncup as su  # noqa: E402
@@ -301,13 +302,8 @@ def sparked_pairs(seen):
 
 # ---- the site ----------------------------------------------------------------------------------------------------------
 def frequency():
-    """THE DIALS' parallax (E-99), read as the ops lane; else where the dial starts in FRM/dials.json."""
-    try:
-        got = tk.site(tk.Redmine("ops"), tk.EUDAIMONIA, "/api/dials", timeout=10)
-        return next(d["value"] for d in got["dials"] if d["id"] == "parallax")
-    except (SystemExit, OSError, KeyError, TypeError, StopIteration):
-        dials = json.loads((su.ROOT / "FRM" / "dials.json").read_text())["dials"]
-        return next(d["start"] for d in dials if d["id"] == "parallax")
+    """THE DIALS' parallax (E-99), as it is set now"""
+    return dl.value("parallax")
 
 
 def changes():

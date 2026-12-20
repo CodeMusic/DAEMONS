@@ -157,11 +157,12 @@ log "start (truth: $TRUTH)"
 # minutes into v11.407.1 and this pushed 07f93547 inside it). Checked at the start and again before every push.
 HOLD_FILE="$HOME/.cache/daemons/release.hold"
 HOLD_DIR="$HOME/.cache/daemons/release.hold.d"
+# [Pp]: macOS shows a running script as .../Python.app/Contents/MacOS/Python (T-861)
 releasing() {
   [ -e "$HOLD_FILE" ] && { echo "the hold file ($(head -c 120 "$HOLD_FILE" 2>/dev/null))"; return 0; }
   h=$(ls -A "$HOLD_DIR" 2>/dev/null | head -1)
   [ -n "$h" ] && { echo "a hold in release.hold.d ($h: $(head -c 100 "$HOLD_DIR/$h" 2>/dev/null))"; return 0; }
-  p=$(pgrep -fl '^[^ ]*python[0-9.]*( -[^ ]+)* [^ ]*(romrelease|check_fresh_clone|ghrelease|releasedocs)\.py|^[^ ]*make .*(firered|leafgreen)' | head -1)
+  p=$(pgrep -fl '^[^ ]*[Pp]ython[0-9.]*( -[^ ]+)* [^ ]*(romrelease|check_fresh_clone|ghrelease|releasedocs)\.py|^[^ ]*make .*(firered|leafgreen)' | head -1)
   [ -n "$p" ] && { echo "a release process (${p:0:80})"; return 0; }
   return 1
 }

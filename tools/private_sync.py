@@ -9,7 +9,8 @@ node_modules, .theatre -- about ten minutes, hourly, holding up every new file b
 So each `!/` line becomes a folder of its own, rooted where nothing big lies beneath it:
   - a directory (`!/docs/private`) is a folder rooted at that directory, sharing all of it;
   - a file or a glob (`!/docs/books/sealed.pdf`, `!/gfx/drafts/crystal_back_*`) is a folder rooted at its parent
-    sharing only `!/<name>` -- a top-level pattern, so the parent's subdirectories are skipped unwalked.
+    sharing only `!/<name>` -- a top-level pattern, so the parent's subdirectories are skipped unwalked -- and the
+    name of its conflict copies, so the machine that lost a conflict does not keep the only copy (T-817).
 Old versions keep their place: `<repo>/.stversions/<root>/...`, as when the repo root was the folder.
 
 Run it on BOTH machines (same list, same folder ids); without --write it reports. --write also retires the old
@@ -53,6 +54,12 @@ def api():
     return call
 
 
+def conflicts(name):
+    """The pattern Syncthing's conflict copies of `name` match: name.sync-conflict-<date>-<time>-<device>.ext"""
+    stem, ext = os.path.splitext(name)
+    return f"{stem}.sync-conflict-*{ext}"
+
+
 def plan(repo, prefix, label):
     """{folder id: (root relative to repo, [stignore lines])} from the repo's `!/` lines."""
     groups = {}
@@ -67,6 +74,8 @@ def plan(repo, prefix, label):
         g = groups.setdefault(root, [])
         if pattern:
             g.append(pattern)
+            if not rel.endswith("*"):  # a trailing * takes them in already
+                g.append("!/" + conflicts(os.path.basename(rel)))
     out = {}
     for root, patterns in groups.items():
         fid = prefix + "--" + re.sub(r"[^a-z0-9]+", "-", root.lower()).strip("-")

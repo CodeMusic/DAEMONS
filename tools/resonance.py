@@ -36,6 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import org  # noqa: E402
+import dials as dl  # noqa: E402
 import tickets as tk  # noqa: E402
 import waysteps  # noqa: E402
 
@@ -165,11 +166,9 @@ def once(tix):
     return tix
 
 
-def at_once_dial(p=DIALS):
-    try:
-        return next(int(d["start"]) for d in json.loads(Path(p).read_text())["dials"] if d["id"] == "at-once")
-    except (OSError, StopIteration, ValueError, KeyError):
-        return 2
+def at_once_dial():
+    """THE DIALS' tickets a channel works at once, as it is set now"""
+    return int(dl.value("at-once"))
 
 
 # ---- counting ------------------------------------------------------------------------------------------------------

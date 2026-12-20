@@ -104,6 +104,8 @@ gfx/drafts/crystal_back_*
 # T-636: Syncthing shares the private, git-ignored files between the two machines; its own files stay out of git
 .stignore
 .stfolder/
+# and a private file's conflict copy, which no rule for the file itself would ignore (T-817)
+*.sync-conflict-*
 .stversions/
 
 # what the ceremonies make (SyncUps, 1:1s, PARALLAX, AD-HOC MEETINGS, RESONANCE): EUDAIMONIA shows them to the signed in, so

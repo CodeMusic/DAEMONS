@@ -1,5 +1,5 @@
 {
- "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it (none yet). `person`: the daemons may not turn it. `byField`: each Field's CHARTER may hold its own value (THE COMMONS, d-Suite 6.3). Every word DRAFT.",
+ "about": "T-786: THE DIALS (FRM/DIALS.md). What each dial is and may be; EUDAIMONIA keeps what each is set to. `when`: what must begin before a turn takes hold. `wired`: a script reads it. `person`: the daemons may not turn it. `byField`: each Field's CHARTER may hold its own value (THE COMMONS, d-Suite 6.3). Every word DRAFT.",
  "dials": [
   {
    "id": "revolution",
@@ -204,7 +204,9 @@
    "min": 1,
    "max": 4,
    "unit": "",
-   "when": "cycle"
+   "when": "cycle",
+   "wired": true,
+   "line": "Read by RESONANCE. THE METRONOME does not hold a channel to it yet."
   },
   {
    "id": "carried",
