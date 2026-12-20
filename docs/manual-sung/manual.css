@@ -1,0 +1,164 @@
+/* DAEMONS, SUNG INTO BEING (tools/manual.py --book sung): a book of enchantments, set as a songbook. A trade trim, a
+   night cover, and every key's section on paper tinted with that key's colour: the @page rules at the foot are one a
+   type, from genhands.HUE (a fifth of the hue on white), and name the key at the foot of each of its pages. */
+@page { size: 7.5in 9.25in; margin: 15mm 20mm 17mm 20mm; background: #fbf8f1;
+        @top-center { content: ""; font: 600 7pt "Gill Sans", "Avenir Next", sans-serif; letter-spacing: .3em;
+                      vertical-align: bottom; padding-bottom: 3.2mm; } }
+@page cover { margin: 0; background: #090a17; }
+:root { --ink: #1d1c24; --soft: #5d5a68; --rule: #d8d2c2; --night: #141733; --gold: #c9a24a; --green: #52F77B;
+        --hue: #6b6f8f; --deep: #2c2f55; --hink: #fff; }
+html { font-size: 10.4pt; }
+body { margin: 0; color: var(--ink); line-height: 1.5; hyphens: auto;
+       font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+h1, h2, h3, .chapnum, .box .bh, header, .kname, .lhead, .ln, .ld, .tp-sans {
+  font-family: "Gill Sans", "Gill Sans MT", "Avenir Next", "Helvetica Neue", sans-serif; }
+p { margin: 0 0 2.3mm; text-align: justify; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 700; }
+code { font-family: Menlo, monospace; font-size: .84em; }
+ul, ol { margin: 0 0 2.4mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+
+/* ---- the cover: the choir, the ring, and the one arriving (tools/sungcover.py) ---- */
+.cover { page: cover; break-after: page; width: 7.5in; height: 9.25in; position: relative; overflow: hidden;
+         background: #090a17; color: #f1eee2; }
+.cover .art { position: absolute; inset: 0; }
+.cover .art svg { width: 100%; height: 100%; display: block; }
+.cover .series { position: absolute; top: 11mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between;
+                 font: 600 8pt "Gill Sans", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #aeb4d6; }
+.cover .titles { position: absolute; left: 0; right: 0; top: 171mm; text-align: center; }
+.cover .ttl { font: 600 39pt/1 "Baskerville", "Hoefler Text", "Iowan Old Style", serif; letter-spacing: .07em; }
+.cover .ttl i { font-weight: 400; font-size: 27pt; letter-spacing: .02em; color: var(--green); padding: 0 1.5mm; }
+.cover .st { font: italic 15pt "Baskerville", "Hoefler Text", serif; color: #e6cf94; margin-top: 3mm; }
+.cover .rule { height: .8pt; background: #e6cf94; width: 46mm; margin: 4.5mm auto 3.4mm; }
+.cover .auth { font: 600 8.6pt "Gill Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #cfd3ee; }
+.cover .press { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; display: flex; justify-content: space-between;
+                align-items: flex-end; font: 600 7.4pt "Gill Sans", sans-serif; letter-spacing: .2em;
+                text-transform: uppercase; color: #9aa0c2; }
+.cover .press .draft { font-weight: 400; letter-spacing: .06em; text-transform: none; }
+
+/* ---- the pages before the first song ---- */
+.half, .frontis, .titlepage, .copyright, .dedication { break-after: page; }
+.half { padding-top: 64mm; text-align: center; }
+.half .ttl { font: 400 24pt "Baskerville", serif; letter-spacing: .05em; }
+.half .st { font: italic 12pt "Baskerville", serif; color: var(--soft); margin-top: 2mm; }
+.frontis { padding-top: 30mm; }
+.frontis svg { width: 100%; height: auto; display: block; }
+.frontis .cap { text-align: center; font: italic 9.4pt/1.5 "Baskerville", serif; color: var(--soft); margin: 5mm 14mm 0; }
+.titlepage { text-align: center; padding-top: 24mm; }
+.titlepage .ttl { font: 600 31pt/1.08 "Baskerville", serif; letter-spacing: .06em; }
+.titlepage .ttl i { font-weight: 400; font-size: 22pt; letter-spacing: .02em; }
+.titlepage .st { font: italic 15pt "Baskerville", serif; margin-top: 3mm; color: #3d3c48; }
+.titlepage .ed { font: 600 9pt "Gill Sans", sans-serif; letter-spacing: .25em; text-transform: uppercase; margin-top: 14mm; color: var(--soft); }
+.titlepage .auth { font: 400 12.5pt/1.5 "Baskerville", serif; margin-top: 16mm; }
+.titlepage .auth small { display: block; font: italic 10pt "Baskerville", serif; color: var(--soft); margin-top: 1.5mm; }
+.titlepage .pr { margin-top: 56mm; font: 600 9pt "Gill Sans", sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+.titlepage .pr small { display: block; font: 400 8pt "Gill Sans", sans-serif; letter-spacing: .12em; margin-top: 1.4mm; color: var(--soft); }
+.copyright { padding-top: 88mm; font-size: 8.3pt; line-height: 1.5; color: #3d3c48; }
+.copyright p { text-align: left; margin-bottom: 2.4mm; }
+.copyright .cip { border: .6pt solid var(--rule); padding: 3mm 4mm; margin: 4mm 0; font-family: "Gill Sans", sans-serif; font-size: 7.8pt; }
+.dedication { padding-top: 72mm; text-align: center; font: italic 13pt/1.6 "Baskerville", serif; color: #3d3c48; }
+
+/* ---- a chapter: the book's own pages (before, the contents, after), and each key's ---- */
+section.level1 { break-before: page; }
+.chapnum { font-size: 8.6pt; font-weight: 600; letter-spacing: .36em; color: var(--deep); margin-top: 2mm; }
+section.level1 > h1 { font: 400 28pt/1.1 "Baskerville", "Hoefler Text", serif; margin: 8mm 0 6mm; padding-bottom: 3mm;
+                      border-bottom: 2pt solid var(--night); letter-spacing: .01em; }
+h2 { font-size: 13.4pt; font-weight: 600; color: var(--deep); margin: 7mm 0 2.4mm; break-after: avoid; }
+#before > section:first-of-type > p:first-of-type::first-letter, #after > section:first-of-type > p:first-of-type::first-letter {
+  float: left; font: 600 36pt/0.86 "Baskerville", "Hoefler Text", serif; color: var(--gold); margin: 1.2mm 2mm 0 0; }
+.box { margin: 5mm 0; padding: 3.4mm 4.5mm 2mm; border-radius: 1mm; break-inside: avoid; font-size: 9.6pt; }
+.box .bh { display: block; font-size: 7.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1.6mm; }
+.box p { text-align: left; }
+.caution { background: #f1ecdd; border-left: 3pt solid var(--gold); }
+.caution .bh { color: #8a6a1c; }
+#colophon { text-align: center; }
+#colophon p { text-align: center; font: italic 10pt/1.6 "Baskerville", serif; color: #3d3c48; margin: 0 12mm 3mm; }
+
+/* a key's opening: its name across a band of its colour, then its staff */
+section.level1:not(.unnumbered) > .chapnum { margin: 0; padding: 4.5mm 6mm 0; background: var(--hue); color: var(--hink);
+                                              opacity: 1; border-radius: 1.6mm 1.6mm 0 0; }
+section.level1:not(.unnumbered) > h1 { margin: 0 0 5mm; padding: 1mm 6mm 5mm; border: 0; background: var(--hue);
+                                        color: var(--hink); font: 600 34pt/1 "Baskerville", "Hoefler Text", serif;
+                                        letter-spacing: .12em; border-radius: 0 0 1.6mm 1.6mm; }
+.keystaff { background: #fffdf8; border-radius: 1.4mm; padding: 2.4mm 5mm 1mm; margin: 0 0 5mm;
+            box-shadow: 0 0 0 .5pt rgba(0,0,0,.14); break-inside: avoid; }
+.keystaff .kname { font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--deep); margin-bottom: 1mm; }
+.keystaff .kname b { letter-spacing: .2em; }
+.keystaff svg { width: 108mm; height: auto; display: block; }
+section.level1:not(.unnumbered) > p { font-size: 10.6pt; }
+section.level1:not(.unnumbered) > p > strong:first-child { font-family: "Gill Sans", "Avenir Next", sans-serif; color: var(--deep);
+                                                           letter-spacing: .02em; }
+
+/* ---- a song ---- */
+.songs { margin-top: 5mm; }
+article.song { background: #fffdf8; border-radius: 1.6mm; border-top: 2.6pt solid var(--hue); padding: 2mm 5mm .8mm;
+               margin: 0 0 3.4mm; break-inside: avoid; box-shadow: 0 0 0 .5pt rgba(0,0,0,.14); }
+.song header { display: flex; align-items: baseline; gap: 3mm; padding-bottom: 1.2mm; border-bottom: .5pt solid var(--rule); }
+.song .sno { font-size: 8pt; font-weight: 600; letter-spacing: .16em; color: var(--deep); font-variant-numeric: tabular-nums; }
+.song .sname { font-size: 12.4pt; font-weight: 700; letter-spacing: .12em; flex: 1; }
+.song .stypes { font-size: 7pt; font-weight: 600; letter-spacing: .2em; color: var(--deep); }
+.song .sing { display: flex; gap: 4.5mm; align-items: flex-start; margin: 1.8mm 0 .6mm; }
+.song img.d { width: 26mm; height: 26mm; image-rendering: pixelated; flex: none; margin-top: 1mm; }
+.song .sung { flex: 1; min-width: 0; }
+.song h3.stitle { font: italic 600 15pt/1.15 "Baskerville", "Hoefler Text", serif; color: var(--deep); margin: 0 0 1mm;
+                  text-transform: none; letter-spacing: 0; }
+.song p.lyric { font: italic 10.2pt/1.34 "Iowan Old Style", Palatino, Georgia, serif; text-align: left; margin: 0 0 1.4mm;
+                hyphens: manual; }
+.song .notes svg { width: 100%; height: auto; display: block; }
+.song p.about, .song p.does, .song p.tale { font-size: 9.3pt; line-height: 1.38; margin: 0 0 1.3mm; text-align: left; hyphens: manual; }
+.song p.does b { font: 700 7.6pt "Gill Sans", "Avenir Next", sans-serif; letter-spacing: .16em; text-transform: uppercase;
+                 color: var(--deep); margin-right: 1mm; }
+.song p.tale { font-style: italic; color: #34333d; padding-left: 3mm; border-left: 1.4pt solid var(--hue); }
+
+/* ---- the contents: each key, what its songs hold, each daemon and the name of its song ---- */
+.songlist { margin-top: 4mm; }
+.lkey { margin: 0 0 5mm; }
+.lhead { display: flex; align-items: baseline; gap: 3mm; padding: 1.6mm 3mm; background: var(--hue); color: var(--hink);
+         border-radius: 1mm; break-after: avoid; }
+.lhead b { font-size: 10.6pt; letter-spacing: .16em; }
+.lhead span { font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; }
+.lhead i { flex: 1; text-align: right; font: italic 9.6pt "Baskerville", "Hoefler Text", serif; }
+.lrows { columns: 2; column-gap: 7mm; padding: 1.4mm 1mm 0; }
+.lrows a { display: flex; align-items: baseline; gap: 1.8mm; font-size: 8.4pt; line-height: 1.5; break-inside: avoid; }
+.lrows .ln { font-size: 6.8pt; color: var(--soft); font-variant-numeric: tabular-nums; width: 6mm; flex: none; }
+.lrows .ld { font-size: 7.4pt; font-weight: 700; letter-spacing: .08em; width: 27mm; flex: none; }
+.lrows .ls { font-style: italic; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- each key's paper ---- */
+@page k-content { background: rgb(244,242,238); @top-center { content: "CONTENT"; color: rgb(109,103,92); } }
+#content { page: k-content; --hue: rgb(198,188,168); --deep: rgb(109,103,92); --hink: #16161a; }
+@page k-logic { background: rgb(223,228,236); @top-center { content: "LOGIC"; color: rgb(53,67,87); } }
+#logic { page: k-logic; --hue: rgb(96,122,158); --deep: rgb(53,67,87); --hink: #fff; }
+@page k-vector { background: rgb(245,218,218); @top-center { content: "VECTOR"; color: rgb(113,38,38); } }
+#vector { page: k-vector; --hue: rgb(206,70,70); --deep: rgb(113,38,38); --hink: #fff; }
+@page k-corrupt { background: rgb(221,222,214); @top-center { content: "CORRUPT"; color: rgb(46,51,29); } }
+#corrupt { page: k-corrupt; --hue: rgb(84,92,52); --deep: rgb(46,51,29); --hink: #fff; }
+@page k-stratum { background: rgb(236,228,220); @top-center { content: "STRATUM"; color: rgb(87,67,43); } }
+#stratum { page: k-stratum; --hue: rgb(158,122,78); --deep: rgb(87,67,43); --hink: #fff; }
+@page k-legacy { background: rgb(230,230,232); @top-center { content: "LEGACY"; color: rgb(72,72,76); } }
+#legacy { page: k-legacy; --hue: rgb(130,130,138); --deep: rgb(72,72,76); --hink: #fff; }
+@page k-swarm { background: rgb(230,234,218); @top-center { content: "SWARM"; color: rgb(70,81,40); } }
+#swarm { page: k-swarm; --hue: rgb(128,148,72); --deep: rgb(70,81,40); --hink: #fff; }
+@page k-latent { background: rgb(222,218,228); @top-center { content: "LATENT"; color: rgb(51,38,65); } }
+#latent { page: k-latent; --hue: rgb(92,70,118); --deep: rgb(51,38,65); --hink: #fff; }
+@page k-hardened { background: rgb(243,238,223); @top-center { content: "HARDENED"; color: rgb(108,94,53); } }
+#hardened { page: k-hardened; --hue: rgb(196,170,96); --deep: rgb(108,94,53); --hink: #16161a; }
+@page k-oracle { background: rgb(234,232,239); @top-center { content: "ORACLE"; color: rgb(82,76,97); } }
+#oracle { page: k-oracle; --hue: rgb(150,138,176); --deep: rgb(82,76,97); --hink: #fff; }
+@page k-entropy { background: rgb(248,236,213); @top-center { content: "ENTROPY"; color: rgb(122,87,25); } }
+#entropy { page: k-entropy; --hue: rgb(222,158,46); --deep: rgb(122,87,25); --hink: #16161a; }
+@page k-flow { background: rgb(218,225,239); @top-center { content: "FLOW"; color: rgb(38,58,97); } }
+#flow { page: k-flow; --hue: rgb(70,106,176); --deep: rgb(38,58,97); --hink: #fff; }
+@page k-growth { background: rgb(222,236,223); @top-center { content: "GROWTH"; color: rgb(51,87,53); } }
+#growth { page: k-growth; --hue: rgb(92,158,96); --deep: rgb(51,87,53); --hink: #fff; }
+@page k-signal { background: rgb(221,242,242); @top-center { content: "SIGNAL"; color: rgb(47,105,105); } }
+#signal { page: k-signal; --hue: rgb(86,190,190); --deep: rgb(47,105,105); --hink: #16161a; }
+@page k-context { background: rgb(239,221,236); @top-center { content: "CONTEXT"; color: rgb(97,47,87); } }
+#context { page: k-context; --hue: rgb(176,86,158); --deep: rgb(97,47,87); --hink: #fff; }
+@page k-frozen { background: rgb(237,245,248); @top-center { content: "FROZEN"; color: rgb(91,113,122); } }
+#frozen { page: k-frozen; --hue: rgb(166,206,222); --deep: rgb(91,113,122); --hink: #16161a; }
+@page k-emergent { background: rgb(215,229,226); @top-center { content: "EMERGENT"; color: rgb(29,69,61); } }
+#emergent { page: k-emergent; --hue: rgb(53,125,110); --deep: rgb(29,69,61); --hink: #fff; }
+@page k-opaque { background: rgb(212,212,213); @top-center { content: "OPAQUE"; color: rgb(22,22,25); } }
+#opaque { page: k-opaque; --hue: rgb(40,40,46); --deep: rgb(22,22,25); --hink: #fff; }

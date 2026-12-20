@@ -27,6 +27,8 @@
 - [THE SITE](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-eudaimonia-site-manual.pdf) (PDF, 34 pages) -- EUDAIMONIA, the web site
 - [THE OLD WORD](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-etymology.pdf) (PDF, 19 pages) -- why the name
 - [PRINCIPLES OF MIND](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-textbook.pdf) (PDF, 82 pages) -- CALLOW SCHOOL's textbook
+- [THE STREAM](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-stream.pdf) (PDF, 80 pages) -- the lectures of the MARKS and the ROOTS
+- [SUNG INTO BEING](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-sung-into-being.pdf) (PDF, 271 pages) -- every daemon's song
 - [Releases page](https://github.com/CodeMusic/DAEMONS/releases)
 - [How to patch](https://github.com/CodeMusic/DAEMONS/blob/main/ROM%20RELEASE/HOW_TO_PATCH.md)
 - [Design bible](https://github.com/CodeMusic/DAEMONS/blob/main/docs/vision.md)

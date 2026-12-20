@@ -25,6 +25,8 @@ memory, and THE TRIAL before the cut-over from Redmine. A manual for the site, n
 
 **Why the name? [THE OLD WORD](docs/DAEMONS-etymology.pdf)** (19 pages) tells how the Greek *daimon* branched, and why it is said *DAY-mons*.
 **From CALLOW SCHOOL: [PRINCIPLES OF MIND](docs/DAEMONS-textbook.pdf)** (82 pages), its TEXTBOOK written out as a university textbook — seven floors, Language to Error, each taught from the research.
+**From the STREAM: [THE STREAM](docs/DAEMONS-stream.pdf)** (80 pages), the lectures of the MARKS and the ROOTS, each quoted word for word and then taught in full, as a sibling volume to the TEXTBOOK.
+**Every daemon's song: [SUNG INTO BEING](docs/DAEMONS-sung-into-being.pdf)** (271 pages), a book of enchantments: 400 songs by key, each with its words, its notes in their colours, and what the song does. In its recording every daemon sings its own verse.
 
 ---
 

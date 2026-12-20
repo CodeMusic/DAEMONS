@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 232" font-family="Gill Sans, Gill Sans MT, Avenir Next, Helvetica Neue, sans-serif">
+  <!-- THE STREAM: a picture and a record: two irises and the four measurements kept of each -->
+<rect x="8.0" y="18.0" width="176.0" height="196.0" rx="4" fill="#f3f1ea" stroke="none" stroke-width="1.2"/>
+<path d="M56.0 100.0 L52.0 154.0" stroke="#3f7a3a" stroke-width="2.4" fill="none"/>
+<ellipse cx="56.0" cy="112.0" rx="9.0" ry="21.0" fill="#8f7cc4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(0 56.0 92.0)"/>
+<ellipse cx="56.0" cy="112.0" rx="9.0" ry="21.0" fill="#8f7cc4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(120 56.0 92.0)"/>
+<ellipse cx="56.0" cy="112.0" rx="9.0" ry="21.0" fill="#8f7cc4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(240 56.0 92.0)"/>
+<ellipse cx="56.0" cy="104.0" rx="6.0" ry="13.0" fill="#e9e2f4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(-60 56.0 92.0)"/>
+<ellipse cx="56.0" cy="104.0" rx="6.0" ry="13.0" fill="#e9e2f4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(60 56.0 92.0)"/>
+<ellipse cx="56.0" cy="104.0" rx="6.0" ry="13.0" fill="#e9e2f4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(180 56.0 92.0)"/>
+<circle cx="56.0" cy="92.0" r="3.2" fill="#d9b23c" stroke="none" stroke-width="1"/>
+<path d="M134.0 97.1 L129.4 158.7" stroke="#3f7a3a" stroke-width="2.4" fill="none"/>
+<ellipse cx="134.0" cy="110.8" rx="10.3" ry="23.9" fill="#8472bd" stroke="#4d3f86" stroke-width="1.2" transform="rotate(0 134.0 88.0)"/>
+<ellipse cx="134.0" cy="110.8" rx="10.3" ry="23.9" fill="#8472bd" stroke="#4d3f86" stroke-width="1.2" transform="rotate(120 134.0 88.0)"/>
+<ellipse cx="134.0" cy="110.8" rx="10.3" ry="23.9" fill="#8472bd" stroke="#4d3f86" stroke-width="1.2" transform="rotate(240 134.0 88.0)"/>
+<ellipse cx="134.0" cy="101.7" rx="6.8" ry="14.8" fill="#e9e2f4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(-60 134.0 88.0)"/>
+<ellipse cx="134.0" cy="101.7" rx="6.8" ry="14.8" fill="#e9e2f4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(60 134.0 88.0)"/>
+<ellipse cx="134.0" cy="101.7" rx="6.8" ry="14.8" fill="#e9e2f4" stroke="#4d3f86" stroke-width="1.2" transform="rotate(180 134.0 88.0)"/>
+<circle cx="134.0" cy="88.0" r="3.6" fill="#d9b23c" stroke="none" stroke-width="1"/>
+<text x="56.0" y="190.0" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="600">flower A</text>
+<text x="134.0" y="190.0" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="600">flower B</text>
+<text x="96.0" y="206.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">the picture</text>
+<path d="M192.0 116.0 L222.0 116.0" stroke="#5b5d66" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M216.0 111.0 L223.0 116.0 L216.0 121.0" stroke="#5b5d66" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="232.0" y="24.0" width="280.0" height="132.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="300.0" y="44.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">sepal</text>
+<text x="300.0" y="56.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">length</text>
+<text x="353.0" y="44.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">sepal</text>
+<text x="353.0" y="56.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">width</text>
+<text x="406.0" y="44.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">petal</text>
+<text x="406.0" y="56.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">length</text>
+<text x="459.0" y="44.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">petal</text>
+<text x="459.0" y="56.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="600">width</text>
+<path d="M240.0 66.0 L504.0 66.0" stroke="#1b1c20" stroke-width="1.2" fill="none"/>
+<text x="252.0" y="92.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="700">A</text>
+<text x="300.0" y="92.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">5.9</text>
+<text x="353.0" y="92.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">2.8</text>
+<text x="406.0" y="92.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">4.3</text>
+<text x="459.0" y="92.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">1.3</text>
+<path d="M240.0 106.0 L504.0 106.0" stroke="#d9d6cc" stroke-width="1" fill="none"/>
+<text x="252.0" y="128.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="700">B</text>
+<text x="300.0" y="128.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">6.6</text>
+<text x="353.0" y="128.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">3.0</text>
+<text x="406.0" y="128.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">5.6</text>
+<text x="459.0" y="128.0" font-size="12.5" fill="#1b1c20" text-anchor="middle" font-weight="500">2.0</text>
+<text x="372.0" y="176.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">the record: four numbers each, in centimetres</text>
+<text x="372.0" y="198.0" font-size="11" fill="#1b1c20" text-anchor="middle" font-weight="500">A learner is given the rows. It never meets the flowers.</text>
+</svg>

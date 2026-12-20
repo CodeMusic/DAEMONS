@@ -22,6 +22,8 @@ homes through THE COMMONS.
 **Working on the project, or following it?** [THE SITE](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-eudaimonia-site-manual.pdf) (34 pages) is the manual of EUDAIMONIA, the web site where the work is kept -- THE DASHBOARD, THE SPACES, PRAXIS, ARETE, each channel's working memory, and THE TRIAL before the cut-over from Redmine. A manual for the site, not a book of the game.
 **Why the name? [THE OLD WORD](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-etymology.pdf)** (19 pages) tells how the Greek *daimon* branched, and why it is said *DAY-mons*.
 **From CALLOW SCHOOL: [PRINCIPLES OF MIND](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-textbook.pdf)** (82 pages), its TEXTBOOK written out as a university textbook -- seven floors, Language to Error, each taught from the research.
+**From the STREAM: [THE STREAM](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-stream.pdf)** (80 pages), the lectures of the MARKS and the ROOTS, each quoted word for word and then taught in full, as a sibling volume to the TEXTBOOK.
+**Every daemon's song: [SUNG INTO BEING](https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-sung-into-being.pdf)** (271 pages), a book of enchantments: 400 songs by key, each with its words, its notes in their colours, and what the song does. In its recording every daemon sings its own verse.
 
 > **Your daemons can leave the game.** The [companion](The-companion) lets your phone, a watch -- or most LilyGO and
 > M5Stack boards -- **host** a daemon you **SEND** away from your party. It lives there, you look after it, it helps

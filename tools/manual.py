@@ -196,6 +196,27 @@ BOOKS = {
                         "SPACES, PRAXIS, ARETE, each lane's WORKING MEMORY, the agents, and THE TRIAL before the cut-over",
              "sprites": ("CADENCE", "PIPELINE", "ARCHIVER"),
              "strip": ("PENDING", "HUDDLE", "CRON", "LABEL", "BRANCH", "MOMENTUM", "CONFLUENCE", "ENSEMBLE")},
+    # THE STREAM as a full textbook, CALLOW SCHOOL's sibling (the user, 2026-12-20: "an actual professional looking and
+    # more full textbook ... like how we did for callow school"): every lecture a MARK or a ROOT opens, quoted word for
+    # word from the build ({{lecture mark 1}}, {{lecture root 1}}) and taught. Its key in the companion is "streambook":
+    # "stream" there is the save's own kept lessons. The ROOTS are never counted (bible 0.7), so their chapters carry
+    # no number.
+    "stream": {"src": "docs/manual-stream", "out": "docs/DAEMONS-stream.pdf",
+               "title": "The Stream: Lectures of the MARKS and the ROOTS", "chapter": "LECTURE",
+               "sub": "The STREAM's lectures, taught in full", "foot": "the stream",
+               "subject": "The STREAM as a university textbook: the lecture each MARK and each ROOT opens, quoted from "
+                          "the game and taught from the evidence",
+               "sprites": ("LABEL", "CLUSTER", "ROVERCUB"), "strip": None},
+    # SUNG INTO BEING, a book of enchantments (the user, 2026-12-20: every daemon's song, its lyric its quotation, sung
+    # in its own voice; "this one ... has become its own thing", apart from the book of the quotations, T-600). A
+    # section a type, in its key's colours; each daemon's sprite, its verse as coloured notes with its words, and what
+    # its song does ({{keystaff TYPE}}, {{songs TYPE}}, {{songlist}}; the daemons' words are entries.json). DRAFT.
+    "sung": {"src": "docs/manual-sung", "out": "docs/DAEMONS-sung-into-being.pdf",
+             "title": "Sung into Being: A Book of Enchantments", "chapter": "KEY",
+             "sub": "Every daemon's song, and what it does", "foot": "sung into being", "toc": False,
+             "subject": "The daemons' songs, type by type: each one's lyric set to its notes in their colours, and the "
+                        "small magic its song works",
+             "sprites": ("ROVERCUB", "PENPHIN", "TANGENT"), "strip": None},
 }
 BOOK = BOOKS["main"]
 THEATRE = os.path.join(ROOT, ".theatre/routes")
@@ -503,6 +524,106 @@ class Build:
         return ('<blockquote class="placard"><div class="blab">The placard by the stairs &middot; %s</div>%s</blockquote>'
                 % (H.escape(args[0]), self.chalk(text)))
 
+    # -- THE STREAM: a lecture, word for word (the companion's export of the build's own, marks.json) --------------------
+    def stream(self):
+        if not hasattr(self, "_stream"):
+            self._stream = json.load(open(os.path.join(ROOT, "companion/server/data/marks.json"), encoding="utf-8"))
+        return self._stream
+
+    def sc_lecture(self, args, caption):
+        """{{lecture mark 3}} or {{lecture root 2}}: the TUTOR's lecture as the STREAM shows it, on its own screen."""
+        kind, n = args[0], int(args[1])
+        rows = self.stream()["marks" if kind == "mark" else "understandings"]
+        if kind not in ("mark", "root") or not 1 <= n <= len(rows):
+            raise SystemExit("manual: no lecture %s" % " ".join(args))
+        row = rows[n - 1]
+        name = row["title"].upper() if kind == "mark" else row["name"]
+        text = "\n\n".join(row["lesson"])
+        self.digest.update(text.encode())
+        where = "its BENCHMARK is in %s" % H.escape(row["found"]) if kind == "mark" else "a ROOT"
+        return ('<blockquote class="board lecture"><div class="blab">On the STREAM &middot; <b>%s</b> &middot; %s</div>'
+                '%s</blockquote>' % (H.escape(name), where, self.chalk(text)))
+
+    # -- SUNG INTO BEING: the daemons' songs ---------------------------------------------------------------------------
+    def sung(self):
+        """Every daemon with a song: its verse (genverses, so what is printed is what is sung), its row and its words."""
+        if not hasattr(self, "_sung"):
+            sys.path.insert(0, os.path.join(ROOT, "tools"))
+            import genverses, genscore, genhands
+            sp, paths, _, lines, _ = genverses.build_lines()
+            segs = {}
+            for ln in lines.values():
+                for seg in ln["segs"]:
+                    if not seg.get("chorus"):
+                        segs.setdefault(seg["name"], seg)
+            words = json.load(open(os.path.join(SRC, "entries.json"), encoding="utf-8"))
+            holds = json.load(open(os.path.join(SRC, "types.json"), encoding="utf-8"))
+            by = {t: [] for t in genhands.TYPES}
+            for k, d in sp.items():
+                if d.get("name") in segs:
+                    by["ORACLE" if d["name"] == "MISSINGNO" else d["types"][0]].append(k)
+            for t in by:
+                by[t].sort(key=lambda k: int(sp[k]["national"]))
+            lost = [sp[k]["name"] for t in by for k in by[t] if k not in words]
+            if lost:
+                raise SystemExit("manual: no words in entries.json for %s" % ", ".join(lost[:12]))
+            self._sung = {"sp": sp, "segs": segs, "words": words, "by": by, "holds": holds, "score": genscore,
+                          "hue": genhands.HUE, "order": genhands.TYPES}
+            self.digest.update(json.dumps([words, holds], sort_keys=True).encode())
+        return self._sung
+
+    def sung_sprite(self, k):
+        s = self.sung()
+        url = s["score"].sprite(k, s["sp"])
+        if not url:
+            raise SystemExit("manual: no picture of %s (is the engine built?)" % s["sp"][k]["name"])
+        return url
+
+    def sc_keystaff(self, args, caption):
+        """A section's opening staff: its clef, its key signature and its scale in their colours."""
+        import gensongs
+        s, t = self.sung(), args[0]
+        key = gensongs.key_name(*gensongs.KEYS[t][:2])
+        return ('<div class="keystaff t-%s" style="--hue:rgb%s"><div class="kname">%s &middot; %s &middot; <b>%s</b></div>%s</div>'
+                % (t, s["hue"][t], t, H.escape(key), H.escape(s["holds"][t]["songs"]), s["score"].opener(t, 420)))
+
+    def sc_songs(self, args, caption):
+        """Every daemon of a type, in the INDEX's order: its number and name, its song's title, itself, its verse as
+        notes in their colours with its words under them, and what its song does."""
+        s, t, out = self.sung(), args[0], []
+        for k in s["by"][t]:
+            d, w, seg = s["sp"][k], s["words"][k], s["segs"][s["sp"][k]["name"]]
+            self.digest.update(json.dumps([seg["tune"], seg["beats"], seg["text"]]).encode())
+            second = [x for x in d["types"] if x != t and d["name"] != "MISSINGNO"]
+            out.append(
+                '<article class="song" id="song-%s" style="--hue:rgb%s"><header><span class="sno">No. %03d</span>'
+                '<span class="sname">%s</span><span class="stypes">%s</span></header>'
+                '<div class="sing"><img class="d" alt="" src="%s"><div class="sung"><h3 class="stitle">%s</h3>'
+                '<p class="lyric">&ldquo;%s&rdquo;</p><div class="notes">%s</div></div></div>'
+                '<p class="about">%s</p><p class="does"><b>What it does.</b> %s</p><p class="tale">%s</p></article>' % (
+                    k, s["hue"][t], int(d["national"]), H.escape(d["name"]),
+                    " &middot; ".join([t] + second), self.sung_sprite(k), H.escape(w["song"]), H.escape(seg["text"]),
+                    s["score"].staff(seg, 620, label="%s's song, %s" % (d["name"], w["song"])),
+                    H.escape(w["about"]), H.escape(w["does"]), H.escape(w["tale"])))
+        return '<div class="songs t-%s">%s</div>' % (t, "".join(out))
+
+    def sc_songlist(self, args, caption):
+        """The contents: each key, what its songs hold, and each daemon with the name of its song."""
+        import gensongs
+        s, out = self.sung(), []
+        for t in s["order"]:
+            if not s["by"][t]:
+                continue
+            rows = "".join('<a href="#song-%s"><span class="ln">%03d</span><span class="ld">%s</span>'
+                           '<span class="ls">%s</span></a>' % (k, int(s["sp"][k]["national"]), H.escape(s["sp"][k]["name"]),
+                                                              H.escape(s["words"][k]["song"])) for k in s["by"][t])
+            ink = "#16161a" if sum(c * w for c, w in zip(s["hue"][t], (0.299, 0.587, 0.114))) > 150 else "#fff"
+            out.append('<div class="lkey" style="--hue:rgb%s;--hink:%s"><a class="lhead" href="#%s"><b>%s</b><span>%s</span>'
+                       '<i>%s: %s</i></a><div class="lrows">%s</div></div>' % (
+                           s["hue"][t], ink, t.lower(), t, H.escape(gensongs.key_name(*gensongs.KEYS[t][:2])),
+                           H.escape(s["holds"][t]["songs"]), H.escape(s["holds"][t]["hold"]), rows))
+        return '<div class="songlist">%s</div>' % "".join(out)
+
     def sc_diagram(self, args, caption):
         """A drawing of how something works: an SVG from the book's diagrams/ folder, inline, so it prints sharp."""
         path = os.path.join(SRC, "diagrams", args[0] + ".svg")
@@ -624,6 +745,12 @@ def page_html(build, body, toc, css, rel, date):
         if os.path.exists(f):
             own[part] = open(f, encoding="utf-8").read().replace("{release}", H.escape(rel)).replace(
                 "{date}", H.escape(date or ""))
+    if "{art}" in own.get("cover", ""):    # SUNG INTO BEING: its cover is drawn from the songs at each printing
+        import sungcover
+        sung = build.sung()
+        art = sungcover.art(sung["sp"], sung["segs"], build.sung_sprite)
+        build.digest.update(art.encode())
+        own["cover"] = own["cover"].replace("{art}", art)
     if "cover" in own:
         return """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>%s</title>
 <style>%s

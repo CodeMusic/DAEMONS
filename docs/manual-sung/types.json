@@ -1,0 +1,74 @@
+{
+ "CONTENT": {
+  "songs": "SETTLING SONGS",
+  "hold": "rest: they let a thing be enough as it is"
+ },
+ "LOGIC": {
+  "songs": "SORTING SONGS",
+  "hold": "order: they put things in sequence and find the step that was skipped"
+ },
+ "VECTOR": {
+  "songs": "HEADING SONGS",
+  "hold": "motivation: they point, and get someone moving"
+ },
+ "CORRUPT": {
+  "songs": "TELLTALE SONGS",
+  "hold": "warning: they make an altered thing give itself away"
+ },
+ "STRATUM": {
+  "songs": "FOOTING SONGS",
+  "hold": "steadiness: they give something to stand on"
+ },
+ "LEGACY": {
+  "songs": "KEEPING SONGS",
+  "hold": "remembrance: they keep a thing from being lost"
+ },
+ "SWARM": {
+  "songs": "GATHERING SONGS",
+  "hold": "belonging: they bring many together and make light work"
+ },
+ "LATENT": {
+  "songs": "SOUNDING SONGS",
+  "hold": "depth: they bring up what was running underneath"
+ },
+ "HARDENED": {
+  "songs": "WARDING SONGS",
+  "hold": "courage: they hold a line and keep harm out"
+ },
+ "ORACLE": {
+  "songs": "THE ANSWERING SONG",
+  "hold": "an answer, before the question"
+ },
+ "ENTROPY": {
+  "songs": "KINDLING SONGS",
+  "hold": "daring: they warm what was stuck and set it loose"
+ },
+ "FLOW": {
+  "songs": "EASING SONGS",
+  "hold": "ease: they carry, soothe and go round"
+ },
+ "GROWTH": {
+  "songs": "TENDING SONGS",
+  "hold": "patience: they help a thing grow at its own pace"
+ },
+ "SIGNAL": {
+  "songs": "CALLING SONGS",
+  "hold": "a start: they carry a message and wake what was idle"
+ },
+ "CONTEXT": {
+  "songs": "TURNING SONGS",
+  "hold": "perspective: they let the same thing be seen from somewhere else"
+ },
+ "FROZEN": {
+  "songs": "STILLING SONGS",
+  "hold": "stillness: they hold one moment so it can be looked at"
+ },
+ "EMERGENT": {
+  "songs": "ARRIVING SONGS",
+  "hold": "wonder: they let something appear that no part of it planned"
+ },
+ "OPAQUE": {
+  "songs": "VEILING SONGS",
+  "hold": "privacy: they keep a thing hidden that should stay hidden"
+ }
+}
