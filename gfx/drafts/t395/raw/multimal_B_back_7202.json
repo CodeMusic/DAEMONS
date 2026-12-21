@@ -1,0 +1,37 @@
+{
+ "mode": "t2i",
+ "out": "gfx/drafts/t395/raw/multimal_B_back_7202",
+ "prompt": "pixel art sprite, chibi, turn this exact creature around: the same creature seen from directly behind, rear view, facing away from the viewer, the back of its head, no face and no eyes visible, long curved horns, one large feathered wing, a big bushy tail, the same size, proportions and colours, the same pixel art style, black outline, full body, centered, on a plain flat bright green background, no shadow, game asset",
+ "negative": "",
+ "seed": 7202,
+ "steps": 4,
+ "cfg": 1.0,
+ "sampler": "euler",
+ "scheduler": "flux2",
+ "denoise": 1.0,
+ "stop_at": null,
+ "size": [
+  512,
+  512
+ ],
+ "model": "klein4b",
+ "loras": [
+  [
+   "klein4b_pixelart_limbicnation.safetensors",
+   1.0
+  ]
+ ],
+ "references": [
+  "gfx/drafts/t395/raw/multimal_B_front_7202.png"
+ ],
+ "checkpoint": "flux-2-klein-4b.safetensors",
+ "model_files": {
+  "unet": "flux-2-klein-4b.safetensors",
+  "clip": "qwen_3_4b.safetensors",
+  "vae": "flux2-vae.safetensors"
+ },
+ "host": "http://roverbyteseer:8008",
+ "seconds": 22.2,
+ "comfyui": "0.19.1",
+ "made": "2026-12-21 09:39:58"
+}
