@@ -309,7 +309,7 @@ merging, never to starting things.
 | | |
 |---|---|
 | How much the channels do alone | **Wake and work, the user approves.** A channel wakes when its work is ready or a question it asked is answered; it builds, tests, commits to a branch, opens a PR and waits in WAITING ON YOU. The user answers and merges. |
-| What a woken channel runs on | **Subscription sessions**: desktop Claude Code sessions on roverbyteseer, under the subscription. Not the API sandbox (E-16's reviewer keeps it), not the Tiiny. |
+| What a woken channel runs on | **Subscription sessions**: desktop Claude Code sessions on roverbyteseer, under the subscription. Not the API sandbox (E-16's reviewer keeps it), not the Tiiny. Since E-152, also any harness the user sets up and gives a channel to (*Other harnesses*, below) |
 | How a channel is woken | **A scheduled task in the desktop app** (not launchd with headless `claude -p`, which would hide the channels from the sidebar; not one long-running session, which grows and folds) |
 
 E-38's limits hold unchanged: money, publishing, writing to a real website, a workflow going live and **a merge**
@@ -387,6 +387,30 @@ that each take whichever channel is due are 96, and two is the most that may run
 It never merges, never pushes to `main` or `context-content`, never releases, never edits `docs/private/`, and
 follows CLAUDE.md's standing rules as any session does. A review asked of the channel is the same brief with step 3
 replaced by reading the diff and answering Approve or Changes needed.
+
+### Other harnesses (E-152; the user, 2026-12-21; DRAFT)
+
+A channel may be worked by something other than Claude: OpenRouter, any OpenAI-compatible address, Ollama or LM Studio, set
+up on EUDAIMONIA under HARNESSES and chosen on the channel's page. The user's four answers, by multiple choice:
+
+| | |
+|---|---|
+| What one may do | **Chosen for each.** A new one answers consults, questions and reviews only. CHANGES CODE, ticked on its page, lets it take tickets and open pull requests |
+| What its commands are shut in | **macOS's own sandbox**: no internet, nothing of the user's to read, and only its own copy of the repository to write in |
+| What starts it | **THE METRONOME.** STOP, working hours, FERMATA, the wakes a day, two at once and one at the engine all hold. Claude's usage and credit caps don't, since it uses none of that plan |
+| What it may spend | **MOST A DAY, from $0.** Nothing that costs money runs until the user types an amount. Its real cost is counted, and it stops there |
+
+- **It is woken once its TEST has passed**, and while some of its day is left if it costs money; `due` says why when it is not.
+  When EUDAIMONIA can't be reached, only a free one is. One harness works one channel at a time.
+- **`metronome.py due --take` starts its run** (`tools/harness.py`) and goes on; the run that called it still becomes a Claude
+  channel's session, if one is due. So nothing is woken while the Claude app is closed.
+- **The run is a program** (EUDAIMONIA's `src/harness_main.ts`). It asks the model, does what it asks inside the sandbox, and does everything
+  that counts itself: it holds the key, beats and heeds STOP, runs the tests against the branch the work goes into, writes the commit, pushes
+  `lane/<lane>/<ticket>`, opens the pull request and asks for the review. Tests it broke go back to the model, three times at most.
+- **It signs nothing and merges nothing**, and a sign-off is never put to its channel. Its changes go through the same two reviewers, a Conductor and
+  the user. It is given no letters and nothing of `docs/private/`. An outside harness is sent the ticket, its notes and the files it reads.
+- What it wrote names the harness and its model: the note, the commit and the pull request. What was said is kept two weeks on roverbyteseer,
+  in EUDAIMONIA's `data/harness/`.
 
 ### Settings (the user, 2026-12-06)
 

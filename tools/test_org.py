@@ -55,6 +55,18 @@ class TheOrg(unittest.TestCase):
         with self.site(SystemExit(3)):
             self.assertEqual((org.refresh(), org.FIELD_OF["art"]), ("kept", "Forms"))
 
+    def test_the_harnesses_and_what_is_not_known_with_the_site_away(self):   # E-152
+        free, paid = {"id": "provider-1", "name": "House", "runs": True, "why": "", "costs": False}, {"id": "provider-2", "name": "Far", "runs": True, "why": "", "costs": True}
+        with self.site({**NOW, "harnesses": [free, paid]}):
+            org.refresh()
+        self.assertEqual(org.HARNESSES, {"provider-1": free, "provider-2": paid})
+        with self.site(SystemExit(3)):
+            org.refresh()
+        self.assertEqual([(h["runs"], h["why"][:10]) for h in org.HARNESSES.values()], [(True, ""), (False, "EUDAIMONIA")])
+        with self.site(NOW):
+            org.refresh()
+        self.assertEqual(org.HARNESSES, {})        # a site from before them
+
     def test_the_bands_with_a_lane_and_their_lanes(self):   # E-130
         said = {**NOW, "bands": [{"id": "band-1", "name": "Engineering"}, {"id": "band-2", "name": "Design"}, {"id": "band-3", "name": "Product"}],
                 "fields": [{**f, "band": b} for f, b in zip(NOW["fields"], ("band-1", "band-2", "band-3"))]}

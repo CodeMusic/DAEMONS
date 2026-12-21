@@ -166,7 +166,7 @@ class Merging(unittest.TestCase):
 
     def test_the_rules(self):
         for repo, f in (("DAEMONS", "tools/metronome_brief.md"), ("DAEMONS", "tools/metronome.py"), ("DAEMONS", "tools/reviews.py"), ("DAEMONS", "tools/tickets.py"), ("DAEMONS", "FRM/COMPANY.md"),
-                        ("companion", "app/AGENTS.md"), ("companion", "CLAUDE.md"), ("eudaimonia", "src/door.ts"), ("praxis", ".github/workflows/test.yml")):
+                        ("companion", "app/AGENTS.md"), ("companion", "CLAUDE.md"), ("eudaimonia", "src/door.ts"), ("DAEMONS", "tools/harness.py"), ("eudaimonia", "src/harness_walls.ts"), ("eudaimonia", "src/sandbox.ts"), ("praxis", ".github/workflows/test.yml")):
             self.assertEqual(r.rules_touched(repo, [f]), [f])
         for repo, f in (("DAEMONS", "docs/TODO.md"), ("DAEMONS", "FRM/R1C2F/plan.md"), ("companion", "tools/tickets.py"), ("eudaimonia", "web/ready.js")):
             self.assertEqual(r.rules_touched(repo, [f]), [])
@@ -219,6 +219,14 @@ class Merging(unittest.TestCase):
         self.assertEqual(posted[0]["rows"][0]["waits"], ["ops"])
         self.assertEqual(self.run_turn("auto", notes=self.ALL[:4])[1], [])
         self.assertEqual(self.run_turn("auto", notes=self.ALL[:3], prs=[pr(mergeable="CONFLICTING")])[1], [])
+
+    def test_a_harness_other_than_claude_signs_nothing(self):   # E-152
+        house = {"ops": {"id": "provider-1"}}
+        with mock.patch.object(m, "harnessed", return_value=house):
+            _, said, _ = self.run_turn("auto", notes=self.ALL[:3])
+            self.assertNotIn("ops", tk.asks(said[0][1], LANES)["to"])
+            _, said, _ = self.run_turn("auto", notes=self.ALL[:4])   # one asked already, before its harness was changed
+            self.assertEqual((len(said), "ops" in tk.asks(said[0][1], LANES)["to"]), (1, False))
 
     def test_a_stuck_review_is_handed_on_in_its_authors_name(self):
         ask = note("hub", r.review_note(["docs", "app"], ["DAEMONS@abc1234"], ["https://github.com/CodeMusic/DAEMONS/pull/1"]), 1)

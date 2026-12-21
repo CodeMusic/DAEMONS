@@ -26,6 +26,7 @@ SIGNERS = {}                                      # {Field: every lane one of it
 DAEMONS = {}                                      # {lane: its employed daemon's name}, E-123
 BANDS = []                                        # E-130: [{id, name, lanes}], the bands with a lane in them, as EUDAIMONIA orders them
 WORKERS = {}                                      # {lane: what works it}, E-121: claude unless it says another
+HARNESSES = {}                                    # {id: a harness other than Claude}, E-152: whether it is ready, and if not why
 LANE = re.compile(r"[a-z][a-z0-9-]{0,19}")
 NAME = re.compile(r"[^\s./\\,][^/\\,\x00-\x1f]{0,39}")  # a folder too (FRM/<cycle>/syncups/<Field>), and listed by commas (adhoc.py)
 
@@ -65,6 +66,18 @@ def bands(org):
     return [b for b in out if b["lanes"]]
 
 
+def harnesses(org, now=True):
+    """{id: a harness other than Claude, as EUDAIMONIA says it}. On word that is not from now, one that costs money is not
+    ready: what is left of its day is not known."""
+    out = {}
+    for h in org.get("harnesses") or []:
+        h = dict(h)
+        if not now and h.get("costs") is not False:
+            h.update(runs=False, why="EUDAIMONIA did not say what is left of its day")
+        out[str(h["id"])] = h
+    return out
+
+
 def use(got):
     for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1]), (WORKERS, got[2] if len(got) > 2 else {}),
                       (DAEMONS, got[3] if len(got) > 3 else {}), (SIGNERS, got[4] if len(got) > 4 else {})):
@@ -78,7 +91,7 @@ def who(lane):
 
 
 def refresh():
-    """Bring FIELDS, FIELD_OF, CONDUCTORS, SIGNERS, WORKERS and DAEMONS current. Says where from: site, kept or first."""
+    """Bring FIELDS, FIELD_OF, CONDUCTORS, SIGNERS, WORKERS, HARNESSES and DAEMONS current. Says where from: site, kept or first."""
     if os.environ.get("DAEMONS_ORG") == "first":
         return "first"
     try:
@@ -87,6 +100,8 @@ def refresh():
         if got:
             use(got)
             BANDS[:] = bands(org)
+            HARNESSES.clear()
+            HARNESSES.update(harnesses(org))
             p = kept()
             p.parent.mkdir(parents=True, exist_ok=True)
             tmp = p.with_name(f"org.json.{os.getpid()}")
@@ -101,6 +116,8 @@ def refresh():
         if got:
             use(got)
             BANDS[:] = bands(org)
+            HARNESSES.clear()
+            HARNESSES.update(harnesses(org, now=False))
             return "kept"
     except (OSError, ValueError, AttributeError, KeyError, TypeError):
         pass
