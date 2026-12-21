@@ -347,7 +347,7 @@ follow?"* -- **REASON** or **INSTINCT**. Your answer is who you play. Then you c
 
 {{screens crystal reason bedroom=Your_room | CRYSTAL CLEAR, the question answered, and your room as the game begins.}}
 
-**Your room has a terminal.** Type **TIME** at it and it tells you what clock the game is reading: a **CLOCK** line
+**Your room has an old console.** Choose **TYPE A CODE** at it, then type **TIME**, and it tells you what clock the game is reading: a **CLOCK** line
 with the date when there is a real clock (a cartridge's or an emulator's), and play time when there is not.
 
 **Your first daemon** comes from CRYSTAL CLEAR's lab, one of three, each a different way of learning:
@@ -452,7 +452,7 @@ Every day of the week is its own, Sunday first, and the game carries each one in
 what it means:
 
 - **its name**, when you step outside -- the sign that names the town slides in again: *F · WEDNESDAY · NIGHT*;
-- **its note**, C on Sunday up the scale to B on Saturday, which TUNE at your bedroom terminal sounds before its song;
+- **its note**, C on Sunday up the scale to B on Saturday, which TUNE at your bedroom's old console sounds before its song;
 - **its colour**, the rainbow in order from Sunday's red to Saturday's violet, on the trim round every CHECKPOINT's dome.
 
 **What a day means is for the books to suggest, and for you to notice.** The companion's TODAY says it outright, and
