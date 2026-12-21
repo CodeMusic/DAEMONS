@@ -227,7 +227,7 @@ consults open on a ticket at most, one to a channel. Off the tailnet `whoknows` 
 2. **Reviewed.** Each answers `tickets.py answer T-n --lane theirs --choice Approve`, or `--choice "Changes needed" --text
    "..."`, which sends the ticket back to In Progress. Asking again, or pushing to the pull request, starts a new round.
    A review stuck with a channel that can't be woken is handed to the next in turn; the other's answer stands.
-3. **Signed.** With both approvals its Field's Conductor is asked: *Ready to merge*, or *Not yet* with what is missing. The
+3. **Signed.** With both approvals its Field's Conductor is asked (of several, whoever was asked longest ago, never its own work): *Ready to merge*, or *Not yet* with what is missing. The
    Conductor's own work, or a Field whose Conductor can't be woken, is signed by another Field's Conductor.
 4. **Merged.** It then waits on EUDAIMONIA's READY TO MERGE (`/ready`) for the user's click. With **AUTO MERGE** on there (off
    until the user turns it on, and only a person signed in as an admin can), `tools/reviews.py` merges it instead, at
@@ -346,11 +346,16 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
   or more waiting on the user (back-pressure: the channels never outrun the user's review; new work only, since an answer or a
   review is how those PRs get finished); the day's cap is reached;
   or the subscription is too full; or it is outside THE COMPANY's working days and hours, set on EUDAIMONIA (E-88:
-  "outside working hours", for every channel). **FERMATA**, above those hours, keeps the daemons working until their
+  "outside working hours", for every channel but one with days and hours of its own, E-149). **FERMATA**, above those hours, keeps the daemons working until their
   tickets are done whatever the day or hour; it lifts the clock only, never STOP, the usage limits or the throttle. **Defaults (DRAFT, the builder's to tune):** at most two channel sessions at once,
   twenty wakes a day for every channel together, reviews and answers counted (the user, 2026-12-17; WAKES A DAY on EUDAIMONIA's THE COMPANY, the last it gave
   kept for when the site is unreachable), none while the 5-hour use is above 60% or the week's at its USAGE CAP or the usage credits at their CREDIT USAGE CAP, both set on EUDAIMONIA's THE COMPANY
   (E-88; 95% each until changed; with the site unreachable, the last caps it gave). FERMATA lifts neither.
+- **A channel's own settings** (E-149, on its page in EUDAIMONIA's SETTINGS): its days and hours, even ones when the company
+  is closed; a FERMATA of its own; and a limit below the company's, at a percent of the plan's week or of the credits (both
+  are the whole plan's, since Claude does not say how much one channel used) or a number of wakes a day. While a Claude
+  session linked to it is open, heard from in the last three hours, no second one is woken beside it. One the user removed
+  is *retired*: never woken, its tickets left as they are. OFF DUTY, pressed by hand, still sends every channel home.
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
   running channel may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
 - `metronome.py tidy` moves what needs no thinking: a merged PR whose ticket is reviewed is closed with its commits;

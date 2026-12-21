@@ -45,9 +45,9 @@ def woke(lane, key, ticket="T-1", kind="ready", at=NOW):
     return {"at": at, "lane": lane, "ticket": ticket, "kind": kind, "key": key}
 
 
-def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None, cap=None, a_day=m.A_DAY):
+def decide(cs, locks=None, busy=(), stop=False, stop_lanes=(), settings=None, prs=None, st=None, usage=None, away=None, closed=None, cap=None, a_day=m.A_DAY, **own):
     return m.decide(cs, LANES, locks or {}, set(busy), stop, set(stop_lanes), settings or {}, prs or {}, st or state(),
-                    {"week": 10} if usage is None else usage, NOW, away, closed, cap, a_day)
+                    {"week": 10} if usage is None else usage, NOW, away, closed, cap, a_day, **own)
 
 
 def ready(lane, n=1, where=""):
@@ -361,6 +361,52 @@ class Decide(unittest.TestCase):
                 self.assertEqual((m.caps({}), m.daily({})), ((50, 40), 12))
                 self.assertEqual(m.caps({"caps": {"usage": 60, "credit": 40}}, True), (60, 40))
                 self.assertEqual(m.daily({}), 12)
+        finally:
+            m.HOME = home
+
+    def test_a_channel_keeps_its_own_hours(self):   # E-149
+        two = [ready("ops"), ready("art", 2)]
+        wake, skip, _ = decide(two, closed="outside working hours", hours={"ops": None, "art": "outside working hours"})
+        self.assertEqual(([c["lane"] for c in wake], skip["art"]), (["ops"], "outside working hours"))   # open while the company is closed
+        wake, skip, _ = decide(two, hours={"ops": "outside its own hours"})
+        self.assertEqual(([c["lane"] for c in wake], skip["ops"]), (["art"], "outside its own hours"))
+        self.assertEqual(decide(two, hours={"ops": None}, usage={"week": 96})[1]["ops"], "over usage cap (96% \u2265 95%)")   # no hours lift a cap
+        self.assertEqual(decide(two, hours={"ops": None}, stop=True)[1]["ops"], "STOP is on")
+
+    def test_a_channel_keeps_its_own_limit(self):   # E-149
+        why = lambda own, **k: decide([ready("ops"), ready("art", 2)], own={"ops": own}, **k)[1]   # noqa: E731
+        self.assertEqual(why(("usage", 10)), {**why(("usage", 11)), "ops": "over its own usage limit (10% \u2265 10%)"})
+        self.assertNotIn("ops", why(("usage", 11)))
+        self.assertEqual(why(("credit", 5), usage={"week": 1, "credit": 7})["ops"], "over its own credit usage limit (7% \u2265 5%)")
+        self.assertNotIn("ops", why(("credit", 5)))   # credits not read: no credit check
+        twice = state(woke("ops", "a"), woke("ops", "b"), woke("art", "c"), woke("ops", "d", at=NOW - 2 * 86400))
+        self.assertEqual(why(("wakes", 2), st=twice)["ops"], "its own 2 wakes a day are used")
+        self.assertNotIn("ops", why(("wakes", 3), st=twice))
+        self.assertEqual(why(("wakes", 0))["ops"], "its own 0 wakes a day are used")
+
+    def test_a_linked_session_is_left_alone(self):   # E-149
+        wake, skip, _ = decide([ready("ops"), ready("art", 2)], open_={"ops": "its linked session is still open"})
+        self.assertEqual(([c["lane"] for c in wake], skip["ops"]), (["art"], "its linked session is still open"))
+
+    def test_what_the_site_says_of_each_channel(self):   # E-149
+        got = {"lanes": {"game": {"on": True, "hours": {"on": True, "why": None, "fermata": True}, "limit": {"kind": "wakes", "most": 3}},
+                         "art": {"on": False, "why": "retired"}, "ops": {"on": False}, "hub": {"on": True, "hours": {"on": False, "why": "sent home"}, "busy": "its linked session is still open"},
+                         "docs": {"on": True, "hours": {"on": "no"}, "limit": {"kind": "money", "most": 3}}, "app": {"on": True, "limit": {"kind": "usage", "most": 100}}}}
+        self.assertEqual(m.away_lanes(None, got), {"art": "retired", "ops": "off shift or away"})
+        self.assertEqual((m.lane_hours(got), m.linked(got)), ({"game": None, "hub": "sent home"}, {"hub": "its linked session is still open"}))
+        for old in ({}, None, [], {"lanes": None}, {"lanes": {"game": {"on": True}}}):
+            self.assertEqual((m.lane_hours(old), m.linked(old)), ({}, {}), old)
+        home = m.HOME
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                m.HOME = Path(d)
+                self.assertEqual((m.limits(got), m.limits({})), ({"game": ("wakes", 3)}, {}))   # read, not kept: only a --take keeps them
+                m.caps({"caps": {"usage": 50, "credit": 40}}, True)
+                self.assertEqual(m.limits(got, True), {"game": ("wakes", 3)})
+                self.assertEqual((m.limits({}), m.caps({})), ({"game": ("wakes", 3)}, (50, 40)))   # the site down: the last it said
+                m.caps({"caps": {"usage": 60, "credit": 40}}, True)
+                self.assertEqual(m.limits(None), {"game": ("wakes", 3)})
+                self.assertEqual((m.limits({"lanes": {"game": {"on": True}}}, True), m.limits({})), ({}, {}))   # taken away
         finally:
             m.HOME = home
 
