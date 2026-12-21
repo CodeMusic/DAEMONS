@@ -846,6 +846,7 @@ was one `git log -S` away.*
 | ~~**T-898**~~ | **SUNG INTO BEING: a book of every daemon's song (its words, its notes, what it does), printed and recorded with each daemon singing its own verse** (*the user, 2026-12-20*) |  | the user, 2026-12-20 |
 | ~~**T-899**~~ | **THE STREAM as a full textbook: the lectures of the MARKS and the ROOTS, printed and recorded** (*the user, 2026-12-20*) |  | the user, 2026-12-20 |
 | **T-900** | **THE STREAM: check the references its writer was less than sure of, before the DRAFT comes off** (*the song-book session, 2026-12-20 (T-899)*) |  | the song-book session, 2026-12-20 (T-899) |
+| **T-901** | **THE WIRE on the Pi itself: wire_retroarch.py run on the device, and an on-device model timed** (*lane game, 2026-12-21 (T-633)*): T-633 built the host and proved it in RetroArch on arm64 Linux in a container. Left for a real Pi: play to BLANCHE's man by the road with the host running there, time a model with wire_retroarch.py --measure 30, and close UDP 55355 to the network (RetroArch opens it to every interface). docs/wire-spike.md 1.3 has the steps. | Pi 4 Game HAT, DAEMICOM; docs/wire-spike.md 1.3 | lane game, 2026-12-21 (T-633) |
 
 ---
 
