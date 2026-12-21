@@ -1,0 +1,99 @@
+# QA screenshots, 2026-12-21
+
+In the order they were taken, each with the caption it was sent with. Every word in them is a DRAFT until approved.
+
+### 21Dec2026 - E138 - HOME, the corner uncut - 1
+
+HOME on a scratch copy: the ? and the egg now sit inside the frame's corner, uncut, on a desktop and on a phone
+
+![21Dec2026 - E138 - HOME, the corner uncut - 1](21Dec2026%20-%20E138%20-%20HOME%2C%20the%20corner%20uncut%20-%201.jpg)
+
+### 21Dec2026 - E138 - HOME, the corner uncut - 2
+
+HOME on a scratch copy: the ? and the egg now sit inside the frame's corner, uncut, on a desktop and on a phone
+
+![21Dec2026 - E138 - HOME, the corner uncut - 2](21Dec2026%20-%20E138%20-%20HOME%2C%20the%20corner%20uncut%20-%202.jpg)
+
+### 21Dec2026 - E139 - the top bar and the farmhouse - 3
+
+One top bar everywhere: HOME's grid, the name with ON DUTY under it, and the farmhouse's menu open (a scratch copy)
+
+![21Dec2026 - E139 - the top bar and the farmhouse - 3](21Dec2026%20-%20E139%20-%20the%20top%20bar%20and%20the%20farmhouse%20-%203.jpg)
+
+### 21Dec2026 - E140 - HELP by page - 4
+
+Every page has its own help: your daemon asks where things are, and you show it on a small map of the page. The arrow goes back to where you were.
+
+![21Dec2026 - E140 - HELP by page - 4](21Dec2026%20-%20E140%20-%20HELP%20by%20page%20-%204.jpg)
+
+### 21Dec2026 - E140 - HELP by page - 5
+
+Every page has its own help: your daemon asks where things are, and you show it on a small map of the page. The arrow goes back to where you were.
+
+![21Dec2026 - E140 - HELP by page - 5](21Dec2026%20-%20E140%20-%20HELP%20by%20page%20-%205.jpg)
+
+### 21Dec2026 - E140 - HELP by page - 6
+
+Every page has its own help: your daemon asks where things are, and you show it on a small map of the page. The arrow goes back to where you were.
+
+![21Dec2026 - E140 - HELP by page - 6](21Dec2026%20-%20E140%20-%20HELP%20by%20page%20-%206.jpg)
+
+### 21Dec2026 - E141 - THE GLOSSARY at ARETE - 7
+
+THE GLOSSARY: 161 words, 80 of them new, with ARETE told properly.
+
+![21Dec2026 - E141 - THE GLOSSARY at ARETE - 7](21Dec2026%20-%20E141%20-%20THE%20GLOSSARY%20at%20ARETE%20-%207.jpg)
+
+### 21Dec2026 - E144 - SETTINGS, FARMERY - 8
+
+SETTINGS, FARMERY: the farm's name and colours, and you (scratch data)
+
+![21Dec2026 - E144 - SETTINGS, FARMERY - 8](21Dec2026%20-%20E144%20-%20SETTINGS%2C%20FARMERY%20-%208.jpg)
+
+### 21Dec2026 - E147 - SETTINGS, BANDS and a Field - 9
+
+SETTINGS, BANDS: every band, then a Field with two Conductors, one of them TEMP (scratch data)
+
+![21Dec2026 - E147 - SETTINGS, BANDS and a Field - 9](21Dec2026%20-%20E147%20-%20SETTINGS%2C%20BANDS%20and%20a%20Field%20-%209.jpg)
+
+### 21Dec2026 - E147 - SETTINGS, BANDS and a Field - 10
+
+SETTINGS, BANDS: every band, then a Field with two Conductors, one of them TEMP (scratch data)
+
+![21Dec2026 - E147 - SETTINGS, BANDS and a Field - 10](21Dec2026%20-%20E147%20-%20SETTINGS%2C%20BANDS%20and%20a%20Field%20-%2010.jpg)
+
+### 21Dec2026 - E149 - SETTINGS, a channel - 11
+
+SETTINGS, a channel: its nickname, Field, who it reports to, its session, its own hours, FERMATA and USAGE MONITOR (scratch data)
+
+![21Dec2026 - E149 - SETTINGS, a channel - 11](21Dec2026%20-%20E149%20-%20SETTINGS%2C%20a%20channel%20-%2011.jpg)
+
+### 21Dec2026 - E149 - SETTINGS, a channel - 12
+
+SETTINGS, a channel: its nickname, Field, who it reports to, its session, its own hours, FERMATA and USAGE MONITOR (scratch data)
+
+![21Dec2026 - E149 - SETTINGS, a channel - 12](21Dec2026%20-%20E149%20-%20SETTINGS%2C%20a%20channel%20-%2012.jpg)
+
+### 21Dec2026 - E148 - THE DAEMON PICKER - 13
+
+THE DAEMON PICKER: all 400, by edition and type, TEMP and a nickname (scratch data)
+
+![21Dec2026 - E148 - THE DAEMON PICKER - 13](21Dec2026%20-%20E148%20-%20THE%20DAEMON%20PICKER%20-%2013.jpg)
+
+### 21Dec2026 - E150 - SETTINGS, HARNESSES - 14
+
+SETTINGS, HARNESSES: what can work a channel, one just tested (scratch data, a stand-in harness)
+
+![21Dec2026 - E150 - SETTINGS, HARNESSES - 14](21Dec2026%20-%20E150%20-%20SETTINGS%2C%20HARNESSES%20-%2014.jpg)
+
+### 21Dec2026 - E151 - SETTINGS, REPORTING - 15
+
+SETTINGS, REPORTING: who answers to whom (scratch data)
+
+![21Dec2026 - E151 - SETTINGS, REPORTING - 15](21Dec2026%20-%20E151%20-%20SETTINGS%2C%20REPORTING%20-%2015.jpg)
+
+### 21Dec2026 - E147 - SETTINGS on a phone - 16
+
+SETTINGS on a phone: a Field and its Conductors (scratch data)
+
+![21Dec2026 - E147 - SETTINGS on a phone - 16](21Dec2026%20-%20E147%20-%20SETTINGS%20on%20a%20phone%20-%2016.jpg)
