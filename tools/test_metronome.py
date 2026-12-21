@@ -143,6 +143,7 @@ class Harnessed(unittest.TestCase):   # E-152
             else:
                 self.assertEqual(said["started"], [{"lane": "art", "ticket": "T-1", "kind": "ready", "harness": "House"}])
                 self.assertEqual((locks["art"]["harness"], "harness" in locks["docs"], locks["hub"]), ("provider-1", False, None))
+                self.assertEqual((len(locks["art"]["run"]), start.call_args[0][0]["run"], "run" in locks["docs"]), (16, locks["art"]["run"], False))
             for l in ("art", "docs"):
                 m.kept(l).unlink(missing_ok=True)
 
@@ -551,7 +552,7 @@ class Kept(unittest.TestCase):
         m.write(m.kept("state"), st)
         for not_started in (False, True):
             m.write(m.kept("hub"), {"ticket": "T-1", "key": "k", "at": NOW})
-            m.release(type("A", (), {"lane": "hub", "not_started": not_started})())
+            m.release(type("A", (), {"lane": "hub", "not_started": not_started, "run": ""})())
         self.assertEqual([e["ok"] for e in m.load_state(NOW)["ends"] if e["lane"] == "hub"][-2:], [True, False])
 
     def test_refinement_waits_once(self):

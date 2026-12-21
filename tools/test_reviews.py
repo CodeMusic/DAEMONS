@@ -166,7 +166,8 @@ class Merging(unittest.TestCase):
 
     def test_the_rules(self):
         for repo, f in (("DAEMONS", "tools/metronome_brief.md"), ("DAEMONS", "tools/metronome.py"), ("DAEMONS", "tools/reviews.py"), ("DAEMONS", "tools/tickets.py"), ("DAEMONS", "FRM/COMPANY.md"),
-                        ("companion", "app/AGENTS.md"), ("companion", "CLAUDE.md"), ("eudaimonia", "src/door.ts"), ("DAEMONS", "tools/harness.py"), ("eudaimonia", "src/harness_walls.ts"), ("eudaimonia", "src/sandbox.ts"), ("praxis", ".github/workflows/test.yml")):
+                        ("companion", "app/AGENTS.md"), ("companion", "CLAUDE.md"), ("eudaimonia", "src/door.ts"), ("DAEMONS", "tools/harness.py"), ("eudaimonia", "src/harness_walls.ts"), ("eudaimonia", "src/sandbox.ts"), ("praxis", ".github/workflows/test.yml"),
+                        ("praxis", "tools/.claude/skills/x/SKILL.md"), ("companion", "app/.mcp.json")):
             self.assertEqual(r.rules_touched(repo, [f]), [f])
         for repo, f in (("DAEMONS", "docs/TODO.md"), ("DAEMONS", "FRM/R1C2F/plan.md"), ("companion", "tools/tickets.py"), ("eudaimonia", "web/ready.js")):
             self.assertEqual(r.rules_touched(repo, [f]), [])

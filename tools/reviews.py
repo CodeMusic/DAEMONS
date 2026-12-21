@@ -25,7 +25,7 @@ AWAY = (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError, Att
 APPROVALS = 2   # fewer never merge by themselves
 PASSED, RUNNING = ("SUCCESS", "NEUTRAL", "SKIPPED"), ("", "PENDING", "EXPECTED", "QUEUED", "IN_PROGRESS", "WAITING", "REQUESTED")
 # A change to these needs the user: the daemons' own rules, and what checks them
-RULES = (("", re.compile(r"(^|/)(CLAUDE|AGENTS)\.md$|^\.(github|claude)/")),
+RULES = (("", re.compile(r"(^|/)((CLAUDE|AGENTS)\.md|\.mcp\.json)$|(^|/)\.claude/|^\.github/")),
          ("DAEMONS", re.compile(r"^tools/(metronome|reviews|tickets|org|harness)\b[^/]*$|^tools/metronome_[^/]+$|^FRM/((README|COMPANY|DIALS)\.md|dials\.json)$")),
          ("eudaimonia", re.compile(r"^src/((merges|metronome|door|marks|company_log)|(harness|sandbox)[a-z_]*)\.ts$")))
 

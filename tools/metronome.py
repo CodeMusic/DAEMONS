@@ -47,6 +47,7 @@ import http.client
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
 import time
@@ -801,7 +802,8 @@ def due(args):
         if picks is not None and mode.get("lanes") != "manual":
             tell_dry(dry(skip, full_hands, field_of), issues, field_of, cycle, state)
         for c in wake:
-            its = {"harness": others[c["lane"]]["id"]} if c["lane"] in others else {}
+            its = {"harness": others[c["lane"]]["id"], "run": secrets.token_hex(8)} if c["lane"] in others else {}
+            c.update(its)
             write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}, **its})
             state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
         for c in gave_up:
@@ -919,6 +921,9 @@ def let_go(lane, began=True):
 
 
 def release(args):
+    # E-152: a harness's run lets go only of its own lock, never of one taken since
+    if args.run and (read(kept(args.lane), None) or {}).get("run") != args.run:
+        return print(f"channel {args.lane}: its lock is not this run's any more, and is left alone")
     print(f"channel {args.lane}: released" if let_go(args.lane, not args.not_started) else f"channel {args.lane} held no lock")
 
 
@@ -946,6 +951,7 @@ def main():
                        else ap.error(f"not a lane: {l!r}"))
         if name == "release":
             x.add_argument("--not-started", action="store_true")
+            x.add_argument("--run", default="", help="E-152: only the lock of this run")
     sub.add_parser("refined").add_argument("cycle")
     sub.add_parser("planned").add_argument("cycle")
     a = ap.parse_args()

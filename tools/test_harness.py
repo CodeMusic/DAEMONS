@@ -65,11 +65,11 @@ class Job(unittest.TestCase):
 
 
 class Runs(unittest.TestCase):
-    C = {"lane": "hub", "ticket": "E-9", "kind": "ready", "key": "k", "engine": False}
+    C = {"lane": "hub", "ticket": "E-9", "kind": "ready", "key": "k", "engine": False, "run": "r1"}
 
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp())
-        m.write(m.kept("hub"), {"at": 1, **self.C, "harness": "provider-1"})
+        m.write(m.kept("hub"), {"at": time.time() - 60, **self.C, "harness": "provider-1"})
         for p in (mock.patch.dict(os.environ, EUDAIMONIA_ROOT=str(self.dir)), mock.patch.object(h, "job_for", return_value={"ticket": "E-9"})):
             p.start()
             self.addCleanup(p.stop)
@@ -94,11 +94,11 @@ class Runs(unittest.TestCase):
         h.job_for.side_effect = SystemExit("E-9: 0 tickets in PRAXIS carry this id")
         self.assertIn("0 tickets", h.start(self.C, ROW))
 
-    def beat(self, harness="provider-1", came="site", workers=None):
+    def beat(self, harness="provider-1", came="site", workers=None, run="r1"):
         out = io.StringIO()
         with mock.patch.object(h.org, "refresh", return_value=came), mock.patch.dict(h.org.HARNESSES, {"provider-1": ROW}, clear=True), \
                 mock.patch.dict(h.org.WORKERS, {"hub": "provider-1"} if workers is None else workers, clear=True), contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-            h.beat(types.SimpleNamespace(lane="hub", harness=harness))
+            h.beat(types.SimpleNamespace(lane="hub", harness=harness, run=run))
         return json.loads(out.getvalue())
 
     def test_a_beat_keeps_the_lock_and_says_the_harness_as_it_is_now(self):
@@ -113,9 +113,23 @@ class Runs(unittest.TestCase):
                 self.beat(**o)
             return e.exception.code
         self.assertEqual(code(harness="provider-2"), 5)
+        self.assertEqual(code(run="r0"), 5)                    # the same harness, woken again since
+        lock = m.read(m.kept("hub"), None)
+        m.write(m.kept("hub"), {**lock, "at": time.time() - m.STALE})
+        self.assertEqual(code(), 5)                            # the Mac slept: it is not taken up again
+        self.assertEqual(m.read(m.kept("hub"), None)["at"] < time.time() - 60, True)
+        m.write(m.kept("hub"), lock)
         (m.HOME / "STOP-hub").write_text("")
         self.addCleanup((m.HOME / "STOP-hub").unlink)
         self.assertEqual(code(), 4)
+
+    def test_a_run_lets_go_of_its_own_lock_and_no_other(self):
+        go = lambda run: m.release(types.SimpleNamespace(lane="hub", not_started=False, run=run))   # noqa: E731
+        with contextlib.redirect_stdout(io.StringIO()):
+            go("r0")
+            self.assertTrue(m.kept("hub").exists())
+            go("r1")
+        self.assertFalse(m.kept("hub").exists())
 
 
 if __name__ == "__main__":

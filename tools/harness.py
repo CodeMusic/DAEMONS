@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """harness.py -- a channel's work, done by a harness other than Claude (E-152; FRM/README.md, THE METRONOME).
 
-    python3 tools/harness.py beat LANE HARNESS     # a run is alive; exits 4 when STOP is on, 5 when its lock is gone
+    python3 tools/harness.py beat LANE HARNESS RUN # a run is alive; exits 4 when STOP is on, 5 when its lock is gone
     python3 tools/harness.py job LANE              # the job of the wake its lock holds, as the run would be given it
 
 THE METRONOME (metronome.py due --take) decides, takes the channel's lock, and calls start(): the job is written down and
@@ -57,7 +57,7 @@ def recall(lane, key):
 def job(c, issue, by_user, lanes, row, recalled="", charter=""):
     """Pure: the job, as daemons-eudaimonia's src/harness_words.ts reads it."""
     fields = tk.cf(issue)
-    return {"lane": c["lane"], "daemon": org.DAEMONS.get(c["lane"], ""), "ticket": c["ticket"], "title": refinement.strip_id(issue["subject"]),
+    return {"run": c.get("run") or "", "lane": c["lane"], "daemon": org.DAEMONS.get(c["lane"], ""), "ticket": c["ticket"], "title": refinement.strip_id(issue["subject"]),
             "status": issue["status"]["name"], "kind": c["kind"], "why": m.WHY[c["kind"]], "engine": bool(c.get("engine")),
             "description": issue.get("description") or "", "fields": {n: str(fields[n]) for n in FIELDS if fields.get(n)},
             "notes": [{"by": f"channel {by_user[j['user']['id']]}" if j["user"]["id"] in by_user else "the user", "at": j["created_on"], "text": j["notes"]}
@@ -118,8 +118,11 @@ def beat(args):
         print("STOP is on", file=sys.stderr)
         sys.exit(4)
     lock = m.read(m.kept(args.lane), None)
-    if not lock or lock.get("harness") != args.harness:
-        print(f"channel {args.lane} holds no lock of {args.harness}'s", file=sys.stderr)
+    if not lock or (lock.get("harness"), lock.get("run")) != (args.harness, args.run):
+        print(f"channel {args.lane} holds no lock of this run's", file=sys.stderr)
+        sys.exit(5)
+    if time.time() - lock["at"] >= m.STALE:   # the Mac slept, say: another may have been woken for it since
+        print(f"channel {args.lane}'s lock went an hour without a beat", file=sys.stderr)
         sys.exit(5)
     m.write(m.kept(args.lane), {**lock, "at": time.time()})
     print(json.dumps(row_now(args.lane, args.harness), ensure_ascii=False))
@@ -143,6 +146,7 @@ def main():
     b = sub.add_parser("beat")
     b.add_argument("lane", type=lane)
     b.add_argument("harness")
+    b.add_argument("run")
     sub.add_parser("job").add_argument("lane", type=lane)
     a = ap.parse_args()
     {"beat": beat, "job": show}[a.cmd](a)

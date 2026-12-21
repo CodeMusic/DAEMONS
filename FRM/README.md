@@ -400,13 +400,16 @@ up on EUDAIMONIA under HARNESSES and chosen on the channel's page. The user's fo
 | What starts it | **THE METRONOME.** STOP, working hours, FERMATA, the wakes a day, two at once and one at the engine all hold. Claude's usage and credit caps don't, since it uses none of that plan |
 | What it may spend | **MOST A DAY, from $0.** Nothing that costs money runs until the user types an amount. Its real cost is counted, and it stops there |
 
-- **It is woken once its TEST has passed**, and while some of its day is left if it costs money; `due` says why when it is not.
+- **It is woken once its TEST has passed**, and while some of its day is left if it costs money; `due` says why when it is not. An
+  OpenAI-compatible address needs its prices typed, 0 if it is free.
   When EUDAIMONIA can't be reached, only a free one is. One harness works one channel at a time.
 - **`metronome.py due --take` starts its run** (`tools/harness.py`) and goes on; the run that called it still becomes a Claude
   channel's session, if one is due. So nothing is woken while the Claude app is closed.
 - **The run is a program** (EUDAIMONIA's `src/harness_main.ts`). It asks the model, does what it asks inside the sandbox, and does everything
   that counts itself: it holds the key, beats and heeds STOP, runs the tests against the branch the work goes into, writes the commit, pushes
   `lane/<lane>/<ticket>`, opens the pull request and asks for the review. Tests it broke go back to the model, three times at most.
+- **It asks for STOP before anything leaves the machine**, and where it can't ask, it stops. Its lock names the run (`harness.py beat LANE
+  HARNESS RUN`, `metronome.py release LANE --run RUN`), so one that slept through its hour touches nobody else's.
 - **It signs nothing and merges nothing**, and a sign-off is never put to its channel. Its changes go through the same two reviewers, a Conductor and
   the user. It is given no letters and nothing of `docs/private/`. An outside harness is sent the ticket, its notes and the files it reads.
 - What it wrote names the harness and its model: the note, the commit and the pull request. What was said is kept two weeks on roverbyteseer,
