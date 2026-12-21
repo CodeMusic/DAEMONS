@@ -109,3 +109,9 @@ THE COMPANY'S SETTINGS, HARNESSES, on a scratch copy: what each harness may do, 
 A channel's page on the scratch copy, worked by a harness other than Claude: what limits it and what it never does
 
 ![21Dec2026 - E152 - SETTINGS, a channel worked by another harness - 18](21Dec2026%20-%20E152%20-%20SETTINGS%2C%20a%20channel%20worked%20by%20another%20harness%20-%2018.jpg)
+
+### 21Dec2026 - T633 - THE WIRE in RetroArch - 19
+
+The man by the road in BLANCHE says a line handed in by wire_retroarch.py: RetroArch 1.14 on arm64 Linux, v11.425.1 CONTENT, played (a fixed test line)
+
+![21Dec2026 - T633 - THE WIRE in RetroArch - 19](21Dec2026%20-%20T633%20-%20THE%20WIRE%20in%20RetroArch%20-%2019.png)
