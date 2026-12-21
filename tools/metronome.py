@@ -29,6 +29,11 @@ and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true wh
 hours of its own, a FERMATA of its own, and a limit of its own below the company's (E-149): a share of the plan's week or of
 the credits, or its wakes a day. One whose linked session is still open has no second one woken beside it.
 
+A channel worked by a harness other than Claude (E-152) is woken by the same rules, but Claude's plan holds only Claude's:
+`due --take` takes its lock and starts its run in the background (tools/harness.py), beside the one Claude channel the run
+that called it becomes. It is not woken until its TEST has passed, and a paid one only while some of its MOST A DAY is
+left; without CHANGES CODE it is woken for questions and reviews alone; it signs nothing; and it works one channel at a time.
+
 The first wake of a working day also starts each Field's SyncUp (T-835, tools/syncup.py) in the background, once a day,
 and then the week's 1:1s (T-839, tools/oneone.py), which it makes only in a 1:1 week and once each, then the day's
 PARALLAX (T-841, tools/parallax.py) and the ideas you took from them into the Backlog, then the day's RESONANCE numbers
@@ -42,6 +47,7 @@ import http.client
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
 import time
@@ -247,6 +253,10 @@ def is_ticket(issue):
     return bool(re.fullmatch(r"[TCEB]-\d+[a-z]?", key_of(issue)))
 
 
+def question_key(ticket, q):
+    return f"question:{ticket}:{q['to']}:{q['at']}"
+
+
 def candidate(kind, lane, issue, key):
     text = " ".join(str(tk.cf(issue).get(n) or "") for n in ("Where", "See"))
     engine = kind not in ASKED and (lane in ENGINE_LANES or bool(ENGINE.search(text)))
@@ -277,7 +287,8 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
     for _, i, q in waiting:
         if q["to"] in lanes and is_ticket(i):   # T-847: a consult (its Consult: line) is woken as its own kind
             kind = "consult" if tk.consults.consult_of(q.get("words")) else "question"
-            out.append(candidate(kind, q["to"], i, f"question:{key_of(i)}:{q['to']}:{q['at']}"))
+            out.append(candidate(kind, q["to"], i, question_key(key_of(i), q)))
+            out[-1]["sign"] = q.get("choices") == tk.SIGN_CHOICES
     going, whole = waysteps.open_steps(issues), whole_now(issues, ended)
     last = {}
     for w in state["wakes"]:
@@ -480,18 +491,19 @@ def daily(got, keep=False):
 
 
 def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None, a_day=A_DAY,
-           hours=None, own=None, open_=None):
+           hours=None, own=None, open_=None, harness=None):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
     working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
     cap, the credit usage cap), caps() above. a_day: the wakes a day, daily() above. hours, own and open_: each lane's own
-    working time, limit and linked session, lane_hours(), limits() and linked() above."""
+    working time, limit and linked session, lane_hours(), limits() and linked() above. harness: harnessed() below, each lane
+    another harness works; the plan's use and the caps on it are Claude's alone."""
     week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
     skip, gave_up, order, others = {}, [], [], {}
     today = [w["lane"] for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now)]
     wakes_today = len(today)
-    every = None
+    harness, every = harness or {}, None
     if stop:
-        every = "STOP is on"
+        pass
     elif usage.get("week") is None:
         every = "the plan's use is not known"
     elif usage["week"] >= week_cap:
@@ -505,11 +517,15 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         kind, most = (own or {}).get(lane, (None, 0))
         if kind == "wakes":
             return f"its own {most} wakes a day are used" if today.count(lane) >= most else None
+        if lane in harness:
+            return None   # the plan's week and its credits are Claude's
         at = usage.get({"usage": "week"}.get(kind, kind)) if kind else None
         return f"over its own {'credit ' if kind == 'credit' else ''}usage limit ({at:g}% \u2265 {most}%)" if at is not None and at >= most else None
     mode = settings.get("lanes", "desk")
     for lane in lanes:
-        if every:
+        if stop:
+            skip[lane] = "STOP is on"
+        elif every and lane not in harness:
             skip[lane] = every
         elif (hours or {}).get(lane, closed):   # its own hours, or the company's
             skip[lane] = hours[lane] if lane in (hours or {}) else closed
@@ -534,6 +550,14 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
             theirs = [c for c in theirs if c["ticket"] in settings.get("tickets", ())]
         if mode == "desk":   # a desk lane does not take a hardware lane's ticket
             theirs = [c for c in theirs if c.get("of", lane) in DESK]
+        idle = "nothing due"
+        if lane in harness:   # E-152: it signs nothing, and changes code only where the user ticked it
+            every_one, code = theirs, harness[lane].get("code") is True
+            theirs = [c for c in theirs if not c.get("sign") and (code or c["kind"] in ASKED)]
+            if not code:
+                idle = "its harness only answers: CHANGES CODE is off" if len(theirs) < len(every_one) else "nothing to answer"
+            elif len(theirs) < len(every_one):
+                idle = "its harness signs nothing"
         tried = [c for c in theirs if sum(w["key"] == c["key"] for w in state["wakes"]) >= TRIES]
         gave_up += tried
         # two PRs waiting hold back new work only: an answer or a review is how those PRs get finished
@@ -545,13 +569,18 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
             others[lane] = theirs[1:]
         else:
             skip[lane] = (f"{prs[lane]} PRs wait on the user" if held else
-                          f"tried twice: {', '.join(c['ticket'] for c in tried)}" if tried else "nothing due")
+                          f"tried twice: {', '.join(c['ticket'] for c in tried)}" if tried else idle)
     last = {w["lane"]: w["at"] for w in state["wakes"]}
     # an idle lane's own ticket is its own before a Field-mate's
     order.sort(key=lambda c: (KINDS.index(c["kind"]), c.get("of", c["lane"]) != c["lane"], last.get(c["lane"], 0), c["lane"]))
     wake, engine = [], any(l.get("engine") for l in locks.values())
     taken = {l["ticket"] for l in locks.values()}
+    using = {l["harness"] for l in locks.values() if l.get("harness")}
     for c in order:
+        its = harness.get(c["lane"], {}).get("id")
+        if its and its in using:
+            skip[c["lane"]] = "its harness is at work for another channel"
+            continue
         if c["kind"] == "pull":   # two idle lanes of a Field never take the same one
             free = [x for x in [c] + others[c["lane"]] if x["ticket"] not in taken and not (x["engine"] and engine)]
             if not free:
@@ -567,6 +596,7 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         else:
             wake.append(c)
             taken.add(c["ticket"])
+            using |= {its} - {None}
             engine = engine or c["engine"]
     return wake, skip, gave_up
 
@@ -596,22 +626,24 @@ def pr_commits(pr):
 
 
 # ---- commands ------------------------------------------------------------------------------------------------------
+WHY = {"answer": "a question you asked in it has been answered, or its review or its Conductor asked for changes",
+       "consult": "another lane is consulting you about this area, where you have worked before",
+       "question": "another lane's question, review or sign-off in it waits on you",
+       "conflict": "its pull request no longer merges cleanly: bring the branch it goes into (main, or context-content) into yours, "
+                   "run the tests, push, and ask for review again",
+       "unfinished": "you were woken for it before and it is still In progress",
+       "integrate": "its Waysteps are all finished. Check that they work together as the whole it asks for, fix what does not, "
+                    "then finish it (step 6)",
+       "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
+                  "far it got: carry on from there, or ask the user if nothing is left that a session can do",
+       "ready": "it is Ready for Development, or opened again, in this cycle",
+       "pull": "you were out of work, so you took it: the next ticket waiting for you or for your Field. It is Ready for "
+               "Development in this cycle and yours"}
+
+
 def brief(c):
     return BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip().format(
-        lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}",
-        why={"answer": "a question you asked in it has been answered, or its review or its Conductor asked for changes",
-             "consult": "another lane is consulting you about this area, where you have worked before",
-             "question": "another lane's question, review or sign-off in it waits on you",
-             "conflict": "its pull request no longer merges cleanly: bring the branch it goes into (main, or context-content) into yours, "
-                         "run the tests, push, and ask for review again",
-             "unfinished": "you were woken for it before and it is still In progress",
-             "integrate": "its Waysteps are all finished. Check that they work together as the whole it asks for, fix what does not, "
-                          "then finish it (step 6)",
-             "stalled": "it is In progress in this cycle and nobody has touched it for two days. Its branch and its notes say how "
-                        "far it got: carry on from there, or ask the user if nothing is left that a session can do",
-             "ready": "it is Ready for Development, or opened again, in this cycle",
-             "pull": "you were out of work, so you took it: the next ticket waiting for you or for your Field. It is Ready for "
-                     "Development in this cycle and yours"}[c["kind"]])
+        lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}", why=WHY[c["kind"]])
 
 
 def with_charter(prompt, lane):
@@ -687,10 +719,18 @@ def syncups(day=None):
     return True
 
 
+def harnessed():
+    """{lane: the harness that works it}, of the lanes on THE COMPANY worked by one that is not Claude (E-121, E-152)."""
+    return {lane: org.HARNESSES[who] for lane, who in org.WORKERS.items() if who in org.HARNESSES}
+
+
 def unrun():
-    """E-121: the lanes whose seat on THE COMPANY is worked by something other than Claude. Nothing runs those yet."""
+    """{lane: why} for each lane whose harness can't be woken now: its TEST has not passed, its day's money is spent, or
+    nothing runs that kind (E-152)."""
     org.refresh()
-    return {lane: f"worked by {who}, which has no runner yet" for lane, who in org.WORKERS.items() if who != "claude"}
+    its = harnessed()
+    return {lane: f"worked by {its[lane]['name']}: {its[lane].get('why') or 'it is not ready'}" if lane in its else f"worked by {who}, which has no runner"
+            for lane, who in org.WORKERS.items() if who != "claude" and not (lane in its and its[lane].get("runs") is True)}
 
 
 def due(args):
@@ -743,31 +783,48 @@ def due(args):
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, mode, prs, state,
         {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take),
-        lane_hours(on), limits(on, args.take), linked(on))
+        lane_hours(on), limits(on, args.take), linked(on), harnessed())
+    others, started = harnessed(), []
     if args.take:
         votes()
     if args.take and not closed and wake:
         syncups()
     if args.take:
-        first = next((c for c in wake if c["kind"] != "pull" or take(c, cycle)), None)
+        took = []   # this run becomes one Claude channel's session; another harness's is started, and goes on by itself
         for c in wake:
-            if c is first:
-                break
-            skip[c["lane"]] = f"could not take {c['ticket']}"
-        wake = [first] if first else []
+            if c["lane"] not in others and any(x["lane"] not in others for x in took):
+                continue
+            if c["kind"] == "pull" and not take(c, cycle):
+                skip[c["lane"]] = f"could not take {c['ticket']}"
+                continue
+            took.append(c)
+        wake = took
         if picks is not None and mode.get("lanes") != "manual":
             tell_dry(dry(skip, full_hands, field_of), issues, field_of, cycle, state)
         for c in wake:
-            write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}})
+            its = {"harness": others[c["lane"]]["id"], "run": secrets.token_hex(8)} if c["lane"] in others else {}
+            c.update(its)
+            write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}, **its})
             state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
         for c in gave_up:
             if c["kind"] not in ASKED and c["key"] not in state["gave_up"] and ask_user(
                     c["lane"], c["ticket"], "I was woken for this twice and did not finish it. What should I do?"):
                 state["gave_up"].append(c["key"])
         write(kept("state"), state)
-    print(json.dumps({"cycle": cycle, **({"refine": cycle} if to_refine(cycle, state) else {}), **({"gameplan": cycle} if to_plan(cycle, state) else {}), **({"fermata": True} if fermata else {}), "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
-                      "session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])}
-                      for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
+        import harness   # after the state is written: a run that ends soon lets its lock go, and writes there too
+        for c in [c for c in wake if c["lane"] in others]:
+            wake.remove(c)
+            wrong = harness.start(c, others[c["lane"]])
+            if wrong:
+                skip[c["lane"]] = f"its harness could not be started: {wrong}"
+                let_go(c["lane"], False)
+            else:
+                started.append({**{k: c[k] for k in ("lane", "ticket", "kind")}, "harness": others[c["lane"]]["name"]})
+    print(json.dumps({"cycle": cycle, **({"refine": cycle} if to_refine(cycle, state) else {}), **({"gameplan": cycle} if to_plan(cycle, state) else {}), **({"fermata": True} if fermata else {}), **({"started": started} if started else {}),
+                      "wake": [{**{k: c[k] for k in ("lane", "ticket", "kind")},
+                                **({"harness": others[c["lane"]]["name"]} if c["lane"] in others else   # never with --take
+                                   {"session_title": f"Lane {c['lane']}: {c['ticket']} {c['title']}"[:90], "prompt": with_charter(brief(c), c["lane"])})}
+                               for c in wake], "skipped": skip, "reserved for the user": reserved}, indent=1, ensure_ascii=False))
 
 
 def tidy(args):
@@ -848,18 +905,26 @@ def beat(args):
     print(f"channel {args.lane}: {lock['ticket']}, alive")
 
 
-def release(args):
-    lock = read(kept(args.lane), None)
+def let_go(lane, began=True):
+    """Take a lane's lock away. One that could not begin is not a try, and not one of the day's; but a failed session."""
+    lock = read(kept(lane), None)
     if lock:
-        kept(args.lane).unlink()
+        kept(lane).unlink()
         state = load_state(time.time())
-        if args.not_started:   # it could not begin: not a try, and not one of the day's; but a failed session
-            mine = [w for w in state["wakes"] if w["lane"] == args.lane and w["key"] == lock["key"]]
+        if not began:
+            mine = [w for w in state["wakes"] if w["lane"] == lane and w["key"] == lock["key"]]
             if mine:
                 state["wakes"].remove(mine[-1])
-        ended(state, args.lane, not args.not_started, time.time())
+        ended(state, lane, began, time.time())
         write(kept("state"), state)
-    print(f"channel {args.lane}: released" if lock else f"channel {args.lane} held no lock")
+    return bool(lock)
+
+
+def release(args):
+    # E-152: a harness's run lets go only of its own lock, never of one taken since
+    if args.run and (read(kept(args.lane), None) or {}).get("run") != args.run:
+        return print(f"channel {args.lane}: its lock is not this run's any more, and is left alone")
+    print(f"channel {args.lane}: released" if let_go(args.lane, not args.not_started) else f"channel {args.lane} held no lock")
 
 
 def refined(args):
@@ -886,6 +951,7 @@ def main():
                        else ap.error(f"not a lane: {l!r}"))
         if name == "release":
             x.add_argument("--not-started", action="store_true")
+            x.add_argument("--run", default="", help="E-152: only the lock of this run")
     sub.add_parser("refined").add_argument("cycle")
     sub.add_parser("planned").add_argument("cycle")
     a = ap.parse_args()

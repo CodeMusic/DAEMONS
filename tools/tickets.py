@@ -307,7 +307,7 @@ import socket
 import urllib.request
 import urllib.error
 
-ENV = Path.home() / ".redmine.env"
+ENV = Path(os.environ.get("REDMINE_ENV") or Path.home() / ".redmine.env")   # $REDMINE_ENV: a copy's, as the site's (E-152)
 EMPTY = "(empty)"  # a cell that is there and empty; Redmine cannot tell "" from no value (C-242's rows)
 NO_TAIL = "(none)"  # a row with no closing " |"
 FIELD_NAMES = ["Ticket", "Run", "Order", "Shown as", "Commits", "Branch", "Where", "From", "Blocked on", "Why not yet",

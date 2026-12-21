@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """python3 tools/test_metronome.py -- THE METRONOME's decisions, on fixtures: no Redmine, no GitHub (T-765)."""
+import contextlib
+import io
+import json
 import os
 import sys
 import tempfile
 import time
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
@@ -65,6 +70,82 @@ class Unrun(unittest.TestCase):
         wake, skip, _ = decide([ready("art", 1), ready("ops", 2)], away=away)
         self.assertEqual([c["lane"] for c in wake], ["ops"])
         self.assertIn("no runner", skip["art"])
+
+
+HOUSE = {"id": "provider-1", "name": "House", "runs": True, "why": "", "code": True}
+
+
+class Harnessed(unittest.TestCase):   # E-152
+    def woke(self, cs, code=True, **o):
+        return decide(cs, harness=o.pop("harness", {"art": {**HOUSE, "code": code}}), **o)
+
+    def test_whose_and_why_not(self):
+        with mock.patch.dict(m.org.WORKERS, {"art": "provider-1", "hub": "provider-2", "ops": "claude", "app": "tiiny"}, clear=True), \
+                mock.patch.dict(m.org.HARNESSES, {"provider-1": HOUSE, "provider-2": {**HOUSE, "name": "Far", "runs": False, "why": "its TEST has not passed yet"}}, clear=True):
+            self.assertEqual(sorted(m.harnessed()), ["art", "hub"])
+            self.assertEqual(m.unrun(), {"hub": "worked by Far: its TEST has not passed yet", "app": "worked by tiiny, which has no runner"})
+
+    def test_claudes_plan_holds_only_claudes(self):
+        for use in ({}, {"week": 99}, {"week": 10, "credit": 99}, {"week": 10, "5h": 90}):
+            wake, skip, _ = self.woke([ready("art", 1), ready("ops", 2)], usage=use)
+            self.assertEqual(([c["lane"] for c in wake], "ops" in skip), (["art"], True), use)
+        art = lambda **o: self.woke([ready("art")], **o)[0]   # noqa: E731
+        self.assertEqual([len(art(own={"art": ("usage", 5)})), len(art(own={"art": ("wakes", 0)})), len(art(stop=True)), len(art(stop_lanes=["art"])),
+                          len(art(closed="outside working hours")), len(art(away={"art": "off shift"})), len(art(a_day=0))], [1, 0, 0, 0, 0, 0, 0])
+
+    def test_two_at_once_and_one_engine_hold_with_claudes(self):
+        runs = {"docs": {"ticket": "T-8"}, "hub": {"ticket": "T-9"}}
+        self.assertIn("already running", self.woke([ready("art")], locks=runs)[1]["art"])
+        self.assertIn("engine", self.woke([ready("art")], locks={"game": {"ticket": "T-8", "engine": True}})[1]["art"])
+
+    def test_without_changes_code_it_only_answers(self):
+        ask = m.candidate("question", "art", issue("T-2", "docs", n=2), "question:T-2:art:x")
+        self.assertEqual([c["ticket"] for c in self.woke([ready("art"), ask], code=False)[0]], ["T-2"])
+        self.assertIn("CHANGES CODE is off", self.woke([ready("art")], code=False)[1]["art"])
+        skip = self.woke([], code=False)[1]
+        self.assertEqual((skip["art"], skip["ops"]), ("nothing to answer", "nothing due"))
+        self.assertEqual(m.dry(skip, (), {"art": "Worlds"}), {})   # it is not out of work: it takes none
+
+    def test_it_signs_nothing(self):
+        note_ = note("ops", "**Requesting Feedback From: @lane-art**\nSign-off\n\nChoices:\n- Ready to merge\n- Not yet", "01:00")
+        i = issue("T-1", status="Code Review", journals=[note_])
+        q = m.tk.questions(i, BY_USER, {l: u for u, l in BY_USER.items()})[0]
+        cs, _ = cands([i], [("T-1", i, q)])
+        self.assertEqual([(c["kind"], c["sign"]) for c in cs], [("question", True)])
+        self.assertEqual((self.woke(cs)[0], self.woke(cs)[1]["art"]), ([], "its harness signs nothing"))
+        self.assertEqual(len(decide(cs)[0]), 1)   # Claude's does
+
+    def test_one_channel_at_a_time_each(self):
+        both = {"art": HOUSE, "hub": HOUSE}
+        wake, skip, _ = self.woke([ready("art", 1), ready("hub", 2)], harness=both)
+        self.assertEqual((len(wake), list(skip.values()).count("its harness is at work for another channel")), (1, 1))
+        self.assertEqual(self.woke([ready("hub")], harness=both, locks={"art": {"ticket": "T-9", "harness": "provider-1"}})[0], [])
+
+    def test_its_run_is_started_beside_the_one_claude_channel(self):
+        import harness
+        lanes = {l: n for n, l in BY_USER.items()}
+        for wrong in (None, "no Node"):
+            m.write(m.kept("state"), state())
+            out, args = io.StringIO(), types.SimpleNamespace(take=True, usage_week=10, usage_5h=None, usage_credit=None)
+            with mock.patch.multiple(m, available=lambda rm: {}, settings=lambda rm, keep=False: {}, lane_prs=lambda s: [], settled=lambda c, s: False, votes=lambda: None, syncups=lambda: None,
+                                     with_charter=lambda p, l: p), \
+                    mock.patch.multiple(m.tk, Redmine=mock.Mock(), lane_ids=lambda rm: lanes, waiting_questions=lambda rm: [], frm_cycle_on=lambda *a: {"name": "R1C2F"}), \
+                    mock.patch.object(m.refinement, "all_issues", return_value=[issue("T-1", "art", n=1), issue("T-2", "docs", n=2), issue("T-3", "hub", n=3)]), \
+                    mock.patch.object(m.waysteps, "ended", return_value=[]), mock.patch.object(m, "to_refine", return_value=None), mock.patch.object(m, "to_plan", return_value=None), \
+                    mock.patch.object(m.org, "refresh"), mock.patch.dict(m.org.WORKERS, {"art": "provider-1"}, clear=True), mock.patch.dict(m.org.HARNESSES, {"provider-1": HOUSE}, clear=True), \
+                    mock.patch.object(harness, "start", return_value=wrong) as start, contextlib.redirect_stdout(out):
+                m.due(args)
+            said, locks = json.loads(out.getvalue()), {l: m.read(m.kept(l), None) for l in ("art", "docs", "hub")}
+            self.assertEqual((start.call_args[0][0]["ticket"], [w["lane"] for w in said["wake"]]), ("T-1", ["docs"]))
+            if wrong:
+                self.assertEqual((said.get("started"), locks["art"], "no Node" in said["skipped"]["art"]), (None, None, True))
+                self.assertEqual([w["lane"] for w in m.read(m.kept("state"), {})["wakes"]], ["docs"])   # not a try, nor one of the day's
+            else:
+                self.assertEqual(said["started"], [{"lane": "art", "ticket": "T-1", "kind": "ready", "harness": "House"}])
+                self.assertEqual((locks["art"]["harness"], "harness" in locks["docs"], locks["hub"]), ("provider-1", False, None))
+                self.assertEqual((len(locks["art"]["run"]), start.call_args[0][0]["run"], "run" in locks["docs"]), (16, locks["art"]["run"], False))
+            for l in ("art", "docs"):
+                m.kept(l).unlink(missing_ok=True)
 
 
 class Candidates(unittest.TestCase):
@@ -471,7 +552,7 @@ class Kept(unittest.TestCase):
         m.write(m.kept("state"), st)
         for not_started in (False, True):
             m.write(m.kept("hub"), {"ticket": "T-1", "key": "k", "at": NOW})
-            m.release(type("A", (), {"lane": "hub", "not_started": not_started})())
+            m.release(type("A", (), {"lane": "hub", "not_started": not_started, "run": ""})())
         self.assertEqual([e["ok"] for e in m.load_state(NOW)["ends"] if e["lane"] == "hub"][-2:], [True, False])
 
     def test_refinement_waits_once(self):
