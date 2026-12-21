@@ -21,7 +21,8 @@ FIRST = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp
          "Platform": ["hub", "playground", "docs", "ops"]}
 FIELDS = {f: list(ls) for f, ls in FIRST.items()}
 FIELD_OF = {lane: f for f, ls in FIRST.items() for lane in ls}
-CONDUCTORS = {}                                   # {Field: the lane its Resolution Conductor, a daemon, works in}, where one is known
+CONDUCTORS = {}                                   # {Field: the lane its Resolution Conductor, a daemon, works in}, where one is known: the first, of several
+SIGNERS = {}                                      # {Field: every lane one of its Conductors works in}, E-149: any of them signs
 DAEMONS = {}                                      # {lane: its employed daemon's name}, E-123
 BANDS = []                                        # E-130: [{id, name, lanes}], the bands with a lane in them, as EUDAIMONIA orders them
 WORKERS = {}                                      # {lane: what works it}, E-121: claude unless it says another
@@ -34,9 +35,9 @@ def kept():
 
 
 def read(org):
-    """({Field: lanes}, {Field: conductor}, {lane: worker}, {lane: daemon}) from what the site says; None unless every lane in it is in one Field only.
+    """({Field: lanes}, {Field: conductor}, {lane: worker}, {lane: daemon}, {Field: its conductors}) from what the site says; None unless every lane in it is in one Field only.
     A Field with no lane yet has nobody to seat, so it is left out."""
-    fields, conductors, seen = {}, {}, set()
+    fields, conductors, signers, seen = {}, {}, {}, set()
     try:
         for f in org["fields"]:
             name, lanes = f["name"], [str(x) for x in f["lanes"]]
@@ -47,11 +48,14 @@ def read(org):
                 fields[name] = lanes
                 if f.get("conductor") in lanes:
                     conductors[name] = f["conductor"]
+                every = [x for x in f.get("conductors") or [f.get("conductor")] if x in lanes]   # one, from a site before E-147
+                if every:
+                    signers[name] = every
         workers = {str(l): str(w) for l, w in (org.get("workers") or {}).items()}
         daemons = {str(l): str(n) for l, n in (org.get("daemons") or {}).items()}
     except (AttributeError, KeyError, TypeError):
         return None
-    return (fields, conductors, workers, daemons) if fields else None
+    return (fields, conductors, workers, daemons, signers) if fields else None
 
 
 def bands(org):
@@ -63,7 +67,7 @@ def bands(org):
 
 def use(got):
     for mine, new in ((FIELDS, got[0]), (FIELD_OF, {lane: f for f, ls in got[0].items() for lane in ls}), (CONDUCTORS, got[1]), (WORKERS, got[2] if len(got) > 2 else {}),
-                      (DAEMONS, got[3] if len(got) > 3 else {})):
+                      (DAEMONS, got[3] if len(got) > 3 else {}), (SIGNERS, got[4] if len(got) > 4 else {})):
         mine.clear()
         mine.update(new)
 
@@ -74,7 +78,7 @@ def who(lane):
 
 
 def refresh():
-    """Bring FIELDS, FIELD_OF, CONDUCTORS, WORKERS and DAEMONS current. Says where from: site, kept or first."""
+    """Bring FIELDS, FIELD_OF, CONDUCTORS, SIGNERS, WORKERS and DAEMONS current. Says where from: site, kept or first."""
     if os.environ.get("DAEMONS_ORG") == "first":
         return "first"
     try:
@@ -106,6 +110,6 @@ def refresh():
 if __name__ == "__main__":
     came = refresh()
     for field, lanes in FIELDS.items():
-        print(f"{field:<14} {', '.join(lanes)}" + (f"   (conducted by {who(CONDUCTORS[field])})" if field in CONDUCTORS else ""))
+        print(f"{field:<14} {', '.join(lanes)}" + (f"   (conducted by {' and '.join(who(x) for x in SIGNERS.get(field) or [CONDUCTORS[field]])})" if field in CONDUCTORS else ""))
     print({"site": "read from EUDAIMONIA", "kept": "EUDAIMONIA did not answer: as it last said",
            "first": "as first named (FRM/COMPANY.md)"}[came])

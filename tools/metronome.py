@@ -25,7 +25,9 @@ user's choices, as EUDAIMONIA's SETTINGS last gave them: {"lanes": "desk" | "eve
 
 No lane is woken outside THE COMPANY's working days and hours (EUDAIMONIA's WORKING HOURS, E-88): every lane is skipped
 "outside working hours". FERMATA, above them there, lifts the clock and nothing else: STOP, the usage limits, low space
-and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true while it is on.
+and the throttle's BUSY (T-830) still hold, and the JSON says "fermata": true while it is on. A channel may have days and
+hours of its own, a FERMATA of its own, and a limit of its own below the company's (E-149): a share of the plan's week or of
+the credits, or its wakes a day. One whose linked session is still open has no second one woken beside it.
 
 The first wake of a working day also starts each Field's SyncUp (T-835, tools/syncup.py) in the background, once a day,
 and then the week's 1:1s (T-839, tools/oneone.py), which it makes only in a 1:1 week and once each, then the day's
@@ -135,13 +137,48 @@ def available(rm):
 
 
 def away_lanes(rm, got=None):
-    """{lane: why} for each lane off shift or away, from EUDAIMONIA's company log, which never says which of the two.
-    Everyone is on if it cannot be read."""
+    """{lane: why} for each lane off shift or away, from EUDAIMONIA's company log, which never says which of the two; one
+    the user retired, or whose own hours are over, says so (E-149). Everyone is on if it cannot be read."""
     try:
         lanes = (available(rm) if got is None else got)["lanes"]
-        return {lane: "off shift or away" for lane, v in lanes.items() if v["on"] is False}
+        return {lane: str(v.get("why") or "off shift or away") for lane, v in lanes.items() if v["on"] is False}
     except (KeyError, TypeError, AttributeError):
         return {}
+
+
+def lane_hours(got):
+    """{lane: why it is not working time for it, or None}: a channel's own days, hours and FERMATA, or the company's where
+    it has none, as EUDAIMONIA judges them (E-149). {} from a site before it, or none read: the company's hours stand."""
+    try:
+        return {lane: (str(h.get("why") or "outside working hours") if h["on"] is False else None)
+                for lane, v in got["lanes"].items() if isinstance(h := v.get("hours"), dict) and isinstance(h.get("on"), bool)}
+    except (KeyError, TypeError, AttributeError):
+        return {}
+
+
+def linked(got):
+    """{lane: why} for each lane whose linked Claude session is still open: no second one is woken beside it (E-149)."""
+    try:
+        return {lane: str(v["busy"]) for lane, v in got["lanes"].items() if v.get("busy")}
+    except (KeyError, TypeError, AttributeError):
+        return {}
+
+
+def limits(got, keep=False):
+    """{lane: (kind, most)}: each channel's own limit (E-149): "usage" or "credit", the percent of the plan's week or of
+    the credits at which it is woken no more, or "wakes", its wakes a day. Kept as caps() are: with the site down, the last
+    it said, so a limit the user set is never lifted by that."""
+    ok = lambda v: isinstance(v, dict) and v.get("kind") in ("usage", "credit", "wakes") and isinstance(v.get("most"), int) and not isinstance(v["most"], bool) and 0 <= v["most"] <= 99   # noqa: E731
+    last = read(kept("caps"), {})
+    last = last if isinstance(last, dict) else {}
+    lanes = got.get("lanes") if isinstance(got, dict) else None
+    if isinstance(lanes, dict) and lanes:
+        said = {lane: v["limit"] for lane, v in lanes.items() if isinstance(v, dict) and ok(v.get("limit"))}
+        if keep and said != last.get("lanes", {}):
+            write(kept("caps"), {**last, "lanes": said})
+    else:
+        said = last.get("lanes") if isinstance(last.get("lanes"), dict) else {}
+    return {lane: (v["kind"], v["most"]) for lane, v in said.items() if ok(v)}
 
 
 def working_hours(rm, got=None):
@@ -442,13 +479,16 @@ def daily(got, keep=False):
     return last["wakes"] if ok(last.get("wakes")) else A_DAY
 
 
-def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None, a_day=A_DAY):
+def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None, a_day=A_DAY,
+           hours=None, own=None, open_=None):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
     working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
-    cap, the credit usage cap), caps() above. a_day: the wakes a day, daily() above."""
+    cap, the credit usage cap), caps() above. a_day: the wakes a day, daily() above. hours, own and open_: each lane's own
+    working time, limit and linked session, lane_hours(), limits() and linked() above."""
     week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
     skip, gave_up, order, others = {}, [], [], {}
-    wakes_today = sum(1 for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now))
+    today = [w["lane"] for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now)]
+    wakes_today = len(today)
     every = None
     if stop:
         every = "STOP is on"
@@ -460,22 +500,33 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
         every = f"over credit usage cap ({usage['credit']:g}% \u2265 {credit_cap}%)"
     elif (usage.get("5h") or 0) > USE_5H:
         every = f"the 5-hour use is {usage['5h']:g}%, over {USE_5H}%"
-    elif closed:
-        every = closed
+
+    def its_limit(lane):
+        kind, most = (own or {}).get(lane, (None, 0))
+        if kind == "wakes":
+            return f"its own {most} wakes a day are used" if today.count(lane) >= most else None
+        at = usage.get({"usage": "week"}.get(kind, kind)) if kind else None
+        return f"over its own {'credit ' if kind == 'credit' else ''}usage limit ({at:g}% \u2265 {most}%)" if at is not None and at >= most else None
     mode = settings.get("lanes", "desk")
     for lane in lanes:
         if every:
             skip[lane] = every
+        elif (hours or {}).get(lane, closed):   # its own hours, or the company's
+            skip[lane] = hours[lane] if lane in (hours or {}) else closed
         elif lane in stop_lanes:
             skip[lane] = "STOP is on for this lane"
         elif lane in locks:
             skip[lane] = f"running: {locks[lane]['ticket']}"
         elif lane in busy:
             skip[lane] = "a session of this lane is already at work"
+        elif lane in (open_ or {}):
+            skip[lane] = open_[lane]
         elif lane in (away or {}):
             skip[lane] = away[lane]
         elif mode == "desk" and lane not in DESK:
             skip[lane] = "not a desk lane"
+        elif its_limit(lane):
+            skip[lane] = its_limit(lane)
         if lane in skip:
             continue
         theirs = [c for c in cands if c["lane"] == lane]
@@ -691,7 +742,8 @@ def due(args):
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, mode, prs, state,
-        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take))
+        {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take),
+        lane_hours(on), limits(on, args.take), linked(on))
     if args.take:
         votes()
     if args.take and not closed and wake:

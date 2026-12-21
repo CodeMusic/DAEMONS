@@ -40,8 +40,11 @@ class TheOrg(unittest.TestCase):
         for tool in (syncup, retro, resonance):
             self.assertEqual(tool.FIELDS, {"Worlds": ["game", "story", "audio"], "Forms": ["art"]})
         self.assertEqual((resonance.FIELD_OF["art"], syncup.field_of("forms"), org.CONDUCTORS), ("Forms", "Forms", {"Worlds": "game"}))
+        self.assertEqual(org.SIGNERS, {"Worlds": ["game"]})   # a site that says only one
         self.assertEqual(org.WORKERS["art"], "tiiny")
         self.assertEqual((org.who("game"), org.who("art")), ("BOOTROM (game)", "art"))
+        org.use(org.read({"fields": [{"name": "Worlds", "lanes": ["game", "story"], "conductor": "game", "conductors": ["game", "story", "ops"]}]}))   # E-149
+        self.assertEqual((org.CONDUCTORS, org.SIGNERS), ({"Worlds": "game"}, {"Worlds": ["game", "story"]}))
 
     def test_away_it_is_as_last_said_then_as_first_named(self):
         with self.site(SystemExit(3)):

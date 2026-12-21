@@ -21,7 +21,7 @@ LANES = {l: n for n, l in enumerate(["app", "art", "audio", "docs", "game", "hub
 BY_USER = {u: l for l, u in LANES.items()}
 HEAD = "abc1234def" + "0" * 30
 FIELD_OF = {"game": "Worlds", "story": "Worlds", "audio": "Worlds", "hub": "Platform", "docs": "Platform", "ops": "Platform", "playground": "Platform", "art": "Appearances", "app": "Companions"}
-LEADS = {"Worlds": "game", "Platform": "ops", "Appearances": "art", "Companions": "app"}
+LEADS = {"Worlds": ["game"], "Platform": ["ops"], "Appearances": ["art"], "Companions": ["app"]}
 CAN = set(LANES) - {"app"}
 
 
@@ -76,7 +76,7 @@ class Turns(unittest.TestCase):
     def test_everyone_gets_a_turn(self):
         asked, seen = {}, []
         with mock.patch.object(r, "wakeable", return_value=(CAN, set())), mock.patch.object(tk, "lane_ids", return_value=LANES), \
-                mock.patch.object(r, "last_asked", side_effect=lambda *a: dict(asked)), mock.patch.object(r.org, "CONDUCTORS", LEADS), mock.patch.object(r.org, "FIELD_OF", FIELD_OF):
+                mock.patch.object(r, "last_asked", side_effect=lambda *a: dict(asked)), mock.patch.object(r.org, "SIGNERS", LEADS), mock.patch.object(r.org, "FIELD_OF", FIELD_OF):
             for n in range(4):
                 pair = r.reviewers(None, f"T-{n}", "hub", [], [])
                 self.assertFalse({"hub", "app"} & set(pair))
@@ -96,6 +96,14 @@ class Turns(unittest.TestCase):
         self.assertIn(who("app"), {"game", "art", "ops"})
         self.assertNotEqual(who("hub", said=["ops"]), "ops")
         self.assertIsNone(who("ops", {"ops", "docs"}))
+
+    def test_any_of_several_conductors_signs(self):   # E-149
+        two = {**LEADS, "Platform": ["ops", "docs"]}
+        who = lambda author, asked=None, said=(), can=CAN | {"docs"}: r.signer(author, can, set(), asked or {}, "T-1", two, FIELD_OF, said)   # noqa: E731
+        self.assertEqual({who("hub", {"ops": "2"}), who("hub", {"docs": "2"})}, {"ops", "docs"})   # whoever was asked longest ago
+        self.assertEqual((who("ops"), who("docs")), ("docs", "ops"))   # never its own, and still its own Field's
+        self.assertEqual(who("hub", said=["ops"]), "docs")
+        self.assertEqual(who("hub", can={"docs", "game"}), "docs")
 
 
 class Rounds(unittest.TestCase):
@@ -184,7 +192,7 @@ class Merging(unittest.TestCase):
         i = issue(*notes)
         with mock.patch.object(tk, "Redmine", side_effect=lambda l: l), mock.patch.object(tk, "lane_ids", return_value=LANES), mock.patch.object(tk, "site", side_effect=site), \
                 mock.patch.object(tk, "find", return_value=({}, i)), mock.patch.object(tk, "waiting_questions", return_value=list(waiting)), mock.patch.object(r, "open_prs", return_value=prs), \
-                mock.patch.object(r, "files_of", return_value=["a.py"]), mock.patch.object(r, "wakeable", return_value=(CAN, set())), mock.patch.object(r.org, "CONDUCTORS", LEADS), \
+                mock.patch.object(r, "files_of", return_value=["a.py"]), mock.patch.object(r, "wakeable", return_value=(CAN, set())), mock.patch.object(r.org, "SIGNERS", LEADS), \
                 mock.patch.object(r.org, "FIELD_OF", FIELD_OF), mock.patch.object(r, "gh", side_effect=lambda *a: calls.append(a) or ""), \
                 mock.patch.object(tk, "update", side_effect=lambda rm, key, change, note: said.append((rm, note))), mock.patch("builtins.print"):
             r.turn(act, m.load_state(0))

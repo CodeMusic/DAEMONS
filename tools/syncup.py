@@ -322,7 +322,7 @@ def company():
             if dm.get("role") == "resolution-conductor":
                 for f, lanes in FIELDS.items():
                     if dm["lane"] in lanes:
-                        conductors[f] = dm["lane"]
+                        conductors.setdefault(f, dm["lane"])   # the first, of several
         got = tk.site(rm, tk.EUDAIMONIA, "/api/company/available", timeout=10)
         return conductors, got.get("hours", {}).get("days")
     except (SystemExit, OSError, KeyError, TypeError, AttributeError):

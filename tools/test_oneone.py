@@ -46,6 +46,12 @@ class OneOne(unittest.TestCase):
         self.assertIn("The game lane's own work", o["briefs"]["report"])
         self.assertIn("The Worlds Field, as its Conductor sees it", o["briefs"]["manager"])
 
+    def test_a_daemon_navigator_brings_the_whole_cycle(self):   # E-147
+        line = {"report": "game", "manager": "hub", "group": "NAVIGATORS"}
+        o = oo.make(line, ISSUES, D(2026, 12, 22), tk.frm_named("R2C1F"), NOW, {}, think=lambda s, u: TALK.replace("audio:", "hub:"))
+        self.assertEqual((o["live"], o["briefs"]["manager"]), (False, oo.brief_of(ISSUES, "navigator", NOW, {}, tk.frm_named("R2C1F"))))
+        self.assertTrue(o["lines"])
+
     def test_with_a_person_only_the_opener(self):
         line = {"report": "game", "manager": "navigator", "group": "NAVIGATORS"}
         o = oo.make(line, ISSUES, D(2026, 12, 22), tk.frm_named("R2C1F"), NOW, {}, think=lambda s, u: "game: Hi! The pier, mostly.\nmore")

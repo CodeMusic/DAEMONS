@@ -130,6 +130,7 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
     w, d = su.week_day(day, cy)
     briefs = {"report": brief_of(issues, report, now, due_, cy),
               "manager": (brief_of(issues, manager, now, due_, cy) if person(manager) or manager == "cadence"
+                          else brief_of(issues, "navigator", now, due_, cy) if line.get("group") == "NAVIGATORS"   # a daemon who navigates its band (E-147)
                           else conductor_brief(issues, manager, now, due_))}
     out = {"draft": True, "cycle": cy["name"], "long": cy["long"], "week": w, "day": d, "date": day.isoformat(),
            "manager": manager, "report": report, "group": "REQUESTED" if requested else line["group"],
