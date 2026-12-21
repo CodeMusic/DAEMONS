@@ -97,3 +97,15 @@ SETTINGS, REPORTING: who answers to whom (scratch data)
 SETTINGS on a phone: a Field and its Conductors (scratch data)
 
 ![21Dec2026 - E147 - SETTINGS on a phone - 16](21Dec2026%20-%20E147%20-%20SETTINGS%20on%20a%20phone%20-%2016.jpg)
+
+### 21Dec2026 - E152 - SETTINGS, HARNESSES at work - 17
+
+THE COMPANY'S SETTINGS, HARNESSES, on a scratch copy: what each harness may do, whether it is ready, what it spent today and its last run (the money is pretend: both are one free model)
+
+![21Dec2026 - E152 - SETTINGS, HARNESSES at work - 17](21Dec2026%20-%20E152%20-%20SETTINGS%2C%20HARNESSES%20at%20work%20-%2017.jpg)
+
+### 21Dec2026 - E152 - SETTINGS, a channel worked by another harness - 18
+
+A channel's page on the scratch copy, worked by a harness other than Claude: what limits it and what it never does
+
+![21Dec2026 - E152 - SETTINGS, a channel worked by another harness - 18](21Dec2026%20-%20E152%20-%20SETTINGS%2C%20a%20channel%20worked%20by%20another%20harness%20-%2018.jpg)
