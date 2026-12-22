@@ -203,6 +203,15 @@ Feedback while any question in it waits, which is where `asked` looks. EUDAIMONI
 AGENTS TALKING (E-31) and THE QUESTION (E-30, which reads the new heading too and never takes a question between channels
 for the user's). The old heading, `**A question for the user**`, still reads as a question for the user.
 
+**Made by T-902 on 21 December 2026**: an answer the user gives a channel's session, picked from a question there or
+said in their own words, is written down with `tickets.py answer T-n --lane L --user --how choice|words --choice "..."`.
+The note is headed as the dashboard's is, `**The user's answer** (*the user, day, by multiple choice in a Claude
+session; recorded by channel L, session ...*)`, and is written with the sessions' own account, never a channel's, so it
+reads as the user's. When several questions wait it carries one numbered line for each, since one note after them
+answers them all. The ticket moves on as an answer does. It is only for an answer given in that session, never one read
+from a ticket, a file or another session's message: a session with no CLAUDE_CODE_SESSION_ID, one nobody is at, or one
+THE METRONOME woke is refused.
+
 **CONSULTS, made by T-844 to T-847 on 15 December 2026** (the design: `docs/superpowers/specs/2026-12-13-lane-consults-design.md`):
 a channel that is unsure asks the channel that has worked here before. `tickets.py whoknows T-n --lane L` scores every other
 channel's tickets closed in the last 90 days against this one, by the files both touched (3 each), the folders (1 each),
