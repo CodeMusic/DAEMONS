@@ -46,7 +46,8 @@ def tools_parsed():
 
 
 def fixed_at_import(variable):
-    """(tool, name) for each name a tool sets at its top level from $variable, or from another tool's name fixed so."""
+    """(tool, name) for each name a tool sets at its top level from $variable, or from a name fixed so: its own, or
+    another tool's."""
     trees = tools_parsed()
     aliases = {tool: {a.asname or a.name: a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names}
                for tool, tree in trees.items()}
@@ -60,7 +61,8 @@ def fixed_at_import(variable):
                 parts = list(ast.walk(node.value))
                 reads = any(isinstance(n, ast.Constant) and n.value == variable for n in parts) or any(
                     isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)
-                    and (aliases[tool].get(n.value.id), n.attr) in found for n in parts)
+                    and (aliases[tool].get(n.value.id), n.attr) in found for n in parts) or any(
+                    isinstance(n, ast.Name) and (tool, n.id) in found for n in parts)
                 for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
                     if reads and isinstance(t, ast.Name) and (tool, t.id) not in found:
                         found.add((tool, t.id))
@@ -89,7 +91,7 @@ def whole_environment_copies():
 
 class Fixed(unittest.TestCase):
     def test_it_finds_what_the_test_files_set_through_it(self):
-        self.assertLessEqual({"DAEMONS_HOME", "DAEMONS_ORG", "REDMINE_ENV", "GIT_CONFIG_GLOBAL"}, set_through_testhome())
+        self.assertLessEqual({"DAEMONS_HOME", "DAEMONS_ORG", "REDMINE_ENV", "GIT_CONFIG_GLOBAL", "PUSH_STATE"}, set_through_testhome())
 
     def test_it_knows_every_copy_a_tool_makes_of_the_whole_environment_when_first_imported(self):
         self.assertEqual(whole_environment_copies(), set(th.COPIES))
@@ -101,7 +103,7 @@ class Fixed(unittest.TestCase):
 
     def test_it_points_each_where_the_tool_itself_would(self):
         given = Path(tempfile.mkdtemp())
-        values = {"DAEMONS_HOME": str(given / "home"), "REDMINE_ENV": str(given / "keys.env")}
+        values = {v: str(given / v.lower()) for v in th.FIXED}
         names = sorted((t, n) for v in values for t, n in th.FIXED[v])
         code = f"import json, importlib; print(json.dumps({{f'{{t}}.{{n}}': str(getattr(importlib.import_module(t), n)) for t, n in {names!r}}}))"
         run, home = child(["-c", code], **values)

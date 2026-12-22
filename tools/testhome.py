@@ -8,11 +8,11 @@ setUpModule.
 
 Test files share one process and are all imported before any test runs, so a variable set at import was every file's,
 and hid what the others reached. Some tools also fix a name from a variable when first imported -- their home from
-$DAEMONS_HOME, else the real ~/.daemons; tickets its key from $REDMINE_ENV -- and a tool imported before the variable
-was set kept the real one, where its tests then wrote; reposync copies the whole environment for its git and checks
-(T-912). environ() sets each variable, points every such name of a tool already loaded the same way and puts the value
-in every such copy (FIXED and COPIES name them, and tools/test_testhome.py checks they name them all), until the
-calling file's last test; then all are put back."""
+$DAEMONS_HOME, else the real ~/.daemons; tickets its key from $REDMINE_ENV; push its state from $PUSH_STATE -- and a
+tool imported before the variable was set kept the real one, where its tests then wrote; reposync copies the whole
+environment for its git and checks (T-912). environ() sets each variable, points every such name of a tool already
+loaded the same way and puts the value in every such copy (FIXED and COPIES name them, and tools/test_testhome.py
+checks they name them all), until the calling file's last test; then all are put back."""
 import os
 import sys
 import tempfile
@@ -28,6 +28,9 @@ FIXED = {   # $VARIABLE: {(tool, the name it fixes from it when first imported):
         ("reposync", "HOME"): lambda v: Path(v),   # caretaker's, copied when reposync is imported
         ("retro", "KEPT"): lambda v: Path(v) / "retro",
         ("throttle", "HOME"): lambda v: Path(v),
+    },
+    "PUSH_STATE": {
+        ("push", "STATE"): lambda v: Path(v),
     },
     "REDMINE_ENV": {
         ("presence_beat", "ENV"): lambda v: Path(v),
