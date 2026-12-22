@@ -607,7 +607,7 @@ def lane_prs(state):
     out = []
     for repo, name in REPOS.items():
         r = subprocess.run(["gh", "pr", "list", "--repo", f"CodeMusic/{name}", "--state", state, "--search",
-                            "head:lane/", "--limit", "100", "--json", "number,headRefName,headRefOid,mergeable,state,url,isCrossRepository"],
+                            "head:lane/", "--limit", "100", "--json", "number,headRefName,headRefOid,mergeable,mergedAt,state,url,isCrossRepository"],
                            capture_output=True, text=True, timeout=60)
         if r.returncode:
             raise SystemExit(f"gh pr list {name}: {r.stderr.strip()[:200]}")
@@ -865,10 +865,27 @@ def tidy(args):
             ok = args.act and ask_user(lane, key, f"You closed {rejected[0]['url']} without merging it. What should change?")
         else:
             lanes = tk.lane_ids(rm)
-            unanswered = [q["to"] for q in tk.questions(issue, {u: l for l, u in lanes.items()}, lanes)
+            asked = tk.questions(issue, {u: l for l, u in lanes.items()}, lanes)
+            unanswered = [q["to"] for q in asked
                           if not q["answer"] and q["choices"] != tk.SIGN_CHOICES]   # merged without the sign-off: the user's to do
             if unanswered:
                 print(f"{key}: merged, and still waits on {', '.join(unanswered)}")
+                continue
+            # T-902: an answer that came after the work merged is not in it -- C-441 was closed on its first part's merge
+            # the moment the user's answers to what came next were counted -- so its channel reads it before it closes
+            first = min((p["mergedAt"] for p in new if p["state"] == "MERGED" and p.get("mergedAt")), default=None)
+            later = [q for q in asked if first and q["answer"] and q["answer"]["at"] > first
+                     and q["choices"] not in (tk.REVIEW_CHOICES, tk.SIGN_CHOICES)]
+            if later:
+                who = sorted({"the user" if q["to"] == "user" else f"channel {q['to']}" for q in later})
+                print(f"{key}: merged, but {' and '.join(who)} answered since: back to In progress for channel {lane}, not closed")
+                if args.act:
+                    if issue["status"]["name"] != "In progress":
+                        tk.update(rm, key, {"status_id": rm.statuses()["In progress"]},
+                                  f"Its pull requests are merged ({', '.join(p['url'] for p in new if p['state'] == 'MERGED')}), "
+                                  f"but {' and '.join(who)} answered after the first of them ({later[-1]['answer']['at'][:10]}), "
+                                  f"so it is not closed: channel {lane} reads the answer, then carries on or closes it.")
+                    state["handled"] += [p["url"] for p in new]
                 continue
             commits = [c for p in prs if p["state"] == "MERGED" for c in pr_commits(p)]
             left = waysteps.open_steps(refinement.all_issues(rm, "status_id=open")).get(key)

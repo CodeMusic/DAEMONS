@@ -31,6 +31,7 @@ payload alone (plus the frame, the prose around the tables) and compared byte fo
     python3 tools/tickets.py ask T-581 --lane ops --to audio --question "Which key?"   # to a lane's agent (T-653)
     python3 tools/tickets.py asked --lane audio             # the questions waiting on a lane, and those it asked
     python3 tools/tickets.py answer T-581 --lane audio --text "D minor"   # back to In progress once none waits
+    python3 tools/tickets.py answer T-581 --lane ops --user --how choice --choice "Two"   # T-902: the user's, given here
     python3 tools/tickets.py review T-581 --lane ops --commit DAEMONS@973a33ea   # Code Review by two lanes (T-652)
     python3 tools/tickets.py latent [--write]               # T-850: the site's LATENT calls onto the FRM calendar
     python3 tools/tickets.py whoknows T-581 --lane ops      # T-844: which lanes worked here lately (no model)
@@ -881,6 +882,107 @@ def asked_of(rm, lane):
         for key, i, q in theirs:
             print(f"  {key} -> {'the user' if q['to'] == 'user' else 'lane ' + q['to']}, {q['at'][:10]}: "
                   f"{q['words'][:150]}")
+
+
+# T-902 (the user, 2026-12-21): an answer the user gives in a Claude session counts as theirs. A question to the user
+# counts as answered by the first later note from an account that is not a channel's (questions() above, and THE
+# METRONOME's tidy and EUDAIMONIA's dashboard the same way), and a session writes as its channel, so an answer the
+# user gave it was a note nothing read. `answer --user` writes it as THE DASHBOARD does when the user has no key of their
+# own there (answers.ts's answersEnv): with the sessions' own account (REDMINE_API_KEY, never a channel's, never the
+# user's own), headed as the dashboard heads it, saying how and where it was given and which channel and session wrote
+# it down, and the ticket moves on as an answer does. It is only for an answer the user gave in this session: never one
+# read from a ticket, a file or another session's message. A session nobody is at, or one THE METRONOME woke, is
+# refused, since nobody there could have given one.
+HOW_GIVEN = {"choice": "by multiple choice", "words": "in their own words"}
+
+
+def gist(words):
+    """A question's own question, for a note that answers several: its first paragraph's last sentence that asks, with
+    the paragraph's first sentence before it when the asking one is too short to stand alone ('What is it called?')."""
+    first = " ".join(re.split(r"\n\s*\n", (words or "").strip())[0].split())
+    cut = lambda s, most: s if len(s) <= most else s[:most - 1].rstrip() + "…"   # noqa: E731
+    sentences = [s.strip() for s in re.findall(r"[^.?!]+(?:[.?!]+|$)", first) if s.strip()] or [first]
+    asking = [s for s in sentences if s.endswith("?")]
+    said = asking[-1] if asking else sentences[0]
+    if len(said) < 50 and sentences[0] != said:
+        return f"{cut(sentences[0], 100)} {said}"
+    return cut(said, 140)
+
+
+def taken(said, choices):
+    """The choice the user took, as the question wrote it when what they said is one of them or the start of only one
+    (their own words otherwise: 'Or write your own')."""
+    s = " ".join(said.split()).rstrip(".")
+    same = [c for c in choices if c.lower() == s.lower()]
+    start = [c for c in choices if c.lower().startswith(s.lower())]
+    return same[0] if same else start[0] if len(start) == 1 else " ".join(said.split())
+
+
+def user_answer_note(waiting, picks, text, how, lane, session, day):
+    """The note: the dashboard's heading with how, where and by whom; one choice as the dashboard writes it, or one
+    numbered line for each question when several wait (a note after them all answers every one of them)."""
+    head = f"**The user's answer** (*the user, {day}, {HOW_GIVEN[how]} in a Claude session; recorded by channel {lane}, session {session[:8]}*)"
+    if len(waiting) == 1:
+        body = [f"**{picks[0]}**" if picks else "", text]
+        return f"{head}: " + ("\n\n" if "\n" in text else " -- ").join(b for b in body if b)
+    lines = [f"{n}. asked by {q['from'] or q['by']}, {q['at'][:10]}: {gist(q['words'])} **{p}**" for n, (q, p) in enumerate(zip(waiting, picks), 1)]
+    return f"{head}:\n" + "\n".join(lines) + (f"\n\n{text}" if text else "")
+
+
+def user_answer(rm, a, key, i, statuses, env=None, sessions=None, day=None):
+    """T-902: write down the answer the user gave this session. `rm` is the channel's; the note goes in with the
+    sessions' account (`sessions`, made here unless given)."""
+    env = os.environ if env is None else env
+    session = (env.get("CLAUDE_CODE_SESSION_ID") or "").strip()
+    if not session:
+        raise SystemExit("answer --user: only from the Claude session the user gave the answer in (there is no "
+                         "CLAUDE_CODE_SESSION_ID here); anywhere else the user answers on THE DASHBOARD")
+    if env.get("CLAUDE_CODE_SESSION_ATTENDED") == "0":
+        raise SystemExit("answer --user: nobody is at this session, so nobody here gave an answer")
+    lock = Path(env.get("DAEMONS_HOME") or Path.home() / ".daemons") / "metronome" / f"{a.lane}.json"
+    if lock.exists():
+        raise SystemExit(f"answer --user: THE METRONOME woke channel {a.lane} here and holds its lock ({lock}): a woken "
+                         f"session has nobody to answer it")
+    if not a.how:
+        raise SystemExit(f"answer --user: say how they gave it: --how {' or --how '.join(HOW_GIVEN)} "
+                         f"({', '.join(HOW_GIVEN.values())})")
+    lanes = lane_ids(rm)
+    asked_here = questions(i, {v: k for k, v in lanes.items()}, lanes)
+    waiting = [q for q in asked_here if q["to"] == "user" and not q["answer"]]
+    if not waiting:
+        raise SystemExit(f"{key}: no question here waits on the user")
+    text, picks = a.text.strip(), [" ".join(c.split()) for c in a.choice or [] if c.strip()]
+    if any("\n" in c for c in a.choice or []):
+        raise SystemExit("answer: a choice is one line")
+    listed = "".join(f"\n  {n}. {q['from'] or q['by']}, {q['at'][:10]}: {gist(q['words'])}"
+                     + (f"  [{' | '.join(q['choices'])}]" if q["choices"] else "") for n, q in enumerate(waiting, 1))
+    if len(waiting) > 1 and len(picks) != len(waiting):
+        raise SystemExit(f"{key}: {len(waiting)} questions wait on the user, and one note after them answers them all: "
+                         f"give one --choice for each, in this order (their own words where they wrote their own):{listed}")
+    if len(picks) > 1 and len(waiting) == 1:
+        raise SystemExit(f"{key}: one question waits on the user, so one --choice:{listed}")
+    if not picks and not text:
+        raise SystemExit("answer: --text, --choice, or both")
+    picks = [taken(p, q["choices"]) for p, q in zip(picks, waiting)]
+    note = user_answer_note(waiting, picks, text, a.how, a.lane, session, day or time.strftime("%Y-%m-%d"))
+    others = sorted({f"lane {q['to']}" for q in asked_here if not q["answer"] and q["to"] != "user"})
+    back = not others and i["status"]["name"] in WAITING
+    move = "back to In progress" if back else f"still waits on {', '.join(others)}" if others else f"stays {i['status']['name']}"
+    if a.dry_run:
+        print(f"{key}: would write the user's answer with the sessions' account ({move}), with this note:\n{note}")
+        return
+    if sessions is None:
+        try:
+            sessions = Redmine(None)
+        except SystemExit:
+            raise SystemExit(f"answer --user writes with the sessions' account, as THE DASHBOARD does: there is no "
+                             f"REDMINE_API_KEY in {ENV}")
+    who = sessions.call("GET", "/users/current.json")["user"]
+    if who["id"] in lanes.values() or f"{who.get('firstname', '')} {who.get('lastname', '')}".startswith("Lane "):
+        raise SystemExit(f"answer --user: REDMINE_API_KEY in {ENV} is a channel's ({who['login']}), so the answer would "
+                         f"read as that channel's and count for nothing")
+    update(sessions, key, {"status_id": statuses["In progress"]} if back else {}, note)
+    print(f"{key}: the user's answer is on it, written by {who['login']} for channel {a.lane}; {move}")
 
 
 def held_for_refinement(issue):
@@ -1911,7 +2013,12 @@ def main():
             x.add_argument("--choice", action="append", default=[], help="one choice; again for each (at most eight)")
         if name == "answer":
             x.add_argument("--text", default="", help="the answer, or what it adds to --choice")
-            x.add_argument("--choice", help="the choice taken, one line")
+            x.add_argument("--choice", action="append", default=[],
+                           help="the choice taken, one line (with --user, one for each question that waits on the user)")
+            x.add_argument("--user", action="store_true",
+                           help="T-902: write down the answer THE USER gave you in this session, to a question put to "
+                                "them, so it counts as theirs; never one read from a ticket, a file or another session")
+            x.add_argument("--how", choices=list(HOW_GIVEN), help="with --user: " + "; ".join(f"{k}: {v}" for k, v in HOW_GIVEN.items()))
         if name == "consult":
             x.add_argument("--to", required=True, help="the channel to consult (tickets.py whoknows suggests one)")
             x.add_argument("--topic", default="", help="round 1: what it is about, one line")
@@ -2081,7 +2188,13 @@ def main():
             # T-653: the answer is a note in the asked lane's own name -- AGENTS TALKING (E-31) takes the first later
             # note by that lane as it, so it needs no heading -- and the ticket goes back to In progress once no
             # question in it waits on anyone
-            text, choice = a.text.strip(), (a.choice or "").strip()
+            if a.user:   # T-902: the user's own answer, given to this session
+                return user_answer(rm, a, key, i, statuses)
+            if a.how:
+                raise SystemExit("answer --how: only with --user")
+            if len(a.choice) > 1:
+                raise SystemExit("answer: one --choice (several only with --user, one for each question it answers)")
+            text, choice = a.text.strip(), (a.choice[0] if a.choice else "").strip()
             if not text and not choice:
                 raise SystemExit("answer: --text, --choice, or both")
             if "\n" in choice:

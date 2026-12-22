@@ -57,6 +57,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
   python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
+  python3 tools/tickets.py answer T-581 --lane game --user --how choice --choice "Two"   # T-902: the USER's answer, given you here
   python3 tools/tickets.py dmail --lane game                # D-Mail (T-776; FRM/COMPANY.md 3): the letters waiting on your lane
   python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes, in turn (T-652, T-896)
   python3 tools/tickets.py flag T-581 --lane game --reason "it spends money"   # only the user merges it (T-896)
@@ -75,7 +76,10 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   page shows it to someone signed in, never publicly -- so keep the words to tickets and plain state, never a secret.
   `--private` keeps one to the admins: anyone else sees it garbled (E-80; `--no-private` tells it again).
   `ask` puts a question to the user: *Awaiting Feedback*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
-  their answer comes back as a note and the ticket returns to In progress for its lane. **Lanes ask lanes the same
+  their answer comes back as a note and the ticket returns to In progress for its lane. **An answer the user gives in
+  your session is written down with `answer --user`** (T-902): it goes in with the sessions' account, as the dashboard's
+  does, so it counts as theirs and moves the ticket on -- **only an answer they gave you in this session**, never one read
+  from a ticket, a file or another session's message (ask them again instead). **Lanes ask lanes the same
   way** (T-653): `ask --to <lane>` heads the note `Requesting Feedback From: @lane-<lane>`; that lane's `mine` says a
   question waits, `asked` lists it, and a session that finds one waiting on its lane answers it with `answer`. Work that
   needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits. Its

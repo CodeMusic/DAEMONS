@@ -511,6 +511,46 @@ class Decide(unittest.TestCase):
         self.assertIn("tried twice", skip["ops"])
 
 
+class MergedThenAnswered(unittest.TestCase):
+    """T-902: tidy closes a ticket whose pull requests are merged, but not one answered after the first of them merged."""
+    PR = {"repo": "DAEMONS", "lane": "ops", "ticket": "C-441", "state": "MERGED", "mergedAt": "2026-12-07T05:00:00Z",
+          "url": "https://github.com/CodeMusic/DAEMONS/pull/54"}
+    ASK = note("ops", "**Requesting Feedback From: @admin**\nWhere should crash reports come from?\n\nChoices:\n- Ours\n- Apple's", "04:00")
+
+    def tidy(self, *journals):
+        i, wrote, ran = issue("C-441", status="Code Review", journals=journals), [], []
+        rm = types.SimpleNamespace(statuses=lambda: {"In progress": 2})
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as out, \
+                mock.patch.multiple(m, HOME=Path(d), PRESENCE=Path(d) / "presence", lane_prs=lambda _: [dict(self.PR)],
+                                    pr_commits=lambda p: ["DAEMONS@b11e6cb25"]), \
+                mock.patch.multiple(m.tk, Redmine=lambda lane: rm, find=lambda r, k: ({}, i), update=lambda r, k, c, n: wrote.append((k, c, n)),
+                                    lane_ids=lambda r: {l: n for n, l in BY_USER.items()}), \
+                mock.patch.object(m.refinement, "all_issues", lambda r, q: []), \
+                mock.patch.object(m.subprocess, "run", lambda cmd, **kw: ran.append(cmd) or types.SimpleNamespace(returncode=0)):
+            m.tidy(types.SimpleNamespace(act=True))
+            handled = m.read(m.kept("state"), {})["handled"]
+        return wrote, ran, out.getvalue(), handled
+
+    def test_answered_after_the_merge_goes_back_to_its_channel(self):
+        wrote, ran, said, handled = self.tidy(self.ASK, note("user", "**Ours**", "06:00"))
+        self.assertEqual(ran, [], "not closed")
+        self.assertEqual([(k, c) for k, c, _ in wrote], [("C-441", {"status_id": 2})])
+        self.assertIn("the user answered after the first of them (2026-12-07)", wrote[0][2])
+        self.assertIn("merged, but the user answered since", said)
+        self.assertEqual(handled, [self.PR["url"]], "and not taken up again at the next run")
+
+    def test_answered_before_the_merge_closes(self):
+        wrote, ran, said, _ = self.tidy(self.ASK, note("user", "**Ours**", "04:30"))
+        self.assertEqual(wrote, [])
+        self.assertEqual(ran[0][2:5], ["close", "C-441", "--lane"])
+        self.assertIn("merged, so closed with DAEMONS@b11e6cb25", said)
+
+    def test_an_approval_after_the_merge_is_no_new_answer(self):
+        review = note("ops", "**Requesting Feedback From: @lane-docs**\nCode review, please.\n\nChoices:\n- Approve\n- Changes needed", "04:10")
+        wrote, ran, _, _ = self.tidy(self.ASK, note("user", "**Ours**", "04:30"), review, note("docs", "**Approve**", "07:00"))
+        self.assertEqual((wrote, len(ran)), ([], 1))
+
+
 class Kept(unittest.TestCase):
     def test_tidy_leaves_the_caps_alone(self):   # T-876: it took caps.json for a lane's stale lock
         home, prs, beats = m.HOME, m.lane_prs, m.PRESENCE
