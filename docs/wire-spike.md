@@ -148,13 +148,64 @@ model at a time, and answered "not loaded" for the 9B) is a written line, never 
 in `gStringVar4` and the state `WIRE_ANSWERED` 0.32 s after the ask (0.3 s of it the stand-in's own wait). **Not yet
 played to the man by the road against the real hub from this host**: that is the field test's.
 
+### 1.3 RetroArch's host, as built (T-633, 2026-12-21)
+
+`tools/wire_retroarch.py` is the Lua and the bridge in one program, over RetroArch's network commands. On a Pi:
+
+1. In `retroarch.cfg`: `network_cmd_enable = "true"` (UDP 55355), with the mGBA core.
+2. On a machine with the engine built: `python3 tools/wire_retroarch.py --pack .theatre/wire-pack.json`.
+3. Copy the pack and `wire_retroarch.py`, `wire_bridge.py`, `fontwidth.py` to the Pi, and run
+   `python3 wire_retroarch.py --from wire-pack.json --model <an Ollama model>`, or `--openai URL` for the mind mesh.
+
+**The pack** stands in for the `.elf` and the engine, which a Pi has not got: each build's addresses under its ROM's
+CRC32, the town names, the charmap, the glyph widths. RetroArch's `GET_STATUS` gives the CRC32 of the game it runs, asked
+before every heartbeat, and nothing is written into a game the pack does not name. A new build needs a new pack. It is
+made from the engine, so it stays out of git.
+
+**RetroArch's command port is open to the whole network**, with no password, once it is on (1.14 binds 0.0.0.0): anyone
+on it could write into the running game. A Pi that has it on needs UDP 55355 closed to the network.
+
+**The heartbeat needs no counter, so the engine is unchanged.** The table below used to say RetroArch "cannot write every
+frame". It answers every waiting command once a frame. And the game already asks for a change, not a value: it clears
+`host` each time it sees it, and gives up after 30 frames without it coming back. Measured against v11.425.1's release
+CONTENT, talking to the man by the road:
+
+| host | the game waited | he said |
+|---|---|---|
+| none | 1 frame | his written line |
+| gone, its last heartbeat still there | 31 frames, once; then 1 | his written line |
+| a heartbeat every 0.1, 0.25 or 0.4 s | until the line came | **the host's line** |
+| a heartbeat every 0.6 s | 37 frames | his written line |
+| every 0.1 s, the game at five times its speed (290 frames a second) | until the line came | **the host's line** |
+| every 0.25 s, at five times | 47 frames | his written line |
+| the program itself, Qwen2.5-1.5B on this Mac's Ollama | 33 frames, then 17 | *"Hello, stranger. What brings you here?"*, *"Good evening, stranger."* |
+
+So the host beats every 0.1 s, which leaves room for five times normal speed. Putting a counter where the magic is
+would also break the playground's host, which finds the handshake in a ROM by that magic (1.2).
+
+*Where this was run*: Debian 12's own packages (RetroArch 1.14, mGBA's core 0.10.1, arm64) in a container on
+roverbyteseer. **Not on a Pi**: none was on the network.
+
+**Small minds, measured for the words and not for the time.** Thirty asks each through the same checks
+(`--measure 30`), on this Mac:
+
+| | usable first time | says "how can I help you" | speaks of the PORT or the town |
+|---|---|---|---|
+| Qwen2.5-0.5B | 30 of 30 | **24 of 30** | 3 of 30 |
+| Qwen2.5-1.5B | 30 of 30 | **9 of 30** | 2 of 30 |
+
+*"Hello! How can I assist you today?"* fits the box and breaks no rule, so the checker passes it. The words of a mind
+this small are worse than his written line. **The mind mesh is the better default**, and a Pi's own mind waits for either
+a larger one or a prompt written for a small one. How long a line takes on a Pi is still unmeasured: `--measure 30` on
+the Pi itself prints it.
+
 ### Where each player is, and what the host would be
 
 | where the game runs | host | how | state |
 |---|---|---|---|
 | mGBA on a Mac or PC (0.10, 0.11) | `wire_host.lua` | Lua: `emu:write8`, sockets, a frame callback | **proved here** |
 | the playground (`eudaimonia/`, EmulatorJS's mGBA core) | the page's JS (`site/wire.js`) | EWRAM is in the core's wasm heap; the page does what the Lua does and `fetch`es the line from the hub through its own server | **built** (E-22, 1.2 below) |
-| RetroArch on a Pi (Game Hat, DAEMICOM) | a small Python daemon | RetroArch's network commands, `READ_CORE_MEMORY` / `WRITE_CORE_MEMORY` over UDP 55355 (`network_cmd_enable`). It cannot write every frame, so the heartbeat should become a counter that must *change* within N frames, not a magic value that must be *there* | to try on the device |
+| RetroArch on a Pi (Game Hat, DAEMICOM) | `tools/wire_retroarch.py` | RetroArch's network commands, `READ_CORE_MEMORY` / `WRITE_CORE_MEMORY` over UDP 55355 (`network_cmd_enable`) | **built**, proved in RetroArch on arm64 Linux (T-633, 1.3 above); to try on the device |
 | mGBA on a Pi | `wire_host.lua` unchanged | mGBA's Lua builds on Linux too | to try on the device |
 | a real GBA, EZ-Flash, Delta | **none** | no host can reach the RAM | the written line, after one frame, as today |
 
@@ -323,7 +374,8 @@ where the setting lives (OPTIONS, mirrored in the app), **T-628** how the nights
 3. **E-22: the playground's host**: EmulatorJS's heap, the same handshake, `fetch` to the hub. **Built 2026-12-07**
    (1.2 above).
 4. **T-630: THE MAILBOX**: `ReadTrainerTowerAndValidate` returns FALSE, the inbox and outbox formats, the game's reader.
-5. **T-633: a Pi**: RetroArch's network commands as the host, the heartbeat as a counter, an on-device model measured.
+5. **T-633: a Pi**: RetroArch's network commands as the host. **Built 2026-12-21** (1.3 above): no counter was needed. A
+   model's time on the Pi itself is still to measure.
 6. **T-632: the Tiiny measured against this Mac's number**: done 2026-12-06 for the 35B (1 above: median 1.06 s,
    30 of 30 usable first time); the 9B is T-774. Thinking off, through chat completions (engineAi's `mind.js` found
    thinking cost 15 to 73 s a line on the Responses API).

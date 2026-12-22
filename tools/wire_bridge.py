@@ -55,6 +55,12 @@ def symbols(elf):
         p = line.split()
         if len(p) == 3:
             sym[p[2]] = int(p[0], 16)
+    #  T-631: gDaemonsWire is the unused footer of gSaveDataBuffer in every build (daemons_wire.h); an older DEBUG .elf
+    #  still names its own
+    if "gDaemonsWire" not in sym:
+        if "gSaveDataBuffer" not in sym:
+            sys.exit("wire_bridge: %s has neither gDaemonsWire nor gSaveDataBuffer" % elf)
+        sym["gDaemonsWire"] = sym["gSaveDataBuffer"] + WIRE_FOOTER
     return sym
 
 
@@ -75,8 +81,8 @@ def map_names():
 
 
 class Encoder:
-    def __init__(self):
-        self.widths, self.cm = font()
+    def __init__(self, tables=None):
+        self.widths, self.cm = tables or font()     # tables: wire_retroarch.py's pack, where there is no engineGba
         self.back = {v: k for k, v in self.cm.items() if len(k) == 1}
 
     def width(self, word):
@@ -223,12 +229,6 @@ def main():
         return
 
     sym, maps = symbols(a.elf), map_names()
-    #  T-631: gDaemonsWire is the unused footer of gSaveDataBuffer in every build (daemons_wire.h); an older DEBUG .elf
-    #  still names its own
-    if "gDaemonsWire" not in sym:
-        if "gSaveDataBuffer" not in sym:
-            sys.exit("wire_bridge: %s has neither gDaemonsWire nor gSaveDataBuffer" % a.elf)
-        sym["gDaemonsWire"] = sym["gSaveDataBuffer"] + WIRE_FOOTER
     os.makedirs(os.path.dirname(a.log), exist_ok=True)
     s = socket.create_connection(("127.0.0.1", a.port))
     f = s.makefile("rw", newline="\n")
