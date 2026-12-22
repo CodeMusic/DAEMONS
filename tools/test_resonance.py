@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import resonance as rs  # noqa: E402
 import tickets as tk  # noqa: E402
 
+tk.ENV = Path(os.devnull)   # no key: a call that is not mocked fails here, and never reaches PRAXIS or the site
+
 CY = tk.frm_named("R1C2F")                 # 7 to 13 December 2026
 VERSIONS = {1: "R1C1F", 2: "R1C2F"}
 ST = {"In progress": 2, "Closed": 6, "Superseded": 7, "Backlog": 8, "Code Review": 12, "Awaiting Feedback": 13}
@@ -288,7 +290,7 @@ class OnTheExport(unittest.TestCase):
     @unittest.skipUnless(rs.EXPORT.exists(), "no export here")
     def test_the_real_export_counts_without_trouble(self):
         issues, vs, sts = rs.load_export()
-        r = rs.resonance(issues, vs, sts, CY, NOW)
+        r = rs.resonance(issues, vs, sts, CY, NOW, 2)   # the dial given: never asked of the site, nor kept in ~/.daemons
         self.assertEqual(set(r["fields"]), set(rs.FIELDS))
         json.dumps(r)
 
