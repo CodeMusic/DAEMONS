@@ -2,17 +2,21 @@
 """T-875: the tools read the org from EUDAIMONIA, else as it last said, else as first named."""
 import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import org  # noqa: E402
 import resonance  # noqa: E402
 import retro  # noqa: E402
 import syncup  # noqa: E402
+import testhome  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+
 
 NOW = {"daemons": {"game": "BOOTROM"}, "workers": {"art": "tiiny", "game": "claude"}, "fields": [{"name": "Worlds", "lanes": ["game", "story", "audio"], "conductor": "game"},
                   {"name": "Forms", "lanes": ["art"], "conductor": None},

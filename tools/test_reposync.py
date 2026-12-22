@@ -11,11 +11,16 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 os.environ.update(GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reposync as r  # noqa: E402
+import testhome  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+
 
 LATER = time.time() + 3600
 

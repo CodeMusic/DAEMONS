@@ -2,23 +2,23 @@
 """python3 tools/test_reviews.py -- from Code Review to merged, on fixtures: no PRAXIS, no GitHub (T-896)."""
 import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews as r  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
 
 
 def setUpModule():
-    """No key while this file's tests run, and only then (T-909): a call that is not mocked fails here, and never
-    reaches PRAXIS. Test files share one process and are all imported before any runs, so a key blanked at import
-    would be blank for every other file's tests too, and hide what they reach."""
+    """A home of its own (T-910) and no key (T-909) while this file's tests run, and only then: a call that is not
+    mocked fails here, and never reaches PRAXIS. Test files share one process and are all imported before any runs,
+    so a home or a key set at import would be every file's, and hide what the others reach."""
+    testhome.isolate()
     for blank in (mock.patch.object(tk, "ENV", Path(os.devnull)), mock.patch.dict(os.environ, {"REDMINE_ENV": os.devnull})):
         blank.start()
         unittest.addModuleCleanup(blank.stop)

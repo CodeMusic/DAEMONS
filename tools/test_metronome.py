@@ -12,24 +12,20 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-HOME = Path(tempfile.mkdtemp())   # metronome fixes its HOME when first imported: never the real ~/.daemons (setUpModule)
-os.environ["DAEMONS_HOME"] = str(HOME)
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews  # noqa: E402
+import testhome  # noqa: E402
+
+HOME = None   # this file's own home, while its tests run (setUpModule)
 
 
 def setUpModule():
-    """A clean home of its own and a reviews.turn that writes nothing, for this file's tests only. Test files share one
-    process and are all imported before any runs: another may have imported metronome first (its HOME then the real
-    ~/.daemons, or that file's) or left its locks in the home, and test_reviews needs the real turn."""
+    """A clean home of its own (testhome, T-910) and a reviews.turn that writes nothing, for this file's tests only:
+    another file may have left its locks in a home, and test_reviews needs the real turn."""
     global HOME
-    home, env = m.HOME, os.environ.get("DAEMONS_HOME")
-    HOME = Path(tempfile.mkdtemp())
-    os.environ["DAEMONS_HOME"], m.HOME = str(HOME), HOME
-    unittest.addModuleCleanup(lambda: setattr(m, "HOME", home))
-    unittest.addModuleCleanup(lambda: os.environ.__setitem__("DAEMONS_HOME", env) if env else os.environ.pop("DAEMONS_HOME", None))
+    HOME = testhome.isolate()
     turn = mock.patch.object(reviews, "turn", lambda *a: [])   # tidy calls it, and it writes to PRAXIS: tools/test_reviews.py has its tests
     turn.start()
     unittest.addModuleCleanup(turn.stop)

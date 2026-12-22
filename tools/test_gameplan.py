@@ -3,18 +3,22 @@
 import datetime
 import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()   # metronome fixes its HOME when first imported: never the real ~/.daemons
 os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gameplan as g  # noqa: E402
 import metronome as m  # noqa: E402
 import refinement  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+
 
 CY, PREV = tk.frm_named("R2C2F"), tk.frm_named("R2C1F")
 UTC = datetime.timezone.utc

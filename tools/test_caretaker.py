@@ -8,9 +8,14 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import caretaker as c  # noqa: E402
+import testhome  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+
 
 LATER = time.time() + 40 * c.DAY      # new files can't be given an old birth time, so the clock moves instead
 
