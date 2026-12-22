@@ -12,13 +12,28 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
+HOME = Path(tempfile.mkdtemp())   # metronome fixes its HOME when first imported: never the real ~/.daemons (setUpModule)
+os.environ["DAEMONS_HOME"] = str(HOME)
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews  # noqa: E402
 
-reviews.turn = lambda *a: []   # tidy calls it, and it writes to PRAXIS: tools/test_reviews.py has its tests
+
+def setUpModule():
+    """A clean home of its own and a reviews.turn that writes nothing, for this file's tests only. Test files share one
+    process and are all imported before any runs: another may have imported metronome first (its HOME then the real
+    ~/.daemons, or that file's) or left its locks in the home, and test_reviews needs the real turn."""
+    global HOME
+    home, env = m.HOME, os.environ.get("DAEMONS_HOME")
+    HOME = Path(tempfile.mkdtemp())
+    os.environ["DAEMONS_HOME"], m.HOME = str(HOME), HOME
+    unittest.addModuleCleanup(lambda: setattr(m, "HOME", home))
+    unittest.addModuleCleanup(lambda: os.environ.__setitem__("DAEMONS_HOME", env) if env else os.environ.pop("DAEMONS_HOME", None))
+    turn = mock.patch.object(reviews, "turn", lambda *a: [])   # tidy calls it, and it writes to PRAXIS: tools/test_reviews.py has its tests
+    turn.start()
+    unittest.addModuleCleanup(turn.stop)
+
 
 NOW = time.time()
 LANES = ["app", "art", "audio", "docs", "game", "hub", "ops"]
@@ -552,6 +567,10 @@ class MergedThenAnswered(unittest.TestCase):
 
 
 class Kept(unittest.TestCase):
+    def test_it_keeps_its_files_in_the_tests_own_home(self):   # another test file may import metronome first
+        self.assertEqual(m.HOME, HOME)
+        self.assertNotEqual(m.HOME, Path.home() / ".daemons")
+
     def test_tidy_leaves_the_caps_alone(self):   # T-876: it took caps.json for a lane's stale lock
         home, prs, beats = m.HOME, m.lane_prs, m.PRESENCE
         try:

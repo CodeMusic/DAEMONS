@@ -3,10 +3,12 @@
 import datetime
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
+os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()   # metronome fixes its HOME when first imported: never the real ~/.daemons
 os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gameplan as g  # noqa: E402
