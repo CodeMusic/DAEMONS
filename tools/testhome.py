@@ -9,8 +9,9 @@ setUpModule.
 Test files share one process and are all imported before any test runs, so a variable set at import was every file's,
 and hid what the others reached. Some tools also fix a name from a variable when first imported -- their home from
 $DAEMONS_HOME, else the real ~/.daemons; tickets its key from $REDMINE_ENV -- and a tool imported before the variable
-was set kept the real one, where its tests then wrote. environ() sets each variable and points every such name of a
-tool already loaded the same way (FIXED names them, and tools/test_testhome.py checks it names them all), until the
+was set kept the real one, where its tests then wrote; reposync copies the whole environment for its git and checks
+(T-912). environ() sets each variable, points every such name of a tool already loaded the same way and puts the value
+in every such copy (FIXED and COPIES name them, and tools/test_testhome.py checks they name them all), until the
 calling file's last test; then all are put back."""
 import os
 import sys
@@ -33,15 +34,19 @@ FIXED = {   # $VARIABLE: {(tool, the name it fixes from it when first imported):
         ("tickets", "ENV"): lambda v: Path(v),
     },
 }
+COPIES = {   # (tool, a dict it copies from the whole environment when first imported): what its subprocesses are given
+    ("reposync", "ENV"),
+}
 
 
 def environ(**values):
-    """Each variable set, and each name a loaded tool fixed from it pointed the same way, for the calling test file's
-    tests only. Entered, not started, so a test's mock.patch.stopall (test_caretaker's, test_crashtriage's) cannot put
-    them back early."""
+    """Each variable set, each name a loaded tool fixed from it pointed the same way, and each value put in every copy a
+    loaded tool made of the environment, for the calling test file's tests only. Entered, not started, so a test's
+    mock.patch.stopall (test_caretaker's, test_crashtriage's) cannot put them back early."""
     patches = [mock.patch.dict(os.environ, values)]
     patches += [mock.patch.object(sys.modules[tool], name, at(value)) for var, value in values.items()
                 for (tool, name), at in FIXED.get(var, {}).items() if tool in sys.modules]
+    patches += [mock.patch.dict(getattr(sys.modules[tool], name), values) for tool, name in sorted(COPIES) if tool in sys.modules]
     for p in patches:
         p.__enter__()
         unittest.addModuleCleanup(p.__exit__, None, None, None)

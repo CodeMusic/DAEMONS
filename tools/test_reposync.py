@@ -11,8 +11,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ.update(GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
-                  GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reposync as r  # noqa: E402
 import testhome  # noqa: E402
@@ -20,6 +18,14 @@ import testhome  # noqa: E402
 
 def setUpModule():
     testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+    testhome.environ(GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+                     GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")   # git with none of the machine's config (T-912)
+
+
+class NoConfig(unittest.TestCase):
+    def test_its_git_and_reposyncs_have_none_of_the_machines_config(self):
+        self.assertEqual([os.environ.get("GIT_CONFIG_GLOBAL"), r.ENV.get("GIT_CONFIG_GLOBAL"), r.ENV.get("GIT_AUTHOR_NAME")],
+                         ["/dev/null", "/dev/null", "t"])
 
 
 LATER = time.time() + 3600
