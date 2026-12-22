@@ -115,3 +115,45 @@ A channel's page on the scratch copy, worked by a harness other than Claude: wha
 The man by the road in BLANCHE says a line handed in by wire_retroarch.py: RetroArch 1.14 on arm64 Linux, v11.425.1 CONTENT, played (a fixed test line)
 
 ![21Dec2026 - T633 - THE WIRE in RetroArch - 19](21Dec2026%20-%20T633%20-%20THE%20WIRE%20in%20RetroArch%20-%2019.png)
+
+### 21Dec2026 - E154 - SETTINGS, a planned channel chooses its daemon - 20
+
+E-154: the planned symbolist channel now has CHOOSE A DAEMON, and RUBRIC is saved to it (scratch site)
+
+![21Dec2026 - E154 - SETTINGS, a planned channel chooses its daemon - 20](21Dec2026%20-%20E154%20-%20SETTINGS%2C%20a%20planned%20channel%20chooses%20its%20daemon%20-%2020.jpg)
+
+### 21Dec2026 - E154 - SETTINGS, a planned channel chooses its daemon - 21
+
+E-154: the planned symbolist channel now has CHOOSE A DAEMON, and RUBRIC is saved to it (scratch site)
+
+![21Dec2026 - E154 - SETTINGS, a planned channel chooses its daemon - 21](21Dec2026%20-%20E154%20-%20SETTINGS%2C%20a%20planned%20channel%20chooses%20its%20daemon%20-%2021.jpg)
+
+### 21Dec2026 - E155 - every daemon picker greys a placed daemon - 22
+
+E-155: a placed daemon is greyed in every picker and its hover says where, e.g. ROVERCUB: In the game channel (Engineering > Worlds), and Conductor of Worlds; a Conductor chosen with no channel names one, and it is planned (scratch site)
+
+![21Dec2026 - E155 - every daemon picker greys a placed daemon - 22](21Dec2026%20-%20E155%20-%20every%20daemon%20picker%20greys%20a%20placed%20daemon%20-%2022.jpg)
+
+### 21Dec2026 - E155 - every daemon picker greys a placed daemon - 23
+
+E-155: a placed daemon is greyed in every picker and its hover says where, e.g. ROVERCUB: In the game channel (Engineering > Worlds), and Conductor of Worlds; a Conductor chosen with no channel names one, and it is planned (scratch site)
+
+![21Dec2026 - E155 - every daemon picker greys a placed daemon - 23](21Dec2026%20-%20E155%20-%20every%20daemon%20picker%20greys%20a%20placed%20daemon%20-%2023.jpg)
+
+### 21Dec2026 - E155 - every daemon picker greys a placed daemon - 24
+
+E-155: a placed daemon is greyed in every picker and its hover says where, e.g. ROVERCUB: In the game channel (Engineering > Worlds), and Conductor of Worlds; a Conductor chosen with no channel names one, and it is planned (scratch site)
+
+![21Dec2026 - E155 - every daemon picker greys a placed daemon - 24](21Dec2026%20-%20E155%20-%20every%20daemon%20picker%20greys%20a%20placed%20daemon%20-%2024.jpg)
+
+### 21Dec2026 - E155 - every daemon picker greys a placed daemon - 25
+
+E-155: a placed daemon is greyed in every picker and its hover says where, e.g. ROVERCUB: In the game channel (Engineering > Worlds), and Conductor of Worlds; a Conductor chosen with no channel names one, and it is planned (scratch site)
+
+![21Dec2026 - E155 - every daemon picker greys a placed daemon - 25](21Dec2026%20-%20E155%20-%20every%20daemon%20picker%20greys%20a%20placed%20daemon%20-%2025.jpg)
+
+### 21Dec2026 - E155 - every daemon picker greys a placed daemon - 26
+
+E-155: a placed daemon is greyed in every picker and its hover says where, e.g. ROVERCUB: In the game channel (Engineering > Worlds), and Conductor of Worlds; a Conductor chosen with no channel names one, and it is planned (scratch site)
+
+![21Dec2026 - E155 - every daemon picker greys a placed daemon - 26](21Dec2026%20-%20E155%20-%20every%20daemon%20picker%20greys%20a%20placed%20daemon%20-%2026.jpg)
