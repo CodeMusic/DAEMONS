@@ -141,6 +141,17 @@
    "from": "docs/manual-companion/pictures/dreambooks.png",
    "taken": "2026-11-22",
    "shows": "LIBRARY, DREAM-BOOKS: a month's book open at a dream, set over its painting"
+  },
+  "daemicom": {
+   "from": "qa/screenshots/2026-12-07/7Dec2026 - T622 - four books on the app shelf - 24.png",
+   "crop": [
+    111,
+    305,
+    790,
+    738
+   ],
+   "taken": "2026-12-07",
+   "shows": "LIBRARY: THE DAEMICOM's shelf, its four books"
   }
  }
 }

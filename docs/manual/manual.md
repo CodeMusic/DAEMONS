@@ -174,8 +174,8 @@ patched `.gba` to its SD card.
 
 - **Save type:** leave it on automatic. DAEMONS saves exactly as *FireRed* does, 128 KB of flash.
 - **The clock:** if the cartridge has a clock battery, switch its clock (RTC) **on** for this game in the cartridge's
-  own menu, and set the time there. Then, at the terminal in your bedroom, type **TIME**: a **CLOCK** line with today's
-  date means the game is reading it. Without a clock the game still plays, and its days follow your play time.
+  own menu, and set the time there. Then, at the old console in your bedroom, choose **TYPE A CODE** and type **TIME**: a
+  **CLOCK** line with today's date means the game is reading it. Without a clock the game still plays, and its days follow your play time.
 - **Updating:** the save sits beside the ROM on the SD card as its own `.sav` (an EZ-Flash Omega keeps it in `SAVER`),
   matched by **file name**. Copy it off first, then replace the `.gba` with the new one under the same name. The cart
   writes the save to the card when you next boot or reset into its menu, so do that before taking the card out.
@@ -347,7 +347,7 @@ follow?"* -- **REASON** or **INSTINCT**. Your answer is who you play. Then you c
 
 {{screens crystal reason bedroom=Your_room | CRYSTAL CLEAR, the question answered, and your room as the game begins.}}
 
-**Your room has a terminal.** Type **TIME** at it and it tells you what clock the game is reading: a **CLOCK** line
+**Your room has an old console.** Choose **TYPE A CODE** at it, then type **TIME**, and it tells you what clock the game is reading: a **CLOCK** line
 with the date when there is a real clock (a cartridge's or an emulator's), and play time when there is not.
 
 **Your first daemon** comes from CRYSTAL CLEAR's lab, one of three, each a different way of learning:
@@ -452,7 +452,7 @@ Every day of the week is its own, Sunday first, and the game carries each one in
 what it means:
 
 - **its name**, when you step outside -- the sign that names the town slides in again: *F · WEDNESDAY · NIGHT*;
-- **its note**, C on Sunday up the scale to B on Saturday, which TUNE at your bedroom terminal sounds before its song;
+- **its note**, C on Sunday up the scale to B on Saturday, which TUNE at your bedroom's old console sounds before its song;
 - **its colour**, the rainbow in order from Sunday's red to Saturday's violet, on the trim round every CHECKPOINT's dome.
 
 **What a day means is for the books to suggest, and for you to notice.** The companion's TODAY says it outright, and
@@ -792,7 +792,10 @@ And one is found where the story leaves it: **THE SPELL LEFT RUNNING**, a book o
 hat, brooms that would not stop, and the seven brooms of the week, each day's virtue over its shadow. It is a draft as
 well, and where it lies is the game's to show; once your save holds it, the companion's LIBRARY shelves it with the rest.
 
-Once your save holds a book, you read it from your POOL's key items, a page at a time -- and the companion's LIBRARY
+Two more are told below, and neither goes in your POOL: [the DAEMICOM's four](#daemicom) are read in your own room from
+the start, and [PENUMBRA](#penumbra) is found on ROUTE 23 and kept in your NOTEBOOK.
+
+Once your save holds one of the others, you read it from your POOL's key items, a page at a time -- and the companion's LIBRARY
 opens it too, as a book: its cover, its contents, then each page in turn, with READ ALOUD.
 
 **The two books are your two ways from the opening.** At the start CRYSTAL asked which you follow when the two
@@ -910,6 +913,38 @@ you. When one comes back, a line in the game tells you a page of it is no longer
 
 The companion's LIBRARY carries it too, opened by the same save, as far as it has come back and never further. Every
 word of it is still a draft.
+
+## The DAEMICOM's four books {#daemicom}
+
+The old console in your bedroom still starts. **DAEMICOM**, it says on the front, and four thin books are stacked beside
+it. Press **A** at the console and choose:
+
+| choose | and you get |
+|----|----------|
+| **TYPE A CODE** | the console's own screen, where a word such as **TIME** or **TUNE** is typed |
+| **THE LORE** | **THE LORE OF THE DAEMICOM**: a magpie, a mirror, and where the console and its kit came from |
+| **USER MANUAL** | **THE DAEMICOM USER MANUAL**: setting the console up and using it, each chapter opening on a little of the story |
+| **FAMILIARS** | **THE BOOK OF FAMILIARS**: the piece of the mirror that would not stay in its box |
+| **TALISMANS** | **THE BOOK OF TALISMANS**: a seal, a feather and a stick, and what each is for |
+| **LEAVE IT** | back to your room; **B** does the same |
+
+{{pictures daemicom | THE LORE OF THE DAEMICOM in the game: its cover, its contents, and its first page. Every word DRAFT.}}
+
+Each opens at its cover, then its contents, with a picture beside the words. Close one and you are back at the choice.
+They are there from the first morning, nothing has to be found first, and they stay by the console: you do not carry
+them. The companion's LIBRARY has all four too, on a shelf of their own, from the start.
+
+The console in the books is one the companion is being made for, and the USER MANUAL marks *(to come)* what it does not
+do yet. Every word of the four is still a draft.
+
+## PENUMBRA {#penumbra}
+
+On **ROUTE 23**, the road up to the last four, somebody left a small book in the grass. **PENUMBRA**, the cover says.
+Pick it up and it opens where you stand, at its first page.
+
+It has fourteen short pages, almost every one about an animal seen from that road: what it does, and then what happened
+once. Nobody signed it. From then on it is a section of your **NOTEBOOK**, to read again when you like, and the
+companion's LIBRARY has it in the NOTEBOOK there. Every word of it is still a draft.
 
 ## THE HERMETIC LAYER, a rumour {#rumour}
 
@@ -1086,7 +1121,7 @@ earned, a place not yet found or a book not yet in your hands shows as *not yet*
 | **TODAY** | the day -- its note, its word, its virtue over its shadow, its centre and your edition's season ([the week](#week)) -- **THE ONE THING**, the next step, your daemon's care, and your game: where you saved, your MARKS, your money |
 | **DAEMON** | yours and its care, your party as the game draws it, the **INDEX** with each daemon's NATIVE line, **SOUNDINGS**, **DREAMS** and, once the book is held, **READS** |
 | **GOALS** | one goal, its steps and milestones, and walking |
-| **LIBRARY** | **THE PLAYER'S MANUAL** -- this book, kept on your phone -- CALLOW SCHOOL and your DIPLOMA, THE GUIDE and THE SUBTLE LAYER once found (each to read and to [ask](#books), and THE SUBTLE LAYER's [cards](#cards)), THE ORIGIN OF A DAEMON as far as it has [come back](#origin), the NOTEBOOK, the SONGBOOK with your instrument, and STREAM's lessons |
+| **LIBRARY** | **THE PLAYER'S MANUAL** -- this book, kept on your phone -- CALLOW SCHOOL and your DIPLOMA, THE GUIDE and THE SUBTLE LAYER once found (each to read and to [ask](#books), and THE SUBTLE LAYER's [cards](#cards)), THE ORIGIN OF A DAEMON as far as it has [come back](#origin), [the DAEMICOM's four books](#daemicom), the NOTEBOOK, the SONGBOOK with your instrument, and STREAM's lessons |
 | **YOU** | you as the game draws you, your MARKS and ROOTS, the region maps, the story so far, and **THE ROAD AHEAD** -- the next step, and never anything past it |
 | **PLACES** | your devices, which daemon each hosts, and your home |
 
@@ -1124,7 +1159,7 @@ setting: **github.com/CodeMusic/daemons-companion/wiki**.
 | a long black screen at the start of a new game | wait a few seconds; a phone is slower than a computer |
 | the date in the game is decades out (mGBA) | mGBA's clock in the save was never set. Back up the `.sav`, cut it to its first 131,072 bytes, and mGBA starts the clock again from your computer's |
 | the flash cart does not read an mGBA save | cut it to exactly 131,072 bytes (`head -c 131072 in.sav > out.sav`); back up both copies first |
-| the days do not follow the real date | no clock is being read: switch the cartridge's RTC on, and check with **TIME** at your bedroom's terminal |
+| the days do not follow the real date | no clock is being read: switch the cartridge's RTC on, and check with **TYPE A CODE**, then **TIME**, at your bedroom's old console |
 | someone answers in small pictures, not words | it is meant, not a fault: see [two ways of speaking](#speaking) |
 | my old *FireRed* save does not work | it is not meant to: start a new game, under the DAEMONS ROM's own name |
 
@@ -1159,6 +1194,8 @@ name, like `{{release}}`), which edition, and how you play it. Please leave out 
 
 **CRYSTAL CLEAR** -- who keeps the lab in your home town.
 
+**DAEMICOM** -- the old console in your bedroom, with four books beside it.
+
 **DETACH** -- to get away from a battle with an unbound daemon.
 
 **DRIVER** -- teaches a routine that works outside battle too.
@@ -1182,6 +1219,8 @@ name, like `{{release}}`), which edition, and how you play it. Please leave out 
 **NOTEBOOK** -- the pages you find and write.
 
 **OPUS** -- margins for the INDEX.
+
+**PENUMBRA** -- a small book left on ROUTE 23; the NOTEBOOK keeps it.
 
 **PERSPECTIVE** -- R, held, in battle.
 
