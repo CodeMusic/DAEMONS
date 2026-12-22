@@ -1,8 +1,9 @@
-# ONE SET OF WORDS: a daemon's personality, said the same way everywhere (DRAFT)
+# ONE SET OF WORDS: a daemon's personality, said the same way everywhere
 
-*DRAFT, 2026-12-22, for the user's approval. Design only: no code is written. It is part of ONE MIND (T-831,
-`2026-12-09-one-mind-design.md`). "[call]" is a choice made here that the user can overturn; "[card]" is a question put to
-the user. Tickets are to be filed by the app lane: this session was off the tailnet.*
+*Approved by the user, 2026-12-22 ("Build both together": the words, and section 4's numbers), and built the same day as
+draft pull requests in daemons-companion, daemons-eudaimonia and the-tiiny-daemons. Section 1 is how it stood before. The
+phrases are DRAFT. It is part of ONE MIND (T-831,
+`2026-12-09-one-mind-design.md`). "[call]" is a choice made here that the user can overturn. Tickets are to be filed by the app lane: this session was off the tailnet.*
 
 **What it is for.** The five word pairs the user chose for the hire card (2026-12-22, daemons-eudaimonia PR 120) should be
 the words every platform uses, so that a daemon called WARM in one place is not described some other way in the next.
@@ -90,9 +91,9 @@ not fall back to a second copy of the words, nor to "even, without a strong lean
 | B. The hub sends the words with each mind | nothing to copy | the Tiiny works with no hub, and would have no words |
 | C. Keep the tables and add a check that they agree | smallest change | the check needs all the repositories side by side, and four places to edit remain |
 
-## 4. The Tiiny's numbers [card]
+## 4. The Tiiny's numbers
 
-**Recommended: move the Tiiny to the house's numbers in the same build.** `copy_daemons.py` takes each species' `nature`
+**Decided by the user, 2026-12-22: move the Tiiny to the house's numbers in the same build.** `copy_daemons.py` takes each species' `nature`
 from the companion's `species.json`, and `TYPE_TRAITS` goes. Without this the words match and the daemons still do not.
 
 It is visible: on the Tiiny, every daemon's resting personality shifts, some of them a lot. The app already handles a changed
@@ -115,9 +116,9 @@ No number in `docs/ocean.csv` changes.
 
 1. **companion:** the file, the reader, `mask.ts` on it, `LAYOUT.md`.
 2. **eudaimonia:** `faculty.ts` reads the file. Deployed after the companion, because it reads the companion's checkout.
-3. **the-tiiny-daemons:** the copy list, both tables replaced, and the numbers if section 4 is a yes. Then a TestFlight build.
+3. **the-tiiny-daemons:** the copy list, both tables replaced, and the numbers. Then a TestFlight build.
 
 **Tests:** every trait has both ends, each with a word and a phrase; no word appears under a second trait, in a word or a
 phrase (what would have caught "warm"); 2 is silent, 3 is said, 7 is "very", 2.5 is silent; the site's cards come out as they
-do today; a missing file gives "not known"; `copy_daemons.py --check` passes; and, with section 4, all 399 species read the
+do today; a missing file gives "not known"; `copy_daemons.py --check` passes; and all 399 species read the
 same on the Tiiny as in the house. A mind kept on the phone before the change keeps what was set by hand.
