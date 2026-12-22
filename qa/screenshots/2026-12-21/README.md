@@ -157,3 +157,33 @@ E-155: a placed daemon is greyed in every picker and its hover says where, e.g. 
 E-155: a placed daemon is greyed in every picker and its hover says where, e.g. ROVERCUB: In the game channel (Engineering > Worlds), and Conductor of Worlds; a Conductor chosen with no channel names one, and it is planned (scratch site)
 
 ![21Dec2026 - E155 - every daemon picker greys a placed daemon - 26](21Dec2026%20-%20E155%20-%20every%20daemon%20picker%20greys%20a%20placed%20daemon%20-%2026.jpg)
+
+### 21Dec2026 - E157 - REPORTING by band and Field - 27
+
+E-157, on a scratch copy: AS IT STANDS by band (its Navigator) and Field (its Conductor); each line a sprite, the daemon or the role with its daemon in brackets, reports to, the same, and its sprite. A band with no Navigator has you.
+
+![21Dec2026 - E157 - REPORTING by band and Field - 27](21Dec2026%20-%20E157%20-%20REPORTING%20by%20band%20and%20Field%20-%2027.jpg)
+
+### 21Dec2026 - E157 - REPORTING by band and Field - 28
+
+E-157, on a scratch copy: AS IT STANDS by band (its Navigator) and Field (its Conductor); each line a sprite, the daemon or the role with its daemon in brackets, reports to, the same, and its sprite. A band with no Navigator has you.
+
+![21Dec2026 - E157 - REPORTING by band and Field - 28](21Dec2026%20-%20E157%20-%20REPORTING%20by%20band%20and%20Field%20-%2028.jpg)
+
+### 21Dec2026 - E158 - a lines 1-1s - 29
+
+E-158, on a scratch copy: three lines pressed, each showing the 1:1s those two have had; each opens on THE DASHBOARD.
+
+![21Dec2026 - E158 - a lines 1-1s - 29](21Dec2026%20-%20E158%20-%20a%20lines%201-1s%20-%2029.jpg)
+
+### 21Dec2026 - E159 - NOTICES over the page - 30
+
+E-159, on a scratch copy: the bell pressed on HOME opens NOTICES there; pressing a notice goes to its channel's page, where the rung waits with GRANT and DECLINE.
+
+![21Dec2026 - E159 - NOTICES over the page - 30](21Dec2026%20-%20E159%20-%20NOTICES%20over%20the%20page%20-%2030.jpg)
+
+### 21Dec2026 - E159 - NOTICES over the page - 31
+
+E-159, on a scratch copy: the bell pressed on HOME opens NOTICES there; pressing a notice goes to its channel's page, where the rung waits with GRANT and DECLINE.
+
+![21Dec2026 - E159 - NOTICES over the page - 31](21Dec2026%20-%20E159%20-%20NOTICES%20over%20the%20page%20-%2031.jpg)
