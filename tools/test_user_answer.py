@@ -14,7 +14,20 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tickets as tk  # noqa: E402
 
-tk.ENV = Path(os.devnull)   # no key: a call that is not mocked fails here, and never reaches PRAXIS
+
+def setUpModule():
+    """No key while this file's tests run, and only then (T-909): a call that is not mocked fails here, and never
+    reaches PRAXIS. Test files share one process and are all imported before any runs, so a key blanked at import
+    would be blank for every other file's tests too, and hide what they reach."""
+    for blank in (mock.patch.object(tk, "ENV", Path(os.devnull)), mock.patch.dict(os.environ, {"REDMINE_ENV": os.devnull})):
+        blank.start()
+        unittest.addModuleCleanup(blank.stop)
+
+
+class NoKey(unittest.TestCase):
+    def test_it_has_no_key_while_its_tests_run(self):
+        self.assertEqual((tk.ENV, os.environ["REDMINE_ENV"]), (Path(os.devnull), os.devnull))
+
 
 LANES = {"ops": 16, "hub": 12, "game": 9}
 BY_USER = {u: l for l, u in LANES.items()}

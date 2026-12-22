@@ -14,12 +14,26 @@ from unittest import mock
 
 os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
-os.environ["REDMINE_ENV"] = os.devnull   # no key: a call that is not mocked fails here, and never reaches PRAXIS
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness as h  # noqa: E402
 import metronome as m  # noqa: E402
 import reviews  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    """No key while this file's tests run, and only then (T-909): a call that is not mocked fails here, and never
+    reaches PRAXIS. Test files share one process and are all imported before any runs, so a key blanked at import
+    (as $REDMINE_ENV set before tickets was first imported) would be blank for every other file's tests too."""
+    for blank in (mock.patch.object(tk, "ENV", Path(os.devnull)), mock.patch.dict(os.environ, {"REDMINE_ENV": os.devnull})):
+        blank.start()
+        unittest.addModuleCleanup(blank.stop)
+
+
+class NoKey(unittest.TestCase):
+    def test_it_has_no_key_while_its_tests_run(self):
+        self.assertEqual((tk.ENV, os.environ["REDMINE_ENV"]), (Path(os.devnull), os.devnull))
+
 
 LANES = {"docs": 1, "hub": 2, "ops": 3}
 BY_USER = {u: l for l, u in LANES.items()}

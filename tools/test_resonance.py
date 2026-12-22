@@ -8,13 +8,27 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import resonance as rs  # noqa: E402
 import tickets as tk  # noqa: E402
 
-tk.ENV = Path(os.devnull)   # no key: a call that is not mocked fails here, and never reaches PRAXIS or the site
+
+def setUpModule():
+    """No key while this file's tests run, and only then (T-909): a call that is not mocked fails here, and never
+    reaches PRAXIS or the site. Test files share one process and are all imported before any runs, so a key blanked at
+    import would be blank for every other file's tests too, and hide what they reach."""
+    for blank in (mock.patch.object(tk, "ENV", Path(os.devnull)), mock.patch.dict(os.environ, {"REDMINE_ENV": os.devnull})):
+        blank.start()
+        unittest.addModuleCleanup(blank.stop)
+
+
+class NoKey(unittest.TestCase):
+    def test_it_has_no_key_while_its_tests_run(self):
+        self.assertEqual((tk.ENV, os.environ["REDMINE_ENV"]), (Path(os.devnull), os.devnull))
+
 
 CY = tk.frm_named("R1C2F")                 # 7 to 13 December 2026
 VERSIONS = {1: "R1C1F", 2: "R1C2F"}

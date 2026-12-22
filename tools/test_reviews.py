@@ -14,8 +14,20 @@ import metronome as m  # noqa: E402
 import reviews as r  # noqa: E402
 import tickets as tk  # noqa: E402
 
-os.environ["REDMINE_ENV"] = os.devnull   # no key: a call that is not mocked fails here, and never reaches PRAXIS
-tk.ENV = Path(os.devnull)
+
+def setUpModule():
+    """No key while this file's tests run, and only then (T-909): a call that is not mocked fails here, and never
+    reaches PRAXIS. Test files share one process and are all imported before any runs, so a key blanked at import
+    would be blank for every other file's tests too, and hide what they reach."""
+    for blank in (mock.patch.object(tk, "ENV", Path(os.devnull)), mock.patch.dict(os.environ, {"REDMINE_ENV": os.devnull})):
+        blank.start()
+        unittest.addModuleCleanup(blank.stop)
+
+
+class NoKey(unittest.TestCase):
+    def test_it_has_no_key_while_its_tests_run(self):
+        self.assertEqual((tk.ENV, os.environ["REDMINE_ENV"]), (Path(os.devnull), os.devnull))
+
 
 LANES = {l: n for n, l in enumerate(["app", "art", "audio", "docs", "game", "hub", "ops", "playground", "story"], 1)}
 BY_USER = {u: l for l, u in LANES.items()}
