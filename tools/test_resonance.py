@@ -43,10 +43,10 @@ def issue(n, lane, title, created, status, moves=(), version=None, closed=None):
 
 def world():
     return [
-        # groomed into the cycle before it began, claimed Monday 9:00, closed Monday 13:00 (SUSTAIN 4h)
+        # refined into the cycle before it began, claimed Monday 9:00, closed Monday 13:00 (SUSTAIN 4h)
         issue(1, "game", "the bridge's music", at(1), "Closed", [(at(6), "version", None, "R1C2F"),
               (at(7, 9), "Backlog", "In progress"), (at(7, 13), "In progress", "Closed")], "R1C2F", at(7, 13)),
-        # groomed, never closed: PITCH 1 of 2
+        # refined, never closed: PITCH 1 of 2
         issue(2, "game", "the pier", at(1), "In progress", [(at(6), "version", None, "R1C2F"),
               (at(8), "Backlog", "In progress")], "R1C2F"),
         # joined after it began (an OVERTONE), a bug, closed, then opened again (an ECHO) and closed again
@@ -85,7 +85,7 @@ class Numbers(unittest.TestCase):
         self.assertEqual(self.r["lanes"]["game"]["ring"]["days"], round((6 * 24 + 4) / 24, 1))
 
     def test_pitch_overtones_ties(self):
-        self.assertEqual(sorted(self.u["pitch"]["groomed"]), ["T-1", "T-2"])
+        self.assertEqual(sorted(self.u["pitch"]["refined"]), ["T-1", "T-2"])
         self.assertEqual(self.u["pitch"]["share"], 0.5)
         self.assertEqual(self.u["overtones"]["tickets"], ["T-3", "T-4"])  # T-4 moved in on Monday morning, after it began
         self.assertEqual(self.u["ties"]["in"], ["T-4"])

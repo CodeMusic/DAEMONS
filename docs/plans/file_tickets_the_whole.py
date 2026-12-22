@@ -13,7 +13,7 @@ Run it from the repo root on a machine that can (it calls tools/tickets.py new, 
 
 Only JOBS are here: what the user asked for on 2026-12-01, and what they decided that day by multiple choice (D2, D3,
 D4, D7). What is still a QUESTION is in QUESTIONS below and is not filed. The first demo needs no new ticket: T-648,
-T-649 and E-27 exist, and CYCLE below says how they would go into a cycle (the user's pick, at grooming). The lanes
+T-649 and E-27 exist, and CYCLE below says how they would go into a cycle (the user's pick, at refinement). The lanes
 in --to are a suggestion: change any before --write. Every new word is DRAFT.
 """
 import argparse

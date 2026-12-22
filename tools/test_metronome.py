@@ -309,7 +309,7 @@ class Pull(unittest.TestCase):   # T-895
 
     def test_not_before_the_mondays_plan_is_in(self):
         self.assertFalse(m.settled("R1C2F", state()))
-        self.assertTrue(m.settled("R1C2F", {**state(), "groomed": ["R1C2F"]}))
+        self.assertTrue(m.settled("R1C2F", {**state(), "refined": ["R1C2F"]}))
         self.assertFalse(m.settled(None, state()))
 
     def test_a_dry_field_is_told_of_once(self):
@@ -595,9 +595,15 @@ class Kept(unittest.TestCase):
             m.release(type("A", (), {"lane": "hub", "not_started": not_started, "run": ""})())
         self.assertEqual([e["ok"] for e in m.load_state(NOW)["ends"] if e["lane"] == "hub"][-2:], [True, False])
 
+    def test_a_state_kept_before_t906_reads_its_refined_cycles(self):
+        m.write(m.kept("state"), {"since": NOW, "wakes": [], "handled": [], "gave_up": [], "groomed": ["R1C2F"], "refined": ["R1C3H"]})
+        st = m.load_state(NOW)
+        self.assertEqual(st["refined"], ["R1C2F", "R1C3H"])
+        self.assertNotIn("groomed", st)
+
     def test_refinement_waits_once(self):
         self.assertEqual(m.to_refine("R1C2F", state()), "R1C2F")
-        self.assertIsNone(m.to_refine("R1C2F", {**state(), "groomed": ["R1C2F"]}))
+        self.assertIsNone(m.to_refine("R1C2F", {**state(), "refined": ["R1C2F"]}))
         self.assertIsNone(m.to_refine("R9C1F", state()))
 
     def test_refinement_waits_for_the_picks_deadline(self):

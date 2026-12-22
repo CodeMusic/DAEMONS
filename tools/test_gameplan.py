@@ -126,9 +126,9 @@ class TheMonday(unittest.TestCase):
 
     def test_the_metronome_holds_it_after_refinement_once(self):
         self.assertIsNone(m.to_plan("R2C2F", {}))
-        self.assertEqual(m.to_plan("R2C2F", {"groomed": ["R2C2F"]}), "R2C2F")
-        self.assertIsNone(m.to_plan("R2C2F", {"groomed": ["R2C2F"], "planned": ["R2C2F"]}))
-        self.assertIsNone(m.to_plan("R2C1F", {"groomed": ["R2C1F"]}))
+        self.assertEqual(m.to_plan("R2C2F", {"refined": ["R2C2F"]}), "R2C2F")
+        self.assertIsNone(m.to_plan("R2C2F", {"refined": ["R2C2F"], "planned": ["R2C2F"]}))
+        self.assertIsNone(m.to_plan("R2C1F", {"refined": ["R2C1F"]}))
 
 
 class Refinement(unittest.TestCase):

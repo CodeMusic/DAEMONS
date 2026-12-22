@@ -105,6 +105,8 @@ def load_state(now):
     s["wakes"] = [w for w in s["wakes"] if now - w["at"] < 60 * 86400]
     s["ends"] = [e for e in s.get("ends", []) if now - e["at"] < 60 * 86400]
     s.setdefault("sick", {})
+    if "groomed" in s:   # T-906: the word is refined; a state kept before says it the old way
+        s["refined"] = sorted({*s.get("refined", ()), *s.pop("groomed")})
     return s
 
 
@@ -347,7 +349,7 @@ def settled(cycle, state):
     if not (refinement.cycle_folder(cy) / "refinement.json").exists():
         return True
     planned = cy["start"] < tk.frm_named(refinement.PLANNED_FROM)["start"] or cycle in state.get("planned", ())
-    return cycle in state.get("groomed", ()) and planned
+    return cycle in state.get("refined", ()) and planned
 
 
 def chosen(rm, nxt):
@@ -668,7 +670,7 @@ GRACE = datetime.timedelta(hours=2)   # past the picks' deadline, so a session s
 
 def to_refine(cycle, state, at=None):
     """The cycle whose refinement waits to be applied, if any: it was proposed, and its picks' deadline is GRACE past."""
-    if not cycle or cycle in state.get("groomed", ()):
+    if not cycle or cycle in state.get("refined", ()):
         return None
     page = refinement.cycle_folder(tk.frm_named(cycle)) / "refinement.json"
     if not page.exists():
@@ -681,7 +683,7 @@ def to_refine(cycle, state, at=None):
 
 def to_plan(cycle, state):
     """T-894: the cycle whose GAMEPLAN waits to be applied, if any: its refinement is in."""
-    if not cycle or cycle not in state.get("groomed", ()) or cycle in state.get("planned", ()):
+    if not cycle or cycle not in state.get("refined", ()) or cycle in state.get("planned", ()):
         return None
     return cycle if tk.frm_named(cycle)["start"] >= tk.frm_named(refinement.PLANNED_FROM)["start"] else None
 
@@ -945,7 +947,7 @@ def release(args):
 
 
 def refined(args):
-    kind = "groomed" if args.cmd == "refined" else "planned"
+    kind = "refined" if args.cmd == "refined" else "planned"
     state = load_state(time.time())
     state[kind] = sorted({*state.get(kind, ()), tk.frm_named(args.cycle)["name"]})
     write(kept("state"), state)
