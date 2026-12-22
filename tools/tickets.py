@@ -1352,6 +1352,17 @@ def cycle(rm, name=None, make=False, add=()):
 EUDAIMONIA = os.environ.get("EUDAIMONIA_URL", "http://127.0.0.1:4741")
 
 
+def let_go_of(let_go, about):
+    """T-905: what `mind --let-go` lets go of: a topic, or "" for everything the lane holds, or None (nothing). `--let-go`'s
+    value is optional, so `--let-go --about E-155` reads as a bare --let-go: --about names its topic then, never everything
+    (on 2026-12-21 that form let go of every note the playground lane held). Two different topics are refused."""
+    if let_go is None:
+        return None
+    if let_go and about and let_go != about:
+        raise SystemExit(f"--let-go {let_go} and --about {about} name two things: name the one to let go of, once")
+    return let_go or about or ""
+
+
 def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
     """E-12: the lane's WORKING MEMORY on EUDAIMONIA -- what its daemon has in mind now (in flight, waiting on the user,
     next), about seven at most, each about one thing and rewritten when held again. Written as the lane: EUDAIMONIA asks
@@ -1361,8 +1372,8 @@ def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
     if hold:
         body = {"hold": hold, **({"about": about} if about else {}), **({"from": source} if source else {}),
                 **({} if private is None else {"private": private})}
-    elif let_go is not None:
-        body = {"letGo": True if let_go == "" else let_go}
+    elif (going := let_go_of(let_go, about)) is not None:
+        body = {"letGo": True if going == "" else going}   # T-905: "" (everything) only for a bare --let-go with no --about
     req = urllib.request.Request(f"{EUDAIMONIA.rstrip('/')}/api/mind/{rm.lane}", method="POST" if body else "GET",
                                  data=json.dumps(body).encode() if body else None,
                                  headers={"X-Redmine-Key": rm._key, "Content-Type": "application/json"})
@@ -1864,7 +1875,8 @@ def main():
     mi.add_argument("--from", dest="source", default="handoff", help="where it came from (default: handoff)")
     mi.add_argument("--private", action=argparse.BooleanOptionalAction, default=None,
                     help="E-80: only an admin reads it; anyone else sees it garbled (kept when its words are rewritten)")
-    mi.add_argument("--let-go", nargs="?", const="", help="let go of what is held --about this, or (bare) of everything")
+    mi.add_argument("--let-go", nargs="?", const="", metavar="ABOUT",
+                    help="let go of what is held about ABOUT (--let-go E-155, or --let-go --about E-155); bare, with no --about, of everything")
     cy = sub.add_parser("cycle", help="FRM (T-647): the cycle now, its versions, and tickets into it")
     cy.add_argument("--lane", help="work as this channel (needed for --make and --add)")
     cy.add_argument("--name", help="another cycle than the one now: R1C2F, R1C3H, R2C1F ...")

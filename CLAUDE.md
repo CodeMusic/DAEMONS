@@ -72,7 +72,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
   also holds, as its lane, what is in flight, what waits on the user and what comes next (`--about in-flight`,
-  `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go` clears). Its lane's
+  `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go E-155` lets one go, a bare `--let-go` everything: the lane is shared, T-905). Its lane's
   page shows it to someone signed in, never publicly -- so keep the words to tickets and plain state, never a secret.
   `--private` keeps one to the admins: anyone else sees it garbled (E-80; `--no-private` tells it again).
   `ask` puts a question to the user: *Awaiting Feedback*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
