@@ -3,7 +3,6 @@
 import contextlib
 import io
 import json
-import os
 import sys
 import tempfile
 import time
@@ -12,7 +11,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews  # noqa: E402
@@ -22,10 +20,11 @@ HOME = None   # this file's own home, while its tests run (setUpModule)
 
 
 def setUpModule():
-    """A clean home of its own (testhome, T-910) and a reviews.turn that writes nothing, for this file's tests only:
-    another file may have left its locks in a home, and test_reviews needs the real turn."""
+    """A clean home of its own (testhome, T-910), the org as first named (T-911) and a reviews.turn that writes nothing,
+    for this file's tests only: another file may have left its locks in a home, and test_reviews needs the real turn."""
     global HOME
     HOME = testhome.isolate()
+    testhome.environ(DAEMONS_ORG="first")   # never the site's
     turn = mock.patch.object(reviews, "turn", lambda *a: [])   # tidy calls it, and it writes to PRAXIS: tools/test_reviews.py has its tests
     turn.start()
     unittest.addModuleCleanup(turn.stop)

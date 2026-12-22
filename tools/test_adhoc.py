@@ -2,15 +2,20 @@
 """python3 tools/test_adhoc.py -- T-843: an ad-hoc meeting: who is invited, the ticket's lane first, the caller's question
 the first hand, and what is refused."""
 import datetime
-import os
 import sys
 import unittest
 from pathlib import Path
 
-os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adhoc as ah  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
+
 from test_brief import ISSUES  # noqa: E402
 
 D = datetime.date(2026, 12, 14)

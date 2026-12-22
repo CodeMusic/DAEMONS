@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Tests for GAMEPLAN (T-894): the votes as a model writes them, what is in the cycle, TEMPO, and what fits."""
 import datetime
-import os
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gameplan as g  # noqa: E402
 import metronome as m  # noqa: E402
@@ -18,6 +16,7 @@ import tickets as tk  # noqa: E402
 
 def setUpModule():
     testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
 
 
 CY, PREV = tk.frm_named("R2C2F"), tk.frm_named("R2C1F")

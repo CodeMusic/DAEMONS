@@ -3,16 +3,20 @@
 import contextlib
 import io
 import json
-import os
 import re
 import sys
 import unittest
 from pathlib import Path
 
-os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commons as cm  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 LINE = {"id": "CM-1", "kind": "norm", "line": "A design note first.", "from": "retro", "dial": None, "value": None, "trial": None, "state": "proposed", "keel": None}
 VIEW = {"cultures": [{"id": "field-1", "name": "Worlds", "charter": [dict(LINE, id="CM-2", kind="word", line="BLOOM", trial="R2C2F", state="trial")],

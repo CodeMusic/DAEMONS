@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""A tools test file's own home, only while its own tests run (T-910): call isolate() in its setUpModule.
+"""What a tools test file sets, only while its own tests run (T-910, T-911): call isolate() or environ() in its
+setUpModule.
 
-Some tools fix their home when first imported, from $DAEMONS_HOME or else the real ~/.daemons (FIXED names each, and
-tools/test_testhome.py checks it names them all). Test files share one process and are all imported before any test
-runs, so a $DAEMONS_HOME set at import was every file's, and a tool imported before it was set kept the real home,
-where its tests then wrote. isolate() makes a fresh folder $DAEMONS_HOME and points every fixed home of a tool already
-loaded into it, until the calling file's last test; then both are put back."""
+    def setUpModule():
+        testhome.isolate()                                              # a home of its own
+        testhome.environ(REDMINE_ENV=os.devnull, DAEMONS_ORG="first")   # no key; the org as first named
+
+Test files share one process and are all imported before any test runs, so a variable set at import was every file's,
+and hid what the others reached. Some tools also fix a name from a variable when first imported -- their home from
+$DAEMONS_HOME, else the real ~/.daemons; tickets its key from $REDMINE_ENV -- and a tool imported before the variable
+was set kept the real one, where its tests then wrote. environ() sets each variable and points every such name of a
+tool already loaded the same way (FIXED names them, and tools/test_testhome.py checks it names them all), until the
+calling file's last test; then all are put back."""
 import os
 import sys
 import tempfile
@@ -13,23 +19,36 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-FIXED = {   # (tool, its name for the home): where the tool points it, given $DAEMONS_HOME
-    ("caretaker", "HOME"): lambda home: home,
-    ("crashtriage", "LEDGER"): lambda home: home / "crashtriage.json",
-    ("metronome", "HOME"): lambda home: home,
-    ("reposync", "HOME"): lambda home: home,   # caretaker's, copied when reposync is imported
-    ("retro", "KEPT"): lambda home: home / "retro",
-    ("throttle", "HOME"): lambda home: home,
+FIXED = {   # $VARIABLE: {(tool, the name it fixes from it when first imported): where the tool points it, given the value}
+    "DAEMONS_HOME": {
+        ("caretaker", "HOME"): lambda v: Path(v),
+        ("crashtriage", "LEDGER"): lambda v: Path(v) / "crashtriage.json",
+        ("metronome", "HOME"): lambda v: Path(v),
+        ("reposync", "HOME"): lambda v: Path(v),   # caretaker's, copied when reposync is imported
+        ("retro", "KEPT"): lambda v: Path(v) / "retro",
+        ("throttle", "HOME"): lambda v: Path(v),
+    },
+    "REDMINE_ENV": {
+        ("presence_beat", "ENV"): lambda v: Path(v),
+        ("tickets", "ENV"): lambda v: Path(v),
+    },
 }
 
 
+def environ(**values):
+    """Each variable set, and each name a loaded tool fixed from it pointed the same way, for the calling test file's
+    tests only. Entered, not started, so a test's mock.patch.stopall (test_caretaker's, test_crashtriage's) cannot put
+    them back early."""
+    patches = [mock.patch.dict(os.environ, values)]
+    patches += [mock.patch.object(sys.modules[tool], name, at(value)) for var, value in values.items()
+                for (tool, name), at in FIXED.get(var, {}).items() if tool in sys.modules]
+    for p in patches:
+        p.__enter__()
+        unittest.addModuleCleanup(p.__exit__, None, None, None)
+
+
 def isolate():
-    """A fresh home for the calling test file's tests, put back after its last one: returns the folder. Entered, not
-    started, so a test's mock.patch.stopall (test_caretaker's, test_crashtriage's) cannot put the real home back."""
+    """A fresh home for the calling test file's tests, put back after its last one: returns the folder."""
     home = Path(tempfile.mkdtemp())
-    homes = [mock.patch.dict(os.environ, {"DAEMONS_HOME": str(home)})]
-    homes += [mock.patch.object(sys.modules[tool], name, at(home)) for (tool, name), at in FIXED.items() if tool in sys.modules]
-    for h in homes:
-        h.__enter__()
-        unittest.addModuleCleanup(h.__exit__, None, None, None)
+    environ(DAEMONS_HOME=str(home))
     return home

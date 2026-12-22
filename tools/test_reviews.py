@@ -6,7 +6,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews as r  # noqa: E402
@@ -15,13 +14,10 @@ import tickets as tk  # noqa: E402
 
 
 def setUpModule():
-    """A home of its own (T-910) and no key (T-909) while this file's tests run, and only then: a call that is not
-    mocked fails here, and never reaches PRAXIS. Test files share one process and are all imported before any runs,
-    so a home or a key set at import would be every file's, and hide what the others reach."""
+    """A home of its own (T-910), no key (T-909) and the org as first named, never the site's (T-911), while this
+    file's tests run and only then (testhome): a call that is not mocked fails here, and never reaches PRAXIS."""
     testhome.isolate()
-    for blank in (mock.patch.object(tk, "ENV", Path(os.devnull)), mock.patch.dict(os.environ, {"REDMINE_ENV": os.devnull})):
-        blank.start()
-        unittest.addModuleCleanup(blank.stop)
+    testhome.environ(REDMINE_ENV=os.devnull, DAEMONS_ORG="first")
 
 
 class NoKey(unittest.TestCase):

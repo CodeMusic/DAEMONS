@@ -2,7 +2,6 @@
 """python3 tools/test_brief.py -- T-838: the role briefs, from a slice of the export (no Redmine, gh or site)."""
 import datetime
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -10,10 +9,15 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brief as br  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 NOW = datetime.datetime(2026, 12, 16, 12, tzinfo=datetime.timezone.utc)
 

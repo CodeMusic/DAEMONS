@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""python3 tools/test_testhome.py -- T-910: testhome.isolate() knows every home a tool fixes when first imported,
-points each where the tool itself would, and keeps both to the calling file's tests. Each tool is imported in a child
-whose home is a scratch folder: nothing here reaches the real ~/.daemons."""
+"""python3 tools/test_testhome.py -- T-910, T-911: testhome knows every name a tool fixes when first imported from a
+variable the test files set through it, points each where the tool itself would, and keeps them all to the calling
+file's tests. Each tool is imported in a child whose home is a scratch folder: nothing here reaches the real one."""
 import ast
 import json
 import os
@@ -18,16 +18,27 @@ import testhome as th  # noqa: E402
 
 
 def child(args, cwd=None, **env):
-    """Python in a child, its home a fresh scratch folder and no $DAEMONS_HOME of ours: returns the run and that home."""
+    """Python in a child, its home a fresh scratch folder and none of our variables: returns the run and that home."""
     home = Path(tempfile.mkdtemp())
-    keep = {k: v for k, v in os.environ.items() if k not in ("DAEMONS_HOME", "REDMINE_ENV", "PYTHONPATH")}
+    keep = {k: v for k, v in os.environ.items() if k not in (*th.FIXED, "DAEMONS_ORG", "PYTHONPATH")}
     run = subprocess.run([sys.executable, *args], cwd=cwd, capture_output=True, text=True, timeout=120,
                          env={**keep, "HOME": str(home), "PYTHONPATH": str(TOOLS), **env})
     return run, home
 
 
-def fixed_at_import():
-    """(tool, name) for each name a tool sets at its top level from $DAEMONS_HOME, or from another tool's fixed home."""
+def set_through_testhome():
+    """Every variable a test file sets through testhome: environ()'s names, and isolate()'s home."""
+    found = {"DAEMONS_HOME"}
+    for p in TOOLS.glob("test_*.py"):
+        for n in ast.walk(ast.parse(p.read_text(), str(p))):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "environ" \
+                    and isinstance(n.func.value, ast.Name) and n.func.value.id == "testhome":
+                found |= {k.arg for k in n.keywords}
+    return found
+
+
+def fixed_at_import(variable):
+    """(tool, name) for each name a tool sets at its top level from $variable, or from another tool's name fixed so."""
     trees = {p.stem: ast.parse(p.read_text(), str(p)) for p in sorted(TOOLS.glob("*.py")) if not p.stem.startswith("test")}
     aliases = {tool: {a.asname or a.name: a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names}
                for tool, tree in trees.items()}
@@ -39,7 +50,7 @@ def fixed_at_import():
                 if not isinstance(node, (ast.Assign, ast.AnnAssign)) or node.value is None:
                     continue
                 parts = list(ast.walk(node.value))
-                reads = any(isinstance(n, ast.Constant) and n.value == "DAEMONS_HOME" for n in parts) or any(
+                reads = any(isinstance(n, ast.Constant) and n.value == variable for n in parts) or any(
                     isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)
                     and (aliases[tool].get(n.value.id), n.attr) in found for n in parts)
                 for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
@@ -49,46 +60,57 @@ def fixed_at_import():
     return found
 
 
-class Isolate(unittest.TestCase):
-    def test_it_knows_every_home_a_tool_fixes_when_first_imported(self):
-        self.assertEqual(fixed_at_import(), set(th.FIXED))
+class Fixed(unittest.TestCase):
+    def test_the_test_files_set_these_through_it(self):
+        self.assertEqual(set_through_testhome(), {"DAEMONS_HOME", "DAEMONS_ORG", "REDMINE_ENV"})
+
+    def test_it_knows_every_name_a_tool_fixes_from_each_when_first_imported(self):
+        for variable in sorted(set_through_testhome()):
+            with self.subTest(variable):
+                self.assertEqual(fixed_at_import(variable), set(th.FIXED.get(variable, {})))
 
     def test_it_points_each_where_the_tool_itself_would(self):
         given = Path(tempfile.mkdtemp())
-        code = (f"import json, importlib; print(json.dumps({{f'{{t}}.{{n}}': str(getattr(importlib.import_module(t), n))"
-                f" for t, n in {sorted(th.FIXED)!r}}}))")
-        run, home = child(["-c", code], DAEMONS_HOME=str(given))
+        values = {"DAEMONS_HOME": str(given / "home"), "REDMINE_ENV": str(given / "keys.env")}
+        names = sorted((t, n) for v in values for t, n in th.FIXED[v])
+        code = f"import json, importlib; print(json.dumps({{f'{{t}}.{{n}}': str(getattr(importlib.import_module(t), n)) for t, n in {names!r}}}))"
+        run, home = child(["-c", code], **values)
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertEqual(json.loads(run.stdout), {f"{t}.{n}": str(at(given)) for (t, n), at in th.FIXED.items()})
+        self.assertEqual(json.loads(run.stdout), {f"{t}.{n}": str(at(values[v])) for v in values for (t, n), at in th.FIXED[v].items()})
         self.assertEqual(list(home.iterdir()), [])
 
-    def test_its_home_lasts_only_until_the_calling_files_last_test(self):
+
+class OnlyWhileItsTestsRun(unittest.TestCase):
+    def test_all_it_set_is_put_back_after_the_calling_files_last_test(self):
         d = Path(tempfile.mkdtemp())
         (d / "test_first.py").write_text(textwrap.dedent("""\
             import os, unittest
+            from pathlib import Path
             from unittest import mock
-            import caretaker, metronome, testhome
+            import caretaker, metronome, testhome, tickets
 
             def setUpModule():
                 global HOME
                 HOME = testhome.isolate()
+                testhome.environ(REDMINE_ENV=os.devnull, DAEMONS_ORG="first")
 
             class First(unittest.TestCase):
                 def test_a_stopall_in_a_test(self):   # test_caretaker and test_crashtriage stop all their patches so
                     mock.patch.stopall()
 
-                def test_its_own_home_still(self):
-                    self.assertEqual((os.environ["DAEMONS_HOME"], metronome.HOME, caretaker.HOME), (str(HOME), HOME, HOME))
+                def test_all_of_it_still(self):
+                    self.assertEqual([os.environ.get(v) for v in ("DAEMONS_HOME", "REDMINE_ENV", "DAEMONS_ORG")], [str(HOME), os.devnull, "first"])
+                    self.assertEqual((metronome.HOME, caretaker.HOME, tickets.ENV), (HOME, HOME, Path(os.devnull)))
             """))
         (d / "test_later.py").write_text(textwrap.dedent("""\
             import os, unittest
             from pathlib import Path
-            import caretaker, metronome
+            import caretaker, metronome, tickets
 
             class Later(unittest.TestCase):
-                def test_the_real_home_again(self):
-                    self.assertIsNone(os.environ.get("DAEMONS_HOME"))   # never assertNotIn: it prints the whole environment
-                    self.assertEqual((metronome.HOME, caretaker.HOME), (Path.home() / ".daemons",) * 2)
+                def test_none_of_it_again(self):   # never assertNotIn(..., os.environ): it prints the whole environment
+                    self.assertEqual([os.environ.get(v) for v in ("DAEMONS_HOME", "REDMINE_ENV", "DAEMONS_ORG")], [None] * 3)
+                    self.assertEqual((metronome.HOME, caretaker.HOME, tickets.ENV), (Path.home() / ".daemons",) * 2 + (Path.home() / ".redmine.env",))
             """))
         run, home = child(["-m", "unittest", "-v", "test_first", "test_later"], cwd=d)
         self.assertEqual(run.returncode, 0, run.stderr)
