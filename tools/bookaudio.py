@@ -116,7 +116,7 @@ UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the 
 RATE = {"textbook": "48k", "companion": "48k",   # long books a little lighter, under GitHub's 50 MB; the rest 64k
         "sung": "32k"}                            # four hundred songs, hours long: under GitHub's 100 MB
 #  the same words recorded again (a verse sung again keeps its id): a new take, so a phone that kept the old one fetches it
-TAKE = {"sung": 3}
+TAKE = {"sung": 4}
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back
 SEAL_INSIDE = "sealed"            # the names a closed zip shows (sealed.mp3, sealed.chapters.json): they say nothing
