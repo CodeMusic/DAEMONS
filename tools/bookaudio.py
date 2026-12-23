@@ -115,6 +115,8 @@ KIT = ("lore", "daemicom", "familiars", "talismans")   # T-622: the DAEMICOM's f
 UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf"}
 RATE = {"textbook": "48k", "companion": "48k",   # long books a little lighter, under GitHub's 50 MB; the rest 64k
         "sung": "32k"}                            # four hundred songs, hours long: under GitHub's 100 MB
+#  the same words recorded again (a verse sung again keeps its id): a new take, so a phone that kept the old one fetches it
+TAKE = {"sung": 4}
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back
 SEAL_INSIDE = "sealed"            # the names a closed zip shows (sealed.mp3, sealed.chapters.json): they say nothing
@@ -485,7 +487,8 @@ def sources(book, voice):
     lines = script(book)
     songs = iter(singsong.ids_many([sung(text) for kind, _, text in lines if kind == "song"]))
     said = [(kind, title, next(songs) if kind == "song" else speakable(text)) for kind, title, text in lines]
-    return hashlib.sha256(json.dumps([said, VOICES[voice]], sort_keys=True).encode()).hexdigest()[:16]
+    made = [said, VOICES[voice]] + ([TAKE[book]] if book in TAKE else [])
+    return hashlib.sha256(json.dumps(made, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def recorded(book, out_dir):

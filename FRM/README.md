@@ -203,6 +203,15 @@ Feedback while any question in it waits, which is where `asked` looks. EUDAIMONI
 AGENTS TALKING (E-31) and THE QUESTION (E-30, which reads the new heading too and never takes a question between channels
 for the user's). The old heading, `**A question for the user**`, still reads as a question for the user.
 
+**Made by T-902 on 21 December 2026**: an answer the user gives a channel's session, picked from a question there or
+said in their own words, is written down with `tickets.py answer T-n --lane L --user --how choice|words --choice "..."`.
+The note is headed as the dashboard's is, `**The user's answer** (*the user, day, by multiple choice in a Claude
+session; recorded by channel L, session ...*)`, and is written with the sessions' own account, never a channel's, so it
+reads as the user's. When several questions wait it carries one numbered line for each, since one note after them
+answers them all. The ticket moves on as an answer does. It is only for an answer given in that session, never one read
+from a ticket, a file or another session's message: a session with no CLAUDE_CODE_SESSION_ID, one nobody is at, or one
+THE METRONOME woke is refused.
+
 **CONSULTS, made by T-844 to T-847 on 15 December 2026** (the design: `docs/superpowers/specs/2026-12-13-lane-consults-design.md`):
 a channel that is unsure asks the channel that has worked here before. `tickets.py whoknows T-n --lane L` scores every other
 channel's tickets closed in the last 90 days against this one, by the files both touched (3 each), the folders (1 each),
@@ -227,7 +236,7 @@ consults open on a ticket at most, one to a channel. Off the tailnet `whoknows` 
 2. **Reviewed.** Each answers `tickets.py answer T-n --lane theirs --choice Approve`, or `--choice "Changes needed" --text
    "..."`, which sends the ticket back to In Progress. Asking again, or pushing to the pull request, starts a new round.
    A review stuck with a channel that can't be woken is handed to the next in turn; the other's answer stands.
-3. **Signed.** With both approvals its Field's Conductor is asked: *Ready to merge*, or *Not yet* with what is missing. The
+3. **Signed.** With both approvals its Field's Conductor is asked (of several, whoever was asked longest ago, never its own work): *Ready to merge*, or *Not yet* with what is missing. The
    Conductor's own work, or a Field whose Conductor can't be woken, is signed by another Field's Conductor.
 4. **Merged.** It then waits on EUDAIMONIA's READY TO MERGE (`/ready`) for the user's click. With **AUTO MERGE** on there (off
    until the user turns it on, and only a person signed in as an admin can), `tools/reviews.py` merges it instead, at
@@ -309,7 +318,7 @@ merging, never to starting things.
 | | |
 |---|---|
 | How much the channels do alone | **Wake and work, the user approves.** A channel wakes when its work is ready or a question it asked is answered; it builds, tests, commits to a branch, opens a PR and waits in WAITING ON YOU. The user answers and merges. |
-| What a woken channel runs on | **Subscription sessions**: desktop Claude Code sessions on roverbyteseer, under the subscription. Not the API sandbox (E-16's reviewer keeps it), not the Tiiny. |
+| What a woken channel runs on | **Subscription sessions**: desktop Claude Code sessions on roverbyteseer, under the subscription. Not the API sandbox (E-16's reviewer keeps it), not the Tiiny. Since E-152, also any harness the user sets up and gives a channel to (*Other harnesses*, below) |
 | How a channel is woken | **A scheduled task in the desktop app** (not launchd with headless `claude -p`, which would hide the channels from the sidebar; not one long-running session, which grows and folds) |
 
 E-38's limits hold unchanged: money, publishing, writing to a real website, a workflow going live and **a merge**
@@ -346,11 +355,16 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
   or more waiting on the user (back-pressure: the channels never outrun the user's review; new work only, since an answer or a
   review is how those PRs get finished); the day's cap is reached;
   or the subscription is too full; or it is outside THE COMPANY's working days and hours, set on EUDAIMONIA (E-88:
-  "outside working hours", for every channel). **FERMATA**, above those hours, keeps the daemons working until their
+  "outside working hours", for every channel but one with days and hours of its own, E-149). **FERMATA**, above those hours, keeps the daemons working until their
   tickets are done whatever the day or hour; it lifts the clock only, never STOP, the usage limits or the throttle. **Defaults (DRAFT, the builder's to tune):** at most two channel sessions at once,
   twenty wakes a day for every channel together, reviews and answers counted (the user, 2026-12-17; WAKES A DAY on EUDAIMONIA's THE COMPANY, the last it gave
   kept for when the site is unreachable), none while the 5-hour use is above 60% or the week's at its USAGE CAP or the usage credits at their CREDIT USAGE CAP, both set on EUDAIMONIA's THE COMPANY
   (E-88; 95% each until changed; with the site unreachable, the last caps it gave). FERMATA lifts neither.
+- **A channel's own settings** (E-149, on its page in EUDAIMONIA's SETTINGS): its days and hours, even ones when the company
+  is closed; a FERMATA of its own; and a limit below the company's, at a percent of the plan's week or of the credits (both
+  are the whole plan's, since Claude does not say how much one channel used) or a number of wakes a day. While a Claude
+  session linked to it is open, heard from in the last three hours, no second one is woken beside it. One the user removed
+  is *retired*: never woken, its tickets left as they are. OFF DUTY, pressed by hand, still sends every channel home.
 - **The engine is one checkout.** `engineGba`, `engine` and `engineAi` are shared by every worktree, so at most one
   running channel may touch an engine (game, story, audio and art, or any ticket whose Where names one) at a time.
 - `metronome.py tidy` moves what needs no thinking: a merged PR whose ticket is reviewed is closed with its commits;
@@ -382,6 +396,33 @@ that each take whichever channel is due are 96, and two is the most that may run
 It never merges, never pushes to `main` or `context-content`, never releases, never edits `docs/private/`, and
 follows CLAUDE.md's standing rules as any session does. A review asked of the channel is the same brief with step 3
 replaced by reading the diff and answering Approve or Changes needed.
+
+### Other harnesses (E-152; the user, 2026-12-21; DRAFT)
+
+A channel may be worked by something other than Claude: OpenRouter, any OpenAI-compatible address, Ollama or LM Studio, set
+up on EUDAIMONIA under HARNESSES and chosen on the channel's page. The user's four answers, by multiple choice:
+
+| | |
+|---|---|
+| What one may do | **Chosen for each.** A new one answers consults, questions and reviews only. CHANGES CODE, ticked on its page, lets it take tickets and open pull requests |
+| What its commands are shut in | **macOS's own sandbox**: no internet, nothing of the user's to read, and only its own copy of the repository to write in |
+| What starts it | **THE METRONOME.** STOP, working hours, FERMATA, the wakes a day, two at once and one at the engine all hold. Claude's usage and credit caps don't, since it uses none of that plan |
+| What it may spend | **MOST A DAY, from $0.** Nothing that costs money runs until the user types an amount. Its real cost is counted, and it stops there |
+
+- **It is woken once its TEST has passed**, and while some of its day is left if it costs money; `due` says why when it is not. An
+  OpenAI-compatible address needs its prices typed, 0 if it is free.
+  When EUDAIMONIA can't be reached, only a free one is. One harness works one channel at a time.
+- **`metronome.py due --take` starts its run** (`tools/harness.py`) and goes on; the run that called it still becomes a Claude
+  channel's session, if one is due. So nothing is woken while the Claude app is closed.
+- **The run is a program** (EUDAIMONIA's `src/harness_main.ts`). It asks the model, does what it asks inside the sandbox, and does everything
+  that counts itself: it holds the key, beats and heeds STOP, runs the tests against the branch the work goes into, writes the commit, pushes
+  `lane/<lane>/<ticket>`, opens the pull request and asks for the review. Tests it broke go back to the model, three times at most.
+- **It asks for STOP before anything leaves the machine**, and where it can't ask, it stops. Its lock names the run (`harness.py beat LANE
+  HARNESS RUN`, `metronome.py release LANE --run RUN`), so one that slept through its hour touches nobody else's.
+- **It signs nothing and merges nothing**, and a sign-off is never put to its channel. Its changes go through the same two reviewers, a Conductor and
+  the user. It is given no letters and nothing of `docs/private/`. An outside harness is sent the ticket, its notes and the files it reads.
+- What it wrote names the harness and its model: the note, the commit and the pull request. What was said is kept two weeks on roverbyteseer,
+  in EUDAIMONIA's `data/harness/`.
 
 ### Settings (the user, 2026-12-06)
 

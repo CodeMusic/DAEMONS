@@ -10,9 +10,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-os.environ["PUSH_STATE"] = str(Path(tempfile.mkdtemp()) / "state.json")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import push as p  # noqa: E402
+import testhome  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(PUSH_STATE=str(Path(tempfile.mkdtemp()) / "state.json"))   # never the real push's state (T-913)
+
 
 REAL = json.loads(p.PLAN.read_text())
 STEPS = [{"id": "a", "part": 1, "run": "true"}, {"id": "b", "part": 2, "run": "test -e \"$PUSH_STATE.ok\""},

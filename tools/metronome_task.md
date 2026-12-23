@@ -12,9 +12,10 @@ You start in the shared checkout, `~/Projects/DAEMONS`. Never edit in it or swit
    `python3 tools/metronome.py due --take --usage-week P`, P being "Weekly · all models", with `--usage-5h P` too where the
    plan has a 5-hour window. Add `--usage-credit C`, C being `plan.extraUsage.percentUsed`, only when
    `plan.extraUsage.enabled` is true and that percent is there; otherwise leave `--usage-credit` out (there is then no
-   credit check). If the week's use could not be read, leave `--usage-week` out: nobody is woken.
+   credit check). If the week's use could not be read, leave `--usage-week` out: no Claude channel is woken.
 4. If it says `"refine"`, do refinement's apply first, and then GAMEPLAN's; if it says `"gameplan"`, do GAMEPLAN's (both below).
-5. If `"wake"` is empty, end at once, in one line. Keep no task list.
+5. `"started"` names the channels another harness works (E-152). Their runs are going already, in the background, and look after
+   themselves: do nothing for them. If `"wake"` is empty, end at once, in one line. Keep no task list.
 6. Otherwise it names one lane, whose lock is now taken. Give this session its `session_title`
    (`mcp__ccd_session_mgmt__set_session_title`), make your own worktree with `EnterWorktree`, and follow its `prompt`. If you
    cannot begin, `python3 tools/metronome.py release LANE --not-started` and end.

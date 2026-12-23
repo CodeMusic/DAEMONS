@@ -2,17 +2,22 @@
 """python3 tools/test_oneone.py -- T-839: the 1:1s: when they fall, who meets whom, and the shape of what is written."""
 import datetime
 import json
-import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oneone as oo  # noqa: E402
 import syncup as su  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
+
 from test_brief import ISSUES  # noqa: E402
 
 D = datetime.date
@@ -45,6 +50,12 @@ class OneOne(unittest.TestCase):
         self.assertEqual((o["week"], o["day"], o["live"], o["group"]), (1, 2, False, "CONDUCTORS"))
         self.assertIn("The game lane's own work", o["briefs"]["report"])
         self.assertIn("The Worlds Field, as its Conductor sees it", o["briefs"]["manager"])
+
+    def test_a_daemon_navigator_brings_the_whole_cycle(self):   # E-147
+        line = {"report": "game", "manager": "hub", "group": "NAVIGATORS"}
+        o = oo.make(line, ISSUES, D(2026, 12, 22), tk.frm_named("R2C1F"), NOW, {}, think=lambda s, u: TALK.replace("audio:", "hub:"))
+        self.assertEqual((o["live"], o["briefs"]["manager"]), (False, oo.brief_of(ISSUES, "navigator", NOW, {}, tk.frm_named("R2C1F"))))
+        self.assertTrue(o["lines"])
 
     def test_with_a_person_only_the_opener(self):
         line = {"report": "game", "manager": "navigator", "group": "NAVIGATORS"}

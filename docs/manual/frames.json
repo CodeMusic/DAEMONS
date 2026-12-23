@@ -220,6 +220,15 @@
     1018,
     1352
    ]
+  },
+  "daemicom": {
+   "from": "qa/screenshots/2026-12-07/7Dec2026 - T622 - four books beside the bedroom console - 23.png",
+   "crop": [
+    0,
+    240,
+    1080,
+    480
+   ]
   }
  }
 }

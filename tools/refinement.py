@@ -50,8 +50,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PACE_FROM = datetime.date(2026, 11, 18)   # the day after the cut-over's mass closes (T-581)
 CYCLE_MOST = 6                            # a lane's new tickets, for each of the cycle's weeks
 # FRM/statuses.json (T-757): the backlogs refinement sorts, and the statuses that carry over from the cycle before
-OPEN_PLACES = tuple(s["name"] for s in reversed(tk.STATUSES) if s.get("groom") == "place")
-CARRIED = tuple(s["name"] for s in tk.STATUSES if s.get("groom") == "carry")
+OPEN_PLACES = tuple(s["name"] for s in reversed(tk.STATUSES) if s.get("refine") == "place")
+CARRIED = tuple(s["name"] for s in tk.STATUSES if s.get("refine") == "carry")
 PRIORITY = {"Urgent": 0, "High": 1, "Normal": 2, "Low": 3}
 PLANNED_FROM = "R2C2F"                    # T-894: from here a cycle's picks wait in the Cycle Backlog for GAMEPLAN
 DATE = re.compile(r"20\d\d-\d\d-\d\d")

@@ -11,10 +11,11 @@ The user (2026-11-23): the full book's recording "is not just the reading, but a
 companion seer/singing, :4003). The parts, their words and the recipe are the companion's own (server/src/machine/
 sungverses.ts sungParts and sungId, psyche/voices.ts voiceRecipe), read by running that code, so the book sings exactly
 what the app does. Each part is asked of the door once and kept under ~/.cache/daemons/singsong/shelf by everything it
-is sung from; the music is gensongs.render, as tools/gensung.py lays it. tools/bookaudio.py calls whole() for a line
-of kind "song". The door's key is LiteLLM's: LITELLM_KEY, else the companion's seer/.seer. Never printed. DRAFT.
+is sung from; a take the door no longer gives is kept in audio/sung-kept and put on the shelf first. The music is
+gensongs.render, as tools/gensung.py lays it. tools/bookaudio.py calls whole() for a line of kind "song". The door's
+key is LiteLLM's: LITELLM_KEY, else the companion's seer/.seer. Never printed. DRAFT.
 """
-import hashlib, json, os, subprocess, sys, tempfile
+import hashlib, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +29,7 @@ SERVER = os.path.join(COMPANION, "server")
 CACHE = os.environ.get("SINGSONG_CACHE", os.path.expanduser("~/.cache/daemons/singsong"))
 DOOR = os.environ.get("SING_URL", "http://127.0.0.1:4003")
 MUSIC_LEVEL, VOICE_LEVEL = 0.55, 1.0      # mix.py's, which made roverbyte_hub.mp3; the voice comes normalised to 0.85
+KEPT = os.path.join(ROOT, "audio", "sung-kept")   # takes the door no longer gives: kept.json, and <id>.m4a for each
 
 #  The companion's own code, run: a species' sung parts in its own voice, each asked of the door when not kept.
 TS = r"""
@@ -73,11 +75,40 @@ def key():
     return k
 
 
+def keep(shelf):
+    """Each take in audio/sung-kept is put on the shelf as sung, so the door is never asked for it again."""
+    try:
+        rows = json.load(open(os.path.join(KEPT, "kept.json"), encoding="utf-8"))
+    except OSError:
+        return
+    path = os.path.join(shelf, "sung.json")
+    try:
+        sung = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        sung = []
+    moved = False
+    for row in rows:
+        src, dst = os.path.join(KEPT, row["id"] + ".m4a"), os.path.join(shelf, row["id"] + ".m4a")
+        have = next((x for x in sung if x["id"] == row["id"]), None)
+        if have and have["state"] == "ready" and os.path.exists(dst) and open(dst, "rb").read() == open(src, "rb").read():
+            continue
+        shutil.copyfile(src, dst)
+        sung = [x for x in sung if x["id"] != row["id"]] + [{
+            "id": row["id"], "part": row["part"], "species": row["species"], "state": "ready", "asked": row["asked"],
+            "made": row["made"], "seconds": row["seconds"], "bytes": os.path.getsize(dst), "played": None}]
+        moved = True
+    if moved:
+        json.dump(sung, open(path + ".tmp", "w", encoding="utf-8"), indent=1)
+        os.replace(path + ".tmp", path)
+
+
 def song(species, shiny=False, ask=True, own=False):
     """The companion's word on a species' song: {species, name, recipe, parts: [{name, bpm, ring, notes, sung, id, ...}]}.
     With ask, every part is sung (or found kept) first, and each carries its file. With own, its own verse alone."""
     shelf = os.path.join(CACHE, "shelf")
     os.makedirs(shelf, exist_ok=True)
+    if ask:
+        keep(shelf)
     with tempfile.NamedTemporaryFile("w", suffix=".mts", dir=SERVER, prefix=".singsong-", delete=False) as f:
         f.write(TS % {"server": SERVER})
     try:

@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """Tests for GAMEPLAN (T-894): the votes as a model writes them, what is in the cycle, TEMPO, and what fits."""
 import datetime
-import os
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gameplan as g  # noqa: E402
 import metronome as m  # noqa: E402
 import refinement  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 CY, PREV = tk.frm_named("R2C2F"), tk.frm_named("R2C1F")
 UTC = datetime.timezone.utc
@@ -126,9 +131,9 @@ class TheMonday(unittest.TestCase):
 
     def test_the_metronome_holds_it_after_refinement_once(self):
         self.assertIsNone(m.to_plan("R2C2F", {}))
-        self.assertEqual(m.to_plan("R2C2F", {"groomed": ["R2C2F"]}), "R2C2F")
-        self.assertIsNone(m.to_plan("R2C2F", {"groomed": ["R2C2F"], "planned": ["R2C2F"]}))
-        self.assertIsNone(m.to_plan("R2C1F", {"groomed": ["R2C1F"]}))
+        self.assertEqual(m.to_plan("R2C2F", {"refined": ["R2C2F"]}), "R2C2F")
+        self.assertIsNone(m.to_plan("R2C2F", {"refined": ["R2C2F"], "planned": ["R2C2F"]}))
+        self.assertIsNone(m.to_plan("R2C1F", {"refined": ["R2C1F"]}))
 
 
 class Refinement(unittest.TestCase):

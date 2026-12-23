@@ -40,7 +40,7 @@ SR = 24000
 GAP, TURN = 0.45, 0.8                                       # between one voice's lines, and between two voices
 SAID = {"ops": "operations", "pi-zero": "pie zero", "esp32": "E S P thirty-two", "docs": "documents", "app": "app"}
 
-HOUSEKEEPING = re.compile(r"\s*(Into R\d|Claimed by|Groomed|Moved|Assigned)", re.I)   # filing a ticket is not working on it
+HOUSEKEEPING = re.compile(r"\s*(Into R\d|Claimed by|Refined|Moved|Assigned)", re.I)   # filing a ticket is not working on it
 
 TS = r"""
 import { personaOf, personaVoice, speciesFacts } from "%(server)s/src/psyche/personaof.ts";

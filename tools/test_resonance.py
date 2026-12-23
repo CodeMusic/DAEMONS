@@ -9,10 +9,22 @@ import sys
 import unittest
 from pathlib import Path
 
-os.environ["DAEMONS_ORG"] = "first"   # the org as first named, never the site's
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import resonance as rs  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    """No key (T-909) and the org as first named, never the site's (T-911), while this file's tests run and only then
+    (testhome): a call that is not mocked fails here, and never reaches PRAXIS or the site."""
+    testhome.environ(REDMINE_ENV=os.devnull, DAEMONS_ORG="first")
+
+
+class NoKey(unittest.TestCase):
+    def test_it_has_no_key_while_its_tests_run(self):
+        self.assertEqual((tk.ENV, os.environ["REDMINE_ENV"]), (Path(os.devnull), os.devnull))
+
 
 CY = tk.frm_named("R1C2F")                 # 7 to 13 December 2026
 VERSIONS = {1: "R1C1F", 2: "R1C2F"}
@@ -43,10 +55,10 @@ def issue(n, lane, title, created, status, moves=(), version=None, closed=None):
 
 def world():
     return [
-        # groomed into the cycle before it began, claimed Monday 9:00, closed Monday 13:00 (SUSTAIN 4h)
+        # refined into the cycle before it began, claimed Monday 9:00, closed Monday 13:00 (SUSTAIN 4h)
         issue(1, "game", "the bridge's music", at(1), "Closed", [(at(6), "version", None, "R1C2F"),
               (at(7, 9), "Backlog", "In progress"), (at(7, 13), "In progress", "Closed")], "R1C2F", at(7, 13)),
-        # groomed, never closed: PITCH 1 of 2
+        # refined, never closed: PITCH 1 of 2
         issue(2, "game", "the pier", at(1), "In progress", [(at(6), "version", None, "R1C2F"),
               (at(8), "Backlog", "In progress")], "R1C2F"),
         # joined after it began (an OVERTONE), a bug, closed, then opened again (an ECHO) and closed again
@@ -85,7 +97,7 @@ class Numbers(unittest.TestCase):
         self.assertEqual(self.r["lanes"]["game"]["ring"]["days"], round((6 * 24 + 4) / 24, 1))
 
     def test_pitch_overtones_ties(self):
-        self.assertEqual(sorted(self.u["pitch"]["groomed"]), ["T-1", "T-2"])
+        self.assertEqual(sorted(self.u["pitch"]["refined"]), ["T-1", "T-2"])
         self.assertEqual(self.u["pitch"]["share"], 0.5)
         self.assertEqual(self.u["overtones"]["tickets"], ["T-3", "T-4"])  # T-4 moved in on Monday morning, after it began
         self.assertEqual(self.u["ties"]["in"], ["T-4"])
@@ -288,7 +300,7 @@ class OnTheExport(unittest.TestCase):
     @unittest.skipUnless(rs.EXPORT.exists(), "no export here")
     def test_the_real_export_counts_without_trouble(self):
         issues, vs, sts = rs.load_export()
-        r = rs.resonance(issues, vs, sts, CY, NOW)
+        r = rs.resonance(issues, vs, sts, CY, NOW, 2)   # the dial given: never asked of the site, nor kept in ~/.daemons
         self.assertEqual(set(r["fields"]), set(rs.FIELDS))
         json.dumps(r)
 

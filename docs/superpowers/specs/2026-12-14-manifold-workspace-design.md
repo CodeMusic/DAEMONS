@@ -347,7 +347,7 @@ user's yes.
 
 A proposal may ask for **a change to a tool**, not only a norm: a template, a new kind of block, a field on a ticket,
 a ritual that needs code. **A culture can decide that it wants it; it cannot build it by itself.** A passed tool
-proposal becomes a ticket in Backlog, with the culture as its asker, and goes the ticket's way (grooming, the user's
+proposal becomes a ticket in Backlog, with the culture as its asker, and goes the ticket's way (refinement, the user's
 picks) like any other. So the tools grow where the cultures push, and the user still holds the road.
 
 **The game too** (the user: "the game and culture self develop"): the game's own direction grows through LATENT and

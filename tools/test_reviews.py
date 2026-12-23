@@ -2,26 +2,34 @@
 """python3 tools/test_reviews.py -- from Code Review to merged, on fixtures: no PRAXIS, no GitHub (T-896)."""
 import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
-os.environ["DAEMONS_ORG"] = "first"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews as r  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
 
-os.environ["REDMINE_ENV"] = os.devnull   # no key: a call that is not mocked fails here, and never reaches PRAXIS
-tk.ENV = Path(os.devnull)
+
+def setUpModule():
+    """A home of its own (T-910), no key (T-909) and the org as first named, never the site's (T-911), while this
+    file's tests run and only then (testhome): a call that is not mocked fails here, and never reaches PRAXIS."""
+    testhome.isolate()
+    testhome.environ(REDMINE_ENV=os.devnull, DAEMONS_ORG="first")
+
+
+class NoKey(unittest.TestCase):
+    def test_it_has_no_key_while_its_tests_run(self):
+        self.assertEqual((tk.ENV, os.environ["REDMINE_ENV"]), (Path(os.devnull), os.devnull))
+
 
 LANES = {l: n for n, l in enumerate(["app", "art", "audio", "docs", "game", "hub", "ops", "playground", "story"], 1)}
 BY_USER = {u: l for l, u in LANES.items()}
 HEAD = "abc1234def" + "0" * 30
 FIELD_OF = {"game": "Worlds", "story": "Worlds", "audio": "Worlds", "hub": "Platform", "docs": "Platform", "ops": "Platform", "playground": "Platform", "art": "Appearances", "app": "Companions"}
-LEADS = {"Worlds": "game", "Platform": "ops", "Appearances": "art", "Companions": "app"}
+LEADS = {"Worlds": ["game"], "Platform": ["ops"], "Appearances": ["art"], "Companions": ["app"]}
 CAN = set(LANES) - {"app"}
 
 
@@ -76,7 +84,7 @@ class Turns(unittest.TestCase):
     def test_everyone_gets_a_turn(self):
         asked, seen = {}, []
         with mock.patch.object(r, "wakeable", return_value=(CAN, set())), mock.patch.object(tk, "lane_ids", return_value=LANES), \
-                mock.patch.object(r, "last_asked", side_effect=lambda *a: dict(asked)), mock.patch.object(r.org, "CONDUCTORS", LEADS), mock.patch.object(r.org, "FIELD_OF", FIELD_OF):
+                mock.patch.object(r, "last_asked", side_effect=lambda *a: dict(asked)), mock.patch.object(r.org, "SIGNERS", LEADS), mock.patch.object(r.org, "FIELD_OF", FIELD_OF):
             for n in range(4):
                 pair = r.reviewers(None, f"T-{n}", "hub", [], [])
                 self.assertFalse({"hub", "app"} & set(pair))
@@ -96,6 +104,14 @@ class Turns(unittest.TestCase):
         self.assertIn(who("app"), {"game", "art", "ops"})
         self.assertNotEqual(who("hub", said=["ops"]), "ops")
         self.assertIsNone(who("ops", {"ops", "docs"}))
+
+    def test_any_of_several_conductors_signs(self):   # E-149
+        two = {**LEADS, "Platform": ["ops", "docs"]}
+        who = lambda author, asked=None, said=(), can=CAN | {"docs"}: r.signer(author, can, set(), asked or {}, "T-1", two, FIELD_OF, said)   # noqa: E731
+        self.assertEqual({who("hub", {"ops": "2"}), who("hub", {"docs": "2"})}, {"ops", "docs"})   # whoever was asked longest ago
+        self.assertEqual((who("ops"), who("docs")), ("docs", "ops"))   # never its own, and still its own Field's
+        self.assertEqual(who("hub", said=["ops"]), "docs")
+        self.assertEqual(who("hub", can={"docs", "game"}), "docs")
 
 
 class Rounds(unittest.TestCase):
@@ -158,7 +174,8 @@ class Merging(unittest.TestCase):
 
     def test_the_rules(self):
         for repo, f in (("DAEMONS", "tools/metronome_brief.md"), ("DAEMONS", "tools/metronome.py"), ("DAEMONS", "tools/reviews.py"), ("DAEMONS", "tools/tickets.py"), ("DAEMONS", "FRM/COMPANY.md"),
-                        ("companion", "app/AGENTS.md"), ("companion", "CLAUDE.md"), ("eudaimonia", "src/door.ts"), ("praxis", ".github/workflows/test.yml")):
+                        ("companion", "app/AGENTS.md"), ("companion", "CLAUDE.md"), ("eudaimonia", "src/door.ts"), ("DAEMONS", "tools/harness.py"), ("eudaimonia", "src/harness_walls.ts"), ("eudaimonia", "src/sandbox.ts"), ("praxis", ".github/workflows/test.yml"),
+                        ("praxis", "tools/.claude/skills/x/SKILL.md"), ("companion", "app/.mcp.json")):
             self.assertEqual(r.rules_touched(repo, [f]), [f])
         for repo, f in (("DAEMONS", "docs/TODO.md"), ("DAEMONS", "FRM/R1C2F/plan.md"), ("companion", "tools/tickets.py"), ("eudaimonia", "web/ready.js")):
             self.assertEqual(r.rules_touched(repo, [f]), [])
@@ -184,7 +201,7 @@ class Merging(unittest.TestCase):
         i = issue(*notes)
         with mock.patch.object(tk, "Redmine", side_effect=lambda l: l), mock.patch.object(tk, "lane_ids", return_value=LANES), mock.patch.object(tk, "site", side_effect=site), \
                 mock.patch.object(tk, "find", return_value=({}, i)), mock.patch.object(tk, "waiting_questions", return_value=list(waiting)), mock.patch.object(r, "open_prs", return_value=prs), \
-                mock.patch.object(r, "files_of", return_value=["a.py"]), mock.patch.object(r, "wakeable", return_value=(CAN, set())), mock.patch.object(r.org, "CONDUCTORS", LEADS), \
+                mock.patch.object(r, "files_of", return_value=["a.py"]), mock.patch.object(r, "wakeable", return_value=(CAN, set())), mock.patch.object(r.org, "SIGNERS", LEADS), \
                 mock.patch.object(r.org, "FIELD_OF", FIELD_OF), mock.patch.object(r, "gh", side_effect=lambda *a: calls.append(a) or ""), \
                 mock.patch.object(tk, "update", side_effect=lambda rm, key, change, note: said.append((rm, note))), mock.patch("builtins.print"):
             r.turn(act, m.load_state(0))
@@ -211,6 +228,14 @@ class Merging(unittest.TestCase):
         self.assertEqual(posted[0]["rows"][0]["waits"], ["ops"])
         self.assertEqual(self.run_turn("auto", notes=self.ALL[:4])[1], [])
         self.assertEqual(self.run_turn("auto", notes=self.ALL[:3], prs=[pr(mergeable="CONFLICTING")])[1], [])
+
+    def test_a_harness_other_than_claude_signs_nothing(self):   # E-152
+        house = {"ops": {"id": "provider-1"}}
+        with mock.patch.object(m, "harnessed", return_value=house):
+            _, said, _ = self.run_turn("auto", notes=self.ALL[:3])
+            self.assertNotIn("ops", tk.asks(said[0][1], LANES)["to"])
+            _, said, _ = self.run_turn("auto", notes=self.ALL[:4])   # one asked already, before its harness was changed
+            self.assertEqual((len(said), "ops" in tk.asks(said[0][1], LANES)["to"]), (1, False))
 
     def test_a_stuck_review_is_handed_on_in_its_authors_name(self):
         ask = note("hub", r.review_note(["docs", "app"], ["DAEMONS@abc1234"], ["https://github.com/CodeMusic/DAEMONS/pull/1"]), 1)

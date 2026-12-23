@@ -213,8 +213,8 @@ def measure(tix, cy, now, lanes, dial, prev=None):
     ring_d = [(t.done_at() - t.created).total_seconds() / 86400 for t in closes]
     echoes = [t for t in closes if t.reopened_after(t.done_at()) or any(
         start <= w < until and o in CLOSED and n not in CLOSED for w, o, n in t.status_ev)]
-    groomed = [t for t in tix if t.version_at(start) == cy["name"]]
-    landed = [t for t in groomed if t.done_at() and t.done_at() < until]
+    refined = [t for t in tix if t.version_at(start) == cy["name"]]
+    landed = [t for t in refined if t.done_at() and t.done_at() < until]
     overtones = [t for t in tix if t.version_at(until) == cy["name"] and t.version_at(start) != cy["name"]]
     prev_name = prev["name"] if prev else None
     ties = [t for t in tix if prev_name and any(o == prev_name and n == cy["name"] for _w, o, n in t.version_ev)]
@@ -237,8 +237,8 @@ def measure(tix, cy, now, lanes, dial, prev=None):
         "phrase": {"count": len(closes), "tickets": [t.id for t in closes]},
         "sustain": {"hours": median(claim_h), "of": len(claim_h)},
         "ring": {"days": median(ring_d), "of": len(ring_d)},
-        "pitch": {"share": round(len(landed) / len(groomed), 2) if groomed else None, "landed": [t.id for t in landed],
-                  "groomed": [t.id for t in groomed]},
+        "pitch": {"share": round(len(landed) / len(refined), 2) if refined else None, "landed": [t.id for t in landed],
+                  "refined": [t.id for t in refined]},
         "chord": {"mean": chord, "most": max(chord_vals) if chord_vals else 0, "dial": dial, "over": chord > dial,
                   "held": {k: v for k, v in sorted(held.items()) if v}},
         "ties": {"in": [t.id for t in ties], "out": [t.id for t in open_at_end]},
@@ -288,7 +288,7 @@ def health(m, lanes_n):
         return "TENSE", f"PITCH {round(p * 100)}%, under 70%"
     if ch["over"]:
         return "TENSE", f"CHORD {ch['mean']}, over the dial of {ch['dial']}"
-    scope = len(m["pitch"]["groomed"]) + m["overtones"]["count"]
+    scope = len(m["pitch"]["refined"]) + m["overtones"]["count"]
     if scope and m["overtones"]["count"] / scope > 0.2:
         return "TENSE", f"{m['overtones']['count']} OVERTONES, over a fifth of the cycle"
     return "CONSONANT", "in tune: PITCH, CHORD, RESTS and OVERTONES all within their lines"
@@ -297,12 +297,12 @@ def health(m, lanes_n):
 def over_range(tix, cycles, now, lanes, dial):
     """measure() over several cycles together (a Revolution, or the year). What is dated (PHRASE, SUSTAIN, RING, ECHOES,
     RESPONSE, TIMBRE) is counted over the whole span; what belongs to a cycle (PITCH, TIES, OVERTONES) is each cycle's,
-    added up, so a ticket groomed into two cycles counts in both. TEMPO's mean is closes a week over the span."""
+    added up, so a ticket refined into two cycles counts in both. TEMPO's mean is closes a week over the span."""
     span = {"name": None, "start": cycles[0]["start"], "end": cycles[-1]["end"]}
     m = measure(tix, span, now, lanes, dial)
     each = [measure(tix, c, now, lanes, dial, tk.frm_cycle(c["n"] - 1) if c["n"] > 0 else None) for c in cycles]
-    groomed, landed = ([i for e in each for i in e["pitch"][k]] for k in ("groomed", "landed"))
-    m["pitch"] = {"share": round(len(landed) / len(groomed), 2) if groomed else None, "landed": landed, "groomed": groomed}
+    refined, landed = ([i for e in each for i in e["pitch"][k]] for k in ("refined", "landed"))
+    m["pitch"] = {"share": round(len(landed) / len(refined), 2) if refined else None, "landed": landed, "refined": refined}
     m["ties"] = {"in": [i for e in each for i in e["ties"]["in"]], "out": each[-1]["ties"]["out"]}
     late = [i for e in each for i in e["overtones"]["tickets"]]
     m["overtones"] = {"count": len(late), "tickets": late}
@@ -402,7 +402,7 @@ def summary(res):
             if k in ("swell",):
                 continue
             if isinstance(v, dict):
-                out[k] = {kk: vv for kk, vv in v.items() if kk not in ("tickets", "weeks", "groomed", "landed", "held")}
+                out[k] = {kk: vv for kk, vv in v.items() if kk not in ("tickets", "weeks", "refined", "landed", "held")}
             else:
                 out[k] = v
         return out

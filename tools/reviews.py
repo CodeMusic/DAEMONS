@@ -25,9 +25,9 @@ AWAY = (SystemExit, OSError, http.client.HTTPException, KeyError, TypeError, Att
 APPROVALS = 2   # fewer never merge by themselves
 PASSED, RUNNING = ("SUCCESS", "NEUTRAL", "SKIPPED"), ("", "PENDING", "EXPECTED", "QUEUED", "IN_PROGRESS", "WAITING", "REQUESTED")
 # A change to these needs the user: the daemons' own rules, and what checks them
-RULES = (("", re.compile(r"(^|/)(CLAUDE|AGENTS)\.md$|^\.(github|claude)/")),
-         ("DAEMONS", re.compile(r"^tools/(metronome|reviews|tickets|org)\b[^/]*$|^tools/metronome_[^/]+$|^FRM/((README|COMPANY|DIALS)\.md|dials\.json)$")),
-         ("eudaimonia", re.compile(r"^src/(merges|metronome|door|marks|company_log)\.ts$")))
+RULES = (("", re.compile(r"(^|/)((CLAUDE|AGENTS)\.md|\.mcp\.json)$|(^|/)\.claude/|^\.github/")),
+         ("DAEMONS", re.compile(r"^tools/(metronome|reviews|tickets|org|harness)\b[^/]*$|^tools/metronome_[^/]+$|^FRM/((README|COMPANY|DIALS)\.md|dials\.json)$")),
+         ("eudaimonia", re.compile(r"^src/((merges|metronome|door|marks|company_log)|(harness|sandbox)[a-z_]*)\.ts$")))
 
 
 def rules_touched(repo, files):
@@ -41,6 +41,12 @@ def wakeable(rm):
     mode, unrun = m.settings(rm).get("lanes", "desk"), m.unrun()   # unrun refreshes the org
     can = {l for l in tk.lane_ids(rm) if l in org.FIELD_OF and l not in unrun and not m.stopped(l) and (mode == "every" or l in m.DESK)}
     return can, can & set(m.away_lanes(rm))
+
+
+def may_sign(can):
+    """Of the channels that may be woken, those that may sign: a harness other than Claude signs nothing (E-152)."""
+    import metronome as m
+    return can - set(m.harnessed())
 
 
 def last_asked(rm, waiting):
@@ -63,11 +69,12 @@ def in_turn(can, away, asked, key):
 
 
 def signer(author, can, away, asked, key, conductors, field_of, said=()):
-    """Pure: who signs a channel's change: its Field's Conductor, or for a Conductor's own change (or one nobody can wake)
-    another Field's. None when no Conductor can. `said`: those asked already who did not answer."""
-    ok = [l for l in conductors.values() if l in can and l != author and l not in said]
-    lead = conductors.get(field_of.get(author))
-    return lead if lead in ok else next((l for l in in_turn(can, away, asked, key) if l in ok), None)
+    """Pure: who signs a channel's change: a Conductor of its Field, in turn where it has several (E-149), or for its only
+    Conductor's own change (or one nobody can wake) another Field's. None when no Conductor can. `conductors`: {Field: its
+    Conductors' lanes}. `said`: those asked already who did not answer."""
+    ok = [l for l in in_turn(can, away, asked, key) if l != author and l not in said and any(l in ls for ls in conductors.values())]
+    home = conductors.get(field_of.get(author), ())
+    return next((l for l in ok if l in home), ok[0] if ok else None)
 
 
 def reviewers(rm, key, author, named, waiting):
@@ -86,7 +93,7 @@ def reviewers(rm, key, author, named, waiting):
     if len(picked) == 2:
         return picked
     (can, away), asked = wakeable(rm), last_asked(rm, waiting)
-    signs = signer(author, can, away, asked, key, org.CONDUCTORS, org.FIELD_OF)
+    signs = signer(author, may_sign(can), away, asked, key, org.SIGNERS, org.FIELD_OF)
     order = [l for l in in_turn(can, away, asked, key) if l != author and l not in picked]
     return picked + sorted(order, key=lambda l: l == signs)[:2 - len(picked)]
 
@@ -285,7 +292,7 @@ def turn(act, state, running=()):
             continue
         lanes = tk.lane_ids(rm)
         tried = {x for j in issue.get("journals", []) for a in [tk.asks(j.get("notes"), lanes)] if a and a["choices"] == tk.REVIEW_CHOICES for x in a["to"]}
-        signs = signer(q["from"], can, away, asked, key, org.CONDUCTORS, org.FIELD_OF)
+        signs = signer(q["from"], may_sign(can), away, asked, key, org.SIGNERS, org.FIELD_OF)
         to = next((l for l in sorted(in_turn(can, away, asked, key), key=lambda l: l == signs) if l != q["from"] and l not in tried), None)
         commits = re.findall(r"[\w.-]+@[0-9a-f]{7,40}\b", q["words"])
         if not to or not commits:
@@ -306,9 +313,9 @@ def turn(act, state, running=()):
             continue
         issue, prs, qs = held[row["ticket"]]
         old = next((q for q in qs if q["choices"] == tk.SIGN_CHOICES), None)
-        if row["waits"] and not stuck(old, row["ticket"], can, state["wakes"], m.TRIES, running):
+        if row["waits"] and not stuck(old, row["ticket"], may_sign(can), state["wakes"], m.TRIES, running):
             continue
-        to = signer(row["lane"], can, away, {}, row["ticket"], org.CONDUCTORS, org.FIELD_OF, [old["to"]] if row["waits"] else ())
+        to = signer(row["lane"], may_sign(can), away, {}, row["ticket"], org.SIGNERS, org.FIELD_OF, [old["to"]] if row["waits"] else ())
         if not to:
             row.update(state="ready", waits=[], rules=row["rules"] + ["No Conductor can be woken to sign it"])
             continue

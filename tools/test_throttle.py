@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """python3 tools/test_throttle.py -- the governor's arithmetic and how it finds sessions; nothing is paused."""
-import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import testhome  # noqa: E402
 import throttle as t  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+
 
 CLI = "/Users/x/Library/Application Support/Claude/claude-code/2.1.335/b/claude.app/Contents/MacOS/claude"
 
