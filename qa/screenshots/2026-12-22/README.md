@@ -19,3 +19,27 @@ C-577: the same made-up portraits made to speak by the real renderer -- the mout
 C-577: a made-up portrait saved as a phone's HEIC, made to speak on the real hub (the hub's own ffmpeg cannot open HEIC; THE MESH found a machine that does). No face reader is on there yet, so its mouth is the seeing model's guess: a little left of the lips
 
 ![22Dec2026 - C577 - a heic portrait speaks on the hub - 3](22Dec2026%20-%20C577%20-%20a%20heic%20portrait%20speaks%20on%20the%20hub%20-%203.png)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 6
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 6](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%206.jpg)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 7
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 7](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%207.jpg)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 8
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 8](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%208.jpg)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 9
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 9](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%209.jpg)
