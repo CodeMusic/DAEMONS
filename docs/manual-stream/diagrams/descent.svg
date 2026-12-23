@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 244" font-family="Gill Sans, Gill Sans MT, Avenir Next, Helvetica Neue, sans-serif">
+  <!-- THE STREAM: gradient descent on an error curve, with a shallower local minimum -->
+<path d="M52.0 24.0 L52.0 208.0" stroke="#1b1c20" stroke-width="1.2" fill="none"/>
+<path d="M48.0 208.0 L506.0 208.0" stroke="#1b1c20" stroke-width="1.2" fill="none"/>
+<text x="18.0" y="118.0" font-size="11" fill="#5b5d66" text-anchor="middle" font-weight="600" transform="rotate(-90 18 118)">error</text>
+<text x="276.0" y="232.0" font-size="11" fill="#5b5d66" text-anchor="middle" font-weight="600">setting of the system</text>
+<path d="M52.0 40.0 L54.2 40.5 L56.5 41.0 L58.7 41.5 L61.0 42.0 L63.2 42.5 L65.4 43.0 L67.7 43.6 L69.9 44.1 L72.2 44.7 L74.4 45.3 L76.6 45.9 L78.9 46.5 L81.1 47.2 L83.4 47.9 L85.6 48.6 L87.8 49.3 L90.1 50.1 L92.3 51.0 L94.6 51.8 L96.8 52.7 L99.0 53.7 L101.3 54.7 L103.5 55.8 L105.8 56.9 L108.0 58.1 L110.2 59.3 L112.5 60.6 L114.7 62.0 L117.0 63.5 L119.2 65.0 L121.4 66.7 L123.7 68.4 L125.9 70.2 L128.2 72.1 L130.4 74.0 L132.6 76.1 L134.9 78.3 L137.1 80.6 L139.4 82.9 L141.6 85.4 L143.8 87.9 L146.1 90.6 L148.3 93.3 L150.6 96.1 L152.8 99.1 L155.0 102.1 L157.3 105.1 L159.5 108.3 L161.8 111.5 L164.0 114.8 L166.2 118.1 L168.5 121.5 L170.7 124.9 L173.0 128.4 L175.2 131.8 L177.4 135.3 L179.7 138.8 L181.9 142.2 L184.2 145.6 L186.4 149.0 L188.6 152.3 L190.9 155.6 L193.1 158.8 L195.4 161.8 L197.6 164.8 L199.8 167.7 L202.1 170.4 L204.3 173.0 L206.6 175.5 L208.8 177.7 L211.0 179.8 L213.3 181.7 L215.5 183.5 L217.8 185.0 L220.0 186.3 L222.2 187.4 L224.5 188.3 L226.7 188.9 L229.0 189.4 L231.2 189.6 L233.4 189.5 L235.7 189.3 L237.9 188.8 L240.2 188.1 L242.4 187.1 L244.6 186.0 L246.9 184.6 L249.1 183.1 L251.4 181.3 L253.6 179.4 L255.8 177.3 L258.1 175.0 L260.3 172.6 L262.6 170.0 L264.8 167.3 L267.0 164.5 L269.3 161.6 L271.5 158.6 L273.8 155.5 L276.0 152.3 L278.2 149.1 L280.5 145.9 L282.7 142.6 L285.0 139.3 L287.2 136.0 L289.4 132.7 L291.7 129.4 L293.9 126.2 L296.2 123.0 L298.4 119.8 L300.6 116.7 L302.9 113.6 L305.1 110.6 L307.4 107.7 L309.6 104.9 L311.8 102.2 L314.1 99.5 L316.3 96.9 L318.6 94.5 L320.8 92.1 L323.0 89.9 L325.3 87.7 L327.5 85.7 L329.8 83.7 L332.0 81.9 L334.2 80.2 L336.5 78.6 L338.7 77.1 L341.0 75.8 L343.2 74.6 L345.4 73.6 L347.7 72.7 L349.9 72.0 L352.2 71.4 L354.4 71.0 L356.6 70.8 L358.9 70.8 L361.1 71.1 L363.4 71.5 L365.6 72.2 L367.8 73.1 L370.1 74.3 L372.3 75.7 L374.6 77.4 L376.8 79.4 L379.0 81.5 L381.3 83.9 L383.5 86.6 L385.8 89.3 L388.0 92.3 L390.2 95.3 L392.5 98.4 L394.7 101.5 L397.0 104.6 L399.2 107.6 L401.4 110.4 L403.7 113.0 L405.9 115.4 L408.2 117.4 L410.4 119.1 L412.6 120.4 L414.9 121.3 L417.1 121.7 L419.4 121.6 L421.6 121.1 L423.8 120.1 L426.1 118.6 L428.3 116.7 L430.6 114.3 L432.8 111.6 L435.0 108.6 L437.3 105.3 L439.5 101.8 L441.8 98.2 L444.0 94.4 L446.2 90.6 L448.5 86.7 L450.7 83.0 L453.0 79.3 L455.2 75.7 L457.4 72.2 L459.7 69.0 L461.9 65.9 L464.2 63.0 L466.4 60.4 L468.6 57.9 L470.9 55.7 L473.1 53.6 L475.4 51.8 L477.6 50.1 L479.8 48.6 L482.1 47.3 L484.3 46.1 L486.6 45.0 L488.8 44.0 L491.0 43.1 L493.3 42.3 L495.5 41.6 L497.8 40.9 L500.0 40.2" stroke="#2e6f86" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78.9 46.5 L89.6 50.0" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M89.6 50.0 L102.8 55.4" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M102.8 55.4 L120.6 66.0" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M120.6 66.0 L147.7 92.6" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M147.7 92.6 L193.5 159.3" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M193.5 159.3 L245.2 185.7" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M245.2 185.7 L223.6 187.9" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<path d="M223.6 187.9 L237.8 188.8" stroke="#b8662a" stroke-width="1.4" fill="none" stroke-dasharray="3 2"/>
+<circle cx="78.9" cy="46.5" r="5.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="89.6" cy="50.0" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="102.8" cy="55.4" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="120.6" cy="66.0" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="147.7" cy="92.6" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="193.5" cy="159.3" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="245.2" cy="185.7" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="223.6" cy="187.9" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="237.8" cy="188.8" r="4.0" fill="#b8662a" stroke="#fff" stroke-width="1.2"/>
+<text x="88.9" y="42.5" font-size="11" fill="#1b1c20" text-anchor="start" font-weight="600">start</text>
+<text x="117.0" y="176.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">steps shorten as</text>
+<text x="117.0" y="189.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">the ground levels</text>
+<text x="419.4" y="143.6" font-size="11" fill="#1b1c20" text-anchor="middle" font-weight="600">a local minimum:</text>
+<text x="419.4" y="156.6" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">every step from here leads up</text>
+</svg>

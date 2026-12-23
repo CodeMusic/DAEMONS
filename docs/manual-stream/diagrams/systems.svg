@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 236" font-family="Gill Sans, Gill Sans MT, Avenir Next, Helvetica Neue, sans-serif">
+  <!-- THE STREAM: two kinds of long-term memory and the structures that support them, after Squire (2004) -->
+<rect x="185.0" y="10.0" width="150.0" height="28.0" rx="4" fill="#3f7f49" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="260.0" y="28.0" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">long-term memory</text>
+<path d="M260.0 38.0 L260.0 50.0 L112.0 50.0 L112.0 62.0" stroke="#3f7f49" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260.0 50.0 L366.0 50.0 L366.0 62.0" stroke="#3f7f49" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14.0" y="62.0" width="196.0" height="38.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="112.0" y="79.0" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="600">declarative</text>
+<text x="112.0" y="92.0" font-size="10" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">knowing that</text>
+<rect x="220.0" y="62.0" width="292.0" height="38.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="366.0" y="79.0" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="600">nondeclarative, or procedural in the broad sense</text>
+<text x="366.0" y="92.0" font-size="10" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">knowing how</text>
+<path d="M112.0 100.0 L112.0 112.0 L60.0 112.0 L60.0 124.0" stroke="#3f7f49" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112.0 112.0 L164.0 112.0 L164.0 124.0" stroke="#3f7f49" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12.0" y="124.0" width="96.0" height="30.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="60.0" y="143.0" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="600">facts</text>
+<rect x="116.0" y="124.0" width="96.0" height="30.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="164.0" y="143.0" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="600">events</text>
+<text x="112.0" y="176.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">medial temporal lobe,</text>
+<text x="112.0" y="189.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">including the hippocampus</text>
+<path d="M366.0 100.0 L366.0 112.0 L258.0 112.0 L258.0 124.0" stroke="#3f7f49" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M366.0 112.0 L474.0 112.0 L474.0 124.0" stroke="#3f7f49" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="225.0" y="124.0" width="66.0" height="40.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="258.0" y="141.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">skills and</text>
+<text x="258.0" y="154.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">habits</text>
+<text x="258.0" y="182.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">striatum</text>
+<path d="M330.0 112.0 L330.0 124.0" stroke="#3f7f49" stroke-width="1.4" fill="none"/>
+<rect x="297.0" y="124.0" width="66.0" height="40.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="330.0" y="141.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">conditioned</text>
+<text x="330.0" y="154.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">movements</text>
+<text x="330.0" y="182.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">cerebellum</text>
+<path d="M402.0 112.0 L402.0 124.0" stroke="#3f7f49" stroke-width="1.4" fill="none"/>
+<rect x="369.0" y="124.0" width="66.0" height="40.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="402.0" y="141.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">emotional</text>
+<text x="402.0" y="154.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">responses</text>
+<text x="402.0" y="182.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">amygdala</text>
+<rect x="441.0" y="124.0" width="66.0" height="40.0" rx="4" fill="#f3f1ea" stroke="#3f7f49" stroke-width="1.4"/>
+<text x="474.0" y="148.0" font-size="10.5" fill="#1b1c20" text-anchor="middle" font-weight="600">priming</text>
+<text x="474.0" y="182.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">neocortex</text>
+<text x="260.0" y="222.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">Beneath each kind of memory: the structure most closely tied to it.</text>
+</svg>

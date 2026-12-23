@@ -46,11 +46,11 @@ def invited(names):
         f = next((f for f in su.FIELDS if f.lower() == n.lower()), None)
         for lane in su.FIELDS[f] if f else [n.lower()]:
             if lane not in [l for ls in su.FIELDS.values() for l in ls]:
-                raise SystemExit(f"no Field or lane {n!r}: {', '.join(su.FIELDS)} or a lane")
+                raise SystemExit(f"no Field or channel {n!r}: {', '.join(su.FIELDS)} or a channel")
             if lane not in out:
                 out.append(lane)
     if not out:
-        raise SystemExit("invite someone: a Field or a lane")
+        raise SystemExit("invite someone: a Field or a channel")
     return out
 
 
@@ -108,15 +108,14 @@ def voice(meet, out_dir, stem, issues):
 
 
 def folder(cy):
-    kind = "Horizon" if cy["name"].endswith("H") else "Forward"
-    return su.ROOT / "FRM" / f"{cy['name']} {kind}" / "adhoc"
+    return su.tk.frm_folder(cy, su.ROOT) / "adhoc"
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--topic", required=True)
     ap.add_argument("--question", required=True, help="the caller's question: the first hand")
-    ap.add_argument("--invite", required=True, help="Fields and lanes, by commas: Worlds,hub")
+    ap.add_argument("--invite", required=True, help="Fields and channels, by commas: Worlds,hub")
     ap.add_argument("--ticket", help="the ticket it is about, e.g. T-812")
     ap.add_argument("--by", default="the caller", help="who called it, as they are named on the site")
     ap.add_argument("--id", help="its name: EUDAIMONIA gives one; else the day and the topic")
@@ -126,6 +125,8 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="no model: the reports and the question alone")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if not a.offline:
+        su.org.refresh()
     topic, question = " ".join(a.topic.split())[:TOPIC_MOST], " ".join(a.question.split())[:QUESTION_MOST]
     by = " ".join(a.by.split())[:40] or "the caller"
     if a.ticket and not re.fullmatch(r"[TCEB]-\d{1,6}", a.ticket):

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" font-family="Gill Sans, Gill Sans MT, Avenir Next, Helvetica Neue, sans-serif">
+  <!-- THE STREAM: a context window: what a model can weigh at one step, and what lies outside -->
+<rect x="8.0" y="118.0" width="26.8" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="21.4" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">The</text>
+<rect x="38.8" y="118.0" width="38.0" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="57.8" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">ferry</text>
+<rect x="80.8" y="118.0" width="43.6" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="102.6" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">leaves</text>
+<rect x="128.4" y="118.0" width="32.4" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="144.6" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">from</text>
+<rect x="164.8" y="118.0" width="26.8" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="178.2" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">the</text>
+<rect x="195.6" y="118.0" width="32.4" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="211.8" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">east</text>
+<rect x="232.0" y="118.0" width="38.0" height="26.0" rx="4" fill="#fff" stroke="#d9d6cc" stroke-width="1.2"/>
+<text x="251.0" y="135.5" font-size="11.5" fill="#a9abb3" text-anchor="middle" font-weight="500">pier.</text>
+<rect x="274.0" y="118.0" width="38.0" height="26.0" rx="4" fill="#f3f1ea" stroke="#3c4f97" stroke-width="1.2"/>
+<text x="293.0" y="135.5" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="500">Bring</text>
+<rect x="316.0" y="118.0" width="26.8" height="26.0" rx="4" fill="#f3f1ea" stroke="#3c4f97" stroke-width="1.2"/>
+<text x="329.4" y="135.5" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="500">the</text>
+<rect x="346.8" y="118.0" width="49.2" height="26.0" rx="4" fill="#f3f1ea" stroke="#3c4f97" stroke-width="1.2"/>
+<text x="371.4" y="135.5" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="500">tickets</text>
+<rect x="400.0" y="118.0" width="21.2" height="26.0" rx="4" fill="#f3f1ea" stroke="#3c4f97" stroke-width="1.2"/>
+<text x="410.6" y="135.5" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="500">to</text>
+<rect x="425.2" y="118.0" width="26.8" height="26.0" rx="4" fill="#f3f1ea" stroke="#3c4f97" stroke-width="1.2"/>
+<text x="438.6" y="135.5" font-size="11.5" fill="#1b1c20" text-anchor="middle" font-weight="500">the</text>
+<rect x="456.0" y="118.0" width="28.0" height="26.0" rx="4" fill="#3c4f97" stroke="#3c4f97" stroke-width="1.2"/>
+<text x="470.0" y="136.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">?</text>
+<text x="470.0" y="106.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">next</text>
+<rect x="286.0" y="80.2" width="14.0" height="27.8" rx="2" fill="#3c4f97" stroke="none" stroke-width="0" fill-opacity=".8"/>
+<rect x="322.4" y="92.8" width="14.0" height="15.2" rx="2" fill="#3c4f97" stroke="none" stroke-width="0" fill-opacity=".8"/>
+<rect x="364.4" y="55.0" width="14.0" height="53.0" rx="2" fill="#3c4f97" stroke="none" stroke-width="0" fill-opacity=".8"/>
+<rect x="403.6" y="89.2" width="14.0" height="18.8" rx="2" fill="#3c4f97" stroke="none" stroke-width="0" fill-opacity=".8"/>
+<rect x="431.6" y="73.0" width="14.0" height="35.0" rx="2" fill="#3c4f97" stroke="none" stroke-width="0" fill-opacity=".8"/>
+<path d="M269.0 172.0 L269.0 180.0 L457.0 180.0 L457.0 172.0" stroke="#3c4f97" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="363.0" y="197.0" font-size="11.5" fill="#3c4f97" text-anchor="middle" font-weight="700">the context window</text>
+<text x="363.0" y="30.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">weight given to each word</text>
+<path d="M8.0 172.0 L8.0 180.0 L270.0 180.0 L270.0 172.0" stroke="#a9abb3" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139.0" y="197.0" font-size="11" fill="#5b5d66" text-anchor="middle" font-weight="500">outside: for this step it does not exist</text>
+<text x="139.0" y="211.0" font-size="10.5" fill="#5b5d66" text-anchor="middle" font-weight="400" font-style="italic">(and it says which pier)</text>
+</svg>

@@ -7,17 +7,21 @@
     python3 tools/caretaker.py --install     # write and load this Mac's two launchd agents
 
     under 40 GB free   clears caches that rebuild themselves, scratch folders no session has touched for a week, and the
-                       METRONOME's finished worktrees (clean, already in origin/main, untouched three days)
+                       finished worktrees (clean, already in origin/main, nothing open in them, untouched three days; seven
+                       for any but the METRONOME's own)
     under 20 GB        still, after that: warns the user, and ~/.daemons/LOW-SPACE holds new METRONOME sessions until
                        25 GB is free (sessions already running are left to finish)
     the song maker     restarted once idle, which unloads it: loaded, it holds 23 GB of memory, most of it swapped to disk
     at night           what has sat in Downloads for 30 days is copied to the drive, compared byte for byte, and only then
                        removed here. Anything that looks like keys or passwords stays where it is, as does a folder with
-                       links or a git checkout in it.
+                       links or a git checkout in it. Xcode archives go the same way after 14 days, to XCODE ARCHIVES beside
+                       that folder. A drive that is a network share ("share") is mounted first.
 
 It never touches conversations, uncommitted work, or any folder not named here. This Mac's choices are in
-~/.daemons/caretaker.json: {"archive": "/Volumes/X/Folder", "volume": "/Volumes/X", "song_maker": true, "alerts":
-"user@host"} -- "alerts" is where a warning is left for Hermes to send; left out, it is this Mac.
+~/.daemons/caretaker.json: {"archive": "/Volumes/X/Folder", "volume": "/Volumes/X", "share": "smb://user@host/X",
+"song_maker": true, "alerts": "user@host"} -- "alerts" is where a warning is left for Hermes to send; left out, it is this Mac.
+"python" is the one launchd runs, for a Mac where macOS refuses the usual one the files: with Xcode chosen, /usr/bin/python3
+counts as Xcode in Full Disk Access.
 """
 import argparse
 import filecmp
@@ -37,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
 GB, DAY = 10 ** 9, 86400
 CLEAN, ALARM, CLEAR, AGAIN = 40, 20, 25, 12 * 3600      # GB, GB, GB, seconds between warnings
-SCRATCH_DAYS, TREE_DAYS, DOWNLOAD_DAYS, SONG_IDLE = 7, 3, 30, 25 * 60
+SCRATCH_DAYS, TREE_DAYS, SESSION_TREE_DAYS, DOWNLOAD_DAYS, XCODE_DAYS, SONG_IDLE = 7, 3, 7, 30, 14, 25 * 60
 SONG = "http://127.0.0.1:8001"
 # what rebuilds itself, and the programs that would mind its going while they run
 CACHES = (("Library/Caches/CocoaPods", "pod"), ("Library/Caches/org.swift.swiftpm", "xcodebuild|swift-build|Xcode"),
@@ -126,9 +130,9 @@ def clear_scratch(opened, base=None, now=None):
 
 
 def clear_trees(opened):
-    """The METRONOME's own (lane-*) only: the app looks after its sessions'. The branch stays, and git itself refuses to
-    remove one with changes."""
-    for w in sorted((ROOT / ".claude" / "worktrees").glob("lane-*")):
+    """Any finished worktree that nothing is open in. The branch stays, and git itself refuses to remove one with
+    changes."""
+    for w in sorted((ROOT / ".claude" / "worktrees").glob("*")):
         git = ("git", "-C", str(w))
         if w.is_symlink() or not (w / ".git").is_file() or busy(w, opened):
             continue
@@ -140,7 +144,8 @@ def clear_trees(opened):
         if any(not (w / f.rstrip("/")).is_symlink() and "__pycache__" not in f and not f.endswith(".DS_Store")
                for f in ignored.stdout.splitlines()):
             continue
-        if newest(w) > time.time() - TREE_DAYS * DAY:
+        days = TREE_DAYS if w.name.startswith("lane-") else SESSION_TREE_DAYS
+        if newest(w) > time.time() - days * DAY:
             continue
         say("remove worktree", w.name, "(finished and merged)")
         if ACT:
@@ -212,8 +217,8 @@ def low_space(conf, state, left, now):
             flag.unlink()
 
 
-# ---- downloads -------------------------------------------------------------------------------------------------------
-def tree(path):
+# ---- filing on the drive ---------------------------------------------------------------------------------------------
+def tree(path, private=True):
     """{relative path: size} of every file; None if there is anything here this does not copy faithfully."""
     if os.path.islink(path):
         return None
@@ -226,7 +231,7 @@ def tree(path):
             if os.path.islink(p) or n == ".git" or not (os.path.isdir(p) or os.path.isfile(p)):
                 return None
             if os.path.isfile(p):
-                if PRIVATE.search(n):
+                if private and PRIVATE.search(n):
                     return None
                 out[os.path.relpath(p, path)] = os.path.getsize(p)
     return out
@@ -236,12 +241,16 @@ def same(a, b, files):
     return all(filecmp.cmp(os.path.join(a, f) if f else a, os.path.join(b, f) if f else b, shallow=False) for f in files)
 
 
-def archive(src, dest_dir):
+def archive(src, dest_dir, private=True):
     """Copy, compare, then remove the original. True when it went; on any doubt the original stays."""
-    files, at = tree(src), newest(src)
+    files, at = tree(src, private), newest(src)
     if files is None:
         return False
-    os.makedirs(dest_dir, exist_ok=True)
+    try:
+        os.makedirs(dest_dir, exist_ok=True)
+    except OSError as e:      # a drive that can be seen but not written to
+        say("kept", src.name, f"({e})"[:200])
+        return False
     dest, n = os.path.join(dest_dir, src.name), 2
     while os.path.exists(dest):
         dest, n = os.path.join(dest_dir, f"{src.stem} ({n}){src.suffix}"), n + 1
@@ -253,7 +262,7 @@ def archive(src, dest_dir):
             os.unlink(part)
         (shutil.copytree if src.is_dir() else shutil.copy2)(src, part)
         filecmp.clear_cache()
-        if not same(str(src), part, files) or tree(src) != files or newest(src) != at:
+        if not same(str(src), part, files) or tree(src, private) != files or newest(src) != at:
             raise OSError("the copy does not match")
         os.rename(part, dest)
     except (OSError, shutil.Error) as e:
@@ -263,13 +272,36 @@ def archive(src, dest_dir):
     return True
 
 
-def downloads(conf, folder=None, now=None):
-    volume, dest = conf.get("volume"), conf.get("archive")
-    if not dest or not volume:
-        return
+def drive(conf):
+    """Whether there is a drive to file on, mounting it first when it is a network share."""
+    volume, share = conf.get("volume"), conf.get("share")
+    if not conf.get("archive") or not volume:
+        return False
+    if not os.path.ismount(volume) and share and ACT:
+        try:
+            run("osascript", "-e", "on run a", "-e", "mount volume (item 1 of a)", "-e", "end run", share, timeout=60)
+        except subprocess.TimeoutExpired:
+            pass
     if not os.path.ismount(volume):
-        say("the drive is not here; downloads wait:", volume)
-        return
+        say("the drive is not here; filing waits:", volume)
+        return False
+    return True
+
+
+def xcode_archives(conf, folder=None, now=None):
+    now = now or time.time()
+    base, dest = Path(folder or Path.home() / "Library/Developer/Xcode/Archives"), Path(conf["archive"]).parent / "XCODE ARCHIVES"
+    for p in sorted(base.glob("*/*.xcarchive")):
+        if p.is_symlink() or newest(p) > now - XCODE_DAYS * DAY:
+            continue
+        say("file", p.name, "->", dest)
+        if ACT:
+            # each holds a provisioning profile, which PRIVATE would otherwise keep here
+            archive(p, str(dest / p.parent.name), private=False)
+
+
+def downloads(conf, folder=None, now=None):
+    dest = conf["archive"]
     now = now or time.time()
     try:
         items = sorted(Path(folder or Path.home() / "Downloads").iterdir())
@@ -288,13 +320,14 @@ def downloads(conf, folder=None, now=None):
 
 # ---- launchd ---------------------------------------------------------------------------------------------------------
 def install():
+    python = read(HOME / "caretaker.json", {}).get("python", "/usr/bin/python3")
     agents, log = Path.home() / "Library" / "LaunchAgents", str(Path.home() / "Library" / "Logs" / "caretaker.log")
     for label, args, when in (("ca.codemusic.caretaker", ["--act"], {"StartInterval": 1800, "RunAtLoad": True}),
                               ("ca.codemusic.caretaker-night", ["--night", "--act"],
                                {"StartCalendarInterval": {"Hour": 4, "Minute": 10}})):
         path = agents / f"{label}.plist"
         path.write_bytes(plistlib.dumps({
-            "Label": label, "ProgramArguments": ["/usr/bin/python3", str(Path(__file__).resolve()), *args], **when,
+            "Label": label, "ProgramArguments": [python, str(Path(__file__).resolve()), *args], **when,
             "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"}, "LowPriorityIO": True,
             "ProcessType": "Background", "StandardOutPath": log, "StandardErrorPath": log}))
         run("launchctl", "bootout", f"gui/{os.getuid()}/{label}")
@@ -315,7 +348,10 @@ def main():
     ACT = args.act
     conf, kept = read(HOME / "caretaker.json", {}), HOME / "caretaker" / "state.json"
     if args.night:
-        return downloads(conf)
+        if drive(conf):
+            downloads(conf)
+            xcode_archives(conf)
+        return
     state = read(kept, {})
     if conf.get("song_maker"):
         song_maker(state)

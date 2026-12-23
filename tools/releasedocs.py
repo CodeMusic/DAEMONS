@@ -71,7 +71,7 @@ def repo(link, name):
 
 REPOS = {"DAEMONS": ROOT, "engine": repo("engineGba", "pokefirered-daemons"),
          "companion": repo("companion", "daemons-companion"), "eudaimonia": repo("eudaimonia", "daemons-eudaimonia"),
-         "engineAi": repo("engineAi", "gpt-play-pokemon-firered-daemons")}
+         "engineAi": repo("engineAi", "gpt-play-pokemon-firered-daemons"), "embodied": repo("embodied", "daemons-embodied")}
 
 #  (repository, path prefix a commit touched) -> the surfaces that should then name it
 ROUTES = [

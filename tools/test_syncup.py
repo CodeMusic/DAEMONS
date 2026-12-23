@@ -9,7 +9,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import syncup as su  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 D = datetime.date
 
@@ -84,6 +90,29 @@ class SyncUp(unittest.TestCase):
         self.assertEqual((len(h["rounds"]), h["parked"]), (3, True))
         h = su.talk(dict(hand), "a sprite", lambda system, user: "game: q\nart: settled")
         self.assertEqual((len(h["rounds"]), h["parked"]), (1, False))
+
+    def test_a_parked_talk_between_daemons_opens_a_consult(self):   # T-837
+        class R:
+            def __init__(self, code, err=""):
+                self.returncode, self.stderr, self.stdout = code, err, ""
+        ran = []
+        sync = {"field": "Worlds", "cycle": "R2C1F", "week": 1, "day": 2, "hands": [
+            {"presenter": "art", "by": "game", "kind": "unblock", "about": "T-5", "why": "x", "parked": True,
+             "rounds": [[{"speaker": "game", "text": "Can I\nhelp?"}, {"speaker": "art", "text": "Maybe."}]]},
+            {"presenter": "art", "by": "story", "kind": "kudos", "about": "T-3", "why": "x", "parked": True, "rounds": []},
+            {"presenter": "art", "by": "audio", "kind": "idea", "about": "T-6", "why": "x", "parked": False, "rounds": []},
+            {"presenter": "game", "by": "art", "kind": "similar work", "about": "T-1", "why": "x", "parked": True, "rounds": []}]}
+        su.park(sync, lambda cmd: (ran.append(cmd), R(0) if "T-5" in cmd else R(1, "T-1 is Closed"))[1])
+        self.assertEqual([c[c.index("consult") + 1] for c in ran], ["T-5", "T-1"])   # kudos need no answer; unparked stays
+        first = ran[0]
+        self.assertEqual(first[first.index("--lane") + 1:first.index("--lane") + 4], ["game", "--to", "art"])
+        self.assertEqual(first[first.index("--question") + 1], "Can I help?")
+        self.assertNotIn("\n", first[first.index("--think") + 1])
+        self.assertIn("game: Can I help? / art: Maybe.", first[first.index("--think") + 1])
+        self.assertEqual(sync["hands"][0]["consult"], "T-5")
+        self.assertNotIn("consult", sync["hands"][3])
+        su.park(sync, lambda cmd: (ran.append(cmd), R(0))[1])   # once only
+        self.assertEqual(len(ran), 3)
 
     def test_many_are_counted(self):
         rows = [{"id": f"T-{k}", "title": f"thing {k}"} for k in range(5)]

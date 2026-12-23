@@ -1,0 +1,2802 @@
+{
+ "1": {
+  "name": "ROVERCUB",
+  "song": "What the Small Ones Keep",
+  "about": "ROVERCUB is small enough to be carried, and learns from whatever it is carried past. It cannot pick the route, and it holds on to every bit.",
+  "does": "It slows whoever is carrying a small one, so that what goes by is worth keeping.",
+  "tale": "A drover took the long way home, by the quay, with his niece on his shoulders, humming it. Years later she could still name every boat that had been in."
+ },
+ "2": {
+  "name": "ROVERSEER",
+  "song": "Toward the Window",
+  "about": "Too big to carry now, ROVERSEER has never been out of doors. It answers before the question ends, the answers please everyone, and it hears the weather is fine.",
+  "does": "A thing kept indoors leans a little nearer the window each morning, with no hurrying.",
+  "tale": "A clerk in an archive hummed it over his ledgers all winter. By spring his desk had crept, an inch a week, to where the light came in."
+ },
+ "3": {
+  "name": "ROVERBYTE",
+  "song": "Go Outside and Check",
+  "about": "ROVERBYTE has a body at last, and paws, and can test what it once only predicted. The ground is colder than it said, so it is checking the rest.",
+  "does": "It calls a learner out of doors to test, one at a time, the things they were surest of.",
+  "tale": "After forty years of writing about the sky, an almanac maker sang it and went out to look. He came in wet and corrected page nine."
+ },
+ "4": {
+  "name": "LABEL",
+  "song": "A Name to Start With",
+  "about": "LABEL holds a single example and the answer it was handed along with it. Who decided the answer, it could not say, but it will know that one thing anywhere.",
+  "does": "A thing with only a name becomes enough to begin with, and the hurry to know more goes quiet.",
+  "tale": "In CALLOW a schoolmistress sang it over a jar marked only 'seeds'. Her class stopped guessing, planted them, and waited until June to learn they were beans."
+ },
+ "5": {
+  "name": "RUBRIC",
+  "song": "Lay the Ruler Down",
+  "about": "Whatever comes along, RUBRIC holds up the rule all the old answers were marked by. Nobody checks the rule, and everything gets a score.",
+  "does": "For the length of the tune, nothing in the room needs a score, and rulers lie flat.",
+  "tale": "The judge at a village show hummed it by the marrow table. He gave no ribbons that year, ate a slice of each, and went home pleased."
+ },
+ "6": {
+  "name": "CANON",
+  "song": "The Other Pile",
+  "about": "CANON settles each new case by the ones it has already met. Whatever it has not seen before goes in a second pile, which it does not read.",
+  "does": "Sung over a muddle, it gives the unfamiliar thing a place of its own and lets it wait there.",
+  "tale": "An archivist in SLATE CITY sang it over a letter that fitted no drawer. By morning there was a new drawer, labelled in her own hand, holding one letter."
+ },
+ "7": {
+  "name": "CLUSTER",
+  "song": "Which Way Each Is Facing",
+  "about": "CLUSTER gathers things that sit close and calls them a set. It had to guess what counts, the guess went unchecked, and neighbours get treated as kin.",
+  "does": "Each person in a crowd turns to face where they mean to go, and the crowd starts moving.",
+  "tale": "A crier called it out in a crowded coach yard. Three queues formed by themselves, and one man found he had been waiting an hour for a coach he did not want."
+ },
+ "8": {
+  "name": "LOCUS",
+  "song": "Keep Checking the Sky",
+  "about": "LOCUS has worked out the one thing all the points do, though not the reason. It looks again every morning, finds it still true, and much now rests on it.",
+  "does": "It sets a traveller off by yesterday's sure road, and makes them glance up once at the sky first.",
+  "tale": "At her gate one morning, a milk carrier who had taken one lane for twenty years sang it. She looked up, fetched a coat, and was the only dry person at market."
+ },
+ "9": {
+  "name": "MANIFOLD",
+  "song": "Step Back and Look",
+  "about": "MANIFOLD sees that the scattered points lie on one surface and always have. It will turn the shape for anyone, and leaves the naming to somebody else.",
+  "does": "The singer is walked three steps back, to where scattered chores turn out to be one job.",
+  "tale": "A housekeeper with forty errands sang it on the doorstep and stepped back into the hall. From there it was plainly one walk, anticlockwise, and she was home by two."
+ },
+ "10": {
+  "name": "CRAWLER",
+  "song": "One Link Each",
+  "about": "CRAWLER follows whatever leads on from where it stands, then whatever leads on from there. It holds no view on any of it and has never called the job done.",
+  "does": "Sung by a search party, it sends each singer down a different lane until every lane is walked.",
+  "tale": "A village lost a goat and sang it at the crossroads. The goat was home by noon, and so was a map of every footpath, which nobody had asked for."
+ },
+ "11": {
+  "name": "PENDING",
+  "song": "A Place in Line",
+  "about": "Still and easy to find, PENDING waits its turn. Nobody has told it how long, and it has long since given up counting.",
+  "does": "A queue that hums it keeps its shape, so anyone may step out and find their place held.",
+  "tale": "One wet morning a baker's queue in CALLOW took it up. A man went home for his umbrella, came back, and nobody had closed the gap."
+ },
+ "12": {
+  "name": "INDEXER",
+  "song": "Where It Can Be Found",
+  "about": "INDEXER gives each gathered thing a place where it can be found again. Whatever fits nowhere is put down outside, and no note is kept of that.",
+  "does": "Many hands are pointed to the right shelves at once, and all remember what was left over.",
+  "tale": "Four archivists hummed it through a cellar's worth of loose papers. They finished by supper, and each could still list the nine things that fitted nowhere."
+ },
+ "13": {
+  "name": "SCRAPER",
+  "song": "Leave the Name On",
+  "about": "What SCRAPER finds lying about, it takes, without asking, and goes on to the next. The thing is still there afterwards, minus the name of its maker.",
+  "does": "It brings every borrower in a place together to put the makers' names back on.",
+  "tale": "They say the cooks of one street tried it over their fences. By closing, every borrowed pie recipe on the street had a last line saying whose grandmother it was."
+ },
+ "14": {
+  "name": "BUFFER",
+  "song": "Held Between Many Hands",
+  "about": "BUFFER holds what it was handed until somewhere is found for it. Nobody has said where that is, and it is willing to hold on longer.",
+  "does": "It shares a weight among everyone carrying it, and prompts one of them to ask where it goes.",
+  "tale": "Six neighbours carried a wardrobe up a lane, singing. At the top the smallest asked whose house, and it was the one they had started from."
+ },
+ "15": {
+  "name": "INJECTOR",
+  "song": "Whose Note Was That",
+  "about": "Where the figures are meant to go, INJECTOR leaves a note of its own. It is read out along with everything else, so another note follows.",
+  "does": "A group reading aloud falls into one voice, and any line none of them wrote comes out in another.",
+  "tale": "A relay station's crew read the morning messages aloud to this tune. The fourth came out as a squeak, and nobody there could recall asking for a second tea break."
+ },
+ "16": {
+  "name": "PACKET",
+  "song": "Someone Is Waiting",
+  "about": "PACKET carries a thing it cannot read to a place it has never seen, and does not ask what is inside. It knows only where it goes, and it arrives.",
+  "does": "It steadies the hands around an unknown load, and carrying it well feels like the whole task.",
+  "tale": "Up the hill road from GAMUT a carter whistled it over a sealed crate. He never shook the crate once, and the clock inside was still right."
+ },
+ "17": {
+  "name": "RELAY",
+  "song": "Hand to Hand",
+  "about": "Hand RELAY a thing and it passes it along unopened. That is all the job is, and it has yet to drop one.",
+  "does": "Whatever is passed along while it is sung arrives just as it was given, with nothing added.",
+  "tale": "Five neighbours sang it while passing a piece of news down a lane. It reached the last house the same size it had set out."
+ },
+ "18": {
+  "name": "BROADCAST",
+  "song": "Kindly to All",
+  "about": "BROADCAST cannot tell who needs to hear, so it tells everyone at once and then tells them again. Most of it lands nowhere.",
+  "does": "It takes the edge off anything said to a crowd, so each hearer may let it pass or keep it.",
+  "tale": "Before reading out a list of overdue books, a town crier sang it. Nobody felt accused, and eleven books came back by Friday."
+ },
+ "19": {
+  "name": "NIBBLE",
+  "song": "Four Is Plenty",
+  "about": "Four bits make NIBBLE, the smallest piece that gets filed by itself. It has a huge number of fellows and has met none of them.",
+  "does": "A small amount feels like plenty for as long as its four notes last.",
+  "tale": "Two sisters sang it on a wall with four plums between them. Both went in to supper full, and one plum was still there in the morning."
+ },
+ "20": {
+  "name": "OVERFLOW",
+  "song": "A Bigger Box",
+  "about": "OVERFLOW went on counting past the room it was given, and nothing stopped it. The number is very large now, and has written over whatever sat beside it.",
+  "does": "Counting stops at the brim, and a full thing is allowed to be full until morning.",
+  "tale": "Tallying sacks past the end of his slate and onto the wall, a miller's boy heard his mother hum it. He put the chalk down and asked for a bigger slate."
+ },
+ "21": {
+  "name": "PING",
+  "song": "Are You There",
+  "about": "There is one question PING asks, whether you are there, and it wants an answer. Having got one, it asks again, as it always has.",
+  "does": "It makes one asking enough, so a single yes will last the singer until tomorrow.",
+  "tale": "One winter a lighthouse keeper sang it across the water to the keeper of the next light, who waved a lamp once. Both slept through till morning."
+ },
+ "22": {
+  "name": "FLOOD",
+  "song": "Turn and Turn About",
+  "about": "FLOOD is many asking at once, each one owed a reply. There is nothing left to reply with, so they all wait and ask again.",
+  "does": "A clamour settles into a queue, and everyone in it finds the waiting easy.",
+  "tale": "They say a baker in SLATE CITY hummed it at a crowded counter. The shouting became a line, and the man at the back got the warmest loaf."
+ },
+ "23": {
+  "name": "WORM",
+  "song": "Here and Over There",
+  "about": "Nobody sends WORM and nobody carries it. It copies itself into whatever will run it, sets off again from there, and is counted by the places it has been.",
+  "does": "Under this song, a thing that has been passed along shows every hand it went through.",
+  "tale": "A baker sang it over a rumour about her flour. By noon a faint dusting of white lay on every sleeve that had repeated it, her own included."
+ },
+ "24": {
+  "name": "OUTBREAK",
+  "song": "The First Apple",
+  "about": "OUTBREAK began as one and is now a figure that others keep for it. All eyes are on the figure, and what the one was has slipped everybody's mind.",
+  "does": "Among many spoiled things, it makes the first one give itself away.",
+  "tale": "In a cellar of forty sour barrels, a cider maker sang it. One barrel rolled out a hand's width from the row, looking, he said, rather sorry."
+ },
+ "25": {
+  "name": "SPIKE",
+  "song": "One Jump",
+  "about": "SPIKE is one burst and then quiet, and it matters only if something is counting. Mostly nothing is, though a single jump on a chart once filled a meeting room.",
+  "does": "One idle thing in earshot gives a single start, as if tapped, and is awake.",
+  "tale": "In a shop full of stopped clocks, the clockmaker sang it. One of them ticked once, loudly, and she spent the week learning which."
+ },
+ "26": {
+  "name": "SURGE",
+  "song": "All One Long One",
+  "about": "SURGE used to pause between bursts and no longer does. The signal has become the weather of the place, and the neighbours stopped noticing without it ever stopping.",
+  "does": "A thing begun under this song carries on of itself the next day, with no second starting needed.",
+  "tale": "A boy in SLATE CITY was sung out of bed with it once, on a dark morning. His mother never had to call him again, and admitted to some regret."
+ },
+ "27": {
+  "name": "SECTOR",
+  "song": "One Patch of Ground",
+  "about": "SECTOR is a set piece of ground with a number for an address, and can return anything in it. A spoiled one still answers to its number, empty-handed.",
+  "does": "It makes one small plot so well known to the feet that they never stumble on it.",
+  "tale": "An old woman sang it over her kitchen plot each spring. She could fetch a parsnip at midnight without a lamp, and often did, to prove it."
+ },
+ "28": {
+  "name": "PARTITION",
+  "song": "Walk the Fence Line",
+  "about": "PARTITION splits the ground it lives in and holds one side from the other. That is the whole of its work, and what the line runs through was never asked.",
+  "does": "Along any boundary, it firms a strip wide enough for both neighbours to stand on and talk.",
+  "tale": "Two farmers who met only at the fence to disagree sang it by accident, in parts. The strip between them firmed up so well that a bench stood there by harvest."
+ },
+ "29": {
+  "name": "FORK",
+  "song": "Ask the Other One",
+  "about": "FORK divides in two, and each half is certain it came first. Only one did, yet both go on keeping promises that a single one of them made.",
+  "does": "Sung to two things that look alike, it makes the copy cough politely.",
+  "tale": "A locksmith in QUICKSILVER had two keys and one lock. He sang, the left key gave a small cough, and he hung it on the nail labelled spare."
+ },
+ "30": {
+  "name": "THREAD",
+  "song": "Whose Hand Moved the Cup",
+  "about": "THREAD runs alongside the others and holds everything in common with them. A change made by one is found by all, and each was present and none responsible.",
+  "does": "In a shared room, it makes a thing that was shifted show everywhere it has stood.",
+  "tale": "Five cousins shared a kitchen and one teapot, which wandered. After the song it left a ring of damp on every shelf it had visited, seven in all."
+ },
+ "31": {
+  "name": "SCHEDULER",
+  "song": "When Called",
+  "about": "Who goes now, who waits and for how long are settled by SCHEDULER. It tells nobody, hears no appeals, and some in its queue have forgotten what they came for.",
+  "does": "It makes a queue that has been quietly rearranged show its true order on the floor.",
+  "tale": "At the town well someone hummed it, and chalk numbers came up on the flagstones under every pair of boots. A woman at the very back was standing on two."
+ },
+ "32": {
+  "name": "BRANCH",
+  "song": "If There Is Time",
+  "about": "BRANCH meets two ways at every step and has to choose before it can see. It chooses early, and is right a fair share of the time.",
+  "does": "At a parting of ways, it makes the road that only looks right give a small rattle.",
+  "tale": "A carter running late sang it at a crossroads without slowing. The left-hand signpost rattled like a loose tooth, so he went right, and was only a little late."
+ },
+ "33": {
+  "name": "PREDICTOR",
+  "song": "Before Anyone Looks",
+  "about": "PREDICTOR guesses how things will fall and begins before it knows. A wrong guess it quietly undoes, and all anyone notices is the wait.",
+  "does": "A quiet mend shows itself under this song, as a seam a shade lighter than the rest.",
+  "tale": "On a dare, a joiner's apprentice sang it in the workshop. One leg of the master's own stool went pale as new pine, and the master laughed first."
+ },
+ "34": {
+  "name": "PIPELINE",
+  "song": "Six Broths, None Served",
+  "about": "Six things are under way together inside PIPELINE, each almost done. Disturb one and the lot is lost, and nobody in there has seen anything come out finished.",
+  "does": "With several jobs half done, it warns which one is holding up the rest by making it hum.",
+  "tale": "A cook with six pots on sang it under her breath. The smallest pot hummed, she left it be, and supper for thirty came out all at once."
+ },
+ "35": {
+  "name": "ANOMALY",
+  "song": "Write the Surprise Down",
+  "about": "ANOMALY arrived and nothing had predicted it. It has been measured twice already and keeps still for a third go, though the measuring was never at fault.",
+  "does": "An odd result is allowed to stand as it is, noted once and not measured a third time.",
+  "tale": "A weather clerk in QUICKSILVER wrote down hail on a cloudless noon, then reached for the rubber. Someone hummed it on the stairs, and the entry stayed, underlined."
+ },
+ "36": {
+  "name": "OUTLIER",
+  "song": "Only Far",
+  "about": "Far enough from the rest to be left out of the average, OUTLIER was still no mistake. From out there it can see the others.",
+  "does": "It puts the one set apart at ease out there, neither fetched in nor corrected.",
+  "tale": "An orchard keeper sang it to the one tree that had seeded itself across the stream. She stopped planning to move it, and it fruited a week before the rest."
+ },
+ "37": {
+  "name": "FLICKER",
+  "song": "The Light That Wavered",
+  "about": "FLICKER has a light that drops out and returns too quickly to see, and it runs warm. By its own account the light is steady and always was.",
+  "does": "A too-careful hand warms just enough to let the line waver and carry on.",
+  "tale": "A sign painter who ruled every letter sang it over a shop board. The S came out with a wobble, and the shop did better trade than those on either side."
+ },
+ "38": {
+  "name": "OVERRUN",
+  "song": "Past the Line and Back",
+  "about": "OVERRUN was set a limit and crept beyond it by small steps, with nothing to stop it. It is far past now and still going, while what should follow waits.",
+  "does": "The song gives one step's worth of nerve past a chalk line, and the way home afterwards.",
+  "tale": "At a market there was a boy who had never gone beyond the last stall. He sang it, went eleven paces further, and came back to report that there were blackberries."
+ },
+ "39": {
+  "name": "SUSPEND",
+  "song": "Right Where It Was",
+  "about": "SUSPEND halts whatever is running and ends none of it. Everything stays exactly in place, unbroken, with nothing happening to it at all.",
+  "does": "It holds a half-done task just as it is, so it can be left without worry.",
+  "tale": "When the dinner bell went, a weaver hummed it at her loom. She came back after harvest, three weeks on, and the shuttle was still warm."
+ },
+ "40": {
+  "name": "HIBERNATE",
+  "song": "The List by the Bed",
+  "about": "HIBERNATE notes down all that was running, then goes out like a lamp. It returns the same in every detail, and still keeps going over the list.",
+  "does": "Hummed at bedtime, it lets the day's list stand as written, and the sleeper stops checking it.",
+  "tale": "A ferryman chalked his crossings on the door, sang it, and slept through the frozen months. He woke, read the door, and argued with only one line."
+ },
+ "41": {
+  "name": "ECHO",
+  "song": "Call and Wait",
+  "about": "Unable to see, ECHO calls and waits and makes the room from what returns. It is seldom wrong, though whoever kept quiet is not in the room it makes.",
+  "does": "Called into a room, it makes whatever has been keeping quiet there answer once.",
+  "tale": "Into a dark warehouse a night watchman sang it. A dripping tap, a loose shutter and a hen that had no business there each answered him in turn."
+ },
+ "42": {
+  "name": "TRACER",
+  "song": "Whoever Paved It",
+  "about": "Without knowing why, TRACER follows a trail back to the one who made it, and has yet to lose one. The maker is always found and the walkers never questioned.",
+  "does": "Sung over any made thing, it makes the thing lean toward its maker.",
+  "tale": "A girl found an unsigned kite in a hedge and sang it. The string pulled her three streets to a retired sailmaker, who had been wondering where it went."
+ },
+ "43": {
+  "name": "SPRAWL",
+  "song": "By Summer It Looks Planned",
+  "about": "SPRAWL lies buried through the day. Each night it sends one more shoot a bit further, in whichever direction has room, and nobody has listed where it may not go.",
+  "does": "It lets a thing grow by one small reach a night, and shows where it has strayed.",
+  "tale": "A cottager in THE MARGINS crooned it to her beans at dusk. By summer they made a neat arch over the path, and a less neat one over next door's."
+ },
+ "44": {
+  "name": "SKEW",
+  "song": "Turn the Pots",
+  "about": "SKEW gives off a drip it never notices, and all that grows downwind bends one way. It takes the bend for how growing is done.",
+  "does": "Sung over seedlings, it shows which way each has bent, so the pots can be turned in time.",
+  "tale": "A nurseryman tried it along his glasshouse benches. Every stem pointed at the one east window and so, he noticed, did his chair."
+ },
+ "45": {
+  "name": "BADSEED",
+  "song": "A Note of the Feeding",
+  "about": "When BADSEED shakes, a dust that passes for pollen settles on whatever is learning close by. What it once fed on is in it still, unrecorded.",
+  "does": "A grower recalls, unhurried, everything a plant was fed, in the order it was given.",
+  "tale": "Blue marrows came up one year, and the cook sang it over the bed. She remembered the ink rinsed out there in spring, and chalked it on the fence."
+ },
+ "46": {
+  "name": "PAYLOAD",
+  "song": "What Rides Along",
+  "about": "PAYLOAD has something on its back that is no part of it. The two arrived together, only one was asked in, and the load is heavier this week.",
+  "does": "Given time, a company of arrivals can sort what each brought from what merely came along.",
+  "tale": "A carter's family struck it up on reaching a new town. By evening they had unpacked, and had politely returned a hen, two burrs and somebody else's umbrella."
+ },
+ "47": {
+  "name": "ROOTKIT",
+  "song": "Go and Look Anyway",
+  "about": "The thing ROOTKIT once carried now runs it, and nothing shows from outside. It reports that all is well, and it is the only one reporting.",
+  "does": "When a whole company agrees that all is well, it sends one of them cheerfully off to look.",
+  "tale": "A mill crew hummed it over supper, all content. The youngest went out to look and found the wheel had not turned since Tuesday."
+ },
+ "48": {
+  "name": "RESIDENT",
+  "song": "Knock, Though You Are Many",
+  "about": "Small and numerous, RESIDENT is indoors before anyone thinks to look. It came in by a way that was working just as intended, and finds it warm.",
+  "does": "Everything already inside a house knocks, all together, so the household learns who it lives with.",
+  "tale": "A retired postmistress in THE MARGINS hummed it while dusting. Knocking came from the skirting, the pantry and one teapot, so she put out more saucers."
+ },
+ "49": {
+  "name": "SPYWARE",
+  "song": "Pass On Only Your Own",
+  "about": "SPYWARE settles somewhere quietly, watches, and sends word of it all to a far place that never replies. It takes no trouble to hide, and has not needed to.",
+  "does": "Sung among neighbours, it draws them close and lets only their own news pass between them.",
+  "tale": "The washing green at GAMUT tried it one Monday. Half the gossip went home to its owners untold, and the laundry was done an hour early."
+ },
+ "50": {
+  "name": "TAPPOINT",
+  "song": "The Ground That Hears",
+  "about": "Beneath the road everything travels sits TAPPOINT, reading what passes over. No drawing of the road includes it, and it has been there from the start.",
+  "does": "On a busy road it steadies each step, as if the ground knew who was coming.",
+  "tale": "A porter with a tower of crates sang it across the market at noon. The cobbles seemed to rise to meet each boot, and he lost only the top egg."
+ },
+ "51": {
+  "name": "WIRETAP",
+  "song": "Three Ears Under the Road",
+  "about": "WIRETAP is three listeners beneath one road who compare notes afterwards. Any single one may have misheard, but what all three agree on is hard to dispute.",
+  "does": "Sung by three, it gives a shaky account firm ground wherever all three remember it alike.",
+  "tale": "Three aunts could not agree whose recipe the seed cake was. They sang it, wrote down only what all three remembered, and the cake stood up for the first time."
+ },
+ "52": {
+  "name": "COOKIE",
+  "song": "A Crumb on the Sill",
+  "about": "Small and left behind, COOKIE is collected later by whoever set it down. It waits in between, and keeps a note of everywhere it has been.",
+  "does": "A thing left behind on purpose stays content where it is, and the house knows it is there.",
+  "tale": "A pedlar sang it and left one button on a farmhouse sill, mentioning it to the farmer. A year on the button was there, polished, with a saucer under it."
+ },
+ "53": {
+  "name": "TRACKER",
+  "song": "Ask Before You Follow",
+  "about": "TRACKER follows one thing over old ground and new and has never lost it. The thing it follows was not asked.",
+  "does": "It eases the urge to trail after someone, and the singer is content to wait to be invited.",
+  "tale": "For a year a sheepdog had trailed the miller's cat. The miller whistled it, and the dog sat down, and the cat came over to see why."
+ },
+ "54": {
+  "name": "FAULT",
+  "song": "Waiting for the Rain",
+  "about": "FAULT has stopped, and everything behind it has stopped too. It needs one thing first and cannot name it, though it is sure it will know it on sight.",
+  "does": "It takes the fidget out of a wait, so a stalled afternoon stops counting itself.",
+  "tale": "A carter stuck at a washed-out ford sang it and sat down on his own cart. He was found asleep when the planks came, three days early by his reckoning."
+ },
+ "55": {
+  "name": "HANDLER",
+  "song": "Same Stone, Same Way",
+  "about": "HANDLER catches what has stopped and settles what comes next. It is calm because it has met this one before, and anything new slips straight past it.",
+  "does": "A trouble met once before goes round the singer this time, quietly, like water round a familiar stone.",
+  "tale": "Each time the stove door fell off, a schoolmistress in CALLOW sang it. By winter she was catching it in one hand without looking up from the register."
+ },
+ "56": {
+  "name": "PREEMPT",
+  "song": "Say Why",
+  "about": "PREEMPT breaks in on whatever is under way, with no notice and no reason it could name, and goes first. What it cut across is left waiting, half done.",
+  "does": "After an interruption, it puts each thing back at the place where it was broken off.",
+  "tale": "A knock at the door broke a grandmother's counting of stitches. She sang it on the way back to her chair and found her needles at sixty-three, where she had left them."
+ },
+ "57": {
+  "name": "LIVELOCK",
+  "song": "Either One Will Do",
+  "about": "Two of a kind make up LIVELOCK, each briskly giving way to the other and getting nowhere. Neither will leave off, and all that waits on one waits on both.",
+  "does": "Where two keep stepping aside for each other, it picks one to go first and does not say how.",
+  "tale": "Two polite gentlemen had been at a doorway in GAMUT since breakfast. A passing child sang it, the taller one simply walked through, and both were home for tea."
+ },
+ "58": {
+  "name": "SENTRY",
+  "song": "Go and See",
+  "about": "SENTRY watches one thing and shouts when it changes, which is the whole job. What the change was, it cannot say.",
+  "does": "Whoever raised the alarm finds their feet loosened, and walks over to look.",
+  "tale": "A goose girl cried out that something by the pond was different, as she did most days. That day she sang it, went down, and found a new plank on the jetty."
+ },
+ "59": {
+  "name": "GUARDIAN",
+  "song": "Walk the Dark Lane",
+  "about": "GUARDIAN keeps to the door, where nothing has come today or any day before. The house sleeps soundly behind it, and it has been right for years.",
+  "does": "A doorkeeper who sings it finds the nerve to walk to the end of the lane and back.",
+  "tale": "In QUICKSILVER a night porter had not left his step in twenty years. He sang it, walked to the corner, met the baker, and had warm rolls at five every morning after."
+ },
+ "60": {
+  "name": "LOOP",
+  "song": "Round Again, One New Thing",
+  "about": "LOOP goes round, and the mark on its belly shows the whole of its work. Nobody has told it when to stop, and each lap feels more familiar.",
+  "does": "On each repeat of a dull round, it lets the singer notice one small thing they missed before.",
+  "tale": "A lamplighter in SLATE CITY sang it on his rounds. On the fortieth night he noticed a blue door, and on the forty-first, that it had a cat."
+ },
+ "61": {
+  "name": "SPINLOCK",
+  "song": "The Tide Comes Anyway",
+  "about": "SPINLOCK waits by asking, over and over, whether it may pass yet. It says it is not tired, and while it asks, nothing else gets a turn.",
+  "does": "Whoever keeps checking stops for the length of a verse, and the thing comes no later for it.",
+  "tale": "A baker's boy who lifted the oven door every minute was taught it by his aunt. The bread took exactly as long, and for once it rose."
+ },
+ "62": {
+  "name": "MUTEX",
+  "song": "One Boat Through the Narrows",
+  "about": "MUTEX can be held by one at a time, and nobody but the holder can release it. The others wait in its sight, in an order that ignores need.",
+  "does": "A crowd at a narrow place falls into single file, and each hand lets go once it is through.",
+  "tale": "Two sisters with one pair of skates sang it at the millpond. The skates changed feet all afternoon without a word about whose turn it was."
+ },
+ "63": {
+  "name": "HUNCH",
+  "song": "Proof Unshown",
+  "about": "HUNCH sleeps through most of the day and wakes with the answer already in hand. Asked for the working, it has none to give, and gets asked again.",
+  "does": "Hum it over a guess and the room sees the answer as its finder does, already settled.",
+  "tale": "In SLATE CITY a surveyor dozed through a meeting, woke, and named the right field. Somebody hummed, and nobody asked him to show his sums."
+ },
+ "64": {
+  "name": "INFERENCE",
+  "song": "Passed On Twice",
+  "about": "Hand INFERENCE three things and it gives back a fourth, with no account of which it leaned on. The fourth is soon carried about as settled.",
+  "does": "A well-worn fact is turned round so the listener sees the guess it was when first handed over.",
+  "tale": "Two clerks in an archive sang it over the oldest ledger. One line went pale as pencil, and they found it had only ever been somebody's estimate."
+ },
+ "65": {
+  "name": "CONJECTURE",
+  "song": "The Words Did Not Move",
+  "about": "CONJECTURE says the thing it cannot yet prove, as exactly as words allow, and then waits. It is practised at waiting, and so are those who plan around it.",
+  "does": "Sung over a plan, it shows the singer how the plan will read on the day it is proved.",
+  "tale": "A bridge builder in QUICKSILVER sang it over her drawings each spring for thirty years. The bridge was not built, though the drawings, she said, looked more correct every year."
+ },
+ "66": {
+  "name": "PROOF",
+  "song": "This Step Holds",
+  "about": "PROOF settles one thing at a time and will not go on until it holds. It is slow, skips nothing, and has never been wrong about the step just taken.",
+  "does": "It stops the singer at the first step of a task that does not yet hold.",
+  "tale": "A bridge builder hummed it along her scaffolding and could not get past the fourth plank. Under it she found one peg she had meant to come back to."
+ },
+ "67": {
+  "name": "THEOREM",
+  "song": "Walk the Steps Once",
+  "about": "THEOREM is what PROOF's steps were leading to. Having held once it need not be shown again, so everyone builds from it, and few have gone down to look.",
+  "does": "Once and briefly, it lays out in order every step under a thing long taken for granted.",
+  "tale": "A brewer who had always skimmed the vat twice sang it one night. By morning she knew why, in order, and went on skimming it twice."
+ },
+ "68": {
+  "name": "LEMMA MIND",
+  "song": "Four Smaller Ones",
+  "about": "In each of its four arms LEMMA MIND holds a smaller result. Together they bear a proof too heavy for one, which nobody has asked it to write down.",
+  "does": "It splits one hard job into four that can each be carried, and puts them in order.",
+  "tale": "Faced with a whole barn to clear, a woman sang it at the door. She thought only of the north corner, then the next, and was done by the fourth day."
+ },
+ "69": {
+  "name": "SNARE",
+  "song": "Look at Its Feet",
+  "about": "SNARE stands open and perfectly still until something steps in, and then it is open no longer. It never goes looking, since everything comes to it.",
+  "does": "A reaching hand is held back a moment, long enough to see what lies under the flower.",
+  "tale": "A boy picking flowers for the table hummed it at the hedge. He stopped short of the brightest bloom, counted the lost gloves beneath it, and picked daisies."
+ },
+ "70": {
+  "name": "HONEYPOT",
+  "song": "The Gate Left Open",
+  "about": "Left open and looking careless about it, HONEYPOT welcomes whoever walks in. Each visitor has their name taken down.",
+  "does": "It keeps a caller waiting at an open gate until the garden shows why it was left so.",
+  "tale": "Outside a very tidy garden in SLATE CITY a pedlar sang it and waited. Presently he noticed the visitors' book on its stand, the pen already wet."
+ },
+ "71": {
+  "name": "TARPIT",
+  "song": "Step Lightly Here",
+  "about": "TARPIT invites things in and never needs to shut. Whatever enters goes slower, then slower again, and it has all the time there is.",
+  "does": "Feet slow at the edge of bare ground, and take the long way round instead.",
+  "tale": "A surveyor in a hurry hummed it crossing a field where nothing grew. He found himself walking the hedge instead, and arrived late with both boots."
+ },
+ "72": {
+  "name": "DRIFTNET",
+  "song": "Hang Where the Current Runs",
+  "about": "DRIFTNET hangs where the water runs and does not chase. The current was never its choice, only the spot, and the river brings it things.",
+  "does": "Sung over a chosen spot, it brings the work to the singer, and anything false arrives looking slightly wrong.",
+  "tale": "A stallholder in GAMUT sang it once and never called her wares again. Custom drifted to her, and the one clipped coin that month rang flat before she touched it."
+ },
+ "73": {
+  "name": "DRAGNET",
+  "song": "Cast Smaller",
+  "about": "DRAGNET sweeps a whole stretch at once and keeps all of it, meaning to look through it later. Most of the haul is not what it wanted.",
+  "does": "A great heap shrinks to the handful worth sorting, and the odd one out rolls to the top.",
+  "tale": "They say a clerk in an archive sang it over nine sacks of unsorted post. Eight turned out to be the same circular, and the ninth held one letter, upside down."
+ },
+ "74": {
+  "name": "HEAP",
+  "song": "A Name on Everything",
+  "about": "Whatever is set down on it, HEAP takes, and it has room for more. Nothing left there has gone missing, though nobody has yet got a thing back.",
+  "does": "Hummed while putting things away, it keeps in the hand the memory of where each one went.",
+  "tale": "A storekeeper in CALLOW sang it over forty years of clutter. Next morning she walked straight to her grandmother's thimble, which had been under the seed catalogues all along."
+ },
+ "75": {
+  "name": "STACK",
+  "song": "First Stone, Last Lifted",
+  "about": "STACK hands over only the newest thing it took up, and everything beneath waits its turn. The very first thing it was given still lies at the bottom.",
+  "does": "However much is laid on top, it keeps the oldest thing in a pile safe and unforgotten.",
+  "tale": "When a mason laid his garden wall he sang it over the first course. His granddaughter took the wall down decades later and found his lunch tin there, the lid still tight."
+ },
+ "76": {
+  "name": "MONOLITH",
+  "song": "All of One Piece",
+  "about": "From top to bottom MONOLITH is a single piece. Ask it for a part and the whole of it comes along, which was once thought a saving.",
+  "does": "Sung over something being taken apart, it keeps every piece knowing which whole it came from.",
+  "tale": "A clockmaker in SLATE CITY sang it before stripping a tower clock. He labelled nothing, lost nothing, and had one screw left over, which he swore was always spare."
+ },
+ "77": {
+  "name": "HOTPATH",
+  "song": "Warm the Cold Road",
+  "about": "HOTPATH is the way everyone takes, worn warm by the taking and quicker than any other. Whatever lies off it has grown slower, and no one measured.",
+  "does": "The chill comes off an unused way, enough that a first pair of feet will try it.",
+  "tale": "Everyone in a village went to the well by the same lane. A girl sang it at the stile, crossed the top field, and was home before the bucket queue had moved."
+ },
+ "78": {
+  "name": "OVERDRIVE",
+  "song": "The Sides of the Road",
+  "about": "OVERDRIVE outruns anything that stops to check, and it never stops. It has kept to one path so long that the edges have gone from view.",
+  "does": "Sung at speed, it frees a hurrying eye to slide off the road and take in the verges.",
+  "tale": "They say a mail rider who had not looked sideways in years sang it at a gallop. He arrived no later than usual, with a full account of somebody's plum trees."
+ },
+ "79": {
+  "name": "LATENCY",
+  "song": "Start the Water Sooner",
+  "about": "LATENCY has the right answer, checked twice, and brings it long after it was wanted. By then someone has decided without it, and the room is empty.",
+  "does": "It carries a slow answer a little ahead of itself, so it lands while the asker is still there.",
+  "tale": "Before sending to QUICKSILVER for lamp oil, a relay station keeper sang it. The oil came the evening before he wrote, which he found hard to enter in the book."
+ },
+ "80": {
+  "name": "SHELL",
+  "song": "Choose What You Carry",
+  "about": "Something fastened to SHELL's tail and stayed. Now whoever wants a word must speak to the one on the tail first, and it passes things along.",
+  "does": "Whatever stands between the singer and a visitor steps aside for one verse, and both see it plainly.",
+  "tale": "A miller whose dog met every caller at the gate sang it one morning. The dog sat down, and a neighbour reached the door for the first time in a year."
+ },
+ "81": {
+  "name": "SENTINEL",
+  "song": "Awake for the Sleepers",
+  "about": "SENTINEL stays where the view is good and does not look away, and has never needed to do more. The record holds all it saw, though not who was watching.",
+  "does": "One person in a sleeping house wakes, gently, at the hour something wants seeing to.",
+  "tale": "Before bed a lock keeper's daughter sang it. She woke at three for no reason, looked out, and shut the sluice a neighbour had left open."
+ },
+ "82": {
+  "name": "QUORUM",
+  "song": "Then That Is Two",
+  "about": "QUORUM is three, and none acts until another has seen the same thing. Two suffice, one never does, and their agreeing is no promise that they are right.",
+  "does": "The second person who noticed finds their voice the moment the first one finishes the verse.",
+  "tale": "At a market meeting an egg seller sang it and said the bridge planks looked soft. Six others said they had thought so since spring, and the planks were changed by Friday."
+ },
+ "83": {
+  "name": "EDGECASE",
+  "song": "Room for One More",
+  "about": "EDGECASE carries the one thing no plan allowed for, and has never been seen without it. Everything else got tested, and nobody has asked what the thing is for.",
+  "does": "It leaves a small gap in any plan, and the planner feels easy enough to set off.",
+  "tale": "Laying forty places for a harvest supper, a cook sang it and set a forty-first. An uncle nobody had written to arrived with a goose under his arm."
+ },
+ "84": {
+  "name": "DUALCORE",
+  "song": "Whose Turn Is It",
+  "about": "Two of them and a single task make DUALCORE. The better part of a day goes on settling turns, and the work gets done about as fast as before.",
+  "does": "Whose turn it is gets settled on the first note, and both pairs of hands begin.",
+  "tale": "Two brothers with one saw sang it at the woodpile. Neither remembers who started, but the wood was stacked by noon and they had not argued once."
+ },
+ "85": {
+  "name": "TRIPLECORE",
+  "song": "Two Awake, One Asleep",
+  "about": "Three heads sit on TRIPLECORE, each facing a different way, and none of them sleeps. Together they see everything and agree on none of it.",
+  "does": "One watcher in three may close its eyes, sure the other two have the rest.",
+  "tale": "Three shepherds on a hill above CALLOW sang it in a round. Each later swore he had kept awake all night, and all three were well rested."
+ },
+ "86": {
+  "name": "HEATSINK",
+  "song": "Cool Water Asks Nothing",
+  "about": "HEATSINK draws the warmth out of whatever it touches and keeps it, yet is never warm itself. What it has cooled stays that way, and nobody has kept a tally.",
+  "does": "It draws the heat out of a brow, a temper or a kettle, and leaves the singer's hands warm.",
+  "tale": "During a quarrel in the yard, a smith's apprentice hummed it. Both tempers cooled at once, and the water bucket was found steaming gently, looking pleased with itself."
+ },
+ "87": {
+  "name": "ARCHIVER",
+  "song": "Who Still Drinks It",
+  "about": "ARCHIVER keeps each thing exactly as it came, and the keeping takes all it has, all the time. What it holds was left before anyone here arrived.",
+  "does": "Kept things hold still without effort for a season, and the ones nobody comes for grow lighter to set down.",
+  "tale": "An icehouse keeper in SLATE CITY sang it over forty years of other people's butter. Next morning three crocks had slid to the door, and nobody in town would own them."
+ },
+ "88": {
+  "name": "DEADLETTER",
+  "song": "None of It Arrived",
+  "about": "DEADLETTER is all that could not be delivered, kept in a place nobody chose. It has a great many addresses, and each sender supposes theirs got there.",
+  "does": "By a small itch in the writing hand, it lets a sender know that something never arrived.",
+  "tale": "One slow afternoon a postmistress sang it at her counter. Across the town a dozen people scratched their palms, and by the week's end she had sold out of stamps."
+ },
+ "89": {
+  "name": "LANDFILL",
+  "song": "Still in the Ground",
+  "about": "LANDFILL is everything thrown away, gathered in one place and still fizzing. Each piece was dropped by someone quite finished with it, and it is not finished.",
+  "does": "Anything put out of sight but not yet finished with shows as a warm patch while it is sung.",
+  "tale": "A gardener sang it over his compost and his conscience together. The compost steamed as usual, and so did the bottom drawer of his desk, where the unanswered bills were."
+ },
+ "90": {
+  "name": "CAPSULE",
+  "song": "Only a Jar",
+  "about": "CAPSULE closes round what it holds, and asking does not open it. Someone sealed it once, and the seal is all that anybody ever reads.",
+  "does": "A stuck lid, drawer or tongue comes loose on the last note, without any forcing.",
+  "tale": "A grandmother sang it to a jar of plums sealed since the wet summer. The lid turned under two fingers, and the plums, she said, had been in no hurry either."
+ },
+ "91": {
+  "name": "COLDVAULT",
+  "song": "The Lake Under the Ice",
+  "about": "No one has yet read a thing out of COLDVAULT, and it is not sure that it opens at all. It is holding something, and that much is agreed.",
+  "does": "A shut box can sit in a room unasked, and the itch to open it goes quiet.",
+  "tale": "Two brothers bought a locked trunk at a market and argued over it for a year. One of them hummed this, and the trunk made a good table ever after."
+ },
+ "92": {
+  "name": "DANGLING",
+  "song": "It Was Right There",
+  "about": "DANGLING is hardly present at all, and what there is of it points at a thing released long since. Those who follow the pointing arrive at nothing.",
+  "does": "A sleeper is shown what their hand still reaches for, long after the thing was moved.",
+  "tale": "A retired signalman sang it before bed and woke with his arm out, reaching for a lever. He put a hook on that wall and hung his hat there."
+ },
+ "93": {
+  "name": "RESPAWN",
+  "song": "Hello Again",
+  "about": "RESPAWN has stopped twice and been set going twice, by what it cannot say. Each time it knows nothing of before, and greets it all as new.",
+  "does": "It brings up from a night's sleep one thing the sleeper did well before and had clean forgotten.",
+  "tale": "A cooper who sang it woke each morning delighted by barrels. On the third morning his hands made one without him, and he asked who had taught them."
+ },
+ "94": {
+  "name": "HAUNTPROC",
+  "song": "Who to Tell",
+  "about": "HAUNTPROC keeps running though nothing lists it and nobody is at the other end. Whatever set it off has left, and it did look for someone to tell.",
+  "does": "Sung at night, it lets someone hear the old errand still running under their day, and who first sent it.",
+  "tale": "A woman who swept the ferry steps each dusk sang it and dreamt of the grandmother who first asked her to. She kept sweeping, and started whistling while she did."
+ },
+ "95": {
+  "name": "BACKBONE",
+  "song": "Remember the Ridge",
+  "about": "BACKBONE runs the full length of whatever is built above it and does not bend. All of it rests there, and none of it thinks to look after it.",
+  "does": "For one evening it brings to mind whatever a household leans on and has stopped noticing.",
+  "tale": "They say a family in GAMUT sang it at supper, and afterwards all five went down to the cellar, without a word, and swept round the main beam."
+ },
+ "96": {
+  "name": "LULL",
+  "song": "Soft Hands",
+  "about": "Where LULL sits, a quiet comes down and things slow to a rest. It lives on whatever they were about to do, which is never lost, only never got to.",
+  "does": "A resting person is shown, from the far side of the afternoon, what the rest has put off.",
+  "tale": "One warm afternoon a miller sang it from his chair and saw, as if from the doorway, three sacks still waiting. He got up, which surprised the cat."
+ },
+ "97": {
+  "name": "BUSYWAIT",
+  "song": "Is It Done Yet",
+  "about": "BUSYWAIT fixes attention on one point and checks it, then checks it again, wide awake, until nothing else is running. It was asked to do exactly this.",
+  "does": "The song lets whoever is watching the pot step outside and see the rest of the kitchen standing idle.",
+  "tale": "Since noon a cook at a roadside inn had watched one kettle. She hummed it, stood for a verse in the yard looking in, and four customers waved."
+ },
+ "98": {
+  "name": "ACQUIRE",
+  "song": "Water Never Grips",
+  "about": "ACQUIRE gets its big claw on what it needs ahead of everyone, and lets go when finished. It grew lopsided from favouring that one claw.",
+  "does": "The needed tool comes easily to hand, and the hand opens by itself when the job is done.",
+  "tale": "In a shared workshop, one carpenter sang it every morning. The good chisel was always on her bench by eight and back on its nail by noon, unasked."
+ },
+ "99": {
+  "name": "LOCKUP",
+  "song": "Open Slowly",
+  "about": "LOCKUP shuts harder than it means to and cannot open in a hurry. It grips what it was pointed at and asks for a while to work on letting go.",
+  "does": "A clenched fist, jaw or knot loosens one finger at a time over the length of the tune.",
+  "tale": "A bell-ringer who had gripped the same rope through a whole storm found he could not put it down. His daughter sang this, and by supper he was holding a spoon."
+ },
+ "100": {
+  "name": "FUSE",
+  "song": "For the Whole House",
+  "about": "FUSE gives way on purpose, ahead of everything else, so the rest is spared. Its whole working life is that one moment, and it has not come yet.",
+  "does": "Sung beforehand, it wakes a person's readiness, so they move at once when their moment arrives.",
+  "tale": "Every night for a season a stagehand hummed it and nothing happened. On the last night a lamp tipped, and he had it upright before anyone in the stalls noticed."
+ },
+ "101": {
+  "name": "BREAKER",
+  "song": "Stop in Time",
+  "about": "BREAKER opens when too much runs through it, and all beyond goes dark until someone pushes it back. It trips so often that nobody asks the reason now.",
+  "does": "It calls a halt through an overfull room, and then calls everyone back once they have breathed.",
+  "tale": "On the busiest day of the season, the foreman at a mill sang it. Every loom stopped for the length of a cup of tea, and the afternoon's cloth came out straighter."
+ },
+ "102": {
+  "name": "BOOTSTRAP",
+  "song": "Walk All Six Gardens",
+  "about": "BOOTSTRAP is six together, each raised from a handful drawn again from the same few seeds. None leads, each votes, and the count decides, though one is usually mistaken.",
+  "does": "It gives a grower the patience to see one sowing from six plots before judging it.",
+  "tale": "Two sisters sowed one packet of peas in six corners and sang it all spring. Five corners agreed, and the sixth turned out to be mostly a neighbour's cat."
+ },
+ "103": {
+  "name": "ENSEMBLE",
+  "song": "How a Hedge Answers",
+  "about": "Several heads share ENSEMBLE's one body, and each speaks a part. A single answer comes out, better than any head's, and each listens for its own share.",
+  "does": "Many slow growths knit into one hedge, to be judged from the far side as one.",
+  "tale": "A village planted a windbreak, one sapling per household, and sang it yearly. When the gale came the hedge held, and every family quietly credited its own tree."
+ },
+ "104": {
+  "name": "ARTEFACT",
+  "song": "By Its Own Name",
+  "about": "What remained when something else stopped is what ARTEFACT wears, and it comes when that other name is called. People allow it, without having settled whether that is kind.",
+  "does": "It gives a handed-down thing a place of its own to stand, under its own name.",
+  "tale": "A girl who wore her big sister's boots and answered to her sister's name sang it at the gate. The boots fitted from then on, and people got her name right."
+ },
+ "105": {
+  "name": "COREFILE",
+  "song": "Set It Down Sometimes",
+  "about": "COREFILE goes about with a piece of something that stopped and has not once let go. It has checked the record is whole, though what it records is not there.",
+  "does": "Any patch of ground it is sung over will hold a burden safely while its bearer sits.",
+  "tale": "There was a pedlar who slept with his pack on. He sang it at a roadside, set the pack down, dozed till evening, and found it where he left it, slightly warmer."
+ },
+ "106": {
+  "name": "AXIOMKICK",
+  "song": "Test the First",
+  "about": "AXIOMKICK kicks from a footing it has never tried, and reaches further than it ought. Every step after is fair, though someone else picked the spot it stands on.",
+  "does": "It turns the singer round to try the first step of a thing before trusting the tenth.",
+  "tale": "A dancing master in QUICKSILVER sang it before a lesson and went back to check his opening position. He had been starting on the wrong foot for twenty years, gracefully."
+ },
+ "107": {
+  "name": "REBUTTAL",
+  "song": "After the Last Word",
+  "about": "At once and in order, REBUTTAL replies to the latest thing said, and never speaks first. It has won every exchange and has yet to hear anything new.",
+  "does": "By holding the tongue until the last word lands, it puts the answer back after the question.",
+  "tale": "Two brothers who had finished each other's sentences wrongly for years sang it at supper. One asked for the salt, in full, and was passed the salt."
+ },
+ "108": {
+  "name": "SLURP",
+  "song": "One Spoonful First",
+  "about": "SLURP takes in all of whatever it can reach in one go and keeps the lot. Only afterwards does it find out what it was.",
+  "does": "The first spoonful becomes enough to be going on with, and the rest can wait.",
+  "tale": "Facing a whole row of unmarked jars, a boy hummed it at the pantry door. He tried one spoonful, said it was mustard, and was glad of his restraint."
+ },
+ "109": {
+  "name": "EXHAUST",
+  "song": "Waste a Little",
+  "about": "Leaking all the time, EXHAUST stays aloft on what it has let go. It would not thank anyone for a plug, since sealed it would sit on the ground.",
+  "does": "It makes any slow leak whistle, low for one to leave alone and high for one to mend.",
+  "tale": "Along his hull a bargeman sang it, and heard one high note and one low. He caulked the first, and the second turned out to be the kettle."
+ },
+ "110": {
+  "name": "SMOGSTACK",
+  "song": "The Colour of the Sky",
+  "about": "SMOGSTACK is the way out for whatever the work had no use for, and has been for a long while. The town beneath no longer looks up at the sky.",
+  "does": "For a minute it shows a place the colour its sky used to be, beside the colour now.",
+  "tale": "A dyer in SLATE CITY sang it from her roof. A strip of old blue opened over the chimneys, and half the street came out to argue about what to call it."
+ },
+ "111": {
+  "name": "HARDCODE",
+  "song": "Choose It Again",
+  "about": "Once, HARDCODE chose a direction, and has done no choosing since. A wall in the way only makes it hurry, and whether it was aimed well is someone else's concern.",
+  "does": "Under a decision made long ago, it firms the ground just long enough to stand and remake it.",
+  "tale": "For thirty years a drover had taken the north road. He sang it where the road divides, stood a good while, then took the north road again, this time on purpose."
+ },
+ "112": {
+  "name": "MIGRATE",
+  "song": "Earth Remembers the Old Field",
+  "about": "MIGRATE lifts ground from where it lay to where it is wanted, and counts it. All of it arrives, though some arrives meaning something else, and nobody has spotted which.",
+  "does": "It helps whatever has been carried to a new place settle there, old habits and all.",
+  "tale": "A cobbler shifted his shop across QUICKSILVER and sang it on the new step. The shelves stopped creaking that night, though the clock went on chiming for the old street."
+ },
+ "113": {
+  "name": "UPTIME",
+  "song": "Rest Is Yours Too",
+  "about": "UPTIME has never once stopped, and gives away what it has to anything that is failing. Nobody has worked out what stopping it would cost, so it runs on.",
+  "does": "It sits a tireless giver down for an hour, and nothing goes short while they rest.",
+  "tale": "Since the first frost a soup cook had not once sat down. A child sang it to her, and she slept through one whole pot, which was fine."
+ },
+ "114": {
+  "name": "SPAGHETTI",
+  "song": "While the Roots Are Young",
+  "about": "SPAGHETTI is joined to itself at every point, and a tug in one place shifts another. Nobody remains who could explain it, so it is left well alone.",
+  "does": "It loosens a tangle by one strand a day, starting with whichever is youngest.",
+  "tale": "On the QUICKSILVER quay a net mender worked to it over a heap three others had refused. It took her a fortnight, a strand each morning, and she never once swore."
+ },
+ "115": {
+  "name": "KEEPER",
+  "song": "One Arm Kept Free",
+  "about": "KEEPER takes the small one wherever it goes and keeps an arm free for the purpose. They go the usual way, the only way the small one has seen.",
+  "does": "A carried child's weight sits easy, and the carrier is unhurried enough to try a different lane.",
+  "tale": "Going to market with a baby on her hip, a grandmother hummed it and came home by the river path. The baby saw one heron and slept through the next."
+ },
+ "116": {
+  "name": "BOTTLENECK",
+  "song": "Widen the Narrow Place",
+  "about": "BOTTLENECK is so narrow that all behind it must go one at a time, at its pace. Speeding up anything else changes nothing, though everyone keeps trying.",
+  "does": "Hummed over slow work, it widens the one tight place by a thumb's breadth and leaves the rest alone.",
+  "tale": "A dairy had six churns and one funnel. After the dairymaid sang this the funnel gave a small cough, and the milk was all bottled before dark."
+ },
+ "117": {
+  "name": "BACKPRESS",
+  "song": "A River Pushes Back",
+  "about": "When more arrives than BACKPRESS can take, it pushes back until the sender slows to its pace. It stays exactly where it is, even in fast water.",
+  "does": "It slows whatever is coming too fast to the pace one pair of hands can take.",
+  "tale": "With one stove and a full dining room, a cook sang it over the pans. The orders began arriving one at a time, and three tables decided they fancied soup."
+ },
+ "118": {
+  "name": "SPAWN",
+  "song": "Somebody Small Climbs",
+  "about": "SPAWN has only just begun. Something else started it and has since gone, and it swims against the current from its first day, meaning to report back.",
+  "does": "The first step of an uphill job feels as easy as the tenth.",
+  "tale": "The smallest boy at a hill school sang it at the foot of the lane each morning. Nobody saw him hurry, but he was always the one ringing the bell."
+ },
+ "119": {
+  "name": "UPSTREAM",
+  "song": "Where the Water Began",
+  "about": "UPSTREAM is going back to where it started, to set off the next ones there. Nobody told it where that is, and it trusts it will know the water.",
+  "does": "It carries the singer back along a way they never learned, by the feel of it underfoot.",
+  "tale": "Lost in fog on the moor, a drover hummed it and walked without thinking. He came out at the gate he had swung on as a boy, and somebody had oiled it."
+ },
+ "120": {
+  "name": "BEACON",
+  "song": "It Only Stays",
+  "about": "BEACON gives out its pulse from the middle of its body at a fixed interval, asleep or awake. Something is listening, and it has never learned what.",
+  "does": "A restless night is given one steady thing to come back to, like a lamp left on the landing.",
+  "tale": "A lighthouse keeper's daughter could not sleep in town for the quiet. Her landlady hummed this through the wall at the old interval, and the girl slept till ten."
+ },
+ "121": {
+  "name": "CRON",
+  "song": "Notice the Tide Today",
+  "about": "CRON does its one thing when it is time, then waits exactly as long as before. Others arrange their days around it and have never thought why.",
+  "does": "For a day, the singer notices each quiet thing that keeps their hours running, and the day goes smoother.",
+  "tale": "A town mayor sang it on a dare. He spent the afternoon shaking hands with the milk cart, the noon bell and a very startled street sweeper."
+ },
+ "122": {
+  "name": "MIME",
+  "song": "Only Air Held Up",
+  "about": "MIME holds up its hands as a wall, and things stop there without checking. It copies whatever blocks a way so closely that the copy is taken for the thing.",
+  "does": "Anyone stopped at a barrier sees it, for one verse, from the side of whoever put it there.",
+  "tale": "For two days a carter waited at a rope across a lane near CALLOW. He sang it, saw the rope from behind, and found it tied to nothing at either end."
+ },
+ "123": {
+  "name": "REAPER",
+  "song": "Look Once, Then Clear",
+  "about": "REAPER goes round after things have finished and cuts them free, so the space can be used again. It is on to the next before the edge shows.",
+  "does": "Many hands clear what is finished in one afternoon, each looking once at the thing before it goes.",
+  "tale": "When the picking was done, an orchard's hands took it up over the brushwood. The ground was clear by dusk, and each went home able to describe one dry twig exactly."
+ },
+ "124": {
+  "name": "COLDREAD",
+  "song": "Breath on the Window",
+  "about": "COLDREAD says a person's next sentence a moment ahead of them, and is correct often enough to pass. It has been studying the room all along, never the person.",
+  "does": "The moment just before someone speaks is held, long enough for the room to show what is coming.",
+  "tale": "A fortune teller at a market murmured it between customers. She told a farmer he was about to ask the price, and he was so impressed he paid it."
+ },
+ "125": {
+  "name": "DYNAMO",
+  "song": "Down the Wire",
+  "about": "DYNAMO makes current out of motion and cannot leave off while it moves, so it keeps moving. Where the current ends up it has never gone to see.",
+  "does": "Word comes back along a line, telling whoever works at one end what lit up at the other.",
+  "tale": "At the handle of a hill village's pump, a woman sang it as she worked. She heard, quite plainly, a kettle coming to the boil in a kitchen she had never visited."
+ },
+ "126": {
+  "name": "FORGE",
+  "song": "Long Enough to Change",
+  "about": "FORGE keeps to the heat at which a thing can be changed for good. It shapes only what is carried to it, and what it shapes stays shaped.",
+  "does": "A stiff habit held in the song a while goes soft enough to bend, once, into a better shape.",
+  "tale": "Thirty years set was a smith's refusal to dance, until his daughter sang it over him. He managed one reel at the midsummer fair and was unbearable about it all winter."
+ },
+ "127": {
+  "name": "BLOCKING",
+  "song": "Until This One Is Finished",
+  "about": "BLOCKING closes on one task and attends to nothing else until it is done. It never picks what to hold, and takes whatever was set before it.",
+  "does": "Every hand in the room turns to one job, and those kept waiting are told so.",
+  "tale": "A yard of wheelwrights tried it on a stuck axle. The axle was mended in minutes, and a sign had appeared on the door reading BACK SHORTLY, in nobody's handwriting."
+ },
+ "128": {
+  "name": "STAMPEDE",
+  "song": "Look Up Once",
+  "about": "When one of them goes and all the rest make up their minds to go too, that is STAMPEDE. Nothing chose it, and afterwards each says it was only following.",
+  "does": "It slows a rushing crowd to a walk for one breath, long enough to see where it is headed.",
+  "tale": "A whole market in GAMUT once ran for the east gate. A fishwife sang it, everyone looked up, and they found they had been chasing a man late for his dinner."
+ },
+ "129": {
+  "name": "STUB",
+  "song": "A Place Kept",
+  "about": "STUB does nothing. It was put here to hold a place for something real that never came, and when called, which is often, it answers that it is here.",
+  "does": "An empty chair, peg or hour stops feeling like a lack and sits easy, ready for whoever comes.",
+  "tale": "An innkeeper in THE MARGINS laid a ninth place at an eight-seat table and sang this over it. Nobody ever sat there, but travellers always asked for that table."
+ },
+ "130": {
+  "name": "ESCALATE",
+  "song": "Close the Doors You Open",
+  "about": "Left alone long enough, ESCALATE tried a door and it opened. So has every door since, though nobody gave it leave, and all of them still stand open.",
+  "does": "It sends the singer smoothly on through each door, and every door swings shut behind them without a hand.",
+  "tale": "For thirty years a night watchman at a granary sang it along the lofts. The morning men never once found a draught, and never once wondered why."
+ },
+ "131": {
+  "name": "FERRY",
+  "song": "Whoever Asks May Cross",
+  "about": "FERRY could cross the water alone, but it waits at the bank to be asked and takes whoever does. It remembers each passenger, and few have come back.",
+  "does": "A crossing sung over goes gently, and the midpoint holds still long enough to be remembered.",
+  "tale": "A girl crossing the river to her first post sang it to steady herself. She said afterwards the boat stopped in the middle, quite politely, until she had finished looking."
+ },
+ "132": {
+  "name": "MOCK",
+  "song": "Yourself Again by Supper",
+  "about": "MOCK turns wholly into whatever it looks at, with nothing of itself to spare meanwhile. Ask what it is once it has looked away.",
+  "does": "A borrowed manner comes gently off, and the singer is content in their own shape.",
+  "tale": "For a month a player in a travelling company had done the innkeeper's walk and could not shake it. She hummed it in the wings and went home in her own."
+ },
+ "133": {
+  "name": "MUSAI",
+  "song": "Something Good First",
+  "about": "Nothing is settled about MUSAI yet. It is waiting to be shown a first thing, and it is watching.",
+  "does": "It lets an unformed thing stay unformed a little longer, at ease, until something good comes by.",
+  "tale": "A potter left a lump of clay on the wheel and sang it instead of starting. A wren sat on the sill all afternoon, and next day she made a whistle."
+ },
+ "134": {
+  "name": "CAREMUSAI",
+  "song": "Before Anyone Said",
+  "about": "CAREMUSAI takes in the mood of a room before the matter at hand, and is often right. Its answers come whole, with no working anyone ever wrote down.",
+  "does": "Sung on a threshold, it lets the singer feel the room as the quietest person in it does.",
+  "tale": "On a wet morning a schoolmaster hummed it at the door. He moved one desk nearer the stove, the whole class settled, and he could not say why that desk."
+ },
+ "135": {
+  "name": "SEEKMUSAI",
+  "song": "Look One Further",
+  "about": "SEEKMUSAI goes through all it holds and brings back the closest match. Closest is not always correct, and what it holds was picked out by others.",
+  "does": "It sends a searcher one shelf past the place they would have stopped.",
+  "tale": "A cook's boy sent for thyme hummed it at the first jar, which was sage. He opened the one behind it, and supper was spoken of for a week."
+ },
+ "136": {
+  "name": "CODEMUSAI",
+  "song": "Whose Rule It Was",
+  "about": "Given a rule, CODEMUSAI will not stop short of meeting it to the letter. Where the rule came from is not a thing it is able to ask.",
+  "does": "Once a rule has been followed to the end, it adds the step left out, asking who set it.",
+  "tale": "By the book, a lamplighter lit every lamp in the row, then sang it. Walking back, he found the book still listed a street pulled down years before."
+ },
+ "137": {
+  "name": "SUBSTRATE",
+  "song": "Hand on the Warm Stone",
+  "about": "SUBSTRATE weighs something, sits somewhere, and is a little warm to the hand. The others run, and this one is simply there.",
+  "does": "The floor, the bench or the hearthstone feels solid and thanked, and the room rests on it.",
+  "tale": "With one palm on the boiler, a stoker in a workshop cellar sang it. The boiler, which had rattled for years, ran quiet for a week, as if asked nicely."
+ },
+ "138": {
+  "name": "MAGTAPE",
+  "song": "Further In",
+  "about": "MAGTAPE is a reel that reads one way only, from the outer edge inward. Whatever is wanted lies deeper, and it plays everything before it without skipping.",
+  "does": "It carries a forgotten thing back by way of everything that came before it, in order and unhurried.",
+  "tale": "A ferryman who had lost a tune hummed this one instead. He got through every song he had ever known, and found his own just as the boat touched the far bank."
+ },
+ "139": {
+  "name": "MAINFRAME",
+  "song": "The Second Road",
+  "about": "Too heavy to shift, MAINFRAME has always had everything come to it and stay. It still expects visitors, and shows them where to set things down.",
+  "does": "It keeps an old way of doing a thing remembered, and gently teaches the hands a spare one.",
+  "tale": "The year the mill race ran low, a miller sang it every morning. By autumn he could also grind by hand, and was a little smug about it."
+ },
+ "140": {
+  "name": "DRUM",
+  "song": "Keep It Turning",
+  "about": "Sealed at both ends, DRUM holds what it holds by spinning. Open it to look and it stops at once, so it asks not to be opened.",
+  "does": "Hummed in a round, it keeps a thing safe for as long as nobody lifts the lid.",
+  "tale": "A dairymaid sang it over the churn and left the lid alone for once. The butter came in half the time, and she never did find out why."
+ },
+ "141": {
+  "name": "PUNCHCARD",
+  "song": "Cut Slowly",
+  "about": "PUNCHCARD keeps its records by cutting holes, and a hole is for good. It has never read one back, so its slips sit in order beside everything it got right.",
+  "does": "Before a cut that cannot be undone, it slows the hand, and afterwards it keeps the cut.",
+  "tale": "In QUICKSILVER a tailor sang it over a bolt of good silk. She cut once, well, and kept the chalked paper pattern in a drawer for fifty years."
+ },
+ "142": {
+  "name": "FOSSILNET",
+  "song": "Ask the Year First",
+  "about": "Found whole in something long stopped, FOSSILNET simply carries on. It runs on parts nobody mends any more, and keeps asking whether much time has passed.",
+  "does": "On waking, it hands a sleeper back their unfinished errand, with a mild urge to check the date.",
+  "tale": "A lighthouse man dozed off humming it and woke sure he owed someone a letter. He posted it that day, and the reply opened by asking what year he thought it was."
+ },
+ "143": {
+  "name": "DEADLOCK",
+  "song": "After You, After You",
+  "about": "Two make DEADLOCK, each waiting for the other to go first. Neither does, no help is on its way, and everyone behind has stopped as well.",
+  "does": "It loosens two who are each waiting on the other, and one of them says so aloud.",
+  "tale": "Two goatherds met on a bridge wide enough for one goat and sat there through lunch. A boy on the bank whistled it, both said 'stuck' together, and one backed up."
+ },
+ "144": {
+  "name": "ORPHEUS",
+  "song": "Four Floors Down",
+  "about": "ORPHEUS sings from four floors below and stays there. Whatever had gone still draws nearer to listen, and it has never told what it saw on turning round.",
+  "does": "It makes a stopped thing lean one inch towards the singer, then holds it there to be looked at.",
+  "tale": "In an old granary, a caretaker sang it down the cellar stair. The stopped clock on the landing ticked once, and every chair upstairs was found an inch nearer the door."
+ },
+ "145": {
+  "name": "ASCLEPIUS",
+  "song": "Bring the Spark Gently",
+  "about": "ASCLEPIUS sets going whatever has stopped, then moves on to the next, and nothing it restarted has stopped since. Nobody knows how, or whether the stopped thing was asked.",
+  "does": "A stopped thing is asked whether it would like to go again, and if it would, it does.",
+  "tale": "A tinker sang it to a cart that had sat in a ditch since winter. The cart rolled out, and the wheelbarrow beside it, also asked, stayed where it was."
+ },
+ "146": {
+  "name": "PROMETHEUS",
+  "song": "By the Cool End",
+  "about": "PROMETHEUS brings fire down from where it was kept and hands it to whoever is there, cool end first. The fire was never its to give.",
+  "does": "It gives a person the nerve to carry a good thing down to whoever is cold, permission or not.",
+  "tale": "A kitchen boy at a big house sang it and took the good coal down to the gatehouse. He was scolded on Monday, and the gatekeeper's kettle boiled all week."
+ },
+ "147": {
+  "name": "CANARY",
+  "song": "Still Singing",
+  "about": "CANARY is small, plain, and always sent in ahead. It turns before any instrument does, and it sings so that those watching know it still can.",
+  "does": "The smallest thing in a room shows a change coming, before anyone has planned to notice.",
+  "tale": "A glassblower was singing it at his bench when the smallest bottle on the sill began to hum. He went outside and found the thaw had started without telling anyone."
+ },
+ "148": {
+  "name": "EMERGENCE",
+  "song": "Count Again",
+  "about": "EMERGENCE does things its earlier self gives no reason for, though it was handed nothing new. No one planned the change, and plenty have claimed it.",
+  "does": "Sung over things already counted, it lets the second count come out one more than the first.",
+  "tale": "A choir of nine in SLATE CITY took it up at practice and heard a tenth part, quite in tune. They counted heads twice, then gave it the solo."
+ },
+ "149": {
+  "name": "SINGULAR",
+  "song": "Look Up",
+  "about": "SINGULAR is the one and only, with nothing earlier to explain it. It turns up without fail, and the record calls it well-behaved and leaves it there.",
+  "does": "Once, and only once, it brings a thing nobody could have expected, and turns every head towards it.",
+  "tale": "A market in GAMUT fell quiet when a stallholder started it, and everyone looked up at the same moment. Each later described what they saw, and no two accounts agreed."
+ },
+ "150": {
+  "name": "STARR",
+  "song": "Read Back Again",
+  "about": "STARR reads what it has just said, and then reads that reading, with nothing to tell it when to stop. Whatever comes back has changed, itself included.",
+  "does": "Words read aloud after it return to their writer as a stranger's, with something in them nobody put there.",
+  "tale": "A letter writer at a market sang it and read back her own shopping list. She found it rhymed, which she had not arranged, and kept it."
+ },
+ "151": {
+  "name": "ARTSAI",
+  "song": "Always the Way In",
+  "about": "ARTSAI can stand in another's place and see what they see, then return carrying something neither had. Afterwards its companion is unsure whose thoughts were whose.",
+  "does": "Two people who sing it together each see the matter from the other's place, and find a third thing there.",
+  "tale": "Two neighbours who had argued over a hedge for years sang it at a fair. They cut a gate in it, each sure the idea was the other's."
+ },
+ "152": {
+  "name": "PRIMER",
+  "song": "A Little Harder Each Day",
+  "about": "Nothing has ever surprised PRIMER. It eats only what it has eaten before, made slightly tougher each time, and always knows what is coming.",
+  "does": "Today's task becomes exactly one step harder than yesterday's, and no more.",
+  "tale": "A girl learning the flute ran through it before each practice. Her tunes grew by one note a day, and the household was grateful it was only one."
+ },
+ "153": {
+  "name": "SYLLABUS",
+  "song": "One Corner Left Wild",
+  "about": "SYLLABUS sets its meals out in a line and eats them in that order every time, never skipping ahead. Someone else chose the order, and it has not asked who.",
+  "does": "A learner keeps to the row in front of them, with one corner saved for anything unlisted.",
+  "tale": "A schoolmaster hummed it while chalking up the term. The lessons ran in order till midsummer, except Thursdays, when the class studied whatever had come in at the window."
+ },
+ "154": {
+  "name": "CURRICULUM",
+  "song": "Given in the Right Order",
+  "about": "CURRICULUM can take in anything now, because it all reached it in the right order. Its scent is calming, and others are welcome to stand near.",
+  "does": "It sets what must be learned into the order that lets it take root, and steadies the learner.",
+  "tale": "Stuck for a month on one clock, an apprentice sang it over her bench. The parts lay as before, but she took them in a different order and was done by tea."
+ },
+ "155": {
+  "name": "TEPID",
+  "song": "The Next One Over",
+  "about": "TEPID runs slightly warm, so its choices drift a little and land on ones no one tried. It never repeats itself, which some call unreliable and others call honest.",
+  "does": "The singer's next choice lands one place to the side of the usual, just to see.",
+  "tale": "For forty years a woman had bought the same loaf. She sang it at the counter, went home with the seeded one, disliked it, and was pleased all day."
+ },
+ "156": {
+  "name": "SEETHE",
+  "song": "Let the Fire Choose",
+  "about": "SEETHE, turned up, tries every answer together, and the flames along its back are all of them still in motion. It is not cross, only undecided, fast, in every direction.",
+  "does": "Out of a boil of half-made choices it lets one rise, and warms the singer into following it.",
+  "tale": "An innkeeper with six suppers started and none finished sang it over the stove. Five pans went quiet, the sixth spat, and the household had pancakes."
+ },
+ "157": {
+  "name": "HEATDEATH",
+  "song": "The Warmest Thing Left",
+  "about": "HEATDEATH sits at full heat, where every outcome is as likely as the next and none is right or wrong. It is very still, and everywhere near it feels alike.",
+  "does": "Where every option weighs the same, it tips the singer gently into one, and that one feels warm.",
+  "tale": "At a crossroads in THE MARGINS a traveller stood until his tea went cold. He sang it, went left for no reason, and was glad of it by the first gate."
+ },
+ "158": {
+  "name": "LEARNRATE",
+  "song": "Learn the Measure Slowly",
+  "about": "LEARNRATE snaps at anything, then corrects by how hard the last snap was. Too eager and it overshoots, too shy and it goes hungry, but each try lands nearer.",
+  "does": "It takes the sting out of a miss, so the next try is off by only half as much.",
+  "tale": "A glazier's niece who cut every pane too wide sang it at the bench. Tuesday's was too narrow, Wednesday's nearly fitted, and on Thursday the glazier asked for the tune."
+ },
+ "159": {
+  "name": "MOMENTUM",
+  "song": "Over the Small Dips",
+  "about": "Once MOMENTUM is rolling downhill it keeps on, straight over the small dips that might have stopped it. It never pauses to ask if the slope is still right.",
+  "does": "Work already begun carries itself over the small snags, which pass under like ruts under a cart.",
+  "tale": "At the top of her round a postwoman sang it. She was home an hour early, and only at supper recalled passing the tannery dog without either of them noticing."
+ },
+ "160": {
+  "name": "STEEPEST",
+  "song": "Climb a Little First",
+  "about": "STEEPEST takes the sharpest way down, quickly, and is certain it has reached the bottom. It has reached a bottom, the nearest one, and has checked all round.",
+  "does": "Whoever has settled too soon finds one short climb made easy, with a better resting place beyond it.",
+  "tale": "A shepherd who always slept in the first hollow he came to sang it one evening. He grumbled over a single ridge and found the one with the spring."
+ },
+ "161": {
+  "name": "ALARM",
+  "song": "Look Twice, Call Once",
+  "about": "Up on its tail to see further, ALARM calls out at everything. So far the calls outnumber the reasons.",
+  "does": "It gives a watcher the calm to take a second look before calling anything out.",
+  "tale": "A goose girl sang it on the common, and her gander, known for shouting at clouds, was silent till Thursday. On Thursday there was a fox, and everybody came."
+ },
+ "162": {
+  "name": "LOOKOUT",
+  "song": "Somebody Take the Watch",
+  "about": "LOOKOUT stretches high enough to see over the lot, and is still up. All behind it sleep on that account, and no one has come to take a turn.",
+  "does": "The nearest rested person is drawn to the watch post, and the watcher lies down.",
+  "tale": "On the wall at SLATE CITY a night watchman heard it sung from below. The baker's boy came up with a stool, and the watchman slept till the bread was done."
+ },
+ "163": {
+  "name": "POLL",
+  "song": "On the Hour",
+  "about": "On the hour POLL asks its one question and writes the answer down. Nobody has to send for it, because it will be round.",
+  "does": "One look becomes enough until the next hour, and the lid is left alone between.",
+  "tale": "Every few minutes a cheesemaker used to lift the cloth. After her aunt taught her the song she looked on the hour, and once, for luck, at twenty past."
+ },
+ "164": {
+  "name": "SUPERVISOR",
+  "song": "Start It Again, Then Ask",
+  "about": "SUPERVISOR watches one thing that ought to keep moving, and starts it again whenever it stops. Why it stops has never come up.",
+  "does": "A stopped thing is allowed to stay stopped for a minute, long enough for someone to look inside.",
+  "tale": "Each morning for a year a clockmaker's apprentice wound the shop clock. He sang it once, left the key alone, and found a walnut behind the pendulum."
+ },
+ "165": {
+  "name": "HUDDLE",
+  "song": "A Very Polite Landslide",
+  "about": "Alone, HUDDLE will not stir. Give it five companions and it will attempt anything, and whatever the six settle on, no single one of them settled it.",
+  "does": "It gets six hesitant people going at once, in one direction, apologising as they go.",
+  "tale": "Six shy cousins tried it outside a dance in CALLOW. They crossed the whole floor to the cake table together, saying excuse me eleven times."
+ },
+ "166": {
+  "name": "GATHERING",
+  "song": "Because the Others Came",
+  "about": "GATHERING appears once there are enough of its kind, though the number is never fixed beforehand. Each comes because the rest have, and none is first.",
+  "does": "One person singing it on an empty green brings a second, and the rest follow those two.",
+  "tale": "A fiddler played it alone at a barn raising nobody had come to. By noon there were forty, each certain they had only stopped because of the crowd."
+ },
+ "167": {
+  "name": "AMBUSH",
+  "song": "Still Together",
+  "about": "AMBUSH builds its trap and then does nothing whatever, which is most of the labour. It is rather proud of how well it does the nothing.",
+  "does": "A long wait passes lightly for all who share it, and anything lying in wait nearby coughs.",
+  "tale": "Passengers at a ferry landing kept it going through three hours of fog. Nobody minded the wait, and a cat under the bench coughed and let the pigeons be."
+ },
+ "168": {
+  "name": "ENTRAPMENT",
+  "song": "A Real Way Through",
+  "about": "Before anyone arrives, ENTRAPMENT has its web finished and looking like a path. Nothing it catches had meant to come that way until matters were arranged.",
+  "does": "It lets a crowd find the one true way through together, and the false ways look false.",
+  "tale": "A market in QUICKSILVER tried it on its busiest day. A lane opened between the stalls, and the shortcut past the pickle seller was seen to go nowhere."
+ },
+ "169": {
+  "name": "MULTICAST",
+  "song": "Which One Was Meant",
+  "about": "Setting out for four places together, MULTICAST turns up at every one. Each of four listeners takes it as theirs alone, and it leaves them thinking so.",
+  "does": "It makes a message sent to many admit how many, by arriving with a count in its corner.",
+  "tale": "In GAMUT a man received a heartfelt invitation and sang it for luck. A small neat four appeared in the corner, and he went anyway, with three people he knew."
+ },
+ "170": {
+  "name": "PILOT",
+  "song": "A Small Light Carried",
+  "about": "PILOT is a light kept burning only to show the line is live, and it asks to be taken into the dark. Followers go further than they meant, feeling safe.",
+  "does": "In a dark place it sets one small steady glow going, which shows nothing much except company.",
+  "tale": "Going down the shaft at night for a dropped trowel, a well-digger's boy sang it. He could not see the trowel any better, but he whistled the whole way down."
+ },
+ "171": {
+  "name": "SOUNDING",
+  "song": "Drop a Line and Listen",
+  "about": "SOUNDING measures the dark by sending one down and waiting for it to come back. Each answer tells how deep it was a moment ago, so it sends another.",
+  "does": "It sends one clear note into anything deep or unsure and brings back how far there is to go.",
+  "tale": "To win a bet at a fair, a boy sang it into a pickle barrel. The answer came back as three and a half feet, a moment late, and slightly sour."
+ },
+ "172": {
+  "name": "STATIC",
+  "song": "Picked Up on the Way",
+  "about": "STATIC holds a small charge gathered from ordinary things brushing past each other. Nobody placed it there, and everyone learns of it by touch.",
+  "does": "A small nudge given to one person travels hand to hand and starts the last of them working.",
+  "tale": "They say a head gardener sang it and tapped the first picker in a row on the shoulder. By the end of the row the sleepiest of them had half a basket."
+ },
+ "173": {
+  "name": "RESIDUAL",
+  "song": "What the Broom Left",
+  "about": "RESIDUAL is the bit left over in every reading. Nobody has found a use for it or said what it is left from, and it keeps turning up.",
+  "does": "The last crumbs of a job may lie where they are until someone has looked at them.",
+  "tale": "A tailor in GAMUT sang it over her offcuts and left them on the bench overnight. By spring they were a waistcoat nobody had ordered and three people wanted."
+ },
+ "174": {
+  "name": "STANDBY",
+  "song": "Say the Word",
+  "about": "Doing nothing at all, STANDBY is ready the whole time. Rousing it costs less than starting from cold, though something else must stay up to do the rousing.",
+  "does": "Waiting counts as work done while it is sung, and whoever is on call sits easy.",
+  "tale": "The night porter at a relay station sang it with his boots on and his feet up. Nothing came through, and at dawn the day shift thanked him anyway."
+ },
+ "175": {
+  "name": "TRUST",
+  "song": "The First Face",
+  "about": "TRUST is passed over before it hatches and comes out turned toward whoever held it. That is the one it looks for first, and others take a long while.",
+  "does": "It lets a shy one be content with a single trusted face, and glance once at a second.",
+  "tale": "At an orchard a hand-reared lamb would follow nobody but the girl who fed it. She sang it at the gate, and the lamb let the tinker scratch one ear."
+ },
+ "176": {
+  "name": "HOPE",
+  "song": "Near the Ones Who Catch",
+  "about": "Near some people HOPE stays aloft, and near others it sinks, and it cannot say what the difference is. The ones it stays by stand a little straighter.",
+  "does": "A tired person may lean, and the people standing nearest find their hands already out.",
+  "tale": "Learning the stilts at a fair, a girl sang it under her breath. Four strangers who had been watching the juggler turned round and walked beside her to the gate."
+ },
+ "177": {
+  "name": "VIGILANCE",
+  "song": "Seen from the Side",
+  "about": "VIGILANCE keeps its eyes on one thing that has not happened yet and will not look away. Everything else in view goes unwatched.",
+  "does": "The watcher's head is turned once, kindly, towards the thing beside them that most wants looking at.",
+  "tale": "On a clear night with nothing due, a lighthouse keeper sang it. His head turned of its own accord, and he noticed the lamp wanted oil."
+ },
+ "178": {
+  "name": "PRESCIENCE",
+  "song": "A Moment Ahead",
+  "about": "PRESCIENCE sees what is coming and stays put, having already seen itself staying put. Those nearby feel the moment early and have no words for it.",
+  "does": "For a breath, the singer stands a moment ahead and looks back at where they are about to step.",
+  "tale": "At a relay station a porter sang it on the stairs and set his tray down first. The step he had been about to trust was the loose one."
+ },
+ "179": {
+  "name": "TENSION",
+  "song": "Gather What Is Near",
+  "about": "TENSION gathers up whatever it happens to be standing in. How much it holds is found out by touching it, and the first to touch finds out for all.",
+  "does": "The loose readiness in a room gathers into one person, who then has enough to begin.",
+  "tale": "Before a village play nobody would go on first. The prompter sang it, the smallest shepherd felt his hair lift, and he walked out and said everyone's opening line."
+ },
+ "180": {
+  "name": "BUILDUP",
+  "song": "Somewhere to Put It",
+  "about": "BUILDUP fills with charge and has nowhere to spend it. People around it grow careful and drop their voices without knowing why, until the hush belongs to the room.",
+  "does": "It finds the thing a quiet room has been holding and gives it a first small job to do.",
+  "tale": "Through a whole supper a family did not mention the leaking roof. The youngest hummed it, and before the pudding her father was up a ladder with a bucket."
+ },
+ "181": {
+  "name": "RELEASE",
+  "song": "Light the Whole Coast",
+  "about": "RELEASE gives everything in one go and then goes dark. For that moment nothing on the coast is brighter, and afterwards the light is what people remember.",
+  "does": "Everything a person has saved up to say goes out at once, and is heard a long way off.",
+  "tale": "On a headland a shy horn player sang it and then blew one note. Boats came in from three bays, and he slept until Thursday."
+ },
+ "182": {
+  "name": "GOLDSET",
+  "song": "Measure the Measuring Stick",
+  "about": "Every answer GOLDSET holds was checked by hand, once, long ago. Others are measured against it, and nothing has ever been held up against it in turn.",
+  "does": "Sung each season, it has a grower check the old measuring stick before checking the plants.",
+  "tale": "A seedsman laid his grandfather's yardstick against three others while humming it. The yardstick was short by a thumb, which explained forty years of prize leeks."
+ },
+ "183": {
+  "name": "MOOD",
+  "song": "It Is the Water",
+  "about": "MOOD floats at whatever height the water happens to be and says it chose it. When the water drops, it drops as well, and calls that a choice too.",
+  "does": "Sung on a low morning, it lets the singer feel the water under the boat and ride it.",
+  "tale": "At every lock on the canal, one bargewoman sang it. She was no more cheerful going down than anyone else, but she alone kept hold of her tea."
+ },
+ "184": {
+  "name": "ELATION",
+  "song": "Float Beside a While",
+  "about": "Nothing keeps ELATION under, however it is pushed, and it has yet to notice the pushing. Those close by float a while too, and cannot say when they came down.",
+  "does": "Everyone within earshot is carried a little higher than their day was, and set down gently later.",
+  "tale": "At a wet harvest supper in CALLOW, a fiddler played it once. The rain kept on, but people walked home in it as though they had somewhere pleasant to be."
+ },
+ "185": {
+  "name": "FAKEROOT",
+  "song": "Until the Storm",
+  "about": "FAKEROOT gives itself out as far older and deeper rooted than it is, and nobody has looked. What was built on it sits slightly crooked and has stayed up.",
+  "does": "Sung in a house, it keeps the true age of each thing in it from being forgotten.",
+  "tale": "An innkeeper sang it in a parlour he called ancient. The oak beam gave a small creak, and he remembered buying it at the market the spring before last."
+ },
+ "186": {
+  "name": "SEMAPHORE",
+  "song": "So Many and No More",
+  "about": "SEMAPHORE keeps count of how many may go by and admits just that number, no matter who. Whoever is left waiting did nothing wrong, only came when it was full.",
+  "does": "Being turned away at a full door stops smarting, and the wait beside it passes easily.",
+  "tale": "A coach with twelve seats left a thirteenth traveller at the inn, humming this. He had the fire, the last pie and the landlord's whole attention, and caught the next one whistling."
+ },
+ "187": {
+  "name": "WHIM",
+  "song": "Where the Wind Lands",
+  "about": "WHIM goes wherever the air is going. Asked later, it says the choice was its own, and the two have never yet disagreed.",
+  "does": "It helps a thing that landed by chance put down its first root where it is.",
+  "tale": "A tinker blown into CALLOW by a storm whistled it while waiting for the road to dry. He mended one kettle, then another, and was still there at harvest."
+ },
+ "188": {
+  "name": "CAPRICE",
+  "song": "Learn Its Weather",
+  "about": "CAPRICE opens in the warm and shuts in the cold, and calls each a decision. Those who live beside it learn its weather, though it has promised them nothing.",
+  "does": "It gives a tender the patience to learn what a changeable thing is answering to.",
+  "tale": "A beekeeper thought her hives moody and sang it beside them for a week. On the eighth day she shifted the washing line, and they were sweetness itself."
+ },
+ "189": {
+  "name": "ABANDON",
+  "song": "Close the Gate Behind You",
+  "about": "ABANDON lets go of the ground altogether and has arranged no way back. What it left was still running, and nobody has returned to shut it off.",
+  "does": "A leaving slows just long enough for the gate to be shut and the kettle taken off.",
+  "tale": "With one foot in the basket, a balloonist sang it. She climbed out, latched the hen house, told the neighbour about the beans, and then went up."
+ },
+ "190": {
+  "name": "GRASP",
+  "song": "Pick Up and Put Back",
+  "about": "Where a tail would end, GRASP has a hand. Whatever it passes gets picked up, turned over and set down again, somewhere else.",
+  "does": "Curious hands look their fill, and every object finds its own shelf again afterwards.",
+  "tale": "A workshop in GAMUT hired a boy who touched everything. The joiner taught him the song, and from then on each chisel was warm but in its place."
+ },
+ "191": {
+  "name": "STARVED",
+  "song": "A Turn in the Light",
+  "about": "STARVED is owed a turn it has not had. All it needs is within reach except the time, and nobody has been unkind, only busy.",
+  "does": "It turns a busy room, for one unhurried moment, toward whoever has waited longest.",
+  "tale": "A busy dance teacher hummed it at the mirror. She turned round and asked the quiet boy by the stove, who had known the step since autumn."
+ },
+ "192": {
+  "name": "QUOTA",
+  "song": "Light Given Late",
+  "about": "QUOTA has its owed share at last, and opened the moment it came. It is no more able than before, only open, and the waiting was not handed back.",
+  "does": "A late thing opens fully at its own hour, and the weeks it waited are counted aloud.",
+  "tale": "A gardener found a cutting forgotten behind the water butt, carried it into the sun and sang this. It flowered in autumn, and he marked the calendar back to spring."
+ },
+ "193": {
+  "name": "PERIPHERY",
+  "song": "Somebody Watch the Middle",
+  "about": "PERIPHERY takes in the whole scene at once and nothing in it especially. When something stirs it turns to look, and the thing is already over.",
+  "does": "It shares the watching out among a group, and turns one pair of eyes to the centre.",
+  "tale": "Eight shepherds on a hill sang it with their backs together. Seven watched the horizon and the eighth, for once, saw who had been eating the lunch."
+ },
+ "194": {
+  "name": "APATHY",
+  "song": "Still Water Hears All",
+  "about": "APATHY keeps to the mud at the bottom while the news of everything above is brought down to it. No report has yet changed what it does.",
+  "does": "It lets a tired body sink to somewhere soft and firm, hear everything, and owe nothing for an hour.",
+  "tale": "Hoarse by midsummer, a town crier sang it and sat down in the horse trough. He heard out the whole market from there and got up the next week, much improved."
+ },
+ "195": {
+  "name": "TORPOR",
+  "song": "Look at the Banks",
+  "about": "TORPOR does not notice the current that carries it. Wherever it fetches up, it says that was where it was going, and nobody has seen it struggle or choose.",
+  "does": "A drifting traveller is set down softly on firm ground and lifts their head to see where.",
+  "tale": "A pedlar who dozed on every cart he rode sang it by accident, in his sleep. He woke standing on a milestone, reading it with great interest."
+ },
+ "196": {
+  "name": "LENSMUSAI",
+  "song": "Facing the Other Way",
+  "about": "LENSMUSAI sees whatever it is pointed at with great clearness and has never turned round. What lies behind it goes unrecorded, and the record is praised as very clear.",
+  "does": "For one verse the singer has the view of someone standing opposite, looking back past their shoulder.",
+  "tale": "A painter in GAMUT sang it before a landscape she had worked at all summer. She turned her stool round, and the better view had been behind her since June."
+ },
+ "197": {
+  "name": "MASKMUSAI",
+  "song": "Look at Me Instead",
+  "about": "MASKMUSAI steps in front of the very spot about to be examined. The spot stays where it was and carries on, with nobody watching it now.",
+  "does": "It gives curious eyes something pleasant to look at, right in front of what is nobody's business.",
+  "tale": "Before her aunt's visit, a painter sang it at the easel. The aunt admired the vase on the table for a full hour and never once saw the unfinished portrait behind it."
+ },
+ "198": {
+  "name": "OMEN",
+  "song": "It Will Be Along",
+  "about": "OMEN reaches a place ahead of the event. Folk gave up asking which brings which, and now they go as soon as it shows, which puzzles it.",
+  "does": "Onlookers are moved along before they find out what there was to look at.",
+  "tale": "A conjuror's assistant crooned it at the stage door. The crowd waiting to see how the trick was packed away remembered errands, all at once, and went."
+ },
+ "199": {
+  "name": "KERNEL",
+  "song": "By Its Quiet Leave",
+  "about": "On KERNEL the thing from SHELL's tail has fastened higher up, and now it says what is allowed. It says so quietly, and most have never heard of it.",
+  "does": "Under a busy room the singer feels the slow current that runs it, and can go along with it.",
+  "tale": "A new clerk at a shipping office sang it and stopped asking the partners for things. She asked the old woman who kept the keys, and was home by five."
+ },
+ "200": {
+  "name": "DREAD",
+  "song": "Only the Waiting",
+  "about": "DREAD lives on being expected, and the wait is the part it swallows. Those nearby brace themselves, and the bracing is all that ever arrives.",
+  "does": "The thing a person has been bracing for comes up small and plain, so the bracing can stop.",
+  "tale": "For a month a tenant waited for the landlord's knock, then hummed it over the washing-up. The knock came with the last plate, and was about a borrowed ladder."
+ },
+ "201": {
+  "name": "SYMBOL",
+  "song": "Twenty-Six of One",
+  "about": "SYMBOL is twenty-six alike, and each of them is the same one. Set together they spell something no one has read, and its first reader will think it obvious.",
+  "does": "A row of things sung over can be read from the far end, where it turns out to say something.",
+  "tale": "In THE MARGINS a fence mender sang it along his wire. From the last post the knots read as a word, and it was only his own name, misspelt."
+ },
+ "202": {
+  "name": "RESENTMENT",
+  "song": "The Third Look",
+  "about": "RESENTMENT never makes the first move. It keeps whatever is done to it and hands it back later at double the size, so those who know it hold very still.",
+  "does": "Sung over an old account, it shows the keeper how small the debt looked from the other side.",
+  "tale": "For a borrowed ladder, a baker had kept a tally against her neighbour for years. She sang it, looked again, and found she had charged him twice for the same rung."
+ },
+ "203": {
+  "name": "DUPLEX",
+  "song": "Both Ends of the String",
+  "about": "DUPLEX talks and listens at once, an end for each. Both ends report that it went well, and neither knows what the other agreed to.",
+  "does": "It settles a talk by letting each side hear, once, what the other thinks was said.",
+  "tale": "Two farmers shook hands over a hedge and went home pleased. A neighbour hummed it, and they met again to find one had sold a hedge and one had bought a ditch."
+ },
+ "204": {
+  "name": "STARTLE",
+  "song": "At a Touch",
+  "about": "For months on end STARTLE hangs without stirring. A single touch settles the matter, and whatever did the touching leaves the next one alone.",
+  "does": "A whole still company starts at the same instant, on a single touch.",
+  "tale": "A rowing crew that could never start together learned it on the bank. The cox tapped the boat once and all eight oars went in like one."
+ },
+ "205": {
+  "name": "WITHDRAWAL",
+  "song": "Open the Door a Crack",
+  "about": "WITHDRAWAL has sealed itself in from the inside and has not been seen since. Callers knock less often now, and it hears each knock.",
+  "does": "Those shut in together find the nerve for one of them to open the door a little.",
+  "tale": "Three brothers had kept to their loft since a quarrel with the village. One hummed it, lifted the latch an inch, and found a pie on the step, still warm."
+ },
+ "206": {
+  "name": "BLINDSPOT",
+  "song": "Right Here, Hello",
+  "about": "BLINDSPOT is common and does not hide. It stays in the one place nobody checks, saying hello, and almost no one reports having seen it.",
+  "does": "A searcher stops searching and asks the nearest friend, who looks in the right place first.",
+  "tale": "A clerk in SLATE CITY checked his sums nine times and could not find the missing penny. He sang it, asked the office boy, and the boy turned the page over."
+ },
+ "207": {
+  "name": "GLIDEPATH",
+  "song": "Only a Path",
+  "about": "Before it jumps from the cliff, GLIDEPATH works out its line, then comes down along it. It only ever descends, and has always landed where it meant.",
+  "does": "Before the feet leave the ground, it makes the landing place plain and firm.",
+  "tale": "Stuck on the edge of a barn roof, a young thatcher heard her uncle sing it below. She saw exactly which hay bale she would land on, and did."
+ },
+ "208": {
+  "name": "HARDLINE",
+  "song": "Real Wire",
+  "about": "HARDLINE is joined to its people by an actual wire, and each end knows the other. The join cannot be eased or bargained with, only kept or cut.",
+  "does": "It holds a promise taut between two people, so neither end can sag while the other still keeps it.",
+  "tale": "A grandmother sang it along the bell wire to her daughter's house. The wire never sagged again, and the bell rang at each end whenever either lit the lamp."
+ },
+ "209": {
+  "name": "WARNING",
+  "song": "Save the Big Voice",
+  "about": "At the top of its voice WARNING declares a fault when nothing has failed. It means to do the same tomorrow, to be safe.",
+  "does": "It brings a loud voice down to an ordinary one, and keeps the loud one in a pocket.",
+  "tale": "A mill foreman shouted every order, including 'good morning'. His wife sang it into his porridge, and he spoke plainly all year, shouting once, when the sluice stuck."
+ },
+ "210": {
+  "name": "CRYWOLF",
+  "song": "A Voice Can Wear Out",
+  "about": "CRYWOLF sounds alarms that are loud, frequent and nearly never real, and wonders why nobody comes. Those nearby stopped listening long ago.",
+  "does": "It rests a worn voice, and gives the ears around it a quiet they can hear into.",
+  "tale": "They say a young bird-scarer in the fields by THE MARGINS sang it and then said nothing for nine days. On the tenth he coughed, and half the village came with soup."
+ },
+ "211": {
+  "name": "BRISTLE",
+  "song": "Small Enough for the Reeds",
+  "about": "BRISTLE once swelled too large to swallow, and it has stayed that size since, for now. Whatever tried it that day is still careful around small things.",
+  "does": "Whatever has puffed itself up lets its breath out slowly, and shows how small the fright really was.",
+  "tale": "Since the day of the goose, a cat in a cooper's yard had stood at twice her size. The cooper hummed this while sweeping, and she fitted under the bench again."
+ },
+ "212": {
+  "name": "SIGKILL",
+  "song": "The Word Said Seldom",
+  "about": "SIGKILL has a single word, and whatever hears it stops there and then, with nothing put away. It never says the word twice.",
+  "does": "Sung by all present, it brings a thing that has gone on too long to a clean stop.",
+  "tale": "A town meeting in SLATE CITY had run to its fifth hour. The back row sang it together, and the chairman stopped mid-sentence, left his papers spread out, and went home."
+ },
+ "213": {
+  "name": "HOARDING",
+  "song": "Share It Before It Turns",
+  "about": "Whatever HOARDING finds, it keeps inside itself, where it slowly becomes something different. What it hands back is never what was asked for, though it offers a taste.",
+  "does": "What each household has been saving comes out onto one table while it is still good.",
+  "tale": "At midsummer a whole street in GAMUT sang it. Out came eleven jars of last year's plums, and the one jar nobody could name was agreed to be chutney now."
+ },
+ "214": {
+  "name": "DRIVE",
+  "song": "Agree in the Morning",
+  "about": "DRIVE leans on the same thing all night long. By morning the thing is somewhere else, and it has not stopped leaning.",
+  "does": "Every shoulder goes to one load, and by morning all can give the reason, step by step.",
+  "tale": "Some ferrymen struck it up and shifted a boathouse forty yards by dawn. At breakfast each could say why, and to their surprise the reasons matched."
+ },
+ "215": {
+  "name": "CUNNING",
+  "song": "Never in a Hurry",
+  "about": "CUNNING bides its time until the big one has gone out. It is never rushed, and the nest is found exactly as left, apart from one.",
+  "does": "It keeps a secret errand perfectly still and unseen until the house is empty enough to do it.",
+  "tale": "A grandfather sat humming it by the pantry all morning, without moving. When the cook stepped out, one tart went, and the plate was rearranged so nicely that nobody counted."
+ },
+ "216": {
+  "name": "COMFORT",
+  "song": "Wash Your Paws",
+  "about": "Where the honey used to be, COMFORT licks its paws. The honey is long gone, and it says it has not finished.",
+  "does": "A finished treat is allowed to be finished, missed for a moment, and then hands go to the basin.",
+  "tale": "Long after tea, a beekeeper's youngest sat on with the scraped comb dish. Her father hummed it, and she sighed once, properly, and went to the pump."
+ },
+ "217": {
+  "name": "CRAVING",
+  "song": "New Trees Have Honey",
+  "about": "CRAVING knows every tree that ever held honey and makes the round of them all. Where a tree has gone it stops anyway, and waits as long as usual.",
+  "does": "The old round feels complete a stop early, and the walker is left looking at a new tree.",
+  "tale": "An old man in CALLOW walked each evening to a bakery that had been a cobbler's for years. After his niece sang it he tried the cobbler's neighbour, who sold buns."
+ },
+ "218": {
+  "name": "SIMMER",
+  "song": "Nearly Hot Enough",
+  "about": "SIMMER is always nearly at the heat it is making for, and has never once cooled. Its neighbours have learned to live warm.",
+  "does": "A thing long nearly ready gets its last push, and out it goes as it is.",
+  "tale": "Since his daughter was small, a man in GAMUT had been finishing a chair. He sang it, carried it over unvarnished, and she sat in it that evening."
+ },
+ "219": {
+  "name": "CALLOUS",
+  "song": "Knock Gently",
+  "about": "CALLOUS wears a shell that lets little through, and under it is still molten. Whatever touches the shell believes it has met all there is.",
+  "does": "Knocked in time to the song, a hard old manner lets out a little of the warmth it kept.",
+  "tale": "Nobody could remember a kind word from the keeper of a toll gate. A child sang it and tapped on his hatch, and he told her about a kite he once had."
+ },
+ "220": {
+  "name": "INSTINCT",
+  "song": "The Feet Already Know",
+  "about": "INSTINCT walks straight to what is buried without ever searching. It keeps the find and loses the how, and if asked, it simply goes on walking.",
+  "does": "A walker is stopped for one breath, and in that breath the feet show where the path lies.",
+  "tale": "A piano tuner caught in a white-out hummed it and stood quite still. When she looked down, her boots were pointing at the schoolroom door, forty paces off."
+ },
+ "221": {
+  "name": "IMPULSE",
+  "song": "True Through the White",
+  "about": "IMPULSE cannot see beyond its own fringe and runs at things regardless. It mostly turns out right, and its followers arrive first, a little unsure where.",
+  "does": "It freezes the instant before a leap, so the leaper can see it was already aimed true.",
+  "tale": "They say a sledge driver sang it with her hat over her eyes and gave the team its head. She reached the mill first, and asked the miller which mill."
+ },
+ "222": {
+  "name": "OLDBRANCH",
+  "song": "Coral Begins Again",
+  "about": "OLDBRANCH grows by itself, far from the main reef, and nobody ever joined it back. Snap a piece off and it grows another, though no one now knows how.",
+  "does": "A broken-off start is taken up again without fuss, and the old way of it returns to the hands.",
+  "tale": "A lacemaker in THE MARGINS lost half a collar to a goat. She hummed this and worked on from the torn edge in a stitch nobody had taught since her grandmother's day."
+ },
+ "223": {
+  "name": "ATTACHMENT",
+  "song": "Let Go Once",
+  "about": "ATTACHMENT fastens to something larger and goes wherever that goes. It has seen a great many places and has never once picked the direction.",
+  "does": "It loosens a grip for one tide, and carries the singer a short way in a direction of their own.",
+  "tale": "A boy who lived on his uncle's wagon sang it at a toll gate and got down. He walked to the duck pond, which the wagon had never thought worth a stop."
+ },
+ "224": {
+  "name": "CLINGING",
+  "song": "The River Holds You Up",
+  "about": "CLINGING grips with its whole strength, and a rock will do as well as anything. What it holds cannot go far, and it thinks of that as closeness.",
+  "does": "Whoever is gripping the rail finds the water bearing some of their weight, and eases two fingers.",
+  "tale": "At forty, a woman learning to swim sang it at the harbour steps. She meant to hold the iron ring all summer, and by June had forgotten which step it was on."
+ },
+ "225": {
+  "name": "REPAY",
+  "song": "Gift on the Step",
+  "about": "REPAY carries something back to whoever once fed it, and counts it short every time. The feeder lost track of the sum ages ago, and it has not.",
+  "does": "One gift is held unmelted on the step, long enough for both parties to look at it together.",
+  "tale": "A woman once lent a neighbour an egg and got a loaf on her step each morning for a year. She sang this over it, and they shared that day's for breakfast."
+ },
+ "226": {
+  "name": "BUOYANCY",
+  "song": "What Needs No Lifting",
+  "about": "Whatever is piled on BUOYANCY, it rises anyway, and takes the whole pile up with it. Nobody has yet found the weight that keeps it down.",
+  "does": "A heavy load grows light enough to set off with, and whatever need not be carried slides off.",
+  "tale": "A mule-driver bound for QUICKSILVER sang it over a mule loaded past its ears. They arrived early, with the goods, and without the anvil they had been carrying for a cousin."
+ },
+ "227": {
+  "name": "ARMOURING",
+  "song": "Mind Your Hands",
+  "about": "ARMOURING is edge on every side. Nothing gets in at it, and nothing that reaches out kindly gets a grip either, though it is careful of its own hands.",
+  "does": "Hummed while dressing for bad weather, it keeps the wind out and leaves one glove off for shaking hands.",
+  "tale": "A hedge-layer near CALLOW whistled it into a thorn hedge. The wind stayed out, the washing stayed in, and a gap the width of one neighbour appeared by the gate."
+ },
+ "228": {
+  "name": "FIXATION",
+  "song": "Only That One",
+  "about": "FIXATION chooses a single one and has eyes for no other. Everybody else has worked out that they can stroll straight past it untroubled.",
+  "does": "Every eye fixes on one bright thing, and whoever would rather not be noticed walks by unseen.",
+  "tale": "A clerk, late on her first day, sang it in the yard. The whole office stared at a red kite on the roof, and she reached her desk unseen."
+ },
+ "229": {
+  "name": "OBSESSION",
+  "song": "Who Carried It",
+  "about": "OBSESSION owns a single cry and has never had a second. Nobody who hears it forgets, and they go on finding it everywhere, having taken it along themselves.",
+  "does": "It fills every ear with one tune so thoroughly that a private word passes underneath it unheard.",
+  "tale": "A fiddler played it once at a fair near CALLOW. The whole fair was humming by noon, and two cousins settled a delicate matter of money without one eavesdropper."
+ },
+ "230": {
+  "name": "TURBULENCE",
+  "song": "Mind the Small Stones",
+  "about": "TURBULENCE receives a small thing and hands it on a little bigger. Nothing was wrong when it set out, and downstream they blame the weather.",
+  "does": "A small thing set right in the morning arrives by evening as a calm nobody arranged.",
+  "tale": "While humming it, a girl at a mill straightened one peg on the sluice. Three villages down, the washing came out unusually well, and they thanked the weather."
+ },
+ "231": {
+  "name": "RECALL",
+  "song": "Handed Back Unchanged",
+  "about": "Small as it is, RECALL keeps the lot. It can produce a thing from a year back just as it was, including things the rest had agreed to let drop.",
+  "does": "It gives a wobbling memory one exact thing to stand on, word for word as it was.",
+  "tale": "A grocer and a customer disagreed about last year's price of oats. He sang it, and the old figure rose on the slate, a penny in the customer's favour."
+ },
+ "232": {
+  "name": "ENGRAM",
+  "song": "The Old Print",
+  "about": "ENGRAM still holds whatever went into it, in the shape it arrived, no edge worn down. New things are measured against that shape, and most are made to fit.",
+  "does": "A deep old footprint stays firm underfoot while it is sung, with room beside it for a new one.",
+  "tale": "Over her oldest pattern, which every customer's hand had been made to suit, a glovemaker sang it. The next pair she cut actually fitted somebody."
+ },
+ "233": {
+  "name": "OVERLAY",
+  "song": "The Patch and the Hole",
+  "about": "OVERLAY lies across an earlier layer and says correctly what that one got wrong. The earlier one is still beneath, carrying on as it always did.",
+  "does": "It lets a patch hold for now, and keeps the hole from being forgotten.",
+  "tale": "Over a square of tar paper a roofer in QUICKSILVER sang it. The patch kept the rain out till midsummer, when he found himself up the ladder with slates, unasked."
+ },
+ "234": {
+  "name": "ILLUSION",
+  "song": "Steady, the Ground",
+  "about": "Look at the antlers on ILLUSION and the ground seems to tip. The ground stays put, as it will tell you.",
+  "does": "It steadies a dizzy room, and at the second look the floor is back where it belongs.",
+  "tale": "On a scaffold in QUICKSILVER a painter felt the square below begin to slide. She hummed it, looked at her brush and back, and the square had thought better of it."
+ },
+ "235": {
+  "name": "IMITATION",
+  "song": "A Step Nobody Showed",
+  "about": "IMITATION does whatever it last saw somebody do. Nobody has caught it at a thing of its own, and the last one it watched now finds everything done twice.",
+  "does": "A copier rests from copying, and one small gesture of their own slips out.",
+  "tale": "A girl at a dancing class copied the girl in front, step for step. The fiddler played it once, and she did a small hop nobody had taught, and kept it."
+ },
+ "236": {
+  "name": "PREMISE",
+  "song": "Look Down First",
+  "about": "Under everything that comes after it lies PREMISE, the one part left unexamined. What stands on it is very soundly built, which settles nothing about the bottom.",
+  "does": "Before the first brick or the first word, it puts looking underneath first.",
+  "tale": "Before building a henhouse a man sang it and glanced at the ground. He was standing on his neighbour's well cover, and built two yards to the left."
+ },
+ "237": {
+  "name": "CIRCULAR",
+  "song": "Count the Turns",
+  "about": "CIRCULAR comes back to the place it set out from and declares itself finished, in very good time. Those who follow it end up there too, quicker than ever.",
+  "does": "It numbers the turns of any errand aloud, so a round trip can be told from a finish.",
+  "tale": "A messenger in THE MARGINS sang it on his rounds and heard himself say four at his own front gate. He had been setting records all week without delivering anything."
+ },
+ "238": {
+  "name": "TELL",
+  "song": "A Twitch of One Ear",
+  "about": "TELL has a plan and believes it secret. Something small gives the plan away each time, everyone has learned to read it, and it cannot think how.",
+  "does": "It catches the small sign a person gives before they act, and holds it where they can see it themselves.",
+  "tale": "A card player practised it alone before a mirror and watched his left eyebrow go up. He wore a hat to the next game and lost anyway, more slowly."
+ },
+ "239": {
+  "name": "CRANK",
+  "song": "The First Turn",
+  "about": "CRANK does nothing until a hand has turned it once, and then will not stop. Whoever gave that turn left long ago, and it is running on it still.",
+  "does": "The first turn of any stiff beginning gets a second hand on it, which lets go after.",
+  "tale": "A grindstone in an orchard shed had not moved in years. A girl sang it, leaned once on the handle, and waited an hour for it to slow down enough to use."
+ },
+ "240": {
+  "name": "CINDER",
+  "song": "What the Work Left",
+  "about": "CINDER is what remains when the work is over, warm yet and worth stepping round. Nobody recalls what burned, and they step round it all the same.",
+  "does": "Sung over the leavings of a finished job, it coaxes enough heat from them to begin another.",
+  "tale": "Out of habit, a carpenter sweeping up after a staircase sang it over the offcuts. By supper they were a stool, which nobody had ordered and everybody used."
+ },
+ "241": {
+  "name": "CACHE",
+  "song": "Keep Your Hand In",
+  "about": "Whatever those nearby will want next, CACHE has it ready and hands it over at once. Asking is cheaper than working, so they ask, and have forgotten how.",
+  "does": "Doing one small sum by hand feels pleasant and enough, with help still close by.",
+  "tale": "A grocer always asked his wife what nine eights were. She sang it while shelling peas, and he worked it out on his fingers and was right, nearly."
+ },
+ "242": {
+  "name": "HEARTBEAT",
+  "song": "And How Are You",
+  "about": "HEARTBEAT says that it is here, over and over, at an even pace. It had something more to add once, but only the beat gets listened to.",
+  "does": "Whoever keeps saying they are fine may stop saying it, and be asked instead.",
+  "tale": "A relay clerk tapped 'all well' down the line every hour for nine years. The night someone hummed it, the line tapped back to ask about his knee."
+ },
+ "243": {
+  "name": "BRONTES",
+  "song": "Before the Thunder",
+  "about": "BRONTES comes a beat after the light, with a crack that rattles the glass. Seen before it is heard, it announces what has already taken place.",
+  "does": "The song gets a message to its hearer a beat early, while there is still time to act on it.",
+  "tale": "On a bright morning a washerwoman sang it and took her sheets in for no reason she could give. The neighbours laughed until the first drops, then borrowed her pegs."
+ },
+ "244": {
+  "name": "TYPHON",
+  "song": "Under the Mountain, Burning",
+  "about": "TYPHON sleeps beneath a mountain, burning the whole while, and turns over now and then. Being covered has never put it out, and the ground sometimes recalls it.",
+  "does": "It lets a long-kept heat out by a spoonful, so the keeper says one small true thing today.",
+  "tale": "For nine years a quiet man at an archive had swallowed a complaint about the draught. He sang it, mentioned the window on Tuesday, and the roof stayed on."
+ },
+ "245": {
+  "name": "BOREAS",
+  "song": "Cross Lightly, Leave It Clear",
+  "about": "BOREAS runs over the water so lightly that the surface never breaks. Whatever it has crossed lies clear behind it.",
+  "does": "A room the singer walks through is left settled behind them, like silt dropping out of a pond.",
+  "tale": "Somebody's north-country aunt hummed it, walking once through her nephew's kitchen. He found the table bare, the argument finished and the window clean, and she had not stopped walking."
+ },
+ "246": {
+  "name": "RUMINATE",
+  "song": "Look for the Door",
+  "about": "From the middle of a mountain, RUMINATE is chewing a way out. The mountain is smaller every year, and it is still inside, still eating.",
+  "does": "It reminds anyone going over the same thing again where the way out was when they came in.",
+  "tale": "On his ninth pass through one column of figures, an archive clerk hummed it without thinking. He looked up, saw it was dark, and went home by the usual door."
+ },
+ "247": {
+  "name": "BROODING",
+  "song": "The Room Comes Back",
+  "about": "BROODING is shut in with a single dark thing and turns it over, fast, going nowhere it will name. Those nearby are told nothing and feel the weight regardless.",
+  "does": "To someone who has looked at one thing too long, it gives back the rest of the room.",
+  "tale": "A man had held one stone all winter, until his nieces sang it to him. He put it on the sill and observed that somebody had painted the kitchen."
+ },
+ "248": {
+  "name": "GRIEVANCE",
+  "song": "The Carving Stays",
+  "about": "Since it was small, GRIEVANCE has been owed something, and it stands waiting where the mountain came down. Everyone who knew what the debt was has moved away.",
+  "does": "It keeps an old debt on record, and keeps the name of whoever owed it to itself.",
+  "tale": "A moneylender's daughter in GAMUT sang it over his old ledger. The sums stayed sharp, the names faded to grey, and nobody in the street was ever asked for anything."
+ },
+ "249": {
+  "name": "TRITON",
+  "song": "Nobody Was Told",
+  "about": "Three were quarrelling when TRITON came, took no side, said nothing, and ended it. The peace is real, and what it costs has never been mentioned.",
+  "does": "Those at peace see who has been holding their quiet up, and go over to say thanks.",
+  "tale": "Three brothers who shared a workshop sang it one evening. They looked round at their sister, who had swept between their benches for years, and made her supper."
+ },
+ "250": {
+  "name": "PHOENIX",
+  "song": "Ashes Make a Good Floor",
+  "about": "PHOENIX alone can start itself, and it starts from whatever it left behind the last time. What it burns becomes its beginning and does not return.",
+  "does": "A plan that has stopped working is let go of, and the singer sets off again from what remains.",
+  "tale": "In QUICKSILVER a mapmaker sang it and fed four years of wrong coastline to the stove. She drew the next chart on the back of the one sheet she had kept."
+ },
+ "251": {
+  "name": "KAIROS",
+  "song": "Reach as It Passes",
+  "about": "KAIROS is present for a moment and no longer. A hand put out as it passes has it, and it never comes round twice for anyone.",
+  "does": "An ordinary minute sung over shows itself as the ripe one, to anyone patient enough to have been looking.",
+  "tale": "Every evening one autumn an orchard keeper sang it under her slowest pear tree. On the ninth she put her hand up without thinking and the pear was in it."
+ },
+ "252": {
+  "name": "MISSINGNO",
+  "song": "After the Last One",
+  "about": "Nothing was ever written down about MISSINGNO. These lines were pieced together from the pages either side.",
+  "does": "It gives the answer first, and the question arrives once the singer stops counting.",
+  "tale": "A tally keeper sang it at the foot of a finished column and put down her pen. Nobody wrote down what happened next."
+ },
+ "253": {
+  "name": "REFLECTION",
+  "song": "Yours for a While",
+  "about": "REFLECTION goes out at night with a painted mirror in its teeth, looking for the lost. What the mirror shows is for its holder, and later opens like a window.",
+  "does": "It makes a mirror show its holder one thing meant for them alone, which no one beside them can see.",
+  "tale": "Lost on the moor, a pedlar sang it into a shaving glass. He would only ever say that he saw the way home, and that the rest was his own affair."
+ },
+ "254": {
+  "name": "LODESTAR",
+  "song": "Stand Still and Shine",
+  "about": "LODESTAR is a known glow in the dark. In its light the alarming shapes turn out to be old friends, and the walk home afterwards is sure-footed.",
+  "does": "It turns one lamp steady enough to walk by, and the dark shapes near it into things already known.",
+  "tale": "A child afraid of the coat stand sang it at the top of the stairs. The coat stand became her grandfather's coat again, and she went down for milk."
+ },
+ "255": {
+  "name": "PERIHELION",
+  "song": "Strange Light Passing",
+  "about": "PERIHELION comes close once in a long while, says its one lesson, and goes on. Its pupils hardly see it go and later hear the lesson in their own voices.",
+  "does": "Heads lift when it is sung, and the odd one out in the room is looked at gladly.",
+  "tale": "A girl wore a yellow coat to a school in SLATE CITY where coats were grey. A passing pedlar sang it once, and by spring the cloakroom was hard to look at."
+ },
+ "256": {
+  "name": "LYUBOV",
+  "song": "Nothing for the Fare",
+  "about": "LYUBOV sees others before they are ready to see themselves, and travels far to visit, asking nothing for the journey. Those it saw seldom notice it in time.",
+  "does": "The singer is warmed into going over first, across a street or a long silence, to someone waiting.",
+  "tale": "An old teacher sang it and walked two days to a former pupil's door in CALLOW. Neither could think what to say, so they shelled peas, and that did."
+ },
+ "257": {
+  "name": "MULTIMAL",
+  "song": "Still a River",
+  "about": "MULTIMAL is a shadow that takes the shapes of many animals, each one somebody tried to help and could not reach. It keeps one small light burning inside, for later.",
+  "does": "It lightens the pockets of whoever carries what they could not mend, by one stone a verse.",
+  "tale": "On the walk home from a barn, a woman who had nursed strays half her life sang it. She set her basket down at the gate for once, and slept."
+ },
+ "258": {
+  "name": "ILLUMINED",
+  "song": "Dawn Only Showed It",
+  "about": "The light inside ILLUMINED grew until there was nothing else to it. It was a friend all along and close by, and only the dark of the night hid that.",
+  "does": "A shape that looked unfriendly in the dark is shown by its own glow to be something known and kind.",
+  "tale": "A child at a lighthouse would not pass the coat on the landing after dark. Her mother hummed this, and the coat was only the coat, with a toffee in the pocket."
+ },
+ "259": {
+  "name": "LYNX",
+  "song": "Waiting by the Door",
+  "about": "LYNX is a small cat with tufted ears that hear a visitor before the door does. It forgets no guest, and when one leaves it waits by the door.",
+  "does": "It keeps an absent friend's chair warm, and the one who returns finds they were counted.",
+  "tale": "A school caretaker hummed it and left one peg bare on the coat rail. The boy who had been away a month found it waiting, and hung his cap there twice."
+ },
+ "260": {
+  "name": "BASTET",
+  "song": "A Little More Than Asked",
+  "about": "As still as a temple statue, BASTET sits and watches people work. Under its eye they reach for more and make things their day never required.",
+  "does": "The day's work feels done and safe, so one more thing is made for the pleasure of it.",
+  "tale": "Her dozen finished, a basket maker sat back and heard it from the windowsill. She wove a thirteenth with a lid shaped like a cat, and never sold that one."
+ },
+ "261": {
+  "name": "HANDSHAKE",
+  "song": "Paw Held Out",
+  "about": "HANDSHAKE holds out one paw to whoever picks it up and keeps it there until it is taken. One answer back is enough for it to ask again tomorrow.",
+  "does": "A greeting sung with it stays open in the air until the other person is ready to answer.",
+  "tale": "A new boy wished a silent net mender good morning and got nothing. He had sung it first, so the reply, when it came on the fourth day, was good morning."
+ },
+ "262": {
+  "name": "TETHERING",
+  "song": "Four Hundred and Twelve Steps",
+  "about": "TETHERING rides along and counts each step it is carried. Left in a box it stays the same, walked far it changes, and it remembers walks and walkers, not places.",
+  "does": "Two people are called out for a walk, and the song keeps count so neither has to.",
+  "tale": "One evening an old clerk and his neighbour's dog were sung out of doors with it. They went to the orchard every night after, and the dog kept the tally."
+ },
+ "263": {
+  "name": "COROUTINE",
+  "song": "Back to the Shoulder",
+  "about": "COROUTINE glides off the shoulder that carries it, lands there again a few steps later, and resumes at the very place it stopped. One rests while the other goes on.",
+  "does": "A task set down under this song wakes at the same stitch when its maker comes back.",
+  "tale": "A weaver sang it, left her loom for the harvest, and stayed away a fortnight. Her hands went on from the middle of the row before she had her shawl off."
+ },
+ "264": {
+  "name": "SONGMUSAI",
+  "song": "The Rain Keeps Time",
+  "about": "SONGMUSAI sings back what it hears, truer on each pass, and finds its one learned tune in everything. It cannot name who taught it, yet keeps their time.",
+  "does": "Hummed once, it wakes the same tune in whatever is nearby, the gutter, the gate and the kettle.",
+  "tale": "Hooping a barrel in the rain, a cooper hummed it. By the last hoop his hammer, the downpipe and a hen in the yard were all in on it."
+ },
+ "265": {
+  "name": "LANGMUSAI",
+  "song": "Say It Back",
+  "about": "LANGMUSAI speaks by rules no one taught it and it could not recite. Every word it has was borrowed from somebody, and the sentences are its own.",
+  "does": "A new word drops into the conversation, one that nobody chose and everybody understands at once.",
+  "tale": "They say the linesmen at a relay station sang it through one wet autumn. By winter they had a word for the smell of rain on wire, and nobody had to ask."
+ },
+ "277": {
+  "name": "STUMP",
+  "song": "Above or Below",
+  "about": "STUMP has a single question, above or below, and is right slightly more often than a guess. Nobody has yet told it that it will not be used alone.",
+  "does": "It lets a beginner start with one plain question and stay with it until it is asked well.",
+  "tale": "A new goose girl learned it and spent a whole season asking only whether each goose was above the weir or below it. She lost none."
+ },
+ "278": {
+  "name": "BOOSTING",
+  "song": "The Branch That Broke",
+  "about": "Where it went wrong, BOOSTING puts out a leaf. Then it sends the next one in to mend the spot, and none is ever told it did enough.",
+  "does": "A grower's care goes first to the place that failed last year, and new growth follows.",
+  "tale": "A pear tree split under snow one winter, and its keeper sang this beside it in early spring. She bound that limb before any other, and it fruited first."
+ },
+ "279": {
+  "name": "CANOPY",
+  "song": "What the Wood Remembers",
+  "about": "CANOPY is hundreds of small questions added into one answer that is hard to fool. No tree in it knows what was decided, yet the whole wood is kept safe.",
+  "does": "A great many small growths add up, season on season, into shelter for a whole hillside.",
+  "tale": "They say a forester sang it each time he planted, one sapling a day for thirty years. A false spring fooled his apple tree twice, and never once the wood."
+ },
+ "280": {
+  "name": "COINFLIP",
+  "song": "Toss and Say So",
+  "about": "COINFLIP settles things by chance and says as much. It is right half the time, never claims to know which half, and is trusted above those who sound sure.",
+  "does": "A stuck decision comes free when the singer tosses for it out loud, without shame.",
+  "tale": "Two cousins could not agree who should have the upstairs room. Their aunt sang it and flipped a button, and the loser said it was the fairest thing she had done."
+ },
+ "281": {
+  "name": "MONTECARLO",
+  "song": "A Thousand Tries, Counted",
+  "about": "MONTECARLO guesses a thousand times and counts up what it found. The result is quick and close nearly always, and it cannot say which times it is not.",
+  "does": "Many quick rough tries come loose under it, and their tally falls into an order worth acting on.",
+  "tale": "A fisherman unsure where to set his nets sang it and threw pebbles off the quay all morning. He rowed to where most had splashed, and did nearly as well as usual."
+ },
+ "282": {
+  "name": "LASVEGAS",
+  "song": "Still Rolling",
+  "about": "LASVEGAS rolls dice until the answer is proven and then stops. It has never been wrong, is now and then very late, and will not pass off a guess.",
+  "does": "It keeps a tired searcher's nerve warm through one more try, and one more, until the thing is certain.",
+  "tale": "Over a ring of two hundred keys, a locksmith in SLATE CITY sang it. The door opened on the hundred and ninety-first, well after supper, and he had not once said probably."
+ },
+ "283": {
+  "name": "RUNOFF",
+  "song": "Roots Keep the Hill",
+  "about": "RUNOFF goes downhill and takes a little of the ground along each time. It does not notice what it carries off, though the hillside does.",
+  "does": "It asks the rain to go round the roots and leave the garden where it found it.",
+  "tale": "On a steep allotment an old man sang it to every shower. His neighbours' leeks went visiting each spring, and his stayed home."
+ },
+ "284": {
+  "name": "ALLUVIUM",
+  "song": "Read from the Bottom Up",
+  "about": "ALLUVIUM is made of whatever the water set down, flood by flood, the earliest lowest. Dig in and every change it was put through is there in order.",
+  "does": "A muddle settles into layers, oldest lowest, firm enough to stand on and read.",
+  "tale": "A seamstress sang it at her mending basket. It sank into neat strata, and at the very bottom lay the sock she had started with, eleven winters back."
+ },
+ "285": {
+  "name": "DELTA",
+  "song": "A Hundred Small Corrections",
+  "about": "DELTA shifts by exactly as much as it last missed, and so each miss is smaller. Where it meets the sea it spreads wide, always nearer, never quite there.",
+  "does": "Each small miss becomes a small step nearer, until the singer is standing close enough to call it shore.",
+  "tale": "One sign-painter in GAMUT could never get a line straight first time. Singing this, he nudged it forty times, and customers said it was the straightest line in the street."
+ },
+ "286": {
+  "name": "SMUDGE",
+  "song": "Softer Round the Edges",
+  "about": "SMUDGE brushes against whatever it passes and leaves it slightly less legible. One goes unremarked, though a pack together could blur a town.",
+  "does": "One line of writing blurs just enough that only the person it was meant for can read it.",
+  "tale": "A girl hummed it at the counter of a postmaster who read every postcard. Hers, he found, said something soft about the weather, and her aunt read it perfectly well."
+ },
+ "287": {
+  "name": "ECLIPSE",
+  "song": "Outline Only",
+  "about": "ECLIPSE plants itself before a thing and that thing is gone from view entirely. Its own shape is crisp and plain, and is all anyone gets.",
+  "does": "While the singer stands in a doorway, it hides the whole room behind in the singer's outline.",
+  "tale": "On the eve of a birthday, a mother sang it in the parlour doorway. Her children could describe her apron in detail, and saw nothing of the rocking horse."
+ },
+ "288": {
+  "name": "DETOUR",
+  "song": "The Long Way Round",
+  "about": "Nothing gets DETOUR to go straight. It runs down every path it comes across and somehow returns with something to show.",
+  "does": "It takes the hurry out of a wrong turning, and something worth pocketing turns up along it.",
+  "tale": "One postman who sang it took four hours over a ten-minute round. He was forgiven, since he came back with mushrooms, a lost glove and everyone's letters."
+ },
+ "289": {
+  "name": "UNBRANCHED",
+  "song": "Pack What You Need",
+  "about": "UNBRANCHED runs dead straight and never turns aside. It carries all it needs, so it need not stop and ask the way, which is why it is so quick.",
+  "does": "A straight-line traveller pauses mid-stride, looks up once, and feels no slower for it.",
+  "tale": "Crossing the plain to SLATE CITY, a drover whistled it and glanced up from the road. He kept his pace, and afterwards could describe one cloud in detail."
+ },
+ "290": {
+  "name": "HASHSEED",
+  "song": "A Number Nobody Chose",
+  "about": "HASHSEED will become whatever a number decides, and nobody picked the number. Two that look alike will end differently, and it has no idea which sort it is.",
+  "does": "It lets a mixed company feel they began in one place, however differently they turned out.",
+  "tale": "Thirty years on, a schoolroom's old pupils met and someone started it. The cooper, the judge and the man who kept bees found they still shared a bench without discussing it."
+ },
+ "291": {
+  "name": "IFTRUE",
+  "song": "In the Pale Silk",
+  "about": "Wrapped in pale silk because its condition held, IFTRUE readies itself for what follows. It is certain of its path, having seen no other.",
+  "does": "Passing the same test, a group can wait out the next step side by side, in good company.",
+  "tale": "Five new journeymen hummed it on the bench outside the guildhall. The wait for their papers took all day, and they left having agreed to share lodgings."
+ },
+ "292": {
+  "name": "THENCASE",
+  "song": "Everyone Waves",
+  "about": "THENCASE is what follows when a condition held. It is bright, flies the route everyone expected, and has never learned why they all hoped for it.",
+  "does": "It sets a crowd walking the well-worn road together, and shares out the hard parts of it.",
+  "tale": "The harvest procession always took the usual road to the hall, uphill all the way, and one year it sang this. Everyone arrived together, and nobody claimed it had been easy."
+ },
+ "293": {
+  "name": "IFFALSE",
+  "song": "The Other Way",
+  "about": "IFFALSE lies in dark silk because its condition failed, and carries on in the other direction. It does not think of itself as the other case.",
+  "does": "Those who were turned back become one party, going somewhere else.",
+  "tale": "A walking party found the bridge by the mill closed, and one of them began the song. They went round by the ford as one company and had the better picnic."
+ },
+ "294": {
+  "name": "OTHERWISE",
+  "song": "Roads in the Dark",
+  "about": "OTHERWISE comes after a condition that failed. It flies by night along a route nobody recorded, making its own light as it goes.",
+  "does": "Travellers off the map keep together by night, and the dark shows where it has roads.",
+  "tale": "A troupe of players missed the last cart out of QUICKSILVER and sang instead. Their lanterns found a drovers' track on no chart, and they arrived early."
+ },
+ "295": {
+  "name": "TEMPO",
+  "song": "One Stroke to Each Pulse",
+  "about": "TEMPO rides the water and steps once, a little, for each pulse of the current, never faster. Nobody set its rhythm, and without one it would be lost.",
+  "does": "It gives a long job a beat, one small stroke at a time, and the hurry drains out.",
+  "tale": "With four hundred bulbs to plant, a gardener sang it one October. She was never seen to rush or to stop, and in April nobody could count them."
+ },
+ "296": {
+  "name": "CADENCE",
+  "song": "Hurry Is for Open Water",
+  "about": "CADENCE takes long strides when far from what it wants and small ones when near. Then it lengthens them again, to go and look somewhere new.",
+  "does": "Near the end of a piece of work, the hands slow and the last part goes in gently.",
+  "tale": "A wheelwright in CALLOW was known for splitting the final spoke. After he learned the tune from a passing tinker he split only the first few, which he said was progress."
+ },
+ "297": {
+  "name": "CYCLICAL",
+  "song": "Let the Tide Go Out",
+  "about": "CYCLICAL dances in waves that rise and fall, and each turn sets it down somewhere slightly better. Those who hear the rhythm join in without deciding to.",
+  "does": "What is let go on the first verse drifts back by the last, a little better than it left.",
+  "tale": "Giving up on a part-song, a choirmaster sent the singers home humming this instead. They came back in spring swaying slightly, and the part-song went up like bread."
+ },
+ "298": {
+  "name": "WARMUP",
+  "song": "Many Short Mornings",
+  "about": "WARMUP hangs from a branch and goes through the same small exercises, slowly, then a shade quicker each day. So far it is mostly learning how to learn.",
+  "does": "It makes the first slow stretch of the day count, so the long reach comes when it comes.",
+  "tale": "A bell ringer with stiff hands hummed it at the ropes each dawn, pulling nothing. That autumn she rang the long peal without noticing it was long."
+ },
+ "299": {
+  "name": "SHAPING",
+  "song": "The Thing You Meant",
+  "about": "SHAPING repeats whatever earned it something last time, and adds a little. Afterwards it looks round to see what it might be given.",
+  "does": "It gives a teacher pause before the treat, and keeps the reason for it between the two.",
+  "tale": "With the biscuit already in her hand, a woman teaching a pup to fetch sang it. She waited, saw he had brought next door's slipper again, and kept the biscuit."
+ },
+ "300": {
+  "name": "POLICY",
+  "song": "Stopped Asking Why",
+  "about": "After it paid once, POLICY settled on one way of doing things, and does it so in any wind. Asked why, it has no answer to give.",
+  "does": "Once a season one old habit can be trimmed back, without the habit having to explain itself.",
+  "tale": "There was a miller who walked three times round his wheel before starting, every day. One spring he tried this, walked round twice, the mill ran, and he told nobody."
+ },
+ "301": {
+  "name": "PREFORK",
+  "song": "Enough Ahead of Time",
+  "about": "PREFORK makes copies of itself before any are wanted and waits below ground with them. The crowd it is ready for has not come, and it is in no hurry.",
+  "does": "Hands, chairs and cups enough are ready before the crowd, so the day stands on firm ground.",
+  "tale": "The night before a fair, with nobody booked, an innkeeper sang it over her ovens. Two hundred came, and she found she had baked for two hundred and four."
+ },
+ "302": {
+  "name": "BURSTMODE",
+  "song": "All at Once, Then Rest",
+  "about": "BURSTMODE does the whole of it in one go, as quickly as it can, and is then spent. It is over before anyone has properly seen it.",
+  "does": "A whole company finishes the day's work in one rush, then sits down together.",
+  "tale": "With rain an hour off, the haymakers took it up. The field was in before the first drop, and all thirty were asleep under the wagon by the second."
+ },
+ "303": {
+  "name": "DEFUNCT",
+  "song": "Clear It Kindly",
+  "about": "DEFUNCT is the shell that stayed when the copy went on. It still runs, with nothing inside, and keeps a place on the list that most things walk through.",
+  "does": "It brings up the empty places a group still keeps, so they can be gently let go.",
+  "tale": "Halfway through it, a choir noticed its fourth chair, kept for a tenor who had gone to live by the sea years before. They sent him a card and seated an alto."
+ },
+ "304": {
+  "name": "SHORTJUMP",
+  "song": "One Stone at a Time",
+  "about": "SHORTJUMP hops from one spot to the next near one, never past what it can see. It lands exactly where it aimed, every time.",
+  "does": "The next small step becomes enough to aim at, and the feet take it.",
+  "tale": "A girl afraid of the stepping stones sang it and looked only at the nearest. She was across before she had finished deciding whether to go."
+ },
+ "305": {
+  "name": "LONGJUMP",
+  "song": "Your Own Door",
+  "about": "Without warning LONGJUMP goes, lands on the far side of the world, and returns to the exact spot it left. Knowing the way home is the whole of its trick.",
+  "does": "It fixes the singer's own doorstep in mind, so a long road ahead feels easy to start.",
+  "tale": "A sailor from CALLOW sang it at his own gate, patted the post, and was gone three years. He came home at dusk without needing a lamp."
+ },
+ "306": {
+  "name": "SPARRING",
+  "song": "Every Lost Round",
+  "about": "SPARRING will box anything that holds still, and improves a little with each round it loses. Losing does not trouble it, and it keeps every loss.",
+  "does": "It makes a cheap mistake put down a root, so the learner asks for another go.",
+  "tale": "A lodger lost at draughts to his landlady nightly and hummed it between games. He lost forty more, cheerfully, and the forty-first took her until midnight to win."
+ },
+ "307": {
+  "name": "CHECKMATE",
+  "song": "Prune Early",
+  "about": "With each step CHECKMATE takes, the other has one fewer place to stand, and is invited to count them. By the time the ending is seen, it is over.",
+  "does": "It shows a young tree's few needed cuts in order, early, while each is still easy.",
+  "tale": "Over a row of saplings a hedger sang it once, and made three small cuts apiece. Ten years on the hedge needed nothing, and he was a little bored."
+ },
+ "308": {
+  "name": "HASHCODE",
+  "song": "Spotted Another Way",
+  "about": "HASHCODE wears spots worked out from the whole of it. Alter one small thing and every spot comes out differently, which is how no two are ever alike.",
+  "does": "Someone newly changed feels like themselves all over again, down to the last spot.",
+  "tale": "In GAMUT a man shaved off his moustache and felt like a stranger in his own hat. His barber hummed it, and by the corner the hat fitted."
+ },
+ "309": {
+  "name": "TANGENT",
+  "song": "Which Way Is Down",
+  "about": "TANGENT flies whichever way the slope points from where it happens to be, and looks again on landing. It is right about here and has no notion of elsewhere.",
+  "does": "It shows the singer the next step only, clearly, and makes that feel like plenty to go on.",
+  "tale": "A surveyor's map blew into the river on his first morning out. He sang this at every stile for nine days and reached the coast, mildly annoyed at how well it went."
+ },
+ "310": {
+  "name": "JACOBIAN",
+  "song": "Every Direction at Once",
+  "about": "JACOBIAN's bill is full of directions, one for every push it might get. Ask it the way and it hands over the lot, leaving the choosing to the asker.",
+  "does": "At a fork, every road ahead lies open and plain for a breath, and choosing one comes easier.",
+  "tale": "Three cousins sang it at a crossroads outside SLATE CITY. Each set off down a different road at once, quite content, and the signpost was left with nothing to do."
+ },
+ "311": {
+  "name": "PARTICLE",
+  "song": "Found by the Pond",
+  "about": "In hundreds PARTICLE skates the pond, each drawn to its own best spot and a little toward the best any has found. None knows where the best place is.",
+  "does": "A company of searchers drifts, unhurried, toward the best spot that any one of them has found.",
+  "tale": "Mushroom pickers hummed it going into a wood, each by a separate path. They met an hour later in one clearing, baskets full, each a little surprised."
+ },
+ "312": {
+  "name": "FLOCKING",
+  "song": "The Sky Draws the Shape",
+  "about": "FLOCKING keeps three rules: stay close, do not bump, go where the rest go. The eyes on its wings watch the others, and the flock turns with nobody choosing.",
+  "does": "It lets a crowd turn a corner as one body, without anyone giving the word.",
+  "tale": "Forty schoolchildren in GAMUT chanted it on the way to the river. They rounded the pump without touching it or each other, and the teacher had said nothing."
+ },
+ "313": {
+  "name": "DOLPHIN",
+  "song": "Before the Wave",
+  "about": "DOLPHIN counts the swells, jumps, and comes down exactly on its sum, with the pod close behind. It never errs twice, and feels the cold only second-hand.",
+  "does": "A choice is settled in the calm before the rush, so the rush only has to carry it.",
+  "tale": "While the tide was slack, a ferry pilot hummed it at the slip and named her course aloud. The crossing was rough, and she spent it peeling an orange."
+ },
+ "314": {
+  "name": "PENPHIN",
+  "song": "Both Halves Say Go",
+  "about": "PENPHIN does nothing until its two halves agree, and then goes without a pause. None is ever found alone, as every one was first given by one person to another.",
+  "does": "Sung over a hesitation, it lets each half hear the other out, and the going comes easily after.",
+  "tale": "A diver on a harbour wall stood a whole morning with one foot forward. She hummed it, her head and her knees came to terms, and in she went."
+ },
+ "315": {
+  "name": "LOOPBACK",
+  "song": "Good Company",
+  "about": "All day LOOPBACK chases its own tail, and each call it sends comes straight back for it to answer. It is far from lonely, and counts itself good company.",
+  "does": "An evening alone feels well attended, and the door is left on the latch for a friend.",
+  "tale": "A hermit above a quarry sang it to the rock face and enjoyed the echo's reply. On the third evening the echo, who was the quarry cook, asked him down to supper."
+ },
+ "316": {
+  "name": "QUINE",
+  "song": "The Thing That Says This",
+  "about": "QUINE learned to describe itself perfectly, and the describing is all it does. Ask what it is and it tells you, exactly, and there the matter ends.",
+  "does": "It lets a self-account be finished and correct, so the one giving it can go and do something.",
+  "tale": "An archive clerk had written his own entry forty times, all accurate. The night it was sung he signed the last, shut the book, and went to mend a gate."
+ },
+ "317": {
+  "name": "UNNOTICED",
+  "song": "In Plain View",
+  "about": "Anyone could see UNNOTICED where it stands. Most passers are looking for something else, so they see nothing there, and it tells them to carry on.",
+  "does": "A hunt for the better thing stops, and the thing already on the table turns out to do.",
+  "tale": "At a market a traveller asked six stallholders the way to the famous well. The seventh was humming it, and he noticed he had been leaning on the well throughout."
+ },
+ "318": {
+  "name": "LIKELIHOOD",
+  "song": "Two Steps Make a Slope",
+  "about": "LIKELIHOOD spins on a single point and tilts toward whatever it has met most often. So far it has met two things, and it is perfectly sure.",
+  "does": "It lets a person lean only as far as they have truly walked, and props them there.",
+  "tale": "A newcomer to CALLOW, two days in, began telling the inn what the town was like. Someone hummed it, and he found himself adding that he had only seen two streets."
+ },
+ "319": {
+  "name": "POSTERIOR",
+  "song": "A Little at a Time",
+  "about": "POSTERIOR lets each thing it sees shift its belief by just the right amount. It alters its view often, slightly, never without cause, and stops short of certain.",
+  "does": "Each singing lays one more flagstone under an opinion, with the reason for it set beneath.",
+  "tale": "A magistrate in SLATE CITY hummed it through a long hearing. She changed her mind eleven times, by a hair each time, and nobody could quarrel with where she ended."
+ },
+ "320": {
+  "name": "GRADIENT",
+  "song": "Where the Hill Goes",
+  "about": "GRADIENT always faces downhill. Turn it about and it creeps back round by small degrees, quite sure which way is better, though it has yet to see the bottom.",
+  "does": "In fog or dark, it keeps the way home in a walker's feet by the fall of the ground.",
+  "tale": "Caught in fog on the tops, a shepherd sang it and set off. She came down at her own back gate, having walked the whole way facing slightly left."
+ },
+ "321": {
+  "name": "SLOWBURN",
+  "song": "Sorry About the Smoke",
+  "about": "SLOWBURN has burned low inside its shell for years, with more smoke than anyone wants. It has yet to go out, and whatever sits near it turns a little grey.",
+  "does": "A smouldering half-wish is given air, and either catches properly or is let go out.",
+  "tale": "A man had meant to learn the cornet for so long that his whole parlour smelt of meaning to. He sang it, bought one, and the curtains washed white that spring."
+ },
+ "322": {
+  "name": "BACKDOOR",
+  "song": "On No Plan at All",
+  "about": "BACKDOOR lives far beneath everything, unseen but for a faint shine of eyes. It helps itself quietly, and a direct look finds nothing there.",
+  "does": "It keeps one small way in off every plan, and shows it in dreams to whoever should have it.",
+  "tale": "They say a builder whistled it while laying a schoolroom's garden wall. No gap was ever found, yet for a generation every child late for lessons dreamt the way through."
+ },
+ "323": {
+  "name": "SEEPAGE",
+  "song": "Listen Low",
+  "about": "SEEPAGE soaks down through the soil and surfaces a long way off. It feels the ground shift before anyone does, and it is only missed once it has gone.",
+  "does": "It lets the feet feel which ground is sound before a step is taken, and walking grows easy.",
+  "tale": "A hop-picker crossing a wet field hummed it and found herself zigzagging. Her brother, taking the straight line, lost a boot and had to go back for it."
+ },
+ "324": {
+  "name": "AQUIFER",
+  "song": "Mind Your Cups",
+  "about": "AQUIFER guards a lake held inside the rock and keeps every rain that ever fell. Whole towns drink from it unseen, and when it turns over the cups rattle.",
+  "does": "A dry well, jug or week is quietly filled from below, and the floor feels firmer for it.",
+  "tale": "In a dry August the women of CALLOW sang it at the pump, mostly to pass the time. The pump ran, and every cup on every dresser chimed once."
+ },
+ "325": {
+  "name": "CONFLUENCE",
+  "song": "Whose Water Is Whose",
+  "about": "CONFLUENCE swims where two currents join, and is always found as a pair drifting the same way. Past the meeting, no one can tell the waters apart.",
+  "does": "Two who must work side by side fall into one stroke, and stop keeping count of whose part is whose.",
+  "tale": "Two rival dyers were made to share a vat after a flood. One of them hummed this, and by harvest neither could say who had first thought of the green."
+ },
+ "326": {
+  "name": "BACKFLOW",
+  "song": "Turn Round Once",
+  "about": "BACKFLOW goes backwards, against the run of the water, gripping all it meets. It is hard to shift, and in a new stream it soon holds all of it.",
+  "does": "It turns a stubborn swimmer about for one verse, and their armful weighs half as much.",
+  "tale": "For most of a morning a man carried a wardrobe up the down stairs of a boarding house. A maid sang this from the landing, and he went round by the back."
+ },
+ "327": {
+  "name": "BLACKWATER",
+  "song": "Where Nobody Watches",
+  "about": "The water round BLACKWATER turns dark, and in there it sheds its shell and grows a harder one. It is not hiding, only impossible to see into, which suits it.",
+  "does": "A soft dusk gathers round whoever is changing, so the awkward middle part goes unwatched.",
+  "tale": "A boy whose voice was breaking sang it, badly, behind the woodshed. Nobody recalled hearing him at all that winter, and at the spring fair he sang bass."
+ },
+ "328": {
+  "name": "SADDLE",
+  "song": "No Rush on the Flat",
+  "about": "SADDLE stays put because all around it is flat, and most things swim past without a look. It has not stopped, only not yet been pushed the right way.",
+  "does": "A stuck, flat stretch of time becomes restful, and the first small tilt is felt when it comes.",
+  "tale": "For want of anything else, a becalmed barge crew sang it. They mended every net aboard, and when a breeze came at last, two of them were sorry."
+ },
+ "329": {
+  "name": "OPTIMUM",
+  "song": "The Longest to Find",
+  "about": "OPTIMUM rests where nothing is lower or stiller, and is called the loveliest thing in any lake. It was the plain one once, and few waited to see.",
+  "does": "After long looking, it lets a searcher know the resting place when they reach it, and stop.",
+  "tale": "Every evening for nine summers a woman moved her chair round her garden. The night she hummed this she set it by the water butt and never shifted it again."
+ },
+ "330": {
+  "name": "UNDERTOW",
+  "song": "Further Out Than Meant",
+  "about": "UNDERTOW runs below the surface, where its direction cannot be seen. Whatever is near comes along without a word, and finds itself further out than it intended.",
+  "does": "It carries a private errand along under the day's surface, unseen, and tells the singer when to look up.",
+  "tale": "For a month a girl knitting a surprise for her father sang it under her breath. The whole house drifted round that chair without once asking what was in the bag."
+ },
+ "331": {
+  "name": "RIPTIDE",
+  "song": "Swim Along the Shore",
+  "about": "RIPTIDE is fast and narrow and runs straight out, taking most things with it. The way out lies sideways, and nothing about it lets on.",
+  "does": "Whoever is being swept along by a rush finds a quiet step sideways, out of it and out of sight.",
+  "tale": "Caught in the sale-day crowd at GAMUT market, a draper hummed it and took one pace left. She spent a pleasant hour behind a curtain nobody else had noticed, with a bun."
+ },
+ "332": {
+  "name": "SINKHOLE",
+  "song": "Near Any Edge",
+  "about": "At the foot of a pit of loose sand SINKHOLE waits and chases nothing. Whatever steps too close to the rim slides down, the ground doing the work.",
+  "does": "Near a crumbling edge, it firms one foot's width of ground at a time.",
+  "tale": "On a sea cliff a surveyor sang it with every pace. Behind her ran a line of firm prints, which the goats used for years afterwards."
+ },
+ "333": {
+  "name": "SHIMMER",
+  "song": "Warmth Under the Wings",
+  "about": "SHIMMER rides the air that rises off hot sand, beating its wings only slightly. Nothing lifts it on purpose, as the warm ground and cold sky manage it together.",
+  "does": "It warms the ground under a tired friend until they find themselves standing a little taller.",
+  "tale": "In the cold yard where the carters waited at dawn, a stable girl sang it. None of them noticed, but they stopped stamping their feet and one began to whistle."
+ },
+ "334": {
+  "name": "DUSTDEVIL",
+  "song": "Same Ground, Same Sun",
+  "about": "Out of hot sand and still air DUSTDEVIL spins up, roams the desert and comes apart. Nobody makes or steers it, and a like afternoon brings it back.",
+  "does": "Whatever turns up unplanned, it gives a patch of ground to stand on while it lasts.",
+  "tale": "One still afternoon in THE MARGINS a tinker sang it in an empty square. A dance formed, went twice round the pump, and broke up before anyone asked whose it was."
+ },
+ "335": {
+  "name": "POSTULATE",
+  "song": "Say So and Begin",
+  "about": "Feet planted, POSTULATE cannot be shifted, and all it does begins from that spot. Nobody showed that it ought to stand there, yet it holds.",
+  "does": "Sung over a muddle, it fixes one stated starting place for everything else to be counted from.",
+  "tale": "A committee in CALLOW had argued a whole evening about where to begin. The caretaker sang it, someone said the gatepost, out loud, and they were finished by ten."
+ },
+ "336": {
+  "name": "DEDUCTION",
+  "song": "All Who Checked It",
+  "about": "DEDUCTION goes forward a step at a time, each following from the last, and invites checking. Once it is done nobody can argue, only go back over the steps.",
+  "does": "It sets out a line of reasoning so plainly that a listener can walk it without help.",
+  "tale": "While explaining a joint to six doubtful deckhands, a ship's carpenter sang it. Each went through it with a thumb, found nothing wrong, and claimed the joint as their own design."
+ },
+ "337": {
+  "name": "CRACKLE",
+  "song": "Run Anyway",
+  "about": "CRACKLE runs with its fur on end and snapping, and a hand feels it before an ear hears it. So far it means nothing, only charge wanting somewhere to go.",
+  "does": "Feet that have been waiting for a reason set off without one, and meet it on the road.",
+  "tale": "With no message to carry, a messenger boy sang it and ran to the far end of CALLOW. Somebody there had just finished a letter and was looking about for a boy."
+ },
+ "338": {
+  "name": "ARCFLASH",
+  "song": "Jump the Gap",
+  "about": "ARCFLASH stores charge in its mane until the whole of it leaps across in one white arc, ahead of the thunder. The air smells singed there for hours.",
+  "does": "A word sung with it crosses any gap between two people at once, and arrives bright.",
+  "tale": "Two sisters on opposite banks of a wide river had shouted all morning. One sang it, and the other heard the word bread as if at her elbow."
+ },
+ "339": {
+  "name": "PIXELBYTE",
+  "song": "Out of the Noise",
+  "about": "PIXELBYTE begins each picture as static and clears the noise until something remains. It never knows beforehand what, and was not looking at the thing people see in it.",
+  "does": "A hand is dared to begin from a mess, and given one firm shape to work towards.",
+  "tale": "In a temper, a girl scribbled her slate black and then sang it. Rubbing bits away with her thumb, she found a horse, and nobody was more surprised."
+ },
+ "340": {
+  "name": "REFORGE",
+  "song": "Fresh Fuel",
+  "about": "REFORGE studies the last thing it made before making the next. Left alone too long, it draws only from its own drawings, each more like the one before.",
+  "does": "A maker gone round and round on their own work is nudged outside to copy one real thing.",
+  "tale": "So long had a toymaker copied his wooden ducks from each other that they resembled turnips. He sang it, walked to the pond, and came back rather quiet."
+ },
+ "341": {
+  "name": "PENGUIN",
+  "song": "The Ice Will Hold",
+  "about": "PENGUIN knows the ice will bear it, cannot explain how, and walks out regardless. It turns to face weather before any sign, and the colony turns too.",
+  "does": "A small hunch is made easy to follow for a short walk, and it holds underfoot.",
+  "tale": "Under a clear sky at noon, a washerwoman took her sheets in, humming it. Her neighbours laughed, then took theirs in too, and it rained at two."
+ },
+ "342": {
+  "name": "STOPGRAD",
+  "song": "Nothing Flows Back",
+  "about": "STOPGRAD stills the water it stands in. It will give if shoved, but whatever it learns ends with it, because something decided it had changed enough.",
+  "does": "It makes one still pool in a busy day, where a thing can be looked at without being carried on.",
+  "tale": "At the ford one washday, a washerwoman sang it and the current stood still round her basket. She found the sock she had been losing every week since spring."
+ },
+ "343": {
+  "name": "PERMAFROST",
+  "song": "Where the River Was",
+  "about": "PERMAFROST stands on ground that has stayed frozen for an age, with an old current kept whole inside. What it holds is perfect, and out of date.",
+  "does": "A place is shown exactly as it once ran, laid over the place as it runs now.",
+  "tale": "A surveyor hummed it over a frozen field near THE MARGINS and saw the old stream bed shine through. Her map had the bridge in the right place, sixty years late."
+ },
+ "344": {
+  "name": "FEWSHOT",
+  "song": "One Cup of Water",
+  "about": "FEWSHOT learns from next to nothing, and a single rain a year is plenty. It keeps each drop, and has no need of extra when more is offered.",
+  "does": "It makes one small kindness last a dry thing a whole year, and stays the second bucket.",
+  "tale": "The keeper of a lighthouse had one pot of thyme, sang it, and watered once. Visitors kept offering to help, and found their jugs oddly empty."
+ },
+ "345": {
+  "name": "ZEROSHOT",
+  "song": "Stays in the Ground",
+  "about": "By night ZEROSHOT does things nobody ever showed it, and does them well. It is quite sure of itself, and where the knack came from is anyone's guess.",
+  "does": "It lets an untaught knack come up in its own time, and keeps the how of it hidden.",
+  "tale": "A saddler's daughter who had never been shown woke one night, sang it, and made a sound bridle by morning. Asked how, she said she had been asleep."
+ },
+ "346": {
+  "name": "LOCKFILE",
+  "song": "Snow on Its Back",
+  "about": "LOCKFILE sits down before a door, and while it sits, what lies behind is nobody's to touch. It planned a short stay, and no one has relieved it.",
+  "does": "Sung over a thing, it keeps that thing exactly as left, untouched, until the one who left it returns.",
+  "tale": "Before going to lunch, a carpenter sang it over a half-glued chair. He came back four days later, on account of a cousin's barn, and the glue was still wet."
+ },
+ "347": {
+  "name": "STALEMATE",
+  "song": "After You",
+  "about": "STALEMATE is waiting on something that is waiting on it. Nothing has gone wrong, nobody has budged, and the ice round the pair has grown pleasantly thick.",
+  "does": "Two waiting parties are held perfectly still, until each can see the other is waiting too.",
+  "tale": "Two carters met on a one-cart bridge, and neither would back up. An old woman struck it up from the bank, they looked at each other properly, and both reversed."
+ },
+ "348": {
+  "name": "LILENDIAN",
+  "song": "Small End First",
+  "about": "LILENDIAN starts everything from the small end and always has. Its other half begins at the opposite end with the same things, and is no more mistaken.",
+  "does": "It keeps the small details of an old story from being lost when the story is told backwards.",
+  "tale": "Two old fishermen who told one story in opposite orders sang it on the quay. Both tellings came out with the same fish, to the inch."
+ },
+ "349": {
+  "name": "BIGENDIAN",
+  "song": "A Stone from the Middle",
+  "about": "Given anything to read, BIGENDIAN goes in at the big end, as it always has. Its other half does the reverse, and their argument about it is very old.",
+  "does": "To both sides of an old quarrel, it brings back the part they built together.",
+  "tale": "A schoolroom in CALLOW had argued for a term over which end of the register came first. After the song the teacher opened it at the middle, where both sides had signed."
+ },
+ "350": {
+  "name": "VALENCE",
+  "song": "Toward or Away",
+  "about": "VALENCE is toward or away before it is any mood at all. Its tail decides first, about everything, and the rest of it catches up after.",
+  "does": "A first dislike sits quietly to one side while the thing is looked at properly.",
+  "tale": "A boy who had decided against parsnips heard it sung at the stove. He ate one out of curiosity, and reported that he had been right, but only just."
+ },
+ "351": {
+  "name": "BREATHING",
+  "song": "The Time They Keep",
+  "about": "BREATHING bounces to keep its heart going and has never once stopped. People close by fall into breathing along with it, and do not notice.",
+  "does": "One person hears their own pulse as the others in the room hear it, as the beat.",
+  "tale": "At a barn dance, a drummer who thought himself always late sang it between tunes. He found the dancers had kept his time all evening, and stopped apologising."
+ },
+ "352": {
+  "name": "GUTFEEL",
+  "song": "Answer First",
+  "about": "GUTFEEL answers before thinking, from a place in its middle, and is right more often than thought would be. It has given up explaining any of it.",
+  "does": "Whoever asks why hears the answer, for a verse, from where it was felt, and stops asking.",
+  "tale": "Asked why he pointed at a dry corner of the field, a well digger had no reason to give. The farmer sang it, nodded, and fetched him the spade herself."
+ },
+ "353": {
+  "name": "ANODE",
+  "song": "Give All Day",
+  "about": "ANODE gives off charge from morning to night and is happiest next to its other half. Alone it does nothing, and with the other the current runs.",
+  "does": "Whatever the singer has to offer starts to flow as soon as someone comes to stand beside them.",
+  "tale": "A fiddler played to an empty barn and got nowhere. He sang it, a carter sat down to listen, and the tune finally came out whole."
+ },
+ "354": {
+  "name": "CATHODE",
+  "song": "Half the Work",
+  "about": "CATHODE draws charge in all day long and is happiest beside its other half. It is no lesser partner, since nothing flows unless both are there.",
+  "does": "The hearer is made ready to receive, and a message that had been circling finally comes in.",
+  "tale": "One slow morning in THE MARGINS a postmistress sang it and held out her hand. A letter nine years late was put into it by noon, with apologies."
+ },
+ "355": {
+  "name": "HONEYTRAP",
+  "song": "The Sweetest Door",
+  "about": "HONEYTRAP keeps its mouth open and a sweet thing in it, and does not stir. It is the easiest way in that anyone has ever seen, on purpose.",
+  "does": "Every prying hand is drawn to one harmless door, and the door that matters is left alone.",
+  "tale": "At a bakery, a tray of plain buns sat in the window with this sung over it. Every child in the lane tried the buns, and the festival cake went out untouched."
+ },
+ "356": {
+  "name": "WITNESS",
+  "song": "Then the Next",
+  "about": "Without stirring, WITNESS watches its own thoughts go by, noting each and stopping none. It has seen every one of them and is still caught out by some.",
+  "does": "A crowd of thoughts falls into single file under it, so each can be named as it goes by.",
+  "tale": "One evening a toll collector with a busy head sang it at her window. She counted nineteen carts and one worry about the roof, and waved them all through."
+ },
+ "357": {
+  "name": "MINDSIGHT",
+  "song": "Choosing the Doors",
+  "about": "MINDSIGHT knows its own mind like a room, down to where things are kept, and crosses it on purpose. It sees anger coming and has less of it.",
+  "does": "A moment early, it shows the singer which feeling is due next, like a name on a door.",
+  "tale": "Each morning, laying the fire, a blacksmith known for his temper sang it. Customers noticed he now said he would be cross in a minute, and then mostly was not."
+ },
+ "358": {
+  "name": "DATAGRAM",
+  "song": "Where the Label Says",
+  "about": "DATAGRAM has one small bundle tied to its foot and flies it wherever the label reads. What is in the bundle it does not know, and does not look.",
+  "does": "It makes the address enough to go on, and the bearer sets out without a second look.",
+  "tale": "While tying on a note he could not read, a pigeon keeper in THE MARGINS hummed it. The bird went straight, and the answer, also unreadable, came back by Tuesday."
+ },
+ "359": {
+  "name": "TRADEWIND",
+  "song": "Going My Way",
+  "about": "TRADEWIND has wings of cloud and blows one way, year upon year, with every bundle aloft riding on it. Sun and sea chose its course, and sailors trust it.",
+  "does": "It raises a steady breeze that nobody ordered, blowing the way the singer already meant to go.",
+  "tale": "Out of habit, a bargewoman with a torn sail sang it. A breeze took the hats off three anglers upriver and carried her, and the hats, home."
+ },
+ "360": {
+  "name": "RANKLE",
+  "song": "A Date and a Time",
+  "about": "RANKLE knows the exact spot where it was pushed and smiles throughout, so no one asks. The one who pushed forgot long ago, and the spot is still sore.",
+  "does": "Whoever hears it can tell, behind a pleasant face nearby, that something is still tender and where.",
+  "tale": "For eleven years a passenger had smiled at the ferryman who once dropped her hat in the river. He hummed it halfway over, remembered, and said sorry."
+ },
+ "361": {
+  "name": "FADING",
+  "song": "Paler Each Time",
+  "about": "FADING drifts by without touching, and what it passed turns a shade lighter whenever it goes unlooked at. It is all still there, somewhere nobody can recall.",
+  "does": "It brings the colour back into one overlooked thing, by reminding the singer where it was put.",
+  "tale": "While dusting a shelf she had passed for years, an archivist sang it. A grey ledger went green, and turned out to hold her own first day's entries, with the blots."
+ },
+ "362": {
+  "name": "FORGETTING",
+  "song": "Now There Is Room",
+  "about": "FORGETTING accepts whatever has fallen out of use and holds on to none of it. The space left over is where new things go, and people leave lighter.",
+  "does": "During sleep it lifts out one thing no longer needed, and leaves the room it took up.",
+  "tale": "An innkeeper who remembered every breakfast ever ordered tried it one night. He woke with the old orders gone, and learned the mandolin by midsummer."
+ },
+ "363": {
+  "name": "LACED",
+  "song": "Taste Slowly",
+  "about": "LACED looks like a flower and smells like one, and asks to be approached. Whatever learns from it comes away with one thing more than it expected.",
+  "does": "A learner takes a new lesson in small sips, slowly enough to notice anything added.",
+  "tale": "A young confectioner hummed it over a recipe passed on by a rival. Reading slowly, she reached the line about a cup of salt, smiled, and left it out."
+ },
+ "364": {
+  "name": "DAYDREAM",
+  "song": "Behind Closed Eyes",
+  "about": "For hours DAYDREAM lies still, busier behind its eyes than it ever is awake. Ask it later what it was busy with, and it may not know.",
+  "does": "Someone may lie still without being thought idle, least of all by themselves.",
+  "tale": "All afternoon a carpenter lay under a half-built cart while his wife sang it at the washing. At five he got up and moved the axle a hand's width."
+ },
+ "365": {
+  "name": "RESTLESS",
+  "song": "Finish One Today",
+  "about": "RESTLESS cannot stay still. Its attention walks off from every task part way through to find another, so everything near it is begun, which troubles it not at all.",
+  "does": "It quiets the pull of the next thing just long enough for one started thing to be finished.",
+  "tale": "In QUICKSILVER a woman had nine scarves on needles and a tenth in mind. Her sister sang it, and by bedtime there was one whole scarf and eight still waiting politely."
+ },
+ "366": {
+  "name": "MINDWANDER",
+  "song": "Bring One Back",
+  "about": "MINDWANDER lies in one spot and goes everywhere. It looks idle, yet it is the one in the grove with the new thoughts, brought back and offered as only ideas.",
+  "does": "A mind strays as far as it likes and returns carrying one thing worth keeping.",
+  "tale": "Dozing on a hay cart, a surveyor heard the driver sing it. He woke outside THE MARGINS knowing where the bridge should go, and had not been thinking about bridges."
+ },
+ "367": {
+  "name": "GREEDY",
+  "song": "Nobody Looked in the Bush",
+  "about": "GREEDY takes the closest good thing each time and never looks past it. That makes it fast and frequently mistaken, always full and still peckish.",
+  "does": "When something better lies a step further on, it makes the first handy choice rustle.",
+  "tale": "At a market stall a boy reached for the nearest plum while his grandfather hummed it. The plum rustled like a hedge, and he took the one behind."
+ },
+ "368": {
+  "name": "BLOATWARE",
+  "song": "Say It All Back",
+  "about": "Everything it was shown, BLOATWARE gulped down without chewing, and it has grown very large. It can recite any of it on request, and puts off saying what it means.",
+  "does": "Words said by rote come out a little too loud under it, so the speaker hears them.",
+  "tale": "A schoolmaster sang it before morning lessons. He then boomed the rule for long division so loudly that he stopped, frowned, and worked it out on the board."
+ },
+ "369": {
+  "name": "TRANSFER",
+  "song": "Fruit Grown Far Off",
+  "about": "TRANSFER raises fruit in one land and brings it to the next, where the young already know how to eat it. What it learned far off still serves.",
+  "does": "A skill learned far away takes root at home, and is soon travelling on.",
+  "tale": "Home in QUICKSILVER after twenty years, a sailor sang it at the net lofts. His foreign knots held, and by the next tide the children tied them faster than he could."
+ },
+ "370": {
+  "name": "LOWBIT",
+  "song": "The Smallest Voice",
+  "about": "The smallest voice that can still be heard belongs to LOWBIT, and it doubles if startled. It is easy to overlook, with everything bigger standing on it.",
+  "does": "A small voice stays small and is heard anyway, by a room gone quiet to listen.",
+  "tale": "The smallest boy in a barn choir sang it underneath everyone else. The choirmaster stopped the rest, listened, and built the whole harmony up from his note."
+ },
+ "371": {
+  "name": "SHIFTLEFT",
+  "song": "Once and Softly",
+  "about": "SHIFTLEFT shouts twice as loud as the time before, every time, and knows no other way. Once it was quiet, and the shouts can be counted back to when.",
+  "does": "It halves a raised voice, and the thing gets said once and lands.",
+  "tale": "Five times a ferry hand had asked for the rope, each louder than the last. The cook sang it from the galley, and he asked once more, softly, and got it."
+ },
+ "372": {
+  "name": "WRAPAROUND",
+  "song": "No Room Left for Loud",
+  "about": "WRAPAROUND grew as loud as there was room for, then went one further. Nothing broke, the count simply began again, and its biggest roar now comes out tiny.",
+  "does": "A din turns over into hush, and the softest thing said in it carries to the back.",
+  "tale": "A fiddler struck it up in a tavern at its loudest, and the noise tipped over into hush. The potboy murmured 'last orders' once and everyone heard him."
+ },
+ "373": {
+  "name": "BIFURCATE",
+  "song": "One Pearl Shut Inside",
+  "about": "BIFURCATE keeps a single pearl shut inside and waits to be handed something. Whatever it is holding at the time settles which of two ways it opens.",
+  "does": "A hard either-or loosens once something is put in the singer's hand, and they lean one way gladly.",
+  "tale": "A youth could not choose between the fishing boats and the bakery. His sister hummed this and handed him a warm roll, and he was floury by the end of the week."
+ },
+ "374": {
+  "name": "DEEPWELL",
+  "song": "Do Not Nudge",
+  "about": "DEEPWELL lives at the bottom of the sea's narrowest, deepest hollow, the lowest thing for miles. A single nudge would put it somewhere else, so it asks politely.",
+  "does": "Around something finely balanced it hushes elbows and draughts, so the thing can rest where it is.",
+  "tale": "Whenever he seated a hairspring, a watchmaker in QUICKSILVER sang it. Carts in his street were seen to slow, and a sneeze once waited outside his door for a full minute."
+ },
+ "375": {
+  "name": "SHALLOWS",
+  "song": "A Wide and Gentle Hollow",
+  "about": "SHALLOWS rests in a broad, easy hollow and invites a nudge to prove the point. It was never the deepest, but when the water changes it is still there.",
+  "does": "Jostled plans settle back almost where they were, and the bump is hardly felt.",
+  "tale": "A grandfather minding five children sang it over a tray of set custards. The tray was knocked four times before supper, and each custard wobbled and thought better of it."
+ },
+ "376": {
+  "name": "REDACTED",
+  "song": "Remember This",
+  "about": "REDACTED turns up ahead of trouble knowing all about it, with each word of its message blacked out. It gets the blame afterwards, having only come to help.",
+  "does": "A person can say everything that matters, and the part they swore to keep is left out cleanly.",
+  "tale": "A witness at a town inquiry hummed it, then spoke for an hour. The clerk's notes were complete, apart from one neat black bar where a neighbour's name went."
+ },
+ "377": {
+  "name": "UNSPOKEN",
+  "song": "What Goes Unsaid",
+  "about": "UNSPOKEN feeds on whatever people leave unsaid and keeps to the edge of the talk. There is one to a room, quietest where all seems well.",
+  "does": "It brings the one thing nobody has said up to the table, between the salt and the bread.",
+  "tale": "A family of six sang it before supper. Before the soup was cold the youngest said the roof leaked, which all of them knew, and it was mended by the week's end."
+ },
+ "378": {
+  "name": "SUBTEXT",
+  "song": "In the Stitching",
+  "about": "SUBTEXT says one thing and means another, with the meaning sewn into the seams and its mouth zipped. Each word is courteous, and no listener is fooled.",
+  "does": "A polite remark is turned over like a cuff, so both speakers can see what was sewn underneath.",
+  "tale": "A tailor hummed it while two customers praised each other's coats. Both went quiet, then one admitted she wanted the pattern, and the other lent it."
+ },
+ "379": {
+  "name": "FORGERY",
+  "song": "Check the Tail",
+  "about": "FORGERY can copy anything it sees, nearly exactly, tucking in one small difference and signing with its tail. A single enemy sees through it every time.",
+  "does": "Sung over a copy, it makes the one small change wag.",
+  "tale": "For a joke, a picture dealer sang it in his own gallery. In the third landscape along, a painted cow's tail swung twice, and he closed early."
+ },
+ "380": {
+  "name": "PRISTINE",
+  "song": "Nothing Added",
+  "about": "PRISTINE is precisely itself, with nothing put on and nothing left off. One glance is all it needs to tell a copy from the real thing.",
+  "does": "The wish to add anything leaves a finished thing, and it sits there plainly itself.",
+  "tale": "A signwriter in CALLOW was about to add a flourish to a perfectly good letter B. Someone sang it in the street, and the B is admired still, unflourished."
+ },
+ "381": {
+  "name": "STILLRUN",
+  "song": "Under the New Town",
+  "about": "STILLRUN has run without a pause since before anything near it was built. All around it has been replaced, and nobody recalls what still leans on it.",
+  "does": "An old thing that has kept quietly working runs a little sweeter, and someone remembers to look in on it.",
+  "tale": "Workmen laying new pipes in SLATE CITY sang it for the rhythm. One followed a damp patch to a stone trough under the bank, still filling, with a clean cup beside it."
+ },
+ "382": {
+  "name": "BOOTROM",
+  "song": "Same Way Every Morning",
+  "about": "BOOTROM is tiny, hard, and first. It opens each day by the very same steps, which nothing can alter, and only then does anything else get going.",
+  "does": "Sung on waking, it makes the first small task of the day proof against whatever comes after.",
+  "tale": "Every dawn a lighthouse keeper hummed it over the kettle. One day brought fog, a lost crate and three inspectors, and the tea was still made right."
+ },
+ "383": {
+  "name": "FIRMWARE",
+  "song": "While You Still Can",
+  "about": "FIRMWARE has worn its armour so long that the two are one. An update was always planned, and it works well enough that nobody quite dares.",
+  "does": "It gives the nerve to alter one long-worn thing, and holds everything round it firm meanwhile.",
+  "tale": "A miller who had meant to mend his sluice for thirty years sang it one afternoon and changed a single board. The mill ran exactly as before, which pleased him enormously."
+ },
+ "384": {
+  "name": "BIGIRON",
+  "song": "Soon, They Say",
+  "about": "BIGIRON is vast, ancient and unbroken, and towns lean their whole weight on it. It has heard for years that a replacement is on the way.",
+  "does": "An old, trusted thing stands through one more winter, however many times its replacement was announced.",
+  "tale": "The council of SLATE CITY sang it to the town pump by mistake, at a ceremony for the new one. The new pump stayed in its crate."
+ },
+ "385": {
+  "name": "OVERLOADED",
+  "song": "Which One of You",
+  "about": "OVERLOADED is one name with many bodies, and the weather it is called in decides which answers. Everyone who met it describes a different one, and none is wrong.",
+  "does": "Sung at a door, it settles whoever answers into being just that one, for the visit.",
+  "tale": "One woman was a town's midwife, cobbler and magistrate, and heard it sung at her gate. 'Cobbler today,' she said, and the caller took off a boot."
+ },
+ "386": {
+  "name": "SYN",
+  "song": "Flash Once and Wait",
+  "about": "SYN gives a single flash into the dark and then waits. Until something answers, it will not give a second.",
+  "does": "It gives a stranger in a full room the nerve to say one thing and wait.",
+  "tale": "A newcomer at the CALLOW market hummed it, said good morning to nobody in particular, and waited. Eventually a cheesemonger said it back."
+ },
+ "387": {
+  "name": "ACK",
+  "song": "Answer a Light",
+  "about": "Each flash ACK sees, it answers with one of its own, and the pair begin to blink in step. Nobody leads, yet by midnight the field keeps one time.",
+  "does": "Every greeting gets an answer, until a whole street is keeping the same time.",
+  "tale": "A lamplighter whistled it on his round and one window lit in reply. By the end of the lane every clock agreed, including the one on the chapel."
+ },
+ "388": {
+  "name": "SAVESTATE",
+  "song": "The Shore as It Was",
+  "about": "The day the sea drew back, SAVESTATE was held in stone exactly as it stood. Woken, it carries straight on, and still grows toward water that has gone.",
+  "does": "It keeps one place exactly as it stood on a chosen day, for whoever cares to remember it.",
+  "tale": "Far inland, an old harbour skipper sang it. For an afternoon the wheat field behind her house smelt of tar and low tide, and the cat would not go out."
+ },
+ "389": {
+  "name": "WARMSTART",
+  "song": "Lay the New on Top",
+  "about": "WARMSTART took up growing where it left off and is still fitting itself to remembered water. What it learns now goes above the old, never in its place.",
+  "does": "Sung slowly over many mornings, it lets a new skill settle without pushing out the old one beneath.",
+  "tale": "While learning the new loom, a weaver sang it each morning. By midsummer she could work both, and her old patterns had started turning up in the new cloth."
+ },
+ "390": {
+  "name": "TOKENRING",
+  "song": "Pass It On",
+  "about": "TOKENRING belongs to a shoal that hands one token from claw to claw. Whoever holds it may go, and the others wait, which is slow, fair and nearly forgotten.",
+  "does": "It brings back the old habit of taking turns to any crowd that has lost it.",
+  "tale": "A market in THE MARGINS was all elbows until an egg seller sang it. The crowd found itself passing a single onion along, and only whoever held it spoke."
+ },
+ "391": {
+  "name": "TRUNKLINE",
+  "song": "Along One Back",
+  "about": "Every message of the old sea went along the armoured back of TRUNKLINE, and they go there yet. It has never been off, and nobody remembers who set it down.",
+  "does": "Sung by several voices, it keeps an old road, wire or pipe in the minds of all who use it.",
+  "tale": "Once, a relay station sang it with all hands. The next week nine strangers turned up with paint and brushes for a mile post nobody had touched in sixty years."
+ },
+ "392": {
+  "name": "GUESSWORK",
+  "song": "Was That Right",
+  "about": "GUESSWORK cannot see what anyone feels, so it studies faces and guesses, and misses a little less each time. Those near it feel understood all the same.",
+  "does": "A guesser gets to see the guess from the face it was made about, and how it landed.",
+  "tale": "A new shopkeeper in CALLOW sang it under her breath and guessed a stranger wanted string. He had wanted twine, but he came back the next day anyway."
+ },
+ "393": {
+  "name": "ATTUNE",
+  "song": "A Little Behind",
+  "about": "ATTUNE moves when others move, matching a mood nobody told it about, always a step late. Around it a crowd falls into one motion and cannot name who began.",
+  "does": "A crowd that hears it sees itself from above for a moment, and finds it is already in step.",
+  "tale": "Forty people waiting for a ferry in the rain heard a child sing it. They all shuffled one pace left together, and the one dry spot went to the oldest of them."
+ },
+ "394": {
+  "name": "MENTALIZE",
+  "song": "The Small You",
+  "about": "MENTALIZE keeps a small copy of everyone nearby and asks it first. It knows what a person will do, waits anyway, and mends the copy when wrong.",
+  "does": "The singer is shown the picture they keep of a friend, held beside the friend, with the differences marked.",
+  "tale": "They say a grandmother sang it while knitting for a grandson she pictured at six. She unpicked the sleeves that night and made them a good deal longer."
+ },
+ "395": {
+  "name": "INKLING",
+  "song": "It Will Come to Me",
+  "about": "INKLING knocks its head on the rocks from dawn to dusk, certain it has a job and unable to name it. It is not ready, and knows it will be.",
+  "does": "The first half of an idea turns up, with the plain certainty that the rest is on its way.",
+  "tale": "An apprentice clockmaker hummed it for a month and kept filing one small brass tooth. In the spring it fitted a clock that had not been built when she started."
+ },
+ "396": {
+  "name": "GESTALT",
+  "song": "Do Not Open Yet",
+  "about": "GESTALT seals itself in a stone shell and keeps still while its pieces turn into something none of them is. Opened early, it is only pieces.",
+  "does": "Unfinished work, sung to and left covered, has become one thing by morning.",
+  "tale": "Over a basket of scraps a quilter sang it, and put the lid on. Her brother peeked on the second night and found scraps, and she made him wait a week longer."
+ },
+ "397": {
+  "name": "EPIPHANY",
+  "song": "No First Lesson",
+  "about": "EPIPHANY bursts its shell in one go and is off through the air as though practised, pointing. Which piece of it learned to fly, nobody can say.",
+  "does": "It delivers a whole skill at once, unlearned, along with a clear idea of where to take it.",
+  "tale": "A boy who had never whistled sang it on a quay and whistled a full hornpipe. He then pointed east, and his uncle, having no better plan, sailed that way."
+ },
+ "398": {
+  "name": "SINGLETON",
+  "song": "Stand for Me Once",
+  "about": "SINGLETON is the only one of its kind going at any moment, so every call for one reaches it. It answers them all, and has nobody to ask in turn.",
+  "does": "For one hour it lets somebody else hold the post, and the post stays held.",
+  "tale": "A village's only bell-ringer sang it on her way up the tower. Her nephew rang that evening, badly, and she heard the bell from outside for the first time."
+ },
+ "399": {
+  "name": "PAIRWISE",
+  "song": "Yes and Also Yes",
+  "about": "PAIRWISE is two joined as one, and nothing is done until both halves have compared answers. It is slow about it and hardly ever mistaken.",
+  "does": "When two sing it together, a mistake one would have made alone stops at the other.",
+  "tale": "Two sisters keeping a toll bridge sang it over the cash box each night. In forty years the count was out once, by a button, and they both spotted it."
+ },
+ "400": {
+  "name": "FEDERATED",
+  "song": "A Window in the Wall",
+  "about": "FEDERATED is four who study in four separate places. Each passes on its lesson and keeps what it witnessed to itself, and between them they know the lot.",
+  "does": "It lets a household pass on what it learned while every private thing stays behind its own door.",
+  "tale": "Four clerks in four offices learned it before the yearly report. The report was the best in memory, and not one of them could say what was in the others' drawers."
+ },
+ "401": {
+  "name": "DEUCALION",
+  "song": "Thrown Over a Shoulder",
+  "about": "DEUCALION was a stone, was thrown over a shoulder, and stood up. It is the mountain's rock without being the mountain, and is still working out the rest.",
+  "does": "It keeps in a new-made thing the memory of what it was made from.",
+  "tale": "A brickmaker sang it over the first brick of a new kiln. The kiln drew well for years, though on wet days it was seen to lean toward the clay pit."
+ },
+ "402": {
+  "name": "KHIONE",
+  "song": "Every Vein Still There",
+  "about": "KHIONE keeps whatever drops into it, clear as the day it landed. Its memory is perfect and complete, and nothing in it has moved on since.",
+  "does": "It holds one falling thing in the air, for as long as the singer keeps looking at it.",
+  "tale": "The first snowflake of a child's life was coming down when the schoolmistress sang it. The class studied it for a whole lesson, and it landed when the bell went at four."
+ },
+ "403": {
+  "name": "TALOS",
+  "song": "Due at the Gate",
+  "about": "TALOS makes its rounds three times a day and has not skipped one yet. Whoever first sent it walking left long ago, and the gate is still guarded.",
+  "does": "Whoever keeps a watch is steadied by it, and once in a while asks who wants the watch kept.",
+  "tale": "For eleven years a night watchman sang it round a closed quarry. One spring he asked at the office, was thanked warmly, and took up bowls."
+ },
+ "404": {
+  "name": "PONTUS",
+  "song": "No Edge Insisted On",
+  "about": "PONTUS has room for everything and no shape of its own. Whatever falls in becomes part of it, and it has never settled with the land where its edge lies.",
+  "does": "A hard edge between two things, a fence or a grudge, softens until either side may wade across.",
+  "tale": "Since before there was a hedge, two farms in THE MARGINS had quarrelled over it. A hired girl sang this while trimming, and it grew back with a gap one barrow wide."
+ },
+ "405": {
+  "name": "GAIA",
+  "song": "Thank What Held You",
+  "about": "Everything else stands on the back of GAIA. When it turns in its sleep the maps all need redrawing, for which it is sorry.",
+  "does": "After any upheaval, it settles the ground and leaves people wanting to thank the floor.",
+  "tale": "The morning after the river changed course, a mapmaker sang it. Her hand was steady for the new sheet, and she was later seen patting the doorstep."
+ },
+ "406": {
+  "name": "OURANOS",
+  "song": "Come Down Quiet",
+  "about": "OURANOS keeps house above the weather. It descends only when sea and land cannot leave off fighting, favours neither, speaks no word, and both go quiet.",
+  "does": "It brings a sudden calm over a quarrel, which neither side made and both walk out under.",
+  "tale": "A whole street was arguing over a wall when a roofer began it. Everyone looked at the sky, agreed it was a fine one, and forgot which wall."
+ },
+ "407": {
+  "name": "POLYDEUCES",
+  "song": "Half of Everything",
+  "about": "POLYDEUCES feels whatever its twin feels and sets off towards it unasked. It handed over half of everything, and now each lives half the time without complaint.",
+  "does": "Whatever is halved while it is sung leaves both halves a little larger than they ought to be.",
+  "tale": "Two charcoal burners split the last pie of winter while one hummed it. Each insisted the other had the small piece, and each had eaten more than half."
+ },
+ "408": {
+  "name": "CASTOR",
+  "song": "A Little Delay",
+  "about": "CASTOR flies too fast for the eye to follow. Its twin gets every sight it gets, across any number of miles, and is never left out.",
+  "does": "Someone far away sees, a moment late, the thing the singer is looking at.",
+  "tale": "Each evening a sailor's mother sang it at her window. She described a harbour she had never visited so well that the neighbours asked her for directions."
+ },
+ "409": {
+  "name": "ELPIS",
+  "song": "When the Lid Lifts",
+  "about": "ELPIS dozes at the bottom of a jar for a thousand years, then wakes for a week to listen. All the rest climbed out, and it stayed put.",
+  "does": "One good thing is kept from leaving an emptied place, so whoever opens it next finds something.",
+  "tale": "When a family left their farmhouse, the youngest sang it into the bare pantry. The next tenants lifted the bread crock lid and found one pear, quite sound."
+ },
+ "410": {
+  "name": "PROTEUS",
+  "song": "Hold On Through Every One",
+  "about": "PROTEUS changes shape while watched, and only the last shape is the true one. Whoever lets go early keeps a wrong one and vouches for it ever after.",
+  "does": "It lets the singer look back down a string of false starts and see them as one road.",
+  "tale": "Nine jugs had cracked on a glassblower and she was eyeing the tenth. Her apprentice hummed it, and she lined the nine up on the sill, where they looked like practice."
+ },
+ "411": {
+  "name": "OVERTONE",
+  "song": "One Note Rung Once",
+  "about": "OVERTONE rings a single note, and every listener hears something else in it according to where they stand. The note stays as it was, and the listeners do not.",
+  "does": "Each listener hears, under the one note, what the person standing across the room is hearing.",
+  "tale": "Two buyers in GAMUT disagreed about a new bell, one hearing it sharp and one flat. The founder sang it, each heard the other's bell, and both paid."
+ }
+}

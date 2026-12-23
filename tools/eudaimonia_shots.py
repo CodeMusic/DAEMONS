@@ -121,7 +121,7 @@ def take(url, secret, avatar, shots, view, only):
                                                     body: JSON.stringify({name: 'admin', password: pw})});
                         if (av) await fetch('/api/avatar', {method: 'POST', headers: {'Content-Type': 'application/json'},
                                                             body: JSON.stringify({avatar: av})}); }""", [secret, avatar])
-                pg.goto(url + "/" + sh.get("hash", ""), wait_until="networkidle")
+                pg.goto(url + "/dashboard" + sh.get("hash", ""), wait_until="networkidle")   # E-67: "/" is the front door
                 if sh.get("signin"):          # only a hash moved: load the page again, so it knows who is signed in
                     pg.reload(wait_until="networkidle")
                 pg.wait_for_timeout(1200)

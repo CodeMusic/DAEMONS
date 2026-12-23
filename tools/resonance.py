@@ -35,24 +35,24 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import org  # noqa: E402
+import dials as dl  # noqa: E402
 import tickets as tk  # noqa: E402
+import waysteps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "docs" / "tickets" / "redmine-export.json"
 DIALS = ROOT / "FRM" / "dials.json"
-# FRM/COMPANY.md section 1
-FIELDS = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp32", "pi-zero", "body"],
-          "Platform": ["hub", "playground", "docs", "ops"]}
-FIELD_OF = {lane: f for f, lanes in FIELDS.items() for lane in lanes}
+FIELDS, FIELD_OF = org.FIELDS, org.FIELD_OF     # T-875: as THE COMPANY page keeps them
 WORKING = {"In progress", "Code Review"}
 WAITING = {"Awaiting Feedback", "Blocked"}
-DONE = "Closed"
-CLOSED = {"Closed", "Superseded"}
+DONE, CLOSED = set(tk.DONE), set(tk.CLOSED)
 QUIET = 5                                       # closes in four weeks below which a lane is quiet
 WEEKS = 6                                       # TEMPO's weeks
 # THE ids of statuses as Redmine numbers them (the export holds only the ones some ticket stands in now)
 KNOWN_STATUS = {2: "In progress", 5: "Deferred", 6: "Closed", 7: "Superseded", 8: "Backlog", 9: "Revolution Backlog",
-                11: "Ready for Development", 12: "Code Review", 13: "Awaiting Feedback"}
+                11: "Ready for Development", 12: "Code Review", 13: "Awaiting Feedback",
+                101: "Latent Backlog", 102: "Re-Open", 103: "Done", 104: "Duplicate", 105: "Cancelled"}
 # Which way is better, for "did it help?" (T-858): +1 higher is better, -1 lower is better
 BETTER = {"tempo": 1, "phrase": 1, "pitch": 1, "sustain": -1, "ring": -1, "chord": -1, "ties": -1, "overtones": -1,
           "echoes": -1, "rests": -1, "response": -1}
@@ -86,6 +86,7 @@ class Ticket:
         cf = {c["name"]: c.get("value") for c in issue.get("custom_fields", [])}
         self.id = cf.get("Ticket") or f"#{issue['id']}"
         who = (issue.get("assigned_to") or {}).get("name", "")
+        self.of, self.estimate, self.counts = cf.get("Waystep of"), cf.get("Estimate"), True
         self.lane = who[5:] if who.startswith("Lane ") else None
         self.field = FIELD_OF.get(self.lane)
         self.title = re.sub(r"^[A-Z]-\d+\s+", "", issue.get("subject", ""))
@@ -130,10 +131,10 @@ class Ticket:
         return next((t for t, _o, new in self.status_ev if new in WORKING), None)
 
     def done_at(self):
-        """when it was closed as done (Closed, not Superseded), the last time; None if it is not done now"""
-        if self.status != DONE:
+        """when it was closed as done (not a duplicate, not cancelled), the last time; None if it is not done now"""
+        if self.status not in DONE:
             return None
-        ts = [t for t, _o, new in self.status_ev if new == DONE]
+        ts = [t for t, _o, new in self.status_ev if new in DONE]
         return ts[-1] if ts else self.closed
 
     def reopened_after(self, t):
@@ -157,11 +158,17 @@ class Ticket:
         return "features"
 
 
-def at_once_dial(p=DIALS):
-    try:
-        return next(int(d["start"]) for d in json.loads(Path(p).read_text())["dials"] if d["id"] == "at-once")
-    except (OSError, StopIteration, ValueError, KeyError):
-        return 2
+def once(tix):
+    """T-897: the same work is never counted twice: a Challenge counts in TEMPO, or its Waysteps do"""
+    said = waysteps.counted([(t.id, t.status, t.of, t.estimate) for t in tix])
+    for t in tix:
+        t.counts, t.estimate = said[t.id]
+    return tix
+
+
+def at_once_dial():
+    """THE DIALS' tickets a channel works at once, as it is set now"""
+    return int(dl.value("at-once"))
 
 
 # ---- counting ------------------------------------------------------------------------------------------------------
@@ -193,7 +200,7 @@ def tempo_weeks(tix, now, weeks=WEEKS):
     out = []
     for k in range(weeks):
         a, b = first + datetime.timedelta(weeks=k), first + datetime.timedelta(weeks=k + 1)
-        ids = [t.id for t in tix if t.done_at() and a <= t.done_at() < b]
+        ids = [t.id for t in tix if t.counts and t.done_at() and a <= t.done_at() < b]
         out.append({"week": a.date().isoformat(), "count": len(ids), "tickets": ids, "so_far": b > now})
     return out
 
@@ -206,8 +213,8 @@ def measure(tix, cy, now, lanes, dial, prev=None):
     ring_d = [(t.done_at() - t.created).total_seconds() / 86400 for t in closes]
     echoes = [t for t in closes if t.reopened_after(t.done_at()) or any(
         start <= w < until and o in CLOSED and n not in CLOSED for w, o, n in t.status_ev)]
-    groomed = [t for t in tix if t.version_at(start) == cy["name"]]
-    landed = [t for t in groomed if t.done_at() and t.done_at() < until]
+    refined = [t for t in tix if t.version_at(start) == cy["name"]]
+    landed = [t for t in refined if t.done_at() and t.done_at() < until]
     overtones = [t for t in tix if t.version_at(until) == cy["name"] and t.version_at(start) != cy["name"]]
     prev_name = prev["name"] if prev else None
     ties = [t for t in tix if prev_name and any(o == prev_name and n == cy["name"] for _w, o, n in t.version_ev)]
@@ -230,8 +237,8 @@ def measure(tix, cy, now, lanes, dial, prev=None):
         "phrase": {"count": len(closes), "tickets": [t.id for t in closes]},
         "sustain": {"hours": median(claim_h), "of": len(claim_h)},
         "ring": {"days": median(ring_d), "of": len(ring_d)},
-        "pitch": {"share": round(len(landed) / len(groomed), 2) if groomed else None, "landed": [t.id for t in landed],
-                  "groomed": [t.id for t in groomed]},
+        "pitch": {"share": round(len(landed) / len(refined), 2) if refined else None, "landed": [t.id for t in landed],
+                  "refined": [t.id for t in refined]},
         "chord": {"mean": chord, "most": max(chord_vals) if chord_vals else 0, "dial": dial, "over": chord > dial,
                   "held": {k: v for k, v in sorted(held.items()) if v}},
         "ties": {"in": [t.id for t in ties], "out": [t.id for t in open_at_end]},
@@ -244,8 +251,15 @@ def measure(tix, cy, now, lanes, dial, prev=None):
     }
 
 
-def swell(tix, cy, now):
-    """THE SWELL: at each day's end, the cycle's scope, how much of it had started, and how much was done"""
+def paces(cy):
+    """{lane: its Agent Field Load, tickets finished a week} from the cycle's refinement.json; {} when it has none"""
+    got = read_json(folder(cy) / "refinement.json") or {}
+    return {l["lane"]: float(l.get("pace") or 0) for l in got.get("lanes", []) if l.get("lane") in FIELD_OF}
+
+
+def swell(tix, cy, now, a_week=None):
+    """THE SWELL: at each day's end, the cycle's scope, how much of it had started, and how much was done; and, when
+    refinement said it, where the Agent Field Load would have it (`a_week` tickets): the expected pace, never a lane's."""
     start, until, _end = bounds(cy, now)
     out, d = [], start
     while d < until:
@@ -253,7 +267,10 @@ def swell(tix, cy, now):
         scope = [t for t in tix if t.version_at(t_end) == cy["name"]]
         started = [t for t in scope if (t.claimed() and t.claimed() < t_end) or (t.done_at() and t.done_at() < t_end)]
         done = [t for t in scope if t.done_at() and t.done_at() < t_end]
-        out.append({"day": d.date().isoformat(), "scope": len(scope), "started": len(started), "done": len(done)})
+        day = {"day": d.date().isoformat(), "scope": len(scope), "started": len(started), "done": len(done)}
+        if a_week:
+            day["pace"] = round(a_week / 7 * (len(out) + 1), 1)
+        out.append(day)
         d += datetime.timedelta(days=1)
     return out
 
@@ -271,16 +288,52 @@ def health(m, lanes_n):
         return "TENSE", f"PITCH {round(p * 100)}%, under 70%"
     if ch["over"]:
         return "TENSE", f"CHORD {ch['mean']}, over the dial of {ch['dial']}"
-    scope = len(m["pitch"]["groomed"]) + m["overtones"]["count"]
+    scope = len(m["pitch"]["refined"]) + m["overtones"]["count"]
     if scope and m["overtones"]["count"] / scope > 0.2:
         return "TENSE", f"{m['overtones']['count']} OVERTONES, over a fifth of the cycle"
     return "CONSONANT", "in tune: PITCH, CHORD, RESTS and OVERTONES all within their lines"
 
 
+def over_range(tix, cycles, now, lanes, dial):
+    """measure() over several cycles together (a Revolution, or the year). What is dated (PHRASE, SUSTAIN, RING, ECHOES,
+    RESPONSE, TIMBRE) is counted over the whole span; what belongs to a cycle (PITCH, TIES, OVERTONES) is each cycle's,
+    added up, so a ticket refined into two cycles counts in both. TEMPO's mean is closes a week over the span."""
+    span = {"name": None, "start": cycles[0]["start"], "end": cycles[-1]["end"]}
+    m = measure(tix, span, now, lanes, dial)
+    each = [measure(tix, c, now, lanes, dial, tk.frm_cycle(c["n"] - 1) if c["n"] > 0 else None) for c in cycles]
+    refined, landed = ([i for e in each for i in e["pitch"][k]] for k in ("refined", "landed"))
+    m["pitch"] = {"share": round(len(landed) / len(refined), 2) if refined else None, "landed": landed, "refined": refined}
+    m["ties"] = {"in": [i for e in each for i in e["ties"]["in"]], "out": each[-1]["ties"]["out"]}
+    late = [i for e in each for i in e["overtones"]["tickets"]]
+    m["overtones"] = {"count": len(late), "tickets": late}
+    start, until, _end = bounds(span, now)
+    weeks = max(1, (until - start).total_seconds() / (7 * 86400))
+    m["tempo"]["mean"] = round(m["phrase"]["count"] / weeks, 1)
+    return m
+
+
+def ranges(tix, cy, now, dial):
+    """{"revolution": ..., "year": ...}: the same numbers over this cycle's Revolution so far, and over a year of cycles
+    ending with it (the spec's section 4). The Unified Field and the Fields only: no lane has a range."""
+    year_from = cy["end"] - datetime.timedelta(days=364)
+    upto = []
+    for c in tk.frm_cycles():
+        if c["n"] > cy["n"]:
+            break
+        upto.append(c)
+    out = {}
+    for name, cycles in (("revolution", [c for c in upto if c["revolution"] == cy["revolution"]]),
+                         ("year", [c for c in upto if c["start"] >= year_from])):
+        out[name] = {"start": cycles[0]["start"].isoformat(), "end": cycles[-1]["end"].isoformat(), "cycles": len(cycles),
+                     "unified": over_range(tix, cycles, now, list(FIELD_OF), dial),
+                     "fields": {f: over_range([t for t in tix if t.field == f], cycles, now, lanes, dial) for f, lanes in FIELDS.items()}}
+    return out
+
+
 def resonance(issues, versions, statuses, cy, now, dial=None):
     """The whole file for one cycle."""
     dial = at_once_dial() if dial is None else dial
-    tix = [Ticket(i, versions, statuses) for i in issues]
+    tix = once([Ticket(i, versions, statuses) for i in issues])
     tix = [t for t in tix if t.lane]                          # a lane's work only: the sessions' own tickets are not a Field's
     prev = tk.frm_cycle(cy["n"] - 1) if cy["n"] > 0 else None
     four = now - datetime.timedelta(weeks=4)
@@ -289,7 +342,8 @@ def resonance(issues, versions, statuses, cy, now, dial=None):
            "at": now.isoformat(timespec="minutes"), "final": now.date() > cy["end"], "dial": {"at-once": dial}}
     all_lanes = [lane for lanes in FIELDS.values() for lane in lanes]
     out["unified"] = measure(tix, cy, now, all_lanes, dial, prev)
-    out["unified"]["swell"] = swell(tix, cy, now)
+    pace = paces(cy)
+    out["unified"]["swell"] = swell(tix, cy, now, sum(pace.values()))
     if prev:
         before = measure(tix, prev, now, all_lanes, dial)
         out["unified"]["phrase"]["before"] = before["phrase"]["count"]
@@ -298,7 +352,7 @@ def resonance(issues, versions, statuses, cy, now, dial=None):
     for f, lanes in FIELDS.items():
         ft = [t for t in tix if t.field == f]
         m = measure(ft, cy, now, lanes, dial, prev)
-        m["swell"] = swell(ft, cy, now)
+        m["swell"] = swell(ft, cy, now, sum(pace.get(lane, 0) for lane in lanes))
         if prev:
             b = measure(ft, prev, now, lanes, dial)["phrase"]["count"]
             m["phrase"]["before"], m["phrase"]["accelerando"] = b, change(m["phrase"]["count"], b)
@@ -311,6 +365,7 @@ def resonance(issues, versions, statuses, cy, now, dial=None):
         m["field"] = FIELD_OF[lane]
         m["quiet"] = sum(1 for t in lt if t.done_at() and t.done_at() >= four) < QUIET
         out["lanes"][lane] = m
+    out["ranges"] = ranges(tix, cy, now, dial)
     return out
 
 
@@ -347,7 +402,7 @@ def summary(res):
             if k in ("swell",):
                 continue
             if isinstance(v, dict):
-                out[k] = {kk: vv for kk, vv in v.items() if kk not in ("tickets", "weeks", "groomed", "landed", "held")}
+                out[k] = {kk: vv for kk, vv in v.items() if kk not in ("tickets", "weeks", "refined", "landed", "held")}
             else:
                 out[k] = v
         return out
@@ -603,6 +658,7 @@ def main(argv=None):
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--now", type=datetime.datetime.fromisoformat, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    org.refresh()
     now = (a.now or datetime.datetime.now(datetime.timezone.utc))
     now = now if now.tzinfo else now.replace(tzinfo=datetime.timezone.utc)
     cy = tk.frm_named(a.cycle) if a.cycle else tk.frm_cycle_on(now.date())

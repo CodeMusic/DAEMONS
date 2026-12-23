@@ -130,6 +130,7 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
     w, d = su.week_day(day, cy)
     briefs = {"report": brief_of(issues, report, now, due_, cy),
               "manager": (brief_of(issues, manager, now, due_, cy) if person(manager) or manager == "cadence"
+                          else brief_of(issues, "navigator", now, due_, cy) if line.get("group") == "NAVIGATORS"   # a daemon who navigates its band (E-147)
                           else conductor_brief(issues, manager, now, due_))}
     out = {"draft": True, "cycle": cy["name"], "long": cy["long"], "week": w, "day": d, "date": day.isoformat(),
            "manager": manager, "report": report, "group": "REQUESTED" if requested else line["group"],
@@ -151,8 +152,7 @@ def make(line, issues, day, cy, now, due_=None, think=None, last=None, requested
 
 
 def folder(cy):
-    kind = "Horizon" if cy["name"].endswith("H") else "Forward"
-    return su.ROOT / "FRM" / f"{cy['name']} {kind}" / "oneones"
+    return su.tk.frm_folder(cy, su.ROOT) / "oneones"
 
 
 def site_lines():
@@ -201,9 +201,11 @@ def main(argv=None):
     ap.add_argument("--doc", action="store_true", help="with --write: and each as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
     ap.add_argument("--request", metavar="REPORT", help="T-840: one asked for by hand, outside the rhythm")
     ap.add_argument("--with", dest="with_", metavar="MANAGER", help="with --request: its manager (it must be its reporting line)")
-    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
+    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every channel with the Navigator")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if not a.offline:
+        su.org.refresh()
     day = a.day or datetime.date.today()
     now = datetime.datetime.combine(day, datetime.time(12), datetime.timezone.utc)
     cy = tk.frm_cycle_on(day)

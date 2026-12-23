@@ -11,7 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brief as br  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 NOW = datetime.datetime(2026, 12, 16, 12, tzinfo=datetime.timezone.utc)
 

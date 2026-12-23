@@ -50,8 +50,8 @@ Starred ones are new ideas, kept by the user (2026-12-07).
 | * Eyes on a ticket in PowerUp++ | 1 | 1 to 3 |
 | * 🍄 ExtraLife++ is called | when the live site or a release breaks | also for any bug that comes back; only by hand |
 | **Work** | | |
-| New tickets a lane, each week of a cycle | 6 | 1 to 10 |
-| * Tickets a lane works at once | 2 | 1 to 4 |
+| New tickets a channel, each week of a cycle | 6 | 1 to 10 |
+| * Tickets a channel works at once | 2 | 1 to 4 |
 | * A ticket carried over twice | is split | is split, is dropped to the backlog, or stays |
 | * A Forward cycle's room for bugs | 20% | 0 to 50% |
 | Reviewers of a change (only a person turns it) | 2 | 1 to 3 |
@@ -71,6 +71,11 @@ Starred ones are new ideas, kept by the user (2026-12-07).
    cap on D-Mails, which HR keeps), what they may do alone (their rungs, THE METRONOME), money,
    publishing, merging, STOP, security, and these rules. No daemon's dial, wired or spoken, may reach them.
 4. If the page cannot be reached, a script uses the last value it read, and before that the starting value.
+   `tools/dials.py` does this for every script; run it to see each dial's value.
+5. **Held by each Field** (THE COMMONS, d-Suite 6.3, DRAFT): a dial marked `byField` in `FRM/dials.json` may be set by a
+   Field's own CHARTER, a DIAL line passed at its COMMONS; read for that Field it wins over the company's value. Today:
+   retros, PowerUp++, eyes on a ticket, tickets at once, a ticket carried over twice, and how long feelings follow. Rule 3
+   holds: no Field may hold a dial only a person turns.
 
 ## Where it is kept
 

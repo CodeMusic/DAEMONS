@@ -87,14 +87,18 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     "quill": {"blend": {"bf_alice": 0.6, "af_kore": 0.4}, "speed": 0.93, "sentence": 0.4,       # TALISMANS: every word placed
               "tone": "alimiter=limit=0.89:level=disabled"},
     #  THE COLOURS WITHIN THE WORDS (T-614): the man who keeps the book, turning pages between the daemons' songs -- picked
-    #  by the user from three samples, 2026-12-07 ("B, the book's keeper"); it joins BOOK_VOICE once T-600 makes the book
+    #  by the user from three samples, 2026-12-07 ("B, the book's keeper"); SUNG INTO BEING's voice since T-898
     "keeper": {"blend": {"bm_fable": 0.6, "am_michael": 0.4}, "speed": 0.92, "sentence": 0.4},
+    # THE STREAM, the lectures of the MARKS and the ROOTS (the user's pick from three, 2026-12-20: "A: tutor"): a steady
+    # teacher at the front of the room. SUNG INTO BEING is read by the keeper, picked again from three the same day
+    "tutor": {"blend": {"bm_george": 0.55, "am_michael": 0.45}, "speed": 0.95, "sentence": 0.35},
 }
 BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eudaimon": "dawn", "unity": "whole",
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
               "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone",
               "shadow": "sorcerer", "site": "clerk", "embodied": "workshop",
+              "stream": "tutor", "sung": "keeper",
               "lore": "hearth", "daemicom": "badger", "familiars": "lamplight", "talismans": "quill"}
 FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-audio", "eudaimon": "the-vault-audio-2",
         "unity": "the-vault-audio-3", "textbook": "principles-of-mind",   # -2, -3: the names the companion fetches (C-299)
@@ -103,12 +107,16 @@ FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-a
         "origin": "the-origin-audio", "watch": "the-watch",
         "glass": "the-glasses", "cardputer": "the-cardputers", "kodedot": "the-kode-dot",
         "shadow": "the-spell-left-running", "site": "the-site", "embodied": "embodied",
+        "stream": "the-stream", "sung": "sung-into-being",
         "lore": "the-lore-of-the-daemicom", "daemicom": "the-daemicom-user-manual",
         "familiars": "the-book-of-familiars", "talismans": "the-book-of-talismans"}
 KIT = ("lore", "daemicom", "familiars", "talismans")   # T-622: the DAEMICOM's four, all in the companion's daemicom.json
 #  a book with no voice on purpose; --check names any other book that has none (T-543: a new book is never left silent)
 UNVOICED = {"micro": "MICRO-START, the quick start in five pages, is not on the LIBRARY's shelf"}
-RATE = {"textbook": "48k", "companion": "48k"}   # long books a little lighter, under GitHub's 50 MB; the rest 64k
+RATE = {"textbook": "48k", "companion": "48k",   # long books a little lighter, under GitHub's 50 MB; the rest 64k
+        "sung": "32k"}                            # four hundred songs, hours long: under GitHub's 100 MB
+#  the same words recorded again (a verse sung again keeps its id): a new take, so a phone that kept the old one fetches it
+TAKE = {"sung": 4}
 SEALED = {"hermetic", "eudaimon", "unity",   # the torn book's three readings (the user, 2026-11-05: "Sealed, like the night")
           "origin"}                          # T-533 (the user, 2026-11-11): played whole only once every chapter is back
 SEAL_INSIDE = "sealed"            # the names a closed zip shows (sealed.mp3, sealed.chapters.json): they say nothing
@@ -184,6 +192,15 @@ MANUALS = {
              f"The Site. you-dye-mo-NEE-ah, the web site: Praxis and ah-reh-TAY, its tickets, its spaces and its points. {DRAFTED}"),
     "embodied": ("docs/manual-embodied", "Embodied",   # T-634: the DESIGNS shelf's book, read aloud
                  "Embodied. A daemon in a body: the design. A draft, every word, and nothing in it built yet."),
+    #  THE STREAM as a textbook: each lecture ({{lecture mark 3}}) read from the companion's marks.json, as it is printed
+    "stream": ("docs/manual-stream", "The Stream",
+               "The Stream. Lectures of the MARKS and the ROOTS. Every passage quoted from the game is a draft, every "
+               "word, until it is approved."),
+    #  SUNG INTO BEING: read by its keeper, and at each daemon's page the daemon sings its own verse ({{songs TYPE}})
+    "sung": ("docs/manual-sung", "Sung into Being",
+             "Sung into Being. A Book of Enchantments. Every daemon's song: its words, its notes, and what it does. In "
+             "this recording the pages are read aloud, and each daemon sings its own verse in its own voice. A draft, "
+             "every word, until it is approved."),
 }
 SAY = {"←": " left ", "→": " right ", "↑": " up ", "↓": " down ", "⟷": " to ", "½": " half", "°": " degrees",
        "−": "minus ", "⚙": "the gear", "…": "...", "✚": "", "✦": "", "•": "", "▼": "", "▶": "", "○": "", "✕": "",
@@ -363,6 +380,30 @@ def manual_script(book):
                 b = next(b for b in f["board"] if b["topic"] == " ".join(args[1:]))
                 lines.append(("para", None, f"On the board, {FLOOR[args[0]]}, {titled(f['subject'])}: {titled(b['topic'])}."))
                 lines += [("para", None, p) for p in chalk(b["text"])]
+            elif kind == "lecture":                                      # THE STREAM: the TUTOR's lecture, as the game has it
+                row = json.load(open(f"{DATA}/marks.json"))["marks" if args[0] == "mark" else "understandings"][int(args[1]) - 1]
+                lines.append(("para", None, "On the STREAM, the lecture of %s." % titled(
+                    row["title"] if args[0] == "mark" else row["name"])))
+                lines += [("para", None, p) for screen in row["lesson"] for p in chalk(screen)]
+            elif kind == "songlist":                                     # SUNG INTO BEING's contents: each key and its songs
+                book_of = sung_book()
+                for t in book_of["order"]:
+                    ks = book_of["by"][t]
+                    if ks:
+                        lines.append(("para", None, "%s. %s, which hold %s. %s." % (
+                            titled(t), titled(book_of["holds"][t]["songs"]), book_of["holds"][t]["hold"].split(":")[0],
+                            "One song" if len(ks) == 1 else "%d songs" % len(ks))))
+            elif kind == "songs":                                        # each daemon: said, then sung, then what it does
+                book_of = sung_book()
+                for k in book_of["by"][args[0]]:
+                    d, w = book_of["sp"][k], book_of["words"][k]
+                    name = titled(d["name"])
+                    lines.append(("entry", "%s: %s" % (d["name"], w["song"]),
+                                  "Number %d. %s. Its song is %s." % (int(d["national"]), name, w["song"])))
+                    lines.append(("para", None, w["about"]))
+                    lines.append(("song", None, "%d:own" % int(k)))
+                    lines.append(("para", None, "What it does. " + w["does"]))
+                    lines.append(("para", None, w["tale"]))
             elif kind == "sprites" and caption:                          # a row of daemons: who they are
                 lines.append(("para", None, caption.rstrip(".") + ": " +
                               ", ".join(titled(a.replace("_", " ")) for a in args) + "."))
@@ -417,17 +458,37 @@ def script(book: str):
 
 
 def sung(text):
-    """A "song" line's text -- a species' number, ":shiny" after it for a shiny's -- as (species, shiny)."""
-    n, _, s = str(text).partition(":")
-    return int(n), s == "shiny"
+    """A "song" line's text -- a species' number, ":shiny" after it for a shiny's, ":own" for its own verse alone -- as
+    (species, shiny, own)."""
+    n, *flags = str(text).split(":")
+    return int(n), "shiny" in flags, "own" in flags
+
+
+def sung_book():
+    """SUNG INTO BEING's daemons as tools/manual.py prints them: each type's, in the INDEX's order, and their words. Who
+    has a song is who the book has words for (manual.py refuses to print with one missing)."""
+    src = os.path.join(ROOT, MANUALS["sung"][0])
+    sp = json.load(open(f"{DATA}/species.json", encoding="utf-8"))
+    words = json.load(open(os.path.join(src, "entries.json"), encoding="utf-8"))
+    order = re.findall(r"^\{\{songs (\w+)\}\}", open(os.path.join(src, "manual.md"), encoding="utf-8").read(), re.M)
+    by = {t: [] for t in order}                                        # the keys, in the order the book has them
+    for k in words:
+        by["ORACLE" if sp[k]["name"] == "MISSINGNO" else sp[k]["types"][0]].append(k)
+    for t in by:
+        by[t].sort(key=lambda k: int(sp[k]["national"]))
+    return {"sp": sp, "by": by, "order": order, "words": words,
+            "holds": json.load(open(os.path.join(src, "types.json"), encoding="utf-8"))}
 
 
 def sources(book, voice):
     """What the recording is made of -- every word as spoken, every song as sung (tools/singsong.py) and the whole voice
     -- as a short hash."""
     import singsong
-    said = [(kind, title, singsong.ids(*sung(text)) if kind == "song" else speakable(text)) for kind, title, text in script(book)]
-    return hashlib.sha256(json.dumps([said, VOICES[voice]], sort_keys=True).encode()).hexdigest()[:16]
+    lines = script(book)
+    songs = iter(singsong.ids_many([sung(text) for kind, _, text in lines if kind == "song"]))
+    said = [(kind, title, next(songs) if kind == "song" else speakable(text)) for kind, title, text in lines]
+    made = [said, VOICES[voice]] + ([TAKE[book]] if book in TAKE else [])
+    return hashlib.sha256(json.dumps(made, sort_keys=True).encode()).hexdigest()[:16]
 
 
 def recorded(book, out_dir):
@@ -485,7 +546,8 @@ def main(book, out_dir, voice):
             chapters.append({"kind": kind, "title": title, "start": round(t, 2)})
         if kind == "song":            # T-614: the daemon's whole song, sung in its own voice over its music (singsong.py)
             import singsong
-            a = singsong.whole(*sung(text), sr=SR) * 0.8
+            species, shiny, own = sung(text)
+            a = singsong.whole(species, shiny, sr=SR, own=own) * 0.8
             parts.append(a); t += len(a) / SR
             parts.append(silence(GAP["entry"] * pause)); t += GAP["entry"] * pause
             print(f"{book} {i + 1}/{len(lines)} {t / 60:.1f} min (a song)", flush=True)

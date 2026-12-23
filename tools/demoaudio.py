@@ -40,7 +40,7 @@ SR = 24000
 GAP, TURN = 0.45, 0.8                                       # between one voice's lines, and between two voices
 SAID = {"ops": "operations", "pi-zero": "pie zero", "esp32": "E S P thirty-two", "docs": "documents", "app": "app"}
 
-HOUSEKEEPING = re.compile(r"\s*(Into R\d|Claimed by|Groomed|Moved|Assigned)", re.I)   # filing a ticket is not working on it
+HOUSEKEEPING = re.compile(r"\s*(Into R\d|Claimed by|Refined|Moved|Assigned)", re.I)   # filing a ticket is not working on it
 
 TS = r"""
 import { personaOf, personaVoice, speciesFacts } from "%(server)s/src/psyche/personaof.ts";
@@ -133,7 +133,7 @@ def features(cy):
         if not vid:
             continue
         for i in rm.in_version(vid):
-            if i["status"]["name"] != "Closed":
+            if i["status"]["name"] not in tickets.DONE:
                 continue
             i = rm.call("GET", "/issues/%d.json?include=journals" % i["id"])["issue"]
             lead = lane_of(i.get("assigned_to"))
@@ -303,7 +303,7 @@ def main():
     if not a:
         raise SystemExit(__doc__)
     cy, only = tickets.frm_named(a[0]), set(a[1:])
-    folder = os.path.join(ROOT, "FRM", "%s %s" % (cy["name"], "Horizon" if cy["name"].endswith("H") else "Forward"))
+    folder = str(tickets.frm_folder(cy, ROOT))
     if again and not words:
         raise SystemExit("demoaudio: --again goes with --words: new words are read before they are recorded")
     if checked:
@@ -321,7 +321,7 @@ def main():
         if only and f["ticket"] not in only:
             continue
         if not f["lead"] or not daemon_of(f["lead"]):
-            print("%-6s left out: no lane, or its lane has no daemon" % f["ticket"])
+            print("%-6s left out: no channel, or its channel has no daemon" % f["ticket"])
             continue
         print("%-6s %-10s %-11s %s%s" % (f["ticket"], f["lead"], daemon_of(f["lead"])[0], short(f["title"]), "".join(
             "  + %s (%s)" % (daemon_of(l)[0], l) for l in f["others"])), flush=True)

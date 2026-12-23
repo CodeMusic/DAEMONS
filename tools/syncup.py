@@ -13,13 +13,13 @@ A SyncUp is made at THE METRONOME's first wake of a working day (EUDAIMONIA's WO
 with --write --voice when the day's files are not there yet. A day that is not a working day has none.
 
 The seats go clockwise from the Field's Resolution Conductor (EUDAIMONIA's company log, T-777), then the Field's lanes in
-FRM/COMPANY.md's order. Each lane says three things, read from the tickets and never from a model: what it is WORKING ON
+the order THE COMPANY page keeps them in. Each lane says three things, read from the tickets and never from a model: what it is WORKING ON
 (In progress), what it FINISHED since the working day before (closed since), and what BLOCKS it (Blocked on, or waiting on
 an answer). A lane with nothing in any of them passes in one line. The words are fixed here and kept in the JSON, so a
 line may be edited by hand and voiced again; every word is DRAFT and every line is respelled (daymon) for the voice only.
 
 The tickets are read from the nightly export (docs/tickets/redmine-export.json, T-581), which the metronome's first wake
-comes after; --live reads Redmine itself.
+comes after; --live reads PRAXIS itself.
 
 W is the week of the cycle, from 1; D the day of the week, from 0 (Sunday), as the site colours them (the user,
 2026-12-13).
@@ -27,8 +27,9 @@ W is the week of the cycle, from 1; D the day of the week, from 0 (Sunday), as t
 T-836, the daemons' raised hands (`hands`): chosen from the tickets with no model -- a listener a presenter is blocked on
 (unblock), one that was waiting on what a presenter finished (kudos), one whose own tickets share two words with what a
 presenter said (similar work); at most two a presenter, each at the line it rose at. With --voice the house's model writes
-each exchange, up to three rounds; one not settled is PARKED (T-837 takes it up as a CONSULT). A person's hand is raised
-live on the site, never here.
+each exchange, up to three rounds; one not settled is PARKED, and with --park goes on as a CONSULT from the lane that
+raised the hand to the presenter's, in that ticket (T-837). A person's hand is raised live on the site, never here, and
+parked there into WAITING ON YOU (E-94).
 """
 import argparse
 import datetime
@@ -39,13 +40,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "docs" / "tickets" / "redmine-export.json"
-# FRM/COMPANY.md section 1: the Fields and their lanes, in the order a SyncUp goes round when no Conductor is known
-FIELDS = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp32", "pi-zero", "body"],
-          "Platform": ["hub", "playground", "docs", "ops"]}
+FIELDS = org.FIELDS                                        # T-875: in the order a SyncUp goes round when no Conductor is known
 MOST = 3                                                   # tickets said of each kind; the rest are counted
 WAITING = {"Awaiting Feedback", "Blocked"}
 SAID = {"ops": "operations", "pi-zero": "pie zero", "esp32": "E S P thirty-two", "docs": "documents"}
@@ -104,8 +104,8 @@ def report(issues, lane, since, until):
         key, title = title_of(i)
         status, closed = i["status"]["name"], when(i.get("closed_on"))
         row = {"id": key, "title": title}
-        if status == "Closed":
-            if closed and since <= closed < until:
+        if status in tk.CLOSED:
+            if status in tk.DONE and closed and since <= closed < until:
                 out["finished"].append(row)
             continue
         on = cf(i, "Blocked on").strip()
@@ -159,7 +159,7 @@ def own(issues, lane):
     for i in issues:
         if lane_of(i) == lane:
             key, title = title_of(i)
-            out.append({"id": key, "title": title, "open": i["status"]["name"] != "Closed"})
+            out.append({"id": key, "title": title, "open": i["status"]["name"] not in tk.CLOSED})
     return out
 
 
@@ -242,6 +242,31 @@ def talk(hand, title, think):
     return hand
 
 
+def park(sync, run=None):
+    """T-837: a talk between two daemons that three rounds did not settle goes on after the SyncUp as a CONSULT (DAEMONS
+    tickets.py consult, T-846) from the lane that raised the hand to the presenter's, in the ticket it was about,
+    carrying what they said. Kudos need no answer. Each hand records the ticket it went on in; a refusal is said and
+    leaves it parked here. A person's hand is parked on the site (E-94), never here."""
+    import subprocess
+    run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=120))
+    for h in sync["hands"]:
+        if not h.get("parked") or h.get("consult") or h.get("caller") or h["kind"] == "kudos" or h["by"] == h["presenter"]:
+            continue
+        said = [l for r in h["rounds"] for l in r]
+        mine = [l["text"] for l in said if l["speaker"] == h["by"]]
+        one = lambda t, n: re.sub(r"\s+", " ", t).strip()[:n]
+        topic = one(f"parked at the {sync['field']} SyncUp, {sync['cycle']} W{sync['week']}D{sync['day']}: {h['kind']}, {h['about']}", 200)
+        question = one(mine[-1] if mine else h["why"], 300)
+        think = one("we left it parked at the SyncUp; we said: " + " / ".join(f"{l['speaker']}: {l['text']}" for l in said), 900)
+        r = run([sys.executable, str(ROOT / "tools/tickets.py"), "consult", h["about"], "--lane", h["by"], "--to", h["presenter"],
+                 "--topic", topic, "--question", question, "--think", think])
+        if r.returncode == 0:
+            h["consult"] = h["about"]
+            print(f"    parked: {h['by']} consults {h['presenter']} in {h['about']}")
+        else:
+            print(f"    parked, no consult ({h['by']} at {h['presenter']}, {h['about']}): {(r.stderr or r.stdout).strip()[:200]}")
+
+
 def previous_working_day(day, working):
     """The working day before `day` (a week back at most)."""
     for back in range(1, 8):
@@ -267,8 +292,7 @@ def make(issues, field, day, cy, conductor=None, since=None, daemons=None):
 
 
 def folder(cy, field):
-    kind = "Horizon" if cy["name"].endswith("H") else "Forward"
-    return ROOT / "FRM" / f"{cy['name']} {kind}" / "syncups" / field
+    return tk.frm_folder(cy, ROOT) / "syncups" / field   # T-850: "R2L Latent" too
 
 
 def path(cy, field, day):
@@ -298,7 +322,7 @@ def company():
             if dm.get("role") == "resolution-conductor":
                 for f, lanes in FIELDS.items():
                     if dm["lane"] in lanes:
-                        conductors[f] = dm["lane"]
+                        conductors.setdefault(f, dm["lane"])   # the first, of several
         got = tk.site(rm, tk.EUDAIMONIA, "/api/company/available", timeout=10)
         return conductors, got.get("hours", {}).get("days")
     except (SystemExit, OSError, KeyError, TypeError, AttributeError):
@@ -368,11 +392,14 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="write the JSON (a day's file already there is kept)")
     ap.add_argument("--again", action="store_true", help="with --write: write over a day's file")
     ap.add_argument("--voice", action="store_true", help="with --write: and the voices")
+    ap.add_argument("--park", action="store_true", help="with --voice: a talk left parked opens a CONSULT in its ticket (T-837)")
     ap.add_argument("--doc", action="store_true", help="with --write: and the minutes as a DOC in the MANIFOLD WORKSPACE (d-Suite 3.6)")
-    ap.add_argument("--live", action="store_true", help="read Redmine, not the nightly export")
+    ap.add_argument("--live", action="store_true", help="read PRAXIS, not the nightly export")
     ap.add_argument("--export", type=Path, default=EXPORT, help=argparse.SUPPRESS)
     ap.add_argument("--offline", action="store_true", help="don't ask EUDAIMONIA (no Conductors, every day a working day)")
     a = ap.parse_args(argv)
+    if not a.offline:
+        org.refresh()
     day = a.day or datetime.date.today()
     cy = tk.frm_cycle_on(day)
     if cy is None:
@@ -387,7 +414,7 @@ def main(argv=None):
     for field in [field_of(a.field)] if a.field else FIELDS:
         sync, p = make(issues, field, day, cy, conductors.get(field), since), path(cy, field, day)
         print(f"{field}  {cy['name']} W{sync['week']}D{sync['day']}  ({day}, since {since})"
-              + ("" if field in conductors else "  (no Conductor known: from the first lane)"))
+              + ("" if field in conductors else "  (no Conductor known: from the first channel)"))
         for s in sync["seats"]:
             print(f"  {'*' if s['conductor'] else ' '} {s['lane']:<11} " + " ".join(l["text"] for l in s["lines"]))
         for h in sync["hands"]:
@@ -400,6 +427,8 @@ def main(argv=None):
         p.parent.mkdir(parents=True, exist_ok=True)
         if a.voice:
             voice(sync, p.parent, p.stem, issues)
+            if a.park:
+                park(sync)
         tmp = p.with_suffix(".json.new")
         tmp.write_text(json.dumps(sync, indent=1, ensure_ascii=False) + "\n")
         os.replace(tmp, p)

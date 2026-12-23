@@ -1817,30 +1817,49 @@ def check_specialvar():
 #  T-707: FireRed's own nouns a player still reads. A reason means the user kept it; None means they have not said, and
 #  the check says so out loud each run without failing. "rename" fails every place that still says it.
 KEPT_NOUNS = {
-    "GAME CORNER": None,
-    "S.S. ANNE": None,
-    "BIKE": None,
-    "SAFARI": None,      # T-540 (THE WALLED GARDEN) would rename it
+    "GAME CORNER": "rename",     # DAEMICOM (the user, 2026-12-17)
+    "S.S. ANNE": "an homage (the user, 2026-12-16)",
+    "BIKE": "the user, 2026-12-16",
+    "SAFARI": "THE WALLED GARDEN's old name, remembered (T-540)",
 }
 
 
+def player_strings(path):
+    """Each text a player can read in one source file, flattened: a name split over a line break is still one name."""
+    said, out = [], []
+    for line in open(path, encoding="utf-8"):
+        literal = " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', line))
+        if path.endswith(".json"):
+            out.append(literal)
+            continue
+        starts = '.string "' in line or '_("' in line
+        if not starts and not (said and line.lstrip().startswith('"')):
+            out.append(" ".join(said))
+            said = []
+            continue
+        said.append(literal)
+        if literal.endswith("$") or line.rstrip().endswith((");", "),")):
+            out.append(" ".join(said))
+            said = []
+    out.append(" ".join(said))
+    return [re.sub(r"\s+", " ", re.sub(r"\\[nlp]", " ", t)) for t in out if t]
+
+
 def check_kept_nouns():
-    """[(noun, verdict, {file: lines})]: where each noun of FireRed's still stands in text a player can read."""
-    files = [f for pat in ("data/maps/*/text.inc", "data/maps/*/scripts.inc", "data/text/*.inc", "src/*.c",
-                           "src/data/text/*.h", "src/data/items.json", "src/data/region_map/region_map_sections.json")
+    """[(noun, verdict, {file: times})]: where each noun of FireRed's still stands in text a player can read."""
+    files = [f for pat in ("data/maps/*/text.inc", "data/maps/*/scripts.inc", "data/text/*.inc", "data/scripts/*.inc",
+                           "src/*.c", "src/data/text/*.h", "src/data/items.json",
+                           "src/data/region_map/region_map_sections.json")
              for f in glob.glob(os.path.join(GBA, pat))]
     words = {n: re.compile(r"(?<![A-Z_])%s(?![A-Z_])" % ("(?:BIKES?|BICYCLES?)" if n == "BIKE" else re.escape(n) + "S?"))
              for n in KEPT_NOUNS}
     hits = {n: {} for n in KEPT_NOUNS}
     for f in files:
-        for line in open(f, encoding="utf-8"):
-            if '.string "' not in line and '_("' not in line and not f.endswith(".json"):
-                continue
-            said = " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', line))
-            said = re.sub(r"\\[nlp]", " ", said)
+        for said in player_strings(f):
             for n, w in words.items():
-                if w.search(said):
-                    hits[n][f] = hits[n].get(f, 0) + 1
+                times = len(w.findall(said))
+                if times:
+                    hits[n][f] = hits[n].get(f, 0) + times
     return [(n, KEPT_NOUNS[n], hits[n]) for n in KEPT_NOUNS if hits[n]]
 
 
@@ -2148,9 +2167,10 @@ def main():
 
     nouns = check_kept_nouns()
     for n, verdict, where in nouns:
-        print("  %s  %-12s %d line(s) in %d file(s): %s" % (
+        print("  %s  %-12s %d time(s) in %d file(s): %s" % (
             "!!" if verdict == "rename" else "..", n, sum(where.values()), len(where),
-            "to be renamed" if verdict == "rename" else "kept: " + verdict if verdict
+            "to be renamed" if verdict == "rename"
+            else "kept: " + verdict if verdict
             else "FireRed's noun; the user has not said (T-707)"))
         if verdict == "rename":
             for f, c in sorted(where.items()):

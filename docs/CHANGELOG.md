@@ -5,6 +5,11 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.426 — 2026-12-17
+
+- **The Fourth Review's fourteen questions, decided** (the user, by multiple choice): the third book's exception narrowed to facing pages and opened only after the envelope; SUBSTRATE and FEELING attributed; a silent TY at QUICKSILVER and once on the pier at the first crossing; SCORN's CALLOW speech stops at noticing; the REVIEW BOARD, one name; the small hours said to need a real clock; CRYSTAL's Hall of Fame line points past the ending; the vocabulary counted, then ruled; THE CASINO's near-miss CORPUS's, an easy number optimised, never malice; **one app, the companion and the game together** (the review's recommendation refused); the chart's mapping said first.
+- Section 10: one Open entry decided (fourteen questions), and DAEMON LEAGUE beside REVIEW BOARD struck.
+
 ## v11.425 — 2026-12-07
 
 - **The lexicon brought level with the ROM** (T-702, T-746): MARK, CHAMPION, PORT, CC-7 and WATCHDOG where CERT, *(incumbent)*, COLD STORAGE, PACKAGE and PREEMPT stood; 1.7's PORT sweep is done; 4.39's deck is Above and Below.

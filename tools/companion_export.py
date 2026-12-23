@@ -215,6 +215,7 @@ def species_table():
         if row["name"] in said:
             row["said"] = said[row["name"]]
     add_natures(out)
+    add_faculty(out)
     return out
 
 
@@ -245,6 +246,32 @@ def add_natures(species):
             missing.append("%s %s" % (sid, row["name"]))
     if missing:
         print("companion_export: docs/ocean.csv has no nature for: " + ", ".join(missing), file=sys.stderr)
+    return species
+
+
+FACULTY = os.path.join(ROOT, "docs", "faculty.csv")
+
+
+def faculty_table():
+    """FACULTY (the CALLOW SCHOOL design, 2026-12-20): {species id: [{discipline, strength}]} from docs/faculty.csv (DRAFT,
+    written by tools/faculty.py): what a daemon loves to teach, strongest first"""
+    if not os.path.exists(FACULTY):
+        return {}
+    with open(FACULTY, encoding="utf-8") as f:
+        lines = [ln for ln in f if not ln.startswith("#")]
+    out = {}
+    for r in csv.DictReader(lines):
+        out[r["id"]] = [{"discipline": d.rsplit(" ", 1)[0], "strength": int(d.rsplit(" ", 1)[1])}
+                        for d in r["faculty"].split(";") if d]
+    return out
+
+
+def add_faculty(species):
+    """FACULTY rides with nature: every daemon that has a nature gets its `faculty` (an empty list where the table has none)"""
+    table = faculty_table()
+    for sid, row in species.items():
+        if "nature" in row:
+            row["faculty"] = table.get(sid, [])
     return species
 
 
@@ -996,7 +1023,7 @@ def its_dreams_layout(sb1, sb2, daemons_start):
                       "writer: filed = the day + 1 of the last dream filed (0 none); kinds / kinds_2 = the quality "
                       "last filed for images 0-7 / 8-15, two bits each, image 0 lowest (0 never filed); and "
                       "image n is filed when DAEMONS flag filed_flag_first + n is set (a bit in sb2 daemons_flags, as "
-                      "profile_layout explains). titles: each image's title in the NOTEBOOK, in image order. DRAFT.",
+                      "profile_layout explains). titles: each image's title in the NOTEBOOK, in image order.",
             "vars_start": v["VARS_START"], "vars": sb1["vars"],
             "write": {n: {"var": v[k], "sb1": at(k)} for n, k in
                       (("dream", "VAR_ITS_DREAM"), ("hours", "VAR_ITS_DREAM_HOURS"),
@@ -1843,6 +1870,9 @@ def index_cards_table(species, margins, marks, guide):
             "margins": mg,
             "shares_type_with_understandings": sorted({n for t in row["types"] for n in by_type.get(t, [])}),
         }
+        # the CALLOW SCHOOL design (2026-12-20): who it is, for EUDAIMONIA's hire card and a course's teacher
+        if "nature" in row:
+            cards[sid]["nature"], cards[sid]["faculty"] = row["nature"], row.get("faculty", [])
     return {
         "_about": "T-453 (C-186): the INDEX card, one per species, keyed by the internal species id a save stores (as "
                   "species.json). Everything static that pokedex_screen.c draws; the save decides the rest (rules). "

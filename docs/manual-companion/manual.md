@@ -552,6 +552,9 @@ no microphone card; type to your daemon there instead, as below.)
 3. Let go. It says **THINKING…**, then shows what it heard, in quotation marks, and your daemon's answer under it.
 4. A moment later the answer is spoken. **HEAR IT AGAIN** plays it once more.
 
+Or hold **your daemon itself**, in its den above the card: it listens while your finger is down, and answers when you
+let go. A quick touch is only a touch, and records nothing.
+
 The first time, the phone asks to use the microphone. If you said no, the card says *The microphone is off for this
 app (Settings, then DAEMONS).* -- turn it on there.
 
@@ -649,8 +652,8 @@ read anyone else's chats, and nothing made for a text costs money. If the hub ca
 runs it is answered.
 :::
 
-Setting it up takes a Mac with its own Messages account and the hub: `seer/hermes/README.md` in the companion's
-repository has the steps.
+Setting it up takes a Mac with its own Messages account and the hub: the README of the
+`daemons-hermes` repository has the steps.
 
 # Nights and dreams {#nights .t-OPAQUE}
 
@@ -1079,6 +1082,22 @@ chapters as a bar, the one being read lit. Touch a chapter on the bar, or use **
 through it. While it plays, **NOW READING** names the chapter and how far in you are. Stop part-way and it goes on from
 there next time. When a newer reading comes out, **LISTEN** fetches it.
 
+## THE DAEMICOM {#daemicom-books}
+
+A shelf for the four thin books that lie beside the old console in your bedroom in the game. They stand here **from the
+start**, with or without a save:
+
+- **THE LORE OF THE DAEMICOM** -- a magpie, a mirror, and where the console and its kit came from.
+- **THE DAEMICOM USER MANUAL** -- setting the console up and using it. What it does not do yet is marked *(to come)*.
+- **THE BOOK OF FAMILIARS** -- the piece of the mirror that would not stay in its box.
+- **THE BOOK OF TALISMANS** -- a seal, a feather and a stick, and what each is for.
+
+{{pictures daemicom | THE DAEMICOM's shelf: the four books, by the game's own covers.}}
+
+Each opens at its cover and its **CONTENTS**; touch an entry to go to it, and **NEXT ›** and **‹ BACK** turn the pages,
+each with its picture. **LISTEN** reads the book aloud, each of the four in a voice of its own. Every word of them is
+still a draft.
+
 ## HISTORY AND STUDY {#study}
 
 - **THE OLD WORD** -- how the Greek *daimon* branched, and why it is said *DAY-mons*. It can be heard, as the
@@ -1088,6 +1107,12 @@ there next time. When a newer reading comes out, **LISTEN** fetches it.
   stood on it in the game (*Not yet stood on* until then). **THE PAPER, TO SIT AGAIN**: the whole paper, a question at a
   time, **MARKED** here with every miss shown with its answer. It is practice: your save is never written. Under the
   seventh floor, **FULL TEXTBOOK ›** opens **PRINCIPLES OF MIND**, the school's textbook written out in full.
+- **THE STREAM** -- the lectures of the MARKS and the ROOTS, each one as the game gives it and then taught in full, a
+  sibling volume to the school's textbook. It can be read and heard. (The **STREAM** on YOUR OWN PAGES is a different
+  book: it holds only the lessons your own save has opened.)
+- **SUNG INTO BEING** -- a book of enchantments: every daemon's song by its key, with its words, its notes in their
+  colours, and what the song does. In its recording the pages are read aloud and each daemon sings its own verse; it
+  runs for hours, so its bar shows the keys, and **‹ Chapter** and **Chapter ›** step a daemon at a time.
 
 {{pictures school | CALLOW SCHOOL: the DIPLOMA, THE FLOORS, and THE PAPER, TO SIT AGAIN.}}
 
@@ -1129,12 +1154,35 @@ The last shelf is what your game has given you to keep.
   **Listen** for a song, **Read** for anything else.
 - **SONGBOOK** -- every song you have learned, each with its key and its notes on a staff, every note in the colour of
   its pitch, as the game draws them. **LISTEN** plays it on your game's own instrument.
+- **THE BOOK OF QUOTATIONS** -- each daemon's quotation, as far as it has sung it to you ([below](#quotations)).
 - **STREAM** -- every lesson a MARK or a ROOT has opened, read as their pages read them.
 - **CONTENT SHARES** -- every song and post the pages' QR codes open, each once, with where it goes. The pages that
   carry one are named only once you have found them.
 - **STORYBOOK** -- the stories your daemon has told you ([STORYBOOK](#storybook)).
 
 {{pictures songbook | The SONGBOOK: each song in its key's colour, and LISTEN.}}
+
+## THE BOOK OF QUOTATIONS {#quotations}
+
+Every daemon has a quotation, and sings it. **This book fills as you hear them**: when a daemon comes to its song in
+**PLAY FREELY** ([your instrument](#play)), its words are written here, as far as it knew them. The top of the book
+counts how many daemons you have heard, and how many quotations are whole.
+
+There is a section for each type. Touch one to open it:
+
+- **Its key** comes first: the scale on a staff, each note named beside its colour, and the style that type's
+  quotations are written in.
+- **Then each line you have heard**, its forms side by side with an arrow between. A form you have not heard is faint,
+  and says **NOT YET SUMMONED**.
+- **Each form's verse** has its music, and its quotation in large quote marks, each word in its note's colour. A word it
+  did not know yet is a scramble of symbols. Once a quotation is whole, you can hear it said in the daemon's own voice.
+
+Under each line is **THE WHOLE SONG**. **♪ THE MUSIC** plays it; **▶ THE WHOLE SONG** also says each whole quotation as
+its verse begins, on a phone, once its voice has been made. The daemon singing lights up and dances, the arrow lights in
+the chorus, and a daemon that has sung keeps a soft glow. **■ STOP** ends it.
+
+Some verses are still sung to the daemon's INDEX entry, or to placeholder words, until their quotation is set; the page
+says so under each. Every word is a draft.
 
 ## Your instrument {#play}
 

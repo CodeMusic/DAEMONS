@@ -67,6 +67,19 @@ embodied
 tiiny
 # daemons-site (2026-11-30): the public front door at daemons.codemusic.ca, its own repo, symlinked too
 site
+# the rest of the house (the user, 2026-12-16; REPOSYMMAP.md): each its own repo, symlinked by setup.sh step 9
+praxis
+kit
+daebook
+callow
+comms
+server
+blog
+perspective
+hermes
+hermes-skills
+/daemicom
+/field-resonance-methodology
 
 # the bridge venv -- rebuilt by ./bindDaemons.sh --ai when absent
 ai/bridgevenv/
@@ -91,4 +104,16 @@ gfx/drafts/crystal_back_*
 # T-636: Syncthing shares the private, git-ignored files between the two machines; its own files stay out of git
 .stignore
 .stfolder/
+# and a private file's conflict copy, which no rule for the file itself would ignore (T-817)
+*.sync-conflict-*
 .stversions/
+
+# what the ceremonies make (SyncUps, 1:1s, PARALLAX, AD-HOC MEETINGS, RESONANCE): EUDAIMONIA shows them to the signed in, so
+# they stay on the machine that made them and never in this public repository
+/FRM/*/syncups/
+/FRM/*/oneones/
+/FRM/*/parallax/
+/FRM/*/adhoc/
+/FRM/*/resonance.json
+/FRM/*/liner.json
+/FRM/parallax/

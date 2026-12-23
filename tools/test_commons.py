@@ -10,7 +10,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commons as cm  # noqa: E402
+import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
+
+
+def setUpModule():
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 LINE = {"id": "CM-1", "kind": "norm", "line": "A design note first.", "from": "retro", "dial": None, "value": None, "trial": None, "state": "proposed", "keel": None}
 VIEW = {"cultures": [{"id": "field-1", "name": "Worlds", "charter": [dict(LINE, id="CM-2", kind="word", line="BLOOM", trial="R2C2F", state="trial")],
@@ -62,6 +68,62 @@ class Lane(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_("look-back", "--lane", "game", "CM-2", "changed")
         self.assertFalse(any(b and b.get("do") == "rule" for _, b in self.sent), "only the user rules")
+
+
+class Talk(unittest.TestCase):
+    def test_a_line_carries_each_members_hand(self):
+        md = cm.line_md(dict(LINE, hands=[{"lane": "game", "say": "consent", "why": "open to trying it"},
+                                          {"lane": "art", "say": "object", "why": "uneasy today"}]))
+        self.assertIn("THE TALK: game consents (open to trying it); art OBJECTS (uneasy today)", md)
+        self.assertNotIn("THE TALK", cm.line_md(LINE))
+
+
+class Charter(unittest.TestCase):
+    """6.3: a Field's CHARTER as words for a brief: the dials it holds read for it, norms, rituals and words; '' when empty"""
+    def test_words(self):
+        c = {"name": "Worlds", "charter": [dict(LINE, kind="norm"), dict(LINE, kind="word", line="BLOOM"), dict(LINE, kind="tool", line="A button")]}
+        dials = [{"id": "retros", "name": "Retros", "kind": "choice", "choices": [["cycle", "Every cycle"], ["revolution", "One a Revolution"]],
+                  "value": "revolution", "company": "cycle", "heldBy": "Worlds"},
+                 {"id": "hands", "name": "Hands", "kind": "number", "value": 4, "company": 4, "heldBy": None}]
+        w = cm.charter_words(c, dials)
+        self.assertIn("The Worlds Field's CHARTER", w)
+        self.assertIn("Its dials: Retros: One a Revolution (the company's: Every cycle)", w)
+        self.assertIn("Spoken norms: A design note first.", w)
+        self.assertIn("Its words: BLOOM", w)
+        self.assertNotIn("Hands", w)
+        self.assertNotIn("A button", w, "a TOOL is a ticket, not a line of the brief")
+        self.assertEqual(cm.charter_words({"name": "Worlds", "charter": []}, dials[1:]), "")
+
+    def test_unreachable_is_quiet(self):
+        old = tk.Redmine
+        try:
+            tk.Redmine = lambda lane: (_ for _ in ()).throw(SystemExit("no key"))
+            self.assertEqual(cm.field_charter("game", "Worlds"), "")
+        finally:
+            tk.Redmine = old
+        self.assertEqual(cm.lane_field("game"), "Worlds")
+        self.assertEqual(cm.lane_field("nobody"), "")
+
+
+class Tools(unittest.TestCase):
+    def test_a_passed_tool_becomes_a_ticket_once(self):
+        said = []
+
+        def say(body=None):
+            if body is None:
+                return {"cultures": [{"id": "field-1", "name": "Worlds"}]}
+            said.append(body)
+            return {"tools": [{"id": "CM-7", "culture": "field-1", "line": "A button | that plays the song"}]} if body["do"] == "tools" else {"tools": []}
+        made = []
+        ids = cm.file_tools(None, "ops", say, run=lambda o: made.append(o) or "T-900")
+        self.assertEqual(ids, ["T-900"])
+        self.assertEqual(made[0]["title"], "Worlds wants: A button / that plays the song")
+        self.assertEqual(made[0]["project"], "daemons")
+        self.assertEqual(made[0]["source"], "THE COMMONS, Worlds (CM-7)")
+        self.assertEqual(said[-1], {"do": "filed", "id": "CM-7", "ticket": "T-900"})
+        said.clear()
+        self.assertEqual(cm.file_tools(None, "ops", say, run=lambda o: None), [])
+        self.assertEqual([b["do"] for b in said], ["tools"], "not filed: not marked")
 
 
 class Keel(unittest.TestCase):

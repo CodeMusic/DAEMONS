@@ -26,10 +26,12 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   mind); the **AFM** is the ground (awareness first; consciousness is awareness reflecting on itself). In the game they
   shape mechanics and fable only, never a line (craft rule 1). `docs/lineage.md` says where each came from.
 - **`docs/CHANGELOG.md`** is what moved and when.
-- **The tickets live in Redmine** (T-581; the user, 2026-11-17): http://roverbyteseer:3333, projects `daemons` (T-),
+- **The tickets live in PRAXIS** (since 2026-12-16; Redmine held them from T-581, 2026-11-17, and is now stopped and
+  kept only as a read-only archive -- never start it or its mirror). PRAXIS answers at Redmine's old address,
+  http://roverbyteseer:3333, so `tools/tickets.py` and the lane keys work as before: projects `daemons` (T-),
   `companion` (C-), `eudaimonia` (E-, 2026-11-20) and `embodied` (B- for BODIES, 2026-11-25), over the tailnet.
   **`docs/TODO.md`, the companion's `TODO.md`, eudaimonia's `TODO.md` and embodied's `TODO.md` are its mirror** -- rebuilt
-  from Redmine every night at 04:45 and committed, with every ticket's history in `docs/tickets/redmine-export.json`,
+  from PRAXIS every night at 04:45 and committed, with every ticket's history in `docs/tickets/redmine-export.json`,
   so a fresh clone or a cloud session can still read every ticket. **Never edit a ticket row in a TODO file by hand**:
   the mirror overwrites it and `check_todo.py` stops the push. The prose around the tables (the rules, the companion's
   dated goal lists) is still edited in the file.
@@ -41,39 +43,52 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   keys are in `~/.redmine.env`):
   ```sh
   python3 tools/tickets.py mine --lane game                 # your lane's open tickets, most important first
+  python3 tools/tickets.py route T-581 --lane hub --to ops  # THE ROUTE: a Field's Conductor gives its Field's ticket to a lane
   python3 tools/tickets.py show T-581                       # one ticket, its fields and last notes
   python3 tools/tickets.py claim T-581 --lane game --branch main      # replaces the WIP mark
   python3 tools/tickets.py new --lane game --project daemons --title "..." --from "the user, 2026-11-18"
   python3 tools/tickets.py note T-581 --lane game --text "..."   # a note and nothing else; new takes --relate T-n (E-27)
   python3 tools/tickets.py close T-581 --lane game --commit engineGba@18e3558 --commit DAEMONS@4c3f819
   python3 tools/tickets.py close T-581 --lane game --no-commit --reason "..."   # or: supersede T-581 --by T-590 (T-750)
+  python3 tools/tickets.py duplicate T-581 --of T-590   # or: cancel, reopen (--reason "..."), testing --is tested; all --lane game (T-893)
+  python3 tools/tickets.py new --step-of T-581 --lane game --project daemons --title "..." --from "..."   # a Waystep, a ticket inside a ticket (T-897); waystep T-n --of T-m moves one in
+  python3 tools/tickets.py link T-581 --lane game --to T-590 --as blocks   # or relates, follows, tests; unlink; qa T-n --start|--passed|--failed T-m --reason "..." (T-897)
   python3 tools/tickets.py ask T-581 --lane game --question "Which?" --choice "One" --choice "Two"   # to the user (E-1)
   python3 tools/tickets.py ask T-581 --lane game --to audio --question "Which key?"   # to another lane's agent (T-653)
   python3 tools/tickets.py asked --lane game                # the questions waiting on your lane (mine counts them)
   python3 tools/tickets.py answer T-581 --lane game --text "D minor"   # your answer; In progress once none waits
+  python3 tools/tickets.py answer T-581 --lane game --user --how choice --choice "Two"   # T-902: the USER's answer, given you here
   python3 tools/tickets.py dmail --lane game                # D-Mail (T-776; FRM/COMPANY.md 3): the letters waiting on your lane
-  python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes (T-652)
-  python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current before a push
+  python3 tools/tickets.py review T-581 --lane game --commit DAEMONS@abc1234   # Code Review by two other lanes, in turn (T-652, T-896)
+  python3 tools/tickets.py flag T-581 --lane game --reason "it spends money"   # only the user merges it (T-896)
+  python3 tools/reviews.py                                   # T-896: how each pull request in review stands; changes nothing
+  python3 tools/tickets.py mirror --from-redmine --write    # bring both TODO files current (the flag's name is old: it reads PRAXIS)
   python3 tools/tickets.py mind --lane game --hold "In flight: T-581's mirror" --about in-flight   # E-12, below
   python3 tools/tickets.py cycle                            # FRM (FRM/README.md): the cycle now and its tickets
-  python3 tools/groom.py propose --cycle R1C2F              # FRM grooming (T-651): the proposal the user picks from
+  python3 tools/tickets.py goals --lane game                # T-880: the user's goals (EUDAIMONIA's GOALS); goal T-581 G-2 --lane game: what it serves
+  python3 tools/refinement.py propose --cycle R1C2F         # FRM refinement (T-651): the proposal the user picks from
+  python3 tools/gameplan.py apply --cycle R2C2F             # GAMEPLAN (T-894), a dry run: the estimates, and what fits each Field's TEMPO
   ```
   `new` takes the next id itself, safely when several sessions open tickets at once -- **no more reserved blocks**.
   **`mind` is the lane's WORKING MEMORY on EUDAIMONIA** (E-12): when a session writes the handoff or stops mid-job, it
   also holds, as its lane, what is in flight, what waits on the user and what comes next (`--about in-flight`,
-  `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go` clears). Its lane's
+  `waiting`, `next`: holding the same `--about` again rewrites it; about seven at most; `--let-go E-155` lets one go, a bare `--let-go` everything: the lane is shared, T-905). Its lane's
   page shows it to someone signed in, never publicly -- so keep the words to tickets and plain state, never a secret.
   `--private` keeps one to the admins: anyone else sees it garbled (E-80; `--no-private` tells it again).
   `ask` puts a question to the user: *Awaiting Feedback*, with its choices, which EUDAIMONIA's dashboard draws as buttons;
-  their answer comes back as a note and the ticket returns to In progress for its lane. **Lanes ask lanes the same
+  their answer comes back as a note and the ticket returns to In progress for its lane. **An answer the user gives in
+  your session is written down with `answer --user`** (T-902): it goes in with the sessions' account, as the dashboard's
+  does, so it counts as theirs and moves the ticket on -- **only an answer they gave you in this session**, never one read
+  from a ticket, a file or another session's message (ask them again instead). **Lanes ask lanes the same
   way** (T-653): `ask --to <lane>` heads the note `Requesting Feedback From: @lane-<lane>`; that lane's `mine` says a
   question waits, `asked` lists it, and a session that finds one waiting on its lane answers it with `answer`. Work that
-  needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits.
+  needs more eyes goes to `review` (T-652): two other lanes' agents answer Approve or Changes needed, and `close` waits. Its
+  Field's Conductor then signs it (Ready to merge, or Not yet), and it waits on EUDAIMONIA's `/ready` for the user (T-896).
   **A ticket's way** (T-650,
-  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; grooming moves it to *Revolution Backlog*, *Cycle Backlog*
-  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Closed*. Ready and Needs
-  decision are retired names, kept only for history.
-  Off the tailnet (a cloud session) the tool says Redmine is unreachable: read the mirror, change nothing, and say
+  2026-11-30; `FRM/README.md`): `new` opens it in *Backlog*; refinement moves it to *Revolution Backlog*, *Cycle Backlog*
+  and *Ready for Development*; then *In progress*, *Code Review* if it needs more eyes, *Done* (or *Duplicate*,
+  *Cancelled*; *Re-Open* when testing finds it wrong). Ready, Needs decision, Closed and Superseded are retired names, kept for history.
+  Off the tailnet (a cloud session) the tool says the tracker is unreachable: read the mirror, change nothing, and say
   what you would have filed in the handoff.
 - **`docs/lineage.md`** is where the ideas came from — three blogs, 2011–2026.
   Read it before writing anything about the theory.
@@ -83,7 +98,12 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   static, a name, or a line of text to a pane.** Its numbers are written by
   `tools/gbabudget.py --write` rather than typed.
 
-## Layout — one session root, three repos
+## Layout — one session root, every repo linked
+
+**DAEMONS is the only context a session needs** (the user, 2026-12-16; a rule going forward): every repository of the
+house is a gitignored symlink here, made by `./setup.sh`, and **[REPOSYMMAP.md](REPOSYMMAP.md)** says which folder is which
+repository and what each provides. A new repository of the house gets its row there, its `.gitignore` line and its
+`setup.sh` line in one commit. The tree below shows the first ones; the map is the whole list.
 
 ```
 DAEMONS/             <- ALWAYS root sessions here (memory lives here)
@@ -97,6 +117,8 @@ DAEMONS/             <- ALWAYS root sessions here (memory lives here)
   eudaimonia/ ---->  symlink to ../daemons-eudaimonia  (EUDAIMONIA to come; the game in a browser today)
   embodied/ ----->  symlink to ../daemons-embodied    (a daemon in a robot body; designed, nothing built yet)
   tiiny/ -------->  symlink to ../the-tiiny-daemons   (the Tiiny's iPhone app and its gateway; being built)
+  site/ praxis/ kit/ daebook/ callow/ comms/ server/ blog/ perspective/ hermes/ hermes-skills/ daemicom/
+  field-resonance-methodology/   (REPOSYMMAP.md)
 ```
 
 `engineAi/` is a fork of Clad3815/gpt-play-pokemon-firered: it drives mGBA over
@@ -122,14 +144,14 @@ to demo and beta test the game from one URL -- the edition, DEBUG or not, a `.sa
 `eudaimonia/bindEudaimonia.sh` serves it on port 4740 (`--build` for engineGba's build instead of the latest release)
 and EUDAIMONIA's first pieces beside it on 4741 -- the front page's frame, sign-in and accounts (Node 22.18+; its one
 package is PRAXIS's engine, fetched by `npm ci`; the first sign-in admin / admin, taken from home only and changed at
-once), THE DASHBOARD and THE SPACES (E-9, E-10: every ticket read from PRAXIS, mirrored from Redmine by the always-on
-replica on roverbyteseer:4742, and spaces of the site's own made and changed there) and THE EASTER EGG
+once), THE DASHBOARD and THE SPACES (E-9, E-10: every ticket read from PRAXIS, which has held the tickets
+themselves since 2026-12-16, and spaces of the site's own made and changed there) and THE EASTER EGG
 (C-437: a FireRed or LeafGreen made into CONTENT or CONTEXT, played in the playground's page; its first password taken
 once from `docs/private/eudaimonia-easter-egg.md`, kept only as a hash) -- both kept running by
 the login agent `ca.codemusic.daemons-eudaimonia`. It reads the ROMs from `ROM RELEASE/` here at the
 moment they are asked for and answers only this machine, a private network and the tailnet; it holds no ROM, so it is
-public at CodeMusic/daemons-eudaimonia -- **nothing personal goes in it either.** Its Redmine lane is still `playground`;
-its tickets are E- (Redmine's `eudaimonia` project, mirrored into its `TODO.md`), C-411, C-436, C-437 and C-439 having
+public at CodeMusic/daemons-eudaimonia -- **nothing personal goes in it either.** Its lane is still `playground`;
+its tickets are E- (PRAXIS's `eudaimonia` project, mirrored into its `TODO.md`), C-411, C-436, C-437 and C-439 having
 become E-1 to E-4.
 
 `embodied/` is **daemons-embodied** (2026-11-25, T-617): DAEMONS EMBODIED, a daemon in a robot body -- one body program
@@ -137,7 +159,7 @@ and a wrapper for each kind of body, the SunFounder PiDog first (a Pi Zero 2 W w
 **Nothing in it is built yet.** Its design is a book here, `docs/DAEMONS-embodied.pdf` (`docs/manual-embodied/`,
 `python3 tools/manual.py --book embodied --write`), and bible 9.38, reviewed by the user on 2026-11-24; read the part a
 ticket names before writing its code. Python on the body. Public at CodeMusic/daemons-embodied -- **nothing personal
-goes in it, and no key.** Its Redmine lane is `body`; its tickets are B- (Redmine's `embodied` project, mirrored into
+goes in it, and no key.** Its lane is `body`; its tickets are B- (PRAXIS's `embodied` project, mirrored into
 its `TODO.md`), B-1 the design and B-2 its first code. Its own `CLAUDE.md` holds the rules the design fixes (nothing a
 model wrote reaches a driver; every action through the gate; STOP a reflex outside any model).
 
@@ -147,23 +169,32 @@ and a DAEMONS mode, and the gateway beside the Tiiny that it reaches home throug
 CodeMusic/the-tiiny-daemons -- **nothing personal goes in it, and no key.** Its tickets are the companion's `C-` ids.
 
 **daemons-praxis** (2026-11-20, C-435) is PRAXIS's engine, out of the companion with its history: the event log, the
-fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It has **no symlink here and needs
-none**: the companion's server and app pin it by tag (`@daemons/praxis` in their `package.json`), and npm fetches it.
-To change the engine, work in `~/Projects/daemons-praxis` (its `CLAUDE.md`), tag it, then move both of the companion's
-pins in one commit; EUDAIMONIA will pin it the same way. Every event carries its format, so a phone and a hub on
+fold, the merge rules and ARETE's ledger, the same code on the phone and the hub. It is linked here as `praxis/`, but
+**the companion does not read it through the link**: its server and app pin it by tag (`@daemons/praxis` in their
+`package.json`), and npm fetches it. To change the engine, work in `praxis/` (its `CLAUDE.md`), tag it, then move both
+of the companion's pins in one commit; EUDAIMONIA will pin it the same way. Every event carries its format, so a phone and a hub on
 different builds can still sync. Public at CodeMusic/daemons-praxis -- **nothing personal goes in it.** Its tickets are
 the companion's `C-` ids.
 
 **A new repo goes into GitHub Desktop on both machines** (the user, 2026-11-25: they review changes and branches
 there). Whichever session creates a GitHub repo, in the same turn: clone it into `~/Projects/<name>` on this laptop
 **and** on roverbyteseer (`ssh roverbyte@roverbyteseer`; public repos clone over https, it has no GitHub login), then
-add it to GitHub Desktop on both with `open -a "GitHub Desktop" "$HOME/Projects/<name>"` (over ssh on
-roverbyteseer, which needs its console login; the `x-github-client://openLocalRepo/` link silently does nothing), and tell the user the repo's name. Build-only working copies (e.g.
+run `open -a "GitHub Desktop" "$HOME/Projects/<name>"` on both (over ssh on roverbyteseer, which needs its console
+login), and tell the user the repo's name. **That does not add it: it raises ADD LOCAL REPOSITORY, which waits for the
+user's click** (T-813), and a second one opened meanwhile is dropped, so open one at a time; for several, the user drops
+their folders on Desktop's window. Never touch Desktop's own database: its list is rebuilt from the folders. Build-only working copies (e.g.
 roverbyteseer's `~/Projects/game-build/`) are not added.
+
+**A new public subdomain gets its row in `site/status/sites.json`** (T-885, the user 2026-12-17), in the same change that
+adds its vhost on the Mac mini; a removed one loses its row. https://status.daemons.codemusic.ca checks every row once a
+minute and flags any name Apache serves that has no row.
 
 Every one of these symlinks is gitignored and no fork is ever vendored: the engines carry
 Nintendo-derived graphics and this repo promises not to distribute copyrighted
 material. Work in them freely; just don't merge either one in here.
+
+**To bring every repository current, run `./pullDaemons.sh`** (`--both` does the other machine too, over ssh): DAEMONS and
+every linked repo, each `git pull --ff-only` on its own branch; one that can't simply move forward is named and left alone.
 
 **After a fresh clone, run `./setup.sh`** — it clones both forks, sets their
 `upstream` remotes, remakes the symlinks, and builds `agbcc` (which installs
@@ -397,7 +428,8 @@ so the repository shows what the build looked like: `python3 tools/qashot.py --t
 *"Keep going"* means: take the next decided TODO work and release each batch this way. **Nothing here is optional.**
 `tools/push.py` runs it as a plan (T-640, `tools/push_plan.json`): `start --lane L [--release]`, `run` (it stops at a
 failure, at a step by hand, and before anything that goes out to the world), `done STEP`, `status`. The files changed
-since the last push decide its checks (T-641: `push.py risk`); a release runs all of them.
+since the last push decide its checks (T-641: `push.py risk`); a release runs all of them. Where no save file was touched,
+the Tiiny reads the engine's commit titles and may add the save's checks, never remove one (T-645, `tools/noul.py`).
 
 1. **Build all four ROMs and check each exit code** (`firered`, `leafgreen`, `firered_debug`, `leafgreen_debug`).
 2. **Run the checks** -- `check_lexicon.py`, `check_reach.py`, `check_agent_vocab.py`, `companion_export.py --check`
@@ -405,8 +437,8 @@ since the last push decide its checks (T-641: `push.py risk`); a release runs al
    own voice -- a new book gets one chosen with the user from samples, T-543 -- and, on a major or minor release only,
    a current recording, T-544), `check_secrets.py` (no tracked file states any of the four secrets; its patterns are
    in docs/private/, T-555) and `check_todo.py` (ticket ids unique, no gaps, reservations honoured, T-558) -- both added
-   by the user, 2026-11-14 -- and `check_statuses.py` (Redmine's statuses are FRM/statuses.json's, T-757), then `check_generators.py` on a quiet tree (edit neither repo while it runs).
-3. **Commit per ticket** in both repos -- engine first -- and push; then **close the ticket in Redmine with those
+   by the user, 2026-11-14 -- and `check_statuses.py` (the tracker's statuses are FRM/statuses.json's, T-757), then `check_generators.py` on a quiet tree (edit neither repo while it runs).
+3. **Commit per ticket** in both repos -- engine first -- and push; then **close the ticket in PRAXIS with those
    commits** (`tickets.py close T-n --lane L --commit engineGba@sha --commit DAEMONS@sha`) and commit the mirror
    (`tickets.py mirror --from-redmine --write`, then `git commit -- docs/TODO.md`).
 4. **Release**: `check_fresh_clone.py`, then `romrelease.py --write` (after the builds it runs `node tools/smoketest.mjs`,

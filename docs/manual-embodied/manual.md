@@ -1233,8 +1233,8 @@ over SSH, as the companion's Pi devices are. A third, the developer's Tailscale,
 **Public, at CodeMusic/daemons-embodied, with nothing personal in it**: no key, no network name, no daemon's SELF, no
 recording.
 
-**Its tickets are B-1 onward**, in a Redmine project and a lane of their own, BODIES (decided): the project
-`embodied`, worked as the lane `body`. **THE BRAIN's interface is not kept here**: it is pinned by tag from a
+**Its tickets are B-1 onward**, in a Redmine project and a channel of their own, BODIES (decided): the project
+`embodied`, worked as the channel `body`. **THE BRAIN's interface is not kept here**: it is pinned by tag from a
 repository of its own (decided), as PRAXIS is.
 
 ## Phases {#phases}
@@ -1301,7 +1301,7 @@ design, and four things are still open.
 | **5** | May it practise alone | **No.** A person is present. |
 | **6** | What wakes it | **One word of our own, and a touch.** The word itself is still to be chosen. |
 | **7** | Its voice alone | **Its own voice, kept, and words that grow** (Part 10). |
-| **8** | Where its tickets live | **A Redmine project and a lane of its own, BODIES.** Its tickets are B-1 onward. |
+| **8** | Where its tickets live | **A Redmine project and a channel of its own, BODIES.** Its tickets are B-1 onward. |
 | **9** | THE BRAIN's interface | **A repository of its own, now.** |
 | **10** | The words | **All kept**, DRAFT as ever. |
 | **11** | Where this book stands | **On the DESIGNS shelf, and read aloud**, in WORKSHOP, the voice you picked from three samples. |

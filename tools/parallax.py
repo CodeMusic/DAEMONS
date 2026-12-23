@@ -31,7 +31,7 @@ WHAT: no status, three questions (the FRM book, World 4); made as a 1:1 is, reco
 time from each daemon's brief (tools/brief.py). With a person only the daemon's opener is made; the rest is live on the
 site. Each ends with what each carries home, and whether it sparked anything. A carry-home line that sparked is offered
 to the user in WAITING ON YOU as an idea for the next ThinkUp (the company log's IDEA, written as the daemon's lane);
-one the user takes becomes a ticket in the Backlog (--file-ideas, run by the metronome where Redmine answers). A
+one the user takes becomes a ticket in the Backlog (--file-ideas, run by the metronome where PRAXIS answers). A
 Parallax decides nothing. Every word DRAFT; every line respelled (daymon) for the voice only.
 """
 import argparse
@@ -46,6 +46,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brief as br  # noqa: E402
+import dials as dl  # noqa: E402
 import resonance as rs  # noqa: E402  (T-856: the Fields' contrasts)
 import oneone as oo  # noqa: E402
 import syncup as su  # noqa: E402
@@ -147,7 +148,7 @@ def periods(freq, day):
         cys = [c for r in range(rev, rev + step) for c in tk.frm_revolution(r)]
         if cys[0]["start"] >= until:
             return out
-        h = cys[-1]                                    # in the (last) Horizon cycle
+        h = [c for c in cys if c["name"].endswith("H")][-1]   # in the (last) Horizon cycle, never a LATENT one (T-850)
         out.append({"name": f"R{rev}" if step == 1 else f"R{rev} and R{rev + 1}", "start": cys[0]["start"], "end": h["end"],
                     "from": h["start"], "to": h["end"]})
         rev += step
@@ -301,13 +302,8 @@ def sparked_pairs(seen):
 
 # ---- the site ----------------------------------------------------------------------------------------------------------
 def frequency():
-    """THE DIALS' parallax (E-99), read as the ops lane; else where the dial starts in FRM/dials.json."""
-    try:
-        got = tk.site(tk.Redmine("ops"), tk.EUDAIMONIA, "/api/dials", timeout=10)
-        return next(d["value"] for d in got["dials"] if d["id"] == "parallax")
-    except (SystemExit, OSError, KeyError, TypeError, StopIteration):
-        dials = json.loads((su.ROOT / "FRM" / "dials.json").read_text())["dials"]
-        return next(d["start"] for d in dials if d["id"] == "parallax")
+    """THE DIALS' parallax (E-99), as it is set now"""
+    return dl.value("parallax")
 
 
 def changes():
@@ -366,15 +362,17 @@ def main(argv=None):
     ap.add_argument("--again", action="store_true", help="make the plan anew from today; with --request, write over")
     ap.add_argument("--voice", action="store_true", help="with --write: voice each daemon-to-daemon Parallax")
     ap.add_argument("--request", metavar="A", help="REQUESTED: one asked for by hand, outside the plan")
-    ap.add_argument("--with", dest="with_", metavar="B", help="with --request: who with (a lane, or navigator for you)")
+    ap.add_argument("--with", dest="with_", metavar="B", help="with --request: who with (a channel, or navigator for you)")
     ap.add_argument("--frequency", choices=sorted(FREQS), help="instead of THE DIALS'")
-    ap.add_argument("--file-ideas", action="store_true", help="the ideas you took, into the Backlog (needs Redmine)")
-    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every lane with the Navigator")
+    ap.add_argument("--file-ideas", action="store_true", help="the ideas you took, into the Backlog (needs PRAXIS)")
+    ap.add_argument("--offline", action="store_true", help="no model, no site: the briefs alone, every channel with the Navigator")
     ap.add_argument("--export", type=Path, default=su.EXPORT, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.file_ideas:
         file_ideas()
         return 0
+    if not a.offline:
+        su.org.refresh()
     day = a.day or datetime.date.today()
     now = datetime.datetime.combine(day, datetime.time(12), datetime.timezone.utc)
     cy = tk.frm_cycle_on(day)
@@ -393,7 +391,7 @@ def main(argv=None):
     if a.request:
         b = a.with_ or "navigator"
         if b == a.request or (not oo.person(b) and b not in lanes()) or a.request not in lanes():
-            raise SystemExit("--request A --with B: two lanes, or a lane and navigator")
+            raise SystemExit("--request A --with B: two channels, or a channel and navigator")
         if frozenset((a.request, b)) in linked(lines):
             raise SystemExit(f"{a.request} and {b} have a reporting line: that is a 1:1 (tools/oneone.py)")
         x, y = (a.request, b) if oo.person(b) else tuple(sorted((a.request, b)))

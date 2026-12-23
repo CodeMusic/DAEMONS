@@ -172,11 +172,11 @@
   {
    "stop": "3 feelings: PUSH GLAD, SAD, AFRAID, each with A on the follower; SUMMARY, R past KNOWN ROUTINES",
    "steps": [
-    "events \"FEELINGS >\" \"PUSH GLAD +30\"",
+    "events \"FEELINGS >\" \"PUSH GLAD +3\"",
     "follower talk",
-    "events \"FEELINGS >\" \"PUSH SAD +30\"",
+    "events \"FEELINGS >\" \"PUSH SAD +3\"",
     "follower talk",
-    "events \"FEELINGS >\" \"PUSH AFRAID (CALM -30)\"",
+    "events \"FEELINGS >\" \"PUSH AFRAID +3\"",
     "follower talk",
     "summary 0 R R R",
     "shown page=FEELINGS",
@@ -443,13 +443,13 @@
    ]
   },
   {
-   "stop": "9 the GAME CORNER: refused without the TOKEN CASE, the restaurant's man has one, then the slots",
+   "stop": "9 the GAME CORNER: refused without the WALLET, the restaurant's man has one, then the slots",
    "steps": [
     "fly CeladonCity",
     "expect CeladonCity",
     "warp MAP_CELADON_CITY_GAME_CORNER",
     "look 5 6",
-    "says \"A TOKEN CASE is required\"",
+    "says \"A WALLET is required\"",
     "to 9 13",
     "hold DOWN 16",
     "wait 150",

@@ -8,9 +8,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-os.environ["DAEMONS_HOME"] = tempfile.mkdtemp()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import retro as r  # noqa: E402
+import testhome  # noqa: E402
+
+
+def setUpModule():
+    testhome.isolate()   # a home of its own, only while this file's tests run (T-910)
+    testhome.environ(DAEMONS_ORG="first")   # the org as first named, never the site's (T-911)
+
 
 at = lambda day, hour=9: datetime.datetime(2026, 12, day, hour).timestamp()  # noqa: E731
 

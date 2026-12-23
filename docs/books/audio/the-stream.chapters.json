@@ -1,0 +1,621 @@
+{
+ "book": "stream",
+ "voice": "tutor",
+ "blend": {
+  "bm_george": 0.55,
+  "am_michael": 0.45
+ },
+ "speed": 0.95,
+ "sentence": 0.35,
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "a174141e3987dea5",
+ "duration": 5783.68,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "The Stream",
+   "start": 0.0,
+   "end": 11.52
+  },
+  {
+   "kind": "section",
+   "title": "Preface",
+   "start": 11.52,
+   "end": 14.09
+  },
+  {
+   "kind": "entry",
+   "title": "To the Student",
+   "start": 14.09,
+   "end": 82.79
+  },
+  {
+   "kind": "entry",
+   "title": "What This Book Teaches",
+   "start": 82.79,
+   "end": 128.62
+  },
+  {
+   "kind": "entry",
+   "title": "How to Use This Book",
+   "start": 128.62,
+   "end": 213.9
+  },
+  {
+   "kind": "section",
+   "title": "Part One: The MARKS",
+   "start": 213.9,
+   "end": 253.54
+  },
+  {
+   "kind": "section",
+   "title": "The SLATE MARK: The Record",
+   "start": 253.54,
+   "end": 344.32
+  },
+  {
+   "kind": "entry",
+   "title": "1.1 A Row of Numbers",
+   "start": 344.32,
+   "end": 481.81
+  },
+  {
+   "kind": "entry",
+   "title": "1.2 What the Page Leaves Out",
+   "start": 481.81,
+   "end": 569.9
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 569.9,
+   "end": 591.41
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 591.41,
+   "end": 600.04
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 600.04,
+   "end": 625.35
+  },
+  {
+   "kind": "section",
+   "title": "The SLOPE MARK: Small Steps Downhill",
+   "start": 625.35,
+   "end": 699.82
+  },
+  {
+   "kind": "entry",
+   "title": "2.1 Downhill",
+   "start": 699.82,
+   "end": 804.08
+  },
+  {
+   "kind": "entry",
+   "title": "2.2 Two Hundred Small Fights",
+   "start": 804.08,
+   "end": 926.54
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 926.54,
+   "end": 953.05
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 953.05,
+   "end": 965.05
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 965.05,
+   "end": 988.16
+  },
+  {
+   "kind": "section",
+   "title": "The SENSE MARK: Reading What Is Shown",
+   "start": 988.16,
+   "end": 1068.25
+  },
+  {
+   "kind": "entry",
+   "title": "3.1 Shown and Expected",
+   "start": 1068.25,
+   "end": 1136.04
+  },
+  {
+   "kind": "entry",
+   "title": "3.2 Detecting and Deciding",
+   "start": 1136.04,
+   "end": 1290.35
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 1290.35,
+   "end": 1318.33
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 1318.33,
+   "end": 1327.4
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 1327.4,
+   "end": 1353.23
+  },
+  {
+   "kind": "section",
+   "title": "The FIT MARK: Exactly Is Not Well",
+   "start": 1353.23,
+   "end": 1444.09
+  },
+  {
+   "kind": "entry",
+   "title": "4.1 Fitting the Points and Fitting the World",
+   "start": 1444.09,
+   "end": 1532.37
+  },
+  {
+   "kind": "entry",
+   "title": "4.2 Training Where You Do Not Usually Go",
+   "start": 1532.37,
+   "end": 1683.82
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 1683.82,
+   "end": 1712.14
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 1712.14,
+   "end": 1720.45
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 1720.45,
+   "end": 1744.29
+  },
+  {
+   "kind": "section",
+   "title": "The SKEW MARK: What It Was Fed",
+   "start": 1744.29,
+   "end": 1828.83
+  },
+  {
+   "kind": "entry",
+   "title": "5.1 One Diet",
+   "start": 1828.83,
+   "end": 1953.83
+  },
+  {
+   "kind": "entry",
+   "title": "5.2 What the Data Leaves in the Model",
+   "start": 1953.83,
+   "end": 2071.97
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 2071.97,
+   "end": 2094.83
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 2094.83,
+   "end": 2100.73
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 2100.73,
+   "end": 2126.04
+  },
+  {
+   "kind": "section",
+   "title": "The FRAME MARK: What the Frame Leaves Out",
+   "start": 2126.04,
+   "end": 2222.69
+  },
+  {
+   "kind": "entry",
+   "title": "6.1 The Menu and the Situation",
+   "start": 2222.69,
+   "end": 2299.75
+  },
+  {
+   "kind": "entry",
+   "title": "6.2 What a Model Attends To",
+   "start": 2299.75,
+   "end": 2427.17
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 2427.17,
+   "end": 2448.54
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 2448.54,
+   "end": 2456.25
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 2456.25,
+   "end": 2482.29
+  },
+  {
+   "kind": "section",
+   "title": "The HEAT MARK: The Roll",
+   "start": 2482.29,
+   "end": 2561.01
+  },
+  {
+   "kind": "entry",
+   "title": "7.1 Hot and Cold",
+   "start": 2561.01,
+   "end": 2671.93
+  },
+  {
+   "kind": "entry",
+   "title": "7.2 Planning for the Ordinary Roll",
+   "start": 2671.93,
+   "end": 2810.81
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 2810.81,
+   "end": 2836.21
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 2836.21,
+   "end": 2845.07
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 2845.07,
+   "end": 2866.99
+  },
+  {
+   "kind": "section",
+   "title": "The TRUE MARK: Said and Meant",
+   "start": 2866.99,
+   "end": 2953.58
+  },
+  {
+   "kind": "entry",
+   "title": "8.1 What Was Asked For",
+   "start": 2953.58,
+   "end": 3076.12
+  },
+  {
+   "kind": "entry",
+   "title": "8.2 Steering by a Number",
+   "start": 3076.12,
+   "end": 3188.0
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 3188.0,
+   "end": 3214.75
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 3214.75,
+   "end": 3221.56
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 3221.56,
+   "end": 3243.89
+  },
+  {
+   "kind": "section",
+   "title": "Part Two: The ROOTS",
+   "start": 3243.89,
+   "end": 3283.32
+  },
+  {
+   "kind": "section",
+   "title": "STILL: One Breath",
+   "start": 3283.32,
+   "end": 3348.4
+  },
+  {
+   "kind": "entry",
+   "title": "What Never Asks",
+   "start": 3348.4,
+   "end": 3409.91
+  },
+  {
+   "kind": "entry",
+   "title": "One Breath",
+   "start": 3409.91,
+   "end": 3521.94
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 3521.94,
+   "end": 3546.25
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 3546.25,
+   "end": 3552.45
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 3552.45,
+   "end": 3568.16
+  },
+  {
+   "kind": "section",
+   "title": "NAMING: The Borrowed Name",
+   "start": 3568.16,
+   "end": 3633.97
+  },
+  {
+   "kind": "entry",
+   "title": "The Box You Carry",
+   "start": 3633.97,
+   "end": 3699.09
+  },
+  {
+   "kind": "entry",
+   "title": "Naming a Feeling",
+   "start": 3699.09,
+   "end": 3811.14
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 3811.14,
+   "end": 3834.21
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 3834.21,
+   "end": 3841.14
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 3841.14,
+   "end": 3857.55
+  },
+  {
+   "kind": "section",
+   "title": "NOTICE: What Was Not Chosen",
+   "start": 3857.55,
+   "end": 3922.55
+  },
+  {
+   "kind": "entry",
+   "title": "More Than You See",
+   "start": 3922.55,
+   "end": 3990.73
+  },
+  {
+   "kind": "entry",
+   "title": "What You Were Looking For",
+   "start": 3990.73,
+   "end": 4101.64
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 4101.64,
+   "end": 4122.88
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 4122.88,
+   "end": 4129.93
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 4129.93,
+   "end": 4149.69
+  },
+  {
+   "kind": "section",
+   "title": "REFLECT: A Second Place to Stand",
+   "start": 4149.69,
+   "end": 4216.65
+  },
+  {
+   "kind": "entry",
+   "title": "Inside a Habit",
+   "start": 4216.65,
+   "end": 4258.86
+  },
+  {
+   "kind": "entry",
+   "title": "Watching Yourself Walk",
+   "start": 4258.86,
+   "end": 4372.71
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 4372.71,
+   "end": 4399.33
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 4399.33,
+   "end": 4407.34
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 4407.34,
+   "end": 4423.5
+  },
+  {
+   "kind": "section",
+   "title": "STANCE: Finding Your Feet",
+   "start": 4423.5,
+   "end": 4489.05
+  },
+  {
+   "kind": "entry",
+   "title": "Where You Are in It",
+   "start": 4489.05,
+   "end": 4564.47
+  },
+  {
+   "kind": "entry",
+   "title": "Ahead of Whom",
+   "start": 4564.47,
+   "end": 4664.58
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 4664.58,
+   "end": 4690.6
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 4690.6,
+   "end": 4698.46
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 4698.46,
+   "end": 4712.83
+  },
+  {
+   "kind": "section",
+   "title": "MEND: Coming Back",
+   "start": 4712.83,
+   "end": 4778.09
+  },
+  {
+   "kind": "entry",
+   "title": "The Break and the Return",
+   "start": 4778.09,
+   "end": 4869.5
+  },
+  {
+   "kind": "entry",
+   "title": "The One Who Arrives",
+   "start": 4869.5,
+   "end": 4967.37
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 4967.37,
+   "end": 4993.14
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 4993.14,
+   "end": 5000.27
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 5000.27,
+   "end": 5017.17
+  },
+  {
+   "kind": "section",
+   "title": "PRACTICE: Knowing How",
+   "start": 5017.17,
+   "end": 5091.01
+  },
+  {
+   "kind": "entry",
+   "title": "Somewhere Quieter",
+   "start": 5091.01,
+   "end": 5189.72
+  },
+  {
+   "kind": "entry",
+   "title": "Badly, and Often",
+   "start": 5189.72,
+   "end": 5290.22
+  },
+  {
+   "kind": "entry",
+   "title": "Chapter Summary",
+   "start": 5290.22,
+   "end": 5312.95
+  },
+  {
+   "kind": "entry",
+   "title": "Key Terms",
+   "start": 5312.95,
+   "end": 5321.36
+  },
+  {
+   "kind": "entry",
+   "title": "Review Questions",
+   "start": 5321.36,
+   "end": 5335.81
+  },
+  {
+   "kind": "section",
+   "title": "Conclusion: Read as It Arrives",
+   "start": 5335.81,
+   "end": 5339.92
+  },
+  {
+   "kind": "entry",
+   "title": "The Lectures Together",
+   "start": 5339.92,
+   "end": 5390.54
+  },
+  {
+   "kind": "entry",
+   "title": "A Last Word",
+   "start": 5390.54,
+   "end": 5411.37
+  },
+  {
+   "kind": "section",
+   "title": "Glossary",
+   "start": 5411.37,
+   "end": 5783.68
+  }
+ ]
+}

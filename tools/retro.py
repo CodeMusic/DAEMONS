@@ -32,13 +32,13 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import org  # noqa: E402
 import tickets as tk  # noqa: E402
 
 KEPT = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons") / "retro"
 MAIN = Path.home() / "Projects" / "DAEMONS"      # the shared checkout: docs/private/ is only there
 SITE_ENV = Path.home() / ".eudaimonia-site.env"
-FIELDS = {"Worlds": ("game", "story", "audio", "art"), "Companions": ("app", "esp32", "pi-zero", "body"),
-          "Platform": ("hub", "playground", "docs", "ops")}
+FIELDS = org.FIELDS                              # T-875: as THE COMPANY page keeps them
 FIRST = 1                                        # R1C2F: the first cycle with a retro
 OPENS_WITHIN = datetime.timedelta(days=3)        # a cycle that ended longer ago than this is let be
 KEEP_OPEN = 20 * 3600                            # a room left alone for 24 hours is erased
@@ -115,12 +115,12 @@ class Site:
                 for l in board.get("lanes", []) if l.get("daemon")}
 
 
-def say(daemon, how, about, tokens=250):
+def say(daemon, how, about, tokens=250, **more):
     """What the hub's persona of a daemon says, or nothing."""
     try:
         env = dict(l.split("=", 1) for l in SITE_ENV.read_text().splitlines() if "=" in l and not l.startswith("#"))
         got, _ = fetch(env["DAEMONS_HUB_URL"].strip().rstrip("/") + "/api/ai/say",
-                       {"species": daemon["species"], "nickname": daemon["name"], "how": how[:2000], "about": about[:8000], "tokens": tokens},
+                       {"species": daemon["species"], "nickname": daemon["name"], "how": how[:2000], "about": about[:8000], "tokens": tokens, **more},
                        {"Authorization": f"Bearer {env['DAEMONS_HUB_KEY'].strip()}"}, timeout=180)
         return str(got.get("answer") or "")
     except (OSError, ValueError, KeyError) as e:
@@ -222,7 +222,7 @@ def ticket_for(st):
     title = f"{name_of(st)} for {st['cycle']}: the daemons' retro"
     for i in tk.Redmine("ops").issues("daemons"):
         key = tk.cf(i).get("Ticket") or ""
-        if re.fullmatch(r"T-\d+", key) and i["status"]["name"] != "Superseded" and (i.get("description") or "").startswith(f"**{title}**"):
+        if re.fullmatch(r"T-\d+", key) and i["status"]["name"] not in ("Superseded", "Duplicate") and (i.get("description") or "").startswith(f"**{title}**"):
             return key
     out = tickets_py("new", "--lane", "ops", "--project", "daemons", "--title", title, "--body",
                      "tools/retro.py does this until its last question here lists the action items. Woken before that, change nothing and "
@@ -263,7 +263,7 @@ def open_retro(cy, st, site, now):
             room["resonance"] = True
             save(st)
     if not st["rooms"]:
-        print(f"{cy['name']}: no lane had a ticket in it, so there is no retro")
+        print(f"{cy['name']}: no channel had a ticket in it, so there is no retro")
         st["finished"] = now
         return save(st)
     if not st.get("ticket"):
@@ -459,6 +459,7 @@ def main():
     ap.add_argument("cmd", nargs="?", choices=["due"], default="due")
     ap.add_argument("--act", action="store_true", help="do what is due")
     a = ap.parse_args()
+    org.refresh()
     what, cy, st = due(time.time())
     if a.act:
         try:
