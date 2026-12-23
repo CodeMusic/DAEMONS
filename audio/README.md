@@ -25,3 +25,6 @@ modulation (The Bleed).
 `sung-kept/` holds sung verses the singing door no longer gives (`kept.json` says which and why, each beside its
 `<id>.m4a`). `tools/singsong.py` puts them on its shelf before it asks for anything, so a book's recording made on
 an empty cache still carries them.
+
+`sung-kept/aside/` holds verses that were replaced and are only kept (`aside.json`): nothing reads them, so the
+book does not sing them.
