@@ -71,7 +71,15 @@ Chosen by the user, 2026-10-09 -- still to be cleaned to the 64px sprite and app
 - **MULTIMAL**: `round7/multimal_9201` -- facing right, a light glowing in its chest (chosen).
 - **ILLUMINED**: `round7/illumined_9101_lit` -- the white cat in a halo of light (chosen).
 
-**Redrawn 2026-11-06 (T-452, arm C):** LODESTAR, REFLECTION and BASTET left the painted set. The user chose batch 13 in the chibi style and approved these three drafts, so they now come from `gfx/drafts/t452/c/armc/` in type colours, with their streaks on, and `tools/gbanexus.py` keeps them. PERIHELION, LYNX, LYUBOV, MULTIMAL and ILLUMINED keep the painted art above until their redraws are approved.
+**Tried in the chibi style, and put back (T-452, arm C):** LODESTAR, REFLECTION and BASTET were built as chibi redraws on
+2026-11-06, and the user returned all three to their paintings on 2026-11-21 ("NEXUS painting kept";
+`gfx/drafts/t452/c/armc_verdict.json`). **All eight residents carry the painted art above today.**
+
+**PERIHELION, LYNX, LYUBOV, MULTIMAL and ILLUMINED: drafted in the chibi style, and the paintings kept** (the user,
+2026-12-20, on T-395: "draft the five chibi redraws for me to choose from"). In `gfx/drafts/t395/` (`scripts/chibi.py`), each
+drawn from its painting: **A** on the type's colour ramp, as the roster is; **B** in the painting's natural colours. **The
+user kept all five paintings** (2026-12-21, on THE DASHBOARD), so, with T-452's three, **the NEXUS's residents stay painted**:
+the drafts are kept here as a record, and nothing reads them.
 
 ## In the game: eight NEW daemons (the user, 2026-10-09)
 
