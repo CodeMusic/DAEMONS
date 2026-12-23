@@ -28,6 +28,10 @@ SERVER = os.path.join(COMPANION, "server")
 CACHE = os.environ.get("SINGSONG_CACHE", os.path.expanduser("~/.cache/daemons/singsong"))
 DOOR = os.environ.get("SING_URL", "http://127.0.0.1:4003")
 MUSIC_LEVEL, VOICE_LEVEL = 0.55, 1.0      # mix.py's, which made roverbyte_hub.mp3; the voice comes normalised to 0.85
+#  The door sets a verse's level by its loudest syllable, so one far above the rest leaves the verse quiet, and asking
+#  again gives the same take. A species here has its own verse's voice brought to this level (dB RMS; the shelf's
+#  median is -19.5 and its loudest twentieth begins at -16.9).
+LIFT = {44: -17.5}
 
 #  The companion's own code, run: a species' sung parts in its own voice, each asked of the door when not kept.
 TS = r"""
@@ -142,6 +146,23 @@ def resample(y, a, b):
     return np.interp(np.linspace(0, len(y) - 1, n), np.arange(len(y)), y).astype(np.float32)
 
 
+def lifted(y, db, ceiling=0.85):
+    """y brought to db RMS with no sample past the ceiling: one gain, eased down around what would pass it."""
+    w = g.SR // 100
+    env = np.lib.stride_tricks.sliding_window_view(np.pad(np.abs(y), w), 2 * w + 1).max(axis=1)
+    env = np.convolve(np.pad(env, w, mode="edge"), np.hanning(2 * w + 1) / np.hanning(2 * w + 1).sum(), "valid")
+    cap = ceiling / np.maximum(env, 1e-6)
+    made = lambda gain: y * np.minimum(gain, cap)
+    lo, hi = 1.0, 30.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if 20 * np.log10(np.sqrt(np.mean(made(mid) ** 2)) + 1e-9) < db:
+            lo = mid
+        else:
+            hi = mid
+    return made(lo).astype(np.float32)
+
+
 def whole(species, shiny=False, sr=g.SR, own=False):
     """The whole song, every part's music with its voice laid on from its first note, at sr. Kept by what it is sung
     from, so a book recorded again asks nothing. With own, the form's own verse alone."""
@@ -151,13 +172,16 @@ def whole(species, shiny=False, sr=g.SR, own=False):
     bad = [p for p in s["parts"] if not p.get("file")]
     if bad:
         raise SystemExit("singsong: %s's %s not sung (%s)" % (s["name"], bad[0]["name"], bad[0].get("error") or bad[0]["state"]))
+    lift = LIFT.get(int(species)) if own else None
     made = os.path.join(CACHE, "whole", "%s.f32" % hashlib.sha256(json.dumps(
-        [[p["id"] for p in s["parts"]], MUSIC_LEVEL, VOICE_LEVEL, g.SR]).encode()).hexdigest()[:20])
+        [[p["id"] for p in s["parts"]], MUSIC_LEVEL, VOICE_LEVEL, g.SR] + ([lift] if lift is not None else [])).encode()).hexdigest()[:20])
     if not os.path.exists(made):
         out, sung = [], iter(s["parts"])
         for m in s["music"]:
             music = g.render([{**m, "notes": [[n[0], n[1], 0] for n in m["notes"]]}], [1.0]) * MUSIC_LEVEL
             voice = decode(next(sung)["file"], g.SR) * VOICE_LEVEL if m["sung"] else np.zeros(0, np.float32)
+            if lift is not None and len(voice):
+                voice = lifted(voice, lift)
             mix = np.zeros(max(len(music), len(voice)), np.float32)
             mix[:len(music)] += music
             mix[:len(voice)] += voice
