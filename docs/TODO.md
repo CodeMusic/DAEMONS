@@ -852,6 +852,13 @@ was one `git log -S` away.*
 | **T-904** | **The attendants' dreams regenerated without the old Safari Zone comment** (*the user, 2026-12-21 (ops's sign-off on T-540 listed it; opened at the user's word after merging engineAi PR 7)*): Run python3 tools/gbadreams.py --write and commit it: engineGba src/data/attendant_dreams.h line 200 still has the comment // Safari Zone (audio's review of T-540). | engineGba src/data/attendant_dreams.h | the user, 2026-12-21 (ops's sign-off on T-540 listed it; opened at the user's word after merging engineAi PR 7) |
 | ~~**T-905**~~ | **tickets.py mind: --let-go --about X lets go of X, never of everything the lane holds** (*the user, 2026-12-21*) |  | the user, 2026-12-21 |
 | ~~**T-906**~~ | **Say refined everywhere: reword the old notes and titles in PRAXIS, and the old word in the code (the rung, the statuses, THE METRONOME, RESONANCE) and the docs** (*the user, 2026-12-21*) |  | the user, 2026-12-21 |
+| ~~**T-907**~~ | **THE METRONOME's tests pass in any order and never write the real ~/.daemons** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
+| ~~**T-908**~~ | **No tools test writes the real home or asks a live service: test_resonance gave the real export no dial** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
+| ~~**T-909**~~ | **Each tools test file blanks the tickets key only while its own tests run** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
+| ~~**T-910**~~ | **Each tools test file sets DAEMONS_HOME, and the homes the tools fix at import, only while its own tests run** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
+| ~~**T-911**~~ | **Each tools test file sets DAEMONS_ORG and the tickets key through testhome.environ, only while its own tests run** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
+| ~~**T-912**~~ | **test_reposync sets its git variables through testhome.environ, and reposync's copy of the environment sees them, only while its tests run** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
+| ~~**T-913**~~ | **test_push sets PUSH_STATE, and push's STATE, through testhome.environ, only while its own tests run** (*the user, 2026-12-22*) |  | the user, 2026-12-22 |
 
 ---
 
