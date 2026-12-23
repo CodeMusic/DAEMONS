@@ -61,3 +61,9 @@ Tapped faster than the song goes (119 against 96), it begins at 18 Hz, in beta
 SUNG INTO BEING playing on the site, five and a half hours, from where DAEMONS publishes it
 
 ![22Dec2026 - C277 - LISTEN on SUNG INTO BEING - 12](22Dec2026%20-%20C277%20-%20LISTEN%20on%20SUNG%20INTO%20BEING%20-%2012.jpg)
+
+### 22Dec2026 - C829 - the face reader on at home - 16
+
+C-829: the face reader is on at roverbyteseer's node of THE MESH. The same made-up HEIC portrait made to speak on the real hub, before (the seeing model's guess, a little left of the lips) and after (read from the face)
+
+![22Dec2026 - C829 - the face reader on at home - 16](22Dec2026%20-%20C829%20-%20the%20face%20reader%20on%20at%20home%20-%2016.png)
