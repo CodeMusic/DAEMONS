@@ -64,3 +64,9 @@ own ticket.
 
 Then T-638 can close: from the laptop the user can start a session on either machine, and every session on
 roverbyteseer reads the same limits.
+
+## Decided (the user, 2026-12-21)
+
+"Add the CLAUDE.md section and open a disk clean-up ticket." The section is CLAUDE.md's **On roverbyteseer**: a lane
+worktree counts as keeping to the build rule (point 3 above), since it never moves a live checkout. The clean-up is
+T-914. The SSH connection itself is still the user's to add in the laptop's app (step 1).
