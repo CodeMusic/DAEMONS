@@ -54,6 +54,7 @@
   "screens/library/Origin.tsx": "found",
   "damagotchi/Easel.tsx": "easel",
   "damagotchi/SleepSounds.tsx": "sleepsounds",
+  "damagotchi/Twilight.tsx": "sleepsounds",
   "screens/you/Battle.tsx": "together-pointer",
   "screens/you/Dialogue.tsx": "together-pointer",
   "damagotchi/Mind.tsx": "its-mind",

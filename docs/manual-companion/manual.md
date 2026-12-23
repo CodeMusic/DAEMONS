@@ -729,6 +729,12 @@ always was: alpha to theta to delta, on the month's note, each beat set by the d
 Saturday. A drift with a noise bed plays it with or without headphones. The hub keeps the whole library; the phone carries
 three of each kind for when it is away. A drift marked **STRENGTH** is a strong one: begin with another.
 
+**TWILIGHT**, one of SLEEP's, begins from where your mind is. Before it plays it names a song one of your daemons sings and
+asks you to tap its beat from memory. Tapped faster than the song goes, your mind is running and the drift begins high;
+slower, and it begins low. **USE MY HEART RATE**, on an iPhone whose Health has a reading from the last half hour, asks your
+heart instead, and the reading stays on the phone. **SKIP** begins it as THE TWILIGHT GATE does. Then it goes down two steps and
+up one, to the edge of sleep and slowly under it, back to the edge, and home. It remembers your answer for an hour. DRAFT.
+
 While it plays, your daemon stands still in its den with spirals turning in its eyes, in the drift's colour -- winding
 down while the beat falls, up while it rises.
 
