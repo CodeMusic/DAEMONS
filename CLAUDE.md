@@ -230,6 +230,20 @@ ln -sfn "$HOME/Projects/gpt-play-pokemon-firered-daemons"  engineAi
 the isolation wanted here is for **this** repo's `docs/` and `tools/`. The
 engine forks have their own history and both sessions should share them.*
 
+### On roverbyteseer
+
+**roverbyteseer is the main server, so a session there works under limits** (the user, 2026-11-25; written here
+2026-12-22, T-638), whether it came from the metronome or over SSH from the laptop's app. The laptop has none of these.
+
+- **Never build in a checkout a service reads.** Build in a worktree (`.claude/worktrees/`, or `git worktree add` for a
+  fork) or in `~/Projects/game-build`; both leave the live checkouts where they are, which is what the rule protects.
+- **`make -j6` at most**, and keep a session's work to **1-2 GB of memory**: PRAXIS, the EUDAIMONIA replica, n8n and
+  Hermes share the machine.
+- **No `brew` installs, upgrades or relinks, and no new launch agents**: the always-on services depend on what is
+  installed today. A tool a session needs goes in `~/.local/bin`, or is asked for on its ticket.
+- **Mind the disk**: it is nearly full, and an engine worktree with its build takes about a gigabyte. Its clean-up is
+  T-914, and deletes only what the user approves there.
+
 ### Two engines, and which one is real
 
 `engineGba/` is **CodeMusic/pokefirered-daemons**, forked 2026-09-02, and it is
