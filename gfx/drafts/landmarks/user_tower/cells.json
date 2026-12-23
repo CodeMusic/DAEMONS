@@ -1,0 +1,539 @@
+{
+ "title": "USER TOWER",
+ "map": "SevenIsland_TrainerTower",
+ "footprint": [
+  54,
+  0,
+  9,
+  9
+ ],
+ "door": [
+  58,
+  7
+ ],
+ "kept": [],
+ "signs": [],
+ "row": 11,
+ "colours": {
+  "OUT": "1a202a",
+  "WALLL": "f0f4f8",
+  "WALL": "ccd4de",
+  "MID": "a0aab8",
+  "WALLD": "768090",
+  "GLASS": "1e2c3a",
+  "GLASSL": "42586c",
+  "SIG": "30beb0",
+  "SIGD": "1a7e78",
+  "SIGL": "b0f8ec",
+  "DOOR": "0c1016",
+  "STEPL": "d6cec2",
+  "STEP": "aca296",
+  "STEPD": "786e66"
+ },
+ "cells": [
+  {
+   "cell": [
+    55,
+    0
+   ],
+   "was": 672,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    0
+   ],
+   "was": 681,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    0
+   ],
+   "was": 682,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    0
+   ],
+   "was": 683,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    0
+   ],
+   "was": 684,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    0
+   ],
+   "was": 685,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    0
+   ],
+   "was": 678,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    55,
+    1
+   ],
+   "was": 680,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    1
+   ],
+   "was": 689,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    1
+   ],
+   "was": 690,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    1
+   ],
+   "was": 691,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    1
+   ],
+   "was": 692,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    1
+   ],
+   "was": 693,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    1
+   ],
+   "was": 686,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    55,
+    2
+   ],
+   "was": 672,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    2
+   ],
+   "was": 673,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    2
+   ],
+   "was": 674,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    2
+   ],
+   "was": 675,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    2
+   ],
+   "was": 676,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    2
+   ],
+   "was": 677,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    2
+   ],
+   "was": 678,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    54,
+    3
+   ],
+   "was": 655,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    55,
+    3
+   ],
+   "was": 680,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    3
+   ],
+   "was": 681,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    3
+   ],
+   "was": 682,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    3
+   ],
+   "was": 683,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    3
+   ],
+   "was": 684,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    3
+   ],
+   "was": 685,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    3
+   ],
+   "was": 686,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    62,
+    3
+   ],
+   "was": 687,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    54,
+    4
+   ],
+   "was": 663,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    55,
+    4
+   ],
+   "was": 688,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    4
+   ],
+   "was": 689,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    4
+   ],
+   "was": 690,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    4
+   ],
+   "was": 691,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    4
+   ],
+   "was": 692,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    4
+   ],
+   "was": 693,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    4
+   ],
+   "was": 694,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    62,
+    4
+   ],
+   "was": 695,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    54,
+    5
+   ],
+   "was": 671,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    55,
+    5
+   ],
+   "was": 696,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    5
+   ],
+   "was": 697,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    5
+   ],
+   "was": 698,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    5
+   ],
+   "was": 699,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    5
+   ],
+   "was": 700,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    5
+   ],
+   "was": 701,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    5
+   ],
+   "was": 702,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    62,
+    5
+   ],
+   "was": 703,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    54,
+    6
+   ],
+   "was": 679,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    55,
+    6
+   ],
+   "was": 704,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    56,
+    6
+   ],
+   "was": 705,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    6
+   ],
+   "was": 706,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    6
+   ],
+   "was": 707,
+   "layer_type": 0
+  },
+  {
+   "cell": [
+    59,
+    6
+   ],
+   "was": 708,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    60,
+    6
+   ],
+   "was": 709,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    61,
+    6
+   ],
+   "was": 710,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    62,
+    6
+   ],
+   "was": 711,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    7
+   ],
+   "was": 715,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    7
+   ],
+   "was": 716,
+   "layer_type": 0
+  },
+  {
+   "cell": [
+    59,
+    7
+   ],
+   "was": 717,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    57,
+    8
+   ],
+   "was": 723,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    58,
+    8
+   ],
+   "was": 724,
+   "layer_type": 1
+  },
+  {
+   "cell": [
+    59,
+    8
+   ],
+   "was": 725,
+   "layer_type": 1
+  }
+ ]
+}
