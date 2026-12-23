@@ -21,3 +21,7 @@ sfx/        cries and effects
 
 For the vertical slice: two city themes (Blanche, Slate) and one route
 modulation (The Bleed).
+
+`sung-kept/` holds sung verses the singing door no longer gives (`kept.json` says which and why, each beside its
+`<id>.m4a`). `tools/singsong.py` puts them on its shelf before it asks for anything, so a book's recording made on
+an empty cache still carries them.
