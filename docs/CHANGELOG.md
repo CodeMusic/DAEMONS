@@ -5,6 +5,11 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.427 — 2026-12-22
+
+- **The player's balance stays hidden** (T-616; the user, 2026-12-21, by multiple choice, asked again after a field test): heard and seen only, never a number, a meter or a scale. 0.7's rule 2 stands and nothing new is shown in the game.
+- Section 10: one Settled entry; one Open question decided (T-616). No design decision changed.
+
 ## v11.426 — 2026-12-17
 
 - **The Fourth Review's fourteen questions, decided** (the user, by multiple choice): the third book's exception narrowed to facing pages and opened only after the envelope; SUBSTRATE and FEELING attributed; a silent TY at QUICKSILVER and once on the pier at the first crossing; SCORN's CALLOW speech stops at noticing; the REVIEW BOARD, one name; the small hours said to need a real clock; CRYSTAL's Hall of Fame line points past the ending; the vocabulary counted, then ruled; THE CASINO's near-miss CORPUS's, an easy number optimised, never malice; **one app, the companion and the game together** (the review's recommendation refused); the chart's mapping said first.

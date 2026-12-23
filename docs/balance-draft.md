@@ -53,6 +53,9 @@ only heard and seen:
 **In the game: nothing new for now** (craft rule 1). If the user later wants it felt there, that is a ticket of its
 own.
 
+**Asked again after a field test, and kept hidden** (T-616; the user, 2026-12-21, by multiple choice): *"Keep it
+hidden: heard and seen only."*
+
 ## 4. The edition's hemisphere
 
 **Recommended: mirrored where it is drawn and heard, never in what it means.** In CONTEXT, REASON's side is drawn
