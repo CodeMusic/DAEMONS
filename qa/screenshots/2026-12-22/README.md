@@ -31,3 +31,45 @@ T-449: DOLDRUM CAVE drawn STARLIT, the user's pick (2026-12-21): deep blue stone
 T-449: DOLDRUM CAVE drawn STARLIT, the user's pick (2026-12-21): deep blue stone with points of light and dotted lines between them. Read state only; unread it still greys. Every footprint, block and collision as vanilla's. DRAFT.
 
 ![22Dec2026 - T449 - DOLDRUM CAVE STARLIT - 5](22Dec2026%20-%20T449%20-%20DOLDRUM%20CAVE%20STARLIT%20-%205.png)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 6
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 6](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%206.jpg)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 7
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 7](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%207.jpg)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 8
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 8](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%208.jpg)
+
+### 22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 9
+
+EUDAIMONIA PRAXIS: the twelve pictures on the farm side, the same twelve under the soil, THE MANIFOLD, and the button on a phone (a branch, not live)
+
+![22Dec2026 - E160 - EUDAIMONIA PRAXIS, the comic and THE MANIFOLD - 9](22Dec2026%20-%20E160%20-%20EUDAIMONIA%20PRAXIS%2C%20the%20comic%20and%20THE%20MANIFOLD%20-%209.jpg)
+
+### 22Dec2026 - C562 - TWILIGHT asks where your mind is - 10
+
+TWILIGHT at phone size, on a made-up save: before it plays it asks; tapped a little slow, it begins at 11 Hz; asked to write one with no mind answering, it keeps the beat you tapped
+
+![22Dec2026 - C562 - TWILIGHT asks where your mind is - 10](22Dec2026%20-%20C562%20-%20TWILIGHT%20asks%20where%20your%20mind%20is%20-%2010.png)
+
+### 22Dec2026 - C562 - TWILIGHT tapped fast - 11
+
+Tapped faster than the song goes (119 against 96), it begins at 18 Hz, in beta
+
+![22Dec2026 - C562 - TWILIGHT tapped fast - 11](22Dec2026%20-%20C562%20-%20TWILIGHT%20tapped%20fast%20-%2011.jpg)
+
+### 22Dec2026 - C277 - LISTEN on SUNG INTO BEING - 12
+
+SUNG INTO BEING playing on the site, five and a half hours, from where DAEMONS publishes it
+
+![22Dec2026 - C277 - LISTEN on SUNG INTO BEING - 12](22Dec2026%20-%20C277%20-%20LISTEN%20on%20SUNG%20INTO%20BEING%20-%2012.jpg)
