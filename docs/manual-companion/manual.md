@@ -1077,6 +1077,7 @@ The second shelf holds DAEMONS' own printed books, kept on your phone once fetch
 | **THE GLASSES** | your daemon before your eye: the T-Glass |
 | **THE CARDPUTERS** | your daemon under your fingers: the Cardputer, the ADV and the Zero |
 | **THE KODE DOT** | your daemon in your pocket: the Kode Dot, with every routine in one |
+| **RETROID POCKET 5+** | the game and the companion in one app, on an Android handheld with buttons: a Christmas manual |
 | **PLAYING TOGETHER** | trading, loans and gifts, OUT TOGETHER, friends, dreams and THE COMMONS |
 | **A BIGGER MIND** | setting up a Tiiny Pocket for the companion |
 

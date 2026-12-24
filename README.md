@@ -18,7 +18,9 @@ your daemon's care, talk and nights, MEETINGS, JOURNEY, the LIBRARY, the house's
 **On a device of its own?** [THE WATCH](docs/DAEMONS-watch-manual.pdf) (28 pages), [THE GLASSES](docs/DAEMONS-glass-manual.pdf)
 (12) and [THE CARDPUTERS](docs/DAEMONS-cardputer-manual.pdf) (24) — the T-Watch, the T-Glass, and M5Stack's Cardputer, ADV
 and Zero, the last of which plays the game itself; and [THE KODE DOT](docs/DAEMONS-kodedot-manual.pdf) (16), Kode's pocket
-device, with every routine in one, LODESTONE's 125 kHz among them.
+device, with every routine in one, LODESTONE's 125 kHz among them. **On an Android handheld?**
+[DAEMONS FOR RETROID POCKET 5+](docs/DAEMONS-retroid-manual.pdf) (21) — the game and the companion in one app, played with
+its buttons, and told by Father Christmas.
 **Working on the project, or following it?** [THE SITE](docs/DAEMONS-eudaimonia-site-manual.pdf) (34 pages) is the
 manual of EUDAIMONIA, the web site where the work is kept -- THE DASHBOARD, THE SPACES, PRAXIS, ARETE, each lane's working
 memory, and THE TRIAL before the cut-over from Redmine. A manual for the site, not a book of the game.

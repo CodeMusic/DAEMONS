@@ -45,6 +45,7 @@ PDFS = {"player": "DAEMONS-manual.pdf", "quick": "DAEMONS-quickstart.pdf", "soci
         "glass": "DAEMONS-glass-manual.pdf",   # C-262
         "cardputer": "DAEMONS-cardputer-manual.pdf",   # C-393
         "kodedot": "DAEMONS-kodedot-manual.pdf",   # C-442
+        "retroid": "DAEMONS-retroid-manual.pdf",   # C-834
         "embodied": "DAEMONS-embodied.pdf",   # T-617, C-549: the first design on the shelf
         "site": "DAEMONS-eudaimonia-site-manual.pdf",   # THE SITE, EUDAIMONIA the site's manual
         "streambook": "DAEMONS-stream.pdf",   # T-899: the STREAM's textbook ("stream" is the save's own book)

@@ -17,6 +17,7 @@ everything has images from the game and really communicates everthing includes t
     python3 tools/manual.py --book glass --write       # THE GLASSES: the T-Glass before one eye (C-262)
     python3 tools/manual.py --book cardputer --write   # THE CARDPUTERS: the Cardputer, the ADV, the Zero, their caps (C-393)
     python3 tools/manual.py --book kodedot --write     # THE KODE DOT: every routine in your pocket (C-442)
+    python3 tools/manual.py --book retroid --write     # DAEMONS FOR RETROID POCKET 5+: a Christmas manual (C-834)
     python3 tools/manual.py --book site --write        # THE SITE: EUDAIMONIA, the web site
     python3 tools/manual.py --book embodied --write    # EMBODIED: a daemon in a robot body, the design (T-617)
 
@@ -170,6 +171,17 @@ BOOKS = {
                            "TOUCHSTONE, FLARE, WHISPER and UPLINK",
                 "sprites": ("ANODE", "BEACON", "CATHODE"),
                 "strip": ("TETHERING", "PILOT", "SOUNDING", "GLIDEPATH", "PERIPHERY", "STANDBY", "POLL", "DUPLEX")},
+    # THE RETROID: DAEMONS for Retroid Pocket 5+, the Android handheld that holds the game and the companion at once (C-834;
+    # the user, 2026-12-24: "a very special user manual ... go through all the unique features of this retroid version ...
+    # festive with much Christmas' Cheer"). Told by Father Christmas; read from the companion's docs/RETROID.md and
+    # app/shared/pad. Its pictures are the app in an emulator of its shape, and the game's frames; the rest is drawn.
+    "retroid": {"src": "docs/manual-retroid", "out": "docs/DAEMONS-retroid-manual.pdf",
+                "title": "DAEMONS for Retroid Pocket 5+", "tag": "for RETROID POCKET 5+", "chapter": "PRESENT",
+                "sub": "The game and the companion, in your two hands: a Christmas manual", "foot": "for retroid pocket 5+",
+                "subject": "DAEMONS on the Retroid Pocket 5 and other Android handhelds: the game and the companion in one "
+                           "app, its buttons, and Christmas in DAEMONS",
+                "sprites": ("REPAY", "ILLUSION", "ROVERCUB"),
+                "strip": ("REPAY", "ILLUSION", "ROVERCUB", "PENGUIN", "ROVERBYTE", "PENPHIN", "LABEL", "CLUSTER")},
     # the thirteenth, and the first that is a DESIGN rather than a manual: DAEMONS EMBODIED, a daemon in a robot body
     # (T-617; the user, 2026-11-24: "a formal PDF design doc for this abstract generalized system that we can simply add
     # wrapper to support new creations ... with diagrams and on the library like the others"). Nothing in it is built:

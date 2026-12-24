@@ -83,6 +83,8 @@ ROUTES = [
     ("companion", "docs/CARDPUTERZERO.md", ["DAEMONS:docs/manual-cardputer/manual.md"]),   # C-393: the Zero's plan
     ("companion", "firmware/kodedot/", ["DAEMONS:docs/manual-kodedot/manual.md"]),   # C-442: the Kode Dot's app
     ("companion", "docs/KODEDOT.md", ["DAEMONS:docs/manual-kodedot/manual.md"]),   # C-442: the Dot's plan
+    ("companion", "docs/RETROID.md", ["DAEMONS:docs/manual-retroid/manual.md"]),   # C-834: the handheld's plan
+    ("companion", "app/shared/pad/", ["DAEMONS:docs/manual-retroid/manual.md"]),   # C-834: its buttons and its ring
     ("companion", "hub/", ["companion:docs/HUB.md", "companion:wiki/The-hub-and-its-AI.md"]),
     ("companion", "app/", ["DAEMONS:docs/manual-companion/manual.md"]),
     ("companion", "app/screens/you/", ["DAEMONS:docs/manual-social/manual.md"]),   # TRADE, BATTLE, IN DIALOGUE
@@ -96,7 +98,8 @@ ROUTES = [
 #  a HOW TO PLAY book as a SET UP entry names it -> manual.py's book
 SETUP_BOOK = {"player": "main", "micro": "micro", "quick": "quick", "companion": "companion", "watch": "watch", "glass": "glass",
               "tiiny": "tiiny", "social": "social", "cardputer": "cardputer",   # C-393: THE CARDPUTERS
-              "kodedot": "kodedot"}   # C-442: THE KODE DOT
+              "kodedot": "kodedot",   # C-442: THE KODE DOT
+              "retroid": "retroid"}   # C-834: DAEMONS FOR RETROID POCKET 5+
 NOT_NAMES = {"DAEMONS", "DAEMON", "DRAFT", "THE", "AI", "OK", "A", "AND", "OF", "IN", "TO", "ON", "BUILT", "DEBUG",
              "CONTENT", "CONTEXT", "DRAFTED", "DONE", "FIXED", "TODO", "WIP", "ROM", "RELEASE", "GBA", "INDEX", "HP", "LED", "USB", "PDF", "API", "QR", "SD", "TV", "NPC"}
 TICKET = re.compile(r"\b([TC]-\d+)\b")

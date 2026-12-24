@@ -1,0 +1,43 @@
+{
+ "about": "THE RETROID's pictures (C-834): the companion on Android in GitHub's emulator at the Retroid Pocket 5's shape, 1920x1080, run 51259522386 (f544bfd7, 2026-12-23), paired with a made-up companion; the game's screens are docs/manual/frames' own, copied. Nothing is a photograph of a real Retroid.",
+ "frames": {
+  "sky-snow": {
+   "from": "docs/manual/frames"
+  },
+  "hello": {
+   "from": "docs/manual/frames"
+  },
+  "follower-talk": {
+   "from": "docs/manual/frames"
+  },
+  "battle": {
+   "from": "docs/manual/frames"
+  },
+  "send-ask": {
+   "from": "docs/manual/frames"
+  }
+ },
+ "pictures": {
+  "today": {
+   "from": "docs/manual-retroid/pictures/today.png"
+  },
+  "ring": {
+   "from": "docs/manual-retroid/pictures/ring.png"
+  },
+  "daemon": {
+   "from": "docs/manual-retroid/pictures/daemon.png"
+  },
+  "journey": {
+   "from": "docs/manual-retroid/pictures/journey.png"
+  },
+  "library": {
+   "from": "docs/manual-retroid/pictures/library.png"
+  },
+  "menu": {
+   "from": "docs/manual-retroid/pictures/menu.png"
+  },
+  "game": {
+   "from": "docs/manual-retroid/pictures/game.png"
+  }
+ }
+}
