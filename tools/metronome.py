@@ -804,7 +804,10 @@ def due(args):
         if picks is not None and mode.get("lanes") != "manual":
             tell_dry(dry(skip, full_hands, field_of), issues, field_of, cycle, state)
         for c in wake:
-            its = {"harness": others[c["lane"]]["id"], "run": secrets.token_hex(8)} if c["lane"] in others else {}
+            # a Claude channel's lock names the session it became, so `tickets.py answer --user` knows it woken (T-902)
+            session = os.environ.get("CLAUDE_CODE_SESSION_ID", "").strip()
+            its = ({"harness": others[c["lane"]]["id"], "run": secrets.token_hex(8)} if c["lane"] in others
+                   else {"session": session} if session else {})
             c.update(its)
             write(kept(c["lane"]), {"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key", "engine")}, **its})
             state["wakes"].append({"at": now, **{k: c[k] for k in ("lane", "ticket", "kind", "key")}})
