@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import time
@@ -143,7 +144,8 @@ class Harnessed(unittest.TestCase):   # E-152
                     mock.patch.object(m.refinement, "all_issues", return_value=[issue("T-1", "art", n=1), issue("T-2", "docs", n=2), issue("T-3", "hub", n=3)]), \
                     mock.patch.object(m.waysteps, "ended", return_value=[]), mock.patch.object(m, "to_refine", return_value=None), mock.patch.object(m, "to_plan", return_value=None), \
                     mock.patch.object(m.org, "refresh"), mock.patch.dict(m.org.WORKERS, {"art": "provider-1"}, clear=True), mock.patch.dict(m.org.HARNESSES, {"provider-1": HOUSE}, clear=True), \
-                    mock.patch.object(harness, "start", return_value=wrong) as start, contextlib.redirect_stdout(out):
+                    mock.patch.object(harness, "start", return_value=wrong) as start, contextlib.redirect_stdout(out), \
+                    mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "this-session"}):
                 m.due(args)
             said, locks = json.loads(out.getvalue()), {l: m.read(m.kept(l), None) for l in ("art", "docs", "hub")}
             self.assertEqual((start.call_args[0][0]["ticket"], [w["lane"] for w in said["wake"]]), ("T-1", ["docs"]))
@@ -154,6 +156,7 @@ class Harnessed(unittest.TestCase):   # E-152
                 self.assertEqual(said["started"], [{"lane": "art", "ticket": "T-1", "kind": "ready", "harness": "House"}])
                 self.assertEqual((locks["art"]["harness"], "harness" in locks["docs"], locks["hub"]), ("provider-1", False, None))
                 self.assertEqual((len(locks["art"]["run"]), start.call_args[0][0]["run"], "run" in locks["docs"]), (16, locks["art"]["run"], False))
+                self.assertEqual((locks["docs"]["session"], "session" in locks["art"]), ("this-session", False))   # T-902
             for l in ("art", "docs"):
                 m.kept(l).unlink(missing_ok=True)
 
