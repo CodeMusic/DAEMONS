@@ -25,3 +25,27 @@ DAEMONS for Retroid Pocket 5+: its cover, the twelve gifts, FIR LIGHTS and Coal 
 DAEMONS for Retroid Pocket 5+: its cover, the twelve gifts, FIR LIGHTS and Coal in the stocking
 
 ![24Dec2026 - C834 - the Christmas manual - 4](24Dec2026%20-%20C834%20-%20the%20Christmas%20manual%20-%204.png)
+
+### 24Dec2026 - E166 - 1-1s and letters for a guest - 1
+
+Made-up content. 1: a guest in MAIL, one correspondence opened by both its daemons, the rest noise. 2: a guest's list of 1:1s. 3: a letter in D-MAIL that waits for the project lead's yes. 4: a 1:1 the project lead has opened.
+
+![24Dec2026 - E166 - 1-1s and letters for a guest - 1](24Dec2026%20-%20E166%20-%201-1s%20and%20letters%20for%20a%20guest%20-%201.jpg)
+
+### 24Dec2026 - E166 - 1-1s and letters for a guest - 2
+
+Made-up content. 1: a guest in MAIL, one correspondence opened by both its daemons, the rest noise. 2: a guest's list of 1:1s. 3: a letter in D-MAIL that waits for the project lead's yes. 4: a 1:1 the project lead has opened.
+
+![24Dec2026 - E166 - 1-1s and letters for a guest - 2](24Dec2026%20-%20E166%20-%201-1s%20and%20letters%20for%20a%20guest%20-%202.jpg)
+
+### 24Dec2026 - E166 - 1-1s and letters for a guest - 3
+
+Made-up content. 1: a guest in MAIL, one correspondence opened by both its daemons, the rest noise. 2: a guest's list of 1:1s. 3: a letter in D-MAIL that waits for the project lead's yes. 4: a 1:1 the project lead has opened.
+
+![24Dec2026 - E166 - 1-1s and letters for a guest - 3](24Dec2026%20-%20E166%20-%201-1s%20and%20letters%20for%20a%20guest%20-%203.jpg)
+
+### 24Dec2026 - E166 - 1-1s and letters for a guest - 4
+
+Made-up content. 1: a guest in MAIL, one correspondence opened by both its daemons, the rest noise. 2: a guest's list of 1:1s. 3: a letter in D-MAIL that waits for the project lead's yes. 4: a 1:1 the project lead has opened.
+
+![24Dec2026 - E166 - 1-1s and letters for a guest - 4](24Dec2026%20-%20E166%20-%201-1s%20and%20letters%20for%20a%20guest%20-%204.jpg)
