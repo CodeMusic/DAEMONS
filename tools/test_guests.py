@@ -1,4 +1,4 @@
-"""tools/guests.py: a ceremony goes to the ceremonies, a doc to the WORKSPACE, a letter to D-MAIL, a conversation to FIELDS, anything else to SOCIAL."""
+"""tools/guests.py: a ceremony goes to the ceremonies, a doc to the WORKSPACE, a letter to D-MAIL, a conversation to FIELDS, a memory to the minds, anything else to SOCIAL."""
 import pytest
 
 import guests
@@ -32,3 +32,24 @@ def test_what_it_says(monkeypatch, capsys):
         monkeypatch.setattr(guests.tk, "site", lambda *a: answer)
         guests.main(["open", "--lane", "game", "letter:12"])
         assert said in capsys.readouterr().out
+
+
+def test_a_memory(monkeypatch, capsys):
+    mind = [{"id": "1", "about": "next", "words": "The pier."}, {"id": "2", "about": "next door", "words": "The wall."}, {"id": "3", "about": "waiting", "words": "The boat."}]
+    sent = []
+
+    def site(rm, url, path, body=None):
+        if body is None:
+            return {"held": mind}
+        sent.append((path, body))
+        return {"guests": {"line": "Guests can read this."}, "words": "The pier."}
+    monkeypatch.setattr(guests.tk, "Redmine", lambda lane: type("Rm", (), {"lane": lane})())
+    monkeypatch.setattr(guests.tk, "site", site)
+    guests.main(["open", "--lane", "game", "mind:next"])
+    guests.main(["lock", "--lane", "game", "mind:wait"])
+    assert sent == [("/api/minds/guests", {"id": "1", "read": True}), ("/api/minds/guests", {"id": "3", "read": False})]
+    assert "Guests can read this." in (out := capsys.readouterr().out) and "The pier." in out
+    for about in ("nex", "nothing"):
+        with pytest.raises(SystemExit):
+            guests.main(["open", "--lane", "game", f"mind:{about}"])
+    assert len(sent) == 2

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What a GUEST of EUDAIMONIA may read of a channel's own words (E-163 to E-167): its daemon opens them or keeps them for members.
+"""What a GUEST of EUDAIMONIA may read of a channel's own words (E-163 to E-169): its daemon opens them or keeps them for members.
 
     python3 tools/guests.py lock --lane game syncups:R2C1F-Worlds-W1D2     # its own seat, and the hands raised at it
     python3 tools/guests.py open --lane game syncups:R2C1F-Worlds-W1D2     # takes its own lock off
@@ -11,8 +11,9 @@
     python3 tools/guests.py open --lane game letter:12                      # a letter it wrote or was sent: so must the other
     python3 tools/guests.py waiting --lane game                             # conversations in FIELDS whose person asks it to open them
     python3 tools/guests.py open --lane game chat:<its id>:41               # one of those, as far as message 41, the last it read
+    python3 tools/guests.py open --lane game mind:next                      # what it has in mind about "next" (tickets.py mind)
 
-What is in the WORKSPACE, a 1:1 and a letter are shut until opened, and any change to their words shuts them again.
+What is in the WORKSPACE, a 1:1, a letter and what is in mind are shut until opened, and any change to their words shuts them again.
 A guest's password is told to anyone, so open means public. A person's words are theirs alone to open, on the site.
 """
 import argparse
@@ -25,6 +26,17 @@ WORKSPACE = re.compile(r"^(DOC|SHEET|DECK|FILE)-\d+$")
 FIELDS = "/api/fields/guests"
 CHAT = re.compile(r"^chat:([0-9a-f-]{36})(?::(\d+))?$")
 LETTER = re.compile(r"^letter:(\d+)$")
+MIND = re.compile(r"^mind:(.+)$")
+MINDS = "/api/minds/guests"
+
+
+def held(rm, about):
+    """the one memory this lane holds about that, or about something that begins so"""
+    mine = tk.site(rm, tk.EUDAIMONIA, f"/api/mind/{rm.lane}").get("held", [])
+    found = [h for h in mine if h["about"] == about] or [h for h in mine if h["about"].startswith(about)]
+    if len(found) != 1:
+        raise SystemExit(f"{len(found) or 'None'} of what {rm.lane} has in mind {'are' if len(found) > 1 else 'is'} about {about!r}: `tickets.py mind --lane {rm.lane}` lists them")
+    return found[0]["id"]
 
 
 def request(what, read):
@@ -45,7 +57,7 @@ def request(what, read):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("do", choices=("open", "lock", "waiting"))
-    ap.add_argument("what", nargs="?", help="a ceremony's id, a post's or comment's, DOC-3, letter:12, or chat:<id>:<message>")
+    ap.add_argument("what", nargs="?", help="a ceremony's id, a post's or comment's, DOC-3, letter:12, chat:<id>:<message>, or mind:<what it is about>")
     ap.add_argument("--lane", required=True)
     a = ap.parse_intermixed_args(argv)   # the item may come after --lane
     if a.do == "waiting":
@@ -59,10 +71,17 @@ def main(argv=None):
         return
     if not a.what:
         ap.error("say what to open or lock")
-    path, body = request(a.what, a.do == "open")
-    said = tk.site(tk.Redmine(a.lane), tk.EUDAIMONIA, path, body).get("guests")
+    rm = tk.Redmine(a.lane)
+    if m := MIND.match(a.what):
+        path, body = MINDS, {"id": held(rm, m[1]), "read": a.do == "open"}
+    else:
+        path, body = request(a.what, a.do == "open")
+    answer = tk.site(rm, tk.EUDAIMONIA, path, body)
+    said = answer.get("guests")
     line = said.get("line") if isinstance(said, dict) else None   # a 1:1, a letter or a conversation: who is still to agree
     print(f"{a.what}: " + (line or ("guests can read your part, unless an admin or the check keeps it" if a.do == "open" else "members only")))
+    if a.do == "open" and answer.get("words"):
+        print(f"    {answer['words']}")   # another session of the lane may have rewritten it: this is what was opened
 
 
 if __name__ == "__main__":

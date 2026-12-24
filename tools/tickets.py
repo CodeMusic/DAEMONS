@@ -1400,7 +1400,8 @@ def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
         raise SystemExit("EUDAIMONIA can't keep a memory private yet, so it was let go")
     print(f"channel {rm.lane} has in mind ({len(held)}):" if held else f"channel {rm.lane} has nothing in mind")
     for h in held:
-        print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}")
+        print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}"
+              f"{' (guests read it)' if (h.get('guests') or {}).get('read') == 'all' else ''}")
 
 
 # ---- T-776: the company's verbs (FRM/COMPANY.md). Each writes as its lane, whose key says which it is. ----
