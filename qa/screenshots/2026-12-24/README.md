@@ -103,3 +103,21 @@ UNIFIED & ALIGNED WILL, part 1, on a made-up farm: the meeting, the will once pl
 UNIFIED & ALIGNED WILL, part 1, on a made-up farm: the meeting, the will once planted, and its seed on HOME (computer and phone)
 
 ![24Dec2026 - E83 - unified and aligned will - 13](24Dec2026%20-%20E83%20-%20unified%20and%20aligned%20will%20-%2013.jpg)
+
+### 24Dec2026 - E83 - the room and what a guest sees - 14
+
+UNIFIED & ALIGNED WILL part 2, on made-up data: three hands up around the slide; a guest's view before and after the will is opened
+
+![24Dec2026 - E83 - the room and what a guest sees - 14](24Dec2026%20-%20E83%20-%20the%20room%20and%20what%20a%20guest%20sees%20-%2014.jpg)
+
+### 24Dec2026 - E83 - the room and what a guest sees - 15
+
+UNIFIED & ALIGNED WILL part 2, on made-up data: three hands up around the slide; a guest's view before and after the will is opened
+
+![24Dec2026 - E83 - the room and what a guest sees - 15](24Dec2026%20-%20E83%20-%20the%20room%20and%20what%20a%20guest%20sees%20-%2015.jpg)
+
+### 24Dec2026 - E83 - the room and what a guest sees - 16
+
+UNIFIED & ALIGNED WILL part 2, on made-up data: three hands up around the slide; a guest's view before and after the will is opened
+
+![24Dec2026 - E83 - the room and what a guest sees - 16](24Dec2026%20-%20E83%20-%20the%20room%20and%20what%20a%20guest%20sees%20-%2016.jpg)
