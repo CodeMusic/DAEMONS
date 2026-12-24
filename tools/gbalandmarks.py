@@ -144,7 +144,8 @@ SHEETS = argval("--sheets")
 APPROVED = {"scorn_solutions", "mansion",           # the user, 2026-10-24: "build it" (second draft, e559d4eb)
             "corpus_tower", "daemon_tower",          # the user, 2026-10-25: "build both" (pair 2 with depth, a219855f)
             "review_board", "errata",                # the user, 2026-10-25: "build pair 3" (tweaked 9283f477, chalk scrambled)
-            "osric_hatter"}                          # the user, 2026-10-29: "the hat 3x3 as drawn" (T-485, 5ac9524d)
+            "osric_hatter",                          # the user, 2026-10-29: "the hat 3x3 as drawn" (T-485, 5ac9524d)
+            "user_tower", "the_annex"}               # the user, 2026-12-23: "Build both as drawn" (pair 8, 67d63664)
 
 NUM_PRIMARY = 640
 SECONDARY_TILES = 1024 - 640
@@ -1731,7 +1732,7 @@ def draw_errata():
 
 # ============================================================================================ pair 8: USER TOWER + THE ANNEX
 #  Drafted 2026-12-22 (the user, 2026-12-21: "Draft USER TOWER + THE ANNEX as pair 8 (your 2026-10-24 picks), a sheet
-#  first"), NOT approved. One tileset, secondary/sevii_islands_67, two layouts: USER TOWER on SevenIsland_TrainerTower,
+#  first"); approved 2026-12-23 ("Build both as drawn"). One tileset, secondary/sevii_islands_67, two layouts: USER TOWER on SevenIsland_TrainerTower,
 #  THE ANNEX on BirthIsland_Exterior (each landmark names its own layout, lm_layout). Rows 11 and 12 are unused (black),
 #  one each; the boxes are already gbatowns.py LANDMARKS["sevii_islands_67"]'s, so its passes leave both alone.
 #
@@ -2405,7 +2406,7 @@ GROUPS = [
          place="SLATE / PewterCity", town="SLATE", tag="t447g", pair=3,
          landmarks=[(ERRATA, draw_errata)], reuse_blocks=True, skip_unused_layouts=True,
          view=[("PewterCity_Layout", 2, 0, 36, 20)]),
-    #  pair 8 (drafted 2026-12-22, NOT approved): USER TOWER and THE ANNEX, one tileset on two layouts; the group's
+    #  pair 8 (drafted 2026-12-22, approved 2026-12-23): USER TOWER and THE ANNEX, one tileset on two layouts; the group's
     #  layout is the tower's, THE ANNEX names its own
     dict(dir="sevii_islands_67", symbol="gTileset_SeviiIslands67", layout=UT_LAYOUT,
          place="SEVEN ISLAND / THE ANNEX (secondary/sevii_islands_67)", town="SEVEN ISLAND", tag="t447h", pair=8,
