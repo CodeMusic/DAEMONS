@@ -61,3 +61,45 @@ Made-up conversations. In FIELDS, the line and buttons above a conversation; as 
 Made-up conversations. In FIELDS, the line and buttons above a conversation; as a guest, the same one under CHAT, open as far as everyone agreed.
 
 ![24Dec2026 - E167 - FIELDS for guests - 6](24Dec2026%20-%20E167%20-%20FIELDS%20for%20guests%20-%206.jpg)
+
+### 24Dec2026 - E162 - the farms logo - 7
+
+The farm's logo, on a made-up farm: choosing it in SETTINGS, faint behind MANIFOLD WORKSPACE, and SETTINGS on a phone
+
+![24Dec2026 - E162 - the farms logo - 7](24Dec2026%20-%20E162%20-%20the%20farms%20logo%20-%207.jpg)
+
+### 24Dec2026 - E162 - the farms logo - 8
+
+The farm's logo, on a made-up farm: choosing it in SETTINGS, faint behind MANIFOLD WORKSPACE, and SETTINGS on a phone
+
+![24Dec2026 - E162 - the farms logo - 8](24Dec2026%20-%20E162%20-%20the%20farms%20logo%20-%208.jpg)
+
+### 24Dec2026 - E162 - the farms logo - 9
+
+The farm's logo, on a made-up farm: choosing it in SETTINGS, faint behind MANIFOLD WORKSPACE, and SETTINGS on a phone
+
+![24Dec2026 - E162 - the farms logo - 9](24Dec2026%20-%20E162%20-%20the%20farms%20logo%20-%209.jpg)
+
+### 24Dec2026 - E83 - unified and aligned will - 10
+
+UNIFIED & ALIGNED WILL, part 1, on a made-up farm: the meeting, the will once planted, and its seed on HOME (computer and phone)
+
+![24Dec2026 - E83 - unified and aligned will - 10](24Dec2026%20-%20E83%20-%20unified%20and%20aligned%20will%20-%2010.jpg)
+
+### 24Dec2026 - E83 - unified and aligned will - 11
+
+UNIFIED & ALIGNED WILL, part 1, on a made-up farm: the meeting, the will once planted, and its seed on HOME (computer and phone)
+
+![24Dec2026 - E83 - unified and aligned will - 11](24Dec2026%20-%20E83%20-%20unified%20and%20aligned%20will%20-%2011.jpg)
+
+### 24Dec2026 - E83 - unified and aligned will - 12
+
+UNIFIED & ALIGNED WILL, part 1, on a made-up farm: the meeting, the will once planted, and its seed on HOME (computer and phone)
+
+![24Dec2026 - E83 - unified and aligned will - 12](24Dec2026%20-%20E83%20-%20unified%20and%20aligned%20will%20-%2012.jpg)
+
+### 24Dec2026 - E83 - unified and aligned will - 13
+
+UNIFIED & ALIGNED WILL, part 1, on a made-up farm: the meeting, the will once planted, and its seed on HOME (computer and phone)
+
+![24Dec2026 - E83 - unified and aligned will - 13](24Dec2026%20-%20E83%20-%20unified%20and%20aligned%20will%20-%2013.jpg)
