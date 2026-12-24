@@ -1,0 +1,191 @@
+{
+ "book": "retroid",
+ "voice": "sleigh",
+ "blend": {
+  "am_santa": 0.8,
+  "bm_george": 0.2
+ },
+ "speed": 0.9,
+ "sentence": 0.45,
+ "pitch": -1.5,
+ "tone": "bass=g=4:f=140,alimiter=limit=0.89:level=disabled",
+ "draft": "DRAFT \u00b7 every word, until it is approved",
+ "sources": "55b856e1d2ca5422",
+ "duration": 1126.38,
+ "chapters": [
+  {
+   "kind": "section",
+   "title": "DAEMONS for Retroid Pocket 5+",
+   "start": 0.0,
+   "end": 13.44
+  },
+  {
+   "kind": "section",
+   "title": "Ho ho ho!",
+   "start": 13.44,
+   "end": 102.36
+  },
+  {
+   "kind": "section",
+   "title": "Unwrapping it",
+   "start": 102.36,
+   "end": 111.14
+  },
+  {
+   "kind": "entry",
+   "title": "What should be under the tree",
+   "start": 111.14,
+   "end": 141.26
+  },
+  {
+   "kind": "entry",
+   "title": "First ribbon: put DAEMONS on it",
+   "start": 141.26,
+   "end": 188.88
+  },
+  {
+   "kind": "entry",
+   "title": "Second ribbon: pair it",
+   "start": 188.88,
+   "end": 231.84
+  },
+  {
+   "kind": "entry",
+   "title": "Third ribbon: give it your game",
+   "start": 231.84,
+   "end": 270.62
+  },
+  {
+   "kind": "section",
+   "title": "The twelve gifts",
+   "start": 270.62,
+   "end": 388.31
+  },
+  {
+   "kind": "entry",
+   "title": "The ring",
+   "start": 388.31,
+   "end": 429.72
+  },
+  {
+   "kind": "entry",
+   "title": "The menu",
+   "start": 429.72,
+   "end": 459.89
+  },
+  {
+   "kind": "section",
+   "title": "Two worlds, one button",
+   "start": 459.89,
+   "end": 503.2
+  },
+  {
+   "kind": "entry",
+   "title": "What it opens on",
+   "start": 503.2,
+   "end": 522.22
+  },
+  {
+   "kind": "entry",
+   "title": "Handheld mode",
+   "start": 522.22,
+   "end": 543.9
+  },
+  {
+   "kind": "section",
+   "title": "The game, by the fire",
+   "start": 543.9,
+   "end": 567.09
+  },
+  {
+   "kind": "entry",
+   "title": "If it is your first time",
+   "start": 567.09,
+   "end": 603.5
+  },
+  {
+   "kind": "entry",
+   "title": "One save, and no wrapping paper",
+   "start": 603.5,
+   "end": 618.16
+  },
+  {
+   "kind": "entry",
+   "title": "SEND one out, CALL it HOME",
+   "start": 618.16,
+   "end": 657.63
+  },
+  {
+   "kind": "entry",
+   "title": "When a newer game comes out",
+   "start": 657.63,
+   "end": 669.76
+  },
+  {
+   "kind": "section",
+   "title": "The companion, in your hands",
+   "start": 669.76,
+   "end": 721.24
+  },
+  {
+   "kind": "entry",
+   "title": "Looking after it",
+   "start": 721.24,
+   "end": 748.56
+  },
+  {
+   "kind": "entry",
+   "title": "Books by lamplight",
+   "start": 748.56,
+   "end": 775.92
+  },
+  {
+   "kind": "entry",
+   "title": "Goals, kindly",
+   "start": 775.92,
+   "end": 795.13
+  },
+  {
+   "kind": "section",
+   "title": "FIR LIGHTS",
+   "start": 795.13,
+   "end": 871.51
+  },
+  {
+   "kind": "section",
+   "title": "The night before",
+   "start": 871.51,
+   "end": 925.73
+  },
+  {
+   "kind": "section",
+   "title": "Other sleighs",
+   "start": 925.73,
+   "end": 968.29
+  },
+  {
+   "kind": "section",
+   "title": "Coal in the stocking",
+   "start": 968.29,
+   "end": 1020.25
+  },
+  {
+   "kind": "entry",
+   "title": "What stayed behind on the iPhone",
+   "start": 1020.25,
+   "end": 1037.71
+  },
+  {
+   "kind": "entry",
+   "title": "What nobody has tried yet",
+   "start": 1037.71,
+   "end": 1071.43
+  },
+  {
+   "kind": "section",
+   "title": "Until next Christmas",
+   "start": 1071.43,
+   "end": 1126.38
+  }
+ ]
+}

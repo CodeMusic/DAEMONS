@@ -111,7 +111,7 @@ back again.
 | **9. The right stick** | scrolls the page | nothing |
 | **10. L2** | opens the menu | opens the menu |
 | **11. R2** | **to the game** | **to the companion** |
-| **12. The screen** | touch anything, as on a phone | |
+| **12. The screen** | touch anything, as on a phone | leave it be: the buttons play |
 
 **X** and **Y** came along for the ride. In the game they are a second L and R. In the companion they do nothing yet.
 
@@ -135,12 +135,9 @@ the game.
 
 {{pictures menu | The menu, from the companion.}}
 
-| from the companion | from the game |
-|---|---|
-| **THE GAME** (R2) | **BACK TO THE GAME** |
-| **SETTINGS** | **THE COMPANION** (R2) |
-| **HOW TO PLAY** | **THE GAME'S TITLE** -- your save is kept |
-| **CLOSE** (B) | **HOW TO PLAY**, and **SETTINGS** |
+- **From the companion** it offers **THE GAME**, **SETTINGS**, **HOW TO PLAY** and **CLOSE**.
+- **From the game** it offers **BACK TO THE GAME**, **THE COMPANION**, **THE GAME'S TITLE**, **HOW TO PLAY** and
+  **SETTINGS**. Your save is kept, whichever you choose.
 
 # Two worlds, one button {#two .t-FIR}
 
