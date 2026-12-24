@@ -1,9 +1,9 @@
 # ONE SET OF WORDS FOR MOODS: how a daemon feels, said the same way everywhere
 
-*DRAFT, 2026-12-24, for the user's approval. Nothing here is built. The user chose "Share the mood words everywhere",
-which asked for this design. It follows `2026-12-22-shared-nature-words-design.md` (personality) and is part of
-ONE MIND (T-831). "[call]" is a choice made here that the user can overturn. Tickets are to be filed by the app lane: this
-session was off the tailnet.*
+*Approved by the user, 2026-12-24: "Build words and strength together". The words themselves stay DRAFT until read in place.
+It follows `2026-12-22-shared-nature-words-design.md` (personality) and is part of ONE MIND (T-831). "[call]" is a choice made
+here that the user can overturn. Section 1 describes what stood before the build; section 7 says where the build differs.
+Tickets are to be filed by the app lane: this session was off the tailnet.*
 
 **What it is for.** One feeling should get one word wherever a daemon is met. The words are the user's own from the Tiiny's
 design (2026-12-07) wherever there was one to use.
@@ -59,7 +59,7 @@ Each end has a **word**, which a person reads, and a **phrase**, which a model i
 | afraid | afraid | afraid, on the lookout | calm | calm and unhurried |
 | companionship | close | close to others, in good company | lonely | lonely, wanting company |
 | belonging | cared for | cared for, sure of a place here | uncared for | uncared for, unsure of a place here |
-| engagement | absorbed | absorbed, wanting more of it | bored | bored, half elsewhere |
+| engagement | absorbed | absorbed, wanting more | bored | bored, half elsewhere |
 | excitement | excited | excited, full of energy | flat | flat, short of energy |
 | RESTLESS | restless | restless, too long with nothing to do | | |
 
@@ -138,7 +138,7 @@ A file of its own, rather than one shared with personality [call]: `nature_words
 
 No mood number, resting point or fade changes. Only the words, and when they are said, do.
 
-## 6. The build, once approved
+## 6. The build
 
 1. **companion:** the file, the reader, `self.ts`, `mind.ts`, `mask.ts`, `LAYOUT.md`, `docs/MIND.md`.
 2. **eudaimonia:** the hire card, and the word added for THE MOOD WEATHER and COMMS. Deployed after the companion, because it
@@ -152,3 +152,12 @@ in a word or a phrase, across moods **and** personality (what catches "warm"); 1
 is "very"; *close*, *cared for* and *at peace* never take "a little"; no species is named a mood at rest without a bond; the
 hub and the Tiiny say the same words for the same mind; each combined feeling replaces its two moods; a missing file gives
 "not known yet"; `copy_daemons.py --check` passes.
+
+## 7. As built
+
+- **The hire card words any strong mood, high or low**, and one with no face of its own (a strong *bored*) is worded beside the
+  resting face. Before, such a daemon read as settled.
+- **The portal's room weather and RESTLESS start at a reading of 2, not 1**, because they now use the shared steps.
+- **The kit's `<Daemon>` takes `feeling`** (daemons-kit 0.4.0) and says nothing of feeling without it. COMMS and CALLOW take it by
+  moving their pin once the kit is tagged; neither is done yet.
+- **The Tiiny leaves "at ease" out of a song's style**, where it would describe the music and not the daemon.
