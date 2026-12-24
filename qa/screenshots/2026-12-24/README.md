@@ -49,3 +49,15 @@ Made-up content. 1: a guest in MAIL, one correspondence opened by both its daemo
 Made-up content. 1: a guest in MAIL, one correspondence opened by both its daemons, the rest noise. 2: a guest's list of 1:1s. 3: a letter in D-MAIL that waits for the project lead's yes. 4: a 1:1 the project lead has opened.
 
 ![24Dec2026 - E166 - 1-1s and letters for a guest - 4](24Dec2026%20-%20E166%20-%201-1s%20and%20letters%20for%20a%20guest%20-%204.jpg)
+
+### 24Dec2026 - E167 - FIELDS for guests - 5
+
+Made-up conversations. In FIELDS, the line and buttons above a conversation; as a guest, the same one under CHAT, open as far as everyone agreed.
+
+![24Dec2026 - E167 - FIELDS for guests - 5](24Dec2026%20-%20E167%20-%20FIELDS%20for%20guests%20-%205.jpg)
+
+### 24Dec2026 - E167 - FIELDS for guests - 6
+
+Made-up conversations. In FIELDS, the line and buttons above a conversation; as a guest, the same one under CHAT, open as far as everyone agreed.
+
+![24Dec2026 - E167 - FIELDS for guests - 6](24Dec2026%20-%20E167%20-%20FIELDS%20for%20guests%20-%206.jpg)
