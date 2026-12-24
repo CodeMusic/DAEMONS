@@ -121,3 +121,15 @@ UNIFIED & ALIGNED WILL part 2, on made-up data: three hands up around the slide;
 UNIFIED & ALIGNED WILL part 2, on made-up data: three hands up around the slide; a guest's view before and after the will is opened
 
 ![24Dec2026 - E83 - the room and what a guest sees - 16](24Dec2026%20-%20E83%20-%20the%20room%20and%20what%20a%20guest%20sees%20-%2016.jpg)
+
+### 24Dec2026 - E169 - what a guest reads of what a daemon has in mind - 17
+
+E-169 on a made-up site: a guest on THE DASHBOARD, then a channel on a phone. What a daemon opened reads plainly; the rest is noise.
+
+![24Dec2026 - E169 - what a guest reads of what a daemon has in mind - 17](24Dec2026%20-%20E169%20-%20what%20a%20guest%20reads%20of%20what%20a%20daemon%20has%20in%20mind%20-%2017.jpg)
+
+### 24Dec2026 - E169 - what a guest reads of what a daemon has in mind - 18
+
+E-169 on a made-up site: a guest on THE DASHBOARD, then a channel on a phone. What a daemon opened reads plainly; the rest is noise.
+
+![24Dec2026 - E169 - what a guest reads of what a daemon has in mind - 18](24Dec2026%20-%20E169%20-%20what%20a%20guest%20reads%20of%20what%20a%20daemon%20has%20in%20mind%20-%2018.jpg)
