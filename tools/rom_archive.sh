@@ -23,6 +23,10 @@ DEST="${ROM_ARCHIVE_DEST:-/Volumes/ROVER_DATA/ARCHIVES/DAEMONS ROM ARCHIVE}"   #
 KEEP_DAYS="${ROM_ARCHIVE_KEEP_DAYS:-14}"
 DRY=0; [[ "${1:-}" == "--dry-run" ]] && DRY=1
 cd "$(dirname "$0")/.." || exit 1
+# T-918: the machine with the archive then brings the other data drives' copies up to date (~/.daemons/drives.json)
+if [[ "${ROM_ARCHIVE_HOST:-}" == local ]]; then
+  (( DRY )) && trap 'python3 tools/archive_copies.py' EXIT || trap 'python3 tools/archive_copies.py --act' EXIT
+fi
 R="ROM RELEASE"
 say() { echo "$(date '+%Y-%m-%d %H:%M') rom_archive: $*"; }
 q() { printf '%q' "$1"; }

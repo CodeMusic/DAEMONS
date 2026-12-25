@@ -39,8 +39,8 @@ their drawing (OBJECTS) and only take the new colours. Each cave's MOTIF is its 
 
 THE GREY RULE IS NOT OURS TO TOUCH. HALFTONE is grey, and the unread DOLDRUM CAVE is "the second grey place" (vision
 8.6a, T-251) -- DaemonsIsHalftone() greys gPlttBufferFaded once a frame, whatever the tileset's palettes are. So no
-cave here may be grey (THE BLACKOUT is dark and cold, never grey), and DOLDRUM CAVE's tileset is not drafted at all:
-its look waits on the user, and whatever it becomes, the unread state greys it on top.
+cave here may be grey (THE BLACKOUT is dark and cold, never grey), and DOLDRUM CAVE's tileset is not drawn here:
+gbadoldrum.py draws it (STARLIT, T-449), and the unread state greys it on top.
 
 BATCH E2 (the rest, after the user approved the first three on 2026-10-23): UMBRAL ASCENT and OTHER CAVE as palette
 splits over the stack and the outage, STILLFALL as one over GLAUCOUS ISLES' bloom; THE TUNNEL and the KEEPALIVE PLANT
@@ -148,9 +148,9 @@ PROPOSAL = [
     dict(ts="cerulean_cave", order=95, drafted=False,
          places=[("DOLDRUM CAVE", "CeruleanCave_1F/2F/B1F", "S.T.A.R.R. sleeps here; unread it is grey and wrongly "
                   "arranged, read it is itself, in colour (8.6a, T-251)")],
-         look="BECALMED (the read state only). Still water and slack rock: horizontal tidelines on every wall, a calm "
-              "green-blue. The unread state is not this batch's: DaemonsIsHalftone greys it whatever its palette is, "
-              "and the rearrangement is the map's, not the tiles'.",
+         look="STARLIT (the read state only; drawn by gbadoldrum.py, T-449). Deep blue stone with points of light "
+              "and faint dotted lines between them. The unread state is not this batch's: DaemonsIsHalftone greys it "
+              "whatever its palette is, and the rearrangement is the map's, not the tiles'.",
          split="Never drafted without the user: its grey and its 'itself' are a decided pair."),
     dict(ts="navel_rock", drafted=True, order=76, drafted_e2=True,
          places=[("THE DOTS", "SixIsland_DottedHole x6", "Dotted Hole: 'said by somebody who could see them and could "

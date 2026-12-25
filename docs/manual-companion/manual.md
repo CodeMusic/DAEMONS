@@ -729,6 +729,12 @@ always was: alpha to theta to delta, on the month's note, each beat set by the d
 Saturday. A drift with a noise bed plays it with or without headphones. The hub keeps the whole library; the phone carries
 three of each kind for when it is away. A drift marked **STRENGTH** is a strong one: begin with another.
 
+**TWILIGHT**, one of SLEEP's, begins from where your mind is. Before it plays it names a song one of your daemons sings and
+asks you to tap its beat from memory. Tapped faster than the song goes, your mind is running and the drift begins high;
+slower, and it begins low. **USE MY HEART RATE**, on an iPhone whose Health has a reading from the last half hour, asks your
+heart instead, and the reading stays on the phone. **SKIP** begins it as THE TWILIGHT GATE does. Then it goes down two steps and
+up one, to the edge of sleep and slowly under it, back to the edge, and home. It remembers your answer for an hour. DRAFT.
+
 While it plays, your daemon stands still in its den with spirals turning in its eyes, in the drift's colour -- winding
 down while the beat falls, up while it rises.
 
@@ -1071,6 +1077,7 @@ The second shelf holds DAEMONS' own printed books, kept on your phone once fetch
 | **THE GLASSES** | your daemon before your eye: the T-Glass |
 | **THE CARDPUTERS** | your daemon under your fingers: the Cardputer, the ADV and the Zero |
 | **THE KODE DOT** | your daemon in your pocket: the Kode Dot, with every routine in one |
+| **RETROID POCKET 5+** | the game and the companion in one app, on an Android handheld with buttons: a Christmas manual |
 | **PLAYING TOGETHER** | trading, loans and gifts, OUT TOGETHER, friends, dreams and THE COMMONS |
 | **A BIGGER MIND** | setting up a Tiiny Pocket for the companion |
 

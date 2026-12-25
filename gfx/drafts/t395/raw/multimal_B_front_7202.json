@@ -1,0 +1,37 @@
+{
+ "mode": "t2i",
+ "out": "gfx/drafts/t395/raw/multimal_B_front_7202",
+ "prompt": "pixel art sprite, chibi, redraw the animal in the image as a single cute chibi game creature: a winged creature: one big feathered bird wing spread up from its shoulder, clearly seen above its back, with long separate feathers; it is many animals at once, a shadow with the long curved horns of an antelope, the body of a wolf standing on four legs and a bushy fox tail, gentle eyes, a small warm light glowing in its chest, facing left in three-quarter view, a deep dark blue shadowy body, brown horns, a pale tail tip, a warm golden light in its chest, cute chibi proportions, big head, large expressive eyes, clean black outline, simple bold shapes, soft shading, full body, centered, large in the frame, space on every side, on a plain flat bright green background, no shadow on the ground, no scenery, no frame, no text, game asset",
+ "negative": "",
+ "seed": 7202,
+ "steps": 4,
+ "cfg": 1.0,
+ "sampler": "euler",
+ "scheduler": "flux2",
+ "denoise": 1.0,
+ "stop_at": null,
+ "size": [
+  512,
+  512
+ ],
+ "model": "klein4b",
+ "loras": [
+  [
+   "klein4b_pixelart_limbicnation.safetensors",
+   1.0
+  ]
+ ],
+ "references": [
+  "gfx/drafts/nexus/round7/multimal_9201.png"
+ ],
+ "checkpoint": "flux-2-klein-4b.safetensors",
+ "model_files": {
+  "unet": "flux-2-klein-4b.safetensors",
+  "clip": "qwen_3_4b.safetensors",
+  "vae": "flux2-vae.safetensors"
+ },
+ "host": "http://roverbyteseer:8008",
+ "seconds": 22.2,
+ "comfyui": "0.19.1",
+ "made": "2026-12-21 09:32:06"
+}

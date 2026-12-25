@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gbacaves as C
 from PIL import Image
 
-APPROVED = None         # "A", "B" or "C", once the user picks
+APPROVED = "C"         # the user, 2026-12-21: C STARLIT
 TS = "cerulean_cave"
 DRAFT = os.path.join(C.ROOT, "gfx", "drafts", "t449", "doldrum")
 

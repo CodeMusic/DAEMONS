@@ -92,11 +92,15 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     # THE STREAM, the lectures of the MARKS and the ROOTS (the user's pick from three, 2026-12-20: "A: tutor"): a steady
     # teacher at the front of the room. SUNG INTO BEING is read by the keeper, picked again from three the same day
     "tutor": {"blend": {"bm_george": 0.55, "am_michael": 0.45}, "speed": 0.95, "sentence": 0.35},
+    # DAEMONS FOR RETROID POCKET 5+ (C-834): Father Christmas, deep and warm (the user's pick from three, 2026-12-24:
+    # "Sleigh Santa")
+    "sleigh": {"blend": {"am_santa": 0.8, "bm_george": 0.2}, "speed": 0.9, "sentence": 0.45, "pitch": -1.5,
+               "tone": "bass=g=4:f=140,alimiter=limit=0.89:level=disabled"},
 }
 BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eudaimon": "dawn", "unity": "whole",
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
-              "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone",
+              "glass": "near", "cardputer": "tinkerer", "kodedot": "lodestone", "retroid": "sleigh",
               "shadow": "sorcerer", "site": "clerk", "embodied": "workshop",
               "stream": "tutor", "sung": "keeper",
               "lore": "hearth", "daemicom": "badger", "familiars": "lamplight", "talismans": "quill"}
@@ -105,7 +109,7 @@ FILE = {"guide": "guide", "subtle": "the-subtle-layer", "hermetic": "the-vault-a
         "quick": "quick-start", "manual": "the-players-manual", "companion": "the-companion",
         "social": "playing-together", "tiiny": "a-bigger-mind", "etymology": "the-old-word",
         "origin": "the-origin-audio", "watch": "the-watch",
-        "glass": "the-glasses", "cardputer": "the-cardputers", "kodedot": "the-kode-dot",
+        "glass": "the-glasses", "cardputer": "the-cardputers", "kodedot": "the-kode-dot", "retroid": "the-retroid",
         "shadow": "the-spell-left-running", "site": "the-site", "embodied": "embodied",
         "stream": "the-stream", "sung": "sung-into-being",
         "lore": "the-lore-of-the-daemicom", "daemicom": "the-daemicom-user-manual",
@@ -186,6 +190,8 @@ MANUALS = {
                   f"The Cardputers. Your daemon under your fingers: the Cardputer, the A D V and the Zero. {DRAFTED}"),
     "kodedot": ("docs/manual-kodedot", "The Kode Dot",   # C-442: said as written, Code Dot
                 f"The Code Dot. Every routine in your pocket. {DRAFTED}"),
+    "retroid": ("docs/manual-retroid", "DAEMONS for Retroid Pocket 5+",   # C-834
+                f"Daemons for Rettroid Pocket Five Plus. A Christmas manual, read by Father Christmas. {DRAFTED}"),
     "shadow": ("docs/manual-shadow", "The Spell Left Running",   # T-606
                "The Spell Left Running. A Book of Shadows, in Seven Brooms. A draft, every word, until it is approved."),
     "site": ("docs/manual-eudaimonia", "The Site",   # EUDAIMONIA, the web site's manual
@@ -215,6 +221,12 @@ SPOKEN = {"cardputer": [
     (r"\bADV\b", "A D V"), (r"CC1101", "C C eleven oh one"), (r"LoRa-1262", "LoRa twelve sixty-two"),
     (r"ESP32-S3", "E S P 32 S 3"), (r"1750 mAh", "seventeen fifty milliamp hour"), (r"868/915", "868 or 915"),
     (r"240 x 135", "two forty by one thirty-five"), (r"320 x 170", "three twenty by one seventy")],
+    #  DAEMONS FOR RETROID POCKET 5+ (C-834): its buttons and its plus as they are spoken
+    "retroid": [
+    (r"Pocket 5\+", "Pocket Five Plus"), (r"Pocket 5\b", "Pocket Five"), (r"\bR2\b", "R two"), (r"\bL2\b", "L two"),
+    (r"`?\.gba`?", "dot G B Eigh"), (r"\bUSB\b", "U S B"), (r"\b24th\b", "twenty-fourth"), (r"\b25th\b", "twenty-fifth"),
+    (r"\bRetroid", "Rettroid"), (r"\b2026\b", "twenty twenty-six"),   # else "retro-ide"
+    (r"\bA(?=(?:\*\*)? (?:brings|means|play|on|while|and B)\b)", "Eigh")],         # the button, not the word: else "uh means yes"
     #  THE KODE DOT (C-442): Kode is said as code; its launcher, its tool and its chips as they are spoken
     "kodedot": [
     (r"`?firmware/kodedot/README\.md`?", "the README in that folder"), (r"`?firmware/kodedot/`?", "firmware, code dot"),
@@ -261,7 +273,7 @@ SPOKEN = {"cardputer": [
 #  first chapter is "The Kode Dot", said "The Code Dot"). THE CARDPUTERS was recorded with its spoken words as its marks,
 #  and keeps them until it is next recorded, so no recording goes out of date for this. THE SITE keeps "ARETE: what
 #  finishing earns" and "THE SITE" in its marks while the voice says ah-reh-TAY and you-dye-mo-NEE-ah
-WRITTEN_MARKS = {"kodedot", "site"}
+WRITTEN_MARKS = {"kodedot", "site", "retroid"}
 
 
 def spoken(book, t):

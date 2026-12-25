@@ -212,7 +212,31 @@ def site(a, b=None):
 """)
 
 
-KIND = {"gba": gba, "phone": phone, "watch": watch, "glasses": glasses, "link": link, "tiiny": tiiny, "scroll": scroll,
+def retroid(a, b=None):
+    """THE RETROID: a black handheld on its side, sticks and buttons either side of a wide screen; on it, snow, a lit fir,
+    REPAY in a red hat with its parcel, and ILLUSION (C-834, printed on Christmas Eve). A drawing: where the device's own
+    sticks and buttons sit is the device's."""
+    snow = "".join('<circle cx="%d" cy="%d" r="%g" fill="#fff"/>' % (98 + (i * 53) % 204, 66 + (i * 37) % 84, (1, 1.6, 2.2)[i % 3])
+                   for i in range(34))
+    return _svg(f"""
+<rect x="38" y="36" width="58" height="20" rx="9" fill="#34343c"/><rect x="304" y="36" width="58" height="20" rx="9" fill="#34343c"/>
+<rect x="4" y="46" width="392" height="166" rx="42" fill="#e9e4da"/><rect x="8" y="50" width="384" height="158" rx="39" fill="{INK}"/>
+<rect x="92" y="60" width="216" height="136" rx="5" fill="#223a5c"/>{snow}
+<path d="M92 164 Q150 148 206 164 T308 160 L308 191 Q308 196 303 196 L97 196 Q92 196 92 191z" fill="#f4f7fb"/>
+<path d="M200 82 l17 26 h-8 l14 22 h-10 l13 22 h-52 l13 -22 h-10 l14 -22 h-8z" fill="#2c8a52"/><rect x="196" y="152" width="8" height="10" fill="#6e4a26"/>
+<path d="M200 70 l3 7 7 .6 -5.400 4.700 1.700 7 -6.300 -3.800 -6.300 3.800 1.700 -7 -5.400 -4.700 7 -.6z" fill="#f2c14e"/>
+<g><circle cx="194" cy="110" r="2.6" fill="#ff6b61"/><circle cx="206" cy="118" r="2.6" fill="#f2c14e"/><circle cx="192" cy="134" r="2.6" fill="#7db2e8"/><circle cx="208" cy="142" r="2.6" fill="#ff6b61"/></g>
+{_sprite(a, 98, 106, 78)}
+<path d="M118 124 Q122 100 146 103 Q158 105 160 116 Q150 112 151 124z" fill="#d42a35"/><rect x="115" y="121" width="40" height="7" rx="3.500" fill="#fff"/><circle cx="161" cy="118" r="5" fill="#fff"/>
+{_sprite(b or a, 224, 102, 80)}
+<circle cx="50" cy="94" r="17" fill="#34343c"/><circle cx="50" cy="94" r="10" fill="#55555f"/>
+<g fill="#55555f"><rect x="31" y="149" width="38" height="12" rx="3"/><rect x="44" y="136" width="12" height="38" rx="3"/></g>
+<circle cx="350" cy="80" r="8" fill="#c5303a"/><circle cx="350" cy="110" r="8" fill="#c5303a"/><circle cx="335" cy="95" r="8" fill="#2c8a52"/><circle cx="365" cy="95" r="8" fill="#2c8a52"/>
+<circle cx="350" cy="155" r="17" fill="#34343c"/><circle cx="350" cy="155" r="10" fill="#55555f"/>
+""")
+
+
+KIND = {"retroid": retroid, "gba": gba, "phone": phone, "watch": watch, "glasses": glasses, "link": link, "tiiny": tiiny, "scroll": scroll,
         "cardputer": cardputer, "kodedot": kodedot, "body": body, "site": site}
 
 #  the cover's own colour, and what draws its device, for every book tools/manual.py prints with the game's cover
@@ -224,6 +248,7 @@ COVER = {"main": ("#3b2f66", "gba", ("CLUSTER",)), "quick": ("#6a4f22", "gba", (
          "cardputer": ("#7a3a16", "cardputer", ("PUNCHCARD",)),   # C-393
          "kodedot": ("#3a3f47", "kodedot", ("ANODE",)),   # C-442: graphite, the one grey cover
          "embodied": ("#1f4a3a", "body", ("ROVERBYTE",)),   # T-617: GROWTH's green, the line that ends in a body
+         "retroid": ("#8f1d26", "retroid", ("REPAY", "ILLUSION")),   # C-834: Christmas red, for FIR LIGHTS' two days
          "site": ("#5a4410", "site", ("PIPELINE",))}   # THE SITE: the site's own gold, darkened; never the dawn half's blue
 
 #  laid over each book's own manual.css: the cover in its colour, the device large, the small print still readable

@@ -937,12 +937,22 @@ def user_answer(rm, a, key, i, statuses, env=None, sessions=None, day=None):
     if not session:
         raise SystemExit("answer --user: only from the Claude session the user gave the answer in (there is no "
                          "CLAUDE_CODE_SESSION_ID here); anywhere else the user answers on THE DASHBOARD")
-    if env.get("CLAUDE_CODE_SESSION_ATTENDED") == "0":
-        raise SystemExit("answer --user: nobody is at this session, so nobody here gave an answer")
-    lock = Path(env.get("DAEMONS_HOME") or Path.home() / ".daemons") / "metronome" / f"{a.lane}.json"
+    if env.get("CLAUDE_CODE_SESSION_ATTENDED") == "0" or env.get("CLAUDE_CODE_HOST_SCHEDULED_RUN") == "1":
+        raise SystemExit("answer --user: nobody is at this session (a scheduled run, or unattended), so nobody here "
+                         "gave an answer")
+    locks = Path(env.get("DAEMONS_HOME") or Path.home() / ".daemons") / "metronome"
+    lock = locks / f"{a.lane}.json"
     if lock.exists():
         raise SystemExit(f"answer --user: THE METRONOME woke channel {a.lane} here and holds its lock ({lock}): a woken "
                          f"session has nobody to answer it")
+    for f in sorted(locks.glob("*.json")):   # woken as another channel than the --lane it passes
+        try:
+            held = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(held, dict) and held.get("session") == session:
+            raise SystemExit(f"answer --user: THE METRONOME woke this session as channel {f.stem} ({f}): a woken "
+                             f"session has nobody to answer it")
     if not a.how:
         raise SystemExit(f"answer --user: say how they gave it: --how {' or --how '.join(HOW_GIVEN)} "
                          f"({', '.join(HOW_GIVEN.values())})")
@@ -1390,7 +1400,8 @@ def mind(rm, hold=None, about=None, source=None, let_go=None, private=None):
         raise SystemExit("EUDAIMONIA can't keep a memory private yet, so it was let go")
     print(f"channel {rm.lane} has in mind ({len(held)}):" if held else f"channel {rm.lane} has nothing in mind")
     for h in held:
-        print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}")
+        print(f"  [{h['about'][:24]}] {h['words']}{' (private)' if h.get('private') else ''}"
+              f"{' (guests read it)' if (h.get('guests') or {}).get('read') == 'all' else ''}")
 
 
 # ---- T-776: the company's verbs (FRM/COMPANY.md). Each writes as its lane, whose key says which it is. ----

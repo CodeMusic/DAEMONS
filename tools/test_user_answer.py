@@ -3,6 +3,7 @@
 theirs. On fixtures: no PRAXIS, no network."""
 import argparse
 import io
+import json
 import os
 import sys
 import tempfile
@@ -161,6 +162,23 @@ class Refuses(unittest.TestCase):
         (Path(home) / "metronome").mkdir()
         (Path(home) / "metronome" / "ops.json").write_text("{}")
         self.refused(Run(issue(HOW_FAR), args("Merge once"), home=home), "THE METRONOME woke channel ops")
+
+    def test_a_scheduled_run(self):
+        self.refused(Run(issue(HOW_FAR), args("Merge once"), env={"CLAUDE_CODE_SESSION_ATTENDED": "1",
+                                                                  "CLAUDE_CODE_HOST_SCHEDULED_RUN": "1"}), "nobody is at")
+
+    def test_a_session_woken_as_another_channel(self):
+        home = tempfile.mkdtemp()
+        (Path(home) / "metronome").mkdir()
+        (Path(home) / "metronome" / "hub.json").write_text(json.dumps({"lane": "hub", "session": SESSION}))
+        self.refused(Run(issue(HOW_FAR), args("Merge once"), home=home), "woke this session as channel hub")
+
+    def test_another_sessions_lock_is_not_this_ones(self):
+        home = tempfile.mkdtemp()
+        (Path(home) / "metronome").mkdir()
+        (Path(home) / "metronome" / "hub.json").write_text(json.dumps({"lane": "hub", "session": "someone-else"}))
+        (Path(home) / "metronome" / "state.json").write_text("[]")
+        self.assertEqual(len(Run(issue(HOW_FAR), args("Merge once"), home=home)().wrote), 1)
 
     def test_without_saying_how(self):
         self.refused(Run(issue(HOW_FAR), args("Merge once", how=None)), "say how they gave it")

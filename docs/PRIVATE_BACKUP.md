@@ -34,6 +34,11 @@ It packs everything Syncthing shares, plus the cart dumps, roverbyteseer's live 
 into one 7-Zip archive encrypted with AES-256 (file names too), tests it, and keeps the newest twelve on the external
 drive in `DAEMONS PRIVATE ARCHIVE/`, beside a copy of the restore script and this page.
 
+Every night at 05:40, after the ROM archive, `tools/archive_copies.py --act` brings a second copy up to date on each other
+data drive listed in roverbyteseer's `~/.daemons/drives.json` (today IM1AC_DATA, on iM1ac), checks each new file by
+SHA-256 and re-reads everything once a month. It removes nothing, so that copy keeps the older weeks too. If the first
+drive is lost, restore from `ARCHIVES/DAEMONS PRIVATE ARCHIVE/` there. A new drive is one more entry in that file.
+
 The password is the one the user chose. It lives in roverbyteseer's keychain and nowhere else on disk. To put it
 there (once, typed by the user, on roverbyteseer):
 
