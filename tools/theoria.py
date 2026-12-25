@@ -30,7 +30,7 @@ EAR = "tiiny-hear"
 MOST = 4                                                    # takes of one line before the best of them is kept
 VENV = os.environ.get("THEORIA_PYTHON", os.path.expanduser("~/voice-clone-trial/venv/bin/python"))   # has chatterbox-tts
 SAMPLE = ("Good morning, everybody! It's a lovely day on the farm, and there's plenty to do. Shall we get started? I think we should.")
-NUMBERS = {"3": "three", "7": "seven", "9": "nine", "12": "twelve"}
+NUMBERS = {"3": "three", "7": "seven", "9": "nine", "12": "twelve", "15": "fifteen"}
 
 
 def named(speaker, text):
@@ -263,6 +263,36 @@ def hen(shape, size=1.0, loud=0.5):
     return loud * voice * env
 
 
+def sing(f, secs, size=1.0, loud=0.5):
+    """A hen holding a note: it scoops up to it, wavers a little, and lets go."""
+    t = np.linspace(0, 1, int(secs * SR))
+    at = f * np.interp(t, [0, .09, 1], [.86, 1, 1]) * (1 + 0.012 * np.sin(2 * np.pi * 7 * secs * t) * t)
+    buzz = 2 * ((np.cumsum(at) / SR) % 1) - 1 + rng.uniform(-1, 1, len(t)) * 0.12
+    voice = 0.7 * resonate(buzz, 1000 / size, 200) + 0.4 * resonate(buzz, 2100 / size, 300)
+    return loud * voice * np.minimum(1, t * 16) * np.minimum(1, (1 - t) * 6)
+
+
+def squeak(f, secs, loud=0.5):
+    """A dry hinge: thin, and catching as it turns."""
+    t = np.linspace(0, 1, int(secs * SR))
+    at = f * np.interp(t, [0, .15, .8, 1], [.95, 1, 1, 1.05])
+    phase = 2 * np.pi * np.cumsum(at) / SR
+    catch = 0.72 + 0.28 * np.sin(2 * np.pi * 31 * secs * t)
+    return loud * (np.sin(phase) + .6 * np.sin(2 * phase) + .45 * np.sin(3 * phase)) / 2 * catch * np.minimum(1, t * 12) * np.minimum(1, (1 - t) * 8)
+
+
+def choir():
+    """SONGMUSAI's tune: the gate gives the note, the hens take it up, and one comes in at the end."""
+    b, out = 60 / 150, [(0, squeak(note("D5"), 0.62, 0.6))]
+    line = [(2, 1, "D5"), (3, 1, "F#5"), (4, 1, "A5"), (5, 1, "F#5"), (6, 1, "G5"), (7, 1, "E5"), (8, 2, "D5"), (10, 1, "E5"), (11, 1, "F#5"), (12, 2, "D5")]
+    for at, beats, n in line:
+        for size, off, down in [(1, 0, 1), (.88, .02, 1), (1.2, .035, 2)]:
+            out.append((at * b + off, sing(note(n) / down, beats * b * 0.92, size, 0.3)))
+    for at, low in [(2, "D3"), (4, "A2"), (6, "G2"), (8, "D3"), (10, "A2"), (12, "D3")]:
+        out += [(at * b, pluck(note(low), 0.7, 0.2, 0.6)), ((at + 1) * b, tap())]
+    return mix(6.4, out + [(14.6 * b, hen("bwak", 1, 0.7))])
+
+
 def mix(secs, parts):
     out = np.zeros(int(secs * SR))
     for at, y in parts:
@@ -323,6 +353,8 @@ def sounds():
         "laugh": coop(1.7, 7, 0.16),
         "cheer": coop(2.2, 8, 0.4) * 0.8 + wings(2.2, 6),
         "hush": np.zeros(int(0.25 * SR)),
+        "squeak": mix(1.2, [(0, squeak(note("D5"), 0.62)), (0.72, squeak(note("D5"), 0.4, 0.4))]),
+        "choir": choir(),
     }
 
 
