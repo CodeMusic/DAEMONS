@@ -45304,7 +45304,7 @@
       {
        "id": 12,
        "name": "State",
-       "value": "*open, decided* ***STEP 1 CHECKED 2026-10-28***: *the iPad app builds for this Mac (xcodebuild -destination 'platform=macOS,arch=arm64,variant=Designed for iPad', after pod install regenerates ios/build/generated) and ran: launched by hand from a hand-made wrapper, it stayed up with no crash. That wrapper is not a way to ship it: Finder's Gatekeeper calls it damaged, so it was removed. To give the user an app they open like any other: TestFlight (an App Store Connect record and an archive uploaded; the user signs in and accepts the terms), or Xcode's own Run to My Mac (Designed for iPad) for development.* ***STEP 2 UPLOADED 2026-10-31***: *1.0.0 (930) uploaded to App Store Connect for TestFlight internal testing (Xcode Organizer, TestFlight Internal Only). On the way: the account's Program License Agreement had to be accepted first (it showed as expired Xcode sessions and an NSXMLParser 111 in the sign-in sheet); Apple requires NSHealthUpdateUsageDescription because of the HealthKit entitlement even though the app only reads, so app.json carries one (DRAFT); ios/Info.plist's CFBundleVersion (929) is the build number, and the next upload needs a higher one. dSYM warnings for React, ReactNativeDependencies and hermesvm are harmless. The CLI export (xcodebuild -exportArchive, destination upload) failed with an unexplained 'Copy failed' at packaging; Organizer worked. Installed on this Mac from TestFlight and paired with the hub 2026-10-31. **Pairing away from home takes the hub's MagicDNS name** (http://coremp135.<tailnet>.ts.net:4730): the tailnet IP (100.x) is refused by App Transport Security, which allows local networking and the ts.net exception but not a CGNAT address -- the Pair screen could say so. **Builds**: 930 and 931 went up as TestFlight Internal Only, which App Store Connect will not attach to the App Store version or give external testers; the external build, **1.0.0 (932), uploaded 2026-10-31** as a normal App Store Connect upload from Organizer, archived from a449dbc (C-256, C-257..C-260, C-263, C-264 without its menu-bar Help) in a separate clean worktree; next, CodeMusic External and Beta App Review. **933** (C-265, the buttons after leaving) and **934** (357b316: C-268 DEVELOPER MODE, C-269 </>, the MediaRecorder start fix, A on X and B on Z) uploaded 2026-11-01; 935 (9e31479) dropped before upload -- its card UI predates C-273's prophecies; **936** (0b1a012: C-264's Help-menu item and C-273's CARDS) archived and checked the same day, waiting for the user's upload. Each from a clean worktree, pod install run, its bundle checked for its changes (Hermes keeps strings with non-ASCII as UTF-16: search both encodings). 937 is archived by the controller session (41c6cb6, the user's request). **938** (53d48f1: C-275's </> tab) archived, checked and uploaded 2026-11-02. **939** (81cb2a6: C-276, PRINCIPLES OF MIND in CALLOW SCHOOL) archived 2026-11-03 in the main checkout (clean, no native changes since 938, so its pods held), its bundle checked for FULL TEXTBOOK, the PDF's name and the cover; uploaded by the user 2026-11-03 10:08. **940** (90e238a: C-277, LISTEN and SHARE inside every book with a recording, playing on with the screen locked) archived 2026-11-03 in the main checkout by the book-audio session (no native changes; UIBackgroundModes already held audio), its bundle checked for the-vault-audio, the professor's line and shouldPlayInBackground; in Organizer, waiting for the user's upload. An archive made by xcodebuild while Xcode is open may not show in Organizer until it is opened there (open -a Xcode <archive>) or Organizer is reopened. **941** (1a16ce8: C-279's widget order and moon, C-283's dream, C-284's DaemonsNight -- their Swift first compiled here, the widget from the worktree's targets/) archived and checked 2026-11-03, opened into Organizer, waiting for the user's upload. **942** (20e25ab: C-286..C-291, the app's layout refactor, JavaScript only) archived and checked 2026-11-04 for the app layout session, uploaded by the user the same day. **943** (5bfbf39: C-249's voice as MP3, the quick and slow thinkers, every voice kept on the phone with HEAR IT AGAIN; JavaScript only) archived and checked 2026-11-05 in the main checkout (both Info.plists 943; its bundle holds HEAR IT AGAIN and the quick thinker), opened into Organizer, waiting for the user's upload. **944** (3ac90dd: C-298 JOURNEY, GOALS and the JOURNAL with its one-page PDF; new native code, expo-print) archived and checked 2026-11-05 in a clean worktree (Info.plist 944; ExpoPrint.framework in the app; its bundle holds the JOURNAL's routes and words), opened in the Organizer for the user to upload; the next build is 945. **945** (e0be294: C-300/C-301 the widget's day key and JOURNEY, C-302's glass and fruit, on top of 944; new widget Swift) archived and checked 2026-11-05 in a clean worktree (app and DaemonWidget.appex both 945; the widget holds JourneyIntent, WakeIntent and TrainIntent; the bundle holds daemons://journey and the JOURNAL), opened in the Organizer for the user to upload -- it carries everything 944 does; Apple refused 945 (ITMS-90683): no NSPhotoLibraryUsageDescription (expo-file-system's legacy helpers reference PHPhotoLibrary) and no NSSpeechRecognitionUsageDescription (in app.json since C-280 but never in ios/'s Info.plist, which is not regenerated -- **a key added to app.json must be added to ios/DAEMONScompanion/Info.plist by hand too**). **946** (69cae8e: both strings, DRAFT) archived and checked 2026-11-05 (both strings in the app's Info.plist; app and widget 946), opened in the Organizer for the user to upload; the next build is 947. **947** (1a1a399: C-299's LISTEN for THE EUDAIMON LAYER and THE UNITY BOOK and the night half's fixed LISTEN, C-303's first-person entries, C-251's voices; JavaScript only) archived and checked 2026-11-06 in a clean worktree for the Hermetic Layer session (app and widget 947, both purpose strings; the bundle holds the-vault-audio-2 and -3), opened in the Organizer for the user to upload; the next build is 948. **948** (4b6143b: C-303's INDEX card and party card -- the sprite tapped tells of itself over its card -- and 101 more mouths; JavaScript only) archived and checked 2026-11-06 in a clean worktree (app and widget 948, both purpose strings; the bundle holds OwnVoiceOverlay and ShimmerArt), opened in the Organizer for the user to upload; the next build is 949. **949** (19f6e14: C-303's true-voice cache and the voices' generation with MAKE THE VOICES AGAIN, the play mark on the sprite, the name over the overlay, the recipes with the species' own voice first; JavaScript only) archived and checked 2026-11-06 in a clean worktree (app and widget 949, both purpose strings; the bundle holds voices/generation and Make the voices again), opened in the Organizer for the user to upload; the next build is 950. **950** (8dc77e1: 21 daemons' fronts redrawn, LODESTAR, REFLECTION and BASTET's streaks; JavaScript and art only) archived and checked 2026-11-06 in a clean worktree for the game session (app and widget 950, both purpose strings; the bundle's art matches 8dc77e1 byte for byte), opened in the Organizer for the user to upload; the next build is 951. **951** (0228c73 and on, through 0b6a659: the voices made in the background with ○ ◐ ● on the read button, a dream read whole, a journal chapter heard and EXPORT… as its PDF or its voice; JavaScript only) archived and checked 2026-11-07 (app and widget 951, both purpose strings; the bundle holds voices-making and Its voice (audio)), opened in the Organizer for the user to upload; the next build is 952. **955** (6ca400a: C-308's two tellings and lenses, on top of 954's C-307) archived 2026-11-08 in a clean worktree (app and widget 955, both purpose strings, every precompiled module in Frameworks/) and **uploaded from the command line**, the user's request: `xcodebuild -exportArchive` with method app-store-connect, destination upload, run as `env PATH=/usr/bin:/bin:/usr/sbin:/sbin xcodebuild ...`. **Its old 'Copy failed' was Homebrew's rsync**: Apple's /usr/bin/rsync (openrsync) starts the rsync on PATH as its server, /opt/homebrew/bin/rsync 3.3.0, which refuses -E ('--extended-attributes: unknown option'); with Homebrew off PATH it uploads. The next build is 956. **957** (2838abc: C-309 -- the library keeps its place through a refresh, the voice module in each book's look, the paragraph being said; JavaScript only) archived 2026-11-09 from a clean worktree after pod install as 956 (app and widget 956, both purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds library.book, NOW READING and being read aloud); App Store Connect refused 956 as already used -- **an upload of 956 not recorded here** -- so it went up from the command line with manageAppVersionAndBuildNumber true, and Xcode made it **957** (its distribution log says so). **958** (745762e: T-535's 39 item descriptions in our words, on top of 957; data only) archived 2026-11-09 from a clean worktree after pod install (app and widget 958, both purpose strings, the same Expo frameworks in Frameworks/; the bundle holds the new descriptions) and uploaded from the command line as 958. **The next build is 959**; **959** (1796edc: C-307's TRY IT, RECENT THOUGHTS and the hedge that covers a slow mind; C-310's MUSAI seasons; C-311's MUSAI faces; patches through v11.345.7; JavaScript and data only) archived 2026-11-10 from a clean worktree after pod install (the CocoaPods cache and DerivedData had been cleared: a full rebuild). The first run compiled, then failed placing the archive over a stray half-made DAEMONS-959.xcarchive (Info.plist only, 'Operation not permitted' inside the sandbox): removed, archived again outside the sandbox. App and widget 959, all nine purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds RECENT THOUGHTS, TRY IT, /api/mind/trace and AUTUMN; opened in the Organizer for the user to upload. **Uploaded 2026-11-10 09:22 from the command line** by the library session, which archived the same commit to the same path at the same time (two sessions archiving one number at once -- the half-made archive was that collision); do not upload 959 again. **961** (5035b15: 959 plus C-267's name -- DAEMONS.app, CFBundleName and executable DAEMONS, the archive's Organizer name DAEMONS) archived 2026-11-10 as 960 from a clean worktree after pod install (app and widget 960, both purpose strings, the Expo frameworks in Frameworks/); App Store Connect refused 960 as already used -- **an upload of 960 not recorded here, probably 959's archive sent from the Organizer, which renumbers a taken build by itself (likely how 956 went too)** -- so it went up from the command line with manageAppVersionAndBuildNumber true and Xcode made it **961**. The photo-library and Health purpose strings now say \"DAEMONS never ...\" (the user, 2026-11-10: \"Yes, rename it\"; app.json and ios/'s Info.plist by hand, DRAFT; first in 962); the local-network one keeps \"your DAEMONS companion on your computer\" -- it names the companion on the computer, not the app. **The next build is 962**; record every upload here, whoever makes it. **951 opens blank** (the user, 2026-11-07: white on the iPhone, grey on the Mac): the Mac app's log says \"Cannot find native module 'ExpoPrint'\" -- 951 was archived from the shared checkout, whose Pods were last installed 2026-11-01, before C-298 added expo-print, so ExpoPrint.framework was not in the app (948 and 950, from clean worktrees with pod install run, had it). **Run pod install before every archive, and check each precompiled module (pod install's 📦 list) is in the app's Frameworks/.** The shared checkout's pods were reinstalled the same day. **952** (55ce0fe: 951's work and C-304's lens) archived from a clean worktree after pod install (app and widget 952; ExpoPrint, ExpoFileSystem, ExpoFont, ExpoModulesCore and ExpoModulesWorklets all in Frameworks/), opened in the Organizer for the user to upload. **953** (27aaf6f: C-277's newer reading -- a kept book knows which reading it is and fetches a newer one; JavaScript only) archived 2026-11-07 from a clean worktree after pod install for the book-audio session (app and widget 953, all nine purpose strings; ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds 'A newer reading is out' and the UTF-16 'Fetching the newer reading'), opened in the Organizer for the user to upload; it carries everything 952 does. **The widget's number is the widget target's CURRENT_PROJECT_VERSION in ios/'s project.pbxproj, not an Info.plist**: set it too, or the widget archives as build 1. **954** (9414060: C-307 THE MIND -- every mind as one, hedged, the rings, an endpoint called from the phone; JavaScript only) archived 2026-11-08 from a clean worktree after pod install (app/ios is gitignored: copied in, as for phone builds), app and widget 954, all nine purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/, the bundle holds THE MIND, AN ENDPOINT OF YOUR OWN and mind.ring.; opened in the Organizer for the user to upload. The next build is 955. The disk ran down to 122 MB that day (iCloud downloading): archives 936-947 were deleted with the user's yes. An archive needs about 3 GB free while it builds (938 ended with under 1 GB left): archives 931-934, already uploaded, were deleted to make room. **963** (894d08f: C-280 (1)'s THE HUB'S ENDPOINTS, C-316's meetings from the phone and voice memos, C-317's streamed voice and its settings field; the microphone purpose string names meetings) archived 2026-11-10 as 962 from a clean worktree after pod install (app and widget 962, CFBundleName DAEMONS, the Expo frameworks in Frameworks/) and uploaded from the command line at the user's request; 962 was refused as already used (an upload nobody recorded, again), so it went with manageAppVersionAndBuildNumber true and Xcode made it **963**. **964** (7dde81d: C-318 WHAT'S NEW drawn from history with spans told by the house's mind, and its own notes -- whatsnew.py --write --build 964 run first; C-319 THE MIND AT WORK; JavaScript and data only) archived 2026-11-10 from a clean worktree after pod install (app and widget 964, both purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds THE MIND AT WORK, /api/whatsnew/digest and the UTF-16 TELL ME) and uploaded from the command line with manageAppVersionAndBuildNumber true at the user's request -- **it went up as 964**, unrenumbered. **966** (2e821d5: C-320 the LIBRARY as a bookcase, every book by its cover; C-321 THE COMPANION on the MANUALS shelf; THE TIINY's placeholders without the machine's name; whatsnew.py --write --build 965 run first) archived 2026-11-10 as 965 from a clean worktree after pod install (app and widget 965, the meetings microphone string, the six Expo frameworks with ExpoPrint and ExpoFileSystem; the bundle holds HISTORY AND STUDY in UTF-16 and DAEMONS-companion-manual.pdf) and uploaded from the command line (`env PATH=/usr/bin:/bin:/usr/sbin:/sbin xcodebuild -exportArchive`, manageAppVersionAndBuildNumber true) at the user's request; **965 was already taken -- a fourth unrecorded number -- so it went up as 966**, and its WHAT'S NEW notes say 965. **967** (161e336: C-313 THE DECK OF DAWN, C-314 seven dawns and KEPT IN THE APP, C-315 SYMBOL's letters on the cards, C-312 the aurora in the widget's sky; whatsnew.py --write --build 967 run first) archived 2026-11-11 from a clean worktree after pod install (app and widget 967, the six Expo frameworks; the bundle holds The Deck of Dawn, KEPT IN THE APP, /api/dawn/kept and /art/symbol/; the widget the aurora's lines) and uploaded from the command line with manageAppVersionAndBuildNumber true at the user's request -- **it went up as 967**, unrenumbered. DerivedData cleared before (3.3 GB free) and after. **968** (0ff6418: C-322's LISTEN in every MANUAL and in THE OLD WORD, T-533's THE ORIGIN OF A DAEMON, patches through v11.346.1; whatsnew.py --write --build 968 run first; JavaScript and data only) archived 2026-11-11 from a clean worktree after pod install for the book-audio session (app and widget 968, CFBundleName DAEMONS, the nine purpose strings as 967, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds the six new recordings' names and their lines), opened in the Organizer for the user to upload. **It showed in the Organizer as DAEMONScompanion** (the user, 2026-11-11): an archive's Organizer name is the scheme's, still DAEMONScompanion, and 964-967 had been renamed by hand after archiving (C-267) where 960, 962 and 968 were not; 968 renamed with `PlistBuddy -c 'Set :Name DAEMONS'` on the archive's Info.plist and reopened; **968 uploaded by the user 2026-11-11** (Organizer, 12:09 UTC, no warnings). **969** (591623e, the controller session's: C-288's iPad split, C-170's pairing QR, C-219/C-261, C-321) uploaded 12:57 UTC; **970** (1140ba2: adds C-323's voices and C-319 LATER) uploaded 13:13 UTC. 971's notes are committed (fbbaab9: C-254, C-313's dawn faces, C-326, C-327, C-337) and a worktree waits at ~/Projects/dc-971, not archived when the machine reset. The next build is 971; run `python3 server/tools/whatsnew.py --write --build 971` (done) and commit before archiving it, and **after archiving, set the archive's Name to DAEMONS** (`/usr/libexec/PlistBuddy -c 'Set :Name DAEMONS' <archive>/Info.plist`) before opening it in the Organizer. Uploads go through Organizer (xcodebuild -exportArchive fails with 'Copy failed'), from an archive path with no space in it (Organizer's 'DAEMONS 2' copy failed as 'not a valid path to an executable'). Privacy policy: PRIVACY.md.* ***969 uploaded 2026-11-11 as 969*** *(591623e: C-170's QR pairing -- the app reads the hub screen's daemons://pair link and pairs at once; THE COMPANION's cover; whatsnew for 969; archive named DAEMONS, app and widget 969, the six Expo frameworks; command-line upload, the distribution log reads cfBundleVersion 969). **970** (1140ba2: C-323, every voice from its speaker and context -- dreams in the daemon's voice, the journal and THE NOTEBOOK in the player's, each book its own; JavaScript only; whatsnew for 970) archived 2026-11-11 from a clean worktree after pod install (app/ios copied in), app and widget 970, CFBundleName DAEMONS, the six Expo frameworks; the bundle holds book:notebook, book:subtle, voices-making and Voice coming; archive Name set to DAEMONS and opened in the Organizer; **970 uploaded by the user 2026-11-11** (Organizer). **971** (fbbaab9: C-327's household social, C-254's look around the daemon's mind, C-324..C-326's watch and THE WATCH on the MANUALS shelf, C-313's dawn faces, C-337's phone named after pairing; whatsnew.py --write --build 971 run first; JavaScript and data only) archived 2026-11-11 from a clean worktree after pod install (a restart cut the first archive mid-compile; the second ran clean), app and widget 971, CFBundleName DAEMONS, the photo, speech and meetings-microphone strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds YOUR HOUSEHOLD, /api/mind/portal, /api/phone/name and THE MIND AT WORK; archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 971**, unrenumbered (its distribution log reads cfBundleVersion 971). The next free is 972.* ***972 uploaded 2026-11-11 as 972*** *(10be68b: 971 plus C-313's dawn faces' daemons, C-337 the phone's names in SETTINGS > THIS PHONE, C-334 sleep sounds; archive named DAEMONS, app and widget 972, the six Expo frameworks; command-line upload, the distribution log reads cfBundleVersion 972). A second 971 archive (3cbe9bd) was refused as a redundant upload and sits unused in the Organizer. **973** (df8da3a: C-338 THE EASEL and the persona of the day; whatsnew for 973) archived 2026-11-11 from a clean worktree after pod install (app/ios copied in), app and widget 973, the six Expo frameworks; the bundle holds THE EASEL, WHAT WAS ASKED, /api/paint and book:notebook; archive Name set to DAEMONS and opened in the Organizer; **973 uploaded by the user 2026-11-11** (Organizer). DerivedData cleared after (4.2 -> 6.2 GB free). The next free is 974.* ***974*** *claimed (ff1cdef: C-318 the header's button always WHAT'S NEW and the dialog over the whole app -- on GAME it was squeezed into the header; C-339 SET UP, with C-340's local cloud; C-344 panels hold still; C-226's GUARDIAN card; whatsnew for 974), archived 2026-11-11 from a clean worktree after pod install (app and widget 974, CFBundleName DAEMONS, the six Expo frameworks in Frameworks/); archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 974** (the distribution log reads cfBundleVersion 974). DerivedData cleared after (3.3 -> 5.6 GB free). The next free is 975.* ***975*** *(4d079ce: C-356 the DREAM JOURNAL and READ THE SIGNS, C-253 memory made at night with REMEMBERED's FORGET, C-338's persona in talk, C-357 THE SUBTLE LAYER lived, C-226 pieces 4-5, C-346, C-190's hub card, C-262's GLASSES on the shelf; whatsnew.py --write --build 975 run first; JavaScript and data only) archived 2026-11-12 from a clean worktree (~/Projects/dc-975) after pod install, app/ios copied in: app and widget 975, CFBundleName DAEMONS, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds DREAM JOURNAL, /api/journal/signs, SIGNS AND PATTERNS and /api/mind/forget; archive Name set to DAEMONS and opened in the Organizer, waiting for the user's upload. The next free is 976.* ***977 uploaded 2026-11-12 as 977*** *(e1f0134: C-349..C-355 -- THEME ACCENTS from the game, SETTINGS' tabs, the fork and the bowls, the month's colours, THE CALENDAR with expo-calendar (new native code: pod install installed ExpoCalendar; both NSCalendars purpose strings in ios/'s Info.plist by hand); C-354's and C-349's SET UP; C-221's link cable; whatsnew for 977). **975 and 976 were both already taken** -- 975's archive, sent from the command line with manageAppVersionAndBuildNumber, was refused as a redundant 976, uploads nobody recorded. Archived from a clean worktree after pod install, app and widget 977, CFBundleName DAEMONS, the six Expo frameworks, EventKit linked; the bundle holds THE CALENDAR, ACCENTS FROM THE GAME and /api/accents; archive Name set to DAEMONS, opened in the Organizer and uploaded from the command line (the distribution log reads 977). The next free is 978.* **Apple's processing refused 977 after the upload succeeded** (it never showed in TestFlight; the Organizer then called 977 taken): expo-calendar's native code references the Reminders API, so Apple requires NSRemindersUsageDescription and NSRemindersFullAccessUsageDescription even though the app never asks for reminders -- **a native module can bring purpose strings of its own: read `strings` of the binary for NS*UsageDescription and requestAccess calls before uploading.** ***978 uploaded 2026-11-12 as 978*** *(745975b: 977's work and both Reminders strings, 'DAEMONS never reads or changes your reminders', DRAFT, in app.json and by hand in ios/'s Info.plist; whatsnew for 978). App and widget 978, the calendar and reminders strings, the six Expo frameworks; archive Name DAEMONS, opened in the Organizer, uploaded from the command line (the distribution log reads 978). **979** (29d69c0: C-358 CREATIONS with covers, HOUSEHOLD, COMMUNITY and the exports; C-360 THE MESH -- phones lend their thinking, THIS PHONE IN THE MESH in THE MIND; C-361 THE ENGINE ROOM's CREATIONS; C-362 IT SINGS; with the other lanes' work since 978 (THE CALENDAR among it); whatsnew.py --write --build 979 run first, SET UP for C-358, C-360, C-362) archived 2026-11-14 from a clean worktree after pod install (app and widget 979, CFBundleName DAEMONS, the calendar, microphone and photo strings, the six Expo frameworks, ExpoCalendar compiled in; the bundle holds THIS PHONE IN THE MESH, /api/mesh/take, IT SINGS, /api/sing and PULSEENTRAIN); archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 979** (its distribution log reads cfBundleVersion 979). The next free is 980.* **982**, uploaded 2026-11-15 as 982 *(75cfbf2: since 981 -- C-360's THE MESH in THE MIND AT WORK, C-226's SAVE EVERYTHING as a file, game patches through v11.372.1; whatsnew.py --write --build 982 run first) archived from a clean worktree (~/Projects/dc-982) after pod install, app/ios copied in: app and widget 982, CFBundleName DAEMONS, 13 purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds THE MESH, /api/mesh, SAVE EVERYTHING and v11.372.1; archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 982** (its distribution log reads cfBundleVersion 982). The next free is 983.* **983**, uploaded 2026-11-16 as 983 *(abe8e07: since 982 -- C-384 the device's own save goes out, not aside; C-385 THE SYNESTHESIA and the twelve-tone months; C-386 creations from the day and month; C-251's voice bank; C-383 songs wait for the Tiiny's music; game patches through v11.376.1; whatsnew.py --write --build 983 run first, with C-364's SET UP from the auto-SYNC lane under C-364 and C-384) archived from a clean worktree (~/Projects/dc-983) after pod install, app/ios copied in: app and widget 983, CFBundleName DAEMONS, 13 purpose strings, the six Expo frameworks in Frameworks/; the bundle holds mirrorChoice, SYNESTHESIA, ONE SAVE, AND ITS TRAIL and v11.376.1; archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 983** (its distribution log reads cfBundleVersion 983). The disk ran to 1.4 GB free at the archive's end (a Simulator build beside it had failed for space): DerivedData cleared before the upload. The next free is 984.* ***WHAT'S NEW's SET UP (C-339)***: *before `whatsnew.py --write --build N`, add an entry to `server/data/whatsnew_setup.json` for each new ticket in the build that names a device, a server or a setting (its `about`, and `app/AGENTS.md`, give the format; every step DRAFT); the report names an entry no build mentions yet.* * ***The docs current (C-341)***: *after the notes, from DAEMONS run `python3 tools/releasedocs.py --companion --online` (app/AGENTS.md): fix every STALE line, write or file every CANDIDATE, publish each wiki that changed; a build never regenerates book audio.* The next free is 984.* **984**, uploaded 2026-11-16 as 984 *(e883891: since 983 -- C-389 away on Tailscale the phone reaches home on the tailnet before the relay, its voices and art from there; C-328 battles; C-332 the watch's music; C-335 UPDATE from the card; C-388 the Tiiny's base set; game through v11.379.1; whatsnew.py --write --build 984 run first; releasedocs --companion: 0 stale, 4 candidates filed as C-390) archived from ~/Projects/dc-984 after pod install: app and widget 984, 13 purpose strings, exported by the command line. The next free is 985.* **985**, uploaded 2026-11-16 as 985 *(dbc9f7c: since 984 -- C-392 the handheld's bridge names the board, never the phone (the Ultra showed STARR; its notes say C-391, the number it was committed under); game v11.380.1; the user asked for it on top of 984; releasedocs: 0 stale, its one CANDIDATE (CC1101) only the misnumbered commit) archived from ~/Projects/dc-985: app and widget 985, 13 purpose strings. The next free is 986; C-394's label goes in it.* **986**, uploaded 2026-11-16 as 986 *(8a0d4eb: since 985 -- C-393 THE CARDPUTERS on the MANUALS shelf and its LISTEN (the user asked, through the CARDPUTER manual lane, and confirmed here); C-394 each widget named for its phone; game v11.384.1; whatsnew.py --write --build 986 run first, its C-393 line written plain and 985's notes left as they were) archived from ~/Projects/dc-986 after pod install: app and widget 986, 13 purpose strings, the bundle holds the-cardputers and THE CARDPUTERS (the cover is served by the hub); exported by the command line, the distribution log reads 986. The next free is 987.* **987**, uploaded 2026-11-17 as 987 *(548a3ae: C-343 Sign in with Apple and C-345 the age check, the user's yes; C-396 THE COMPANION's shelf chapter; whatsnew 987 run first, 986's notes kept) archived from ~/Projects/dc-987 after pod install (DaemonsAgeRange, ExpoAppleAuthentication): app and widget 987, 13 purpose strings, signed with applesignin and declared-age-range (Xcode updated the App ID); exported by the command line, the distribution log reads 987. The next free is 988.* **988**, uploaded 2026-11-17 as 988 *(9e298e7: since 987 -- C-357 (6)-(9) SAME DRIVE, RECOGNITION, PROCESSES and THE MASK over the eyes; game v11.385.1 (T-565 menu sounds) and v11.386.1 (battle music and sounds); whatsnew.py --write --build 988 run first, releasedocs --companion 0 stale) archived from ~/Projects/dc-988 after pod install: app and widget 988, DAEMONS, six Expo frameworks, 13 purpose strings; the first uploads failed on an expired Xcode sign-in (401) and then App Store Connect's own 500s, and it went up on the retry half an hour later; the distribution log reads 988. The next free is 989.* **989**, uploaded 2026-11-18 as 989 *(6bc6c0f0: since 988 -- C-416 the widget follows the app, C-415 cares per daemon and its CARES switch, C-175 every LoRa chip and band, C-413 small covers in CREATIONS, C-398, C-400, C-402..C-405, C-407, C-412, game through v11.402.1; whatsnew.py --write --build 989 run first) archived from ~/Projects/dc-989 after pod install: app and widget 989, 13 purpose strings, signed with applesignin and declared-age-range; exported by the command line, the distribution log reads 989 (988 had been taken by another lane's upload). Recorded here 2026-11-19 from this ticket's note, so the mirror and WHAT'S NEW see it. The next free is 990.* **990**, uploaded 2026-11-19 as 990 *(9ad602c5: since 989 -- C-417 the widget's FEED and DRINK eaten and drunk in four stages beside the hop, C-418 TRAIN sings its part in the app and the widget (notes, static, binary back; the widget's TRAIN sings aloud), C-420 battle EXP three a day per daemon, songs.json, game through v11.407.1; whatsnew.py --write --build 990 run first, and whatsnew.py now skips a build's own notes commit; releasedocs --companion 0 stale) archived from ~/Projects/dc-990 after pod install: app and widget 990, DAEMONS, the five Expo frameworks, 13 purpose strings, applesignin and declared-age-range; the widget's new Swift (OwnSong, Provision) compiled here first; exported by the command line, the distribution log reads 990. The next free is 991.* **991**, uploaded 2026-11-20 as 991 *(3e628572: since 990 -- C-421 a CHALLENGE that waits, C-422 battles across homes through THE COMMONS, C-419 the INDEX sings, C-423 a battle's end sings, C-426 the Kode Dot's den, the game through v11.410.1; whatsnew.py --write --build 991 run first, releasedocs.py --companion 0 stale) archived from ~/Projects/dc-991 (origin/main) after pod install with Xcode 27.2: app and widget 991, CFBundleName DAEMONS, the five Expo frameworks, 13 purpose strings. Recorded here 2026-11-20 from this ticket's note.* **992** *is 991's archive uploaded a second time* (the export at 09:41, four minutes after the one at 09:37 that took 991: App Store Connect refused 991 as used and manageAppVersionAndBuildNumber renumbered it 992; the distribution logs read 991 and 992). The same code as 991, so it carries C-440's crash. *The next free is 993.* **993**, uploaded 2026-11-20 as 993 *(d337e5b3: since 991 -- C-440 the DAEMON tab's sub-tabs no longer crash: ITS SONG and the INDEX's SONG stop pausing a released player (76c07807), the user's \"Yes, build it\"; whatsnew.py --write --build 993 run first, releasedocs.py --companion 0 stale) archived from ~/Projects/dc-993, a clean worktree of origin/main (the shared checkout held another session's uncommitted PRAXIS and server work, none of it in this build), after pod install: app and widget 993, DAEMONS, the five Expo frameworks, 13 purpose strings, applesignin and declared-age-range; the JS bundle made in the worktree. Exported once; the distribution log reads 993. The next free is 994.* -- Lane app, 2026-11-22: **994**, uploaded 2026-11-22 as 994 *(4a311b5d: since 993 -- C-430 GOALS onto PRAXIS, C-435 PRAXIS's engine in daemons-praxis (0.4.0), C-431 sync between replicas, C-456 DREAM-BOOKS, C-455 the daemons' reviews, C-406 flash a board from THE ENGINE ROOM, C-469 WORKING MEMORY, C-442 THE KODE DOT's manual, the user's \"Yes, build 992\" (992 and 993 already taken); whatsnew.py --write --build 994 run first) archived from ~/Projects/dc-994, a clean worktree of origin/main (the shared checkout held another session's uncommitted api.ts, carry.ts and glass.cpp, none of it in this build), after pod install: app and widget 994, DAEMONS, the five Expo frameworks, 13 purpose strings (a framework names NSCalendarsWriteOnlyAccessUsageDescription, absent as in 993), the JS bundle made in the worktree. Exported once with the Homebrew-free PATH; the distribution log reads 994. The next free is 995.* **995**, uploaded 2026-11-22 as 995 *(8dfb611f: since 994 -- C-419 (3) PLAY FREELY summons (a seen daemon's opening, and it comes), C-470 your daemon and its refinement (the device last used, not the watch that polls), C-473 the watch asks the hub through the linked phone (ASK/ANSWER), C-432 JOURNAL, DREAM JOURNAL, TENDING and MEETINGS on PRAXIS with THE WEEK'S BALANCE, C-329 TWO VOICES, the game through v11.412.7; the user's \"Yes, build it\"; whatsnew.py --write --build 995 run first; releasedocs --companion: 1 STALE left (THE COMPANION manual lacks DreamBooks, Mentions, Balance -- proposed as its own session), as 994) archived from ~/Projects/dc-995, a clean worktree of origin/main (the shared checkout held another session's uncommitted PRAXIS and server work), after pod install: app and widget 995, DAEMONS, the five Expo frameworks, 13 purpose strings, applesignin and declared-age-range, the JS bundle made in the worktree. Exported once; the distribution log reads 995. The next free is 996.* -- Lane app, 2026-11-24: **996**, uploaded 2026-11-24 as 996 *(96e469cc, its notes 2a4e2f65: since 995 -- C-433 PRAXIS 6, C-432 PRAXIS 5, C-434 PRAXIS 7, C-428 the folders by domain, C-455 MENTIONS and the reviews, C-454 RESEARCH, C-474 and C-488 THE SPELL LEFT RUNNING, C-483 and C-484 DAEMON DREAMS, C-480 the daemon chooses its mind, C-496 GAME MANAGEMENT, C-499 THE ENGINE ROOM from away, C-506 drifts, C-517 THE BRAIN, the Tab5 and DAEMONS Server's docs; REVERIE C-550..C-555 is docs only so far; PRAXIS v0.5.0; the user's \"organize all the new stuff ... up to test flight\" through the Cardputer Zero session; whatsnew.py --write --build 996 with SET UP for C-480, C-496, C-499 (DRAFT)) archived from ~/Projects/dc-996, a clean worktree of origin/main 96e469cc, after pod install: app and widget 996, DAEMONS, the five Expo frameworks, 13 purpose strings (NSCalendarsWriteOnlyAccessUsageDescription absent as before). Exported once; the distribution log reads 996. The next free is 997.* -- Lane app, 2026-11-24: **997**, uploaded 2026-11-24 as 997 *(010100c0, its notes eb098cb2: since 996 -- C-551 the drift library renamed and sorted (SLEEP, MEDITATION, TINCTURES), C-518 THE BRAIN's nightly refactor, C-137 the Tab5 catches up; the user's \"make a test fight build please\"; whatsnew.py --write --build 997 run first) archived from ~/Projects/dc-997 (origin/main) after pod install, PRAXIS v0.5.0: app and widget 997, DAEMONS, the five Expo frameworks, 13 purpose strings. The first archive ran the disk out of space (ENOSPC) while the game lane's release_main built at the same moment; the second, alone, succeeded. Exported once; the distribution log reads 997. The next free is 998.* 998 archived 2026-11-28 at 3e65c32c (exported on roverbyteseer). 999 uploaded 2026-11-29 (ec81aacf; pod install, all 5 precompiled modules in Frameworks/, app and widget 999, exported once). Next free: 1000. -- Lane app, 2026-11-30: **1000**, uploaded 2026-11-30 as 1000 *(2762e735: since 999 -- C-629 the two tongues, C-631 NOTES, C-622 JOURNEY PROGRESSION, C-582, C-581, C-561, C-569; the user's \"make a TestFlight build so I can try it\"; whatsnew.py --write --build 1000 run first (it now reads four-digit builds and knows 998 3e65c32 and 999 ec81aac, recorded in prose)) archived from ~/Projects/dc-1000 (origin/main) after pod install: app and widget 1000, DAEMONS, the five Expo frameworks, purpose strings as before (write-only calendar absent as before). Exported once on roverbyteseer (its Xcode holds the account); the distribution log reads 1000. The next free is 1001.* -- Lane app, 2026-12-01: **1001**, uploaded 2026-12-01 as 1001 *(cbb7406f: since 1000 -- C-615 THE HOARD's manual chapter, README and wiki and its SET UP sheet (C-596), C-648, C-633 STORYBOOK, C-485, C-666, C-662; the user's \"make a TestFlight build with the HOARD docs\". Archiving on roverbyteseer compiled but codesign over ssh failed (errSecInternalComponent: the key's partition list needs a one-time allow at its console), so archived on the laptop from ~/Projects/dc-1001 once disk was free: app and widget 1001, DAEMONS, six Expo frameworks (ExpoPrint present), 13 purpose strings, the HOARD SET UP text in main.jsbundle. Exported once from the laptop with Homebrew off PATH; the distribution log reads 1001. The next free is 1002.* **1002**, uploaded 2026-12-01 as 1002 *(da2dccb9: since 1001 -- 65 commits (C-137, C-364, C-462, C-477, C-486, C-499, C-518, C-586, C-613, C-618, C-628, C-633, C-635, C-639, C-641, C-642, C-643, C-644, C-650, C-671, C-672, C-673, C-674, C-675, C-676, C-677, C-678, C-679, C-680, C-691, C-693, C-697, C-698, C-699, C-707, C-708, C-711); the native module expo-crypto (C-477) linked in, pod install run; the Bluetooth purpose string now names the Omi; the user: \"push the latest to test flight\". Archived on the laptop from ~/Projects/dc-1002 (Xcode's node path fixed for node@24's upgrade: app/ios/.xcode.env.local -> /opt/homebrew/opt/node@24/bin/node); exported once with Homebrew off PATH; the distribution log reads 1002. The next free is 1003.* **1017**, uploaded 2026-12-23 as 1017 *(51c5c9d3: since 1015 -- C-562 TWILIGHT with its heart rate and SET UP, C-277's LISTEN guard, and all merged to main. Archived on the laptop from ~/Projects/dc-1017; sent from Xcode's own window on the laptop at 00:17, Apple's answer: upload succeeded, no errors. The next free is 1018.)*"
+       "value": "*open, decided* ***STEP 1 CHECKED 2026-10-28***: *the iPad app builds for this Mac (xcodebuild -destination 'platform=macOS,arch=arm64,variant=Designed for iPad', after pod install regenerates ios/build/generated) and ran: launched by hand from a hand-made wrapper, it stayed up with no crash. That wrapper is not a way to ship it: Finder's Gatekeeper calls it damaged, so it was removed. To give the user an app they open like any other: TestFlight (an App Store Connect record and an archive uploaded; the user signs in and accepts the terms), or Xcode's own Run to My Mac (Designed for iPad) for development.* ***STEP 2 UPLOADED 2026-10-31***: *1.0.0 (930) uploaded to App Store Connect for TestFlight internal testing (Xcode Organizer, TestFlight Internal Only). On the way: the account's Program License Agreement had to be accepted first (it showed as expired Xcode sessions and an NSXMLParser 111 in the sign-in sheet); Apple requires NSHealthUpdateUsageDescription because of the HealthKit entitlement even though the app only reads, so app.json carries one (DRAFT); ios/Info.plist's CFBundleVersion (929) is the build number, and the next upload needs a higher one. dSYM warnings for React, ReactNativeDependencies and hermesvm are harmless. The CLI export (xcodebuild -exportArchive, destination upload) failed with an unexplained 'Copy failed' at packaging; Organizer worked. Installed on this Mac from TestFlight and paired with the hub 2026-10-31. **Pairing away from home takes the hub's MagicDNS name** (http://coremp135.<tailnet>.ts.net:4730): the tailnet IP (100.x) is refused by App Transport Security, which allows local networking and the ts.net exception but not a CGNAT address -- the Pair screen could say so. **Builds**: 930 and 931 went up as TestFlight Internal Only, which App Store Connect will not attach to the App Store version or give external testers; the external build, **1.0.0 (932), uploaded 2026-10-31** as a normal App Store Connect upload from Organizer, archived from a449dbc (C-256, C-257..C-260, C-263, C-264 without its menu-bar Help) in a separate clean worktree; next, CodeMusic External and Beta App Review. **933** (C-265, the buttons after leaving) and **934** (357b316: C-268 DEVELOPER MODE, C-269 </>, the MediaRecorder start fix, A on X and B on Z) uploaded 2026-11-01; 935 (9e31479) dropped before upload -- its card UI predates C-273's prophecies; **936** (0b1a012: C-264's Help-menu item and C-273's CARDS) archived and checked the same day, waiting for the user's upload. Each from a clean worktree, pod install run, its bundle checked for its changes (Hermes keeps strings with non-ASCII as UTF-16: search both encodings). 937 is archived by the controller session (41c6cb6, the user's request). **938** (53d48f1: C-275's </> tab) archived, checked and uploaded 2026-11-02. **939** (81cb2a6: C-276, PRINCIPLES OF MIND in CALLOW SCHOOL) archived 2026-11-03 in the main checkout (clean, no native changes since 938, so its pods held), its bundle checked for FULL TEXTBOOK, the PDF's name and the cover; uploaded by the user 2026-11-03 10:08. **940** (90e238a: C-277, LISTEN and SHARE inside every book with a recording, playing on with the screen locked) archived 2026-11-03 in the main checkout by the book-audio session (no native changes; UIBackgroundModes already held audio), its bundle checked for the-vault-audio, the professor's line and shouldPlayInBackground; in Organizer, waiting for the user's upload. An archive made by xcodebuild while Xcode is open may not show in Organizer until it is opened there (open -a Xcode <archive>) or Organizer is reopened. **941** (1a16ce8: C-279's widget order and moon, C-283's dream, C-284's DaemonsNight -- their Swift first compiled here, the widget from the worktree's targets/) archived and checked 2026-11-03, opened into Organizer, waiting for the user's upload. **942** (20e25ab: C-286..C-291, the app's layout refactor, JavaScript only) archived and checked 2026-11-04 for the app layout session, uploaded by the user the same day. **943** (5bfbf39: C-249's voice as MP3, the quick and slow thinkers, every voice kept on the phone with HEAR IT AGAIN; JavaScript only) archived and checked 2026-11-05 in the main checkout (both Info.plists 943; its bundle holds HEAR IT AGAIN and the quick thinker), opened into Organizer, waiting for the user's upload. **944** (3ac90dd: C-298 JOURNEY, GOALS and the JOURNAL with its one-page PDF; new native code, expo-print) archived and checked 2026-11-05 in a clean worktree (Info.plist 944; ExpoPrint.framework in the app; its bundle holds the JOURNAL's routes and words), opened in the Organizer for the user to upload; the next build is 945. **945** (e0be294: C-300/C-301 the widget's day key and JOURNEY, C-302's glass and fruit, on top of 944; new widget Swift) archived and checked 2026-11-05 in a clean worktree (app and DaemonWidget.appex both 945; the widget holds JourneyIntent, WakeIntent and TrainIntent; the bundle holds daemons://journey and the JOURNAL), opened in the Organizer for the user to upload -- it carries everything 944 does; Apple refused 945 (ITMS-90683): no NSPhotoLibraryUsageDescription (expo-file-system's legacy helpers reference PHPhotoLibrary) and no NSSpeechRecognitionUsageDescription (in app.json since C-280 but never in ios/'s Info.plist, which is not regenerated -- **a key added to app.json must be added to ios/DAEMONScompanion/Info.plist by hand too**). **946** (69cae8e: both strings, DRAFT) archived and checked 2026-11-05 (both strings in the app's Info.plist; app and widget 946), opened in the Organizer for the user to upload; the next build is 947. **947** (1a1a399: C-299's LISTEN for THE EUDAIMON LAYER and THE UNITY BOOK and the night half's fixed LISTEN, C-303's first-person entries, C-251's voices; JavaScript only) archived and checked 2026-11-06 in a clean worktree for the Hermetic Layer session (app and widget 947, both purpose strings; the bundle holds the-vault-audio-2 and -3), opened in the Organizer for the user to upload; the next build is 948. **948** (4b6143b: C-303's INDEX card and party card -- the sprite tapped tells of itself over its card -- and 101 more mouths; JavaScript only) archived and checked 2026-11-06 in a clean worktree (app and widget 948, both purpose strings; the bundle holds OwnVoiceOverlay and ShimmerArt), opened in the Organizer for the user to upload; the next build is 949. **949** (19f6e14: C-303's true-voice cache and the voices' generation with MAKE THE VOICES AGAIN, the play mark on the sprite, the name over the overlay, the recipes with the species' own voice first; JavaScript only) archived and checked 2026-11-06 in a clean worktree (app and widget 949, both purpose strings; the bundle holds voices/generation and Make the voices again), opened in the Organizer for the user to upload; the next build is 950. **950** (8dc77e1: 21 daemons' fronts redrawn, LODESTAR, REFLECTION and BASTET's streaks; JavaScript and art only) archived and checked 2026-11-06 in a clean worktree for the game session (app and widget 950, both purpose strings; the bundle's art matches 8dc77e1 byte for byte), opened in the Organizer for the user to upload; the next build is 951. **951** (0228c73 and on, through 0b6a659: the voices made in the background with ○ ◐ ● on the read button, a dream read whole, a journal chapter heard and EXPORT… as its PDF or its voice; JavaScript only) archived and checked 2026-11-07 (app and widget 951, both purpose strings; the bundle holds voices-making and Its voice (audio)), opened in the Organizer for the user to upload; the next build is 952. **955** (6ca400a: C-308's two tellings and lenses, on top of 954's C-307) archived 2026-11-08 in a clean worktree (app and widget 955, both purpose strings, every precompiled module in Frameworks/) and **uploaded from the command line**, the user's request: `xcodebuild -exportArchive` with method app-store-connect, destination upload, run as `env PATH=/usr/bin:/bin:/usr/sbin:/sbin xcodebuild ...`. **Its old 'Copy failed' was Homebrew's rsync**: Apple's /usr/bin/rsync (openrsync) starts the rsync on PATH as its server, /opt/homebrew/bin/rsync 3.3.0, which refuses -E ('--extended-attributes: unknown option'); with Homebrew off PATH it uploads. The next build is 956. **957** (2838abc: C-309 -- the library keeps its place through a refresh, the voice module in each book's look, the paragraph being said; JavaScript only) archived 2026-11-09 from a clean worktree after pod install as 956 (app and widget 956, both purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds library.book, NOW READING and being read aloud); App Store Connect refused 956 as already used -- **an upload of 956 not recorded here** -- so it went up from the command line with manageAppVersionAndBuildNumber true, and Xcode made it **957** (its distribution log says so). **958** (745762e: T-535's 39 item descriptions in our words, on top of 957; data only) archived 2026-11-09 from a clean worktree after pod install (app and widget 958, both purpose strings, the same Expo frameworks in Frameworks/; the bundle holds the new descriptions) and uploaded from the command line as 958. **The next build is 959**; **959** (1796edc: C-307's TRY IT, RECENT THOUGHTS and the hedge that covers a slow mind; C-310's MUSAI seasons; C-311's MUSAI faces; patches through v11.345.7; JavaScript and data only) archived 2026-11-10 from a clean worktree after pod install (the CocoaPods cache and DerivedData had been cleared: a full rebuild). The first run compiled, then failed placing the archive over a stray half-made DAEMONS-959.xcarchive (Info.plist only, 'Operation not permitted' inside the sandbox): removed, archived again outside the sandbox. App and widget 959, all nine purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds RECENT THOUGHTS, TRY IT, /api/mind/trace and AUTUMN; opened in the Organizer for the user to upload. **Uploaded 2026-11-10 09:22 from the command line** by the library session, which archived the same commit to the same path at the same time (two sessions archiving one number at once -- the half-made archive was that collision); do not upload 959 again. **961** (5035b15: 959 plus C-267's name -- DAEMONS.app, CFBundleName and executable DAEMONS, the archive's Organizer name DAEMONS) archived 2026-11-10 as 960 from a clean worktree after pod install (app and widget 960, both purpose strings, the Expo frameworks in Frameworks/); App Store Connect refused 960 as already used -- **an upload of 960 not recorded here, probably 959's archive sent from the Organizer, which renumbers a taken build by itself (likely how 956 went too)** -- so it went up from the command line with manageAppVersionAndBuildNumber true and Xcode made it **961**. The photo-library and Health purpose strings now say \"DAEMONS never ...\" (the user, 2026-11-10: \"Yes, rename it\"; app.json and ios/'s Info.plist by hand, DRAFT; first in 962); the local-network one keeps \"your DAEMONS companion on your computer\" -- it names the companion on the computer, not the app. **The next build is 962**; record every upload here, whoever makes it. **951 opens blank** (the user, 2026-11-07: white on the iPhone, grey on the Mac): the Mac app's log says \"Cannot find native module 'ExpoPrint'\" -- 951 was archived from the shared checkout, whose Pods were last installed 2026-11-01, before C-298 added expo-print, so ExpoPrint.framework was not in the app (948 and 950, from clean worktrees with pod install run, had it). **Run pod install before every archive, and check each precompiled module (pod install's 📦 list) is in the app's Frameworks/.** The shared checkout's pods were reinstalled the same day. **952** (55ce0fe: 951's work and C-304's lens) archived from a clean worktree after pod install (app and widget 952; ExpoPrint, ExpoFileSystem, ExpoFont, ExpoModulesCore and ExpoModulesWorklets all in Frameworks/), opened in the Organizer for the user to upload. **953** (27aaf6f: C-277's newer reading -- a kept book knows which reading it is and fetches a newer one; JavaScript only) archived 2026-11-07 from a clean worktree after pod install for the book-audio session (app and widget 953, all nine purpose strings; ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds 'A newer reading is out' and the UTF-16 'Fetching the newer reading'), opened in the Organizer for the user to upload; it carries everything 952 does. **The widget's number is the widget target's CURRENT_PROJECT_VERSION in ios/'s project.pbxproj, not an Info.plist**: set it too, or the widget archives as build 1. **954** (9414060: C-307 THE MIND -- every mind as one, hedged, the rings, an endpoint called from the phone; JavaScript only) archived 2026-11-08 from a clean worktree after pod install (app/ios is gitignored: copied in, as for phone builds), app and widget 954, all nine purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/, the bundle holds THE MIND, AN ENDPOINT OF YOUR OWN and mind.ring.; opened in the Organizer for the user to upload. The next build is 955. The disk ran down to 122 MB that day (iCloud downloading): archives 936-947 were deleted with the user's yes. An archive needs about 3 GB free while it builds (938 ended with under 1 GB left): archives 931-934, already uploaded, were deleted to make room. **963** (894d08f: C-280 (1)'s THE HUB'S ENDPOINTS, C-316's meetings from the phone and voice memos, C-317's streamed voice and its settings field; the microphone purpose string names meetings) archived 2026-11-10 as 962 from a clean worktree after pod install (app and widget 962, CFBundleName DAEMONS, the Expo frameworks in Frameworks/) and uploaded from the command line at the user's request; 962 was refused as already used (an upload nobody recorded, again), so it went with manageAppVersionAndBuildNumber true and Xcode made it **963**. **964** (7dde81d: C-318 WHAT'S NEW drawn from history with spans told by the house's mind, and its own notes -- whatsnew.py --write --build 964 run first; C-319 THE MIND AT WORK; JavaScript and data only) archived 2026-11-10 from a clean worktree after pod install (app and widget 964, both purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds THE MIND AT WORK, /api/whatsnew/digest and the UTF-16 TELL ME) and uploaded from the command line with manageAppVersionAndBuildNumber true at the user's request -- **it went up as 964**, unrenumbered. **966** (2e821d5: C-320 the LIBRARY as a bookcase, every book by its cover; C-321 THE COMPANION on the MANUALS shelf; THE TIINY's placeholders without the machine's name; whatsnew.py --write --build 965 run first) archived 2026-11-10 as 965 from a clean worktree after pod install (app and widget 965, the meetings microphone string, the six Expo frameworks with ExpoPrint and ExpoFileSystem; the bundle holds HISTORY AND STUDY in UTF-16 and DAEMONS-companion-manual.pdf) and uploaded from the command line (`env PATH=/usr/bin:/bin:/usr/sbin:/sbin xcodebuild -exportArchive`, manageAppVersionAndBuildNumber true) at the user's request; **965 was already taken -- a fourth unrecorded number -- so it went up as 966**, and its WHAT'S NEW notes say 965. **967** (161e336: C-313 THE DECK OF DAWN, C-314 seven dawns and KEPT IN THE APP, C-315 SYMBOL's letters on the cards, C-312 the aurora in the widget's sky; whatsnew.py --write --build 967 run first) archived 2026-11-11 from a clean worktree after pod install (app and widget 967, the six Expo frameworks; the bundle holds The Deck of Dawn, KEPT IN THE APP, /api/dawn/kept and /art/symbol/; the widget the aurora's lines) and uploaded from the command line with manageAppVersionAndBuildNumber true at the user's request -- **it went up as 967**, unrenumbered. DerivedData cleared before (3.3 GB free) and after. **968** (0ff6418: C-322's LISTEN in every MANUAL and in THE OLD WORD, T-533's THE ORIGIN OF A DAEMON, patches through v11.346.1; whatsnew.py --write --build 968 run first; JavaScript and data only) archived 2026-11-11 from a clean worktree after pod install for the book-audio session (app and widget 968, CFBundleName DAEMONS, the nine purpose strings as 967, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds the six new recordings' names and their lines), opened in the Organizer for the user to upload. **It showed in the Organizer as DAEMONScompanion** (the user, 2026-11-11): an archive's Organizer name is the scheme's, still DAEMONScompanion, and 964-967 had been renamed by hand after archiving (C-267) where 960, 962 and 968 were not; 968 renamed with `PlistBuddy -c 'Set :Name DAEMONS'` on the archive's Info.plist and reopened; **968 uploaded by the user 2026-11-11** (Organizer, 12:09 UTC, no warnings). **969** (591623e, the controller session's: C-288's iPad split, C-170's pairing QR, C-219/C-261, C-321) uploaded 12:57 UTC; **970** (1140ba2: adds C-323's voices and C-319 LATER) uploaded 13:13 UTC. 971's notes are committed (fbbaab9: C-254, C-313's dawn faces, C-326, C-327, C-337) and a worktree waits at ~/Projects/dc-971, not archived when the machine reset. The next build is 971; run `python3 server/tools/whatsnew.py --write --build 971` (done) and commit before archiving it, and **after archiving, set the archive's Name to DAEMONS** (`/usr/libexec/PlistBuddy -c 'Set :Name DAEMONS' <archive>/Info.plist`) before opening it in the Organizer. Uploads go through Organizer (xcodebuild -exportArchive fails with 'Copy failed'), from an archive path with no space in it (Organizer's 'DAEMONS 2' copy failed as 'not a valid path to an executable'). Privacy policy: PRIVACY.md.* ***969 uploaded 2026-11-11 as 969*** *(591623e: C-170's QR pairing -- the app reads the hub screen's daemons://pair link and pairs at once; THE COMPANION's cover; whatsnew for 969; archive named DAEMONS, app and widget 969, the six Expo frameworks; command-line upload, the distribution log reads cfBundleVersion 969). **970** (1140ba2: C-323, every voice from its speaker and context -- dreams in the daemon's voice, the journal and THE NOTEBOOK in the player's, each book its own; JavaScript only; whatsnew for 970) archived 2026-11-11 from a clean worktree after pod install (app/ios copied in), app and widget 970, CFBundleName DAEMONS, the six Expo frameworks; the bundle holds book:notebook, book:subtle, voices-making and Voice coming; archive Name set to DAEMONS and opened in the Organizer; **970 uploaded by the user 2026-11-11** (Organizer). **971** (fbbaab9: C-327's household social, C-254's look around the daemon's mind, C-324..C-326's watch and THE WATCH on the MANUALS shelf, C-313's dawn faces, C-337's phone named after pairing; whatsnew.py --write --build 971 run first; JavaScript and data only) archived 2026-11-11 from a clean worktree after pod install (a restart cut the first archive mid-compile; the second ran clean), app and widget 971, CFBundleName DAEMONS, the photo, speech and meetings-microphone strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds YOUR HOUSEHOLD, /api/mind/portal, /api/phone/name and THE MIND AT WORK; archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 971**, unrenumbered (its distribution log reads cfBundleVersion 971). The next free is 972.* ***972 uploaded 2026-11-11 as 972*** *(10be68b: 971 plus C-313's dawn faces' daemons, C-337 the phone's names in SETTINGS > THIS PHONE, C-334 sleep sounds; archive named DAEMONS, app and widget 972, the six Expo frameworks; command-line upload, the distribution log reads cfBundleVersion 972). A second 971 archive (3cbe9bd) was refused as a redundant upload and sits unused in the Organizer. **973** (df8da3a: C-338 THE EASEL and the persona of the day; whatsnew for 973) archived 2026-11-11 from a clean worktree after pod install (app/ios copied in), app and widget 973, the six Expo frameworks; the bundle holds THE EASEL, WHAT WAS ASKED, /api/paint and book:notebook; archive Name set to DAEMONS and opened in the Organizer; **973 uploaded by the user 2026-11-11** (Organizer). DerivedData cleared after (4.2 -> 6.2 GB free). The next free is 974.* ***974*** *claimed (ff1cdef: C-318 the header's button always WHAT'S NEW and the dialog over the whole app -- on GAME it was squeezed into the header; C-339 SET UP, with C-340's local cloud; C-344 panels hold still; C-226's GUARDIAN card; whatsnew for 974), archived 2026-11-11 from a clean worktree after pod install (app and widget 974, CFBundleName DAEMONS, the six Expo frameworks in Frameworks/); archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 974** (the distribution log reads cfBundleVersion 974). DerivedData cleared after (3.3 -> 5.6 GB free). The next free is 975.* ***975*** *(4d079ce: C-356 the DREAM JOURNAL and READ THE SIGNS, C-253 memory made at night with REMEMBERED's FORGET, C-338's persona in talk, C-357 THE SUBTLE LAYER lived, C-226 pieces 4-5, C-346, C-190's hub card, C-262's GLASSES on the shelf; whatsnew.py --write --build 975 run first; JavaScript and data only) archived 2026-11-12 from a clean worktree (~/Projects/dc-975) after pod install, app/ios copied in: app and widget 975, CFBundleName DAEMONS, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds DREAM JOURNAL, /api/journal/signs, SIGNS AND PATTERNS and /api/mind/forget; archive Name set to DAEMONS and opened in the Organizer, waiting for the user's upload. The next free is 976.* ***977 uploaded 2026-11-12 as 977*** *(e1f0134: C-349..C-355 -- THEME ACCENTS from the game, SETTINGS' tabs, the fork and the bowls, the month's colours, THE CALENDAR with expo-calendar (new native code: pod install installed ExpoCalendar; both NSCalendars purpose strings in ios/'s Info.plist by hand); C-354's and C-349's SET UP; C-221's link cable; whatsnew for 977). **975 and 976 were both already taken** -- 975's archive, sent from the command line with manageAppVersionAndBuildNumber, was refused as a redundant 976, uploads nobody recorded. Archived from a clean worktree after pod install, app and widget 977, CFBundleName DAEMONS, the six Expo frameworks, EventKit linked; the bundle holds THE CALENDAR, ACCENTS FROM THE GAME and /api/accents; archive Name set to DAEMONS, opened in the Organizer and uploaded from the command line (the distribution log reads 977). The next free is 978.* **Apple's processing refused 977 after the upload succeeded** (it never showed in TestFlight; the Organizer then called 977 taken): expo-calendar's native code references the Reminders API, so Apple requires NSRemindersUsageDescription and NSRemindersFullAccessUsageDescription even though the app never asks for reminders -- **a native module can bring purpose strings of its own: read `strings` of the binary for NS*UsageDescription and requestAccess calls before uploading.** ***978 uploaded 2026-11-12 as 978*** *(745975b: 977's work and both Reminders strings, 'DAEMONS never reads or changes your reminders', DRAFT, in app.json and by hand in ios/'s Info.plist; whatsnew for 978). App and widget 978, the calendar and reminders strings, the six Expo frameworks; archive Name DAEMONS, opened in the Organizer, uploaded from the command line (the distribution log reads 978). **979** (29d69c0: C-358 CREATIONS with covers, HOUSEHOLD, COMMUNITY and the exports; C-360 THE MESH -- phones lend their thinking, THIS PHONE IN THE MESH in THE MIND; C-361 THE ENGINE ROOM's CREATIONS; C-362 IT SINGS; with the other lanes' work since 978 (THE CALENDAR among it); whatsnew.py --write --build 979 run first, SET UP for C-358, C-360, C-362) archived 2026-11-14 from a clean worktree after pod install (app and widget 979, CFBundleName DAEMONS, the calendar, microphone and photo strings, the six Expo frameworks, ExpoCalendar compiled in; the bundle holds THIS PHONE IN THE MESH, /api/mesh/take, IT SINGS, /api/sing and PULSEENTRAIN); archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 979** (its distribution log reads cfBundleVersion 979). The next free is 980.* **982**, uploaded 2026-11-15 as 982 *(75cfbf2: since 981 -- C-360's THE MESH in THE MIND AT WORK, C-226's SAVE EVERYTHING as a file, game patches through v11.372.1; whatsnew.py --write --build 982 run first) archived from a clean worktree (~/Projects/dc-982) after pod install, app/ios copied in: app and widget 982, CFBundleName DAEMONS, 13 purpose strings, ExpoFileSystem, ExpoFont, ExpoModulesCore, ExpoModulesJSI, ExpoModulesWorklets and ExpoPrint in Frameworks/; the bundle holds THE MESH, /api/mesh, SAVE EVERYTHING and v11.372.1; archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 982** (its distribution log reads cfBundleVersion 982). The next free is 983.* **983**, uploaded 2026-11-16 as 983 *(abe8e07: since 982 -- C-384 the device's own save goes out, not aside; C-385 THE SYNESTHESIA and the twelve-tone months; C-386 creations from the day and month; C-251's voice bank; C-383 songs wait for the Tiiny's music; game patches through v11.376.1; whatsnew.py --write --build 983 run first, with C-364's SET UP from the auto-SYNC lane under C-364 and C-384) archived from a clean worktree (~/Projects/dc-983) after pod install, app/ios copied in: app and widget 983, CFBundleName DAEMONS, 13 purpose strings, the six Expo frameworks in Frameworks/; the bundle holds mirrorChoice, SYNESTHESIA, ONE SAVE, AND ITS TRAIL and v11.376.1; archive Name set to DAEMONS; **uploaded from the command line at the user's request with manageAppVersionAndBuildNumber true -- it went up as 983** (its distribution log reads cfBundleVersion 983). The disk ran to 1.4 GB free at the archive's end (a Simulator build beside it had failed for space): DerivedData cleared before the upload. The next free is 984.* ***WHAT'S NEW's SET UP (C-339)***: *before `whatsnew.py --write --build N`, add an entry to `server/data/whatsnew_setup.json` for each new ticket in the build that names a device, a server or a setting (its `about`, and `app/AGENTS.md`, give the format; every step DRAFT); the report names an entry no build mentions yet.* * ***The docs current (C-341)***: *after the notes, from DAEMONS run `python3 tools/releasedocs.py --companion --online` (app/AGENTS.md): fix every STALE line, write or file every CANDIDATE, publish each wiki that changed; a build never regenerates book audio.* The next free is 984.* **984**, uploaded 2026-11-16 as 984 *(e883891: since 983 -- C-389 away on Tailscale the phone reaches home on the tailnet before the relay, its voices and art from there; C-328 battles; C-332 the watch's music; C-335 UPDATE from the card; C-388 the Tiiny's base set; game through v11.379.1; whatsnew.py --write --build 984 run first; releasedocs --companion: 0 stale, 4 candidates filed as C-390) archived from ~/Projects/dc-984 after pod install: app and widget 984, 13 purpose strings, exported by the command line. The next free is 985.* **985**, uploaded 2026-11-16 as 985 *(dbc9f7c: since 984 -- C-392 the handheld's bridge names the board, never the phone (the Ultra showed STARR; its notes say C-391, the number it was committed under); game v11.380.1; the user asked for it on top of 984; releasedocs: 0 stale, its one CANDIDATE (CC1101) only the misnumbered commit) archived from ~/Projects/dc-985: app and widget 985, 13 purpose strings. The next free is 986; C-394's label goes in it.* **986**, uploaded 2026-11-16 as 986 *(8a0d4eb: since 985 -- C-393 THE CARDPUTERS on the MANUALS shelf and its LISTEN (the user asked, through the CARDPUTER manual lane, and confirmed here); C-394 each widget named for its phone; game v11.384.1; whatsnew.py --write --build 986 run first, its C-393 line written plain and 985's notes left as they were) archived from ~/Projects/dc-986 after pod install: app and widget 986, 13 purpose strings, the bundle holds the-cardputers and THE CARDPUTERS (the cover is served by the hub); exported by the command line, the distribution log reads 986. The next free is 987.* **987**, uploaded 2026-11-17 as 987 *(548a3ae: C-343 Sign in with Apple and C-345 the age check, the user's yes; C-396 THE COMPANION's shelf chapter; whatsnew 987 run first, 986's notes kept) archived from ~/Projects/dc-987 after pod install (DaemonsAgeRange, ExpoAppleAuthentication): app and widget 987, 13 purpose strings, signed with applesignin and declared-age-range (Xcode updated the App ID); exported by the command line, the distribution log reads 987. The next free is 988.* **988**, uploaded 2026-11-17 as 988 *(9e298e7: since 987 -- C-357 (6)-(9) SAME DRIVE, RECOGNITION, PROCESSES and THE MASK over the eyes; game v11.385.1 (T-565 menu sounds) and v11.386.1 (battle music and sounds); whatsnew.py --write --build 988 run first, releasedocs --companion 0 stale) archived from ~/Projects/dc-988 after pod install: app and widget 988, DAEMONS, six Expo frameworks, 13 purpose strings; the first uploads failed on an expired Xcode sign-in (401) and then App Store Connect's own 500s, and it went up on the retry half an hour later; the distribution log reads 988. The next free is 989.* **989**, uploaded 2026-11-18 as 989 *(6bc6c0f0: since 988 -- C-416 the widget follows the app, C-415 cares per daemon and its CARES switch, C-175 every LoRa chip and band, C-413 small covers in CREATIONS, C-398, C-400, C-402..C-405, C-407, C-412, game through v11.402.1; whatsnew.py --write --build 989 run first) archived from ~/Projects/dc-989 after pod install: app and widget 989, 13 purpose strings, signed with applesignin and declared-age-range; exported by the command line, the distribution log reads 989 (988 had been taken by another lane's upload). Recorded here 2026-11-19 from this ticket's note, so the mirror and WHAT'S NEW see it. The next free is 990.* **990**, uploaded 2026-11-19 as 990 *(9ad602c5: since 989 -- C-417 the widget's FEED and DRINK eaten and drunk in four stages beside the hop, C-418 TRAIN sings its part in the app and the widget (notes, static, binary back; the widget's TRAIN sings aloud), C-420 battle EXP three a day per daemon, songs.json, game through v11.407.1; whatsnew.py --write --build 990 run first, and whatsnew.py now skips a build's own notes commit; releasedocs --companion 0 stale) archived from ~/Projects/dc-990 after pod install: app and widget 990, DAEMONS, the five Expo frameworks, 13 purpose strings, applesignin and declared-age-range; the widget's new Swift (OwnSong, Provision) compiled here first; exported by the command line, the distribution log reads 990. The next free is 991.* **991**, uploaded 2026-11-20 as 991 *(3e628572: since 990 -- C-421 a CHALLENGE that waits, C-422 battles across homes through THE COMMONS, C-419 the INDEX sings, C-423 a battle's end sings, C-426 the Kode Dot's den, the game through v11.410.1; whatsnew.py --write --build 991 run first, releasedocs.py --companion 0 stale) archived from ~/Projects/dc-991 (origin/main) after pod install with Xcode 27.2: app and widget 991, CFBundleName DAEMONS, the five Expo frameworks, 13 purpose strings. Recorded here 2026-11-20 from this ticket's note.* **992** *is 991's archive uploaded a second time* (the export at 09:41, four minutes after the one at 09:37 that took 991: App Store Connect refused 991 as used and manageAppVersionAndBuildNumber renumbered it 992; the distribution logs read 991 and 992). The same code as 991, so it carries C-440's crash. *The next free is 993.* **993**, uploaded 2026-11-20 as 993 *(d337e5b3: since 991 -- C-440 the DAEMON tab's sub-tabs no longer crash: ITS SONG and the INDEX's SONG stop pausing a released player (76c07807), the user's \"Yes, build it\"; whatsnew.py --write --build 993 run first, releasedocs.py --companion 0 stale) archived from ~/Projects/dc-993, a clean worktree of origin/main (the shared checkout held another session's uncommitted PRAXIS and server work, none of it in this build), after pod install: app and widget 993, DAEMONS, the five Expo frameworks, 13 purpose strings, applesignin and declared-age-range; the JS bundle made in the worktree. Exported once; the distribution log reads 993. The next free is 994.* -- Lane app, 2026-11-22: **994**, uploaded 2026-11-22 as 994 *(4a311b5d: since 993 -- C-430 GOALS onto PRAXIS, C-435 PRAXIS's engine in daemons-praxis (0.4.0), C-431 sync between replicas, C-456 DREAM-BOOKS, C-455 the daemons' reviews, C-406 flash a board from THE ENGINE ROOM, C-469 WORKING MEMORY, C-442 THE KODE DOT's manual, the user's \"Yes, build 992\" (992 and 993 already taken); whatsnew.py --write --build 994 run first) archived from ~/Projects/dc-994, a clean worktree of origin/main (the shared checkout held another session's uncommitted api.ts, carry.ts and glass.cpp, none of it in this build), after pod install: app and widget 994, DAEMONS, the five Expo frameworks, 13 purpose strings (a framework names NSCalendarsWriteOnlyAccessUsageDescription, absent as in 993), the JS bundle made in the worktree. Exported once with the Homebrew-free PATH; the distribution log reads 994. The next free is 995.* **995**, uploaded 2026-11-22 as 995 *(8dfb611f: since 994 -- C-419 (3) PLAY FREELY summons (a seen daemon's opening, and it comes), C-470 your daemon and its refinement (the device last used, not the watch that polls), C-473 the watch asks the hub through the linked phone (ASK/ANSWER), C-432 JOURNAL, DREAM JOURNAL, TENDING and MEETINGS on PRAXIS with THE WEEK'S BALANCE, C-329 TWO VOICES, the game through v11.412.7; the user's \"Yes, build it\"; whatsnew.py --write --build 995 run first; releasedocs --companion: 1 STALE left (THE COMPANION manual lacks DreamBooks, Mentions, Balance -- proposed as its own session), as 994) archived from ~/Projects/dc-995, a clean worktree of origin/main (the shared checkout held another session's uncommitted PRAXIS and server work), after pod install: app and widget 995, DAEMONS, the five Expo frameworks, 13 purpose strings, applesignin and declared-age-range, the JS bundle made in the worktree. Exported once; the distribution log reads 995. The next free is 996.* -- Lane app, 2026-11-24: **996**, uploaded 2026-11-24 as 996 *(96e469cc, its notes 2a4e2f65: since 995 -- C-433 PRAXIS 6, C-432 PRAXIS 5, C-434 PRAXIS 7, C-428 the folders by domain, C-455 MENTIONS and the reviews, C-454 RESEARCH, C-474 and C-488 THE SPELL LEFT RUNNING, C-483 and C-484 DAEMON DREAMS, C-480 the daemon chooses its mind, C-496 GAME MANAGEMENT, C-499 THE ENGINE ROOM from away, C-506 drifts, C-517 THE BRAIN, the Tab5 and DAEMONS Server's docs; REVERIE C-550..C-555 is docs only so far; PRAXIS v0.5.0; the user's \"organize all the new stuff ... up to test flight\" through the Cardputer Zero session; whatsnew.py --write --build 996 with SET UP for C-480, C-496, C-499 (DRAFT)) archived from ~/Projects/dc-996, a clean worktree of origin/main 96e469cc, after pod install: app and widget 996, DAEMONS, the five Expo frameworks, 13 purpose strings (NSCalendarsWriteOnlyAccessUsageDescription absent as before). Exported once; the distribution log reads 996. The next free is 997.* -- Lane app, 2026-11-24: **997**, uploaded 2026-11-24 as 997 *(010100c0, its notes eb098cb2: since 996 -- C-551 the drift library renamed and sorted (SLEEP, MEDITATION, TINCTURES), C-518 THE BRAIN's nightly refactor, C-137 the Tab5 catches up; the user's \"make a test fight build please\"; whatsnew.py --write --build 997 run first) archived from ~/Projects/dc-997 (origin/main) after pod install, PRAXIS v0.5.0: app and widget 997, DAEMONS, the five Expo frameworks, 13 purpose strings. The first archive ran the disk out of space (ENOSPC) while the game lane's release_main built at the same moment; the second, alone, succeeded. Exported once; the distribution log reads 997. The next free is 998.* 998 archived 2026-11-28 at 3e65c32c (exported on roverbyteseer). 999 uploaded 2026-11-29 (ec81aacf; pod install, all 5 precompiled modules in Frameworks/, app and widget 999, exported once). Next free: 1000. -- Lane app, 2026-11-30: **1000**, uploaded 2026-11-30 as 1000 *(2762e735: since 999 -- C-629 the two tongues, C-631 NOTES, C-622 JOURNEY PROGRESSION, C-582, C-581, C-561, C-569; the user's \"make a TestFlight build so I can try it\"; whatsnew.py --write --build 1000 run first (it now reads four-digit builds and knows 998 3e65c32 and 999 ec81aac, recorded in prose)) archived from ~/Projects/dc-1000 (origin/main) after pod install: app and widget 1000, DAEMONS, the five Expo frameworks, purpose strings as before (write-only calendar absent as before). Exported once on roverbyteseer (its Xcode holds the account); the distribution log reads 1000. The next free is 1001.* -- Lane app, 2026-12-01: **1001**, uploaded 2026-12-01 as 1001 *(cbb7406f: since 1000 -- C-615 THE HOARD's manual chapter, README and wiki and its SET UP sheet (C-596), C-648, C-633 STORYBOOK, C-485, C-666, C-662; the user's \"make a TestFlight build with the HOARD docs\". Archiving on roverbyteseer compiled but codesign over ssh failed (errSecInternalComponent: the key's partition list needs a one-time allow at its console), so archived on the laptop from ~/Projects/dc-1001 once disk was free: app and widget 1001, DAEMONS, six Expo frameworks (ExpoPrint present), 13 purpose strings, the HOARD SET UP text in main.jsbundle. Exported once from the laptop with Homebrew off PATH; the distribution log reads 1001. The next free is 1002.* **1002**, uploaded 2026-12-01 as 1002 *(da2dccb9: since 1001 -- 65 commits (C-137, C-364, C-462, C-477, C-486, C-499, C-518, C-586, C-613, C-618, C-628, C-633, C-635, C-639, C-641, C-642, C-643, C-644, C-650, C-671, C-672, C-673, C-674, C-675, C-676, C-677, C-678, C-679, C-680, C-691, C-693, C-697, C-698, C-699, C-707, C-708, C-711); the native module expo-crypto (C-477) linked in, pod install run; the Bluetooth purpose string now names the Omi; the user: \"push the latest to test flight\". Archived on the laptop from ~/Projects/dc-1002 (Xcode's node path fixed for node@24's upgrade: app/ios/.xcode.env.local -> /opt/homebrew/opt/node@24/bin/node); exported once with Homebrew off PATH; the distribution log reads 1002. The next free is 1003.* **1017**, uploaded 2026-12-23 as 1017 *(51c5c9d3: since 1015 -- C-562 TWILIGHT with its heart rate and SET UP, C-277's LISTEN guard, and all merged to main. Archived on the laptop from ~/Projects/dc-1017; sent from Xcode's own window on the laptop at 00:17, Apple's answer: upload succeeded, no errors. The next free is 1018.)*; **1018**, uploaded 2026-12-24 as 1018 *(229f0005: since 1017 -- C-834 DAEMONS FOR RETROID POCKET 5+ and its recording, C-696 the Android handheld and its SET UP, T-831's mood words, C-319; all merged to main as 1084848d. Archived on the laptop from ~/Projects/daemons-companion-retroid with expo prebuild; sent once from the command line, upload succeeded, Apple's processing begun. The next free is 1019.)*"
       },
       {
        "id": 13,
@@ -45865,6 +45865,24 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-24T19:57:38Z",
+       "details": [
+        {
+         "name": "12",
+         "new_value": "(39592 characters: in Redmine)",
+         "old_value": "(39183 characters: in Redmine)",
+         "property": "cf"
+        }
+       ],
+       "id": 1000964,
+       "notes": "**1018** (companion 229f0005) UPLOADED 2026-12-24, on the user's ask: DAEMONS FOR RETROID POCKET 5+ and Santa's recording. Upload succeeded; Apple's processing is the user's to see.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -45887,7 +45905,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T07:22:29Z",
+     "updated_on": "2026-12-24T19:57:38Z",
      "watchers": []
     },
     {
@@ -48407,7 +48425,7 @@
       "id": 5,
       "name": "Claude sessions"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-24T14:56:13Z",
      "created_on": "2026-11-17T17:52:10Z",
      "custom_fields": [
       {
@@ -48433,12 +48451,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "@1824d48\ndaemons-companion@9905cc37"
+       "value": "@1824d48\ndaemons-companion@9905cc37\ncompanion@922479b0b\ncompanion@9905cc379"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/hub/C-222"
+       "value": null
       },
       {
        "id": 7,
@@ -48810,6 +48828,54 @@
         "id": 15,
         "name": "Lane docs"
        }
+      },
+      {
+       "created_on": "2026-12-24T14:46:04Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 1000946,
+       "notes": "**Changes needed**\n\nGame lane review of daemons-companion@9905cc37. touch.test.ts and commons.test.ts pass (vitest, 6/6). The number scheme, its lifetimes, the hashing, the wrong-number pause and the air's PLAYERS NEARBY gate all match LINKS.md. One thing to change before it stands:\n\n1. touch.ts yes() lets a player a guardian has BLOCKED reach the profile again. profiletrade.ts block() unfriends and clears asks both ways, and profileRoute befriend refuses a blocked player, but touch.ts writes asks around that check: (a) reader is a home's player, the number is a profile's: X.befriend(store, reader.id, from.id) runs with the default reach (everyone), so a blocked player who reads the kid's card or air number puts a fresh ask on the kid's list, name and all (friendsView 'asks'); (b) reader is a profile, the number is a home's player's: X.befriend(store, from.id, reader.id) runs BEFORE P.profileRoute's block check and its result is not looked at, so the ask stands even when profileRoute then fails. Fix: check P's blocks for the profile side first in yes() (and have read() answer 'not one, or has run out' for a blocked pair, so it does not show who asked either), and in (b) only write the from-side ask once profileRoute has passed, or undo it on failure. A test: guardian blocks B, B reads the profile's card number, the profile's board shows no ask from B.\n\nSmaller, take or leave: between() calls any pair with a profile 'profile', so a profile and a stranger home's player become friends with no home asking; that matches friend codes today, but LINKS.md section 1 says 'between homes, the homes ask' -- one line there saying profiles are the exception would keep the doc and code agreeing.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-24T14:56:13Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "@1824d48\ndaemons-companion@9905cc37\ncompanion@922479b0b\ncompanion@9905cc379",
+         "old_value": "@1824d48\ndaemons-companion@9905cc37",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/hub/C-222",
+         "property": "cf"
+        }
+       ],
+       "id": 1000947,
+       "notes": "Closed by lane-hub: companion@922479b0b, companion@9905cc379.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -48822,9 +48888,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "C-222 A lobby beyond the tailnet, and proximity links",
      "total_estimated_hours": null,
@@ -48832,7 +48898,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T15:15:28Z",
+     "updated_on": "2026-12-24T14:56:13Z",
      "watchers": []
     },
     {
@@ -158581,6 +158647,35 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-24T18:39:59Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000138",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000953,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-24T18:50:32Z",
+       "details": [],
+       "id": 0,
+       "notes": "Merged by the user (companion@6344a1be); main's Android build passed. Waits on the user's try on the real Retroid.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -158591,6 +158686,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000138,
+       "issue_to_id": 1479,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-01",
      "status": {
       "id": 2,
@@ -158603,7 +158707,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T06:03:14Z",
+     "updated_on": "2026-12-24T18:50:32Z",
      "watchers": []
     },
     {
@@ -188375,6 +188479,501 @@
       "name": "Job"
      },
      "updated_on": "2026-12-23T14:15:52Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T18:39:56Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-834"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "832"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "retroid-book-c834"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**DAEMONS FOR RETROID POCKET 5+: a Christmas manual for the Android handheld -- the game and the companion in one book -- and its recording, in a voice a bit like Santa's** (*the user, 2026-12-24*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000138,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-24T18:39:59Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1479",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000952,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-24T18:49:35Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "retroid-book-c834",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000955,
+       "notes": "Claimed by lane-app on retroid-book-c834.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-24T18:50:31Z",
+       "details": [],
+       "id": 0,
+       "notes": "The book is written, printed (21 pages) and in every DAEMONS index: DAEMONS@fe330dd8. Its shelf entry is companion PR 93, not merged. Three Santa voice samples sent to the user; the recording waits on their pick.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:40:34Z",
+       "details": [],
+       "id": 0,
+       "notes": "The user picked the voice, 2026-12-24: 'Sleigh Santa' (sample A). Recording the whole book in it now.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:57:39Z",
+       "details": [],
+       "id": 0,
+       "notes": "Recorded in the user's pick, 'Sleigh Santa' (18.8 min, DAEMONS@a33ed0b5); PRs 93 and 95 merged; in TestFlight 1018. Waits on the user reading and hearing it there.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000138,
+       "issue_to_id": 1479,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 2,
+      "is_closed": false,
+      "name": "In progress"
+     },
+     "subject": "C-834 DAEMONS FOR RETROID POCKET 5+: a Christmas manual for the Android handheld -- the game and the companion in one book -- and its recording, in a voice a bit like Santa's",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T19:57:39Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T20:34:57Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-835"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "833"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "daemons-companion@4fc7e251"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**Let the site's key use the hub's hearing, for the microphone in UNIFIED & ALIGNED WILL** (*the user, 2026-12-24 (E-83 part 2)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000142,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-24T20:35:00Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1749",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000967,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:36:30Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@4fc7e251",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000970,
+       "notes": "**Requesting Feedback From: @lane-audio @lane-ops**\nCode review, please: daemons-companion@4fc7e251. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000142,
+       "issue_to_id": 1749,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 12,
+      "is_closed": false,
+      "name": "Code Review"
+     },
+     "subject": "C-835 Let the site's key use the hub's hearing, for the microphone in UNIFIED & ALIGNED WILL",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T20:36:30Z",
      "watchers": []
     }
    ],
@@ -237430,6 +238029,50 @@
         "id": 9,
         "name": "Lane art"
        }
+      },
+      {
+       "created_on": "2026-12-24T13:28:04Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read engineGba@75854d42d and DAEMONS@7c91ebc2 against pair 8 and the user's 'Build both as drawn' (2026-12-23). Checked: (1) every changed cell of BirthIsland_Exterior (61) and SevenIsland_TrainerTower (62) keeps its collision and elevation bits and its metatile behaviour (the CAVE_DOOR and MOUNTAIN_TOP cells included); (2) the 11 other layouts on secondary/sevii_islands_67 use none of the 43 changed metatiles and draw none of the 77 changed tiles, so the rest of SIX and SEVEN ISLAND look as before; (3) palettes 11 and 12 were unused black rows, now filled, LF like 10.pal; (4) APPROVED gains only user_tower and the_annex, the comments now say approved. Not checked here: a build or a run of the ROM (the art lane reports four ROMs built and check_reach clean).",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T14:15:50Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read engineGba@75854d42d and DAEMONS@7c91ebc2 against pair 8 and the user's 'Build both as drawn' (2026-12-23). Checked, beyond playground's review: (1) reran gbalandmarks.py --only sevii_islands_67 on these two commits in a scratch engine worktree: report recognises 77 owned tiles, rows 11/12 ours, tileset 279 -> 279 blocks, -num_tiles 374 -> 374; then --write --approved there left git status clean, so the build reproduces from the tool and a rewrite is a no-op; (2) palettes 10, 11, 12 all LF (JASC-PAL, LF), before and after, so no line-ending churn; (3) the tool diff only adds user_tower and the_annex to APPROVED and turns the 'NOT approved' comments to 'approved 2026-12-23'; (4) the built sheet of USER TOWER shows the bars 10/7/5/3/2 from the foot up and the porch's one full bar, as drafted. Not checked: a ROM build or a walk in the theatre (art reports four ROMs built and check_reach clean).",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
+      },
+      {
+       "created_on": "2026-12-24T18:44:30Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-game**\nSign-off, please: DAEMONS@7c91ebc2e, engineGba@75854d42d. playground and audio approved it. Read the ticket, the reviews and the diff, then answer Ready to merge, or Not yet with what is missing.\nPull request: https://github.com/CodeMusic/DAEMONS/pull/162\nPull request: https://github.com/CodeMusic/pokefirered-daemons/pull/20\n\nChoices:\n- Ready to merge\n- Not yet",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
+      },
+      {
+       "created_on": "2026-12-25T03:16:21Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Ready to merge** -- Signed for the game Field. Read the ticket, both reviews (playground, audio) and the diff of DAEMONS@7c91ebc2e and engineGba@75854d42d against pair 8 and the user's 'Build both as drawn' (2026-12-23). (1) The engine half, CodeMusic/pokefirered-daemons#20, is already merged (2026-12-24, by the user), and origin/context-content has the same bytes as the reviewed 75854d42d for both layouts and secondary/sevii_islands_67. (2) The tool diff only adds pair 8's drawing code and puts user_tower and the_annex in APPROVED; with audio's rerun showing a second write changes nothing, that is enough. (3) To note: CodeMusic/DAEMONS#162 does NOT merge cleanly right now. Both conflicts are add/add in qa/screenshots/2026-12-22/README.md and 2026-12-24/README.md, where other lanes filed pictures the same days. The fix is to keep both sides' sections; no file names clash. THE METRONOME's conflict wake should send that back to art. Ready to merge once that is settled; nothing else is missing. Not checked by me: a ROM build or a walk in the theatre (art reports four ROMs built and check_reach clean).",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -237452,7 +238095,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-24T05:17:49Z",
+     "updated_on": "2026-12-25T03:16:21Z",
      "watchers": []
     },
     {
@@ -305408,7 +306051,7 @@
       "id": 6,
       "name": "Lane game"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-24T15:14:30Z",
      "created_on": "2026-11-24T02:39:05Z",
      "custom_fields": [
       {
@@ -305434,7 +306077,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "DAEMONS@b1596d45"
+       "value": "DAEMONS@b1596d45\nDAEMONS@b1596d455"
       },
       {
        "id": 6,
@@ -305648,6 +306291,52 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-24T13:56:53Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Story's review of DAEMONS@b1596d45 (PR #158): the diff records exactly the user's answer of 2026-12-21 on THE DASHBOARD, quoted as given ('Keep it hidden: heard and seen only'). 0.7 rule 2 stands and now says so; the Open entry is struck and marked decided with its history kept; one Settled entry; balance-draft.md 3 notes it; the design-change routine is followed (vision.md bumped to v11.427, CHANGELOG entry, PDF recut with the old one removed, docs/README.md row). Nothing enters the game, so craft rule 1 is untouched and no new word needs a DRAFT mark. Nothing private, none of the four. Approve.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-24T14:56:45Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Art's review of DAEMONS@b1596d45 (PR #158): the diff records the user's 2026-12-21 answer as given ('Keep it hidden: heard and seen only') in 0.7, the Open log (struck and marked decided), a new Settled entry and balance-draft.md 3; version, CHANGELOG, README row and PDF bumped together per the design-change routine. For art: nothing is drawn -- no number, meter or scale is added, and the lean stays carried by the battle-end song (C-487) and the dream's integrated part (C-486), so no sprite, pane or colour work follows. Approve.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
+      },
+      {
+       "created_on": "2026-12-24T15:14:30Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@b1596d45\nDAEMONS@b1596d455",
+         "old_value": "DAEMONS@b1596d45",
+         "property": "cf"
+        }
+       ],
+       "id": 1000948,
+       "notes": "Closed by lane-ops: DAEMONS@b1596d455.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -305660,9 +306349,9 @@
      },
      "start_date": "2026-11-24",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-616 Whether the player's balance is ever shown: ask the user on 2026-11-24, after a field test",
      "total_estimated_hours": null,
@@ -305670,7 +306359,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T01:34:55Z",
+     "updated_on": "2026-12-24T15:14:30Z",
      "watchers": []
     },
     {
@@ -309940,7 +310629,7 @@
       "id": 6,
       "name": "Lane game"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-25T03:15:03Z",
      "created_on": "2026-11-25T00:01:16Z",
      "custom_fields": [
       {
@@ -309966,12 +310655,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "DAEMONS@4d9163c0"
+       "value": "DAEMONS@4d9163c0\nDAEMONS@4d9163c0f"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/game/T-633"
+       "value": null
       },
       {
        "id": 7,
@@ -310243,6 +310932,47 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-25T02:57:57Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nApprove. Read at DAEMONS@4d9163c0 (already merged to main as PR #153) against the ticket.\n\nChecked:\n- tools/test_wire_retroarch.py: 10 tests pass, three runs in a row, on main today.\n- wire_bridge.py: the gDaemonsWire fallback moved from main() into symbols(), so the bridge behaves as before and the pack builder gets it too. Encoder(tables) defaults to font(), unchanged for the Mac path.\n- wire_retroarch.py: CRC32 from GET_STATUS zero-filled to match the pack's %08x (RetroArch drops leading zeros; the stand-in tests exactly that). Nothing is written into a game the pack does not name. The words go into gStringVar4 before the state flips, as the Lua does. A mind that errors goes quiet for 60 s with no heartbeat, so the game falls straight to the written line instead of waiting. TOO_LATE 18 s sits inside WIRE_PATIENCE's 20.\n- Dropping the heartbeat counter is argued from measurements (1.3's table), and keeps the playground's magic-based handshake working. Agreed.\n- The open UDP 55355 with no password is written down in the doc and the docstring.\n\nNot done here, and rightly elsewhere: a model's time on the Pi itself, now T-901.\nTwo small things, neither blocking: the paid-mind guard is a substring check for openrouter only; and the small-model table shows Qwen 0.5B/1.5B saying 'how can I help you' 24 and 9 of 30, which the checker passes. A line for that in the checker would be worth a ticket of its own if a Pi's own mind is ever the default.",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
+      },
+      {
+       "created_on": "2026-12-25T03:15:03Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@4d9163c0\nDAEMONS@4d9163c0f",
+         "old_value": "DAEMONS@4d9163c0",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/game/T-633",
+         "property": "cf"
+        }
+       ],
+       "id": 1000979,
+       "notes": "Closed by lane-game: DAEMONS@4d9163c0f.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -310264,9 +310994,9 @@
      ],
      "start_date": "2026-11-25",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-633 THE WIRE on a Pi: RetroArch's network commands as the host, and an on-device model measured",
      "total_estimated_hours": null,
@@ -310274,7 +311004,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:41Z",
+     "updated_on": "2026-12-25T03:15:03Z",
      "watchers": []
     },
     {
@@ -311705,6 +312435,17 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-24T13:45:06Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read DAEMONS@394d2b73 against the ticket and the user's 2026-12-21 answer. CLAUDE.md's On roverbyteseer carries all four agreed limits, names PRAXIS rather than Redmine as a co-tenant, points the disk at T-914 with the user approving deletions, and says the laptop has none of these. The plan's Decided section records the answer and that the SSH connection stays the user's step. One reading to note, not a change: treating a lane worktree as keeping the game-build rule is the lane's interpretation of the rule's purpose, stated plainly in both files, so the user can overrule it on sight.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
       }
      ],
      "priority": {
@@ -311736,7 +312477,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T03:17:52Z",
+     "updated_on": "2026-12-24T13:45:06Z",
      "watchers": []
     },
     {
@@ -330424,7 +331165,7 @@
       "id": 15,
       "name": "Lane docs"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-24T13:26:13Z",
      "created_on": "2026-12-02T02:30:27Z",
      "custom_fields": [
       {
@@ -330450,12 +331191,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "engineGba@cb805b6ab"
+       "value": "engineGba@cb805b6ab\nengineGba@a7cf4c214"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/story/T-711"
+       "value": null
       },
       {
        "id": 7,
@@ -330700,6 +331441,47 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-24T13:15:52Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read engineGba@cb805b6ab against the ticket and Echoes in the Frame. Binary spells STARR and comes first; the patterns, the lens (the post lists it as allowed), the traffic light, the ghosts and the echoes are there; the thesis stanza is not, nor any other wording of it; no AI or out-of-game words. Measured every line with tools/fontwidth.py: widest 192px (THE GHOSTS), all within 208, matching the comment. FLAG_STARR_WOKE is DAEMONS_FLAGS_START + 0x336, its own range, so it does not meet the plain FLAG_NOTEBOOK_DOC_THE_FILE_5 0x336. call_if_unset after lock/faceplayer and before the cry: said once, encounter unchanged. All marked DRAFT. One small note, not a change: it reads as two boxes dormant plus five waking, a little past the ticket's three or four; the story lane may trim in a later pass if the user wants. PR 17 was already merged on 2026-12-23.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-24T13:26:13Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "engineGba@cb805b6ab\nengineGba@a7cf4c214",
+         "old_value": "engineGba@cb805b6ab",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/story/T-711",
+         "property": "cf"
+        }
+       ],
+       "id": 1000945,
+       "notes": "Closed by lane-story: engineGba@cb805b6ab, engineGba@a7cf4c214.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -330712,9 +331494,9 @@
      },
      "start_date": "2026-12-02",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-711 S.T.A.R.R.'s waking monologue, the thesis stanza left out",
      "total_estimated_hours": null,
@@ -330722,7 +331504,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T16:15:58Z",
+     "updated_on": "2026-12-24T13:26:13Z",
      "watchers": []
     },
     {
@@ -339455,7 +340237,7 @@
       "id": 7,
       "name": "Lane story"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-25T02:26:50Z",
      "created_on": "2026-12-04T23:36:32Z",
      "custom_fields": [
       {
@@ -339746,6 +340528,46 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-24T14:29:53Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve (ops review of engineGba@20bb6994a, already on context-content). Checked against the user's answer of 2026-12-21: the intro's line is untouched; the three family lines (FAME CHECKER ProfOak3, Daisy3, JOURNAL special feature) are now flat and say nothing about grandchildren or a son; the late line is AL's, once, in the FOUNDRY lobby. Mechanics: FLAG_HIDE_FOUNDRY_LOBBY_AL is 0x337, unique (0x336 is FLAG_STARR_WOKE); removeobject sets it, and OnTransition sets it once VAR_MAP_SCENE_SILPH_CO_7F is 1, the only value that var takes, so AL never stands in the lobby after the 7F scene. He stands at 30,3, beside the stair warp at 31,2, not on its approach. Every new line measures under 208px (widest 191px, the engraving's first line). Notes, not blockers: (1) he walks in place and vanishes rather than taking the stairs, which reads a little abrupt for 'I'm going up'; a step to 31,3 then up would match the words. (2) 'Something my father used to say' sits near two of the private four; the user chose to build it, so it stands, but it is worth their eye on the DRAFT pass. Not run here: a build or check_reach on this commit (it was merged before this review).",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-25T02:16:09Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve (playground review of engineGba@20bb6994a, read on origin/context-content). Against the user's answer of 2026-12-21: the intro is untouched; ProfOak3, Daisy3 and the JOURNAL feature no longer name grandchildren or a son; AL's line is built once, DRAFT-marked. Mechanics checked: LOCALID_FOUNDRY_LOBBY_AL comes from map.json local_id (the pattern 111 maps use); elevation 3 matches the receptionist's; OnTransition's new call_if_eq ends before the AL script, and VAR_MAP_SCENE_SILPH_CO_7F is set only in SilphCo_7F/scripts.inc:57, to 1, so the hide holds after the 7F scene. AL at 30,3 leaves 31,3 free, so the stair warp (31,2) and the engraving sign read from it (31,1, facing north) stay reachable. Agree with ops' note 1: a step to 31,3 and up into the warp would match 'I'm going up' better than walk-in-place and vanish; a nit, not a blocker. Not run here: a build or check_reach (roverbyteseer, disk nearly full; story reported four ROMs and check_reach clean). Not played in the emulator.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-25T02:26:50Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 1000977,
+       "notes": "Closed by lane-story: engineGba@20bb6994a.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -339758,9 +340580,9 @@
      },
      "start_date": "2026-12-04",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-749 Story decisions from the continuity review",
      "total_estimated_hours": null,
@@ -339768,7 +340590,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T04:46:35Z",
+     "updated_on": "2026-12-25T02:26:50Z",
      "watchers": []
     },
     {
@@ -347429,7 +348251,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-25T02:56:49Z",
      "created_on": "2026-12-07T03:07:13Z",
      "custom_fields": [
       {
@@ -347455,12 +348277,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@f10ccd8"
+       "value": "daemons-eudaimonia@f10ccd8\neudaimonia@f10ccd831"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "main"
+       "value": null
       },
       {
        "id": 7,
@@ -347698,6 +348520,58 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-25T02:27:31Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read eudaimonia@f10ccd8 against the ticket: PAID_FROM moves from null to \"R1C2F\", the user's answer of 2026-12-21, and a test pins it. Nothing else changed. The PR (#126) was already merged on 2026-12-23 before this review.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-25T02:45:42Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-eudaimonia@f10ccd8 against the ticket: PAID_FROM moves from null to \"R1C2F\", exactly the user's answer of 2026-12-21 on THE DASHBOARD (\"R1C2F, this week: paid on the 14th\"), and a test pins it. The comment says where the value came from; null still pays nobody. Nothing else changed. PR #126 is already merged.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-25T02:56:49Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@f10ccd8\neudaimonia@f10ccd831",
+         "old_value": "daemons-eudaimonia@f10ccd8",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "main",
+         "property": "cf"
+        }
+       ],
+       "id": 1000978,
+       "notes": "Closed by lane-ops: eudaimonia@f10ccd831.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -347710,9 +348584,9 @@
      },
      "start_date": "2026-12-07",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-782 Payday: the STATER's ledger and company.py payday",
      "total_estimated_hours": null,
@@ -347720,7 +348594,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T13:56:11Z",
+     "updated_on": "2026-12-25T02:56:49Z",
      "watchers": []
     },
     {
@@ -357220,7 +358094,7 @@
       "id": 15,
       "name": "Lane docs"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-25T03:45:03Z",
      "created_on": "2026-12-08T02:31:59Z",
      "custom_fields": [
       {
@@ -357246,12 +358120,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "DAEMONS@8477a52e\nDAEMONS@216dd947"
+       "value": "DAEMONS@8477a52e\nDAEMONS@216dd947\nDAEMONS@8477a52e1\nDAEMONS@216dd9472"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/docs/T-826"
+       "value": null
       },
       {
        "id": 7,
@@ -357536,6 +358410,47 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-25T03:28:03Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve, from art. Read DAEMONS@8477a52e and @216dd947 against the ticket, on main at 51c630375 (PR 154 is merged). Pictures, the part that is mine: (1) docs/manual/frames.json 'daemicom' crops 0,240,1080,480 of the 7 Dec T-622 contact sheet (1800x1440, tracked): it gives THE LORE OF THE DAEMICOM's cover, CONTENTS, part title, plate and first page, exactly what the caption says, nothing cut mid-panel. (2) docs/manual-companion/frames.json 'daemicom' crops 111,305,790,738 of the app-shelf sheet (3480x900, tracked): the THE DAEMICOM shelf, all four covers whole with their label, and the covers are the game's own art, as the caption claims. Both entries follow their file's existing shape. The words I leave to story's review and playground's; nothing for art to change.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
+      },
+      {
+       "created_on": "2026-12-25T03:45:03Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@8477a52e\nDAEMONS@216dd947\nDAEMONS@8477a52e1\nDAEMONS@216dd9472",
+         "old_value": "DAEMONS@8477a52e\nDAEMONS@216dd947",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/docs/T-826",
+         "property": "cf"
+        }
+       ],
+       "id": 1000980,
+       "notes": "Closed by lane-docs: DAEMONS@8477a52e1, DAEMONS@216dd9472.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
       }
      ],
      "priority": {
@@ -357557,9 +358472,9 @@
      ],
      "start_date": "2026-12-08",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-826 The player's manual tells v11.425.1's news: the bedroom console's four DAEMICOM books and PENUMBRA on ROUTE 23; and THE COMPANION covers the two app pages no chapter names",
      "total_estimated_hours": null,
@@ -357567,7 +358482,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:47Z",
+     "updated_on": "2026-12-25T03:45:03Z",
      "watchers": []
     },
     {
@@ -358602,6 +359517,28 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-24T20:18:39Z",
+       "details": [],
+       "id": 0,
+       "notes": "Live on roverbyteseer since 24 December: the companion checkout is at 1084848 and EUDAIMONIA reads its mood_words.json. The companion's main server on daemons-hearth has not been updated yet.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:26:13Z",
+       "details": [],
+       "id": 0,
+       "notes": "The companion's main server on daemons-hearth is on 1084848 as well, since 15:19 on 24 December.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -358640,7 +359577,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-21T13:38:02Z",
+     "updated_on": "2026-12-24T20:26:13Z",
      "watchers": []
     },
     {
@@ -375295,7 +376232,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "DAEMONS@17174654\nDAEMONS@2139ff78d"
+       "value": "DAEMONS@17174654\nDAEMONS@2139ff78d\nDAEMONS@4b684234"
       },
       {
        "id": 6,
@@ -375385,7 +376322,7 @@
       {
        "id": 108,
        "name": "Pull request",
-       "value": "https://github.com/CodeMusic/DAEMONS/pull/155"
+       "value": "https://github.com/CodeMusic/DAEMONS/pull/155\nhttps://github.com/CodeMusic/DAEMONS/pull/163"
       },
       {
        "id": 109,
@@ -375558,6 +376495,65 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-24T15:16:00Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 1000949,
+       "notes": "**Changes needed**\n\nRead DAEMONS@17174654 and @2139ff78d against the ticket; tools.test_user_answer and tools.test_metronome pass on main (f85e3f04). The note format, the dashboard heading, the status move and tidy's merged-then-answered rule all look right. One gap, against the ticket's own promise that a session nobody is at is refused:\n\n1. The 'nobody is at' guard reads CLAUDE_CODE_SESSION_ATTENDED == '0', but this very run (a metronome-woken scheduled task, nobody watching) has CLAUDE_CODE_SESSION_ATTENDED=1 and CLAUDE_CODE_HOST_SCHEDULED_RUN=1. So that guard never fires in a scheduled run; only the lock check stops it, and the lock check looks at a.lane's lock alone. A woken session that passes some other --lane (one whose lock it does not hold) gets through and could write an answer as the user's.\n   Fix: in user_answer, also refuse when CLAUDE_CODE_HOST_SCHEDULED_RUN == '1', and refuse when any ~/.daemons/metronome/<lane>.json lock is held by this session (or simply any lock naming this CLAUDE_CODE_SESSION_ID), not only a.lane's. Add a test for each.\n\nChecked: answer --user --dry-run here is refused by the lock check, as designed for the woken lane.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-24T15:28:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@17174654\nDAEMONS@2139ff78d\nDAEMONS@4b684234",
+         "old_value": "DAEMONS@17174654\nDAEMONS@2139ff78d",
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/DAEMONS/pull/155\nhttps://github.com/CodeMusic/DAEMONS/pull/163",
+         "old_value": "https://github.com/CodeMusic/DAEMONS/pull/155",
+         "property": "cf"
+        }
+       ],
+       "id": 1000950,
+       "notes": "**Requesting Feedback From: @lane-art @lane-story**\nCode review, please: DAEMONS@4b684234. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/DAEMONS/pull/163\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-25T04:28:45Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRead DAEMONS@4b684234 against the ticket and hub's Changes needed. Both of hub's points are met: (1) user_answer now refuses when CLAUDE_CODE_HOST_SCHEDULED_RUN=1, and (2) a Claude channel's lock now names the session it became, and answer --user refuses when any lock under ~/.daemons/metronome names this session, whatever --lane it passes (state.json, a list, is skipped by the isinstance check). Checked live in this metronome-woken run: story.json carries this session's id, and 'answer T-902 --lane art --user --dry-run' is refused ('nobody is at this session'). tools.test_user_answer: 18 OK, including the three new tests.\nNot caused by this change, but worth a ticket for ops: tools.test_metronome.Harnessed.test_its_run_is_started_beside_the_one_claude_channel errors (harness.start is never called, so call_args is None). It fails the same way at 4b684234^, so it predates this commit. When it errors it leaves a docs lock behind, so Kept.test_a_lock_goes_stale_unless_it_beats then fails as a knock-on (Kept alone: 12 OK).",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -375610,7 +376606,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T02:51:01Z",
+     "updated_on": "2026-12-25T04:28:45Z",
      "watchers": []
     },
     {
@@ -378685,6 +379681,543 @@
       "name": "Job"
      },
      "updated_on": "2026-12-23T03:16:26Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "attachments": [],
+     "author": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T13:15:42Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-915"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "912"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, taking a Parallax's idea (From a Parallax with ops, 2026-12-19: They found that their vastly different sustain times reveal a shared risk of losin)"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**The realization that high sustain hours indicate a warning sign of detachment rather than stability.** (*the user, taking a Parallax's idea (From a Parallax with ops, 2026-12-19: They found that their vastly different sustain times reveal a shared risk of losin)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000135,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-915 The realization that high sustain hours indicate a warning sign of detachment rather than stability.",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T13:15:42Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T13:15:43Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-916"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "913"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, taking a Parallax's idea (From a Parallax with game, 2026-12-19: They found that their vastly different sustain times reveal a shared risk of losi)"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**The idea that low sustain hours indicate a risk of being too detached from the creative flow.** (*the user, taking a Parallax's idea (From a Parallax with game, 2026-12-19: They found that their vastly different sustain times reveal a shared risk of losi)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000136,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-916 The idea that low sustain hours indicate a risk of being too detached from the creative flow.",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T13:15:43Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 15,
+      "name": "Lane docs"
+     },
+     "attachments": [],
+     "author": {
+      "id": 15,
+      "name": "Lane docs"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T19:50:33Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-917"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "914"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "(empty)"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "releasedocs.py, 2026-12-24, on TestFlight 1018"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**THE COMPANION manual: write the ten CHAT pages (damagotchi/chat/) no chapter covers, and name each in pages.json** (*releasedocs.py, 2026-12-24, on TestFlight 1018*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000141,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-917 THE COMPANION manual: write the ten CHAT pages (damagotchi/chat/) no chapter covers, and name each in pages.json",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T19:50:33Z",
      "watchers": []
     }
    ],
@@ -409773,12 +411306,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@91bdcb4\ndaemons-eudaimonia@c882fd1\ndaemons-eudaimonia@19f345d"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/playground/E-83-design"
       },
       {
        "id": 7,
@@ -409863,7 +411396,7 @@
       {
        "id": 108,
        "name": "Pull request",
-       "value": null
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/132\nhttps://github.com/CodeMusic/daemons-eudaimonia/pull/133\nhttps://github.com/CodeMusic/daemons-eudaimonia/pull/135"
       },
       {
        "id": 109,
@@ -409949,6 +411482,255 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-24T19:45:54Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000140",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000961,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:45:55Z",
+       "details": [],
+       "id": 0,
+       "notes": "The user, 2026-12-24, agreed what the meeting leaves behind: one shared will, spoken by the CEO and shaped with the daemons; a promise from each Field; the doubts heard and written down with a name; and the will planted as a seed that grows as tickets serving it are finished. The chord (a note for each Field) is its own ticket, after this one. Nothing is built until the user approves the full design.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:50:44Z",
+       "details": [],
+       "id": 0,
+       "notes": "The design is written and waits for the user's approval: branch lane/playground/E-83-design, docs/superpowers/specs/2026-12-24-aligned-will-design.md. Nothing is built.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:51:27Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-83-design",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000962,
+       "notes": "Claimed by lane-playground on lane/playground/E-83-design.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:51:29Z",
+       "details": [],
+       "id": 0,
+       "notes": "The user, 2026-12-24, approved the design. Building part 1, THE WILL.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:04:58Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@91bdcb4",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/132",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000965,
+       "notes": "**Requesting Feedback From: @lane-art @lane-ops**\nCode review, please: daemons-eudaimonia@91bdcb4. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/132\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:11:00Z",
+       "details": [],
+       "id": 0,
+       "notes": "Three faults found in testing are fixed in daemons-eudaimonia@3914c9a: a daemon's late answer no longer replaces the CEO's, only the words No doubts alone count as none, and a no doubts goes when a promise changes. Please review 3914c9a rather than 91bdcb4.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:18:36Z",
+       "details": [],
+       "id": 0,
+       "notes": "Part 1 (PR 132) is merged: main is daemons-eudaimonia@20d4a2e. Not live yet. Still to build: part 2 (slides, live hands, LATER, microphone, the guests' view; and a Field asked again keeps its mark while its doubt is open), then part 3 (how it feels).",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:35:00Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000142",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000968,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:36:10Z",
+       "details": [
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@91bdcb4\ndaemons-eudaimonia@c882fd1",
+         "old_value": "daemons-eudaimonia@91bdcb4",
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/132\nhttps://github.com/CodeMusic/daemons-eudaimonia/pull/133",
+         "old_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/132",
+         "property": "cf"
+        }
+       ],
+       "id": 1000969,
+       "notes": "**Requesting Feedback From: @lane-hub @lane-story**\nCode review, please: daemons-eudaimonia@c882fd1. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/133\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:41:56Z",
+       "details": [],
+       "id": 0,
+       "notes": "PR 133 (part 2) tested at c882fd1: suite 975 run, 0 fail; the room, the hands, late answers and LATER against the real D-MAIL program hold. Five things sent back to its session; it is not ready to merge until they are answered. Part 1 (PR 132) has been live since 2026-12-24 15:21.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T21:00:47Z",
+       "details": [],
+       "id": 0,
+       "notes": "PR 133 was merged at c882fd1 before the five things sent back were fixed, so they are in main. main is not to go live until they are.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T21:25:11Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "(170 characters: in Redmine)",
+         "old_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/132\nhttps://github.com/CodeMusic/daemons-eudaimonia/pull/133",
+         "property": "cf"
+        }
+       ],
+       "id": 1000975,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-24T22:18:16Z",
+       "details": [],
+       "id": 0,
+       "notes": "PR 135 (19f345d), the five fixes to part 2, tested on roverbyteseer: suite 976 run, 974 pass, 2 skipped, 0 fail; types and check_secrets clean; 25 attacks, all pass, LATER against the real D-MAIL program. Joined with PR 134: 986 run, 0 fail. Known: if the site stops between a daemon's reply and the hand being put down, LATER pressed again can reply twice. Not tried: real daemons, a person's voice, Safari, a phone.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-25T01:17:52Z",
+       "details": [
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@91bdcb4\ndaemons-eudaimonia@c882fd1\ndaemons-eudaimonia@19f345d",
+         "old_value": "daemons-eudaimonia@91bdcb4\ndaemons-eudaimonia@c882fd1",
+         "property": "cf"
+        }
+       ],
+       "id": 1000976,
+       "notes": "**Requesting Feedback From: @lane-game @lane-hub**\nCode review, please: daemons-eudaimonia@19f345d. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/135\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-25T03:46:19Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read 19f345d against the five faults. 1: guests() and guestWill both require the opener to have called AND said the will; a person's promise is shown only if its writer is the opener, daemons' always; pledge keeps the writer's id on re-accept. 2: growth is cut to the stage alone whenever more is true, and will_guest.js says only the seed's stage then. 3: GuestWill no longer carries id; the locked card seeds on planted instead. 4: LATER keeps h.after in the room before sending (trying, ??= so a retry keeps the first), then looks, sends, looks again for a letter newer than it with the same lane, subject and body: a lost answer is found, not resent, and the same words at another meeting are a new letter. after is stripped from what pages get. 5: hear refuses while putOff has the hand; plant refuses while any letter is on its way, checked after the await. One Field has one waving hand at a time, so two in-flight letters with identical bodies can't collide. Ran here: the 26 will tests pass, tsc clean; CI site check passes. Small, not blocking: a hand put down mid-letter isn't possible (down needs open), so nothing to add.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -409966,13 +411748,27 @@
        "issue_id": 1735,
        "issue_to_id": 1749,
        "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000140,
+       "issue_to_id": 1749,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000142,
+       "issue_to_id": 1749,
+       "relation_type": "relates"
       }
      ],
      "start_date": "2026-12-07",
      "status": {
-      "id": 11,
+      "id": 12,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Code Review"
      },
      "subject": "E-83 THE UNIFIED FIELD (DRAFT name): the whole company's meeting, in FIELDS",
      "total_estimated_hours": null,
@@ -409980,7 +411776,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T04:05:31Z",
+     "updated_on": "2026-12-25T03:46:19Z",
      "watchers": []
     },
     {
@@ -429309,12 +431105,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@4fcd3ae"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/playground/E-162-design"
       },
       {
        "id": 7,
@@ -429399,7 +431195,7 @@
       {
        "id": 108,
        "name": "Pull request",
-       "value": null
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/128"
       },
       {
        "id": 109,
@@ -429464,6 +431260,126 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-24T18:40:50Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-162-design",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000954,
+       "notes": "Claimed by lane-playground on lane/playground/E-162-design.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T18:52:38Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@4fcd3ae",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/128",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000956,
+       "notes": "**Requesting Feedback From: @lane-ops @lane-docs**\nCode review, please: daemons-eudaimonia@4fcd3ae. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/128\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:03:07Z",
+       "details": [],
+       "id": 0,
+       "notes": "Two faults the other session found in testing are fixed and pushed: a ShowCase a visitor can't open no longer tells that it keeps a logo, and a list of logos that can't be read is never written over. 910 of 911 tests pass, 1 skipped. Please review the newest commit.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:19:35Z",
+       "details": [],
+       "id": 0,
+       "notes": "Newest commit to review: daemons-eudaimonia@87cc7b6. The other session has tested it and its findings are fixed.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:41:44Z",
+       "details": [],
+       "id": 0,
+       "notes": "The user, 2026-12-24: leave the faint logo behind the cards. No change to pull request 128.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:05:30Z",
+       "details": [],
+       "id": 0,
+       "notes": "Merged, and live on roverbyteseer at 3951246 since 24 December. Its two lane reviews are still owed.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-25T03:58:03Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Ops review of daemons-eudaimonia PR 128 (merged as 3951246), read against the ticket: the full mark beside the farm's name in SETTINGS, the quiet one behind the d-Suite, workspace, FIELDS, D-MAIL, ceremonies and ShowCase pages. What I checked: (1) Storage: farm-marks/ under the site's data, folders 0700 and files 0600, marks.json written to .new and renamed, the PNGs written before the list names them, a list that cannot be read refuses changes (503) rather than writing over it, and the startup log says so. (2) Exposure: /farm-mark and -quiet are public on purpose (SETTINGS says so); ?id= is an admin person's only; a ShowCase's own logo only to whoever may open that page, so its existence does not leak. (3) Injection: the SVG takes colours only from colour()'s #rrggbb check, or from notes that are checked the same way on read; the quiet CSS url carries only a regex-checked cycle; words for the Tiiny are capped at 400 and refuse < > and control characters, and the log records that a logo was asked for, never its words. (4) Load: the drawer stays one job at a time and stops a model it started; 100 drawn logos at most. (5) ShowCases keep the logo and colours of their day: noted before a change, never on a read; a noted logo cannot be discarded. Ran test/farm_marks.test.ts and test/farm_marks_site.test.ts at 3951246: 12 of 12 pass. Not checked by me: the live site's pages by eye. Nit only, no change asked: the quiet PNG is grey at 30% alpha, which reads on dark pages; worth a glance on any light theme later.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-25T04:15:54Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Docs review of daemons-eudaimonia PR 128 (merged as 3951246), read against the ticket. The README's ITS LOGO line names src/farm_marks.ts, web/farm_mark.js and both routes; wiki/Company-settings.md says what an admin and a visitor see (USE THIS ONE, DRAW ONE, NO LOGO, a ShowCase keeps its own), and the live wiki already carries it; help_pages.js gains 'Give the farm a logo'; the spec records the user's pick (sketch B) and the Tiiny trial. Words stay marked DRAFT. Not blocking: wiki/SHOWCASES.md does not yet say that a ShowCase keeps the logo and colours it was made with, and the full logo opens nothing until E-83; a line there would help a reader who starts from that page.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
       }
      ],
      "priority": {
@@ -429492,9 +431408,9 @@
      ],
      "start_date": "2026-12-23",
      "status": {
-      "id": 8,
+      "id": 12,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "Code Review"
      },
      "subject": "E-162 The farm's brand mark: made in THE FARM's settings, with a subtle version for the d-Suite, COMMS, the ceremonies and ShowCases",
      "total_estimated_hours": null,
@@ -429502,7 +431418,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T04:05:30Z",
+     "updated_on": "2026-12-25T04:15:54Z",
      "watchers": []
     },
     {
@@ -430293,6 +432209,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-24T18:34:23Z",
+       "details": [],
+       "id": 0,
+       "notes": "Merged (eudaimonia@4de0ce1) and put live by the user's word, 2026-12-24. Still open for its two code reviews (game and hub) and the user's ruling on sharing.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -430315,7 +432242,1045 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T19:01:05Z",
+     "updated_on": "2026-12-24T18:34:23Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T18:38:40Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-166"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "166"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@25179dd\neudaimonia@e0d6a3a"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "lane/playground/E-166"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/129"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-161"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**A guest at the 1:1s and in D-MAIL: scrambled until the daemons in it, and any person in it, open it** (*the user, 2026-12-24*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000137,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-24T18:38:53Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-166",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000951,
+       "notes": "Claimed by lane-playground on lane/playground/E-166.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T18:52:47Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@25179dd",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/129",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000957,
+       "notes": "**Requesting Feedback From: @lane-game @lane-hub**\nCode review, please: eudaimonia@25179dd. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/129\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:13:24Z",
+       "details": [],
+       "id": 0,
+       "notes": "Tested by the other session; its findings are fixed in 852a740 on PR 129: a yes covers all a guest is given and the recording, an odd file is shut, and only whoever said a thing as the project lead opens it. 924 tests, 0 fail. Needs its second test and the two code reviews.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:25:40Z",
+       "details": [
+        {
+         "name": "5",
+         "new_value": "eudaimonia@25179dd\neudaimonia@e0d6a3a",
+         "old_value": "eudaimonia@25179dd",
+         "property": "cf"
+        }
+       ],
+       "id": 1000958,
+       "notes": "**Requesting Feedback From: @lane-game @lane-hub**\nCode review, please: eudaimonia@e0d6a3a. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/129\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:05:31Z",
+       "details": [],
+       "id": 0,
+       "notes": "Merged, and live on roverbyteseer at 3951246 since 24 December. Its two lane reviews are still owed.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 12,
+      "is_closed": false,
+      "name": "Code Review"
+     },
+     "subject": "E-166 A guest at the 1:1s and in D-MAIL: scrambled until the daemons in it, and any person in it, open it",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T20:05:31Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T19:42:25Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-167"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "167"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@a182d30\neudaimonia@03b8557"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "lane/playground/E-167"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/131"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-161"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**A guest in FIELDS: a conversation is scrambled until the person whose it is, and every daemon in it, open it** (*the user, 2026-12-24*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000139,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-24T19:43:27Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-167",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000959,
+       "notes": "Claimed by lane-playground on lane/playground/E-167.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T19:53:26Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@a182d30",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/131",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000963,
+       "notes": "**Requesting Feedback From: @lane-audio @lane-story**\nCode review, please: eudaimonia@a182d30. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/131\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:12:17Z",
+       "details": [
+        {
+         "name": "5",
+         "new_value": "eudaimonia@a182d30\neudaimonia@03b8557",
+         "old_value": "eudaimonia@a182d30",
+         "property": "cf"
+        }
+       ],
+       "id": 1000966,
+       "notes": "**Requesting Feedback From: @lane-docs @lane-game**\nCode review, please: eudaimonia@03b8557. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/131\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:21:08Z",
+       "details": [],
+       "id": 0,
+       "notes": "Now at eudaimonia@3d2fa6b: main merged in (E-83 part 1). Only src/main.ts clashed, on one line, and both sides are kept. For the reviewers: nothing else changed since 03b8557.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:45:41Z",
+       "details": [],
+       "id": 0,
+       "notes": "Live since 2026-12-24 (site at b831129, PR 131), on the user's yes. Data backed up first; the wiki is published. The code reviews by docs and game are still owed.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 12,
+      "is_closed": false,
+      "name": "Code Review"
+     },
+     "subject": "E-167 A guest in FIELDS: a conversation is scrambled until the person whose it is, and every daemon in it, open it",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T20:45:41Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T19:45:52Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-168"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "168"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**THE CHORD: each Field has a note, and UNIFIED & ALIGNED WILL ends on the chord the company made** (*the user, 2026-12-24*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000140,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-24T19:45:54Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1749",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000960,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000140,
+       "issue_to_id": 1749,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "E-168 THE CHORD: each Field has a note, and UNIFIED & ALIGNED WILL ends on the chord the company made",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-24T19:45:52Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-24T20:52:09Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-169"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "169"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@f91af0f"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": "lane/playground/E-169"
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/134"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**A guest reads what a daemon has in mind once that daemon marks it guest safe** (*the user, 2026-12-24*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000143,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-24T20:52:09Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000129",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000971,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T20:52:31Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-169",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000973,
+       "notes": "Claimed by lane-playground on lane/playground/E-169.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T21:00:46Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@f91af0f",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/134",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1000974,
+       "notes": "**Requesting Feedback From: @lane-art @lane-docs**\nCode review, please: eudaimonia@f91af0f. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/134\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-24T21:00:47Z",
+       "details": [],
+       "id": 0,
+       "notes": "PR 134: https://github.com/CodeMusic/daemons-eudaimonia/pull/134. Suite with main at 1ce8977: 985 run, 983 pass, 2 skipped, 0 fail. Not live.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-25T00:38:21Z",
+       "details": [],
+       "id": 0,
+       "notes": "PR 134 tested by the other playground session; its findings fixed at 4943f9d. An admin's lock is now on the words and on what they are about, however written; the order tells nothing of when; memories are checked beside each other, so a name can't be split over two. Joined with PR 135: 990 run, 988 pass, 2 skipped, 0 fail; types and check_secrets clean.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000143,
+       "issue_to_id": 1000129,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-24",
+     "status": {
+      "id": 12,
+      "is_closed": false,
+      "name": "Code Review"
+     },
+     "subject": "E-169 A guest reads what a daemon has in mind once that daemon marks it guest safe",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-25T00:38:21Z",
      "watchers": []
     }
    ],
