@@ -49,3 +49,27 @@ THEORIA on a throwaway copy: the season, a move with SHOW ME lit, the wrong pres
 The question about your save and the new title screen, at the Retroid's shape, from the emulator run that passed (stand-in games, a made-up save)
 
 ![25Dec2026 - C837 - which game the save is from, and the title, on the Retroids screen - 8](25Dec2026%20-%20C837%20-%20which%20game%20the%20save%20is%20from%2C%20and%20the%20title%2C%20on%20the%20Retroids%20screen%20-%208.png)
+
+### 25Dec2026 - E171 - THEORIA with sound - 9
+
+THEORIA's first episode with voices and sound, from a throwaway copy: the opening titles, SONGMUSAI speaking, the credits, and the titles at a phone's width.
+
+![25Dec2026 - E171 - THEORIA with sound - 9](25Dec2026%20-%20E171%20-%20THEORIA%20with%20sound%20-%209.jpg)
+
+### 25Dec2026 - E171 - THEORIA with sound - 10
+
+THEORIA's first episode with voices and sound, from a throwaway copy: the opening titles, SONGMUSAI speaking, the credits, and the titles at a phone's width.
+
+![25Dec2026 - E171 - THEORIA with sound - 10](25Dec2026%20-%20E171%20-%20THEORIA%20with%20sound%20-%2010.jpg)
+
+### 25Dec2026 - E171 - THEORIA with sound - 11
+
+THEORIA's first episode with voices and sound, from a throwaway copy: the opening titles, SONGMUSAI speaking, the credits, and the titles at a phone's width.
+
+![25Dec2026 - E171 - THEORIA with sound - 11](25Dec2026%20-%20E171%20-%20THEORIA%20with%20sound%20-%2011.jpg)
+
+### 25Dec2026 - E171 - THEORIA with sound - 12
+
+THEORIA's first episode with voices and sound, from a throwaway copy: the opening titles, SONGMUSAI speaking, the credits, and the titles at a phone's width.
+
+![25Dec2026 - E171 - THEORIA with sound - 12](25Dec2026%20-%20E171%20-%20THEORIA%20with%20sound%20-%2012.jpg)
