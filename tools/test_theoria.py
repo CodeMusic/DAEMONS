@@ -27,6 +27,7 @@ class Theoria(unittest.TestCase):
 
     def test_a_ticket_is_said_and_heard_as_one(self):
         self.assertEqual(th.aloud("Put HA-12 here."), "Put H A twelve here.")
+        self.assertEqual(th.aloud("I'm on HA-15."), "I'm on H A fifteen.")
         self.assertEqual(th.alike("Put HA-12 here.", "Put HA 12 here."), 1)
         self.assertLess(th.alike("We have three.", "The gate is open."), 0.86)
 
@@ -43,6 +44,12 @@ class Theoria(unittest.TestCase):
     def test_every_sound_is_made(self):
         for name, y in th.sounds().items():
             self.assertTrue(np.isfinite(y).all() and 0.1 < len(y) / th.SR < 9, name)
+
+    def test_the_gate_squeaks_a_d_and_the_choir_starts_on_it(self):
+        made = th.sounds()
+        near = lambda y: min(abs(12 * np.log2(th.pitch(y, th.SR) / th.note(d))) for d in ("D4", "D5"))
+        self.assertLess(near(made["squeak"]), 1)
+        self.assertLess(near(made["choir"][:int(0.5 * th.SR)]), 1)
 
 
 if __name__ == "__main__":

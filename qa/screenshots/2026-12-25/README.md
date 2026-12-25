@@ -109,3 +109,21 @@ THEORIA's WATCH link on PRAXIS HELP, and its cell in the hexagon, on a private c
 THEORIA's WATCH link on PRAXIS HELP, and its cell in the hexagon, on a private copy with made-up accounts
 
 ![25Dec2026 - E171 - THEORIA in HELP and the hexagon - 18](25Dec2026%20-%20E171%20-%20THEORIA%20in%20HELP%20and%20the%20hexagon%20-%2018.jpg)
+
+### 25Dec2026 - E173 - THEORIA episode two - 19
+
+THEORIA's second episode, Round the table, on a throwaway copy: the SyncUp with its hands, the farm at opening time, and the quiz at a phone's width. Every word is a draft.
+
+![25Dec2026 - E173 - THEORIA episode two - 19](25Dec2026%20-%20E173%20-%20THEORIA%20episode%20two%20-%2019.jpg)
+
+### 25Dec2026 - E173 - THEORIA episode two - 20
+
+THEORIA's second episode, Round the table, on a throwaway copy: the SyncUp with its hands, the farm at opening time, and the quiz at a phone's width. Every word is a draft.
+
+![25Dec2026 - E173 - THEORIA episode two - 20](25Dec2026%20-%20E173%20-%20THEORIA%20episode%20two%20-%2020.jpg)
+
+### 25Dec2026 - E173 - THEORIA episode two - 21
+
+THEORIA's second episode, Round the table, on a throwaway copy: the SyncUp with its hands, the farm at opening time, and the quiz at a phone's width. Every word is a draft.
+
+![25Dec2026 - E173 - THEORIA episode two - 21](25Dec2026%20-%20E173%20-%20THEORIA%20episode%20two%20-%2021.jpg)
