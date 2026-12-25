@@ -1,0 +1,583 @@
+{
+ "title": "THE ANNEX (its rock and the survey disc)",
+ "map": "BirthIsland_Exterior",
+ "footprint": [
+  10,
+  7,
+  11,
+  9
+ ],
+ "door": [
+  -1,
+  -1
+ ],
+ "kept": [],
+ "signs": [],
+ "row": 12,
+ "colours": {
+  "OUT": "34363c",
+  "ROCKD": "606062",
+  "ROCKM": "82807c",
+  "ROCK": "a2a098",
+  "ROCKL": "c6c4ba",
+  "LICHEN": "acb478",
+  "LICHEND": "7a8a54",
+  "BRASSD": "84602a",
+  "BRASS": "d2a64e",
+  "BRASSL": "fade92",
+  "TAG": "ece4c8",
+  "TAGD": "b0a68a",
+  "WIRE": "403c38"
+ },
+ "cells": [
+  {
+   "cell": [
+    15,
+    7
+   ],
+   "was": 857,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    8
+   ],
+   "was": 809,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    8
+   ],
+   "was": 858,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    8
+   ],
+   "was": 811,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    9
+   ],
+   "was": 809,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    9
+   ],
+   "was": 812,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    9
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    9
+   ],
+   "was": 813,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    9
+   ],
+   "was": 811,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    10
+   ],
+   "was": 817,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    10
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    10
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    10
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    10
+   ],
+   "was": 819,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    12,
+    11
+   ],
+   "was": 809,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    11
+   ],
+   "was": 812,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    11
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    11
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    11
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    11
+   ],
+   "was": 813,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    18,
+    11
+   ],
+   "was": 811,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    11,
+    12
+   ],
+   "was": 809,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    12,
+    12
+   ],
+   "was": 812,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    12
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    12
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    12
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    12
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    12
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    18,
+    12
+   ],
+   "was": 813,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    19,
+    12
+   ],
+   "was": 811,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    11,
+    13
+   ],
+   "was": 817,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    12,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    18,
+    13
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    19,
+    13
+   ],
+   "was": 819,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    10,
+    14
+   ],
+   "was": 809,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    11,
+    14
+   ],
+   "was": 812,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    12,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    18,
+    14
+   ],
+   "was": 818,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    19,
+    14
+   ],
+   "was": 813,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    20,
+    14
+   ],
+   "was": 811,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    10,
+    15
+   ],
+   "was": 825,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    11,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    12,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    13,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    14,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    15,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    16,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    17,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    18,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    19,
+    15
+   ],
+   "was": 826,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  },
+  {
+   "cell": [
+    20,
+    15
+   ],
+   "was": 827,
+   "layer_type": 0,
+   "layout": "BirthIsland_Exterior_Layout"
+  }
+ ]
+}

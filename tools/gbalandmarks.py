@@ -144,7 +144,8 @@ SHEETS = argval("--sheets")
 APPROVED = {"scorn_solutions", "mansion",           # the user, 2026-10-24: "build it" (second draft, e559d4eb)
             "corpus_tower", "daemon_tower",          # the user, 2026-10-25: "build both" (pair 2 with depth, a219855f)
             "review_board", "errata",                # the user, 2026-10-25: "build pair 3" (tweaked 9283f477, chalk scrambled)
-            "osric_hatter"}                          # the user, 2026-10-29: "the hat 3x3 as drawn" (T-485, 5ac9524d)
+            "osric_hatter",                          # the user, 2026-10-29: "the hat 3x3 as drawn" (T-485, 5ac9524d)
+            "user_tower", "the_annex"}               # the user, 2026-12-23: "Build both as drawn" (pair 8, 67d63664)
 
 NUM_PRIMARY = 640
 SECONDARY_TILES = 1024 - 640
@@ -1729,6 +1730,294 @@ def draw_errata():
     return k
 
 
+# ============================================================================================ pair 8: USER TOWER + THE ANNEX
+#  Drafted 2026-12-22 (the user, 2026-12-21: "Draft USER TOWER + THE ANNEX as pair 8 (your 2026-10-24 picks), a sheet
+#  first"); approved 2026-12-23 ("Build both as drawn"). One tileset, secondary/sevii_islands_67, two layouts: USER TOWER on SevenIsland_TrainerTower,
+#  THE ANNEX on BirthIsland_Exterior (each landmark names its own layout, lm_layout). Rows 11 and 12 are unused (black),
+#  one each; the boxes are already gbatowns.py LANDMARKS["sevii_islands_67"]'s, so its passes leave both alone.
+#
+#  USER TOWER (SevenIsland_TrainerTower: the shaft x55..61 rows 0..6, its plinth's sides x54/x62 rows 3..6, the porch
+#  x57..59 row 7; door (58,7), a plain doorway, MB 0x60, no animation). The 2026-10-24 pick: a slim tower whose floors
+#  are bands, each with a teal bar filled to a different length. The bible says only that it is one of the post-game's
+#  two tests, so the drawing says only that: every floor's ribbon window is a progress bar, full at the foot and emptier
+#  floor by floor going up, on past the map's top edge. Chamfered 3/4 as pair 2's towers; the ribbons run on round the
+#  chamfers as dark glass (no teal), so a band repeats; each bar ends on a tile seam and only its bright tip is drawn
+#  once. A stone plinth seen from above, and over the door one short bar already full. Ground under the inset: the
+#  plateau's rock (primary 0x071; 0x079 on rows 0 and 7, as vanilla's neighbours).
+#
+#  THE ANNEX (BirthIsland_Exterior, the triangle's cells inside (10,7) 11x9; no door). The 2026-10-24 pick: a flat
+#  survey disc, no collision change. 4.34: the only name a system gave, and nothing remarks on it -- so the rock stays a
+#  rock and the one made thing on it is the system's label: a brass survey disc set flush, a triangulation mark in it,
+#  and a paper tag wired to it, ruled, with nothing legible. Vanilla's stepped pyramid (the triangle puzzle, which this
+#  game turns off) becomes a weathered slab: each of vanilla's edge blocks keeps its role (slope, side, base), drawn as
+#  broken rock with a low front face, so the outline still steps as the cells do and every cell stays walkable. The
+#  rock's top is one 32px texture (cracks, mottling, lichen), so the interior costs a handful of tiles.
+UT_ROW = 11
+UT_COLOURS = [  # row 11 (unused, all black)
+    ("OUT",    (26, 32, 42)),      # outline; the ribbons' frames
+    ("WALLL",  (240, 244, 248)),   # concrete in full light: the lit chamfer, each slab's nose
+    ("WALL",   (204, 212, 222)),   # concrete
+    ("MID",    (160, 170, 184)),   # the shaded chamfer's slab nose
+    ("WALLD",  (118, 128, 144)),   # concrete in shade: the shaded chamfer, the slab's shadow on the glass
+    ("GLASS",  (30, 44, 58)),      # a ribbon's empty track
+    ("GLASSL", (66, 88, 108)),     # its top edge
+    ("SIG",    (48, 190, 176)),    # the bar: SIGNAL teal
+    ("SIGD",   (26, 126, 120)),    # the bar's foot
+    ("SIGL",   (176, 248, 236)),   # the bar's leading edge
+    ("DOOR",   (12, 16, 22)),      # the doorway's dark
+    ("STEPL",  (214, 206, 194)),   # the plinth's deck
+    ("STEP",   (172, 162, 150)),   # the plinth's face
+    ("STEPD",  (120, 110, 102)),   # its courses, the shaft's shadow on the deck
+]
+UT_LAYOUT = "SevenIsland_TrainerTower_Layout"
+UT_SIDES = {(x, y) for x in (54, 62) for y in range(3, 7)}           # the plinth's sides: vanilla's rock kept below
+UT_FEET = {(57, 8), (58, 8), (59, 8)}                                  # vanilla's porch feet: the path kept below
+UT_CELLS = ({(x, y) for x in range(55, 62) for y in range(0, 7)} | UT_SIDES
+            | {(57, 7), (58, 7), (59, 7)} | UT_FEET)
+UT_SHAFT = (16, 127, -40, -20, 79)      # the shaft: (xa, xb, its deck -- off the map --, the face's top, its foot)
+UT_PLINTH = (6, 137, 68, 86, 111)        # the plinth: (xa, xb, the deck's back, the face's top, its foot)
+UT_PORCH = (50, 93, 84, 92, 127)         # the porch round the door, chamfered by 4
+UT_TRACK = (32, 112)                     # the bar's track on the front: x from, x to (exclusive), on tile seams
+UT_FILLS = (2, 3, 5, 7, 10)              # tiles of teal, floor by floor from the top of the map (y 0) to the foot
+UT_DOOR = (66, 77, 114)                  # the doorway: x0, x1, its head
+
+
+def ut_band(yf):
+    """(floor 0..4 from the top, row in its band) for a face row, or None below the floors"""
+    if yf < 80:
+        return (yf // 16) % 5, yf % 16
+    return None
+
+
+def draw_user_tower():
+    W, H = 144, 144
+    k = Canvas(W, H, role_map(UT_COLOURS))
+    # --- the plinth: a stone octagon seen from above, its courses on the tile rows
+    xa, xb, back, top, bot = UT_PLINTH
+    m = box_mask(xa, xb, back, top, bot)
+    for (x, y), part in m.items():
+        side = side_of(x, xa, xb)
+        if part == "deck":
+            k.px(x, y, "STEPL")
+        else:
+            yf = y + lean(x, xa, xb)
+            k.px(x, y, "STEPD" if yf % 8 == 7 else {"lit": "STEPL", "shade": "STEPD"}.get(side, "STEP"))
+    outline(k, m)
+    # --- the shaft: off the top of the map, five floors down to its foot on the deck
+    xa, xb, back, top, bot = UT_SHAFT
+    sm = box_mask(xa, xb, back, top, bot)
+    for x in range(xa + 2, xb - 1):                           # its shadow on the deck
+        L = lean(x, xa, xb)
+        k.px(x, bot - L + 1, "STEPD"); k.px(x, bot - L + 2, "STEPD")
+    t0, t1 = UT_TRACK
+    for (x, y), part in sm.items():
+        side = side_of(x, xa, xb)
+        yf = y + lean(x, xa, xb)
+        band = ut_band(yf)
+        if band is None:
+            continue
+        f, r = band
+        if r == 0:
+            role = "WALLL" if side != "shade" else "MID"     # the slab's nose
+        elif r < 7:
+            role = {"lit": "WALLL", "shade": "WALLD"}.get(side, "WALL")
+        elif r == 7:
+            role = "WALLD" if side != "shade" else "OUT"     # the slab's shadow over the ribbon
+        elif r in (8, 15):
+            role = "OUT"                                     # the ribbon's frame
+        else:
+            role = "GLASSL" if r == 9 else "GLASS"           # round the chamfers: dark glass, no bar
+            if side == "front":
+                end = t0 + 8 * UT_FILLS[f]
+                if t0 <= x < end and 10 <= r <= 14:
+                    role = "SIGD" if r == 14 else "SIGL" if x == end - 1 and end < t1 else "SIG"
+        k.px(x, y, role)
+    for y in range(0, bot + 1):                               # the corners: lit where the lit chamfer meets the front
+        k.px(xa + CHAMFER - 1, y - lean(xa + CHAMFER - 1, xa, xb), "WALLL")
+        k.px(xb - CHAMFER + 1, y - lean(xb - CHAMFER + 1, xa, xb), "WALLD")
+    outline(k, sm)
+    # --- the porch: a short chamfered box round the door, its own bar over it already full
+    xa, xb, back, top, bot = UT_PORCH
+    pm = box_mask(xa, xb, back, top, bot, c=4)
+    for (x, y), part in pm.items():
+        side = side_of(x, xa, xb, 4)
+        k.px(x, y, "WALLL" if part == "deck" else {"lit": "WALLL", "shade": "WALLD"}.get(side, "WALL"))
+    outline(k, pm)
+    k.rect(58, 98, 85, 103, "OUT")                            # the porch's bar, full
+    k.hline(59, 84, 99, "GLASSL")
+    k.rect(59, 100, 84, 101, "SIG")
+    k.hline(59, 84, 102, "SIGD")
+    x0, x1, head = UT_DOOR                                    # the doorway, framed, its dark below the lintel
+    k.rect(x0 - 2, head - 2, x1 + 2, 127, "OUT")
+    k.rect(x0 - 1, head - 1, x1 + 1, 127, "WALLL")
+    k.rect(x0, head + 1, x1, 127, "DOOR")
+    k.hline(x0, x1, head, "OUT")
+    return k
+
+
+def ut_ground(x, y):
+    return 0x079 if y in (0, 7) else 0x071
+
+
+UT = dict(name="user_tower", title="USER TOWER", map="SevenIsland_TrainerTower", layout=UT_LAYOUT,
+          town="SEVEN ISLAND (the tower's plateau)", x0=54, y0=0, w=9, h=9, door=(58, 7),
+          keep=[], inplace=[], signs=[], row=UT_ROW, colours=UT_COLOURS, cells_only=UT_CELLS,
+          keep_bottom=UT_SIDES | UT_FEET, ground=ut_ground, ground_always=True,
+          lintel=lambda k, x, y: not (UT_DOOR[0] <= x <= UT_DOOR[1] and y > UT_DOOR[2]),
+          crop=[(UT_LAYOUT, 50, 0, 17, 10)], view=[(UT_LAYOUT, 44, 0, 30, 20)],
+          caption=["The 2026-10-24 pick: a slim tower whose floors are bands, each with a teal bar filled to a "
+                   "different length -- every floor's ribbon window is a progress bar.",
+                   "Full at the foot, emptier floor by floor going up (10, 7, 5, 3, 2 of 10), and on past the map's "
+                   "top edge: no roof to see. Over the door, one short bar already full.",
+                   "3/4 as pair 2's towers: chamfered, the left lit and the right in shade; the ribbons run round the "
+                   "chamfers as dark glass. A stone plinth seen from above.",
+                   "Row 11 (unused). Every cell keeps its collision and behaviour; the plateau's rock shows at the "
+                   "sides. No words anywhere on it."],
+          door_note=["THE DOOR (58,7): a plain doorway (MB 0x60,",
+                     "no animation), drawn as the MANSION's -- its dark",
+                     "below, its frame above the player. No frames."])
+
+AX_ROW = 12
+AX_COLOURS = [  # row 12 (unused, all black)
+    ("OUT",     (52, 54, 60)),     # the rock's outline, its deepest cracks
+    ("ROCKD",   (96, 96, 98)),     # the low front face; cracks
+    ("ROCKM",   (130, 128, 124)),  # mottling
+    ("ROCK",    (162, 160, 152)),  # the rock's top
+    ("ROCKL",   (198, 196, 186)),  # its lit edges, the lip of each crack
+    ("LICHEN",  (172, 180, 120)),  # lichen
+    ("LICHEND", (122, 138, 84)),
+    ("BRASSD",  (132, 96, 42)),    # the disc's rim and its mark
+    ("BRASS",   (210, 166, 78)),   # the disc
+    ("BRASSL",  (250, 222, 146)),  # its shine
+    ("TAG",     (236, 228, 200)),  # the tag
+    ("TAGD",    (176, 166, 138)),  # its ruled lines
+    ("WIRE",    (64, 60, 56)),     # the wire, the tag's eyelet
+]
+AX_LAYOUT = "BirthIsland_Exterior_Layout"
+AX_X0, AX_Y0 = 10, 7
+#  vanilla's blocks in the triangle, each kept as a ROLE: the apex, the slopes (/ and \), the sides (| left and right),
+#  the base (its corners and its run), and the top (every other cell). The report checks them against the map.
+AX_ROLE = {0x359: "apex", 0x329: "slopeL", 0x32B: "slopeR", 0x331: "sideL", 0x333: "sideR",
+           0x339: "baseL", 0x33A: "base", 0x33B: "baseR"}
+AX_BLOCKS = {(15, 7): 0x359,
+             (14, 8): 0x329, (15, 8): 0x35A, (16, 8): 0x32B,
+             (13, 9): 0x329, (14, 9): 0x32C, (15, 9): 0x332, (16, 9): 0x32D, (17, 9): 0x32B,
+             (13, 10): 0x331, (14, 10): 0x332, (15, 10): 0x332, (16, 10): 0x332, (17, 10): 0x333,
+             (12, 11): 0x329, (13, 11): 0x32C, (14, 11): 0x332, (15, 11): 0x332, (16, 11): 0x332, (17, 11): 0x32D,
+             (18, 11): 0x32B,
+             (11, 12): 0x329, (12, 12): 0x32C, (18, 12): 0x32D, (19, 12): 0x32B,
+             (11, 13): 0x331, (19, 13): 0x333,
+             (10, 14): 0x329, (11, 14): 0x32C, (19, 14): 0x32D, (20, 14): 0x32B,
+             (10, 15): 0x339, (20, 15): 0x33B}
+AX_BLOCKS.update({(x, 12): 0x332 for x in range(13, 18)})
+AX_BLOCKS.update({(x, 13): 0x332 for x in range(12, 19)})
+AX_BLOCKS.update({(x, 14): 0x332 for x in range(12, 19)})
+AX_BLOCKS.update({(x, 15): 0x33A for x in range(11, 20)})
+#  the rock's top, one cell: two cracks with a lit lip under each, a few lit grains, one rosette of lichen
+AX_TEXTURE = {}
+for _p in ((2, 3), (3, 4), (4, 4), (5, 5), (6, 5), (7, 6), (8, 6), (9, 7), (10, 7), (10, 8), (12, 11), (13, 12),
+           (13, 13), (14, 14)):
+    AX_TEXTURE[_p] = "ROCKD"
+    AX_TEXTURE.setdefault((_p[0], _p[1] + 1), "ROCKL")
+for _p in ((1, 9), (7, 1), (13, 4), (9, 13)):
+    AX_TEXTURE.setdefault(_p, "ROCKL")
+AX_TEXTURE.update({(4, 11): "LICHEND", (3, 11): "LICHEN", (5, 11): "LICHEN", (4, 10): "LICHEN", (4, 12): "LICHEN",
+                   (5, 12): "LICHEND"})
+AX_DISC = (88, 88, 6.4)                  # the disc: its centre (the middle of cell (15,12)), its radius
+AX_TAG = (99, 89, 106, 94)               # the tag: x0, y0, x1, y1 (in the next cell east)
+
+
+def ax_noise(x, y, salt=0):
+    """a fixed hash, 0..1, repeating every 16px: the rock's top is one cell's texture"""
+    h = ((x % 16) * 73856093 ^ (y % 16) * 19349663 ^ salt * 83492791) & 0xFFFFFFFF
+    h = (h ^ (h >> 13)) * 1274126177 & 0xFFFFFFFF
+    return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
+
+
+def ax_inside(role, lx, ly):
+    """is (lx, ly) of a cell of this role rock? Each edge ragged by a pixel, the same in every cell of that role"""
+    if role.endswith("R"):                                     # the right-hand roles mirror the left
+        return ax_inside(role[:-1] + "L", 15 - lx, ly)
+    j = 1 if ax_noise(lx, ly, 7) > 0.6 else 0
+    if role == "apex":
+        lx = min(lx, 15 - lx)
+        return ly >= 3 and abs(lx - 7.5) <= (ly - 3) * 0.62 + 0.6 + j
+    if role == "slopeL":
+        return lx + ly >= 15 - j
+    if role in ("sideL", "baseL") and lx < 1 + (ly * 5 // 16) % 2 - j:
+        return False
+    if role in ("base", "baseL", "baseR"):
+        return ly <= 12
+    return True
+
+
+def draw_annex():
+    W, H = 176, 144
+    k = Canvas(W, H, role_map(AX_COLOURS))
+    rock = set()
+    for (cx, cy), b in AX_BLOCKS.items():
+        role = AX_ROLE.get(b, "top")
+        for ly in range(16):
+            for lx in range(16):
+                if ax_inside(role, lx, ly):
+                    rock.add(((cx - AX_X0) * 16 + lx, (cy - AX_Y0) * 16 + ly))
+    for (x, y) in rock:
+        role = AX_TEXTURE.get((x % 16, y % 16)) or ("ROCKM" if ax_noise(x, y) > 0.84 else "ROCK")
+        below = 0                                                   # the base's low front face
+        while (x, y + below + 1) in rock and below < 4:
+            below += 1
+        if y >= 8 * 16 and below < 4:
+            role = "ROCKD" if below < 2 else "ROCKM"
+        k.px(x, y, role)
+    for (x, y) in rock:                                              # edges: outlined, lit on the upper left
+        out = [(dx, dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, y + dy) not in rock]
+        if out:
+            k.px(x, y, "ROCKL" if out in ([(-1, 0)], [(0, -1)]) else "OUT")
+    # --- the disc, set flush: a rim, the brass, its shine, and a triangulation mark in it
+    cx, cy, r = AX_DISC
+    for y in range(int(cy - r - 2), int(cy + r + 3)):
+        for x in range(int(cx - r - 2), int(cx + r + 3)):
+            d = ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2) ** 0.5
+            if r - 0.1 < d <= r + 0.9:
+                k.px(x, y, "OUT" if d > r + 0.4 else "BRASSD")
+            elif d <= r - 0.1:
+                k.px(x, y, "BRASSL" if (x + 0.5 - cx) + (y + 0.5 - cy) < -r * 0.95 else "BRASS")
+    ix, iy = int(cx), int(cy)
+    for dy, half in ((-3, 0), (-2, 1), (-1, 1), (0, 2)):            # the mark: a small triangle on a bar
+        k.px(ix - 1 - half, iy + dy, "BRASSD")
+        k.px(ix + half, iy + dy, "BRASSD")
+    k.hline(ix - 3, ix + 2, iy + 1, "BRASSD")
+    # --- the tag, wired to the disc: ruled, nothing legible on it
+    x0, y0, x1, y1 = AX_TAG
+    k.rect(x0 + 1, y0 + 1, x1 + 1, y1 + 1, "ROCKD")                # its shadow
+    k.rect(x0, y0, x1, y1, "TAG")
+    k.hline(x0, x1, y1, "TAGD")
+    k.px(x0 + 1, y0 + 2, "WIRE")                                    # the eyelet
+    k.hline(x0 + 3, x1 - 1, y0 + 2, "TAGD")
+    k.hline(x0 + 3, x1 - 3, y0 + 3 + 1, "TAGD")
+    for x, y in ((95, 89), (96, 90), (97, 90), (98, 91), (99, 91)):  # the wire, from the rim to the eyelet
+        k.px(x, y, "WIRE")
+    return k
+
+
+AX = dict(name="the_annex", title="THE ANNEX (its rock and the survey disc)", map="BirthIsland_Exterior",
+          layout=AX_LAYOUT, town="THE ANNEX", x0=AX_X0, y0=AX_Y0, w=11, h=9, door=(-1, -1),
+          keep=[], inplace=[], signs=[], row=AX_ROW, colours=AX_COLOURS, cells_only=set(AX_BLOCKS),
+          ground=lambda x, y: 0x008, ground_always=True,
+          crop=[(AX_LAYOUT, 6, 4, 19, 14)], view=[(AX_LAYOUT, 0, 0, 30, 24)],
+          caption=["The 2026-10-24 pick: a flat survey disc, no collision change. 4.34: the one name a system gave, "
+                   "and nothing remarks on it.",
+                   "So the rock stays a rock -- vanilla's stepped pyramid (the triangle puzzle, turned off) weathered "
+                   "into a slab of broken stone, cracks and lichen, a low front face --",
+                   "and the one made thing on it is the system's label: a brass disc set flush, a triangulation mark "
+                   "in it, a paper tag wired to it, ruled, nothing legible.",
+                   "Every cell keeps its collision and behaviour (all walkable, as today); the grass shows round "
+                   "the rock. Row 12 (unused)."],
+          door_note=["NO DOOR. Nothing here opens; the disc",
+                     "is flat in the rock, not a stake, so no",
+                     "collision cell is added (the 2026-10-24 pick)."])
+
+
 # ============================================================================================ T-573: the DEPT. STORE
 #  VERDIGRIS DEPT. STORE (CeladonCity 9x11 at (9,5), its two doors (11,14) and (15,14)). The user, 2026-11-16, by
 #  multiple choice: the store is a landmark -- art of its own from the story, not the town kit's BRONZE PANELS (T-562's
@@ -2117,6 +2406,12 @@ GROUPS = [
          place="SLATE / PewterCity", town="SLATE", tag="t447g", pair=3,
          landmarks=[(ERRATA, draw_errata)], reuse_blocks=True, skip_unused_layouts=True,
          view=[("PewterCity_Layout", 2, 0, 36, 20)]),
+    #  pair 8 (drafted 2026-12-22, approved 2026-12-23): USER TOWER and THE ANNEX, one tileset on two layouts; the group's
+    #  layout is the tower's, THE ANNEX names its own
+    dict(dir="sevii_islands_67", symbol="gTileset_SeviiIslands67", layout=UT_LAYOUT,
+         place="SEVEN ISLAND / THE ANNEX (secondary/sevii_islands_67)", town="SEVEN ISLAND", tag="t447h", pair=8,
+         landmarks=[(UT, draw_user_tower), (AX, draw_annex)], reuse_blocks=True,
+         view=[(UT_LAYOUT, 44, 0, 30, 20)]),
     #  T-573 (drafted 2026-11-16, NOT approved): VERDIGRIS DEPT. STORE, three options drawn one at a time (`options`);
     #  its boxes are not in gbatowns' LANDMARKS until one is picked (`pending`), so a report lists them and a write
     #  refuses. Row 10 is the GAME CORNER's too: the store draws in row 7's free 5..15 (store_lm's kept_indices).
@@ -2139,7 +2434,10 @@ OWNS = {"cinnabar_island": [("CinnabarIsland", 5, 0, 7, 5, "the MANSION"),
         "indigo_plateau": [("IndigoPlateau_Exterior", 6, 0, 11, 7, "the REVIEW BOARD"),
                            ("IndigoPlateau_Exterior", 10, 7, 3, 2, "the REVIEW BOARD's porch")],
         "pewter_city": [("PewterCity", 12, 0, 16, 7, "ERRATA, the museum and its annex")],
-        "celadon_city": [STORE_BOX]}
+        "celadon_city": [STORE_BOX],
+        #  gbatowns.py LANDMARKS' own boxes, word for word (claimed there by T-438's batch H)
+        "sevii_islands_67": [("SevenIsland_TrainerTower", 54, 0, 9, 9, "USER TOWER"),
+                             ("BirthIsland_Exterior", 10, 7, 11, 9, "THE ANNEX's triangle")]}
 GROUP = TILESET = LANDMARKS_HERE = None
 
 
@@ -2203,6 +2501,12 @@ class Tileset:
         struct.pack_into("<H", m["bd"], (y * m["w"] + x) * 2, raw)
 
 
+def lm_layout(lm):
+    """the layout a landmark's footprint is on: the group's, unless it names its own (pair 8: THE ANNEX is on
+    BirthIsland_Exterior, USER TOWER on SevenIsland_TrainerTower, one tileset)"""
+    return lm.get("layout") or TILESET["layout"]
+
+
 def footprint_cells(lm):
     cells = lm.get("cells_only") or {(x, y) for x in range(lm["x0"], lm["x0"] + lm["w"])
                                      for y in range(lm["y0"], lm["y0"] + lm["h"])}
@@ -2213,7 +2517,7 @@ def cells_of(lm):
     """every cell the landmark draws: (layout, x, y, canvas cell x, canvas cell y) -- the main layout's footprint
     (canvas row lm["cy0"] onwards), then each extra part on another layout (DAEMON TOWER's top is ROUTE 10's)"""
     cy0 = lm.get("cy0", 0)
-    out = [(TILESET["layout"], x, y, x - lm["x0"], y - lm["y0"] + cy0) for x, y in footprint_cells(lm)]
+    out = [(lm_layout(lm), x, y, x - lm["x0"], y - lm["y0"] + cy0) for x, y in footprint_cells(lm)]
     for layout, x0, y0, w, h, cx0, cy0p in lm.get("parts", ()):
         out += [(layout, x, y, x - x0 + cx0, y - y0 + cy0p) for y in range(y0, y0 + h) for x in range(x0, x0 + w)]
     return out
@@ -2229,10 +2533,10 @@ def ours_of(landmarks):
     out = set()
     for lm, _ in landmarks:
         for layout, x, y, _, _ in cells_of(lm):
-            if layout == TILESET["layout"] and (x, y) in lm["keep"]:
+            if layout == lm_layout(lm) and (x, y) in lm["keep"]:
                 continue
             out.add((layout, x, y))
-            if layout == TILESET["layout"]:
+            if layout == lm_layout(lm):
                 out |= set(mirror_cells(lm, x, y))
     return out
 
@@ -2339,12 +2643,12 @@ def build(ts):
     kept_tiles = set()
     for lm, _ in LANDMARKS_HERE:
         for (x, y) in lm["keep"]:
-            if ts.cell(TILESET["layout"], x, y) & 0x3FF < NUM_PRIMARY:
+            if ts.cell(lm_layout(lm), x, y) & 0x3FF < NUM_PRIMARY:
                 continue                         # a kept primary block (the REVIEW BOARD's sliding door) has none
-            kept_tiles |= {(e & 0x3FF) - NUM_PRIMARY for e in ts.entries(ts.cell(TILESET["layout"], x, y) & 0x3FF)
+            kept_tiles |= {(e & 0x3FF) - NUM_PRIMARY for e in ts.entries(ts.cell(lm_layout(lm), x, y) & 0x3FF)
                            if (e & 0x3FF) >= NUM_PRIMARY}
         for (x, y) in lm["signs"]:
-            e = ts.entries(ts.cell(TILESET["layout"], x, y) & 0x3FF)
+            e = ts.entries(ts.cell(lm_layout(lm), x, y) & 0x3FF)
             kept_tiles |= {(v & 0x3FF) - NUM_PRIMARY for v in e[6:8]}
     owned = [t for t in owned if t not in kept_tiles]
     slots = owned + free
@@ -2360,7 +2664,7 @@ def build(ts):
         k = drawings[lm["name"]]
         row = lm["row"]
         for (layout, x, y, cx, cy) in cells_of(lm):
-            main = layout == TILESET["layout"]
+            main = layout == lm_layout(lm)
             if main and (x, y) in lm["keep"]:
                 continue
             raw = ts.cell(layout, x, y)
@@ -2438,7 +2742,7 @@ def build(ts):
             nblocks += 1
             new_mt += struct.pack("<8H", *entries)
             new_at += attr if attr is not None else bytes(ts.per_attr)
-        ts.set_cell(TILESET["layout"], x, y, (raw & ~0x3FF) | bid)
+        ts.set_cell(layout, x, y, (raw & ~0x3FF) | bid)
     assert nblocks <= SECONDARY_METATILES, "the tileset holds %d blocks" % SECONDARY_METATILES
     #  the tiles image, grown to hold every slot used
     used_top = max([s for s, _ in cut.placed] + [ts.num_tiles - 1]) + 1
@@ -2495,7 +2799,7 @@ def lintel(k, x, y):
 def ground_under(ts, lm, x, y, layout=None):
     """a cell vanilla left with no bottom layer: the landmark's own ground block if it names one (CORPUS's paving),
     else borrow the nearest footprint cell's ground in the same row"""
-    layout = layout or TILESET["layout"]
+    layout = layout or lm_layout(lm)
     if lm.get("ground"):
         b = lm["ground"](x, y)
         if b < NUM_PRIMARY:                          # a primary ground block (UMBRA's and SLATE's grass)
@@ -2516,7 +2820,7 @@ def vanilla_block_count(ts):
     van = daemonslib.upstream(GBA, "data/tilesets/secondary/%s/metatiles.bin" % TILESET["dir"], binary=True)
     n = len(van) // 16
     #  every block after vanilla's that a landmark cell points at is ours; others' appended blocks come first
-    ours = [ts.cell(TILESET["layout"], x, y) & 0x3FF for lm, _ in LANDMARKS_HERE for (x, y) in footprint_cells(lm)
+    ours = [ts.cell(lm_layout(lm), x, y) & 0x3FF for lm, _ in LANDMARKS_HERE for (x, y) in footprint_cells(lm)
             if (x, y) not in lm["keep"] and (x, y) not in lm["signs"] and (x, y) not in lm["inplace"]]
     ours = [b - NUM_PRIMARY for b in ours if b >= NUM_PRIMARY + n]
     return min(ours) if ours else ts.nblocks
@@ -2853,7 +3157,7 @@ def crop_of(lm):
     if lm.get("crop"):
         return lm["crop"]
     y0 = max(0, lm["y0"] - 1)
-    return [(TILESET["layout"], lm["x0"] - 1, y0, lm["w"] + 2, lm["y0"] + lm["h"] + 1 - y0)]
+    return [(lm_layout(lm), lm["x0"] - 1, y0, lm["w"] + 2, lm["y0"] + lm["h"] + 1 - y0)]
 
 
 def label(d, xy, text, fill, f):
@@ -2872,8 +3176,9 @@ def sheets_pair2(ts, before_maps, before, after, out):
         pieces = crop_of(lm)
         t = render_pieces(today_s, before["mt"], before["tiles"], before["pals"], pieces)
         d_ = render_pieces(draft_s, after["mt"], after["tiles"], after["pals"], pieces)
-        tv = render_pieces(today_s, before["mt"], before["tiles"], before["pals"], GROUP["view"])
-        dv = render_pieces(draft_s, after["mt"], after["tiles"], after["pals"], GROUP["view"])
+        view = lm.get("view", GROUP["view"])           # pair 8: each landmark on its own island
+        tv = render_pieces(today_s, before["mt"], before["tiles"], before["pals"], view)
+        dv = render_pieces(draft_s, after["mt"], after["tiles"], after["pals"], view)
         rows3 = [("", t, d_)] + ([(" in HALFTONE's grey", halftone_grey(t), halftone_grey(d_))] if ht else [])
         one = [t, d_] + ([halftone_grey(t), halftone_grey(d_)] if ht else [])
         towns = [(tv, dv)] + ([(halftone_grey(tv), halftone_grey(dv))] if ht else [])
@@ -2909,7 +3214,7 @@ def sheets_pair2(ts, before_maps, before, after, out):
             s.paste(a, (x, y)); s.paste(b, (x + a.width + 16, y))
             x += (a.width + 16) * 2
         label(d, (24, y + tv.height + 6), "%s at 1x: today | draft%s" % (
-            GROUP["town"], ("   ||   in grey: today | draft" if ht else "")), DIM, Fs)
+            lm.get("town", GROUP["town"]), ("   ||   in grey: today | draft" if ht else "")), DIM, Fs)
         #  the door, beside the 3x pair
         xx, yy = 24 + t.width * 6 + 72, 80 + 18 * len(cap)
         for line in lm.get("door_note", []):
@@ -3088,7 +3393,7 @@ def run_group(g):
     print("  owned tiles (drawn only by our cells): %d; free slots %d..%d: %d; kept (doors, boards): %d"
           % (len(after["owned"]), ts.num_tiles, DOOR_TILE_START - 1, len(after["free"]), len(after["kept_tiles"])))
     for lm, _ in LANDMARKS_HERE:
-        cells = [c for c in cells_of(lm) if not (c[0] == g["layout"] and (c[1], c[2]) in lm["keep"])]
+        cells = [c for c in cells_of(lm) if not (c[0] == lm_layout(lm) and (c[1], c[2]) in lm["keep"])]
         mine = [p for p in after["plan"] if (p[7], p[0], p[1]) in {c[:3] for c in cells}]
         print("  %-16s %d cells redrawn%s, %d kept %s; row %d (%s); %d new tiles" % (
             lm["title"], len(mine), " (+%d on its copies)" % sum(len(p[8]) for p in mine) if lm.get("mirrors") else "",
