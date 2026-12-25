@@ -73,3 +73,27 @@ THEORIA's first episode with voices and sound, from a throwaway copy: the openin
 THEORIA's first episode with voices and sound, from a throwaway copy: the opening titles, SONGMUSAI speaking, the credits, and the titles at a phone's width.
 
 ![25Dec2026 - E171 - THEORIA with sound - 12](25Dec2026%20-%20E171%20-%20THEORIA%20with%20sound%20-%2012.jpg)
+
+### 25Dec2026 - E171 - THEORIA quiz and certificate - 13
+
+THEORIA's quiz and certificate, from a throwaway copy with made-up accounts: a pass and its certificate, a question and the end card at a phone's width, and the certificate as anyone can check it.
+
+![25Dec2026 - E171 - THEORIA quiz and certificate - 13](25Dec2026%20-%20E171%20-%20THEORIA%20quiz%20and%20certificate%20-%2013.jpg)
+
+### 25Dec2026 - E171 - THEORIA quiz and certificate - 14
+
+THEORIA's quiz and certificate, from a throwaway copy with made-up accounts: a pass and its certificate, a question and the end card at a phone's width, and the certificate as anyone can check it.
+
+![25Dec2026 - E171 - THEORIA quiz and certificate - 14](25Dec2026%20-%20E171%20-%20THEORIA%20quiz%20and%20certificate%20-%2014.jpg)
+
+### 25Dec2026 - E171 - THEORIA quiz and certificate - 15
+
+THEORIA's quiz and certificate, from a throwaway copy with made-up accounts: a pass and its certificate, a question and the end card at a phone's width, and the certificate as anyone can check it.
+
+![25Dec2026 - E171 - THEORIA quiz and certificate - 15](25Dec2026%20-%20E171%20-%20THEORIA%20quiz%20and%20certificate%20-%2015.jpg)
+
+### 25Dec2026 - E171 - THEORIA quiz and certificate - 16
+
+THEORIA's quiz and certificate, from a throwaway copy with made-up accounts: a pass and its certificate, a question and the end card at a phone's width, and the certificate as anyone can check it.
+
+![25Dec2026 - E171 - THEORIA quiz and certificate - 16](25Dec2026%20-%20E171%20-%20THEORIA%20quiz%20and%20certificate%20-%2016.jpg)
