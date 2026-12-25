@@ -97,3 +97,15 @@ THEORIA's quiz and certificate, from a throwaway copy with made-up accounts: a p
 THEORIA's quiz and certificate, from a throwaway copy with made-up accounts: a pass and its certificate, a question and the end card at a phone's width, and the certificate as anyone can check it.
 
 ![25Dec2026 - E171 - THEORIA quiz and certificate - 16](25Dec2026%20-%20E171%20-%20THEORIA%20quiz%20and%20certificate%20-%2016.jpg)
+
+### 25Dec2026 - E171 - THEORIA in HELP and the hexagon - 17
+
+THEORIA's WATCH link on PRAXIS HELP, and its cell in the hexagon, on a private copy with made-up accounts
+
+![25Dec2026 - E171 - THEORIA in HELP and the hexagon - 17](25Dec2026%20-%20E171%20-%20THEORIA%20in%20HELP%20and%20the%20hexagon%20-%2017.jpg)
+
+### 25Dec2026 - E171 - THEORIA in HELP and the hexagon - 18
+
+THEORIA's WATCH link on PRAXIS HELP, and its cell in the hexagon, on a private copy with made-up accounts
+
+![25Dec2026 - E171 - THEORIA in HELP and the hexagon - 18](25Dec2026%20-%20E171%20-%20THEORIA%20in%20HELP%20and%20the%20hexagon%20-%2018.jpg)
