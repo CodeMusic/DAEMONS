@@ -31,3 +31,27 @@ D-MAIL's WRITE with made-up contacts: picking people on a phone, and a stranger'
 D-MAIL's WRITE with made-up contacts: picking people on a phone, and a stranger's address refused
 
 ![26Dec2026 - E178 - D-MAIL picks people - 5](26Dec2026%20-%20E178%20-%20D-MAIL%20picks%20people%20-%205.png)
+
+### 26Dec2026 - E179 - a chat with a person by text - 6
+
+E-179: a chat in FIELDS with somebody from the contacts, by text: picking them, the chat on a phone and on a desktop, and after they left (made-up person)
+
+![26Dec2026 - E179 - a chat with a person by text - 6](26Dec2026%20-%20E179%20-%20a%20chat%20with%20a%20person%20by%20text%20-%206.png)
+
+### 26Dec2026 - E179 - a chat with a person by text - 7
+
+E-179: a chat in FIELDS with somebody from the contacts, by text: picking them, the chat on a phone and on a desktop, and after they left (made-up person)
+
+![26Dec2026 - E179 - a chat with a person by text - 7](26Dec2026%20-%20E179%20-%20a%20chat%20with%20a%20person%20by%20text%20-%207.png)
+
+### 26Dec2026 - E179 - a chat with a person by text - 8
+
+E-179: a chat in FIELDS with somebody from the contacts, by text: picking them, the chat on a phone and on a desktop, and after they left (made-up person)
+
+![26Dec2026 - E179 - a chat with a person by text - 8](26Dec2026%20-%20E179%20-%20a%20chat%20with%20a%20person%20by%20text%20-%208.png)
+
+### 26Dec2026 - E179 - a chat with a person by text - 9
+
+E-179: a chat in FIELDS with somebody from the contacts, by text: picking them, the chat on a phone and on a desktop, and after they left (made-up person)
+
+![26Dec2026 - E179 - a chat with a person by text - 9](26Dec2026%20-%20E179%20-%20a%20chat%20with%20a%20person%20by%20text%20-%209.png)
