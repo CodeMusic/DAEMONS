@@ -55,3 +55,21 @@ E-179: a chat in FIELDS with somebody from the contacts, by text: picking them, 
 E-179: a chat in FIELDS with somebody from the contacts, by text: picking them, the chat on a phone and on a desktop, and after they left (made-up person)
 
 ![26Dec2026 - E179 - a chat with a person by text - 9](26Dec2026%20-%20E179%20-%20a%20chat%20with%20a%20person%20by%20text%20-%209.png)
+
+### 26Dec2026 - E181 - a chat with a group text - 10
+
+E-181: a chat in FIELDS with a group text: picking it, then the chat on a phone and on a desktop (made-up people)
+
+![26Dec2026 - E181 - a chat with a group text - 10](26Dec2026%20-%20E181%20-%20a%20chat%20with%20a%20group%20text%20-%2010.png)
+
+### 26Dec2026 - E181 - a chat with a group text - 11
+
+E-181: a chat in FIELDS with a group text: picking it, then the chat on a phone and on a desktop (made-up people)
+
+![26Dec2026 - E181 - a chat with a group text - 11](26Dec2026%20-%20E181%20-%20a%20chat%20with%20a%20group%20text%20-%2011.png)
+
+### 26Dec2026 - E181 - a chat with a group text - 12
+
+E-181: a chat in FIELDS with a group text: picking it, then the chat on a phone and on a desktop (made-up people)
+
+![26Dec2026 - E181 - a chat with a group text - 12](26Dec2026%20-%20E181%20-%20a%20chat%20with%20a%20group%20text%20-%2012.png)
