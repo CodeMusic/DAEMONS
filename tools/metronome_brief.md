@@ -64,7 +64,12 @@ never widens what you may do below.
    linked from the other). Then `python3 tools/tickets.py review {ticket} --lane {lane} --commit REPO@SHA`: it links the
    pull requests in the ticket and asks the two channels whose turn it is. Don't name reviewers yourself.
 7. Hold your mind (`tickets.py mind --lane {lane} --hold "..." --about in-flight`, and `waiting`, `next`), then
-   `python3 tools/metronome.py release {lane}`, and end.
+   `python3 tools/metronome.py release {lane}`. Then leave your worktree (T-920), and end: a copy left behind is over a
+   gigabyte, and a wake that only answers or reviews needs none of it.
+   - If you changed no files, committed nothing and made no worktree inside it: `ExitWorktree` with action `remove`. If it
+     refuses or asks, `ExitWorktree` with action `keep`.
+   - Otherwise: `ExitWorktree` with action `keep`. The caretaker clears it once it is merged.
+   - Never pass `discard_changes`, never remove a worktree any other way, and never delete a `lane/` branch.
 
 Never: merge, push to `main` or `context-content`, release or publish, spend money, write to a real website or a live
 service, run the paid playtester, send anyone a message (but an answer to a letter from another lane or the user), edit `docs/private/`, or start other sessions. Each of those is

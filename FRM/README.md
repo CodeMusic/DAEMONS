@@ -391,7 +391,8 @@ that each take whichever channel is due are 96, and two is the most that may run
 4. Commit on its branch, push the branch, open a PR whose title starts with the ticket's id; `tickets.py review`
    (two other channels, `--user` where the ticket asks the user's eyes).
 5. If it needs the user, `tickets.py ask` and stop: the answer wakes the channel again.
-6. Hold its `mind` (in flight, waiting, next), release the lock, end.
+6. Hold its `mind` (in flight, waiting, next), release the lock, leave its worktree (removed if it changed nothing, kept until
+   the caretaker clears it if it did; T-920), end.
 
 It never merges, never pushes to `main` or `context-content`, never releases, never edits `docs/private/`, and
 follows CLAUDE.md's standing rules as any session does. A review asked of the channel is the same brief with step 3
