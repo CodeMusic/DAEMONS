@@ -162,7 +162,8 @@ the kind, the subject, and the date. Open a row to read the letter, with **play*
 
 **Who writes:**
 - **A working channel**, in a woken session (THE METRONOME's or the user's), with `tickets.py dmail`. Most mail starts
-  here.
+  here. One that THE METRONOME wakes for a ticket also answers a letter the user wrote to it, inside D-MAIL only, and
+  never writes to the user first (the user, 2026-12-26; T-921).
 - **The Resolution Conductors**, each in a short session once a cycle, which the Cadence Conductor's schedule wakes: for
   its 1:1s, and to read its Field's mail and choose what goes up to the user.
   - These sessions count against THE METRONOME's caps like any channel's, and the company has **a budget of its own: three
