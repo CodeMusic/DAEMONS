@@ -151,3 +151,21 @@ THEORIA's third episode, from a throwaway copy with made-up tickets: a wrong pre
 THEORIA's third episode, from a throwaway copy with made-up tickets: a wrong press at Refinement, the tent's card, the plan with no room for the pies, and the fair
 
 ![25Dec2026 - E174 - THEORIA The Monday before - 25](25Dec2026%20-%20E174%20-%20THEORIA%20The%20Monday%20before%20-%2025.png)
+
+### 25Dec2026 - E175 - THEORIA episode four, the crows - 26
+
+THEORIA, Say it to a daemon, on a phone: five crows on a scarecrow with a kind face (a throwaway copy)
+
+![25Dec2026 - E175 - THEORIA episode four, the crows - 26](25Dec2026%20-%20E175%20-%20THEORIA%20episode%20four%2C%20the%20crows%20-%2026.jpg)
+
+### 25Dec2026 - E175 - THEORIA episode four, the call - 27
+
+THEORIA, Say it to a daemon: the 1:1 with PIXELBYTE, and three things you could say (a throwaway copy)
+
+![25Dec2026 - E175 - THEORIA episode four, the call - 27](25Dec2026%20-%20E175%20-%20THEORIA%20episode%20four%2C%20the%20call%20-%2027.jpg)
+
+### 25Dec2026 - E175 - THEORIA episode four, two scarecrows - 28
+
+THEORIA, Say it to a daemon: the kind scarecrow at the gate and the cross one in the lettuces (a throwaway copy)
+
+![25Dec2026 - E175 - THEORIA episode four, two scarecrows - 28](25Dec2026%20-%20E175%20-%20THEORIA%20episode%20four%2C%20two%20scarecrows%20-%2028.jpg)
