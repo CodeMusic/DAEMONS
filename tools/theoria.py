@@ -310,6 +310,21 @@ def flop():
     return mix(1.5, [(0, squeak(note("A4"), 0.3, 0.35)), (0.28, tap(0.05, 0.6)), (0.32, sigh), (0.82, thump(70, 0.35, 1.0)), (0.84, tap(0.12, 0.5)), (1.1, hen("bwak", 1.1, 0.4))])
 
 
+def caw(size=1.0, loud=0.5):
+    """A crow: low, rough, and falling away at the end."""
+    t = np.linspace(0, 1, int(0.36 * SR))
+    buzz = 2 * ((np.cumsum(np.interp(t, [0, .15, .6, 1], [420, 520, 480, 330]) / size) / SR) % 1) - 1
+    rough = (buzz + rng.uniform(-1, 1, len(t)) * 0.6) * (0.65 + 0.35 * np.sign(np.sin(2 * np.pi * 26 * t)))
+    return loud * (0.7 * resonate(rough, 1250 / size, 240) + 0.4 * resonate(rough, 2300 / size, 400)) * np.minimum(1, t * 12) * (1 - t) ** 0.6
+
+
+def hum(secs):
+    """A scarecrow's one low note, near enough to a tractor's."""
+    t = np.arange(int(secs * SR)) / SR
+    f, chug = note("D2"), 0.8 + 0.2 * np.sin(2 * np.pi * 11 * t)
+    return sum(a * np.sin(2 * np.pi * f * m * t) for m, a in [(1, .6), (2, .8), (3, .5), (4, .3), (6, .15)]) * chug * np.minimum(1, t * 5) * np.minimum(1, (secs - t) * 3)
+
+
 def mix(secs, parts):
     out = np.zeros(int(secs * SR))
     for at, y in parts:
@@ -374,6 +389,8 @@ def sounds():
         "choir": choir(),
         "rain": rain(2.2),
         "flop": flop(),
+        "caw": mix(1.8, [(0, caw(1, .6)), (.42, caw(1, .5)), (.75, caw(1.2, .35)), (1.12, caw(.86, .45)), (1.4, caw(1.1, .25))]),
+        "hum": hum(2.4),
     }
 
 
