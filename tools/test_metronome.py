@@ -632,6 +632,8 @@ class Kept(unittest.TestCase):
     def test_the_brief_fills_in(self):
         for kind in m.KINDS:
             b = m.brief(m.candidate(kind, "ops", issue("T-1"), "k"))
+            self.assertIn("`ExitWorktree` with action `remove`", b)   # T-920: no copy left by a wake that changed nothing
+            self.assertIn("Never pass `discard_changes`", b)
             self.assertIn("lane/ops/T-1", b)
             self.assertNotIn("{", b)
 
