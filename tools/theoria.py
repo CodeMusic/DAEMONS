@@ -293,6 +293,23 @@ def choir():
     return mix(6.4, out + [(14.6 * b, hen("bwak", 1, 0.7))])
 
 
+def rain(secs):
+    """Rain on canvas: a steady hiss, and drops near enough to hear one by one."""
+    n = int(secs * SR)
+    hiss = np.convolve(rng.uniform(-1, 1, n), np.ones(5) / 5, "same") * 0.22
+    drops = [(rng.uniform(0, secs - 0.1), thump(rng.uniform(420, 900), 0.05, rng.uniform(0.1, 0.35))) for _ in range(int(secs * 34))]
+    t = np.linspace(0, 1, n)
+    return (hiss + mix(secs, drops)) * np.minimum(1, t * 8) * np.minimum(1, (1 - t) * 4)
+
+
+def flop():
+    """A tent coming down: a pole gives, the canvas sighs, and it lands."""
+    n = int(0.55 * SR)
+    t = np.linspace(0, 1, n)
+    sigh = np.convolve(rng.uniform(-1, 1, n), np.ones(24) / 24, "same") * np.sin(np.pi * t) * 1.6
+    return mix(1.5, [(0, squeak(note("A4"), 0.3, 0.35)), (0.28, tap(0.05, 0.6)), (0.32, sigh), (0.82, thump(70, 0.35, 1.0)), (0.84, tap(0.12, 0.5)), (1.1, hen("bwak", 1.1, 0.4))])
+
+
 def mix(secs, parts):
     out = np.zeros(int(secs * SR))
     for at, y in parts:
@@ -355,6 +372,8 @@ def sounds():
         "hush": np.zeros(int(0.25 * SR)),
         "squeak": mix(1.2, [(0, squeak(note("D5"), 0.62)), (0.72, squeak(note("D5"), 0.4, 0.4))]),
         "choir": choir(),
+        "rain": rain(2.2),
+        "flop": flop(),
     }
 
 
