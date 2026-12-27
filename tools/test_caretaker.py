@@ -108,7 +108,8 @@ class Caretaker(unittest.TestCase):
         self.assertFalse(app.exists())
         self.assertTrue((self.drive / "XCODE ARCHIVES/2026-12-01/A-1.xcarchive/embedded.mobileprovision").exists())
 
-    def test_finished_worktrees(self):
+    def worktrees(self, *names):
+        """A repository with these worktrees, all finished; and git, to change one."""
         def git(*a, at):
             c.subprocess.run(("git", "-C", str(at), "-c", "user.name=t", "-c", "user.email=t@t", *a), check=True, capture_output=True)
         root = self.t / "repo"
@@ -117,20 +118,41 @@ class Caretaker(unittest.TestCase):
         git("commit", "-q", "--allow-empty", "-m", "x", at=root)
         git("update-ref", "refs/remotes/origin/main", "HEAD", at=root)
         trees = root / ".claude" / "worktrees"
-        for n in ("lane-a", "story-b", "open-c", "dirty-d", "ahead-e"):
+        for n in names:
             git("worktree", "add", "-q", "-b", n, str(trees / n), at=root)
+        mock.patch.object(c, "ROOT", root).start()
+        return trees, git
+
+    def left(self, trees, hours, opened=()):
+        with mock.patch.object(c.time, "time", return_value=time.time() + hours * 3600):
+            c.clear_trees(opened)
+        return sorted(p.name for p in trees.iterdir())
+
+    def test_finished_worktrees(self):
+        trees, git = self.worktrees("lane-a", "story-b", "open-c", "dirty-d", "ahead-e")
         (trees / "dirty-d" / "new.txt").write_text("x")
         git("commit", "-q", "--allow-empty", "-m", "y", at=trees / "ahead-e")
         opened = {os.path.realpath(trees / "open-c")}
-        def left():
-            return sorted(p.name for p in trees.iterdir())
-        with mock.patch.object(c, "ROOT", root):
-            with mock.patch.object(c.time, "time", return_value=time.time() + 4 * c.DAY):
-                c.clear_trees(opened)
-            self.assertEqual(left(), ["ahead-e", "dirty-d", "open-c", "story-b"])
-            with mock.patch.object(c.time, "time", return_value=time.time() + 8 * c.DAY):
-                c.clear_trees(opened)
-            self.assertEqual(left(), ["ahead-e", "dirty-d", "open-c"])
+        self.assertEqual(self.left(trees, 4 * 24, opened), ["ahead-e", "dirty-d", "open-c", "story-b"])
+        self.assertEqual(self.left(trees, 8 * 24, opened), ["ahead-e", "dirty-d", "open-c"])
+
+    def test_a_lanes_finished_worktree_goes_after_a_day(self):
+        own = ["goal-loop-4f400e", "hub-notes", "my-hub-T-4"]
+        lanes = ["docs-T-2-review", "hub-T-1", "lane-game-C-3"]
+        trees, _ = self.worktrees(*own, *lanes)
+        self.assertEqual(self.left(trees, 23), sorted(own + lanes))
+        self.assertEqual(self.left(trees, 25), own)
+
+    def test_a_lanes_unfinished_worktree_stays(self):
+        trees, git = self.worktrees("art-T-1", "hub-T-2", "ops-T-3")
+        (trees / "art-T-1" / "new.txt").write_text("x")
+        git("commit", "-q", "--allow-empty", "-m", "y", at=trees / "hub-T-2")
+        opened = {os.path.realpath(trees / "ops-T-3")}
+        self.assertEqual(self.left(trees, 30 * 24, opened), ["art-T-1", "hub-T-2", "ops-T-3"])
+
+    def test_the_lanes_are_the_metronomes(self):
+        import metronome
+        self.assertEqual(sorted(c.LANES), sorted(metronome.DESK))
 
     def test_scratch(self):
         for n in ("111", "222", "notes"):
