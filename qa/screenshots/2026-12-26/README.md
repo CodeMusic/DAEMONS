@@ -85,3 +85,15 @@ E-184: TEXTS TO ME in SETTINGS, on a phone and on a desktop (made-up people)
 E-184: TEXTS TO ME in SETTINGS, on a phone and on a desktop (made-up people)
 
 ![26Dec2026 - E184 - texts to me - 14](26Dec2026%20-%20E184%20-%20texts%20to%20me%20-%2014.png)
+
+### 26Dec2026 - C494 - the playgrounds game on the hub - 15
+
+C-494: a CONTENT DEBUG game played on roverbyteseer's playground, as the household's hub held it: its screen (240 x 160, drawn here three times its size), then the playground it was sent from. The hub read the save as saved in BLANCHE TOWN with no MARKS, and moved the game to 'lately' once it was left.
+
+![26Dec2026 - C494 - the playgrounds game on the hub - 15](26Dec2026%20-%20C494%20-%20the%20playgrounds%20game%20on%20the%20hub%20-%2015.png)
+
+### 26Dec2026 - C494 - the playgrounds game on the hub - 16
+
+C-494: a CONTENT DEBUG game played on roverbyteseer's playground, as the household's hub held it: its screen (240 x 160, drawn here three times its size), then the playground it was sent from. The hub read the save as saved in BLANCHE TOWN with no MARKS, and moved the game to 'lately' once it was left.
+
+![26Dec2026 - C494 - the playgrounds game on the hub - 16](26Dec2026%20-%20C494%20-%20the%20playgrounds%20game%20on%20the%20hub%20-%2016.png)
