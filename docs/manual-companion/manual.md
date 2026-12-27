@@ -1184,9 +1184,11 @@ There is a section for each type. Touch one to open it:
 - **Each form's verse** has its music, and its quotation in large quote marks, each word in its note's colour. A word it
   did not know yet is a scramble of symbols. Once a quotation is whole, you can hear it said in the daemon's own voice.
 
-Under each line is **THE WHOLE SONG**. **♪ THE MUSIC** plays it; **▶ THE WHOLE SONG** also says each whole quotation as
-its verse begins, on a phone, once its voice has been made. The daemon singing lights up and dances, the arrow lights in
-the chorus, and a daemon that has sung keeps a soft glow. **■ STOP** ends it.
+Under each line is **THE WHOLE SONG**. **♪ THE MUSIC** plays it; **▶ THE WHOLE SONG** sings it:
+each daemon sings its own whole quotation, and the last of the line sings the chorus. The first time, you may hear only
+the music while the hub sings the verses; play it again in a minute. If the hub cannot be reached, a phone says the
+quotations it has no singing for. The daemon singing lights up and dances, the arrow lights in the chorus, and a daemon
+that has sung keeps a soft glow. **■ STOP** ends it.
 
 Some verses are still sung to the daemon's INDEX entry, or to placeholder words, until their quotation is set; the page
 says so under each. Every word is a draft.
