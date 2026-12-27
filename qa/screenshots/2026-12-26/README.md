@@ -97,3 +97,15 @@ C-494: a CONTENT DEBUG game played on roverbyteseer's playground, as the househo
 C-494: a CONTENT DEBUG game played on roverbyteseer's playground, as the household's hub held it: its screen (240 x 160, drawn here three times its size), then the playground it was sent from. The hub read the save as saved in BLANCHE TOWN with no MARKS, and moved the game to 'lately' once it was left.
 
 ![26Dec2026 - C494 - the playgrounds game on the hub - 16](26Dec2026%20-%20C494%20-%20the%20playgrounds%20game%20on%20the%20hub%20-%2016.png)
+
+### 26Dec2026 - C491 - a line singing its whole song - 17
+
+THE BOOK OF QUOTATIONS on a scratch companion with a stand-in singer: ROVERCUB's verse is sung, and the chorus is being sung (C-491)
+
+![26Dec2026 - C491 - a line singing its whole song - 17](26Dec2026%20-%20C491%20-%20a%20line%20singing%20its%20whole%20song%20-%2017.png)
+
+### 26Dec2026 - C491 - a half-learned line on a phone - 18
+
+A line heard in part, at phone width: only LABEL's whole verse is sung; RUBRIC's is still being learned (C-491)
+
+![26Dec2026 - C491 - a half-learned line on a phone - 18](26Dec2026%20-%20C491%20-%20a%20half-learned%20line%20on%20a%20phone%20-%2018.png)
