@@ -7,8 +7,8 @@
     python3 tools/caretaker.py --install     # write and load this Mac's two launchd agents
 
     under 40 GB free   clears caches that rebuild themselves, scratch folders no session has touched for a week, and the
-                       finished worktrees (clean, already in origin/main, nothing open in them, untouched three days; seven
-                       for any but the METRONOME's own)
+                       finished worktrees (clean, already in origin/main, nothing open in them, untouched a day; seven for
+                       any but the METRONOME's own)
     under 20 GB        still, after that: warns the user, and ~/.daemons/LOW-SPACE holds new METRONOME sessions until
                        25 GB is free (sessions already running are left to finish)
     the song maker     restarted once idle, which unloads it: loaded, it holds 23 GB of memory, most of it swapped to disk
@@ -41,12 +41,14 @@ ROOT = Path(__file__).resolve().parent.parent
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
 GB, DAY = 10 ** 9, 86400
 CLEAN, ALARM, CLEAR, AGAIN = 40, 20, 25, 12 * 3600      # GB, GB, GB, seconds between warnings
-SCRATCH_DAYS, TREE_DAYS, SESSION_TREE_DAYS, DOWNLOAD_DAYS, XCODE_DAYS, SONG_IDLE = 7, 3, 7, 30, 14, 25 * 60
+SCRATCH_DAYS, TREE_DAYS, SESSION_TREE_DAYS, DOWNLOAD_DAYS, XCODE_DAYS, SONG_IDLE = 7, 1, 7, 30, 14, 25 * 60
 SONG = "http://127.0.0.1:8001"
 # what rebuilds itself, and the programs that would mind its going while they run
 CACHES = (("Library/Caches/CocoaPods", "pod"), ("Library/Caches/org.swift.swiftpm", "xcodebuild|swift-build|Xcode"),
           ("Library/Caches/Homebrew", "brew"), ("Library/Caches/pip", "pip|pip3"), (".npm/_cacache", "npm|npx"),
           (".cache/uv", "uv|uvx"), ("Library/Developer/Xcode/DerivedData", "xcodebuild|Xcode"))
+LANES = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub")      # metronome.py's DESK
+LANE_TREE = re.compile(rf"lane-|({'|'.join(LANES)})-[A-Z]-\d")                      # lane-game-C-222, or hub-T-711
 PRIVATE = re.compile(r"backup.?code|recovery|passw|secret|credential|private.?key|\.(pem|p12|p8|key|kdbx|env|mobileprovision)$", re.I)
 UNFINISHED = re.compile(r"\.(download|crdownload|part|partial)$", re.I)
 ACT = False
@@ -144,7 +146,7 @@ def clear_trees(opened):
         if any(not (w / f.rstrip("/")).is_symlink() and "__pycache__" not in f and not f.endswith(".DS_Store")
                for f in ignored.stdout.splitlines()):
             continue
-        days = TREE_DAYS if w.name.startswith("lane-") else SESSION_TREE_DAYS
+        days = TREE_DAYS if LANE_TREE.match(w.name) else SESSION_TREE_DAYS
         if newest(w) > time.time() - days * DAY:
             continue
         say("remove worktree", w.name, "(finished and merged)")
