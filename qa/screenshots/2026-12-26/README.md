@@ -73,3 +73,15 @@ E-181: a chat in FIELDS with a group text: picking it, then the chat on a phone 
 E-181: a chat in FIELDS with a group text: picking it, then the chat on a phone and on a desktop (made-up people)
 
 ![26Dec2026 - E181 - a chat with a group text - 12](26Dec2026%20-%20E181%20-%20a%20chat%20with%20a%20group%20text%20-%2012.png)
+
+### 26Dec2026 - E184 - texts to me - 13
+
+E-184: TEXTS TO ME in SETTINGS, on a phone and on a desktop (made-up people)
+
+![26Dec2026 - E184 - texts to me - 13](26Dec2026%20-%20E184%20-%20texts%20to%20me%20-%2013.png)
+
+### 26Dec2026 - E184 - texts to me - 14
+
+E-184: TEXTS TO ME in SETTINGS, on a phone and on a desktop (made-up people)
+
+![26Dec2026 - E184 - texts to me - 14](26Dec2026%20-%20E184%20-%20texts%20to%20me%20-%2014.png)
