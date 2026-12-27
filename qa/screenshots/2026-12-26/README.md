@@ -109,3 +109,15 @@ THE BOOK OF QUOTATIONS on a scratch companion with a stand-in singer: ROVERCUB's
 A line heard in part, at phone width: only LABEL's whole verse is sung; RUBRIC's is still being learned (C-491)
 
 ![26Dec2026 - C491 - a half-learned line on a phone - 18](26Dec2026%20-%20C491%20-%20a%20half-learned%20line%20on%20a%20phone%20-%2018.png)
+
+### 26Dec2026 - E185 - quiet for today - 19
+
+TEXTS TO ME after 'quiet today' was texted, on a phone and wide (made-up people)
+
+![26Dec2026 - E185 - quiet for today - 19](26Dec2026%20-%20E185%20-%20quiet%20for%20today%20-%2019.png)
+
+### 26Dec2026 - E185 - quiet for today - 20
+
+TEXTS TO ME after 'quiet today' was texted, on a phone and wide (made-up people)
+
+![26Dec2026 - E185 - quiet for today - 20](26Dec2026%20-%20E185%20-%20quiet%20for%20today%20-%2020.png)
