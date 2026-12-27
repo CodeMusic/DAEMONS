@@ -16,8 +16,9 @@ are all finished, to check that they work together (T-897; until then the Challe
 a ticket of this cycle left In progress and untouched for two days (T-876), a ticket Ready for Development in this cycle,
 and, with none of those, a ticket it takes for itself (T-895): from this cycle's Cycle Backlog, its own and then its Field's,
 then the same from what the user chose for the next cycle. A Field with nothing left to take has its Conductor write to
-the user, once a cycle. One ticket a wake, and one wake a run: a scheduled run cannot start sessions (T-764), so it becomes the
-lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
+the user, once a cycle. A ticket another open ticket blocks is none of its work until that one is finished, nor are its
+Waysteps, and it leaves the lane free for something else (T-924). One ticket a wake, and one wake a run: a scheduled run
+cannot start sessions (T-764), so it becomes the lane's own (tools/metronome_task.md). A wake is tried twice; after that the user is asked.
 
 Everything it keeps is in ~/.daemons/metronome/: <lane>.json (a lock), state.json (its wakes), settings.json (the
 user's choices, as EUDAIMONIA's SETTINGS last gave them: {"lanes": "desk" | "every" | "manual", "tickets": ["T-1"]}, E-57). STOP is ~/.daemons/STOP, or
@@ -71,6 +72,7 @@ UNTOUCHED = 2 * 86400   # T-876: an In progress ticket of this cycle nobody has 
 USE_CREDIT = 95   # USE_WEEK, USE_CREDIT and A_DAY are the user's on EUDAIMONIA (E-88, T-876); these hold when it can't be read
 STALE, BUSY = 3600, 600                    # seconds: a lock with no heartbeat; a session started by hand, still working
 KINDS = ("answer", "consult", "question", "conflict", "unfinished", "integrate", "stalled", "ready", "pull")
+WORK = ("unfinished", "integrate", "stalled", "ready", "pull")   # waits for what blocks it (T-924)
 NEW_WORK = ("stalled", "ready", "pull")   # held back while the lane's PRs wait on the user
 KEEPS = ("state", "settings", "caps")   # the files beside the locks that are not locks
 ASKED = ("consult", "question")   # woken to answer another lane, not to work
@@ -328,6 +330,20 @@ def candidates(issues, full, waiting, by_user, cycle, state, now=None, in_review
     return out, reserved
 
 
+def unblocked(cands, blocked):
+    """(the candidates that can go ahead, {lane: what the others wait for}) (T-924). What another lane asked of it, its
+    answers and its conflicts never wait."""
+    left, waits = [], {}
+    for c in cands:
+        if c["kind"] in WORK and c["ticket"] in blocked:
+            said = f"{c['ticket']} for {' and '.join(blocked[c['ticket']])}"
+            if said not in waits.setdefault(c["lane"], []):
+                waits[c["lane"]].append(said)
+        else:
+            left.append(c)
+    return left, {lane: "waits: " + ", ".join(w) for lane, w in waits.items()}
+
+
 def whole_now(issues, ended):
     """{Challenge: when its last Waystep ended}, of those with none open and at least one Done (T-897)"""
     going, out, done = waysteps.open_steps(issues), {}, set()
@@ -364,12 +380,12 @@ def chosen(rm, nxt):
         return None
 
 
-def in_hand(issues, cycle, in_review=()):
+def in_hand(issues, cycle, in_review=(), blocked=()):
     """The lanes with a ticket of this cycle In progress and no PR of it open: not out of work, whoever is at it. A Challenge
-    with Waysteps still open is none of it (T-897)."""
+    with Waysteps still open is none of it (T-897), nor a blocked ticket (T-924)."""
     going = waysteps.open_steps(issues)
     return {refinement.lane_of(i) for i in issues if i["status"]["name"] == "In progress" and key_of(i) not in in_review and key_of(i) not in going
-            and (i.get("fixed_version") or {}).get("name") == cycle and "user" not in refinement.marks(i)}
+            and key_of(i) not in blocked and (i.get("fixed_version") or {}).get("name") == cycle and "user" not in refinement.marks(i)}
 
 
 def pulls(issues, cycle, nxt, picks, field_of, busy=(), in_review=()):
@@ -493,12 +509,12 @@ def daily(got, keep=False):
 
 
 def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, usage, now, away=None, closed=None, cap=None, a_day=A_DAY,
-           hours=None, own=None, open_=None, harness=None):
+           hours=None, own=None, open_=None, harness=None, waits=None):
     """Pure: (the candidates to wake, {lane: why it is not woken}, candidates that failed twice). closed: why it is not
     working time for anyone (working_hours), after STOP and the usage limits, which FERMATA never lifts. cap: (the usage
     cap, the credit usage cap), caps() above. a_day: the wakes a day, daily() above. hours, own and open_: each lane's own
     working time, limit and linked session, lane_hours(), limits() and linked() above. harness: harnessed() below, each lane
-    another harness works; the plan's use and the caps on it are Claude's alone."""
+    another harness works; the plan's use and the caps on it are Claude's alone. waits: unblocked()'s, why a lane has nothing."""
     week_cap, credit_cap = cap or (USE_WEEK, USE_CREDIT)
     skip, gave_up, order, others = {}, [], [], {}
     today = [w["lane"] for w in state["wakes"] if datetime.date.fromtimestamp(w["at"]) == datetime.date.fromtimestamp(now)]
@@ -552,7 +568,7 @@ def decide(cands, lanes, locks, busy, stop, stop_lanes, settings, prs, state, us
             theirs = [c for c in theirs if c["ticket"] in settings.get("tickets", ())]
         if mode == "desk":   # a desk lane does not take a hardware lane's ticket
             theirs = [c for c in theirs if c.get("of", lane) in DESK]
-        idle = "nothing due"
+        idle = (waits or {}).get(lane, "nothing due")
         if lane in harness:   # E-152: it signs nothing, and changes code only where the user ticked it
             every_one, code = theirs, harness[lane].get("code") is True
             theirs = [c for c in theirs if not c.get("sign") and (code or c["kind"] in ASKED)]
@@ -763,6 +779,7 @@ def due(args):
     cands, reserved = candidates(issues, full, tk.waiting_questions(rm), by_user, cycle, state, now, {p["ticket"] for p in opened},
                                  {p["ticket"]: p["headRefOid"] for p in opened if p["mergeable"] == "CONFLICTING"},
                                  waysteps.ended(rm, refinement))
+    blocked = waysteps.blocked(issues, waysteps.relations(rm, issues))
     for p in opened:
         prs[p["lane"]] = prs.get(p["lane"], 0) + 1
     on = available(rm)
@@ -778,14 +795,15 @@ def due(args):
     mode, field_of, full_hands, picks = settings(rm, args.take), dict(org.FIELD_OF), set(), None
     if settled(cycle, state):
         reviewed = {p["ticket"] for p in opened}
-        nxt, full_hands = tk.frm_cycle(tk.frm_named(cycle)["n"] + 1), in_hand(issues, cycle, reviewed)
+        nxt, full_hands = tk.frm_cycle(tk.frm_named(cycle)["n"] + 1), in_hand(issues, cycle, reviewed, blocked)
         picks = chosen(rm, nxt)
         cands += pulls(issues, cycle, nxt["name"], picks, field_of, full_hands, reviewed)
+    cands, waits = unblocked(cands, blocked)
     wake, skip, gave_up = decide(
         cands, sorted(lanes), locks, {l for l, (_, w) in beats.items() if now - w < BUSY}, False,
         {l for l in lanes if stopped(l)}, mode, prs, state,
         {"week": args.usage_week, "5h": args.usage_5h, "credit": args.usage_credit}, now, away, closed, caps(on, args.take), daily(on, args.take),
-        lane_hours(on), limits(on, args.take), linked(on), harnessed())
+        lane_hours(on), limits(on, args.take), linked(on), harnessed(), waits)
     others, started = harnessed(), []
     if args.take:
         votes()

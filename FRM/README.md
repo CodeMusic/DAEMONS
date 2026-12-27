@@ -130,6 +130,9 @@ Challenge's channel, Quest and cycle, and any of them can be changed. It holds n
   nearest its siblings' average. If none has one, only the Challenge counts.
 
 **Links** (T-897): `link T-n --to T-m --as relates`, `blocks`, `follows` or `tests`, and `unlink`. `duplicate` names the ticket it repeats.
+Two tickets keep one of the first three, the strongest (E-186): `blocks` takes the place of `follows`, and either of `relates`.
+**A blocked ticket waits** (T-924): no channel is woken to start or carry on what an open ticket blocks, nor its Waysteps, until that one
+is finished. `follows` says an order and holds nothing back.
 
 **Tested together** (T-897): a QA ticket names the tickets it tests (`link T-n --to T-a E-b --as tests`) and they are updated as a set.
 `qa T-n --start` marks its finished tickets Testing in progress; `--passed` marks them all Tested; `--failed E-b --reason "..."` opens
@@ -348,7 +351,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
   An idle owner has its ticket before an idle Field-mate. The ticket becomes the channel's, Ready for Development in the
   running cycle, with a note saying where it came from. A channel with work of this cycle in hand, or two PRs waiting, takes
   nothing; nor does anyone until the Monday's refinement and GAMEPLAN are in, and Manual allows only the tickets opted in.
-  Tickets that wait on the user are left. On **Desk channels only** a hardware channel's ticket is never taken.
+  Tickets that wait on the user are left, and blocked ones (T-924). On **Desk channels only** a hardware channel's ticket is never taken.
 - **When a Field has nothing left to take**, its Resolution Conductor sends the user one D-Mail a cycle, naming the top of its
   Revolution Backlog. Moving any of it into the Cycle Backlog is the user's, the Navigator's part for now; the Field rests.
 - **A channel is not woken** when the Settings below leave it out; when STOP is on (for everything, or for that channel); it is already running; it has two PRs

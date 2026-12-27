@@ -142,7 +142,7 @@ class Harnessed(unittest.TestCase):   # E-152
                                      with_charter=lambda p, l: p), \
                     mock.patch.multiple(m.tk, Redmine=mock.Mock(), lane_ids=lambda rm: lanes, waiting_questions=lambda rm: [], frm_cycle_on=lambda *a: {"name": "R1C2F"}), \
                     mock.patch.object(m.refinement, "all_issues", return_value=[issue("T-1", "art", n=1), issue("T-2", "docs", n=2), issue("T-3", "hub", n=3)]), \
-                    mock.patch.object(m.waysteps, "ended", return_value=[]), mock.patch.object(m, "to_refine", return_value=None), mock.patch.object(m, "to_plan", return_value=None), \
+                    mock.patch.multiple(m.waysteps, ended=lambda *a: [], relations=lambda *a: []), mock.patch.object(m, "to_refine", return_value=None), mock.patch.object(m, "to_plan", return_value=None), \
                     mock.patch.object(m.org, "refresh"), mock.patch.dict(m.org.WORKERS, {"art": "provider-1"}, clear=True), mock.patch.dict(m.org.HARNESSES, {"provider-1": HOUSE}, clear=True), \
                     mock.patch.object(harness, "start", return_value=wrong) as start, contextlib.redirect_stdout(out), \
                     mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "this-session"}):
@@ -251,6 +251,30 @@ class Stalled(unittest.TestCase):   # T-876
         self.assertEqual([c["ticket"] for c in decide(cs)[0]], ["T-1"])
         self.assertEqual(decide(cs, prs={"ops": 2})[0], [])
         self.assertIn("nobody has touched it", m.brief(cs[0]))
+
+
+class Blocked(unittest.TestCase):   # T-924
+    def test_work_waits_and_what_is_asked_does_not(self):
+        cs = [dict(ready("ops"), kind=k) for k in m.KINDS]
+        left, waits = m.unblocked(cs, {"T-1": ["T-9"]})
+        self.assertEqual([c["kind"] for c in left], ["answer", "consult", "question", "conflict"])
+        self.assertEqual(waits, {"ops": "waits: T-1 for T-9"})
+
+    def test_the_next_ticket_goes_instead(self):
+        left, waits = m.unblocked([ready("ops", 1), ready("ops", 2)], {"T-1": ["T-9"]})
+        wake, skip, _ = decide(left, waits=waits)
+        self.assertEqual([c["ticket"] for c in wake], ["T-2"])
+
+    def test_with_nothing_else_it_says_why_and_the_field_is_not_out_of_work(self):
+        left, waits = m.unblocked([ready("ops")], {"T-1": ["T-8", "T-9"]})
+        skip = decide(left, waits=waits)[1]
+        self.assertEqual((skip["ops"], skip["docs"]), ("waits: T-1 for T-8 and T-9", "nothing due"))
+        self.assertEqual(m.dry({"ops": skip["ops"]}, set(), {"ops": "Platform"}), {})
+
+    def test_blocked_work_in_hand_leaves_the_channel_free(self):
+        i = issue("T-1", status="In progress")
+        self.assertEqual(m.in_hand([i], "R1C2F"), {"ops"})
+        self.assertEqual(m.in_hand([i], "R1C2F", blocked={"T-1": ["T-9"]}), set())
 
 
 class Pull(unittest.TestCase):   # T-895

@@ -183,5 +183,30 @@ class Writes(unittest.TestCase):
         self.assertIsNone(tk.questions(i, {6: "game", 7: "art"}, {"game": 6, "art": 7})[0]["answer"])
 
 
+class Blocked(unittest.TestCase):   # T-924
+    def said(self, issues, *blocks):
+        return w.blocked(issues, [{"issue_id": a, "issue_to_id": b, "relation_type": kind} for a, kind, b in blocks])
+
+    def test_by_an_open_ticket_only(self):
+        two = [issue("T-1"), issue("T-2")]
+        self.assertEqual(self.said(two, (1, "blocks", 2), (1, "blocks", 2)), {"T-2": ["T-1"]})   # each ticket tells of it
+        self.assertEqual(self.said(two, (9, "blocks", 2)), {})   # T-9 is finished, so not among the open ones
+        self.assertEqual(self.said(two, (1, "relates", 2), (1, "precedes", 2)), {})
+
+    def test_a_challenges_waysteps_wait_with_it(self):
+        all_ = [issue("T-1"), issue("T-2", of="T-1"), issue("T-3", of="T-1"), issue("T-9")]
+        self.assertEqual(self.said(all_, (9, "blocks", 1)), {k: ["T-9"] for k in ("T-1", "T-2", "T-3")})
+
+    def test_but_never_for_its_own_waysteps(self):
+        all_ = [issue("T-1"), issue("T-2", of="T-1"), issue("T-3", of="T-1")]
+        self.assertEqual(self.said(all_, (2, "blocks", 1)), {"T-1": ["T-2"]})
+        self.assertEqual(self.said(all_, (2, "blocks", 3)), {"T-3": ["T-2"]})
+
+    def test_read_from_each_ticket(self):
+        rm = mock.Mock()
+        rm.call.side_effect = lambda method, path: {"issue": {"relations": [path]} if path.startswith("/issues/1.") else {}}
+        self.assertEqual(w.relations(rm, [issue("T-1"), issue("T-2")]), ["/issues/1.json?include=relations"])
+
+
 if __name__ == "__main__":
     unittest.main()
