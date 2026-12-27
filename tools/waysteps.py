@@ -56,6 +56,26 @@ def open_steps(issues):
     return out
 
 
+def blocked(issues, relations):
+    """{ticket: the open tickets that block it}, from the open issues and their relations (T-924). A Challenge's Waysteps
+    wait with it, though never for one another on its account."""
+    at, of, own, out = {i["id"]: row(i)[0] for i in issues}, {row(i)[0]: row(i)[2] for i in issues}, {}, {}
+    for r in relations:
+        a, b = at.get(r["issue_id"]), at.get(r["issue_to_id"])
+        if r["relation_type"] == "blocks" and a and b:
+            own.setdefault(b, set()).add(a)
+    for key, whole in of.items():
+        waits = own.get(key, set()) | {b for b in own.get(whole, ()) if of[b] != whole}
+        if waits:
+            out[key] = sorted(waits)
+    return out
+
+
+def relations(rm, issues):
+    """Every relation of these; PRAXIS gives them one ticket at a time"""
+    return [r for i in issues for r in rm.call("GET", f"/issues/{i['id']}.json?include=relations")["issue"].get("relations") or []]
+
+
 def ended(rm, refinement):
     """The closed Waysteps PRAXIS has"""
     field = rm.project("daemons")["fields"].get(OF)
