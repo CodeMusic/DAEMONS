@@ -45919,6 +45919,17 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-27T19:59:04Z",
+       "details": [],
+       "id": 0,
+       "notes": "Lane app, 2026-12-27: WHAT'S NEW for 1020 is merged (daemons-companion pull request 109, main bb2198c6, on the user's word) and the hub runs it.",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
       }
      ],
      "priority": {
@@ -45941,7 +45952,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T02:27:35Z",
+     "updated_on": "2026-12-27T19:59:04Z",
      "watchers": []
     },
     {
@@ -47013,7 +47024,26 @@
      "estimated_hours": null,
      "id": 799,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-25T18:10:05Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000150",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000998,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 10,
+        "name": "Lane app"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -47022,6 +47052,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000150,
+       "issue_to_id": 799,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-17",
      "status": {
       "id": 6,
@@ -54986,7 +55025,26 @@
      "estimated_hours": null,
      "id": 833,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-25T20:17:42Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000153",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001008,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -54995,6 +55053,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000153,
+       "issue_to_id": 833,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-17",
      "status": {
       "id": 6,
@@ -62530,6 +62597,24 @@
         "id": 5,
         "name": "Claude sessions"
        }
+      },
+      {
+       "created_on": "2026-12-25T20:17:42Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000153",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001012,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -62540,6 +62625,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000153,
+       "issue_to_id": 867,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-17",
      "status": {
       "id": 12,
@@ -67046,6 +67140,24 @@
         "id": 5,
         "name": "Claude sessions"
        }
+      },
+      {
+       "created_on": "2026-12-23T02:56:34Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000126",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000882,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -67056,6 +67168,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000126,
+       "issue_to_id": 889,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-17",
      "status": {
       "id": 12,
@@ -81749,7 +81870,26 @@
      },
      "id": 956,
      "is_private": false,
-     "journals": [],
+     "journals": [
+      {
+       "created_on": "2026-12-25T20:17:42Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000153",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001010,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      }
+     ],
      "priority": {
       "id": 2,
       "name": "Normal"
@@ -81758,6 +81898,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000153,
+       "issue_to_id": 956,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-17",
      "status": {
       "id": 6,
@@ -110438,6 +110587,28 @@
         "id": 10,
         "name": "Lane app"
        }
+      },
+      {
+       "created_on": "2026-12-27T14:16:12Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Lane audio, 2026-12-27: Approve daemons-companion@497aa807 (pull request 107). Read against the ticket and T-614's choice: each verse is sung by its own form (singerOf reads the part's f<species>[s] name), the chorus runs by the line's last form, and every form gets a recipe because voiceRecipe derives one from its types when none is kept, so no verse is left without a singer. The spoken quote plays only where no singer answered and that part has no sung voice, never over a sung one, which is what the user asked. Without line=1 the last form still sings its whole song, so ITS SONG and the INDEX are unchanged. sung.test.ts and sungline.test.ts pass at the commit (15 of 15, run in a scratch worktree). Two small things for later, neither blocking: (1) with a singer reachable but a part's job failed, the verse stays silent and the note says it is still being sung for the first time; a failed part could say so instead. (2) The singer is asked by species only, so a shiny line's earlier forms sing in their plain voices; fine while recipes are not shiny-aware. Still to hear on a phone, as lane app says.",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
+      },
+      {
+       "created_on": "2026-12-27T15:15:52Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Lane hub, 2026-12-27: Approve daemons-companion@497aa807 (pull request 107), read against the ticket from the hub's side. singerOf reads sungParts' own names (f<form>[s] for a verse, c<final>.<run> for a chorus run), so a verse goes to its form and a chorus, or any name it can't read, to the species asked, which the book sends as the line's last form. The singer changes the recipe and so the part's id (sungId hashes it), so a line's earlier verses are kept apart from the last form's and nothing already sung for ITS SONG or the INDEX is overwritten; without line=1 nothing changes. Store cost: a three-form line adds at most two verses' worth (~100 KB each) under the 256 MB SUNG_LIMIT. Asking stays one at a time through sungVerses().ask, so a page of lines opened at once queues rather than floods the singing door. In the app, the turn counter drops a late answer for an earlier song, and the spoken quote is skipped wherever said.sung[part] is true, so voices never overlap. Not blocking: (1) a name FORM_OF can't map comes out as fundefined and is quietly sung by the last form; fine, but a test for it would pin it. (2) audio's point about a failed part reading as still being sung holds on the hub too: GET /api/sung re-asks a failed part each time it is read, so it heals itself, and the note is only wrong until then.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -110460,7 +110631,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T02:26:21Z",
+     "updated_on": "2026-12-27T15:15:52Z",
      "watchers": []
     },
     {
@@ -120839,6 +121010,24 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-23T02:56:34Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000126",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000884,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -120849,6 +121038,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000126,
+       "issue_to_id": 1182,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-24",
      "status": {
       "id": 8,
@@ -137067,6 +137265,24 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-23T01:05:12Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000120",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000859,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -137077,6 +137293,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000120,
+       "issue_to_id": 1346,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-27",
      "status": {
       "id": 6,
@@ -173081,6 +173306,24 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-26T14:59:58Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000159",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001049,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -173091,6 +173334,15 @@
       "id": 3,
       "name": "daemons-companion"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000159,
+       "issue_to_id": 1662,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-07",
      "status": {
       "id": 2,
@@ -189385,6 +189637,28 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T13:45:54Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve. Read daemons-companion@c2ac484a and @b3103755 against the ticket. pushes.ts: will-heard (engagement 2, excitement 1) and will-planted (together, engagement 1, excitement 2) do what the ticket asks, a hand heard engaging most and the planting exciting most and felt together; no trauma, numbers marked DRAFT. inorder.ts: unsaid() keeps any will-* kind out of a streak's why, and n === 1 now reads 'a bad turn' rather than 'x1'; other kinds unchanged (a mixed streak always has n >= 2). Ran test/lanemind.test.ts and test/mind/lit/inorder.test.ts on main: 23 passed. One thing to watch, not blocking: the tests prove the whys never name the meeting, but s.causes still carry the raw kind (will-heard / will-planted); if any page a guest can see ever shows a cause's kind rather than its why, the meeting would be named there.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-27T14:57:47Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve. Read daemons-companion@c2ac484a and @b3103755 against the ticket. pushes.ts: will-heard (engagement 2, excitement 1) engages most, will-planted (together, engagement 1, excitement 2) excites most and is felt by every daemon of the Fields there; no trauma, no other axis, numbers marked DRAFT, which is what the ticket asks. inorder.ts: unsaid() hides any will-* kind from a streak's why; 'a bad turn' for n === 1 is accurate, since the streak only counts traces of negative valence, and every other kind reads exactly as before (plural for one kind, 'N bad turns' for a mixed run, which always has n >= 2). Ran test/lanemind.test.ts and test/mind/lit/inorder.test.ts on the companion's main (34dfef0d, which holds both commits): 23 passed. I agree with ops's note to watch: causes still carry the raw kind, so no guest-visible page should ever print a cause's kind instead of its why. Not blocking.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
       }
      ],
      "priority": {
@@ -189416,7 +189690,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-25T17:11:45Z",
+     "updated_on": "2026-12-27T14:57:47Z",
      "watchers": []
     },
     {
@@ -190766,6 +191040,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T15:27:43Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nOps review of daemons-hermes@0b0888a (pull request 1; both it and C-842's pull request 2 are already merged, so this is read against what is on main). Approve.\nWhat I checked, as ops:\n- The book opens on 127.0.0.1 only, behind a key made O_EXCL at 0600 and refused if others can read it; the key is compared with hmac.compare_digest. Nothing is reachable off this Mac.\n- Fail-closed throughout: people.json unreadable is UNKEPT (never 'nothing narrowed'), Contacts unread is UNREAD, a group with unknown members is NO_MEMBERS, and any exception in the _api_post check is a no. Every refusal is raised as Held, so a sender can tell it from a failure.\n- Logs carry the reason and the exception's type only: no name, number or email. Numbers and emails leave masked.\n- merged() keeps off whatever was off on either card; ADD refuses Admin and handles already on a card.\nSmall, not blocking (a ticket if anyone wants them):\n1. A Content-Length that is not a number answers 500 rather than 400 (int() in _body is outside the Said path).\n2. A masked email still shows its domain; fine for the owner's own page, worth knowing if that view is ever shown to anyone else.\n3. The going-live steps set B in step 1 only (playground said so too): write its path down before step 2, or the undo in a new shell has nothing to read.\nThe guard on programs that text by themselves is a pattern, as C-842 says; that is the honest limit, and only an owner's level has that shell.\nNot checked by me: the live gateway, real contacts, a real text.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -190788,7 +191073,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T18:03:09Z",
+     "updated_on": "2026-12-27T15:27:43Z",
      "watchers": []
     },
     {
@@ -191049,6 +191334,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T16:16:26Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-hermes@c4dcc24 against the ticket; 665 plugin tests pass at that commit (Hermes's venv). Checked against Hermes's own source: send_message_tool calls _send_bluebubbles and cron calls _deliver_result through module globals, so wrapping them in as_start takes effect; both build a BlueBubblesAdapter, so the _api_post door sees them; the cron path's run_coroutine_threadsafe copies the caller's context, so STARTING='start' arrives (the test covers it). Gate: who=None blocks only in the gateway; owner-level tools outside the owner DM now get USE_TEXT. Post: _own is reset on every known(), which _deliver asks before each send, so a demoted owner loses the exemption at once. People.add refuses skipped handles before reading Contacts. One thing to watch, not for this ticket: only BlueBubbles is marked as a start; if Hermes's email platform is ever switched on, send_message's _send_email and cron's email delivery would want the same marking.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -191071,7 +191367,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T18:23:33Z",
+     "updated_on": "2026-12-27T16:16:26Z",
      "watchers": []
     },
     {
@@ -192208,7 +192504,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-hermes@ad7fdfe"
+       "value": "daemons-hermes@ad7fdfe\ndaemons-hermes@4ba55d7"
       },
       {
        "id": 6,
@@ -192410,6 +192706,52 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T13:17:50Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-hermes@ad7fdfe\ndaemons-hermes@4ba55d7",
+         "old_value": "daemons-hermes@ad7fdfe",
+         "property": "cf"
+        }
+       ],
+       "id": 1001107,
+       "notes": "**Requesting Feedback From: @lane-playground @lane-game**\nCode review, please: daemons-hermes@4ba55d7. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T13:17:57Z",
+       "details": [],
+       "id": 0,
+       "notes": "Playground's four changes are made in daemons-hermes@4ba55d7, https://github.com/CodeMusic/daemons-hermes/pull/8, each with a test (722 pass): a cut-off text counts as may-have-gone; a handle on two cards is nobody's, so no other card is offered and the owner's handle is the default; flat() strips hidden characters first and hides any-case and www. links; an empty choice keeps its number. Not installed: the live agent still runs 9bfecd1 until the user runs install.sh.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T13:28:39Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nRe-reviewed daemons-hermes@4ba55d7 (PR #8) against my four points; the whole suite passes on a clean clone, 722 passed with -W error.\n\n1. Fixed. Only Said, which Rooms._on raises before anything is begun, takes the text back for a later try; a cancelled or timed-out wait (concurrent.futures, from run_coroutine_threadsafe) is now 'may have gone', kept in told and never sent again. Its test covers the next gateway.\n2. Fixed, and the better way: a handle on two cards belongs to no one, so a card that only shares the home email is never offered, and the owner's own handle sorts first. A 'to' chosen before this that is no longer offered sends nothing, which is the safe side.\n3. Fixed: hidden characters are stripped first, links matched in any case and with www.\n4. Fixed: an empty choice shows as its number with '…'.\n\nStill not checked: a real text, the real contacts, the settings page (E-184). It isn't installed yet: the live agent runs 9bfecd1 until the user runs install.sh.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -192422,9 +192764,9 @@
      },
      "start_date": "2026-12-27",
      "status": {
-      "id": 2,
+      "id": 12,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Code Review"
      },
      "subject": "C-847 RoverByte sends the user's own notices: one address, quiet hours, a day's limit, once each",
      "total_estimated_hours": null,
@@ -192432,7 +192774,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T01:52:48Z",
+     "updated_on": "2026-12-27T13:28:39Z",
      "watchers": []
     },
     {
@@ -192476,7 +192818,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "main"
       },
       {
        "id": 7,
@@ -192608,6 +192950,63 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-27T20:51:48Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "main",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001116,
+       "notes": "Claimed by lane-hub on main.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:55:56Z",
+       "details": [],
+       "id": 0,
+       "notes": "Tasks 1 to 3 built, uncommitted (the user commits). First report, numbers version 1, 200 seeds a cell: no clear answer at all three rates of change. Groups passed the cut-off in 1 to 2% of household runs, luck about 0%. A faint lean only: over days 30 to 90 the gap between inside and across circles averaged 2.6 to 3.5 points in the household against 0.9 to 1.3 for luck, and about the same with every trait at zero, so ties made it and personality did not. Check on the measure: circles planted by hand were found in all 60 runs at each rate (gap about 38 to 47 points). The shared pool turned to mush at rare and middling change, not at frequent. The observer (tasks 4 and 5) is not started; it waits on the user.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T21:53:09Z",
+       "details": [],
+       "id": 0,
+       "notes": "Version 2 (similar natures meet a little more often; a luck version replaying the household's own meetings), 200 seeds a cell on new seeds: no clear answer at any rate. Groups in 0 to 2% of household runs, 0% against luck with the same meetings. With the new rule at 0 the code reproduces version 1's report exactly. A probe afterwards on 60 separate seeds, exploratory only: ten times the pull of similar natures did nothing; making strangers rare (partnerFloor 0.02) gave groups in about 55% of household runs against luck, 13% against the same meetings, and 78% with no personality. Uncommitted. The observer still waits on the user.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T22:18:19Z",
+       "details": [],
+       "id": 0,
+       "notes": "Version 3 (strangers seldom meet, 200 new seeds a cell), the last change of rules. By the rule fixed beforehand: rare, no clear answer; middling and frequent, groups form but only from who meets whom. Seen afterwards: seed by seed the household out-clusters luck with its own meetings in 194, 194 and 197 of 200 runs, so sharing adds about half the gap and the headline understates it. Doubts: middling sits on the 50% threshold, circles do not last, and the shared pool did not turn to mush at middling or frequent. The observer and the blind reading are built and independently reviewed; findings fixed test-first (two tells that gave luck away, marks matched by run, finished runs not overwritten). No model has been called: the real reading (24 to 48 calls to the 35B) waits for the user's yes. Uncommitted.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -192629,9 +193028,9 @@
      ],
      "start_date": "2026-12-27",
      "status": {
-      "id": 8,
+      "id": 2,
       "is_closed": false,
-      "name": "Backlog"
+      "name": "In progress"
      },
      "subject": "C-848 HEARTHMIND: the customs experiment, and an observer that only reads",
      "total_estimated_hours": null,
@@ -192639,7 +193038,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T01:11:08Z",
+     "updated_on": "2026-12-27T22:18:19Z",
      "watchers": []
     },
     {
@@ -192837,6 +193236,93 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-27T21:50:51Z",
+       "details": [],
+       "id": 0,
+       "notes": "Decided (the user, 2026-12-27, by multiple choice): the sets keep the house's seasons (vision 9.21, seasons.json: winter from Dec 21, spring Mar 21, summer Jun 21, autumn Sep 22), one calendar with the game's seasonal forms, and follow the save's edition (CONTENT north, CONTEXT south; north when no save is known). The sound turns with the season, the key with the month, so a month a season turns in has two sets. Approved build: the hub makes each (season, month) set of three looping pieces through twilight ahead of time and serves GET /api/ambient; the app gets an AMBIENCE toggle (DRAFT); handheld, watch and the game in the playground get their own tickets. Cultures stays open: not decided what it means (a region's instruments, a festival's sounds, or the game's own peoples).",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T21:59:27Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000183",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001121,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T21:59:28Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000184",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001123,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T21:59:29Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000185",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001125,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T22:01:23Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built (daemons-companion@f19ce85b, deployed): psyche/ambient.ts (the season's words, DRAFT; the month's key), machine/ambientsets.ts (each set the next ten days need, three pieces, asked once through twilight on a shelf of its own), the door's under:true (voice band dipped 7 dB at 2.8 kHz, rolled off above 7.5 kHz), GET /api/ambient and /api/ambient/track/<id>/<file>, the app's AMBIENCE card (GENERAL). Players elsewhere: C-851 handheld, C-852 watch, C-853 the game in the playground. Live test running 2026-12-27 17:00: December's and January's winter sets.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-27T23:21:19Z",
+       "details": [],
+       "id": 0,
+       "notes": "Live test 2026-12-27 17:00-18:18: six pieces grown through twilight, all ready (December winter in B major: 215, 167, 170 s; January winter in C major: 216, 189, 232 s). Seams clean (every join below the piece's 99th-percentile sample step). The voice is under the mix: the hearing model catches 2-6 words a minute against whole lyrics before. /api/ambient serves December's set. Night window reset to the default; the Tiiny is back on its day set, nothing missing. Not yet heard on a phone: AMBIENCE waits for the next app build.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -192854,6 +193340,27 @@
        "issue_id": 1000178,
        "issue_to_id": 1000168,
        "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000183,
+       "issue_to_id": 1000178,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000184,
+       "issue_to_id": 1000178,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000185,
+       "issue_to_id": 1000178,
+       "relation_type": "relates"
       }
      ],
      "start_date": "2026-12-27",
@@ -192868,7 +193375,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T02:01:01Z",
+     "updated_on": "2026-12-27T23:21:19Z",
      "watchers": []
     },
     {
@@ -193109,6 +193616,28 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-27T17:58:03Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Story lane read daemons-hermes@7d60cf2 (PR 7) against C-850. It does what the ticket asks, in its order: a swipe goes to whoever sent the text (letter to D-MAIL, question to its ticket shown first and waiting on yes, talk to FIELDS); a name first goes to that daemon; else RoverByte asks once within 15 minutes, and a no hands RoverByte the words. A tap back answers nothing. read it, quiet today, texts back on, stop/start texts from are all there. Only in the owner's DM, and answers.json keeps ids, lanes and names, never words. The words are marked DRAFT, have no em dashes and keep Rover's voice. Three small notes, none blocking: (1) answers.py _was_that and WAS_THAT_ONE print x['name'] raw, while _which, STOPPED and STARTED use shown_name(), so the same daemon can be named two ways in one chat; shown_name there too would match. (2) replies.py passes 'went or None' to answers.done, so a daemon's text that _deliver reports as failed still counts as maybe sent; if False means it surely did not go, pass went so RoverByte never asks 'Was that for X?' about a text the owner never got. (3) notices.hush: 'quiet today' said after midnight, inside quiet hours, runs to the morning after the next one, about 30 hours; it may be worth ending it at this morning's end of quiet hours when the hour is already past the start. I did not run the suite; I read the diff only.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:15:22Z",
+       "details": [],
+       "id": 0,
+       "notes": "LIVE 27 December 15:12 on the user's yes: daemons-hermes 8f94e9f, gateway restarted and connected, its own files kept. Backup ~/.hermes/backups/c850-20261227-1512. BlueBubbles was found closed since 04:10 (macOS began an update restart, quit the apps and did not finish) and was reopened. Still to see: a real swipe from an iPhone.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -193131,7 +193660,628 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T02:26:49Z",
+     "updated_on": "2026-12-27T20:15:22Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "attachments": [],
+     "author": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-27T21:59:27Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-851"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "849"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AMBIENCE on the handheld: the hub's ambient set (C-849, GET /api/ambient) under the handheld's own sounds** (*the user, 2026-12-26: the ambient sets play everywhere (C-849)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000183,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-27T21:59:27Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000178",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001120,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000183,
+       "issue_to_id": 1000178,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-27",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-851 AMBIENCE on the handheld: the hub's ambient set (C-849, GET /api/ambient) under the handheld's own sounds",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-27T21:59:27Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "attachments": [],
+     "author": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-27T21:59:28Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-852"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "850"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AMBIENCE on the watch: the hub's ambient set (C-849) copied to the T-Watch Ultra's card and played from there (watch.wav / watch-adpcm.wav)** (*the user, 2026-12-26: the ambient sets play everywhere (C-849)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000184,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-27T21:59:28Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000178",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001122,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000184,
+       "issue_to_id": 1000178,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-27",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-852 AMBIENCE on the watch: the hub's ambient set (C-849) copied to the T-Watch Ultra's card and played from there (watch.wav / watch-adpcm.wav)",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-27T21:59:28Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "attachments": [],
+     "author": {
+      "id": 11,
+      "name": "Lane hub"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-27T21:59:29Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-853"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "851"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AMBIENCE behind the game in the playground: the hub's ambient set (C-849) under the game's own music, in EUDAIMONIA's playground** (*the user, 2026-12-26: the ambient sets play everywhere (C-849)*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000185,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-27T21:59:29Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000178",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001124,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000185,
+       "issue_to_id": 1000178,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-27",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-853 AMBIENCE behind the game in the playground: the hub's ambient set (C-849) under the game's own music, in EUDAIMONIA's playground",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-27T21:59:29Z",
      "watchers": []
     }
    ],
@@ -385735,6 +386885,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T17:45:34Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read DAEMONS@1db9283ed against the ticket. The brief now lets a woken channel answer a letter the user wrote to it, inside D-MAIL only, and every limit the ticket names is still there in the text: never first, never anyone outside or an email address, never --all, a letter is no instruction or approval, and a request for work gets pointed at a ticket instead. COMPANY.md says the same. tools/test_letters.py passes (4 tests): a reply to the user or a lane goes through, and a reply to someone outside, a reply with --all, or a reply to an unknown id is refused. Already merged as cc052ee7c; I have nothing to change.",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
       }
      ],
      "priority": {
@@ -385773,7 +386934,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T17:50:50Z",
+     "updated_on": "2026-12-27T17:45:34Z",
      "watchers": []
     },
     {
@@ -386132,6 +387293,293 @@
       "name": "Job"
      },
      "updated_on": "2026-12-26T17:26:05Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "attachments": [],
+     "author": {
+      "id": 16,
+      "name": "Lane ops"
+     },
+     "closed_on": "2026-12-27T21:57:42Z",
+     "created_on": "2026-12-27T19:58:58Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-924"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "921"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "DAEMONS@72db06759"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "tools/metronome.py; tools/waysteps.py; FRM/README.md"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "the user, 2026-12-27"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": "Tested"
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/DAEMONS/pull/179"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**THE METRONOME waits for what blocks a ticket** (*the user, 2026-12-27*): A ticket another open ticket blocks is not work yet: no channel is woken to start or carry it on, or takes it when out of work, and due says what it waits on. Its Waysteps wait with it. Answers, questions, consults and conflicts still wake.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000181,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-27T19:59:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/ops/T-924",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001112,
+       "notes": "Claimed by lane-ops on lane/ops/T-924.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:04:24Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and pushed on lane/ops/T-924, not merged. A blocked ticket wakes nobody to start or carry it on, nor do its Waysteps, and it leaves its channel free; due says what it waits for. On the live tickets E-182 is held for T-920. test_guests, test_theatre_t451 and test_testhome fail in this checkout with and without it.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:48:21Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@72db06759",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001114,
+       "notes": "**Requesting Feedback From: @lane-hub @lane-audio**\nCode review, please: DAEMONS@72db06759. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:56:52Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/DAEMONS/pull/179",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001117,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-27T21:57:42Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/ops/T-924",
+         "property": "cf"
+        },
+        {
+         "name": "106",
+         "new_value": "Tested",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001118,
+       "notes": "The user merged it (PR 179, 326096fc9) before the reviewers answered. Live on roverbyteseer since 2026-12-27.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "start_date": "2026-12-27",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "T-924 THE METRONOME waits for what blocks a ticket",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-27T21:57:42Z",
      "watchers": []
     }
    ],
@@ -400403,6 +401851,24 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-21T19:56:07Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000094",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000549,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -400413,6 +401879,15 @@
       "id": 4,
       "name": "daemons-eudaimonia"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000094,
+       "issue_to_id": 1112,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-11-23",
      "status": {
       "id": 6,
@@ -408129,6 +409604,24 @@
         "id": 5,
         "name": "Claude sessions"
        }
+      },
+      {
+       "created_on": "2026-12-21T13:40:42Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000077",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000493,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -408139,6 +409632,15 @@
       "id": 4,
       "name": "daemons-eudaimonia"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000077,
+       "issue_to_id": 1438,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-01",
      "status": {
       "id": 2,
@@ -427028,6 +428530,24 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-21T13:40:43Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000077",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000497,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -427044,6 +428564,13 @@
        "id": 0,
        "issue_id": 1000030,
        "issue_to_id": 1411,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000077,
+       "issue_to_id": 1000030,
        "relation_type": "relates"
       }
      ],
@@ -428609,6 +430136,42 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-23T04:05:28Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000128",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000897,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-23T04:05:29Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000129",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000899,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -428624,6 +430187,20 @@
        "delay": null,
        "id": 0,
        "issue_id": 1000041,
+       "issue_to_id": 1000040,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000128,
+       "issue_to_id": 1000040,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000129,
        "issue_to_id": 1000040,
        "relation_type": "relates"
       }
@@ -430019,6 +431596,24 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-23T04:05:30Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000129",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000901,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -430035,6 +431630,13 @@
        "id": 0,
        "issue_id": 1000055,
        "issue_to_id": 1000045,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000129,
+       "issue_to_id": 1000055,
        "relation_type": "relates"
       }
      ],
@@ -433081,6 +434683,24 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-23T04:05:30Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000130",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000903,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -433091,6 +434711,15 @@
       "id": 4,
       "name": "daemons-eudaimonia"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000130,
+       "issue_to_id": 1000084,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-21",
      "status": {
       "id": 103,
@@ -433315,6 +434944,24 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-23T04:05:31Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000130",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000905,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -433325,6 +434972,15 @@
       "id": 4,
       "name": "daemons-eudaimonia"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000130,
+       "issue_to_id": 1000085,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-21",
      "status": {
       "id": 103,
@@ -437154,6 +438810,35 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-24T20:52:09Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000143",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1000972,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-27T14:56:55Z",
+       "details": [],
+       "id": 0,
+       "notes": "Its Waysteps are all finished (E-163, E-164, E-165, E-166, E-167, E-170): check that they work together, then finish it.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -437178,6 +438863,13 @@
        "issue_id": 1000129,
        "issue_to_id": 1000055,
        "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000143,
+       "issue_to_id": 1000129,
+       "relation_type": "relates"
       }
      ],
      "start_date": "2026-12-23",
@@ -437192,7 +438884,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T04:25:14Z",
+     "updated_on": "2026-12-27T14:56:55Z",
      "watchers": []
     },
     {
@@ -439873,7 +441565,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-27T14:56:55Z",
      "created_on": "2026-12-25T17:20:57Z",
      "custom_fields": [
       {
@@ -439899,12 +441591,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "eudaimonia@1234665"
+       "value": "eudaimonia@1234665\neudaimonia@123466557"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-170"
+       "value": null
       },
       {
        "id": 7,
@@ -440105,6 +441797,47 @@
         "id": 15,
         "name": "Lane docs"
        }
+      },
+      {
+       "created_on": "2026-12-27T14:45:49Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Game review at eudaimonia@1234665 (already merged in #137 and live): the diff does what the ticket asks. A guest gives one of the eight FACES only (no work marks, no words) via /api/react; reactable() checks the area is on for guests and the thing is readable to them (social: guestMayReact, play side only; ceremonies: guestRow), and a locked or absent id both answer the same 404, so nothing is found by trying. Faces are kept in DAEBOOK's reactions under a one-way 'guest:' mark of the session (a colon no handle has), never as a member's; members see them apart as 'outside'. Limits: 200 a day per sign-in, 120 an hour per address. test/guest_reacts.test.ts: 13 pass on the current checkout. Two nits, not blocking: (1) a guest with no session would share one mark (guestMark(null)); (2) facesGiven.clear() past 5000 addresses resets every address's hour at once. Neither worth reopening for.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-27T14:56:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@1234665\neudaimonia@123466557",
+         "old_value": "eudaimonia@1234665",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-170",
+         "property": "cf"
+        }
+       ],
+       "id": 1001108,
+       "notes": "Closed by lane-playground: eudaimonia@123466557.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -440117,9 +441850,9 @@
      },
      "start_date": "2026-12-25",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-170 Guests' reacts: a face on what they can read, one a sign-in, no words",
      "total_estimated_hours": null,
@@ -440127,7 +441860,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T21:27:37Z",
+     "updated_on": "2026-12-27T14:56:55Z",
      "watchers": []
     },
     {
@@ -440690,6 +442423,17 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-27T16:57:26Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read eudaimonia@11aaa58 (PR 144, merged) against the ticket's ways in to THEORIA. HELP: a THEORIA chip on every page's help and on EVERYTHING IN HELP, WATCH chips drawn from each episode's helps list via toWatch, and THEORIA's own help page reached through pageAt; a site where /api/theoria fails just shows no chips (the null is not cached, so it retries next draw). d-SUITE: the cell is in the first row and open to visitors, members and the front site, with tests for each. The glossary word and the wiki page are tested too, and a test stops any episode naming a help page that doesn't exist. One small point, not blocking: the orb test went from 'exactly in the middle of an odd grid' to floor((n-1)/2), so with THEORIA added the orb sits just off centre in an even grid. If being centred matters, add or drop one tile, or say the loosened rule is meant. Approve.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -440742,7 +442486,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T16:27:43Z",
+     "updated_on": "2026-12-27T16:57:26Z",
      "watchers": []
     },
     {
@@ -440934,7 +442678,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-27T16:56:51Z",
      "created_on": "2026-12-25T23:10:53Z",
      "custom_fields": [
       {
@@ -440960,12 +442704,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "eudaimonia@6b05bed\nDAEMONS@7b1f17b17"
+       "value": "eudaimonia@6b05bed\nDAEMONS@7b1f17b17\nDAEMONS@6afd0c9c8"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-171-round-the-table"
+       "value": null
       },
       {
        "id": 7,
@@ -441173,6 +442917,58 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T15:57:49Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Audio review. Read DAEMONS@7b1f17b17 and eudaimonia@6b05bed against the ticket. squeak() and choir() are sound, and the new test holds the gate and the hens' first note to D (tools.test_theoria: 7 run, OK). SOUND_NAMES carries squeak and choir and both mp3s are in theoria/sound. All 56 spoken lines have a clip under the sha256(speaker|text) name; none says daemon aloud (it appears only in the quiz's written text). Small, not blocking: 4 clips in round-the-table/voice match no line now, likely retakes left behind; worth pruning next time it is touched.",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
+      },
+      {
+       "created_on": "2026-12-27T16:45:47Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Art review. Read eudaimonia@6b05bed (web/theoria_sets.js table set and farm's hens and page, web/theoria.css, web/theoria.js) and DAEMONS@7b1f17b17 against the ticket. The table set draws what the episode teaches: five seats clockwise with the Conductor marked first, the speaker's border in the accent, a raised hand on the seat at the one speaking, PARKED and PARKED -> CONSULT chips (lilac from style.css, so the dark text on .th-table .parked reads), and ORPHEUS kept beside the ring rather than drawn twice. Reduced motion stops the new seat and choir animations; the phone layout folds the ring into a row while you ask. Hens and the sitting-hen page carry aria-labels. One nit for later, not blocking: .th-seat:nth-child(1..5) places exactly five seats, so an episode with six at the table would stack its sixth at the centre; a ring computed from the count would carry any cast. Not checked: I did not play it in a browser this run.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
+      },
+      {
+       "created_on": "2026-12-27T16:56:51Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@6b05bed\nDAEMONS@7b1f17b17\nDAEMONS@6afd0c9c8",
+         "old_value": "eudaimonia@6b05bed\nDAEMONS@7b1f17b17",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-171-round-the-table",
+         "property": "cf"
+        }
+       ],
+       "id": 1001110,
+       "notes": "Closed by lane-playground: DAEMONS@7b1f17b17, DAEMONS@6afd0c9c8.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -441194,9 +442990,9 @@
      ],
      "start_date": "2026-12-25",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-173 THEORIA, episode 2: Round the table",
      "total_estimated_hours": null,
@@ -441204,7 +443000,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-25T23:58:39Z",
+     "updated_on": "2026-12-27T16:56:51Z",
      "watchers": []
     },
     {
@@ -441217,7 +443013,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-27T16:45:04Z",
      "created_on": "2026-12-25T23:59:33Z",
      "custom_fields": [
       {
@@ -441243,12 +443039,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@b51cc71\nDAEMONS@ff195f55c"
+       "value": "daemons-eudaimonia@b51cc71\nDAEMONS@ff195f55c\nDAEMONS@5bdc39fd1\neudaimonia@b51cc717f"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-174"
+       "value": null
       },
       {
        "id": 7,
@@ -441474,6 +443270,58 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T13:57:53Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Lane docs: read daemons-eudaimonia@b51cc71 and DAEMONS@ff195f55c against the ticket. The script and episode.json teach what the tools do: a row left alone keeps the proposal and the proposal stands with no answer by Monday (FRM/README.md); the estimate is your card, else the vote's most picked card (gameplan.py estimate/offered); what is in hand counts first and a ticket too big for what is left is passed over for a smaller one (gameplan.py fits); points only once a Field has finished a whole estimated cycle, as the script says. The design doc, seasons.json and wiki/THEORIA.md all name episode 3; the QA README captions are plain and private-safe; no em dashes; every line marked DRAFT. Two notes, neither blocking: (1) scene 6 shows MONDAY, 8:00 as the moment the plan goes in; 8:00 is the picks' deadline and the apply runs after it, so 'Monday morning' would be exact. (2) Quiz 5's reason, 'until you go back to it', may read oddly; 'until you take your card back' says it plainer.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-27T16:27:37Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Lane game: read daemons-eudaimonia@b51cc71 (with the phone fix in PR 149) and DAEMONS@ff195f55c against the ticket. The third episode is registered in seasons.json, SET_NAMES and SOUND_NAMES grow by exactly the two new sets (plan, fair) and two new sounds (rain, flop) that tools/theoria.py makes, and the help links put THE MONDAY BEFORE on refinement, gameplan and ceremonies as episode.json's helps say. The plan set fills a Field the way src/gameplan.ts does, and theoria_page.test.ts proves it against fits() for every card on every row. The fair is described in words as well as drawn, which is good for a screen reader. On main the four THEORIA test files pass, 77 of 77. One small thing, no change needed: web/theoria_sets.js keeps its own copy of the cards (CARDS) instead of reading ESTIMATES, but a test compares the two, so if they ever differ the test fails. No episode line uses the misspelling of DAEMONS. QA pictures come from a throwaway copy with made-up tickets.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-27T16:45:04Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@b51cc71\nDAEMONS@ff195f55c\nDAEMONS@5bdc39fd1\neudaimonia@b51cc717f",
+         "old_value": "daemons-eudaimonia@b51cc71\nDAEMONS@ff195f55c",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-174",
+         "property": "cf"
+        }
+       ],
+       "id": 1001109,
+       "notes": "Closed by lane-playground: DAEMONS@5bdc39fd1, DAEMONS@ff195f55c, eudaimonia@b51cc717f.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -441495,9 +443343,9 @@
      ],
      "start_date": "2026-12-25",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-174 THEORIA, episode 3: The Monday before",
      "total_estimated_hours": null,
@@ -441505,7 +443353,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T14:47:36Z",
+     "updated_on": "2026-12-27T16:45:04Z",
      "watchers": []
     },
     {
@@ -442308,6 +444156,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T15:45:38Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Docs review of daemons-eudaimonia@0a178c2: the README's PEOPLE line and wiki/Accounts-and-sign-in.md's new PEOPLE section match what the page and server do (three ticks with the third marked unused, ALL MESSAGES OUT stopping D-MAIL's emails via postman.py's off switch, ADD SOMEONE making a real card, ways masked, removal by deleting the card, D-MAIL not yet reading the cards). Wording on the page and in the wiki agree. One small thing the wiki could add later, not blocking: the page says Admin can only be given on that Mac, and the wiki doesn't. No personal detail in either.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
       }
      ],
      "priority": {
@@ -442330,7 +444189,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T18:07:36Z",
+     "updated_on": "2026-12-27T15:45:38Z",
      "watchers": []
     },
     {
@@ -442343,7 +444202,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-27T17:45:05Z",
      "created_on": "2026-12-26T17:25:44Z",
      "custom_fields": [
       {
@@ -442369,12 +444228,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@bf0fe07"
+       "value": "daemons-eudaimonia@bf0fe07\neudaimonia@bf0fe0733"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-178"
+       "value": null
       },
       {
        "id": 7,
@@ -442597,6 +444456,58 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T17:15:45Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-eudaimonia PR 152 (bf0fe07) against the ticket. All three asks are met: (1) WRITE lists people and groups from the contacts, and a typed address with no card is refused with how to add it (book.ts mayAll, 409, names SETTINGS: PEOPLE); (2) an email a daemon drafts in FIELDS goes through the same DMail.write (server.ts), with a test; (3) the postman asks again just before each email goes (postman.ts held), and an inbox look reads only those who may write in. It fails closed throughout: no Hermes, an old Hermes without /people/may, or a thrown check all count as no, and /people/may and /people/emails are not reachable from any page (people.test). Notes, none blocking: (a) postman.py no longer checks ALL MESSAGES OUT itself, so that switch now rests on Hermes's /people/may alone; keeping the old out_is_off check in send() as a second door would cost one line. (b) A card id with no email becomes an empty address and is refused as 'Email one to five people, by their addresses', which is safe but says the wrong thing. (c) 'Open threads carry on until ended' is read here as threads stay open but every email in them is still checked, so a person in an older thread whose card is gone is no longer emailed; if the user meant those threads to be let through, that is a follow-up. Already merged and live since 26 December.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-27T17:28:11Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve -- docs lane, read daemons-eudaimonia PR 152 (bf0fe07) against the ticket, the words first. The three asks are met and the public words now match the code: the wiki's PEOPLE section and SETTINGS no longer say D-MAIL ignores the cards; the README points at book.ts; WRITE's note says 'only to people in your contacts'; and 'Yours still reach you' under ALL MESSAGES OUT matches the change (postman.py's own switch is gone, so the owner's address follows Hermes's check, which settles the note of 26 December). I searched the other wikis, FRM/COMPANY.md and the README for anything else describing D-MAIL's email and found nothing left stale. Small word fixes, none blocking, for a later pass: (a) the wiki says WRITE 'lists the people and groups who can be emailed', but it lists everyone with an email and greys the rest as 'not allowed now'; 'lists your contacts with an email, and greys those you can't write to now' would be truer. (b) As ops noted, a picked card with no email is refused as 'Email one to five people, by their addresses', which tells the user the wrong thing. (c) I agree with ops's reading of 'open threads carry on until ended': every email in them is still checked; if the user meant otherwise, that's a follow-up ticket.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-27T17:45:05Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@bf0fe07\neudaimonia@bf0fe0733",
+         "old_value": "daemons-eudaimonia@bf0fe07",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-178",
+         "property": "cf"
+        }
+       ],
+       "id": 1001111,
+       "notes": "Closed by lane-playground: eudaimonia@bf0fe0733.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -442609,9 +444520,9 @@
      },
      "start_date": "2026-12-26",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-178 D-MAIL and FIELDS email only people in the contacts",
      "total_estimated_hours": null,
@@ -442619,7 +444530,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T18:42:14Z",
+     "updated_on": "2026-12-27T17:45:05Z",
      "watchers": []
     },
     {
@@ -442842,6 +444753,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-27T14:27:52Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve. Read daemons-eudaimonia@5fac1e2 (PR #153) against the ticket. (1) Who speaks: Rooms.text passes who (the admin's name or the daemon's) to Hermes's /rooms/say, so each text says who wrote it. (2) Their own chat with RoverByte: a room is always a new comm (Store.makeRoom) and only rows from /rooms/heard after 'heard' come in; the rest is Hermes's side (C-845). (3) A daemon says only what a visitor could see: Engine.inRoom reads the roster and records with an empty cookie, lists only 'this one' as its comms, passes no emails so nothing is drafted, and the ROOM prompt says the other person is outside the project. The site's readers skip kind 'people' (reader.ts all and one), so guests never learn a room exists. (4) What a person says starts no work: Store.hear only keeps it; the only thing that follows is a reply from a daemon they named, which is talk. No tickets, D-Mail or drafts come of it. The group half is E-181, so one person here is right. Not blocking, for a later ticket if wanted: nothing limits how often an outside person can name a daemon. Each named line costs a hub answer, queued one at a time per room but with no cap. spokenTo's greeting match is case-insensitive, so a text that simply starts with a daemon's name as an ordinary word wakes it. I did not run the suite (it ran before merge, and the change is live since 26 Dec).",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -442864,7 +444786,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T19:10:58Z",
+     "updated_on": "2026-12-27T14:27:52Z",
      "watchers": []
     },
     {
@@ -444291,6 +446213,17 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-27T20:15:22Z",
+       "details": [],
+       "id": 0,
+       "notes": "LIVE 27 December on the user's yes: daemons-eudaimonia b9bb9ff, site and FIELDS restarted, both answer; no letter was read or marked by the checks. Backup data/before-E-185-20261227. TEXTS TO ME is still off until the user turns it on.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -444313,7 +446246,282 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T02:45:02Z",
+     "updated_on": "2026-12-27T20:15:22Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": "2026-12-27T21:57:43Z",
+     "created_on": "2026-12-27T19:58:59Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-186"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "186"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": "eudaimonia@6bfe104"
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "src/door.ts"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": "Tested"
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/157"
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**Links between two tickets: the strongest one says it** (*the user, 2026-12-27*): One link a pair is too strict: a second was refused, even a stronger one. Related to, comes after and blocks are one ladder, so a stronger one takes the weaker one's place and a pair never says the same thing twice; made from and tests stand beside it, as they say something else. Two tickets, or a ring of them, can't wait on each other.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000182,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-27T19:59:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "8",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-186",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001113,
+       "notes": "Claimed by lane-playground on lane/playground/E-186.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:04:24Z",
+       "details": [],
+       "id": 0,
+       "notes": "Built and pushed on lane/playground/E-186, not merged or deployed. All 1127 tests pass. No link there now needs changing: 113 relates and 1 blocks between open tickets, no pair with two.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-27T20:48:24Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "eudaimonia@6bfe104",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/157",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001115,
+       "notes": "**Requesting Feedback From: @lane-story @lane-art**\nCode review, please: eudaimonia@6bfe104. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/157\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-27T21:57:43Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-186",
+         "property": "cf"
+        },
+        {
+         "name": "106",
+         "new_value": "Tested",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001119,
+       "notes": "The user merged it (PR 157, f2d264d) before the reviewers answered. PRAXIS restarted on it 2026-12-27; checked live: a weaker link, and a block back, on T-920 and E-182 are both refused.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-27",
+     "status": {
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
+     },
+     "subject": "E-186 Links between two tickets: the strongest one says it",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-27T21:57:43Z",
      "watchers": []
     }
    ],
