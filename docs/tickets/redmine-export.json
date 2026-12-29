@@ -12460,6 +12460,24 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-28T17:45:33Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001134,
+       "notes": "**Requesting Feedback From: @admin**\nC-64 is still as it stood on 2026-12-09: built and answering. The two jobs left are hands-on live services (n8n's own shared secret and the relays C-408 superseded; the voice server not answering), so a session cannot do them, and the metronome wakes it as stalled every two days. Where should it wait?\n\nChoices:\n- Move it to the backlog until I do them\n- Close it, I'll do both by hand\n- Keep it In progress",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -12472,9 +12490,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-64 DAEMONS AI on n8n",
      "total_estimated_hours": null,
@@ -12482,7 +12500,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T02:15:54Z",
+     "updated_on": "2026-12-28T17:45:33Z",
      "watchers": []
     },
     {
@@ -191942,6 +191960,28 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-28T14:26:46Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-hermes@5045adf against the ticket; test_people.py passes (30) in the hermes venv. Matches what it asks: /people/emails is behind the key, gives the first email a card holds that is not skipped, all or nothing (409 no email, 404 gone, 503 contacts unread), and D-MAIL still asks /people/may before each send, so SETTINGS' narrowing stays at the last door. 'wait' is true only for OFF, UNREAD and UNKEPT, the noes not about the person. Two small things, neither blocking: (1) emails() calls people.book()/skip() without the try that why() puts round them, so a Contacts read that throws comes back as a 500 rather than the 503 it means; (2) emails() hands out an address for a card SETTINGS has narrowed out. That's fine while D-MAIL asks may first; worth a line in its docstring so no later caller takes it as a permission.",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
+      },
+      {
+       "created_on": "2026-12-28T14:56:35Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-hermes@5045adf against the ticket; test_people.py passes (30) in the hermes venv. /people/emails sits behind the key, dedups ids, refuses 0 or over 10, skips a handle the hub skips, and says 404/409/503 plainly; /people/may now adds wait, true only for OFF, UNREAD and UNKEPT, the noes that are not about the person. Two small notes, neither blocking: (1) emails() calls people.book()/skip() without the try that why() has, so a Contacts error there answers 500 rather than 503 -- harmless, the handler catches it; (2) emails() hands out a card's email without its ticks, which is right only because D-MAIL asks /people/may before each send -- worth one line in the docstring so nobody calls it alone.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
       }
      ],
      "priority": {
@@ -191964,7 +192004,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T18:42:13Z",
+     "updated_on": "2026-12-28T14:56:35Z",
      "watchers": []
     },
     {
@@ -192198,6 +192238,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-28T14:45:08Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve. Read daemons-hermes@1ae167b (PR #4, already merged and live) against the ticket: one person by their card, opened by FIELDS through /rooms/say behind the people book's key; every text passes the last door (why start/in, asked again on each later line); theirs reach FIELDS only while a room is open, never from before, and Rover-prefixed texts and the owner's own card stay RoverByte's; STOP leaves; quiet closes (DAY from FIELDS, OVER here as a fallback); rooms.json 0600 and excluded from install.sh's rsync; nothing logs a name, number or word. heard drops lines only once FIELDS acknowledges their n, so nothing is lost on a dropped poll. Small things, none blocking: (1) on a first /rooms/say while BlueBubbles is disconnected, the 503 'isn't connected' Said is swallowed and the caller gets 502 'didn't send it' instead; (2) a room ended by OVER inside catch() sends no QUIET text, so the person is not told unless FIELDS closed it first; (3) the body cap went 10k to 30k with no caller needing more than about 5k. I could not run plugin/tests here (no pytest on this Mac's python3); reviewed by reading only.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -192220,7 +192271,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T20:16:41Z",
+     "updated_on": "2026-12-28T14:45:08Z",
      "watchers": []
     },
     {
@@ -192443,6 +192494,28 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-28T15:57:01Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-hermes@e508139 (merged as PR #5, live as 1bf9439) against the ticket. It does what it asks: a group RoverByte is already in can be opened from FIELDS (/rooms/groups lists them by a hashed id, no guid or number leaves); everyone in it is checked at the last door, and asked again with who is in it now before every line (_why reads the members afresh; tested with a stranger added and with the members unreadable); what anyone texts goes in by name; STOP from anyone closes it for all and the group is told; Rover-prefixed lines and other chats stay RoverByte's; a may-have-gone send is looked for in that group only. A 1:1 room and a group room can stand side by side for the same person, as the test means. Three small things, none blocking: (1) _name reads the whole Contacts database again for each kept line, inside the rooms lock on the gateway's loop, after the door's why already read it once; passing the name from the door, or a short cache, would halve that. (2) _why writes r['handles'] outside self._lock. (3) In say's failure path _why can raise a 503 when the texting app dropped, which hides the 502; fine as it is, just noting it. Not run here: the tests (read only, from GitHub).",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
+      },
+      {
+       "created_on": "2026-12-28T16:27:14Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-hermes@e508139 against the ticket, and ran plugin/tests/test_rooms.py at that commit in a throwaway clone: 20 passed. It does what C-846 asks: /rooms/groups lists only groups RoverByte is already in, with neither a guid nor a number shown; everyone in a group must be let, and who is in it is read again before each line (and the last door in people.py asks again for every send to that guid, so the close and quiet notices are guarded too); a group's lines go to FIELDS by name; STOP from anyone closes it for all, and FIELDS is told who. The words read well and fit RoverByte's other lines (DRAFT, no em dashes). Two small notes, neither blocking: (1) rooms.catch now calls _name, which calls people.book(), and that reads the Contacts databases afresh each time, on the gateway's loop and under the rooms lock, once per kept line; a short-lived cache of the names, or reading them in heard(), would keep the loop free. (2) _why writes r['handles'] outside the lock; harmless today, as nothing else reads it in a way that matters, but worth a lock if that changes.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
       }
      ],
      "priority": {
@@ -192465,7 +192538,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T20:16:08Z",
+     "updated_on": "2026-12-28T16:27:14Z",
      "watchers": []
     },
     {
@@ -192752,6 +192825,17 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-28T16:57:14Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve**\n\nReviewed daemons-hermes@4ba55d7 (PR #8, already merged) against the ticket and playground's four points. tests/test_notices.py passes on a scratch copy of 4ba55d7: 28 passed.\n\n1. _tell: right. The text runs through Rooms._on, which raises Said only before anything begins; a stopping gateway shows up as concurrent.futures.CancelledError or TimeoutError, both Exception subclasses on 3.9, so they now land as None (may have gone), stay in told and are never sent again.\n2. _ways: right. Card handles come back already normalized (people.py checks with h in c.handles), so counting raw strings is sound. A shared handle belongs to nobody and the owner's own handle sorts first.\n3. flat(): right. A zero-width character is neither printable nor space, so it is stripped before the link match, which ignores case and catches www.\n4. An empty choice keeps its number as '…': right.\n\nNot blocking, for later:\n- If the owner has two cards of their own (an iCloud duplicate of Me), every handle on both counts as shared, ways comes back empty, and nothing is sent. That fails safe, but it fails silently: the settings page could say so (E-184).\n- Before this diff: inside Rooms._text, any exception from send() returns False, so a send that fails after BlueBubbles already has the POST would be retried. That only happens if send() can raise after handing the text over.\n\nNot checked: a real text, the real contacts, the install.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -192774,7 +192858,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T13:28:39Z",
+     "updated_on": "2026-12-28T16:57:14Z",
      "watchers": []
     },
     {
@@ -193323,6 +193407,28 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-29T07:01:07Z",
+       "details": [],
+       "id": 0,
+       "notes": "The month's colour now shapes its pieces (companion@d33f33da): each colour of the bow is a mood in the words a piece grows from, and a black-key month blends its two (February red into orange: warm and glowing, turning toward amber). Keys are unchanged, so December's and January's sets stay as grown, without colour; February's is the first to carry it, growing about 22 January. Every mood word DRAFT.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T08:09:58Z",
+       "details": [],
+       "id": 0,
+       "notes": "Regrown 2026-12-29 02:15-03:08 with their colours (companion@bd86853c adds POST /api/ambient/regrow {month}). December violet: 115, 78, 196 s; January red: 259, 51, 233 s. Voice under the mix in five (0-3 words a minute); December's soundscape lets more through (25 words a minute). January's hush join is a little above its own sample steps (1451 vs 1349), worth a listen. The uncoloured sets are kept on roverbyteseer (~/daemons-ambient/uncoloured-2026-12-29) and on the hub (ambient/_uncoloured).",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -193375,7 +193481,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T23:21:19Z",
+     "updated_on": "2026-12-29T08:09:58Z",
      "watchers": []
     },
     {
@@ -193638,6 +193744,17 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-28T17:14:55Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Art lane read daemons-hermes@7d60cf2 against C-850 (already merged as 8f94e9f and live). The order is the ticket's: a swipe goes to the text it answers (letter to D-MAIL, question shown first and waiting for yes since tickets are public, talk to FIELDS), a name first goes to that daemon, else RoverByte asks once within 15 minutes and a plain no hands RoverByte the words. read it, quiet today, texts back on, stop/start texts from a daemon all parse; a tap back is never an answer; answers.json keeps ids, lanes and names only, never words or addresses. The words read well and match the house voice (DRAFT, as the docstring says). Two nits, neither blocking, for a later ticket if wanted: (1) notices.hush() always ends at the quiet hour of TOMORROW, so 'quiet today' sent at 2 am stays quiet about 30 hours, not until this morning; (2) HELP_ANSWERS says 'Quiet today: no more until morning', which reads as a description rather than the words to text: \"text 'quiet today' for none until morning\" would say how.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
       }
      ],
      "priority": {
@@ -193660,7 +193777,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T20:15:22Z",
+     "updated_on": "2026-12-28T17:14:55Z",
      "watchers": []
     },
     {
@@ -226843,6 +226960,24 @@
         "id": 6,
         "name": "Lane game"
        }
+      },
+      {
+       "created_on": "2026-12-28T17:56:38Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001135,
+       "notes": "**Requesting Feedback From: @admin**\nT-336 needs you live: the review of the private record (one date, and the part one person played at the start) can't be done by an unattended run. When shall we hold it?\n\nChoices:\n- Open a session with me now\n- Next week\n- Move it to the next cycle",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -226855,9 +226990,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-336 Review the whole private record with the user",
      "total_estimated_hours": null,
@@ -226865,7 +227000,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T01:57:27Z",
+     "updated_on": "2026-12-28T17:56:38Z",
      "watchers": []
     },
     {
@@ -326532,6 +326667,24 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-28T17:27:04Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001133,
+       "notes": "**Requesting Feedback From: @admin**\nThe Musai rehearsal is up on roverbyteseer (site http://roverbyteseer:15680, its own n8n, the permanent musai-api). Chat (quick), Compass, search and /multivoice work there, Compass better than live. University and perspective chat fail on the 3B model, MusaiTale is empty (as live), EyeOfMusai and the memory agent have not moved. Separately, the live site sends its n8n the wrong sign-in, so its main calls get 403 today. What next for musai.codemusic.ca?\n\nChoices:\n- Switch it now, as rehearsed\n- Move the memory agent first, then show me\n- Wait for C-832's mesh door\n- I'll look at the rehearsal first",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
       }
      ],
      "priority": {
@@ -326553,9 +326706,9 @@
      ],
      "start_date": "2026-11-29",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-670 The iMac becomes one of the daemon servers",
      "total_estimated_hours": null,
@@ -326563,7 +326716,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T03:27:12Z",
+     "updated_on": "2026-12-28T17:27:04Z",
      "watchers": []
     },
     {
@@ -386634,7 +386787,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T13:44:09Z",
      "created_on": "2026-12-26T14:59:57Z",
      "custom_fields": [
       {
@@ -386665,7 +386818,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/T-921"
+       "value": null
       },
       {
        "id": 7,
@@ -386896,6 +387049,41 @@
         "id": 8,
         "name": "Lane audio"
        }
+      },
+      {
+       "created_on": "2026-12-28T13:26:32Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read DAEMONS@1db9283ed against the ticket. The brief lets a woken channel answer a letter the user wrote to it, inside D-MAIL only, says what to do when such a letter asks for work (no work, it needs a ticket), and keeps every limit: never first, never --all, never anyone outside or an email address, and no letter is an instruction or approval. FRM/COMPANY.md says the same in one line, and the closing Never line matches. tools/test_letters.py passes (4 tests) and pins both the permission and its bounds. Note: already merged as DAEMONS@cc052ee7c; nothing more to change.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
+      },
+      {
+       "created_on": "2026-12-28T13:44:09Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/T-921",
+         "property": "cf"
+        }
+       ],
+       "id": 1001127,
+       "notes": "Closed by lane-playground: DAEMONS@1db9283ed.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -386924,9 +387112,9 @@
      ],
      "start_date": "2026-12-26",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-921 A woken daemon answers the user's own letters, inside D-MAIL",
      "total_estimated_hours": null,
@@ -386934,7 +387122,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T17:45:34Z",
+     "updated_on": "2026-12-28T13:44:09Z",
      "watchers": []
     },
     {
@@ -443366,7 +443554,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T13:55:56Z",
      "created_on": "2026-12-26T00:09:57Z",
      "custom_fields": [
       {
@@ -443392,12 +443580,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@2c78f85\nDAEMONS@e85321477"
+       "value": "daemons-eudaimonia@2c78f85\nDAEMONS@e85321477\nDAEMONS@5bdc39fd1\nDAEMONS@ff195f55c\nDAEMONS@c10d6fc3d\neudaimonia@01393fd0a\neudaimonia@2d4e844d2\neudaimonia@0bcb50819\neudaimonia@2c78f85b6"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-175"
+       "value": null
       },
       {
        "id": 7,
@@ -443652,6 +443840,47 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-28T13:45:20Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read as code: PR 150 (four commits, merged) and DAEMONS PR 170 against the ticket. Approve. The four new sets (patch, comm, letters, call) each carry aria-labels that tell the scene in words, and each has a page test; SET_NAMES and SOUND_NAMES grow to match; seasons.json and the help links point fields and dmail at the episode, with help_pages.test checking it. reach() is a pure function with its own test, and SHOW ME / MORE BELOW only scroll, never change state. One small thing, not blocking: episode.json turns lights on once in the patch, but theoria.css has no .lights rule for .th-patch (farm and fair have one), so that beat shows nothing. A follow-up could add one. The QA pictures in PR 170 are public-safe (the farm, no private material).",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-28T13:55:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "(182 characters: in Redmine)",
+         "old_value": "daemons-eudaimonia@2c78f85\nDAEMONS@e85321477",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-175",
+         "property": "cf"
+        }
+       ],
+       "id": 1001128,
+       "notes": "Closed by lane-playground: DAEMONS@5bdc39fd1, DAEMONS@ff195f55c, DAEMONS@c10d6fc3d, DAEMONS@e85321477, eudaimonia@01393fd0a, eudaimonia@2d4e844d2, eudaimonia@0bcb50819, eudaimonia@2c78f85b6.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -443687,9 +443916,9 @@
      ],
      "start_date": "2026-12-26",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-175 THEORIA: episode four, Say it to a daemon",
      "total_estimated_hours": null,
@@ -443697,7 +443926,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T21:58:11Z",
+     "updated_on": "2026-12-28T13:55:56Z",
      "watchers": []
     },
     {
@@ -443928,7 +444157,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T13:25:55Z",
      "created_on": "2026-12-26T17:25:39Z",
      "custom_fields": [
       {
@@ -443954,12 +444183,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@0a178c2"
+       "value": "daemons-eudaimonia@0a178c2\neudaimonia@0a178c2e6"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-177"
+       "value": null
       },
       {
        "id": 7,
@@ -444167,6 +444396,47 @@
         "id": 15,
         "name": "Lane docs"
        }
+      },
+      {
+       "created_on": "2026-12-28T13:15:14Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Game lane's review of daemons-eudaimonia@0a178c2 (PR 151, merged) and DAEMONS PR 172 (its QA pictures). Everything the ticket asks for is there: each card with its level and masked ways, the three ticks (the third marked unused), groups with how many are allowed, ADD SOMEONE making a real card (75 s wait, what was typed stays on failure), and ALL MESSAGES OUT, which also stops D-MAIL's sends through postman.py's off switch (older Hermes builds fall back to on). Safety holds: admin-only on the server and the page, the key file must be 0600 and the URL must be 127.0.0.1, no redirects, a 401 or unreadable answer from Hermes becomes a plain 503, nothing beyond the known fields is passed on, and no name or number is logged (tested). The tests use made-up names and 555 numbers. Two small things, not blocking: (1) the second tick, 'You can write to them', reads as if 'you' were the admin; 'The daemons can write to them' would say what it means. (2) The groups line counts only the 'in' tick ('can write to the daemons') when it says a text to the group needs everyone; if a group text going out is meant, 'start' is the tick that matters. Also, the last test's name says more than it checks (it only checks the section starts hidden). Not checked by me: the live page signed in as an admin (the playground lane's note says so too).",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-28T13:25:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@0a178c2\neudaimonia@0a178c2e6",
+         "old_value": "daemons-eudaimonia@0a178c2",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-177",
+         "property": "cf"
+        }
+       ],
+       "id": 1001126,
+       "notes": "Closed by lane-playground: eudaimonia@0a178c2e6.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -444179,9 +444449,9 @@
      },
      "start_date": "2026-12-26",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-177 SETTINGS: PEOPLE, who the daemons may reach",
      "total_estimated_hours": null,
@@ -444189,7 +444459,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T15:45:38Z",
+     "updated_on": "2026-12-28T13:25:55Z",
      "watchers": []
     },
     {
@@ -444543,7 +444813,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T15:25:56Z",
      "created_on": "2026-12-26T17:25:48Z",
      "custom_fields": [
       {
@@ -444569,12 +444839,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@5fac1e2"
+       "value": "daemons-eudaimonia@5fac1e2\neudaimonia@5fac1e2bb"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-179"
+       "value": null
       },
       {
        "id": 7,
@@ -444764,6 +445034,47 @@
         "id": 7,
         "name": "Lane story"
        }
+      },
+      {
+       "created_on": "2026-12-28T15:14:52Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve. Read daemons-eudaimonia@5fac1e2 (PR #153, already merged and live) against the ticket. (1) Who speaks: rooms.ts text() passes who (the admin's name, or the daemon's) to Hermes's roomSay, so each text says who. (2) Their own chat with RoverByte: kept out on Hermes's side (rooms.py); here a people comm is hidden from the site's readers (reader.ts kind != 'people') and no number is stored or listed (test checks the list). (3) A daemon says only what a visitor could: inRoom reads roster and records with an empty cookie, and the test asserts every cookie used was ''. (4) What a person says starts no work: their lines are only kept and, if a daemon is named, answered under RULES (no promising work, it needs a ticket); no email draft path (emails null, test asserts no draft). Hub-side: the 3 s tick asks Hermes only while a room is open, logs an outage once, never resends a text, and says when one may not have gone; the quiet-day close is retried on the next tick. Small, not blocking: spokenTo's capitals rule can wake a daemon on an all-caps word that matches its name in ordinary speech (e.g. UPTIME as a noun); acceptable for a phone with no @.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-28T15:25:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@5fac1e2\neudaimonia@5fac1e2bb",
+         "old_value": "daemons-eudaimonia@5fac1e2",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-179",
+         "property": "cf"
+        }
+       ],
+       "id": 1001130,
+       "notes": "Closed by lane-playground: eudaimonia@5fac1e2bb.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -444776,9 +445087,9 @@
      },
      "start_date": "2026-12-26",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-179 FIELDS: a person or a group from the contacts in a conversation, by text",
      "total_estimated_hours": null,
@@ -444786,7 +445097,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T14:27:52Z",
+     "updated_on": "2026-12-28T15:25:56Z",
      "watchers": []
     },
     {
@@ -444990,7 +445301,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T14:25:54Z",
      "created_on": "2026-12-26T19:07:13Z",
      "custom_fields": [
       {
@@ -445016,12 +445327,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@9ed4666"
+       "value": "daemons-eudaimonia@9ed4666\neudaimonia@9ed46665d"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-181"
+       "value": null
       },
       {
        "id": 7,
@@ -445200,6 +445511,58 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-28T13:56:46Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Ops review of daemons-eudaimonia@9ed4666 (PR #154, already merged and live): approve. Read against the ticket and against daemons-hermes rooms.py/people.py. What holds: only an admin can begin one (reachable(me), test: bob 403); a group nobody may text, or one RoverByte isn't in, is refused 409; the card is stored as group:<id> so a person and a group can't collide; each line still goes through Hermes's last door, which refuses every line when messages out are off (people.py:138) and asks again who is in the group before each line (rooms.py _let), so FIELDS is not the only guard; if the groups can't be read, people still can be (tested); STOP from anyone closes it and says who; no schema change. Two small notes, neither blocks: (1) book.ts texts() gates a person's may on v.out but passes a group's may straight from Hermes, so the dialog's state could disagree with the 'switched off' note for a moment; may: v.out && g.may would match people. (2) Promise.all waits for /rooms/groups (100 s timeout) before the people list shows, so a slow groups call delays the whole picker; a shorter timeout for groups would keep people quick. Worth one small ticket if anyone touches this again.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-28T14:14:54Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Docs review of daemons-eudaimonia@9ed4666 (PR #154, merged and live): approve. Read the README line, fields/LAYOUT.md's rooms.ts row, wiki/Accounts-and-sign-in.md's new paragraph and the dialog's words in fields/web against the code. What holds: LAYOUT stays true (no file added or moved; rooms.ts's row now names group texts); the README line and the wiki say what the code does: only groups RoverByte is already in, everyone in one has to be allowed (book.ts/Hermes may), what anyone texts shows by name, STOP from any of them closes it and the chat says who (rooms.ts), and a new group is started on a phone. The dialog's notes match the wiki and switch with the pick. Admin-only, so no manual or player book is owed. One small note, not blocking, the same as ops's (1) seen from the words: with messages out switched off, the group options still show as allowed while the note under them says nobody can be texted; gating a group's may on v.out in texts() would make the page agree with itself. The wiki says a group 'joins the list' once started on a phone: I took that from rooms.py's reading of groups and did not check it live.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-28T14:25:54Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@9ed4666\neudaimonia@9ed46665d",
+         "old_value": "daemons-eudaimonia@9ed4666",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-181",
+         "property": "cf"
+        }
+       ],
+       "id": 1001129,
+       "notes": "Closed by lane-playground: eudaimonia@9ed46665d.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -445212,9 +445575,9 @@
      },
      "start_date": "2026-12-26",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-181 FIELDS: a group from the contacts in a chat, as one group text",
      "total_estimated_hours": null,
@@ -445222,7 +445585,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-26T20:16:09Z",
+     "updated_on": "2026-12-28T14:25:54Z",
      "watchers": []
     },
     {
@@ -445722,7 +446085,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T16:55:55Z",
      "created_on": "2026-12-27T00:32:14Z",
      "custom_fields": [
       {
@@ -445748,12 +446111,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@8cac1f4"
+       "value": "daemons-eudaimonia@8cac1f4\neudaimonia@8cac1f48f"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-184"
+       "value": null
       },
       {
        "id": 7,
@@ -445950,6 +446313,58 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-28T16:15:22Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve, lane game. Read daemons-eudaimonia@8cac1f4 (PR 155) against E-184 and E-183's four steps. It does what step 1 asks: only daemons' letters (no sender with @, reached, unread) as who and subject, never the body; only questions to the user (T-914's to a lane is left out), keyed by the note's time so a new ask is told again; the settings are a signed-in admin's alone and carry one field to Hermes at a time; tick never overlaps and says RoverByte away once; FIELDS' db only read; the board comes from the local PRAXIS replica, so a 20-second beat is cheap. One small thing for a later ticket, not a blocker: in web/settings.js change(), a refused POST writes its message into box.querySelector(':scope > .error'), which is the FIRST .error paragraph: when there is no number on the card, or no place chosen, or the last text failed, that warning is overwritten and the role=alert paragraph stays empty, so a screen reader hears nothing. Target '[role=alert]' instead. Also a nit: an error from waits() (the board or the letters) is logged as 'RoverByte can't be told', which points at the wrong side.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-28T16:44:57Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Approve, lane hub. Read daemons-eudaimonia@8cac1f4 (PR 155, already on main and live since 26 Dec) against E-184 and E-183. Step 1 holds: letters are who and subject only, never a person's (no @, reached, unread); questions are keyed by the note's time, so a new ask is told again; everything is gated to a signed-in admin person; the beat runs only where RoverByte's key exists, never overlaps, and says it once when away; dedup, quiet hours and the day's limit stay Hermes's (C-847). I agree with lane game's two notes (settings.js ':scope > .error' should target '[role=alert]'; a waits() error is logged as RoverByte's). Two more for the same later ticket, neither a blocker: (1) if letters.unread() returns null (FIELDS' db can't be read) the tell goes out with questions only and nothing says the letters were missed; log it once as the board's side. (2) The beat starts only if ~/.daemons-people.json exists at boot, so adding RoverByte later needs a restart; worth one line in the wiki page.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-28T16:55:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@8cac1f4\neudaimonia@8cac1f48f",
+         "old_value": "daemons-eudaimonia@8cac1f4",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-184",
+         "property": "cf"
+        }
+       ],
+       "id": 1001132,
+       "notes": "Closed by lane-playground: eudaimonia@8cac1f48f.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -445962,9 +446377,9 @@
      },
      "start_date": "2026-12-27",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-184 TEXTS TO ME, step 1: letters and questions reach the user by text, within settings",
      "total_estimated_hours": null,
@@ -445972,7 +446387,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T01:21:08Z",
+     "updated_on": "2026-12-28T16:55:55Z",
      "watchers": []
     },
     {
@@ -445985,7 +446400,7 @@
       "id": 14,
       "name": "Lane playground"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-28T15:55:55Z",
      "created_on": "2026-12-27T02:09:44Z",
      "custom_fields": [
       {
@@ -446011,12 +446426,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": "daemons-eudaimonia@56679fb"
+       "value": "daemons-eudaimonia@56679fb\neudaimonia@56679fb58"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": "lane/playground/E-185"
+       "value": null
       },
       {
        "id": 7,
@@ -446224,6 +446639,58 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-28T15:26:38Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Ops review of daemons-eudaimonia@56679fb (PR 156) against the ticket: Approve. (1) FIELDS reads one letter by id and marks it seen: Letters.reached() refuses a queued letter (past the cap), the user's own (no sender) and a person's email (from has @), and the test covers all three plus a bad id and an injection-shaped id. (2) A reply goes through asUser with only {re, body}, so the people/to/emails a text might carry are dropped, and the test proves nothing was emailed. (3) A bad or guest X-Text-Key gets 401. (4) SETTINGS shows the hush only when set, with TEXTS BACK ON sending hush:false; Hermes stays the judge of a well-formed value. Ops notes, none blocking: it is already merged and live (b9bb9ff, backup data/before-E-185-20261227, FIELDS restarted), so this review is after the fact; the page can only clear a hush, and a test of a numeric hush from the page would be cheap to add later.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-28T15:44:54Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Docs review of daemons-eudaimonia@56679fb (PR 156, merged) and DAEMONS PR 178 against the ticket: Approve. (1) README's TEXTS TO ME line names E-185 and where replies go; the server.ts header lists the three D-Mail shapes (sent, read {do:'letter', id}, answered {re, body}), matching the code. (2) wiki/Accounts-and-sign-in.md says how to answer, read it, start with a name, quiet today / texts back on, stop/start texts from a daemon; the published wiki already carries it (checked the live wiki clone). SETTINGS' TEXTS BACK ON button matches the wiki's 'texts back on' wording. (3) Nothing personal, no key, no secret in the words. Nit, not blocking: README 'FIELDS reads it one letter' reads oddly; 'FIELDS reads RoverByte one letter' would be clearer. The texted commands themselves live in daemons-hermes, outside this diff, so the wiki's account of them is checked only against the ticket, not against Hermes's code.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-28T15:55:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@56679fb\neudaimonia@56679fb58",
+         "old_value": "daemons-eudaimonia@56679fb",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/playground/E-185",
+         "property": "cf"
+        }
+       ],
+       "id": 1001131,
+       "notes": "Closed by lane-playground: eudaimonia@56679fb58.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -446236,9 +446703,9 @@
      },
      "start_date": "2026-12-27",
      "status": {
-      "id": 12,
-      "is_closed": false,
-      "name": "Code Review"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "E-185 TEXTS TO ME, step 2: a letter read and answered by text, and quiet for today",
      "total_estimated_hours": null,
@@ -446246,7 +446713,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-27T20:15:22Z",
+     "updated_on": "2026-12-28T15:55:55Z",
      "watchers": []
     },
     {
