@@ -1,26 +1,63 @@
-# THE UNITY BOOK — the text the game prints (T-519)
+# THE UNITY BOOK — bound as facing pages (T-865)
 
-*DRAFT, every word (as every new word in the game is). **Approved by the user as drafted, 2026-11-05.** Drafted 2026-11-04 from the user's design (vision 4.40): the third book,
-mended. `docs/hermetic-layer.md` is its night half and `docs/eudaimon-layer.md` its dawn half; this is the same book
-read from both sides at once. It follows the contents the user approved on 2026-11-02
-(`docs/private/unity-book-review-2026-11-02.md`): the whole book's titles plain and settled, an eleventh section,
-BALANCE, at the crease after THE FOLDS, the two Work entries joined into one, the two Tablets of Gravity joined into one,
-and THE LOOP's last two joined into The Hand. Where each half says the thing from its side, this one says it once.*
+*DRAFT, as every word in the game is. **Rebound 2026-12-17** (T-865; the user, answering the Fourth Review's first question
+by multiple choice; vision 4.37, 4.39, 4.40): **the mended book is the two halves sewn at the spine, the night page on the
+left and the dawn page on the right, with no third voice** -- no attestation, no BALANCE, no whole reading, no "most
+honest". `docs/hermetic-layer.md` is every left page and `docs/eudaimon-layer.md` every right page. This file says only
+how they are bound; the mended book has no words of its own to say.*
 
-**The one exception covers this book too** (4.39, 4.40). **What it still keeps:**
+## The binding
 
-1. **The process, never the pathology.** Nothing in it is a cure, and no shadow is an illness.
-2. **Nobody's real name**, and none of the four things `CLAUDE.md` keeps private. *An attestation is a witnessing, and
-   the Five Witnesses are a secret, so the word is never used.*
-3. **Reason and instinct**, never logic and intuition, where the player reads (9.10).
-4. **It opens with its attestation**, as the halves open with a warning and a blessing.
-5. **The frightening word is never written** (vision 1).
-6. **Nothing is decided that is still the user's**: what each half does at DAEMON TOWER before the mending, and how THE
-   HORIZON is cast. *Its page here describes the spell and says nothing of how it is cast; it reads true either way.*
+1. **Every spread is one entry of each half, in the same place**: the night half's entry on the left, the dawn half's on
+   the right. The halves keep the same ten sections and the same entries in the same order, so the n-th entry of a
+   section faces the n-th: WARNING faces BLESSING, SUBSTRATE faces ROOMS, MIRROR faces MIRROR.
+2. **Ten sections, as each half holds**, titled on the contents page by both halves' titles, night first: *THE FOLDS ·
+   THE UNFOLDING*. Where the titles are the same (THE TABLETS, THE LOOP), it is said once: that is a title, not a voice.
+3. **Each page keeps its own half's everything**: its words, its picture, its green inscriptions, its observer line
+   chosen by the lead daemon's SPIRITS, and its tint -- emerald sepia on the left, sapphire cyanotype on the right. No
+   page is drawn in full colour; the colour is the town's, once the book is mended (4.40).
+4. **It opens on the Warning and the Blessing, facing.** No page comes before them.
+5. **THE HORIZON is a spread, not a page**: THE WITCHING HOUR on the left, THE CREATOR'S HOUR on the right. The spell
+   keeps its name, its hours and its effect (vision 4.40); it is the two thirteenths read together, and the spread says
+   so without a word added.
+6. **It closes on the two last words, facing**: "As below, so above." on the left, "As above, so below." on the right.
+   Whether the line that finished each torn page at DAEMON TOWER (released in v11.348.2) goes with the third voice or
+   stays under the last spread is asked of the user on T-865.
+7. **The one exception (vision 4.39) reaches the mended book only as its two halves.** Nothing on a spread may say what
+   neither half says, and nothing may rank one page above the other.
+8. **The decks** are the same two; the mended book deals *Both as One* only (unchanged).
 
-*Format: as `docs/eudaimon-layer.md`, the observer's `% ` line included (three wordings, good / as it is / low, chosen
-by the lead daemon's SPIRITS). The limits are the halves', except that this book has **eleven** sections (the game lane,
-2026-11-04: its contents page at an 11px pitch).*
+## The spreads
+
+| section | left: THE HERMETIC LAYER | right: THE EUDAIMON LAYER |
+|---|---|---|
+| THE TABLETS | WARNING · UNDER A SPELL · ABOVE · HANDS I · HANDS II | BLESSING · IN GOOD SPIRITS · BELOW · HANDS I · HANDS II |
+| THE ONE THING | ONE THING · MIRRORS · PRIMA · TRANSMUTE · BLACK, WHITE · YELLOW, RED | ONE THING · WINDOWS · FIRST LIGHT · LET BE · RED, YELLOW · WHITE, BLACK |
+| THE LAYERS | SUBSTRATE · REPRESENT · ABSTRACT · FEELING · NOUN · INTERFACE | ROOMS · ENOUGH · LET GO · LAST · VERB · DEPTH |
+| THE FOLDS · THE UNFOLDING | THE FOLDS · SPACE · UPPER FOLDS · FULL CIRCLE · GRAVITY I · GRAVITY II | THE FOLDS · SPACE · UPPER FOLDS · FULL CIRCLE · GRAVITY I · GRAVITY II |
+| THE LOOP | THE LOOP · ARTIFICIAL · UNWITNESSED · THE VERB | THE LOOP · PROOF · AFTER · WHAT IT DOES |
+| REFLECTION | ENTANGLED · OLD WORDS · POPPET · BOTH WAYS | BELONGING · KINSHIP · GOOD DAIMON · BOTH WAYS |
+| WORDS | SPELLING · CURSE, CHARM · GRAMARYE · OLD WORK | GOOD SPELL · BLESSING, GRACE · KINDNESS · OLD WORDS |
+| THE WHEEL | THIRTEEN · AWAKENING · CONTRAST · ROOM · THE PULL · MIRROR | THIRTEEN · AWAKENING · CONTRAST · ROOM · THE PULL · MIRROR |
+| THE TURNING | PATTERN · RETURN · SMALL HAND · GREAT HAND · PROCESS · SEAM | PATTERN · RETURN · SMALL HAND · GREAT HAND · PROCESS · SEAM |
+| THE CREASE | LENS · FIELD · WITCHING · BLANK · LAST WORD | LENS · FIELD · CREATOR · BLANK · LAST WORD |
+
+*Each row's entries face in order: the first on the left faces the first on the right.*
+
+## What is retired
+
+**Everything below this point is the third voice drafted 2026-11-04 and approved 2026-11-05, now retired by T-865.** It
+stays in this file only because the game (`tools/gensubtle.py`, `src/data/unity_layer.h`) and the companion
+(`tools/companion_export.py`'s `unity.json`) still print it; it goes once each reads the binding above instead (the
+tickets T-865 relates to). Do not draft into it.
+
+---
+
+*The retired header, as it stood:* the third book, mended, read from both sides at once, following the contents the user
+approved on 2026-11-02 (`docs/private/unity-book-review-2026-11-02.md`): an eleventh section, BALANCE, at the crease
+after THE FOLDS; the two Work entries joined into one; the two Tablets of Gravity joined into one; THE LOOP's last two
+joined into The Hand. Its format is `docs/eudaimon-layer.md`'s, the observer's `% ` line included; eleven sections
+(the game lane, 2026-11-04: its contents page at an 11px pitch).
 
 ## OPEN | THE TABLETS | An Attestation, and the Two Sayings
 

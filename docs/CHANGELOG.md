@@ -5,6 +5,12 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.428 — 2026-12-29
+
+- **THE UNITY BOOK is bound as facing pages, with no third voice** (T-865; the user, 2026-12-17, answering the Fourth Review's first question by multiple choice): the night page left, the dawn page right; no attestation, no BALANCE, no whole reading, no "most honest". 4.39's exception is narrowed rather than restored: it reaches the two halves only. 4.40 amended throughout (its table, BALANCE cut, the lens become the facing pages, THE HORIZON a spread of the two thirteenths). `docs/unity-book.md` now holds the binding, spread by spread; its third-voice text is retired and stays only until the game and the companion read the binding.
+- Open: whether the line that finished each torn page at DAEMON TOWER (v11.348.2) goes with the third voice; asked of the user on T-865.
+- Section 10: one Reversed entry (the mended book's own voice).
+
 ## v11.427 — 2026-12-22
 
 - **The player's balance stays hidden** (T-616; the user, 2026-12-21, by multiple choice, asked again after a field test): heard and seen only, never a number, a meter or a scale. 0.7's rule 2 stands and nothing new is shown in the game.
