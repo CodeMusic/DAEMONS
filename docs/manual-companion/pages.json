@@ -124,7 +124,17 @@
   "screens/settings/Pairing.tsx": "pairing",
   "screens/settings/SavePath.tsx": "settings-save",
   "screens/settings/Talk.tsx": "who",
-  "screens/settings/Weather.tsx": "weather"
+  "screens/settings/Weather.tsx": "weather",
+  "damagotchi/chat/ChatList.tsx": "chat",
+  "damagotchi/chat/ChatScreen.tsx": "chat",
+  "damagotchi/chat/ChatMenu.tsx": "chat",
+  "damagotchi/chat/Composer.tsx": "chat",
+  "damagotchi/chat/Meet.tsx": "chat",
+  "damagotchi/chat/Messages.tsx": "chat",
+  "damagotchi/chat/Bubble.tsx": "chat",
+  "damagotchi/chat/Face.tsx": "chat",
+  "damagotchi/chat/Shrink.tsx": "chat",
+  "damagotchi/chat/parts.tsx": "chat"
  },
  "not for players": [
   "screens/dev/Dev.tsx",

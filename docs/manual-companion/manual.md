@@ -295,8 +295,8 @@ Under that, a card for each place, and each one opens its tab when you tap it:
 
 # Your daemon {#daemon .t-FLOW}
 
-The **DAEMON** tab is your daemon's home in the companion. Across its top is a row of choices: **Yours**, **Party**,
-**INDEX**, **Routines**, **SOUNDINGS**, **DREAMS** and **MEETINGS**. It opens on **Yours**.
+The **DAEMON** tab is your daemon's home in the companion. Across its top is a row of choices: **Yours**, **CHAT**,
+**MESSAGES**, **Party**, **INDEX**, **Routines**, **SOUNDINGS**, **DREAMS** and **MEETINGS**. It opens on **Yours**.
 
 {{pictures daemon | DAEMON, Yours: the daemon in its den, its day, and the keys to care for it.}}
 
@@ -380,6 +380,42 @@ before they appear, so a tap plays at once.
 
 The widget shows the same bubbles, on time, with **✕** too. **MESSAGES**, on the DAEMON tab, keeps everything it has
 said, newest first, and plays a voice again where your phone has it. *DRAFT*
+
+## CHAT {#chat}
+
+**CHAT** is where you write to your daemons: not only the one you carry, but **every daemon you have brought out of
+the game**. It needs the hub. *DRAFT*
+
+**The list.** Each daemon out is a row: its picture, its name, and the last thing it said to you, or *Say hello* if
+you have not written yet. The one written to last is at the top. Under **HOME, IN THE GAME** are those you have
+written to that have gone back since. If no daemon is out, the page says how to bring one: in the game, open a
+daemon's menu and choose **SEND**, then close the game and **SYNC** on Yours.
+
+**A first hello.** Open a daemon you have not written to and it fills the screen, with its name, its kind and its
+level. Write in the box, *Say hello to* and its name, and send with **↑**. It shrinks into the conversation, and
+answers. While it thinks, three dots wait beside its face. A heading marks each day.
+
+**On a phone**, the microphone key beside the box **dictates**: tap it, say it, tap again, and your words are put in
+the box for you to read before you send them. On the site, Return sends and Shift and Return begins a new line.
+
+Under each answer:
+
+- **▶** plays it **aloud**, in your daemon's own voice.
+- **Copy** copies its words.
+- *Answered by this iPhone* says the phone answered, not the hub (below).
+
+A message that was not answered says why, with **Edit** and **Try again**.
+
+**Sing**, at the top, sings your daemon's own song with new words about the last thing you said to it. The words are
+shown over the box while it sings. It needs a mind beyond the phone, so it is not there when TALK's ring is
+**THIS PHONE** ([THE MIND](#rings)).
+
+**The menu**, **⋯**, chooses **your picture** for your side of the conversation (it stays on that device), and
+**Delete the conversation**. Deleting reaches every phone paired with the hub. **What your daemon already remembers
+stays.**
+
+**A daemon gone home** can be read, never written to: the box gives way to *SEND it out again to write*. Whatever you
+had begun to write is kept for when it comes back.
 
 ## Grown here {#grown}
 
@@ -565,7 +601,11 @@ it was spoken ([THE MIND](#mind)).
 
 Your daemon answers as itself: its kind, its type, how it feels today, whether it has eaten and slept, and what it
 dreamt. **It remembers** the talk you are having: tell it something, then ask about it. It keeps the thread for
-fifteen quiet minutes, on that device, and nothing is written down.
+fifteen quiet minutes, on that device.
+
+**On a phone, what you say aloud joins its [CHAT](#chat).** Hold to talk, and what you said and what it answered are
+there in writing afterwards, and what you wrote there is what it remembers when you talk. Talk on a watch or a
+handheld stays on that device, and is not written into CHAT.
 
 Ask *what should I do next?* and it tells you your goal's next step. Otherwise it leaves your goal alone.
 
@@ -1602,6 +1642,12 @@ has its own choice, kept on the hub.
 
 THE GUIDE and dreams are kept on the hub, so they cannot be thought on the phone alone. **The JOURNAL is always written
 at home.**
+
+**TALK's ring covers [CHAT](#chat) too.** The hub answers CHAT only with the minds inside your house -- the Tiiny and
+the AI boards -- whatever **WHO ANSWERS WHEN YOU TALK** says. **Away from home**, when the hub cannot be reached, an
+iPhone that can think answers for it, within the ring, and the line under the answer says so; the hub is given those
+turns the next time the phone reaches it, so the conversation stays one. At **THIS PHONE**, only the phone answers, and
+the hub still keeps what was said.
 
 ## WHO ANSWERS WHEN YOU TALK {#who}
 
