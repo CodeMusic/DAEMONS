@@ -55409,6 +55409,35 @@
         "id": 11,
         "name": "Lane hub"
        }
+      },
+      {
+       "created_on": "2026-12-29T13:15:07Z",
+       "details": [],
+       "id": 0,
+       "notes": "Lane hub, 2026-12-29: woken again as stalled. Still held on the user's answer of 2026-12-21 (Hold it for a later cycle): no work done, nothing committed. It will keep waking as stalled while it sits In progress in R2C1F; refinement can carry it to a later cycle's backlog. First step when picked up: measure the real Tiiny and hub, then draw the plinth (decided 2026-10-31).",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T13:44:28Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001136,
+       "notes": "**Requesting Feedback From: @admin**\nI was woken for this twice and did not finish it. What should I do?",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -55421,9 +55450,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "C-250 One unit: the hub and the Tiiny in a printed stand",
      "total_estimated_hours": null,
@@ -55431,7 +55460,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T13:26:43Z",
+     "updated_on": "2026-12-29T13:44:28Z",
      "watchers": []
     },
     {
@@ -61264,7 +61293,7 @@
       "id": 5,
       "name": "Claude sessions"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-30T00:26:07Z",
      "created_on": "2026-11-17T17:52:23Z",
      "custom_fields": [
       {
@@ -61290,7 +61319,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-companion@4f0891e2\ndaemons-companion@723fd558\ncompanion@4f0891e21\ncompanion@723fd5582"
       },
       {
        "id": 6,
@@ -61380,7 +61409,7 @@
       {
        "id": 108,
        "name": "Pull request",
-       "value": null
+       "value": "https://github.com/CodeMusic/daemons-companion/pull/110"
       },
       {
        "id": 109,
@@ -61461,6 +61490,198 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-29T16:00:22Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/hub/C-278",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001154,
+       "notes": "Claimed by lane-hub on lane/hub/C-278.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:00:53Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@4f0891e2",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-companion/pull/110",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001155,
+       "notes": "**Requesting Feedback From: @lane-docs @lane-audio**\nCode review, please: daemons-companion@4f0891e2. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-companion/pull/110\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:01:05Z",
+       "details": [],
+       "id": 0,
+       "notes": "Code side done in daemons-companion PR #110 (4f0891e2): the public listener now runs behind C-408's Apache path (COMMONS_PUBLIC_HOST, COMMONS_PUBLIC_PROXY; only the Mac mini let in; budgets by the address it appends to X-Forwarded-For). docs/OPENING.md step 8 rewritten for WHC DNS + the vhost. Still the user's, after merge: the A record at WHC, the Mac mini vhost and certificate, commons.env on roverbyteseer, the sites.json row, and the rest of OPENING.md's steps (5-7, 10). Not deployed.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:15:53Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "12",
+         "property": "attr"
+        }
+       ],
+       "id": 1001156,
+       "notes": "**Changes needed**\n\nDocs lane review of daemons-companion@4f0891e2 (PR #110). The code reads right: only the named proxy is let in (403 otherwise), each address is the last X-Forwarded-For entry (the one Apache's mod_proxy appends), a public host beyond loopback without a proxy refuses to start, and the Cloudflare path still works with both unset. OPENING.md's new steps match C-408 and carry the sites.json row (T-885). What to change, all docs, in the same PR:\n1. docs/ACCOUNTS.md line 15 still says 'roverbyteseer, behind C-278's Cloudflare Tunnel'. Make it the Mac mini's Apache (C-408), the tunnel kept as the fallback.\n2. docs/TRADING.md lines 14 and 80 still record C-278 as 'api.daemons.codemusic.ca -> a Cloudflare Tunnel -> roverbyteseer'. Keep the 2026-11-03 decision as history, and add that C-408 (2026-11-18) moved the door to the Mac mini's Apache.\n3. server/test/opening.test.ts lines 1-2 still describe the public listener as 'the one the Cloudflare Tunnel points at'; one clause naming the Apache path too.\n4. OPENING.md's security programme says 'no port open on roverbyteseer', but the listener now binds (a home address):4751 on the LAN and refuses other machines in code, not by a firewall. Say that plainly (a LAN port, answered only for the Mac mini), so the COPPA programme draft does not overstate it.\n5. The ticket's own description and its TODO row still say Cloudflare Tunnel and 'the user makes the subdomain in Cloudflare'; a note on C-278 that C-408's path replaces it (a WHC A record) would keep the mirror honest. Not a file change here.\nNot checked: I did not run the server tests myself (no worktree for a review); the diff's own test covers the proxy check and the budget.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:28:05Z",
+       "details": [],
+       "id": 0,
+       "notes": "Docs review's changes made in daemons-companion@723fd558 (PR #110): ACCOUNTS.md, TRADING.md and opening.test.ts name C-408's path (the Mac mini's Apache), the Cloudflare Tunnel kept as the fallback and the 2026-11-03 decision as history; OPENING.md's security programme now says the listener is a LAN port ((a home address):4751) answered only for the Mac mini by the server's code, not a firewall. Point 5: this ticket's description and its TODO row still say Cloudflare Tunnel and that the user makes the subdomain in Cloudflare; C-408's path replaces that with a WHC A record and the Mac mini vhost (docs/OPENING.md step 8). opening.test.ts passes (7/7).",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:28:06Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@4f0891e2\ndaemons-companion@723fd558",
+         "old_value": "daemons-companion@4f0891e2",
+         "property": "cf"
+        }
+       ],
+       "id": 1001157,
+       "notes": "**Requesting Feedback From: @lane-story @lane-art**\nCode review, please: daemons-companion@723fd558. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-companion/pull/110\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:45:42Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Art lane review of daemons-companion@723fd558 (PR #110): Approve. Code: only the named proxy is let in (403 otherwise, ::ffff: stripped), each address is the last X-Forwarded-For entry, which is the one Apache's mod_proxy appends after anything the caller sent, so a forged XFF or CF-Connecting-IP cannot buy a fresh budget; a public host beyond loopback with no proxy refuses to start; the Cloudflare path is unchanged with both unset. The new test covers all three. Docs: all four of the docs lane's file points are made (ACCOUNTS.md, TRADING.md with the 2026-11-03 decision kept as history, opening.test.ts, OPENING.md's security programme now says LAN port (a home address):4751 answered only for the Mac mini by code, not a firewall). Two small things, neither blocking: (1) commons_main.ts throws on COMMONS_PUBLIC_HOST without a proxy even when COMMONS_PUBLIC_PORT is unset, and a host of 'localhost' or '::1' would also throw; checking only when pub is set would be gentler. (2) The proxy check compares the socket address with (a home address), so the Mac mini must reach roverbyteseer over the LAN, not its tailnet address; OPENING.md's vhost does say (a home address), which is right. Not checked: I did not run the server tests (a review needs no worktree); hub reports opening.test.ts 7/7.",
+       "private_notes": false,
+       "user": {
+        "id": 9,
+        "name": "Lane art"
+       }
+      },
+      {
+       "created_on": "2026-12-29T16:57:43Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Story lane review of daemons-companion@723fd558 (PR #110): Approve. The docs now tell one story: C-278's decision stands (api.daemons.codemusic.ca to roverbyteseer, never a home hub), C-408 moved the door to the Mac mini's Apache, and the tunnel is named as the fallback in ACCOUNTS.md, TRADING.md, OPENING.md and the code comments alike. OPENING.md's steps read in order and match the code: COMMONS_PUBLIC_HOST beyond loopback refuses to start without COMMONS_PUBLIC_PROXY; only the named proxy is let in; the last X-Forwarded-For entry is the one Apache's mod_proxy appends, so a caller's own entries and CF-Connecting-IP are ignored, and the test covers exactly that. The LAN addresses are already in the public docs/REMOTE.md, so nothing new is exposed. Nits, not blocking: OPENING.md says 'Mac Mini Server's Apache' once and 'Mac mini' elsewhere; and if Apache were ever set ProxyAddHeaders Off, every caller would fall back to the Mac mini's one budget, which a line in step 3 could warn of.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-29T17:14:15Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-ops**\nSign-off, please: companion@723fd5582. story and art approved it. Read the ticket, the reviews and the diff, then answer Ready to merge, or Not yet with what is missing.\nPull request: https://github.com/CodeMusic/daemons-companion/pull/110\n\nChoices:\n- Ready to merge\n- Not yet",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
+      },
+      {
+       "created_on": "2026-12-29T17:15:25Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Ready to merge** -- Ops sign-off of daemons-companion@723fd558 (PR #110): Ready to merge. Read the ticket, art's and story's approvals and the full diff. Code: with COMMONS_PUBLIC_PROXY set, only that machine is let in (403 otherwise, ::ffff: stripped); each person is counted by the last X-Forwarded-For entry, which mod_proxy_http appends by default, so a caller's own XFF or CF-Connecting-IP never chooses their budget; the public listener is still never the keeper's; and COMMONS_PUBLIC_HOST beyond loopback without a proxy refuses to start, so a misconfigured env fails closed. With neither set, the Cloudflare path behaves as before. The new test covers refusal, the keeper, spoofed headers and per-address budgets. CI (server, GitGuardian) green; mergeable. Docs (OPENING, ACCOUNTS, TRADING) agree with C-408. Ops note for after merge, not a blocker: OPENING steps 8 and 9 stay the user's (WHC A record, the Mac mini vhost and certificate, the sites.json row per T-885, commons.env and the restart on roverbyteseer). Until they are done the public listener stays off (COMMONS_PUBLIC_PORT unset), so merging changes nothing live.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-30T00:26:07Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-companion@4f0891e2\ndaemons-companion@723fd558\ncompanion@4f0891e21\ncompanion@723fd5582",
+         "old_value": "daemons-companion@4f0891e2\ndaemons-companion@723fd558",
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/hub/C-278",
+         "property": "cf"
+        }
+       ],
+       "id": 1001164,
+       "notes": "Closed by lane-hub: companion@4f0891e21, companion@723fd5582.",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -61473,9 +61694,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
-      "is_closed": false,
-      "name": "Ready for Development"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "C-278 Off the tailnet: api.daemons.codemusic.ca, the public exchange on roverbyteseer",
      "total_estimated_hours": null,
@@ -61483,7 +61704,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-21T13:37:32Z",
+     "updated_on": "2026-12-30T00:26:07Z",
      "watchers": []
     },
     {
@@ -181424,7 +181645,7 @@
       "id": 10,
       "name": "Lane app"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-30T00:26:08Z",
      "created_on": "2026-12-08T23:27:18Z",
      "custom_fields": [
       {
@@ -181450,7 +181671,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@145d21128"
       },
       {
        "id": 6,
@@ -181540,7 +181761,7 @@
       {
        "id": 108,
        "name": "Pull request",
-       "value": null
+       "value": "https://github.com/CodeMusic/DAEMONS/pull/182"
       },
       {
        "id": 109,
@@ -181644,6 +181865,151 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-29T14:44:36Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/docs/C-800",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001150,
+       "notes": "Claimed by lane-docs on lane/docs/C-800.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:47:34Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@145d21128",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001151,
+       "notes": "**Requesting Feedback From: @lane-game @lane-playground**\nCode review, please: DAEMONS@145d21128. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:47:40Z",
+       "details": [],
+       "id": 0,
+       "notes": "Pull request: https://github.com/CodeMusic/DAEMONS/pull/182 (DAEMONS@145d21128, branch lane/docs/C-800). CHAT section in Your daemon, talk joins CHAT in Talking, TALK's ring and away-from-home in THE MIND; pages.json names damagotchi/chat/; PDF reprinted.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:56:03Z",
+       "details": [
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/DAEMONS/pull/182",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001152,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:57:38Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read DAEMONS@145d21128 against the ticket and the companion's app (daemons-companion@bd86853c). Every claim I checked holds: the tab row matches damagotchi/Daemon.tsx; HOME, IN THE GAME, the empty page's SEND then SYNC, 'Say hello to' NAME, Edit, Try again, Copy, Delete the conversation all match the chat screens; Sing is hidden at THIS PHONE (ChatScreen: talkRing() !== 'phone'); 'Answered by this iPhone' is chatWords.answeredBy (it says iPad or handheld on those). Dropping 'nothing is written down' is right now that phone talk joins CHAT. One nit, not blocking: the app's gone-home line names the daemon ('SEND NAME out again to write.'), where the manual writes 'SEND it out again to write'; italics read as the exact words, so 'SEND [its name] out again to write' would be truer.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-29T15:15:24Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read DAEMONS@145d21128 against the ticket and daemons-companion@bd86853c. Every part the ticket asks for is there (the list, first hello, dictating, hearing, Sing, Copy, the menu, read-only home; talk joining CHAT; TALK's ring, home-only answers, the phone away; deleting reaches every phone, memories stay). Checked in code: the tab row matches Daemon.tsx's Segments; 'Say hello' and 'Say hello to NAME' (chatWords HELLO, ChatScreen hint); HOME, IN THE GAME (ChatList); Edit and Try again (Bubble); Copy (Bubble); Return sends, Shift+Return a new line, site only (Composer); Sing hidden when the ring is the phone (ChatScreen talkRing !== 'phone'); 'Answered by this iPhone' (chatWords answeredBy, by device); picture stays on this device and Delete the conversation (ChatMenu); a draft kept when home (readOnly). One nit, not blocking: the read-only line is set in italics as if quoted, but the app says 'NAME is home, in the game. SEND NAME out again to write.', not 'SEND it out again to write'; quote it with the daemon's name or drop the italics. I did not open the PDF.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-29T15:26:05Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Requesting Feedback From: @lane-ops**\nSign-off, please: DAEMONS@145d21128. game and playground approved it. Read the ticket, the reviews and the diff, then answer Ready to merge, or Not yet with what is missing.\nPull request: https://github.com/CodeMusic/DAEMONS/pull/182\n\nChoices:\n- Ready to merge\n- Not yet",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
+      },
+      {
+       "created_on": "2026-12-29T15:27:15Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Ready to merge** -- Read the ticket, game's and playground's approvals and DAEMONS@145d21128. Every part the ticket asks for is in manual.md: CHAT's list, first hello, dictating, hearing, Sing, Copy, the menu, a daemon gone home read only; talk aloud on a phone joining CHAT and a board's not; TALK's ring covering CHAT, home-only hub minds, a phone answering away and handing turns back; deleting reaching every paired phone with memories kept. Spot-checked against daemons-companion@bd86853c: the ten chat files in pages.json exist, and HOME, IN THE GAME, Say hello to, Answered by this <device> and the SEND-out-again line are the app's own words. The PR merges cleanly onto origin/main. A nit only: the new pages.json rows sit after Weather.tsx instead of in sorted order.",
+       "private_notes": false,
+       "user": {
+        "id": 16,
+        "name": "Lane ops"
+       }
+      },
+      {
+       "created_on": "2026-12-30T00:26:08Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "12",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/docs/C-800",
+         "property": "cf"
+        }
+       ],
+       "id": 1001165,
+       "notes": "Closed by lane-docs: DAEMONS@145d21128.",
+       "private_notes": false,
+       "user": {
+        "id": 15,
+        "name": "Lane docs"
+       }
       }
      ],
      "priority": {
@@ -181665,9 +182031,9 @@
      ],
      "start_date": "2026-12-08",
      "status": {
-      "id": 11,
-      "is_closed": false,
-      "name": "Ready for Development"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "C-800 THE COMPANION manual: CHAT, writing to the daemons you have brought out",
      "total_estimated_hours": null,
@@ -181675,7 +182041,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:47Z",
+     "updated_on": "2026-12-30T00:26:08Z",
      "watchers": []
     },
     {
@@ -194399,6 +194765,213 @@
       "name": "Job"
      },
      "updated_on": "2026-12-27T21:59:29Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 10,
+      "name": "Lane app"
+     },
+     "attachments": [],
+     "author": {
+      "id": 7,
+      "name": "Lane story"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:32:20Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "C-854"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "852"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "tools/companion_export.py unity_table (unity.json); the app's book reader; DAEMONS docs/unity-book.md's binding"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**The companion shows THE UNITY BOOK as facing pages** (*lane story, 2026-12-29, from T-865 (the user, 2026-12-17)*): T-865 bound the mended book as facing pages with no third voice. unity.json becomes the binding (each spread a hermetic entry and a eudaimon entry), and the app shows the two side by side where the screen is wide and a two-way switch where it is not, in place of the three-way lens; no attestation, no BALANCE, no whole reading.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000191,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-29T14:32:20Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000016",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001145,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 3,
+      "name": "daemons-companion"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000191,
+       "issue_to_id": 1000016,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "C-854 The companion shows THE UNITY BOOK as facing pages",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:32:20Z",
      "watchers": []
     }
    ],
@@ -266873,6 +267446,35 @@
         "id": 6,
         "name": "Lane game"
        }
+      },
+      {
+       "created_on": "2026-12-29T13:44:47Z",
+       "details": [],
+       "id": 0,
+       "notes": "Metronome wake 2026-12-29 (stalled): still waiting, by the user's order of 2026-12-21. T-833 (wrong memory tips) must be fixed first and is in R2's Revolution Backlog, not in this cycle. No run, no files changed. The CONTEXT run on the Tiiny follows T-833's close.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:14:19Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001137,
+       "notes": "**Requesting Feedback From: @admin**\nI was woken for this twice and did not finish it. What should I do?",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
       }
      ],
      "priority": {
@@ -266901,9 +267503,9 @@
      ],
      "start_date": "2026-11-17",
      "status": {
-      "id": 2,
+      "id": 13,
       "is_closed": false,
-      "name": "In progress"
+      "name": "Awaiting Feedback"
      },
      "subject": "T-50 Read playtest.json and act on it.",
      "total_estimated_hours": null,
@@ -266911,7 +267513,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-23T13:15:01Z",
+     "updated_on": "2026-12-29T14:14:19Z",
      "watchers": []
     },
     {
@@ -274473,7 +275075,7 @@
       "id": 5,
       "name": "Claude sessions"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-29T15:45:55Z",
      "created_on": "2026-11-17T17:50:52Z",
      "custom_fields": [
       {
@@ -274670,6 +275272,24 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-29T15:45:55Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "11",
+         "property": "attr"
+        }
+       ],
+       "id": 1001153,
+       "notes": "Closed by lane-audio without a commit: Checked 2026-12-29 by lane audio, woken by the metronome: every part is built and released. (a)-(c) in v11.343.2 and (d)-(f) in v11.343.3. The two pieces left open on 2026-11-11 are out too: TULIKKO's sparks (engine aa76f9f20 + 8f12384b5) went out in v11.348.2 (CHANGELOG v11.349), and the DUET-1 tune (engine 749b63a86, CHANGELOG v11.348) is in every release since. Today's context-content still has Aurora_SparksTick in src/daemons_aurora.c and the DUET in notebook.c's SONGBOOK. Nothing is left for the audio lane. The companion's half of the duet was left undecided on purpose (DAEMONS 9a7c61ca), and it belongs to the companion's C- tickets, not this one.",
+       "private_notes": false,
+       "user": {
+        "id": 8,
+        "name": "Lane audio"
+       }
       }
      ],
      "priority": {
@@ -274682,9 +275302,9 @@
      },
      "start_date": "2026-11-17",
      "status": {
-      "id": 11,
-      "is_closed": false,
-      "name": "Ready for Development"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-528 The aurora: the mended book lights the sky",
      "total_estimated_hours": null,
@@ -274692,7 +275312,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-21T13:37:33Z",
+     "updated_on": "2026-12-29T15:45:55Z",
      "watchers": []
     },
     {
@@ -328155,7 +328775,7 @@
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/game/T-676"
       },
       {
        "id": 7,
@@ -328326,6 +328946,66 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-29T17:27:02Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/game/T-676",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001158,
+       "notes": "Claimed by lane-game on lane/game/T-676.",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-29T17:27:03Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001159,
+       "notes": "**Requesting Feedback From: @admin**\nT-676 reserves two things for you: when a daemon's body leans toward its streaks, and whether it ever turns back. Which shape should I build? (Both editions alike, chart untouched, nothing said; it needs a small per-daemon count in the save.)\n\nChoices:\n- Slow, and it turns back: after about 50 battles fought with most of its streaks in one type, its second type becomes that type; change the moves and the same count leans it again\n- Slow, and it stays: as the first, but once it has become that type it never turns back (identity)\n- Quick, and it turns back: about 15 battles, with all four streaks in one type\n- Colour only: the body's colour drifts toward its streaks and its type never changes",
+       "private_notes": false,
+       "user": {
+        "id": 6,
+        "name": "Lane game"
+       }
+      },
+      {
+       "created_on": "2026-12-30T00:24:22Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1001162,
+       "notes": "**The user's answer** (*the user, 2026-12-29, on THE DASHBOARD*): **Slow, and it turns back: after about 50 battles fought with most of its streaks in one type, its second type becomes that type; change the moves and the same count leans it again**",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
+       }
       }
      ],
      "priority": {
@@ -328338,9 +329018,9 @@
      },
      "start_date": "2026-12-01",
      "status": {
-      "id": 11,
+      "id": 2,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "In progress"
      },
      "subject": "T-676 Self-alignment over a run: a daemon's body type leans toward its streaks -- mimicry, resonance, reinforcement, identity",
      "total_estimated_hours": null,
@@ -328348,7 +329028,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:42Z",
+     "updated_on": "2026-12-30T00:24:22Z",
      "watchers": []
     },
     {
@@ -372697,7 +373377,7 @@
       "id": 16,
       "name": "Lane ops"
      },
-     "closed_on": null,
+     "closed_on": "2026-12-30T00:44:21Z",
      "created_on": "2026-12-17T14:12:26Z",
      "custom_fields": [
       {
@@ -372723,7 +373403,7 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "DAEMONS@d316acfd1"
       },
       {
        "id": 6,
@@ -372888,6 +373568,150 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-29T14:26:21Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/story/T-865",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001142,
+       "notes": "Claimed by lane-story on lane/story/T-865.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:32:19Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000190",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001144,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:32:20Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000191",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001146,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:32:21Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000192",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001148,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-29T14:33:39Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "13",
+         "old_value": "2",
+         "property": "attr"
+        }
+       ],
+       "id": 1001149,
+       "notes": "**Requesting Feedback From: @admin**\nThe facing binding removes the mended book's own voice. Its last line, released in v11.348.2, also finishes each torn page at DAEMON TOWER (\"...It will not be, and it always was. Look again, and you will see them both.\"). What happens to it? (The rest is done: bible v11.428, docs/unity-book.md as the binding, PR CodeMusic/DAEMONS#181; follow-ons T-925, C-854, T-926.)\n\nChoices:\n- Goes with the third voice: each tear is mended by the page that faces it\n- Stays, as the one line under the last spread",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      },
+      {
+       "created_on": "2026-12-30T00:24:43Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "13",
+         "property": "attr"
+        }
+       ],
+       "id": 1001163,
+       "notes": "**The user's answer** (*the user, 2026-12-29, on THE DASHBOARD*): **Goes with the third voice: each tear is mended by the page that faces it**",
+       "private_notes": false,
+       "user": {
+        "id": 5,
+        "name": "Claude sessions"
+       }
+      },
+      {
+       "created_on": "2026-12-30T00:44:21Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "103",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "DAEMONS@d316acfd1",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "6",
+         "new_value": null,
+         "old_value": "lane/story/T-865",
+         "property": "cf"
+        }
+       ],
+       "id": 1001166,
+       "notes": "Closed by lane-story: DAEMONS@d316acfd1.",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
       }
      ],
      "priority": {
@@ -372898,11 +373722,34 @@
       "id": 2,
       "name": "DAEMONS"
      },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000190,
+       "issue_to_id": 1000016,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000191,
+       "issue_to_id": 1000016,
+       "relation_type": "relates"
+      },
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000192,
+       "issue_to_id": 1000016,
+       "relation_type": "relates"
+      }
+     ],
      "start_date": "2026-12-17",
      "status": {
-      "id": 11,
-      "is_closed": false,
-      "name": "Ready for Development"
+      "id": 103,
+      "is_closed": true,
+      "name": "Done"
      },
      "subject": "T-865 The mended book bound as facing pages, with no third voice",
      "total_estimated_hours": null,
@@ -372910,7 +373757,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:46Z",
+     "updated_on": "2026-12-30T00:44:21Z",
      "watchers": []
     },
     {
@@ -387768,6 +388615,420 @@
       "name": "Job"
      },
      "updated_on": "2026-12-27T21:57:42Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 6,
+      "name": "Lane game"
+     },
+     "attachments": [],
+     "author": {
+      "id": 7,
+      "name": "Lane story"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:32:19Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-925"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "922"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "tools/gensubtle.py, src/data/unity_layer.h, src/book_reader.c; docs/unity-book.md's binding"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "lane story, 2026-12-29, from T-865 (the user, 2026-12-17)"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**The game prints THE UNITY BOOK as facing pages** (*lane story, 2026-12-29, from T-865 (the user, 2026-12-17)*): T-865 bound the mended book as facing pages: the night half's entry left, the dawn half's right, spread by spread (docs/unity-book.md, The spreads). Read both halves' data instead of unity_layer.h's third text; L and R turn to the left or right page of a spread, each in its own tint; ten sections, no ATTESTATION, no BALANCE, no whole reading; THE HORIZON is WITCHING facing CREATOR. Then retire the third-voice text below 'What is retired' and the unity book in gensubtle. The torn-line ending at DAEMON TOWER waits on the user's answer on T-865.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000190,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-29T14:32:19Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000016",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001143,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000190,
+       "issue_to_id": 1000016,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-925 The game prints THE UNITY BOOK as facing pages",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:32:19Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 15,
+      "name": "Lane docs"
+     },
+     "attachments": [],
+     "author": {
+      "id": 7,
+      "name": "Lane story"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:32:21Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "T-926"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "923"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": "tools/bookpdf.py (the-third-vault.zip, the-unity-book.pdf, one-book-three-readings.pdf); the manuals and wikis that describe the mended book"
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": "lane story, 2026-12-29, from T-865 (the user, 2026-12-17)"
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": null
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": null
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": null
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": null
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**The books and vaults follow THE UNITY BOOK's facing binding** (*lane story, 2026-12-29, from T-865 (the user, 2026-12-17)*): T-865 bound the mended book as facing pages, night left and dawn right, with no third voice. The third vault and its PDF become the two halves set face to face; one-book-three-readings becomes two; every public page that names the attestation, BALANCE or three readings is brought to the binding. After the game's ticket lands, so the books match the ROM.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "id": 1000192,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-29T14:32:21Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1000016",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001147,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 7,
+        "name": "Lane story"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 2,
+      "name": "DAEMONS"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000192,
+       "issue_to_id": 1000016,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 8,
+      "is_closed": false,
+      "name": "Backlog"
+     },
+     "subject": "T-926 The books and vaults follow THE UNITY BOOK's facing binding",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:32:21Z",
      "watchers": []
     }
    ],
@@ -407150,6 +408411,17 @@
         "id": 16,
         "name": "Lane ops"
        }
+      },
+      {
+       "created_on": "2026-12-29T14:15:11Z",
+       "details": [],
+       "id": 0,
+       "notes": "Divided (lane playground, 2026-12-29): nothing of it was built, and it is four jobs. Waysteps: E-187 the core (an automation as an item, its trigger and steps, the approval step: runs only once taken, the ask-a-person step, the run log), E-188 the model-call step, E-189 the n8n adapter (E-43 builds on it), E-190 the Playwright runner on a household machine (E-39 rules its sites). E-187 first: the other three plug into its runner interface. The Challenge wakes this lane again to integrate once all four are done.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
       }
      ],
      "priority": {
@@ -407172,7 +408444,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:44Z",
+     "updated_on": "2026-12-29T14:15:11Z",
      "watchers": []
     },
     {
@@ -407472,12 +408744,12 @@
       {
        "id": 5,
        "name": "Commits",
-       "value": null
+       "value": "daemons-eudaimonia@dcc398e"
       },
       {
        "id": 6,
        "name": "Branch",
-       "value": null
+       "value": "lane/playground/E-36"
       },
       {
        "id": 7,
@@ -407562,7 +408834,7 @@
       {
        "id": 108,
        "name": "Pull request",
-       "value": null
+       "value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/158"
       },
       {
        "id": 109,
@@ -407673,6 +408945,82 @@
         "id": 14,
         "name": "Lane playground"
        }
+      },
+      {
+       "created_on": "2026-12-29T17:45:12Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "2",
+         "old_value": "11",
+         "property": "attr"
+        },
+        {
+         "name": "6",
+         "new_value": "lane/playground/E-36",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001160,
+       "notes": "Claimed by lane-playground on lane/playground/E-36.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-29T17:51:56Z",
+       "details": [
+        {
+         "name": "status_id",
+         "new_value": "12",
+         "old_value": "2",
+         "property": "attr"
+        },
+        {
+         "name": "5",
+         "new_value": "daemons-eudaimonia@dcc398e",
+         "old_value": null,
+         "property": "cf"
+        },
+        {
+         "name": "108",
+         "new_value": "https://github.com/CodeMusic/daemons-eudaimonia/pull/158",
+         "old_value": null,
+         "property": "cf"
+        }
+       ],
+       "id": 1001161,
+       "notes": "**Requesting Feedback From: @lane-hub @lane-game**\nCode review, please: daemons-eudaimonia@dcc398e. Read the diff against this ticket, then answer Approve, or Changes needed with what to change.\nPull request: https://github.com/CodeMusic/daemons-eudaimonia/pull/158\n\nChoices:\n- Approve\n- Changes needed",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-29T17:52:16Z",
+       "details": [],
+       "id": 0,
+       "notes": "Slice 2's first half in daemons-eudaimonia#158 (dcc398e): the server refuses a daemon another agent or registered daemon holds on every path; pickers grey held ones with the holder; YOUR CHARACTER takes an uploaded picture, kept only as a 64px 16-colour sprite. npm test 1128 pass. The generated ComfyUI set is E-191 and four drafts from a description or photo E-192, both Waysteps.",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      },
+      {
+       "created_on": "2026-12-29T17:57:28Z",
+       "details": [],
+       "id": 0,
+       "notes": "**Approve** -- Read daemons-eudaimonia#158 (dcc398e) against slice 2. One daemon, one agent is enforced in Accounts on every path (make, setAvatar, adminAvatar, laneDaemon, registerDaemon unnamed, approve), a person's face stays free, and the tracker sync skips a held daemon and says so. The upload is safe: readPng's 2048px cap and bounded inflate guard the 256 KB admin-only body, and only the 64px 16-colour sprite is kept. CI (site, GitGuardian) passes. Two notes, neither blocking: (1) /api/characters is still admin-only (E-145), so 'People get person sprites' by upload reaches admins only until YOUR CHARACTER opens to every person; worth a line in the ticket or a Waystep. (2) The help line 'On THE FARM, OR UPLOAD A PICTURE.' reads oddly; perhaps 'On THE FARM, press OR UPLOAD A PICTURE and choose one.' (DRAFT words).",
+       "private_notes": false,
+       "user": {
+        "id": 11,
+        "name": "Lane hub"
+       }
       }
      ],
      "priority": {
@@ -407694,9 +409042,9 @@
      ],
      "start_date": "2026-12-01",
      "status": {
-      "id": 11,
+      "id": 12,
       "is_closed": false,
-      "name": "Ready for Development"
+      "name": "Code Review"
      },
      "subject": "E-36 ONE DAEMON, ONE CHARACTER, and PERSON SPRITES drawn as animals: upload, a generated set, or one made to order",
      "total_estimated_hours": null,
@@ -407704,7 +409052,7 @@
       "id": 1,
       "name": "Job"
      },
-     "updated_on": "2026-12-22T04:18:45Z",
+     "updated_on": "2026-12-29T17:57:28Z",
      "watchers": []
     },
     {
@@ -446989,6 +448337,1160 @@
       "name": "Job"
      },
      "updated_on": "2026-12-27T21:57:43Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:15:03Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-187"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "187"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "companion docs/PROJECTS.md 14"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": "8"
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-34"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AUTOMATIONS' core: an automation is an item -- a trigger, then steps -- proposed by an agent, run only once a person takes it, each run logged on it** (*lane playground, 2026-12-29*): In daemons-praxis and EUDAIMONIA: triggers (a time, an event, a number arriving); steps behind one runner interface (a model call, an n8n workflow, a Playwright job, asking a person); a run's log kept on its item; nothing outward. The ask-a-person step built here. Done when: on the site an agent's proposal is taken, its trigger fires, its steps run in order with fakes for the outward kinds, and the log shows each.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "fixed_version": {
+      "id": 26,
+      "name": "R2C1F"
+     },
+     "id": 1000186,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 11,
+      "is_closed": false,
+      "name": "Ready for Development"
+     },
+     "subject": "E-187 AUTOMATIONS' core: an automation is an item -- a trigger, then steps -- proposed by an agent, run only once a person takes it, each run logged on it",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:15:03Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:15:03Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-188"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "188"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "companion docs/PROJECTS.md 14"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": "3"
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-34"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AUTOMATIONS: the model-call step, through the house's LiteLLM, local first, its cost on the run** (*lane playground, 2026-12-29*): A step that calls a model by the house's LiteLLM config (ai/), a local model by default; a paid one only where the automation's owner chose it when taking it; tokens and cost written on the run. Never a key in the repo.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "fixed_version": {
+      "id": 26,
+      "name": "R2C1F"
+     },
+     "id": 1000187,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 11,
+      "is_closed": false,
+      "name": "Ready for Development"
+     },
+     "subject": "E-188 AUTOMATIONS: the model-call step, through the house's LiteLLM, local first, its cost on the run",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:15:03Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:15:04Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-189"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "189"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "companion docs/PROJECTS.md 14"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": "5"
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-34"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AUTOMATIONS: the n8n adapter -- a step calls a workflow by its webhook, called never forked, behind an interface another engine can replace** (*lane playground, 2026-12-29*): Calls an existing n8n workflow and waits for its answer; webhooks under one prefix; the adapter's interface keeps n8n replaceable. Making workflows through n8n's API is E-43, on top of this.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "fixed_version": {
+      "id": 26,
+      "name": "R2C1F"
+     },
+     "id": 1000188,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-29T14:15:04Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1417",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001138,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000188,
+       "issue_to_id": 1417,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 11,
+      "is_closed": false,
+      "name": "Ready for Development"
+     },
+     "subject": "E-189 AUTOMATIONS: the n8n adapter -- a step calls a workflow by its webhook, called never forked, behind an interface another engine can replace",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:15:04Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T14:15:04Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-190"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "190"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "companion docs/PROJECTS.md 14"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": "8"
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-34"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**AUTOMATIONS: the Playwright runner on a household machine -- browser steps queue until a hub or computer node is awake** (*lane playground, 2026-12-29*): A runner on roverbyteseer (or any household node) takes queued browser jobs; nothing in anyone's cloud, never the user's own profile or logins; each run's log, screenshots and trace on its item. Which sites, and what waits for the user, is E-39.",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "fixed_version": {
+      "id": 26,
+      "name": "R2C1F"
+     },
+     "id": 1000189,
+     "is_private": false,
+     "journals": [
+      {
+       "created_on": "2026-12-29T14:15:05Z",
+       "details": [
+        {
+         "name": "relates",
+         "new_value": "1413",
+         "old_value": null,
+         "property": "relation"
+        }
+       ],
+       "id": 1001140,
+       "notes": "",
+       "private_notes": false,
+       "user": {
+        "id": 14,
+        "name": "Lane playground"
+       }
+      }
+     ],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "relations": [
+      {
+       "delay": null,
+       "id": 0,
+       "issue_id": 1000189,
+       "issue_to_id": 1413,
+       "relation_type": "relates"
+      }
+     ],
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 11,
+      "is_closed": false,
+      "name": "Ready for Development"
+     },
+     "subject": "E-190 AUTOMATIONS: the Playwright runner on a household machine -- browser steps queue until a hub or computer node is awake",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T14:15:04Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T17:52:04Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-191"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "191"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": "3"
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-36"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**E-36's generated set: animal person sprites made ahead on ComfyUI (spriteShaper, tools/spriteforge.py), offered beside the stock on YOUR CHARACTER** (*lane playground, 2026-12-29*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "fixed_version": {
+      "id": 26,
+      "name": "R2C1F"
+     },
+     "id": 1000193,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 11,
+      "is_closed": false,
+      "name": "Ready for Development"
+     },
+     "subject": "E-191 E-36's generated set: animal person sprites made ahead on ComfyUI (spriteShaper, tools/spriteforge.py), offered beside the stock on YOUR CHARACTER",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T17:52:04Z",
+     "watchers": []
+    },
+    {
+     "assigned_to": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "attachments": [],
+     "author": {
+      "id": 14,
+      "name": "Lane playground"
+     },
+     "closed_on": null,
+     "created_on": "2026-12-29T17:52:05Z",
+     "custom_fields": [
+      {
+       "id": 1,
+       "name": "Ticket",
+       "value": "E-192"
+      },
+      {
+       "id": 2,
+       "name": "Run",
+       "value": "1"
+      },
+      {
+       "id": 3,
+       "name": "Order",
+       "value": "192"
+      },
+      {
+       "id": 4,
+       "name": "Shown as",
+       "value": null
+      },
+      {
+       "id": 5,
+       "name": "Commits",
+       "value": null
+      },
+      {
+       "id": 6,
+       "name": "Branch",
+       "value": null
+      },
+      {
+       "id": 7,
+       "name": "Where",
+       "value": null
+      },
+      {
+       "id": 8,
+       "name": "From",
+       "value": null
+      },
+      {
+       "id": 9,
+       "name": "Blocked on",
+       "value": null
+      },
+      {
+       "id": 10,
+       "name": "Why not yet",
+       "value": null
+      },
+      {
+       "id": 11,
+       "name": "Closed by",
+       "value": null
+      },
+      {
+       "id": 12,
+       "name": "State",
+       "value": "(empty)"
+      },
+      {
+       "id": 13,
+       "name": "See",
+       "value": "(empty)"
+      },
+      {
+       "id": 14,
+       "name": "Extra cells",
+       "value": null
+      },
+      {
+       "id": 15,
+       "name": "Row tail",
+       "value": null
+      },
+      {
+       "id": 101,
+       "name": "Band",
+       "value": null
+      },
+      {
+       "id": 102,
+       "name": "Field",
+       "value": null
+      },
+      {
+       "id": 103,
+       "name": "Goal",
+       "value": null
+      },
+      {
+       "id": 104,
+       "name": "Quest",
+       "value": null
+      },
+      {
+       "id": 105,
+       "name": "Revolution",
+       "value": null
+      },
+      {
+       "id": 106,
+       "name": "Testing",
+       "value": null
+      },
+      {
+       "id": 107,
+       "name": "Estimate",
+       "value": "3"
+      },
+      {
+       "id": 108,
+       "name": "Pull request",
+       "value": null
+      },
+      {
+       "id": 109,
+       "name": "Needs approval",
+       "value": null
+      },
+      {
+       "id": 110,
+       "name": "Waystep of",
+       "value": "E-36"
+      },
+      {
+       "id": 111,
+       "name": "Duplicate of",
+       "value": null
+      },
+      {
+       "id": 112,
+       "name": "Tests",
+       "value": null
+      }
+     ],
+     "description": "**E-36's made to order: four drafts from a description or a photo, one kept, the photo used once and never stored** (*lane playground, 2026-12-29*)",
+     "done_ratio": 0,
+     "due_date": null,
+     "estimated_hours": null,
+     "fixed_version": {
+      "id": 26,
+      "name": "R2C1F"
+     },
+     "id": 1000194,
+     "is_private": false,
+     "journals": [],
+     "priority": {
+      "id": 2,
+      "name": "Normal"
+     },
+     "project": {
+      "id": 4,
+      "name": "daemons-eudaimonia"
+     },
+     "start_date": "2026-12-29",
+     "status": {
+      "id": 11,
+      "is_closed": false,
+      "name": "Ready for Development"
+     },
+     "subject": "E-192 E-36's made to order: four drafts from a description or a photo, one kept, the photo used once and never stored",
+     "total_estimated_hours": null,
+     "tracker": {
+      "id": 1,
+      "name": "Job"
+     },
+     "updated_on": "2026-12-29T17:52:05Z",
      "watchers": []
     }
    ],
