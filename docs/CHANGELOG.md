@@ -5,6 +5,10 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.429 — 2026-12-30
+
+- **Self-alignment over a run is decided and built, DRAFT** (T-676; the user, 2026-12-29, by multiple choice: slow, and it turns back): after about 50 battles it took part in with most of its routines in one type, a daemon's second type becomes that type; change the routines and the same count leans it again. The body (first type) never moves. Section 10's self-alignment question answered; 0.3's question waits on it being played.
+
 ## v11.428 — 2026-12-29
 
 - **THE UNITY BOOK is bound as facing pages, with no third voice** (T-865; the user, 2026-12-17, answering the Fourth Review's first question by multiple choice): the night page left, the dawn page right; no attestation, no BALANCE, no whole reading, no "most honest". 4.39's exception is narrowed rather than restored: it reaches the two halves only. 4.40 amended throughout (its table, BALANCE cut, the lens become the facing pages, THE HORIZON a spread of the two thirteenths). `docs/unity-book.md` now holds the binding, spread by spread; its third-voice text is retired and stays only until the game and the companion read the binding.
