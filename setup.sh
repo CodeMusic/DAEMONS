@@ -205,6 +205,7 @@ house blog        daemons-blog
 house perspective perspective-thinking-paradigm private
 house hermes      daemons-hermes
 house daemicom    daemons-DAEMICOM
+house daevo       daemons-DAEVO
 house hermes-skills daemons-hermes-skills private
 house field-resonance-methodology field-resonance-methodology private
 

@@ -79,6 +79,7 @@ perspective
 hermes
 hermes-skills
 /daemicom
+/daevo
 /field-resonance-methodology
 
 # the bridge venv -- rebuilt by ./bindDaemons.sh --ai when absent
