@@ -216,6 +216,7 @@ BOOKS = {
     "stream": {"src": "docs/manual-stream", "out": "docs/DAEMONS-stream.pdf",
                "title": "The Stream: Lectures of the MARKS and the ROOTS", "chapter": "LECTURE",
                "sub": "The STREAM's lectures, taught in full", "foot": "the stream",
+               "draft": False,      # the book's own words (the user, 2026-12-31); the lectures it quotes stay DRAFT
                "subject": "The STREAM as a university textbook: the lecture each MARK and each ROOT opens, quoted from "
                           "the game and taught from the evidence",
                "sprites": ("LABEL", "CLUSTER", "ROVERCUB"), "strip": None},
@@ -833,7 +834,7 @@ def stamp(pdf_path, out_path, rel, digest):
         num = str(i + 1)
         page.insert_text((r.width / 2 - fitz.get_text_length(num, "helv", 7.5) / 2, y), num, fontsize=7.5,
                          fontname="helv", color=(0.1, 0.1, 0.12))
-        right = "DRAFT  ·  %s" % rel
+        right = "DRAFT  ·  %s" % rel if BOOK.get("draft", True) else rel
         page.insert_text((r.width - 34 - fitz.get_text_length(right, "helv", 6.5), y), right, fontsize=6.5,
                          fontname="helv", color=(0.45, 0.45, 0.5))
     # the subject ends "(v<release>)": the companion's LIBRARY reads the release from it (C-233, app/manual.ts)
