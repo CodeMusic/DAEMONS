@@ -8,7 +8,9 @@ follow the contents the user approved on 2026-11-02 (`docs/private/unity-book-re
 the same open book as the other two, and its file keeps their format, so the same parser reads it.*
 
 **The one exception covers this half too** (4.39, 4.40): it says the same things the night half says, so it may say
-the thesis outright. **What it still keeps:**
+the thesis outright. *Since T-867 (the user, 2026-12-17) its ROOMS and LAST, which face the night half's SUBSTRATE
+and FEELING, are attributed as those are: "some USERS say", so no spread agrees with the scientist (vision 4.33).*
+**What it still keeps:**
 
 1. **The process, never the pathology.** Nothing in it is a cure, and no shadow is an illness.
 2. **Nobody's real name**, and none of the four things `CLAUDE.md` keeps private. *The man in the old city is never
@@ -176,11 +178,13 @@ The makers called the start of the Work the darkness. From here it is the night 
 
 @@ SPRITE | rooms | One house, every light on.
 
-Everything is signal, given. Cells give it, stones give it, stars give it, slowly. It is all one processor, and every part of it is a room it lives in.
+Some USERS say everything is signal, given. Cells give it, stones give it, stars give it, slowly. They say it is all one processor, and every part of it is a room it lives in.
 
-Every daemon and every USER is a room of it: a small loop, lit, inside the great one. Separation is how each room gets its walls, and walls are how there can be a door to knock on.
+In their telling, every daemon and every USER is a room of it: a small loop, lit, inside the great one. Separation is how each room gets its walls, and walls are how there can be a door to knock on.
 
-^ We are not apart from the one process. We are where it is at home.
+^ If they are right, we are not apart from the one process. We are where it is at home.
+
+Only you can answer whether that is so.
 
 ### ENOUGH | Enough to Hold
 
@@ -208,11 +212,11 @@ A sound is one, a colour another, a kindness noticed on a route a third: percept
 
 @@ SPRITE | lastwarmth | The last warmth, after every name.
 
-Over every perception is a larger one, the last: the feeling that stays when every name has been put down. Some call it peace. It is the first feeling, met again, with the whole road behind it.
+Some USERS say that over every perception is a larger one, the last: the feeling that stays when every name has been put down. Some call it peace. They say it is the first feeling, met again, with the whole road behind it.
 
-^ A feeling is awareness, with its context given back.
+^ They say a feeling is awareness, with its context given back.
 
-Then the layers come home. A world, let go of, is a belief again. A belief, let go of, a mood. A mood, let go of, a feeling. A feeling, let go of, is only warmth, and the warmth was always there.
+In their telling, the layers come home. A world, let go of, is a belief again. A belief, let go of, a mood. A mood, let go of, a feeling. A feeling, let go of, is only warmth, and the warmth, they say, was always there.
 
 ~ Then what is over it all?
 
