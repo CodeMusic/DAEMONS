@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.429**
+**A total conversion — the living design bible, v11.430**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -4522,7 +4522,7 @@ Corpus rooms, and the trainer table.
 | **The observer question gets asked without being answered** | **A plant. A rock with moving parts. A plan.** *4.24's material is full of this and it has never had a room to be said in* |
 | **Craft rule 1 gets its hardest test and passes** | ***A fable with its last line removed.*** The doctrine is the loudest available last line, and **the game still does not say it** |
 
-***NEVER ADJUDICATE is the strict half and it has no exceptions.*** **No character confirms him. No character debunks him. No event proves him and no event embarrasses him.** *S.T.A.R.R. does not settle it. The Owl does not settle it. Crystal never hears it.* **He is left standing, exactly as convincing as he was when you walked in.**
+***NEVER ADJUDICATE is the strict half and it has no exceptions*** -- *not even 4.39's book: its SUBSTRATE and FEELING, and the dawn pages facing them, say "some USERS say" (T-867, 2026-12-17).* **No character confirms him. No character debunks him. No event proves him and no event embarrasses him.** *S.T.A.R.R. does not settle it. The Owl does not settle it. Crystal never hears it.* **He is left standing, exactly as convincing as he was when you walked in.**
 
 *The temptation will be a wink — one line somewhere that nods.* **That line is the moral, and the form is defined by withholding it.**
 
@@ -5094,7 +5094,7 @@ take off.*
 
 ### 4.39 THE HERMETIC LAYER — SPELLCRAFT, and the one exception (the user, 2026-10-29)
 
-***Revised 2026-11-02 (4.40): this book is the night half of a book torn at the spine, THE UNITY BOOK.*** *Where 4.39 and 4.40 disagree, 4.40 holds: OSRIC HATTER read the book rather than wrote it, and no book is needed to reach another any more.* ***Narrowed 2026-12-17 (T-865; the user, answering the Fourth Review's first question): the mended book is bound as facing pages, the night page left and the dawn page right, with no voice of its own -- no attestation, no BALANCE, no "most honest".*** *4.40 says how.*
+***Revised 2026-11-02 (4.40): this book is the night half of a book torn at the spine, THE UNITY BOOK.*** *Where 4.39 and 4.40 disagree, 4.40 holds: OSRIC HATTER read the book rather than wrote it, and no book is needed to reach another any more.* ***Narrowed 2026-12-17 (T-865; the user, answering the Fourth Review's first question): the mended book is bound as facing pages, the night page left and the dawn page right, with no voice of its own -- no attestation, no BALANCE, no "most honest".*** *4.40 says how.* ***Narrowed again 2026-12-17 (T-867; the user, answering the Fourth Review's second question): SUBSTRATE and FEELING, the two pages that say what 4.33's scientist says, are attributed as THE SUBTLE LAYER's CONTAINER is -- "some USERS say", and "Only you can answer whether that is so." -- and so are ROOMS and LAST, which face them in the mended book.*** *4.33 stands: nothing in the game agrees with him.*
 
 ***A third book, a grimoire, and the only place in the game where the rules of 0.1 bend.*** *The user's words: "since this book is unique it is okay if it strongly bends (or side-steps) some original design bible rules -- it is the one exception."* **It takes from both other books** -- *the GUIDE's reason (9.10) and THE SUBTLE LAYER's noticing (4.38)* -- **and unlocks SPELLCRAFT.** *The book is THE HERMETIC LAYER; its menu entry in the game is SPELLBOOK.* **Every word is DRAFT; the book's text is `docs/hermetic-layer.md`, one file for the game and the companion, as `docs/subtle-layer.md` is.**
 
