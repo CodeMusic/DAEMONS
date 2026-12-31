@@ -591,8 +591,9 @@ def main(book, out_dir, voice):
     with tempfile.TemporaryDirectory(prefix="daemons-audio-") as work:
         full = f"{work}/{book}.wav"; sf.write(full, np.concatenate(parts), SR, subtype="FLOAT")
         files = [f"{work}/{name}.chapters.json", f"{work}/{name}.mp3"]
-        json.dump({"book": book, "voice": voice, **v, "draft": DRAFT, "sources": digest, "duration": round(total, 2),
-                   "chapters": chapters}, open(f"{work}/{name}.chapters.json", "w"), indent=1)
+        draft = is_draft(book)
+        json.dump({"book": book, "voice": voice, **v, **({"draft": DRAFT} if draft else {}), "sources": digest,
+                   "duration": round(total, 2), "chapters": chapters}, open(f"{work}/{name}.chapters.json", "w"), indent=1)
         meta = f"{work}/{book}.ffmeta"
         with open(meta, "w") as m:
             m.write(";FFMETADATA1\n")
@@ -603,8 +604,9 @@ def main(book, out_dir, voice):
                 ([v["tone"]] if v.get("tone") else [])
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", full, "-i", meta, "-map_metadata", "1", "-map_chapters", "1",
                         *(["-af", ",".join(shape)] if shape else []),
-                        "-metadata", f"title={title} (DRAFT)", "-metadata", "artist=Christopher Art Hicks",
-                        "-metadata", "album=DAEMONS books", "-metadata", f"comment={DRAFT}",
+                        "-metadata", f"title={title} (DRAFT)" if draft else f"title={title}",
+                        "-metadata", "artist=Christopher Art Hicks", "-metadata", "album=DAEMONS books",
+                        *(["-metadata", f"comment={DRAFT}"] if draft else []),
                         "-ac", "1", "-c:a", "libmp3lame", "-b:a", RATE.get(book, "64k"), f"{work}/{name}.mp3"], check=True)
         os.makedirs(out_dir, exist_ok=True)
         if book in SEALED:
@@ -615,13 +617,23 @@ def main(book, out_dir, voice):
     print(f"DONE {book} in {voice}, {total / 60:.1f} min, sources {digest}", flush=True)
 
 
-def books():
-    """Every book there is: each one tools/manual.py prints (its "main" is THE PLAYER'S MANUAL), and each book file in the
-    companion's data -- a title, and sections of entries."""
+def printed():
+    """tools/manual.py's BOOKS, by this tool's names (its "main" is THE PLAYER'S MANUAL)."""
     tree = ast.parse(open(os.path.join(ROOT, "tools/manual.py"), encoding="utf-8").read())
-    printed = next(ast.literal_eval(n.value) for n in tree.body
-                   if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "BOOKS")
-    found = {"manual" if b == "main" else b for b in printed}
+    got = next(ast.literal_eval(n.value) for n in tree.body
+               if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "BOOKS")
+    return {"manual" if b == "main" else b: v for b, v in got.items()}
+
+
+def is_draft(book):
+    """False only for a book manual.py prints with "draft": False."""
+    return printed().get(book, {}).get("draft", True)
+
+
+def books():
+    """Every book there is: each one tools/manual.py prints, and each book file in the companion's data -- a title, and
+    sections of entries."""
+    found = set(printed())
     for f in glob.glob(f"{DATA}/*.json"):
         try:
             d = json.load(open(f, encoding="utf-8"))

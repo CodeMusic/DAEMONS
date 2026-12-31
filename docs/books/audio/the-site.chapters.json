@@ -8,8 +8,8 @@
  "speed": 1.02,
  "sentence": 0.3,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "6db7ca1af2056516",
- "duration": 1674.29,
+ "sources": "c6bc4d9a2415a42f",
+ "duration": 1695.58,
  "chapters": [
   {
    "kind": "section",
@@ -21,169 +21,169 @@
    "kind": "section",
    "title": "The site",
    "start": 12.89,
-   "end": 91.87
+   "end": 91.89
   },
   {
    "kind": "entry",
    "title": "What you need",
-   "start": 91.87,
-   "end": 133.1
+   "start": 91.89,
+   "end": 133.16
   },
   {
    "kind": "section",
    "title": "Signing in",
-   "start": 133.1,
-   "end": 212.14
+   "start": 133.16,
+   "end": 212.35
   },
   {
    "kind": "entry",
    "title": "REGISTER",
-   "start": 212.14,
-   "end": 256.51
+   "start": 212.35,
+   "end": 256.72
   },
   {
    "kind": "entry",
    "title": "ACCOUNTS",
-   "start": 256.51,
-   "end": 303.3
+   "start": 256.72,
+   "end": 303.73
   },
   {
    "kind": "section",
    "title": "THE DASHBOARD",
-   "start": 303.3,
-   "end": 387.32
+   "start": 303.73,
+   "end": 388.64
   },
   {
    "kind": "entry",
-   "title": "A lane's page",
-   "start": 387.32,
-   "end": 451.88
+   "title": "A channel's page",
+   "start": 388.64,
+   "end": 453.48
   },
   {
    "kind": "entry",
    "title": "STOP",
-   "start": 451.88,
-   "end": 467.91
+   "start": 453.48,
+   "end": 470.04
   },
   {
    "kind": "entry",
    "title": "WAITING ON YOU",
-   "start": 467.91,
-   "end": 550.49
+   "start": 470.04,
+   "end": 553.35
   },
   {
    "kind": "entry",
    "title": "NOTICES",
-   "start": 550.49,
-   "end": 582.67
+   "start": 553.35,
+   "end": 585.53
   },
   {
    "kind": "entry",
    "title": "PRIVATE MERGES",
-   "start": 582.67,
-   "end": 623.76
+   "start": 585.53,
+   "end": 626.62
   },
   {
    "kind": "entry",
    "title": "HR",
-   "start": 623.76,
-   "end": 664.22
+   "start": 626.62,
+   "end": 674.01
   },
   {
    "kind": "entry",
    "title": "AGENTS TALKING",
-   "start": 664.22,
-   "end": 689.26
+   "start": 674.01,
+   "end": 699.28
   },
   {
    "kind": "entry",
    "title": "THE CHANGES, THE TESTS, THE MACHINES and THE RELEASES",
-   "start": 689.26,
-   "end": 743.48
+   "start": 699.28,
+   "end": 753.66
   },
   {
    "kind": "entry",
    "title": "THE DEMOS",
-   "start": 743.48,
-   "end": 777.71
+   "start": 753.66,
+   "end": 787.95
   },
   {
    "kind": "section",
    "title": "THE SPACES",
-   "start": 777.71,
-   "end": 816.4
+   "start": 787.95,
+   "end": 826.64
   },
   {
    "kind": "entry",
    "title": "LIST, BOARD and ROADMAP",
-   "start": 816.4,
-   "end": 896.13
+   "start": 826.64,
+   "end": 907.22
   },
   {
    "kind": "entry",
    "title": "A ticket's page",
-   "start": 896.13,
-   "end": 931.09
+   "start": 907.22,
+   "end": 942.29
   },
   {
    "kind": "entry",
    "title": "A space of your own",
-   "start": 931.09,
-   "end": 1021.21
+   "start": 942.29,
+   "end": 1034.27
   },
   {
    "kind": "entry",
    "title": "THE FRONT DOOR",
-   "start": 1021.21,
-   "end": 1049.53
+   "start": 1034.27,
+   "end": 1062.59
   },
   {
    "kind": "entry",
    "title": "THE TYPES",
-   "start": 1049.53,
-   "end": 1083.14
+   "start": 1062.59,
+   "end": 1096.2
   },
   {
    "kind": "section",
    "title": "PRAXIS: where the tickets live",
-   "start": 1083.14,
-   "end": 1181.98
+   "start": 1096.2,
+   "end": 1195.19
   },
   {
    "kind": "section",
    "title": "ARETE: what finishing earns",
-   "start": 1181.98,
-   "end": 1258.23
+   "start": 1195.19,
+   "end": 1278.24
   },
   {
    "kind": "section",
-   "title": "WORKING MEMORY: what each lane has in mind",
-   "start": 1258.23,
-   "end": 1305.22
+   "title": "WORKING MEMORY: what each channel has in mind",
+   "start": 1278.24,
+   "end": 1325.93
   },
   {
    "kind": "section",
    "title": "The agents",
-   "start": 1305.22,
-   "end": 1359.25
+   "start": 1325.93,
+   "end": 1380.11
   },
   {
    "kind": "section",
    "title": "THE TRIAL: before the cut-over",
-   "start": 1359.25,
-   "end": 1542.82
+   "start": 1380.11,
+   "end": 1564.02
   },
   {
    "kind": "section",
    "title": "When something is wrong",
-   "start": 1542.82,
-   "end": 1634.98
+   "start": 1564.02,
+   "end": 1656.27
   },
   {
    "kind": "section",
    "title": "Still to come",
-   "start": 1634.98,
-   "end": 1674.29
+   "start": 1656.27,
+   "end": 1695.58
   }
  ]
 }

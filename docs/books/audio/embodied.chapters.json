@@ -8,8 +8,8 @@
  "speed": 0.97,
  "sentence": 0.35,
  "draft": "DRAFT \u00b7 every word, until it is approved",
- "sources": "60dd3ac762c6f282",
- "duration": 5452.96,
+ "sources": "85c04620189bb58c",
+ "duration": 5453.28,
  "chapters": [
   {
    "kind": "section",
@@ -459,49 +459,49 @@
    "kind": "entry",
    "title": "The repository",
    "start": 4913.19,
-   "end": 4981.67
+   "end": 4981.78
   },
   {
    "kind": "entry",
    "title": "Phases",
-   "start": 4981.67,
-   "end": 5137.5
+   "start": 4981.78,
+   "end": 5137.61
   },
   {
    "kind": "entry",
    "title": "What changes elsewhere",
-   "start": 5137.5,
-   "end": 5197.92
+   "start": 5137.61,
+   "end": 5198.02
   },
   {
    "kind": "entry",
    "title": "Risks",
-   "start": 5197.92,
-   "end": 5311.56
+   "start": 5198.02,
+   "end": 5311.67
   },
   {
    "kind": "section",
    "title": "What you decided",
-   "start": 5311.56,
-   "end": 5324.52
+   "start": 5311.67,
+   "end": 5324.63
   },
   {
    "kind": "entry",
    "title": "The twelve answers",
-   "start": 5324.52,
-   "end": 5413.21
+   "start": 5324.63,
+   "end": 5413.53
   },
   {
    "kind": "entry",
    "title": "Two things you added",
-   "start": 5413.21,
-   "end": 5435.41
+   "start": 5413.53,
+   "end": 5435.73
   },
   {
    "kind": "entry",
    "title": "Still open",
-   "start": 5435.41,
-   "end": 5452.96
+   "start": 5435.73,
+   "end": 5453.28
   }
  ]
 }
