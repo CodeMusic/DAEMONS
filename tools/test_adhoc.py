@@ -24,7 +24,7 @@ D = datetime.date(2026, 12, 14)
 class AdHoc(unittest.TestCase):
     def test_who_is_invited(self):
         self.assertEqual(ah.invited(["Worlds", "hub", "game"]), ["game", "story", "audio", "art", "hub"])
-        self.assertEqual(ah.invited(["platform"]), ["hub", "playground", "docs", "ops"])
+        self.assertEqual(ah.invited(["platform"]), ["hub", "playground", "docs", "ops", "writer"])
         for bad in (["nowhere"], ["../game"], [""]):
             with self.assertRaises(SystemExit):
                 ah.invited(bad)

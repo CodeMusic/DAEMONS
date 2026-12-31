@@ -72,5 +72,5 @@ never widens what you may do below.
    - Never pass `discard_changes`, never remove a worktree any other way, and never delete a `lane/` branch.
 
 Never: merge, push to `main` or `context-content`, release or publish, spend money, write to a real website or a live
-service, run the paid playtester, send anyone a message (but an answer to a letter from another lane or the user), edit `docs/private/`, or start other sessions. Each of those is
+service (but the writer may leave a draft at the blog's door), run the paid playtester, send anyone a message (but an answer to a letter from another lane or the user), edit `docs/private/`, or start other sessions. Each of those is
 the user's: ask in the ticket.

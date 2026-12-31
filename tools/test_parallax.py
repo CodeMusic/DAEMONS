@@ -44,7 +44,7 @@ class Parallax(unittest.TestCase):
         self.assertNotIn(("audio", "game"), pairs)
         self.assertNotIn(("hub", "ops"), pairs)
         self.assertIn(("audio", "story"), pairs)                         # two reports of one manager may meet
-        self.assertEqual(len(pairs), 66 - 3)
+        self.assertEqual(len(pairs), 78 - 3)
         self.assertTrue(all(a < b for a, b in pairs))
 
     def test_every_pair_within_the_year_and_the_dose(self):

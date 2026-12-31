@@ -38,7 +38,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   A ticket is still work that has been **decided and not done** -- *the Open log holds a **question**, a ticket holds
   a **job***, and an item moves across the moment it stops being a decision. **A request becomes a ticket the moment
   it would otherwise live only in a conversation.** Ids are permanent; a closed ticket keeps its commit, never deleted.
-  **Every session works as its lane** (game, story, audio, art, app, hub, esp32, pi-zero, playground, body, docs, ops, and
+  **Every session works as its lane** (game, story, audio, art, app, hub, esp32, pi-zero, playground, body, docs, ops, writer, and
   hermes, which is Hermes's own and opens tickets only; the
   keys are in `~/.redmine.env`):
   ```sh

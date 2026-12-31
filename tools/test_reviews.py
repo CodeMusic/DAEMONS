@@ -96,6 +96,15 @@ class Turns(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     r.reviewers(None, "T-9", "hub", bad, [])
 
+    def test_the_writer_never_reviews_nor_signs(self):
+        lanes = {**LANES, "writer": 20}
+        with mock.patch.object(tk, "lane_ids", return_value=lanes), mock.patch.object(m, "settings", return_value={"lanes": "every"}), \
+                mock.patch.object(m, "unrun", return_value={}), mock.patch.object(m, "stopped", return_value=False), \
+                mock.patch.object(m, "away_lanes", return_value={}), mock.patch.object(r.org, "FIELD_OF", {**FIELD_OF, "writer": "Voices"}):
+            can, _ = r.wakeable(None)
+        self.assertEqual(can, set(LANES))
+        self.assertNotEqual(r.signer("app", can, set(), {}, "T-1", {"Voices": ["writer"], "Platform": ["ops"]}, FIELD_OF), "writer")
+
     def test_who_signs(self):
         def who(author, can=CAN, said=()):
             return r.signer(author, can, set(), {}, "T-1", LEADS, FIELD_OF, said)

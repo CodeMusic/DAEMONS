@@ -36,10 +36,10 @@ def rules_touched(repo, files):
 
 # ---- whose turn ------------------------------------------------------------------------------------------------------
 def wakeable(rm):
-    """(the channels THE METRONOME may wake as the user's settings stand, those of them off shift or away now)."""
+    """(the channels THE METRONOME may wake for a review or a sign-off as the user's settings stand, those of them off shift or away now)."""
     import metronome as m
     mode, unrun = m.settings(rm).get("lanes", "desk"), m.unrun()   # unrun refreshes the org
-    can = {l for l in tk.lane_ids(rm) if l in org.FIELD_OF and l not in unrun and not m.stopped(l) and (mode == "every" or l in m.DESK)}
+    can = {l for l in tk.lane_ids(rm) if l in org.FIELD_OF and l not in unrun and not m.stopped(l) and l not in m.ALONE and (mode == "every" or l in m.DESK)}
     return can, can & set(m.away_lanes(rm))
 
 

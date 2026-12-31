@@ -19,8 +19,8 @@ with no voice (T-543, the user 2026-11-10: "if we have new books we should follo
 import ast, glob, hashlib, json, os, re, subprocess, sys, tempfile, zipfile
 try:
     import numpy as np, soundfile as sf
-except ModuleNotFoundError:          # a machine that does not record: --check needs neither
-    if sys.argv[1:2] != ["--check"]:
+except ModuleNotFoundError:          # a machine that does not record: --check needs neither, nor does reading its words
+    if __name__ == "__main__" and sys.argv[1:2] != ["--check"]:
         raise
 
 DATA = os.environ.get("BOOK_DATA", "../daemons-companion/server/data")
@@ -97,6 +97,10 @@ VOICES = {  # picked with the user from samples, 2026-11-01
     "sleigh": {"blend": {"am_santa": 0.8, "bm_george": 0.2}, "speed": 0.9, "sentence": 0.45, "pitch": -1.5,
                "tone": "bass=g=4:f=140,alimiter=limit=0.89:level=disabled"},
 }
+#  a daemon's own voice for the posts it writes (THE EDITORIAL BAND; tools/readpost.py), by its INDEX number. LANGMUSAI's is
+#  the user's pick from three, 2026-12-31 ("the sibling voice"): MUSAI's own two halves, younger. It says a sentence at a time
+DAEMON_VOICE = {399: {"blend": {"af_river": 0.40, "am_echo": 0.35, "am_puck": 0.25}, "speed": 0.95, "pitch": 0.6,
+                      "sentence": 0.22, "para": 0.5, "title": 0.9}}
 BOOK_VOICE = {"guide": "reason", "subtle": "instinct", "hermetic": "night", "eudaimon": "dawn", "unity": "whole",
               "textbook": "professor", "quick": "patient", "manual": "adventure", "companion": "friend",
               "social": "together", "tiiny": "mind", "etymology": "elder", "origin": "musai", "watch": "pocket",
