@@ -1201,7 +1201,7 @@ The last shelf is what your game has given you to keep.
   **Listen** for a song, **Read** for anything else.
 - **SONGBOOK** -- every song you have learned, each with its key and its notes on a staff, every note in the colour of
   its pitch, as the game draws them. **LISTEN** plays it on your game's own instrument.
-- **THE BOOK OF QUOTATIONS** -- each daemon's quotation, as far as it has sung it to you ([below](#quotations)).
+- **THE BOOK OF QUOTATIONS** -- the quotations of the daemons you own or have heard ([below](#quotations)).
 - **STREAM** -- every lesson a MARK or a ROOT has opened, read as their pages read them.
 - **CONTENT SHARES** -- every song and post the pages' QR codes open, each once, with where it goes. The pages that
   carry one are named only once you have found them.
@@ -1211,16 +1211,17 @@ The last shelf is what your game has given you to keep.
 
 ## THE BOOK OF QUOTATIONS {#quotations}
 
-Every daemon has a quotation, and sings it. **This book fills as you hear them**: when a daemon comes to its song in
-**PLAY FREELY** ([your instrument](#play)), its words are written here, as far as it knew them. The top of the book
-counts how many daemons you have heard, and how many quotations are whole.
+Every daemon has a quotation, and sings it. **This book holds the daemons you own**, each as far as it knows its verse,
+with its earlier forms' quotations whole. It also fills as you hear others: when a daemon you have seen comes to its song
+in **PLAY FREELY** ([your instrument](#play)), its words are written here, as far as it knew them. The top of the book
+counts how many daemons are in it, and how many quotations are whole.
 
 There is a section for each type. Touch one to open it:
 
 - **Its key** comes first: the scale on a staff, each note named beside its colour, and the style that type's
   quotations are written in.
-- **Then each line you have heard**, its forms side by side with an arrow between. A form you have not heard is faint,
-  and says **NOT YET SUMMONED**.
+- **Then each line in your book**, its forms side by side with an arrow between. A form you neither own nor have heard
+  is faint, and says **NOT YET SUMMONED**.
 - **Each form's verse** has its music, and its quotation in large quote marks, each word in its note's colour. A word it
   did not know yet is a scramble of symbols. Once a quotation is whole, you can hear it said in the daemon's own voice.
 
