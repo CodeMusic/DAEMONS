@@ -1,6 +1,6 @@
 # DAEVO: the TV experience, at home on Apple TV -- design
 
-*C-860. Written 2026-12-31 with the user, by multiple choice and in their own words. Not yet approved. Every word a
+*C-860. Written 2026-12-31 with the user, by multiple choice and in their own words. Approved by the user 2026-12-31 ("Go for it. Build it."). Every word a
 person meets on a screen is DRAFT. DAEVO is said DAY-vo. Guesses are marked GUESS; things only a test can settle are
 marked TO PROVE.*
 
@@ -227,10 +227,18 @@ app as files copied by a tool with a check, as the kit copies them from the game
 - The routes' names on the hub, following the hub's habits.
 - How the kit's cast data is brought into Swift.
 
+## Answered by the user, 2026-12-31
+
+- **Where the video is**: on a connected server; personal media inside THE HOARD, other libraries linked as it grows.
+  So both ways are wanted: what THE HOARD holds, and a folder offered in place.
+- **Who it is for now**: TestFlight, the household, extended to one member in another house, while the experience is
+  developed.
+- **The test's TVs**: the user's own Apple TV first, on a smart TV much like the other; then the other house's new TV,
+  by an Apple TV planned there. The user will give each TV's model.
+
 ## Open, for the user
 
 - **How a rating is drawn.** Seven steps is my proposal; the picture is yours. One idea: the daemon's own face moving
   from one mood to another as you press up or down.
 - **Which catalogue**, before anything is public. Free ones ask for credit and limit commercial use.
-- **TestFlight only, or the App Store one day.** It changes how much review and licence care step 2 needs.
 - **A name for the readout and for the suggestions**, if THE READOUT is not it.
