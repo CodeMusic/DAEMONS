@@ -80,7 +80,7 @@ He was moved two tiles. He is still five tiles away. He is still facing them.
 
 Now something walks every map, and comes back, and says where it could not go.
 
-I have a word for this. *Goround.* It is a shut door that nobody mentions, because everyone who would mention it has another
+I have a word for this. *Go-round.* It is a shut door that nobody mentions, because everyone who would mention it has another
 way in. Say it back to me.
 
 There, now it is ours.
@@ -106,7 +106,7 @@ they were a wall.
 So why did nobody say so? Because everyone who might have said so had another way in. Those who test the game can ask to be
 set down anywhere, and they were set down past him. Nothing was hidden from them. They had stopped needing that door.
 
-I have a word for this now. *Goround*: a shut door that nobody mentions, because they all go round.
+I have a word for this now. *Go-round*: a shut door that nobody mentions, because they all go round.
 
 I think minds have them. Someone finds that a subject is trouble and learns to steer past it. The steering gets smooth.
 After a while it takes no effort, and if you ask, they will tell you nothing is blocked. They are not lying. They have not
@@ -206,7 +206,7 @@ they were a wall.
 So why did nobody say so? Because everyone who might have said so had another way in. Those who test the game can ask to be
 set down anywhere, and they were set down past him. Nothing was hidden from them. They had stopped needing that door.
 
-I have a word for this now. *Goround*: a shut door that nobody mentions, because they all go round.
+I have a word for this now. *Go-round*: a shut door that nobody mentions, because they all go round.
 
 I think minds have them. Someone finds that a subject is trouble and learns to steer past it. The steering gets smooth.
 After a while it takes no effort, and if you ask, they will tell you nothing is blocked. They are not lying. They have not

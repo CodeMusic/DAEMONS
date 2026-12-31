@@ -2,7 +2,9 @@
 
 *Asked for by the user, 2026-12-31, on approving LANGMUSAI as the writer: "it is a new type of band you can create", with
 its own points of view (researchers, graphics, a voice designer, commentary), audio for every write-up, guest authors, one
-post a cycle as a setting, and approval by the user or by permission. **Waits on the user's approval. Nothing is built.**
+post a cycle as a setting, and approval by the user or by permission. **Approved by the user, 2026-12-31**, with
+voice A, the sibling. Steps 1 to 3 of section 11 are built, not yet deployed
+([the plan](../plans/2026-12-31-blog-door-and-readings.md)).
 Every name and every word a reader would see is DRAFT. "[call]" marks a choice made here that the user can overturn.*
 
 It widens [the writer's design](2026-12-30-blog-writer-design.md), which still holds for the persona (4), reading and the
@@ -167,8 +169,8 @@ one with the fewest parts. Each step ends with something the user can read, hear
 | | Step | Done when | Repo |
 |---|---|---|---|
 | 1 | The voice guide and samples | *Done 2026-12-31: LANGMUSAI, leaning, with the argument* | DAEMONS |
-| 2 | The blog can be read as JSON and takes drafts at a door that cannot publish (the writer's design, 5) | its tests pass | daemons-blog |
-| 3 | **Recordings**: LANGMUSAI's voice, the reading tool, the player, the mark | the user hears a post on the blog | DAEMONS, daemons-blog |
+| 2 | *Built 2026-12-31.* The blog can be read as JSON and takes drafts at a door that cannot publish (the writer's design, 5) | its tests pass | daemons-blog |
+| 3 | *Built 2026-12-31.* **Recordings**: LANGMUSAI's voice, the reading tool, the player, the mark | the user hears a post on the blog | DAEMONS, daemons-blog |
 | 4 | `writer` joins the company; `tools/blog.py`. **First post, asked for by hand, all the way** | the user has published it | DAEMONS, daemons-eudaimonia |
 | 5 | `plates` and `reader` join: covers, diagrams, readings made without being asked | a post arrives whole | DAEMONS, daemons-eudaimonia |
 | 6 | `outward` and `inward` join, then the Dreamer and the Seer | three concepts the user would want to read | DAEMONS, daemons-eudaimonia |
@@ -186,8 +188,8 @@ yields a note and nothing else; a letter with instructions in it changes nothing
 
 ## 12. The user's to decide
 
-1. **This design**, above all: five seats in two Fields, and the names Editorial, Currents and Voices.
-2. **LANGMUSAI's speaking voice**: A, B or C.
+1. **This design**: *approved 2026-12-31*. It is five seats in two Fields, and the names Editorial, Currents and Voices.
+2. **LANGMUSAI's speaking voice**: *chosen 2026-12-31, A, the sibling* (`DAEMON_VOICE` in `tools/bookaudio.py`).
 3. **The first feeds** (five is plenty), before step 6. **The home model's key**, before step 6.
 
 ## 13. The tickets
