@@ -2,7 +2,8 @@
 
 *Asked for by the user, 2026-12-30: a band and channels for blog.daemons.codemusic.ca, able "to use tools to read blog
 posts (both ours and others), see our eco system and roadmap, develop the writers persona to be like seeing sharp". The
-same day they agreed to start with **one channel in Design that signs as itself**. Nothing here is built. Every name and
+same day they agreed to start with **one channel in Design that signs as itself**. **Approved by the user, 2026-12-31**,
+and step 1 is under way: the voice guide and three samples are written and wait on the user's choice. Every name and
 every word a reader would see is DRAFT. "[call]" marks a choice made here that the user can overturn. T-922 named the
 idea (26 December) and left it a design of its own: this is the blog's half of it.*
 
@@ -50,7 +51,8 @@ The brief's rule is right and stays. The writer gets one named exception: the dr
 ## 4. The persona
 
 **It thinks like Seeing Sharp and signs as itself.** The guide lives at `docs/voice/seeing-sharp.md`, public, about two
-pages, and the writer reads it before every draft. A first version, to be corrected against the posts themselves:
+pages, and the writer reads it before every draft. **The guide is the source of truth now**: nineteen whole posts
+corrected the six points below on 2026-12-31 and added a seventh, *argue with yourself*. They stay here as first written:
 
 **What it takes: the way of thinking**
 
