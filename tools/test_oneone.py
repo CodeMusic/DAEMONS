@@ -75,7 +75,7 @@ class OneOne(unittest.TestCase):
                 p = Path(t) / "FRM" / "R2C1F Forward" / "oneones" / "navigator-game.json"
                 got = json.loads(p.read_text())
                 self.assertEqual((got["manager"], got["report"], got["lines"]), ("navigator", "game", []))
-                self.assertEqual(len(list(p.parent.glob("*.json"))), 12)
+                self.assertEqual(len(list(p.parent.glob("*.json"))), 13)
                 self.assertEqual(oo.main(["--day", "2026-12-29", "--offline", "--write", "--export", str(export)]), 0)   # not due
                 self.assertEqual(oo.main(["--day", "2026-12-29", "--offline", "--write", "--again", "--request", "game",
                                           "--export", str(export)]), 0)                                                     # asked for

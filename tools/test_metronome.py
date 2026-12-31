@@ -344,6 +344,25 @@ class Pull(unittest.TestCase):   # T-895
         self.assertEqual(decide(mixed)[0], [])
         self.assertEqual(len(decide(mixed, settings={"lanes": "every"})[0]), 1)
 
+    def test_the_writer_works_alone(self):
+        field = {**self.FIELD, "writer": "Platform"}
+        cs = m.pulls([self.back(), self.back("T-2", "writer", 2)], "R1C2F", "R1C3H", {}, field)
+        self.assertEqual(sorted((c["lane"], c["ticket"]) for c in cs), [("docs", "T-1"), ("hub", "T-1"), ("ops", "T-1"), ("writer", "T-2")])
+        self.assertEqual(m.dry({"writer": "nothing due"}, set(), field), {})
+        self.assertEqual(m.dry({"writer": "nothing due", "ops": "nothing due"}, set(), field), {"Platform": ["ops"]})
+
+    def test_the_writer_is_told_of_the_door_and_nobody_else_is(self):
+        own = lambda lane, kind="ready": m.brief(m.candidate(kind, lane, issue("T-1", lane), "k"))   # noqa: E731
+        for kind in ("ready", "answer"):
+            b = own("writer", kind)
+            for says in ("You are lane writer's agent", "You are LANGMUSAI", "draft --ticket T-1", "nothing you do publishes", "ask T-1 --lane writer"):
+                self.assertIn(says, b)
+            self.assertNotIn("{", b)
+        self.assertNotIn("LANGMUSAI", own("docs"))
+        tool = (Path(m.__file__).parent / "blog.py").read_text(encoding="utf-8")
+        for word in set(re.findall(r"blog\.py ([a-z]+)", own("writer"))):
+            self.assertIn(f'"{word}"', tool)   # the brief names no command the tool has not got
+
     def test_not_before_the_mondays_plan_is_in(self):
         self.assertFalse(m.settled("R1C2F", state()))
         self.assertTrue(m.settled("R1C2F", {**state(), "refined": ["R1C2F"]}))

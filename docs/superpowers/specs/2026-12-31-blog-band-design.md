@@ -171,7 +171,7 @@ one with the fewest parts. Each step ends with something the user can read, hear
 | 1 | The voice guide and samples | *Done 2026-12-31: LANGMUSAI, leaning, with the argument* | DAEMONS |
 | 2 | *Built 2026-12-31.* The blog can be read as JSON and takes drafts at a door that cannot publish (the writer's design, 5) | its tests pass | daemons-blog |
 | 3 | *Built 2026-12-31.* **Recordings**: LANGMUSAI's voice, the reading tool, the player, the mark | the user hears a post on the blog | DAEMONS, daemons-blog |
-| 4 | `writer` joins the company; `tools/blog.py`. **First post, asked for by hand, all the way** | the user has published it | DAEMONS, daemons-eudaimonia |
+| 4 | `writer` joins the company; `tools/blog.py` (*built 2026-12-31; not deployed, and `writer` has no account yet: the writer design, section 7*). **First post, asked for by hand, all the way** | the user has published it | DAEMONS, daemons-eudaimonia |
 | 5 | `plates` and `reader` join: covers, diagrams, readings made without being asked | a post arrives whole | DAEMONS, daemons-eudaimonia |
 | 6 | `outward` and `inward` join, then the Dreamer and the Seer | three concepts the user would want to read | DAEMONS, daemons-eudaimonia |
 | 7 | **The cycle's Challenge and its Waysteps**, made by a script; posts a cycle | a cycle's post with nobody starting it | DAEMONS |

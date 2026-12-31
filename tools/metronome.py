@@ -63,7 +63,8 @@ import waysteps  # noqa: E402
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
 PRESENCE = Path.home() / ".cache" / "daemons" / "presence"   # tools/presence_beat.py's, for sessions on this machine
 BRIEF = Path(__file__).resolve().parent / "metronome_brief.md"
-DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub")
+DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub", "writer")
+ALONE = ("writer",)   # works its own tickets only: it takes no Field-mate's, none takes its, and it reviews and signs nothing
 ENGINE_LANES = ("game", "story", "audio", "art")
 ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
 # DRAFT, the builder's to tune (FRM/README.md)
@@ -407,9 +408,9 @@ def pulls(issues, cycle, nxt, picks, field_of, busy=(), in_review=()):
             continue
         if not owner or "user" in refinement.marks(i):
             continue
-        field = field_of.get(owner)
+        field = None if owner in ALONE else field_of.get(owner)
         for lane in [owner] + [l for l, f in field_of.items() if field and f == field and l != owner]:
-            if lane in busy:
+            if lane in busy or (lane in ALONE and lane != owner):
                 continue
             c = candidate("pull", lane, i, f"ready:{key}:{cycle}")   # Ready once taken, so its tries count on
             c.update(of=owner, engine=c["engine"] or owner in ENGINE_LANES, where="next cycle" if later else "Cycle Backlog",
@@ -440,10 +441,11 @@ def take(c, cycle):
 
 
 def dry(skip, busy, field_of):
-    """Pure: {Field: its lanes out of work}, where a lane found nothing, its Field's included."""
+    """Pure: {Field: its lanes out of work}, where a lane found nothing, its Field's included. One that works alone is not told of:
+    a quiet writer is no Field out of work."""
     out = {}
     for lane, why in skip.items():
-        if why == "nothing due" and lane not in busy and field_of.get(lane):
+        if why == "nothing due" and lane not in busy and lane not in ALONE and field_of.get(lane):
             out.setdefault(field_of[lane], []).append(lane)
     return out
 
@@ -660,7 +662,8 @@ WHY = {"answer": "a question you asked in it has been answered, or its review or
 
 
 def brief(c):
-    return BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip().format(
+    own = BRIEF.with_name(f"metronome_{c['lane']}.md")   # what this channel's work asks for besides
+    return "\n\n".join(p.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip() for p in (BRIEF, own) if p.exists()).format(
         lane=c["lane"], ticket=c["ticket"], title=c["title"], kind=c["kind"], branch=f"lane/{c['lane']}/{c['ticket']}", why=WHY[c["kind"]])
 
 

@@ -66,6 +66,31 @@ class Said(unittest.TestCase):
             rp.record("t", "x", 1, "/nowhere/x.mp3")
 
 
+class Brief(unittest.TestCase):
+    def test_what_is_done_in_hand_and_next_and_nothing_private(self):
+        def t(n, status, updated, closed=None):
+            return {"subject": f"T-{n} Thing {n}", "status": {"name": status}, "updated_on": f"{updated}T00:00:00Z", "closed_on": closed and f"{closed}T00:00:00Z"}
+        issues = [t(1, "Done", "2026-12-30", "2026-12-30"), t(2, "Done", "2026-12-01", "2026-12-01"), t(3, "In progress", "2026-12-20"),
+                  t(4, "Ready for Development", "2026-12-20"), t(5, "Backlog", "2026-12-20"), t(6, "Cancelled", "2026-12-30", "2026-12-30")]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "docs/tickets").mkdir(parents=True)
+            (root / "docs/tickets/redmine-export.json").write_text(json.dumps({"projects": {"daemons": {"issues": issues}, "secretive": {"issues": [t(9, "Done", "2026-12-30", "2026-12-30")]}}}))
+            (root / "docs/CHANGELOG.md").write_text("# C\n\n## v2 \u2014 2026-12-30\n\n- **New** thing\n\n## v1 \u2014 2026-01-01\n\n- old thing\n")
+            (root / "REPOSYMMAP.md").write_text("| `blog/` | [daemons-blog](https://github.com/x/daemons-blog) | THE BLOG |\n| `p/` | [perspective](https://github.com/x/perspective) | unannounced |\n")
+            for v in ("v1.9.x/v1.9.1", "v1.10.x/v1.10.2"):
+                (root / "ROM RELEASE" / v).mkdir(parents=True)
+                (root / "ROM RELEASE" / v / "RELEASE_NOTES.md").write_text(f"# {v}\n\n*Released on a day*\n")
+            b = blog.brief(14, blog.datetime.date(2026, 12, 31), root)
+        done, doing, after = (b.split(f"## {h}")[1].split("\n## ")[0] for h in ("Done", "Being worked on", "Next in line"))
+        self.assertEqual([[n for n in range(1, 10) if f"Thing {n}" in part] for part in (done, doing, after)], [[1], [3], [4]])
+        self.assertIn("dashboard#ticket=T-1", done)
+        for says in ("New thing", "v1.10.2", "Released on a day", "daemons-blog: THE BLOG"):
+            self.assertIn(says, b)
+        for never in ("old thing", "unannounced", "v1.9.1", "Thing 9"):
+            self.assertNotIn(never, b)
+
+
 class Tool(unittest.TestCase):
     def setUp(self):
         test = self
@@ -112,6 +137,19 @@ class Tool(unittest.TestCase):
         self.assertEqual((method, path, key), ("POST", "/api/drafts", "Bearer wkey"))
         self.assertEqual(json.loads(body), {"title": "T", "body_md": "words", "type": "daemon", "ticket": "T-1", "sources": [{"title": "a"}]})
         self.assertNotIn("wkey", out)
+
+    def test_the_one_reader_reads_a_waiting_draft_with_its_sources(self):
+        env = self.dir / "blog.env"
+        env.write_text(env.read_text() + "BLOG_READER_KEY=rkey\n")
+        self.answer = (200, {"id": 4, "title": "T", "by": "LANGMUSAI", "state": "waiting", "text": "the words",
+                             "sources": [{"title": "a", "url": "https://x.org", "note": "why"}, {"title": "b", "url": "https://y.org"}]})
+        out = self.run_it("read", "--draft", "4")
+        self.assertEqual(self.asked[0][:3], ("GET", "/api/drafts/4", "Bearer rkey"))
+        for says in ("the words", "- a  https://x.org  why", "- b  https://y.org\n", "never its words"):
+            self.assertIn(says, out)
+        self.assertNotIn("rkey", out)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.run_it("read")
 
     def test_the_blogs_reason_is_given(self):
         self.answer = (409, {"error": "That draft is the author's now."})

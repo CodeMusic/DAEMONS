@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tickets as tk  # noqa: E402
 
 FIRST = {"Worlds": ["game", "story", "audio", "art"], "Companions": ["app", "esp32", "pi-zero", "body"],
-         "Platform": ["hub", "playground", "docs", "ops"]}
+         "Platform": ["hub", "playground", "docs", "ops", "writer"]}
 FIELDS = {f: list(ls) for f, ls in FIRST.items()}
 FIELD_OF = {lane: f for f, ls in FIRST.items() for lane in ls}
 CONDUCTORS = {}                                   # {Field: the lane its Resolution Conductor, a daemon, works in}, where one is known: the first, of several

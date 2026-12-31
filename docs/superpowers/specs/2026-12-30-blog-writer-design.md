@@ -201,6 +201,18 @@ it needs:
 channel named in the code with no Field there stops the site from loading. So `writer` starts in Platform in both
 repositories' lists, both are deployed, the user moves it to Appearances on THE COMPANY, and only then may it be woken.
 
+**As built, 2026-12-31.** Its Field is to be Voices (the band design). Three things this section did not foresee:
+
+- **Nothing could make its account.** Redmine made them, and it is stopped. `src/door_lane.ts` in daemons-eudaimonia adds a
+  channel to PRAXIS's door: the user, every project and the key. It needs the replica stopped for a moment; that
+  repository's README, *A new channel*, has the commands.
+- **It would have been paid for the cycles before it came.** `src/payday.ts` pays a channel from the first cycle that ends
+  after its daemon joined.
+- **A quiet writer would have had its Conductor write to the user that the Field is out of work**, and as a Conductor it could
+  have been asked to sign other Fields' code. `ALONE` in `tools/metronome.py` stops both, with the rule above.
+
+What it is told when woken is `tools/metronome_writer.md`, added to the brief every channel gets.
+
 ## 8. How we will know it holds
 
 - **The door**: a published state, another voice, an entry of the user's, a draft the user has saved, a fourth draft and a

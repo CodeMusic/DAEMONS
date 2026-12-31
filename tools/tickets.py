@@ -1996,7 +1996,7 @@ def main():
                       ("consult", "T-846: consult the lane that worked here (up to three rounds), or --settle it")):
         x = sub.add_parser(name, help=hlp)
         x.add_argument("--lane", help="work as this channel (its key in ~/.redmine.env): game, story, audio, art, app, "
-                                      "hub, esp32, pi-zero, playground, body, docs, ops")
+                                      "hub, esp32, pi-zero, playground, body, docs, ops, writer")
         if name == "mine":
             x.add_argument("--project", choices=list(PROJECT_OF.values()))
         elif name != "asked":

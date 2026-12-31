@@ -234,7 +234,7 @@ consults open on a ticket at most, one to a channel. Off the tailnet `whoknows` 
 1. **Asked.** `tickets.py review T-n --lane L --commit DAEMONS@sha [--commit ...]` moves the ticket to Code Review, adds the
    commits to its Commits field and its pull requests' links to its Pull request field, and asks two other channels with
    T-653's heading, so they find it in `mine` and `asked` and AGENTS TALKING shows it. The two are whoever was asked longest
-   ago, of the channels THE METRONOME may wake: never the author, and its Conductor only when nobody else is left, since
+   ago, of the channels THE METRONOME may wake: never `writer`, who neither reviews nor signs, never the author, and its Conductor only when nobody else is left, since
    they sign it. `--to` names them instead; `--user` asks for the user's own eyes too.
 2. **Reviewed.** Each answers `tickets.py answer T-n --lane theirs --choice Approve`, or `--choice "Changes needed" --text
    "..."`, which sends the ticket back to In Progress. Asking again, or pushing to the pull request, starts a new round.
@@ -351,6 +351,7 @@ is cheap, testable and the same every time. It reads PRAXIS through `tickets.py`
   An idle owner has its ticket before an idle Field-mate. The ticket becomes the channel's, Ready for Development in the
   running cycle, with a note saying where it came from. A channel with work of this cycle in hand, or two PRs waiting, takes
   nothing; nor does anyone until the Monday's refinement and GAMEPLAN are in, and Manual allows only the tickets opted in.
+  `writer` works alone: it takes only its own tickets, nobody takes its, and a quiet one is no Field out of work.
   Tickets that wait on the user are left, and blocked ones (T-924). On **Desk channels only** a hardware channel's ticket is never taken.
 - **When a Field has nothing left to take**, its Resolution Conductor sends the user one D-Mail a cycle, naming the top of its
   Revolution Backlog. Moving any of it into the Cycle Backlog is the user's, the Navigator's part for now; the Field rests.
@@ -436,7 +437,7 @@ the defaults.
 
 | Setting | Default for a new install | Allowed |
 |---|---|---|
-| **Channels woken with nobody watching** | **Desk channels only**: game, story, audio, art, docs, ops, playground, hub -- never esp32, pi-zero, body or app until each can be tested without the user's hands | **Every channel** (a hardware channel does what it can at the desk and asks for the rest), or **Manual**: only tickets the user opts in, in any channel |
+| **Channels woken with nobody watching** | **Desk channels only**: game, story, audio, art, docs, ops, playground, hub, writer -- never esp32, pi-zero, body or app until each can be tested without the user's hands | **Every channel** (a hardware channel does what it can at the desk and asks for the rest), or **Manual**: only tickets the user opts in, in any channel |
 | **After a merge** | **Ops builds, the user releases**: the ops channel is woken to build all four ROMs, run the checks and send review sheets; releasing (the GitHub release, the wikis) waits for the user's go in WAITING ON YOU | **The push routine as today** (merged work waits for a push started by hand); **Ops runs it all** (the whole push routine, release included, with no stop); **Earned responsibility** (experimental, below) |
 
 **Earned responsibility** (experimental; the user's own choice for this install). The ops channel starts with the least:
@@ -512,7 +513,7 @@ page for renaming and describing them; a read-only first look is on EUDAIMONIA a
 |---|---|---|
 | **Worlds** | what people enter and play | game, story, audio |
 | **Companions** | what lives alongside people | app, esp32, pi-zero, body |
-| **Platform** | what everything else runs on | hub, playground, docs, ops (and comms, when it exists) |
+| **Platform** | what everything else runs on | hub, playground, docs, ops (and comms, when it exists); writer until its own Field, Voices, is made |
 | **Appearances** | what people see | art |
 
 The first three are in the **Engineering** band and Appearances is in **Design** (the user, 2026-12-17). **Product** has no Field yet.
