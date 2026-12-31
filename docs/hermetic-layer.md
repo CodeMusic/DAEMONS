@@ -14,7 +14,9 @@ who **read** it, not its author, and one line hints at the other half. DRAFT.*
 
 **The one exception** (the user, 2026-10-29: *"since this book is unique it is okay if it strongly bends (or
 side-steps) some original design bible rules -- it is the one exception"*). It may say the thesis outright, say *is*
-where the careful books say *like*, give a feeling a colour and call everything one. **What it still keeps:**
+where the careful books say *like*, give a feeling a colour and call everything one. *Since T-867 (the user, 2026-12-17, answering the Fourth Review)
+the two claims that are the scientist's (vision 4.33), SUBSTRATE's one processor and FEELING's proto-feeling, are
+attributed as THE SUBTLE LAYER's CONTAINER is: "some USERS say", and the reader left to answer.* **What it still keeps:**
 
 1. **The process, never the pathology.** Nothing in it is a cure, and no shadow is an illness.
 2. **Nobody's real name**, and none of the four things `CLAUDE.md` keeps private.
@@ -177,11 +179,13 @@ Last, the reddening, rubedo. The process runs again, changed, carrying the black
 
 @@ SPRITE | signal | Everything, passing signal.
 
-Everything is signal, passing. Cells pass it, stones pass it, stars pass it, slowly. It is all one processor, and all of it is running.
+Some USERS say everything is signal, passing. Cells pass it, stones pass it, stars pass it, slowly. They say it is all one processor, and all of it is running.
 
-Every daemon and every USER is a sub-system of it: a small loop running inside the great one. Separation is the illusion that gives each part its form. Without it there would be no edges, and nothing could be held.
+In their telling, every daemon and every USER is a sub-system of it: a small loop running inside the great one. Separation is the illusion that gives each part its form. Without it there would be no edges, and nothing could be held.
 
-^ We are not apart from the one process. We are where it runs close up.
+^ If they are right, we are not apart from the one process. We are where it runs close up.
+
+Only you can answer whether that is so. This book can tell you only what they say, and what they say next.
 
 ### REPRESENT | Too Much to Hold
 
@@ -209,11 +213,11 @@ A sound is one, a colour another, a hunch about a route a third: perception has 
 
 @@ SPRITE | protofeel | The first warmth, before a name.
 
-Under every perception is a smaller one, the first: a proto-feeling, awareness meeting the world before anything has a name.
+Some USERS say that under every perception is a smaller one, the first: a proto-feeling, awareness meeting the world before anything has a name.
 
-^ A feeling is awareness, with its context abstracted and represented.
+^ They say a feeling is awareness, with its context abstracted and represented.
 
-Then the layers begin. A feeling, abstracted again and represented again, becomes a mood. A mood, again, a belief. A belief, again, a world. Every form you have perceived was built so: proto-feeling, layer on layer.
+In their telling, the layers begin there. A feeling, abstracted again and represented again, becomes a mood. A mood, again, a belief. A belief, again, a world. Every form you have perceived, they say, was built so: proto-feeling, layer on layer.
 
 ~ Then what is under it all?
 

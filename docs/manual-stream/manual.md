@@ -88,8 +88,8 @@ them down.
 
 A **representation** is that choice made systematic: a scheme for describing things, together with the rules for
 reading it. David Marr (1982) observed that any representation makes some information explicit and pushes the rest
-into the background. Arabic numerals make it easy to see a number's powers of ten; Roman numerals do not, which is
-why long multiplication is taught in one and not the other. The number is the same. The record differs, and so does
+into the background. Arabic numerals make explicit how a number breaks down into powers of ten. Roman numerals make
+arithmetic hard, multiplication above all, which is why long multiplication is taught in one and not the other. The number is the same. The record differs, and so does
 what can be done with it.
 
 A learning system receives only a representation. A model does not meet a flower, a face or a sentence; it meets
@@ -318,9 +318,9 @@ question: was it too faint, or was the bar for noticing set too high?
 
 In work on pilots, Mica Endsley (1995) defined **situation awareness** at three levels: perceiving the elements of
 the current situation, comprehending what they mean, and projecting what will happen next. When Jones and Endsley
-(1996) classified errors in aviation incident reports, roughly three quarters were at the first level. The
-information was available and was not taken in. The lecture's claim that most losses are "unread screens" matches
-that finding closely.
+(1996) classified errors in aviation incident reports, roughly three quarters were at the first level. The largest
+single group were cases where the information was available and nobody looked at it. The lecture's claim that most
+losses are "unread screens" sits close to that finding.
 
 ::: {.box .tryit}
 [Try It]{.bh}
@@ -345,7 +345,8 @@ looking.
   shown (3.1).
 - Signal detection theory separates sensitivity from the criterion; moving the criterion trades misses against
   false alarms (3.2).
-- Most recorded failures of situation awareness are failures to take in information that was available (3.2).
+- Most recorded failures of situation awareness are failures of perception, and the commonest is not looking at
+  information that was available (3.2).
 
 ### Key Terms {#sense-terms}
 
@@ -417,7 +418,7 @@ areas of rectangles and found that the skill carried over only weakly to other s
 
 ::: {.box .spotlight}
 [Research Spotlight · The Distance Nobody Practised]{.bh}
-Kerr and Booth (1978) had children toss beanbags at a target on the floor without watching the throw land. One
+Kerr and Booth (1978) had eight-year-old children toss beanbags at a target without watching the throw land. One
 group practised only from three feet. The other practised from two feet and from four, and never from three. Both
 groups were then tested from three feet. The children who had never thrown from that distance were the more
 accurate. Practice across a range seems to build a general rule relating
@@ -729,9 +730,9 @@ fallacy**: the tendency to forecast from the case in which everything goes as in
 [Research Spotlight · When Will It Be Finished?]{.bh}
 Buehler, Griffin and Ross (1994) asked university students close to finishing a thesis to predict when they would
 hand it in. Fewer than a third finished by the date they named, and on average the work took about three weeks
-longer. Asked also when they would finish if everything went as badly as it could, they gave forecasts that were, on
-average, still too early. Most had reasoned from a plan of the steps ahead. Few had consulted how long
-their own past projects had taken.
+longer. Asked also when they would finish if everything went as badly as it could, fewer than half finished by that
+date. In later studies in the same paper, students thinking aloud as they forecast spoke mostly of their plan for
+the steps ahead. Few mentioned how long their own past projects had taken.
 :::
 
 The remedy Kahneman and Tversky proposed is to set the plan aside and look at the **base rate**: how long have
@@ -1388,8 +1389,9 @@ idea of a single emotional system has not survived closer study (LeDoux, 2000).
 [Research Spotlight · The Still Face]{.bh}
 Edward Tronick and colleagues (1978) asked mothers playing face to face with their infants to stop, and for a few
 minutes to show a still, unresponsive face. The infants noticed at once. They smiled, reached and called to bring
-her back; when that failed they turned away. When the mother resumed, most pairs recovered. Studying ordinary play
-frame by frame, Tronick then found that mother and infant were out of step most of the time, and that the
+her back; when that failed they turned away. In later versions of the procedure the mother then resumes, and the
+infant warms to her again, though not at once. Studying videotapes of ordinary play moment by moment, Tronick then
+found that mother and infant were out of step most of the time, and that the
 mismatches were soon repaired, over and over (Tronick & Cohn, 1989). Being in step was not the normal state.
 **Rupture and repair** was.
 :::
@@ -1480,8 +1482,8 @@ That turned out to be a fact about the brain.
 In 1953 a young man, known in the literature as H.M., had an operation that removed tissue deep in both temporal
 lobes. Afterwards he could not form new memories of facts or events (Scoville & Milner, 1957). Brenda Milner (1962)
 asked him to trace a star while seeing his hand only in a mirror, a task everyone finds hard at first. Over three
-days his tracing improved as anyone's would. Each day he had no recollection of having done it before. The doing had been learned somewhere the operation had
-not touched.
+days his tracing improved steadily. At the end he had no recollection of having done it before. The doing had been
+learned somewhere the operation had not touched.
 :::
 
 Cohen and Squire (1980) confirmed the division in other patients and borrowed Ryle's words for it. Memory is now
@@ -1498,9 +1500,10 @@ connections active at that moment are adjusted. Later work treats the signal lar
 
 If a movement is tuned by its own errors, the errors are the material, and the lecture's phrase for early attempts,
 "the lesson", is close to literal. With practice a skill needs less attention (*Principles of Mind*, 5.2), and
-attention then begins to interfere. Beilock and Carr (2001) found that experienced golfers remembered less than novices about the steps of a putt
-just made, and putted worse under pressure, which turns attention back onto the steps. Their hands, as the lecture
-has it, moved before they had decided.
+attention then begins to interfere. Beilock and Carr (2001) found that experienced golfers remembered less than
+novices about the steps of a putt just made. In further experiments, people they had trained to putt well putted
+worse under pressure, which turns attention back onto the steps. Their hands, as the lecture has it, moved before
+they had decided.
 
 ::: {.box .tryit}
 [Try It]{.bh}
@@ -1732,7 +1735,8 @@ Buehler, R., Griffin, D., & Ross, M. (1994). Exploring the "planning fallacy": W
 completion times. *Journal of Personality and Social Psychology.*
 
 Buolamwini, J., & Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender
-classification. *Proceedings of Machine Learning Research.*
+classification. *Proceedings of the 1st Conference on Fairness, Accountability and Transparency* (Proceedings of
+Machine Learning Research, 81).
 
 Caliskan, A., Bryson, J. J., & Narayanan, A. (2017). Semantics derived automatically from language corpora contain
 human-like biases. *Science.*
@@ -1813,6 +1817,9 @@ therapy. *Psychological Science.*
 
 Kirkpatrick, S., Gelatt, C. D., & Vecchi, M. P. (1983). Optimization by simulated annealing. *Science.*
 
+Korzybski, A. (1933). *Science and sanity: An introduction to non-Aristotelian systems and general semantics.*
+International Non-Aristotelian Library Publishing Company.
+
 Koretz, D. (2008). *Measuring up: What educational testing really tells us.* Harvard University Press.
 
 Kumar, A., & Epley, N. (2018). Undervaluing gratitude: Expressers misunderstand the consequences of showing
@@ -1843,7 +1850,7 @@ among Olympic medalists. *Journal of Personality and Social Psychology.*
 Miller, J. B., & Sanjurjo, A. (2018). Surprised by the hot hand fallacy? A truth in the law of small numbers.
 *Econometrica.*
 
-Milner, B. (1962). Les troubles de la mémoire accompagnant des lésions hippocampiques bilatérales. In *Physiologie
+Milner, B. (1962). Les troubles de la mémoire accompagnant des lésions hippocampiques bilatérales. In P. Passouant (Ed.), *Physiologie
 de l'hippocampe.* Centre National de la Recherche Scientifique.
 
 Most, S. B., et al. (2005). What you see is what you set: Sustained
