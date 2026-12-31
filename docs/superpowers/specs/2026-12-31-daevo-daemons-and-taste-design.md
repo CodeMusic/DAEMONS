@@ -1,6 +1,6 @@
 # DAEVO: the daemons on the TV, and its taste -- design
 
-*C-860. Written 2026-12-31 with the user. Not yet approved. It adds to `2026-12-31-daevo-design.md` (approved the same
+*C-860. Written 2026-12-31 with the user. Approved by the user 2026-12-31 ("Approved, please make it"). It adds to `2026-12-31-daevo-design.md` (approved the same
 day) and changes one line of it, named below. Every word a person meets on a screen is DRAFT; GUESS marks a guess.*
 
 ## What the user asked for
@@ -117,10 +117,41 @@ recording from a household's own tuner is on the map.** DAEVO never fetches a fi
 - The exact shapes of the sounds, within the moments named, and how they are rendered from a daemon's notes and voice.
 - The records' form, following the hub's event log.
 
+## Answered by the user, 2026-12-31
+
+- **The TV holds six daemons.**
+- **A rating is the acting daemon's face**, moving across seven steps.
+- **Which singing makes which sound**, to be tested: short sounds are SUNG INTO BEING, so they are the daemon's own
+  voice; ambient, background, styled or themed music is made by the night-time flow; a song asked for on the spot is
+  made by the daytime flow.
+
+## How a type leans: a first draft, for the user to correct
+
+Drafted from the types' names and what each stands for in the game, not yet checked line by line against the bible's
+account of each type; that check is part of building PICK. A daemon of two types blends both rows, the first type
+weighing more. "Bold" is how far from a member's known taste its picks reach. Every word DRAFT.
+
+| Type | Leans toward | How it hunts | Bold |
+|---|---|---|---|
+| CONTENT | The thing itself: plain stories well told, what most people loved | Takes the request at its word | Low |
+| CONTEXT | What a film meant in its time; the one that explains another you liked | Asks what you watched before and why | Middle |
+| LOGIC | Puzzles, procedurals, plots that hold together | Narrows by rules: year, length, maker | Low |
+| VECTOR | Journeys, chases, anything with direction and pace | Follows a line from one title to the next | Middle |
+| CORRUPT | The flawed, the cult, the so-bad-it-is-good | Looks where the ratings say not to | High |
+| STRATUM | Slow, layered, long: epics and sagas | Digs through a whole series before answering | Low |
+| LEGACY | Old films, the classics, what the others were built on | Goes back to the source | Low |
+| SWARM | Ensembles, anthologies, many small things | Brings back several where one was asked | Middle |
+| LATENT | The overlooked, the not-yet-seen, what is implied | Finds what you hold and never played | High |
+| HARDENED | The dependable: a favourite again, the comfort shelf | Checks your own history first | Low |
+| ORACLE | A guess about tomorrow: what you will want before you do | Answers a question you did not ask | High |
+| ENTROPY | Chaos, spectacle, things falling apart | Picks fast and does not look back | High |
+| FLOW | Easy evenings, the next episode, what follows naturally | Keeps the run going | Low |
+| GROWTH | Coming of age, change, a series that gets better | Prefers what rewards patience | Middle |
+| SIGNAL | The new and the talked-about | Watches what just arrived | Middle |
+| FROZEN | Stillness, restraint, the unhurried | Waits, and brings one thing | Low |
+| EMERGENT | What no one type would find: the surprising pair | Joins two of your likes that never met | High |
+| OPAQUE | Mystery, the withheld, endings not explained | Will not say why until after | High |
+
 ## Open, for the user
 
-- How many daemons the TV holds (six is a guess).
-- The picture of a rating.
-- The mapping from a daemon's types to what it leans toward: a first table to be drafted for the user to correct.
-- Which of a daemon's ways of singing make which sounds. (Not looked up yet: the builder reads how a daemon sings
-  today before proposing.)
+- The type table above, line by line.
