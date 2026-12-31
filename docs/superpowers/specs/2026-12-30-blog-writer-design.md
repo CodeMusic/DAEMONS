@@ -3,7 +3,9 @@
 *Asked for by the user, 2026-12-30: a band and channels for blog.daemons.codemusic.ca, able "to use tools to read blog
 posts (both ours and others), see our eco system and roadmap, develop the writers persona to be like seeing sharp". The
 same day they agreed to start with **one channel in Design that signs as itself**. **Approved by the user, 2026-12-31**,
-and step 1 is under way: the voice guide and three samples are written and wait on the user's choice. Every name and
+and step 1 is done: LANGMUSAI, *leaning*. **The user then widened it to a band**:
+[THE EDITORIAL BAND](2026-12-31-blog-band-design.md) replaces sections 6, 7, 9 and 10 here. Do not file the tickets in
+section 10. Every name and
 every word a reader would see is DRAFT. "[call]" marks a choice made here that the user can overturn. T-922 named the
 idea (26 December) and left it a design of its own: this is the blog's half of it.*
 

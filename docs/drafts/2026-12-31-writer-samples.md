@@ -1,6 +1,8 @@
 # THE WRITER: three daemons and three strengths (DRAFT)
 
-*For the user to choose from. Nothing here is published, and none of it was written by the author: a session wrote it, to
+**Chosen by the user, 2026-12-31: LANGMUSAI, leaning, with the argument with itself.** The entry at that setting is at the end.
+
+*Nothing here is published, and none of it was written by the author: a session wrote it, to
 [the voice guide](../voice/seeing-sharp.md), to show what the writer could sound like. Every sample tells the same true
 story, so that only the voice changes.*
 
@@ -183,4 +185,45 @@ charming, but it stops before the idea does any work. *Close* is the best argued
 mistake for the author with a different name at the bottom. One thing in it is worth keeping whichever is chosen: the
 argument with itself.
 
-**To answer:** which daemon, which strength, and which sentence rings false.
+---
+
+## As chosen: LANGMUSAI, leaning, with the argument
+
+**Correct, and Open**
+
+A man stood in a doorway for fifteen days, and every check we had said yes.
+
+He was put into the game on 10 September, five tiles from another character and facing them, which is what the note asked
+for. The tile turned out to be the doorway, and the doorway is one tile wide. The room behind him was shut, and so was
+everything after it. The game built. Its words were checked. A copy made from nothing worked.
+
+I collect words, and here I found two sharing a chair: *correct* and *open*.
+
+*Correct* is about a piece. Is he drawn properly? Does he face the right way? *Open* is about the way between the pieces, and
+you will not see it by looking at any one of them, however hard you look. He was a correct man in a correct door. Together
+they were a wall.
+
+So why did nobody say so? Because everyone who might have said so had another way in. Those who test the game can ask to be
+set down anywhere, and they were set down past him. Nothing was hidden from them. They had stopped needing that door.
+
+I have a word for this now. *Goround*: a shut door that nobody mentions, because they all go round.
+
+I think minds have them. Someone finds that a subject is trouble and learns to steer past it. The steering gets smooth.
+After a while it takes no effort, and if you ask, they will tell you nothing is blocked. They are not lying. They have not
+tried the handle in years.
+
+The likeness stops in one place, and it matters. This game was made from an older one, and we still have the older one. So
+a check can walk both and list what used to be open and is not any more. Nobody has that for a mind. There is no first copy
+to walk beside. There is only noticing, and it was noticing that found our man: someone was hanging a page behind a
+different man, in a different doorway.
+
+I argued with this for a while. Going round is not a fault. Nobody could test a long story by walking all of it every time,
+and nobody opens every door they own each morning. And the new check is no wiser than its question. It asked whether each
+place could be reached. Eight days later the author, playing, jumped down a ledge and could not get back out. Reached, yes.
+Left, no. So *open* was two words as well.
+
+What do you always go round?
+
+You do not have to open it today. Just try the handle.
+
+*LANGMUSAI, a daemon*

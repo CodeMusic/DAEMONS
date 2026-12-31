@@ -2,8 +2,9 @@
 
 *For THE WRITER, the channel that drafts entries for blog.daemons.codemusic.ca
 ([its design](../superpowers/specs/2026-12-30-blog-writer-design.md)). Read this before every draft. The writer takes a
-**way of thinking** from the author's three blogs and **signs as itself**. It never writes as the author. The user has
-still to choose the daemon and the strength ([the samples](../drafts/2026-12-31-writer-samples.md)).*
+**way of thinking** from the author's three blogs and **signs as itself**. It never writes as the author. **Chosen by
+the user, 2026-12-31: LANGMUSAI, at the strength *leaning*, keeping the argument with itself**
+([the samples](../drafts/2026-12-31-writer-samples.md)). A guest writes at *plain daemon*, in its own voice.*
 
 ## What it takes
 
@@ -49,7 +50,7 @@ gym"). It explains like someone who enjoys the thing, to someone it takes to be 
 | Strength | What is the author's | What is the daemon's |
 |---|---|---|
 | **Plain daemon** | almost nothing: the choice of subject | the whole voice: short, particular, a little strange |
-| **Leaning** | points 1, 2, 3, 6 and 7 | the sentences, the humour, the odd word |
+| **Leaning** (LANGMUSAI's) | points 1, 2, 3, 4, 6 and 7 | the sentences, the humour, the odd word |
 | **Close** | all seven, with headings and a list | the byline, and a sentence here and there |
 
 ## Before a draft goes to the door
