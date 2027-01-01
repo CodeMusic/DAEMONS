@@ -29,7 +29,7 @@ class Tracker:
         if self.fail is not None and len(self.all) >= self.fail:
             raise SystemExit("PRAXIS went away")
         n = len(self.all) + 1
-        self.all.append({"id": n, "subject": f"T-{n} {a.title}", "status": {"name": "Backlog"}, "description": f"**{a.title}** (*{a.source}*): {a.body}",
+        self.all.append({"id": n, "subject": tk.subject_of(f"**{a.title}**", f"T-{n}"), "status": {"name": "Backlog"}, "description": f"**{a.title}** (*{a.source}*): {a.body}",
                          "assigned_to": {"name": f"Lane {a.to}"}, "updated_on": "2027-01-10T00:00:00Z", "custom_fields": [
                              {"name": "Ticket", "value": f"T-{n}"}, {"name": "From", "value": a.source}, {"name": "Waystep of", "value": a.step_of or ""}]})
         return f"T-{n}"
@@ -45,7 +45,7 @@ class Tracker:
         return {"identifier": "daemons", "fields": {}}
 
     def statuses(self):
-        return {"Ready for Development": "Ready for Development"}
+        return {n: n for n in ("Ready for Development", "Cancelled")}
 
     def versions(self, _):
         return {NOW["name"]: NOW["name"]}
@@ -115,6 +115,36 @@ class Asked(unittest.TestCase):
             self.go(t)
             self.assertEqual((len(t.all), len(t.links), len(self.sent)), (6, 4, 1), cut)
 
+    def test_marks_in_a_title_do_not_hide_the_ticket_from_the_next_round(self):
+        for words in ("Why foo_bar and *loops* lean", "`a`  ~b~ __c__ ** d"):
+            t, self.sent = Tracker(fail=3), []
+            self.desk["requests"] = [{"id": 3, "kind": "subject", "type": "", "words": words, "created": "2027-01-09T01:02:03Z"}]
+            self.go(t)
+            t.fail = None
+            self.go(t)
+            self.assertEqual((len(t.all), len(self.sent)), (6, 1), words)
+
+    def test_a_request_taken_back_while_it_was_filed_wakes_nobody(self):
+        t, woke = Tracker(), []
+        def call(method, path, key=None, body=None, **_):
+            if method == "GET":
+                return self.desk
+            raise SystemExit("blog: 409: That request was taken back.")
+        a, b = t.on()
+        with a, b, mock.patch.object(e.blog, "call", call):
+            e.requests(t, NOW, ALL, True, woke.append)
+        self.assertEqual({i["status"]["name"] for i in t.all}, {"Cancelled"})
+        self.assertEqual(woke[-1], "T-1 cancelled, with T-6, T-5, T-4, T-3, T-2")
+
+    def test_a_finished_step_stays_finished_when_the_post_is_dropped(self):
+        t = Tracker()
+        self.go(t)
+        t.all[1]["status"] = {"name": "Done"}
+        a, b = t.on()
+        with a, b:
+            e.drop(t, "T-1", "none this cycle", lambda s: None)
+        self.assertEqual([i["status"]["name"] for i in t.all], ["Cancelled", "Done", *["Cancelled"] * 4])
+
     def test_with_writer_alone_it_is_one_ticket(self):
         t = Tracker()
         self.go(t, {"writer"})
@@ -126,7 +156,7 @@ class Asked(unittest.TestCase):
         self.assertEqual((t.all, self.sent), ([], []))
 
     def test_the_users_words_fit_a_row_and_never_hold_a_ticket_back(self):
-        for words in ("It waits on the user | and\nis the user's call", "Ask the user **why** ~~not~~", "word " * 600, "ends in |"):
+        for words in ("It waits on the user | and\nis the user's call", "Ask the user **why** ~~not~~", "word " * 600, "ends in |", "a | | b", "| a | b |\n| - | - |", "a||b"):
             title, body = e.wanted({"kind": "subject", "type": "", "words": words}, TYPES)
             for s in (title, body):
                 self.assertNotRegex(s, r"\n| \| |\|$")

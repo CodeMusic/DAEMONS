@@ -15,7 +15,7 @@ The blog paints a cover by itself, from a quick reading. Look at it first (step 
 3. **The cover.** `blog.py cover N --alt "..." --paint "..."` paints it on FLUX at home: one sentence, the subject, the setting, the light, the colours. No words or letters in the picture,
    no real person, nobody else's characters, and no living artist's style by name. The easel may be busy: wait ten minutes and try again, three times at most.
 4. **Look at it**: `blog.py cover N --keep OUT`, then read the picture. Is it the idea, or only the subject? Anything wrong in it, a hand, a stray letter? Paint again, four times at most.
-   Then set `--alt` true to what is there: what a person who cannot see it needs, in a sentence or two.
+   If the description no longer fits the picture, bring the same picture again with the right one: `blog.py cover N --file OUT --alt "..."`. It says what a person who cannot see it needs, true to what is there, in a sentence or two.
 5. **A diagram** only if the post cannot be understood without one. The blog holds one picture a post today, so a diagram is then the cover: draw it, and bring it with `--file`.
 6. Close the ticket with `--no-commit`, its reason the draft's number and what the cover shows, in your own words.
 

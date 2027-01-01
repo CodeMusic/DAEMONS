@@ -5,6 +5,7 @@ becomes a ticket, and each cycle gets its post.
     python3 tools/editorial.py round              # what it would open now
     python3 tools/editorial.py round --write      # open it: tools/metronome.py does, every half hour
     python3 tools/editorial.py dream T-940        # the Dreamer's and the Seer's concepts from a cycle's two briefs, onto the plan
+    python3 tools/editorial.py drop T-940 --why "none this cycle"    # the post is not wanted: its open steps and itself cancelled, nobody woken
 
 A post is one Challenge, and each part of it a Waystep for its channel, each waiting for the ones before: the words, the plates, the
 check, what the check found put right, the reading. A channel nobody works yet is a step left out; with none of them, the post is
@@ -60,15 +61,25 @@ def steps(seats, cycle):
     return [(step, lane, title, waits(step)) for step, lane, title, _ in STEPS if step in here]
 
 
-def plain(text, most=1200):
+def plain(text, most=2000):
     """The user's words as a ticket can hold them: one row, and never read as work that waits for a person."""
-    t = re.sub(r"\s+", " ", str(text)).replace(" | ", " / ").strip(" |")
+    t = re.sub(r"(\s*\|)+\s*", " / ", re.sub(r"\s+", " ", str(text)).strip(" |"))
     t = refinement.HELD.sub(lambda m: re.sub("user", "author", m[0], flags=re.I), re.sub(r"\*\*|~~|`", "", t))
     return t if len(t) <= most else t[:most].rsplit(" ", 1)[0] + " ..."
 
 
+def bare(title):
+    """A title as tickets.subject_of leaves it: one that kept its marks would never be found again, and so be opened twice."""
+    return re.sub(r"\s+", " ", re.sub(r"[*_`~]", "", title)).strip()
+
+
 def wanted(request, types):
     """Pure: (title, body) of the ticket a request becomes."""
+    title, body = asked_for(request, types)
+    return bare(title), body
+
+
+def asked_for(request, types):
     kind = next((t["name"] for t in types if t["slug"] == request["type"]), "")
     words = plain(request["words"])
     if request["kind"] == "subject":
@@ -120,12 +131,28 @@ def requests(rm, cycle, seats, write, say=print):
     desk = blog.call("GET", "/api/desk", "BLOG_WRITER_KEY")
     for r in desk["requests"]:
         title, body = wanted(r, desk["types"])
+        key = None
         try:
             key = open_post(rm, title, body, f"the user at THE DESK, request {r['id']}, {r['created'][:10]}", cycle, seats, False, write, say)
             if key:
                 blog.call("PUT", f"/api/requests/{r['id']}", "BLOG_WRITER_KEY", {"ticket": key})
         except SystemExit as e:
             say(f"request {r['id']}: {e}")
+            if "was taken back" in str(e) and key:          # while it was being filed: its tickets are Ready, and nobody wants them
+                drop(rm, key, "The user took the request back.", say)
+
+
+def drop(rm, whole, why, say=print):
+    """A post nobody wants. The last step goes first, so that none is freed to wake its channel by the one before it."""
+    mine = [i for i in rm.issues(PROJECT) if tk.cf(i).get(waysteps.OF) == whole and i["status"]["name"] not in tk.CLOSED]
+    def place(i):
+        subject = refinement.strip_id(i["subject"])
+        return next((n for n, (_, _, t, _) in enumerate(STEPS) if subject == t.format(whole)), len(STEPS))
+    keys = [tk.cf(i)["Ticket"] for i in sorted(mine, key=place, reverse=True)]
+    for k in [*keys, whole]:
+        if tk.find(rm, k)[1]["status"]["name"] not in tk.CLOSED:
+            tk.update(rm, k, {"status_id": rm.statuses()["Cancelled"]}, f"Cancelled: {why}")
+    say(f"{whole} cancelled" + (f", with {', '.join(keys)}" if keys else ""))
 
 
 def due(cycle, posts, seats, issues, opened):
@@ -249,7 +276,15 @@ def main(argv=None):
     sub = p.add_subparsers(dest="do", required=True)
     sub.add_parser("round").add_argument("--write", action="store_true")
     sub.add_parser("dream").add_argument("ticket", type=tk.norm_key)
+    s = sub.add_parser("drop")
+    s.add_argument("ticket", type=tk.norm_key)
+    s.add_argument("--why", required=True)
     a = p.parse_args(argv)
+    if a.do == "drop":
+        rm = tk.Redmine(LANE)
+        if tk.cf(tk.find(rm, a.ticket)[1]).get(waysteps.OF) or not refinement.strip_id(tk.find(rm, a.ticket)[1]["subject"]).startswith((CYCLE, "A post: ")):
+            raise SystemExit(f"{a.ticket} is not a post's own ticket: give that one, not a step's.")
+        return drop(rm, a.ticket, " ".join(a.why.split()))
     alone(a.write) if a.do == "round" else dream(a.ticket)
 
 

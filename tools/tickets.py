@@ -734,7 +734,7 @@ def show(rm, key):
     import waysteps
     for line in waysteps.ties(rm, key, i):   # T-897
         print(line)
-    print("  " + (i.get("description") or "")[:600])
+    print("  " + (i.get("description") or "")[:2400])
     for j in [j for j in i.get("journals", []) if j.get("notes")][-3:]:
         print(f"  -- {j['user']['name']}, {j['created_on'][:10]}: {j['notes'][:200]}")
     print(f"  {rm.url}/issues/{i['id']}")
