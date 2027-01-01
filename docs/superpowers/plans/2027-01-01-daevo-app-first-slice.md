@@ -86,7 +86,7 @@
   - **SofaView** (home): the party in a row, lead first, each daemon's picture from `art` or a plain mark, its name under it; WHO IS WATCHING as a row of the household's people, each a toggle; a way into the library.
   - **LibraryView**: films then shows, as the hub orders them, in a focusable grid of titles. No poster is invented: a tile is the title, the year, and a short tag from the facts (`4K · Dolby Vision`).
   - **FilmView**: the title, the machine that holds it, and THE READOUT's FILE lines from `Readout.file`. Where play will be, a line says playing is not built yet.
-- [ ] **Step 4: Run `swift test`, then build the app:** `xcodebuild -project daevo/Daevo.xcodeproj -scheme Daevo -destination 'platform=tvOS Simulator,name=Apple TV 4K (3rd generation)' build`; check the exit code.
+- [ ] **Step 4: Run `swift test`, then build the app:** `xcodebuild -project daevo/Daevo.xcodeproj -scheme Daevo -destination 'platform=tvOS Simulator,name=Apple TV 4K (4th generation)' build`; check the exit code.
 - [ ] **Step 5: Commit.**
 
 ### Task 4: See it run, and file what it looked like
