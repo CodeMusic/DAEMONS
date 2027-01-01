@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Tests for the ShowCase (T-930): which finished tickets each channel presents, and which are only listed."""
+import contextlib
 import datetime
+import io
 import json
 import sys
 import tempfile
@@ -206,10 +208,49 @@ class Page(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(demopage, "FRM", Path(tmp) / "FRM"), mock.patch.object(demopage, "ROOT", Path(tmp)):
             demopage.folder(cy).mkdir(parents=True)
             (demopage.folder(cy) / "showcase.json").write_text(json.dumps({"cycle": "R2C1F", "presented": [], "also": [
-                {"ticket": "T-822", "title": "Two dreams <b>", "lane": "game"}, {"ticket": "E-70", "title": "THE MACHINES", "lane": None}]}))
+                {"ticket": "E-70", "title": "THE MACHINES", "lane": None}, {"ticket": "T-822", "title": "Two dreams <b>", "lane": "game"}]}))
             html = demopage.demo(cy, [], demopage.from_folder)
         self.assertIn("Also finished", html); self.assertIn("Two dreams &lt;b&gt;", html)
         self.assertIn(f'href="{demopage.SITE}T-822"', html); self.assertIn("E-70", html)
+        self.assertIn("<h3>No channel</h3>", html)
+        self.assertLess(html.index("<h3>game</h3>"), html.index("<h3>No channel</h3>"))
+
+    def built(self, listed, fs=()):
+        """R2C1F's page with showcase.json holding `listed` (text as it is, else as JSON; None: no file), and stderr."""
+        cy, said = tk.frm_named("R2C1F"), io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(demopage, "FRM", Path(tmp) / "FRM"), mock.patch.object(demopage, "ROOT", Path(tmp)):
+            demopage.folder(cy).mkdir(parents=True)
+            if listed is not None:
+                (demopage.folder(cy) / "showcase.json").write_text(listed if isinstance(listed, str) else json.dumps(listed))
+            with contextlib.redirect_stderr(said):
+                return demopage.demo(cy, list(fs), demopage.from_folder), said.getvalue()
+
+    def test_a_presented_ticket_is_not_also_listed(self):
+        feature = {"tickets": ["T-822"], "name": "two dreams", "feature": "Two dreams", "lead": "NAME", "lane": "game",
+                   "with": [], "shows": [], "lines": [], "audio": "T-822.mp3"}
+        shown = {"ticket": "T-822", "title": "Two dreams", "lane": "game"}
+        other = {"ticket": "E-70", "title": "THE MACHINES", "lane": "hub"}
+        html = self.built({"also": [shown, other]}, [feature])[0]
+        listed = html.split('<section class="also"')[1]
+        self.assertIn("E-70", listed); self.assertNotIn("T-822", listed); self.assertNotIn("<h3>game</h3>", listed)
+        self.assertNotIn("Also finished", self.built({"also": [shown]}, [feature])[0])
+
+    def test_a_bad_entry_is_skipped(self):
+        html, said = self.built({"also": ["T-1", None, {"title": "no ticket"}, {"ticket": "T-2"},
+                                          {"ticket": 3, "title": "a number"}, {"ticket": "E-70", "title": "THE MACHINES"}]})
+        listed = html.split('<section class="also"')[1]
+        self.assertIn("<h3>No channel</h3>", listed); self.assertIn("E-70", listed)
+        self.assertEqual((listed.count("<li>"), said), (1, ""))
+
+    def test_a_broken_list_is_said_and_carried_past(self):
+        for broken in ("{not json", [], {"also": "T-1"}, {}):
+            html, said = self.built(broken)
+            self.assertNotIn("Also finished", html, broken)
+            self.assertEqual(said.count("\n"), 1, broken); self.assertIn("showcase.json", said, broken)
+        self.assertEqual(self.built(None)[1], "")
+
+    def test_no_cycle_before_the_first(self):
+        self.assertEqual(demopage.cycles(tk.frm_cycle(0)["start"] - datetime.timedelta(days=1)), [])
 
     def test_a_cycle_without_the_list_is_as_before(self):
         cy = tk.frm_named("R1C1F")

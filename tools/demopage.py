@@ -151,19 +151,28 @@ def section(d, words, link):
 
 
 def also(cy):
-    """What showcase.json lists as also finished (T-930), or [] where there is no such list."""
+    """What showcase.json lists as also finished (T-930), or [] where there is no such list; a broken one is said."""
+    f = folder(cy) / "showcase.json"
     try:
-        got = json.loads((folder(cy) / "showcase.json").read_text(encoding="utf-8"))["also"]
-    except (OSError, ValueError, KeyError, TypeError):
+        got = json.loads(f.read_text(encoding="utf-8"))["also"]
+    except FileNotFoundError:
         return []
-    return got if isinstance(got, list) else []
+    except (OSError, ValueError, KeyError, TypeError):
+        got = None
+    if not isinstance(got, list):
+        print(f"{f}: not a list of what was also finished; the page is made without it", file=sys.stderr)
+        return []
+    return got
 
 
-def finished(cy):
-    """The list at the foot of a demo, by channel in the list's order, those with none last; "" where there is no list."""
+def finished(cy, shown=()):
+    """The list at the foot of a demo, by channel in the list's order, those with none last; "" where there is nothing to
+    list. A ticket in `shown` is a feature above and is not listed; an entry without its ticket and title is skipped."""
     channels = {}
     for t in also(cy):
-        channels.setdefault(t["lane"], []).append(t)
+        if isinstance(t, dict) and isinstance(t.get("ticket"), str) and isinstance(t.get("title"), str) and t["ticket"] not in shown:
+            lane = t.get("lane")
+            channels.setdefault(lane if isinstance(lane, str) else None, []).append(t)
     if not channels:
         return ""
     out = ""
@@ -181,7 +190,8 @@ def demo(cy, fs, link, home=True):
     retro = ' &middot; <a href="retro.html">The retro</a>' if home and (folder(cy) / "retro.html").exists() else ""
     return page(f"{cy['long']}: the demo",
                 f'{back}<h1>{x(cy["long"])}</h1>\n<p class="dates">{x(tk.frm_dates(cy))}{retro}</p>\n<nav>{nav}</nav>\n'
-                + "\n".join(section(d, words, link) for d in fs) + finished(cy), js=True)
+                + "\n".join(section(d, words, link) for d in fs)
+                + finished(cy, {t for d in fs for t in d["tickets"]}), js=True)
 
 
 def from_folder(path, here=False):
