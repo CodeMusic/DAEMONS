@@ -189,6 +189,7 @@ SKIPPED["eudaimonia_shots"] = "its write photographs a throwaway EUDAIMONIA in C
 #  report reads Redmine and EUDAIMONIA. tools/test_syncup.py is its check.
 ARGS["syncup"] = []
 SKIPPED["syncup"] = "its write is the day's SyncUp, made by THE METRONOME; tools/test_syncup.py checks it"
+SKIPPED["showcase"] = "its write is a cycle's list of what is presented, made by the session that makes the ShowCase; tools/test_showcase.py checks it"
 ARGS["oneone"] = []   # T-839: the same, for the week's 1:1s
 SKIPPED["oneone"] = "its write is the week's 1:1s, made by THE METRONOME; tools/test_oneone.py checks it"
 ARGS["parallax"] = ["--offline"]   # T-841: the year's PARALLAX plan, and what is due

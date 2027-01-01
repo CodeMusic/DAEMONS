@@ -26,6 +26,7 @@ import hashlib, json, os, re, subprocess, sys, urllib.request, wave
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
+import showcase
 import singsong
 import tickets
 sys.path.insert(0, os.path.join(singsong.COMPANION, "seer", "singing"))
@@ -145,8 +146,11 @@ def features(cy):
                     others.append(lane)
             key = tickets.cf(i).get("Ticket") or str(i["id"])
             title = re.sub(r"^%s\s+" % re.escape(key), "", i["subject"])
+            if showcase.SUBJECT.match(title):                # a ShowCase's own ticket is not one of its features
+                continue
             out.append({"ticket": key, "title": title, "lead": lead, "others": others[:2],
                         "about": i.get("description") or "", "notes": noted,
+                        "estimate": tickets.cf(i).get("Estimate") or "",
                         "commits": (tickets.cf(i).get("Commits") or "").split()})
     return out
 
