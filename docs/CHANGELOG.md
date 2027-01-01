@@ -5,6 +5,10 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.432 — 2027-01-01
+
+- **Two daemons who saw differently and land together** (T-677; the user, 2026-12-31, by multiple choice: double battles): 10 Open's convergence entry, home 2, built DRAFT. In a double battle a damaging routine strikes a fifth harder when its partner aimed at the same foe this turn after the two chose routines of different types the turn before. Never said; the chart untouched.
+
 ## v11.431 — 2026-12-31
 
 - **The bible catches up with ONE MIND in the game** (T-849, with T-820 and T-821; built and merged 2026-12-13 to 15): 4.9 now says the four feelings became eight moods and RESTLESS over each species' nature of five traits, that the SUMMARY's grid reads pleasantness and stirredness with the same sixteen lines, and that an older save carries across. Section 10: one Settled entry.
