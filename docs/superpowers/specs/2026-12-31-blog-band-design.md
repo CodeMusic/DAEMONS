@@ -186,15 +186,23 @@ one with the fewest parts. Each step ends with something the user can read, hear
 | 2 | *Built 2026-12-31.* The blog can be read as JSON and takes drafts at a door that cannot publish (the writer's design, 5) | its tests pass | daemons-blog |
 | 3 | *Built 2026-12-31.* **Recordings**: LANGMUSAI's voice, the reading tool, the player, the mark | the user hears a post on the blog | DAEMONS, daemons-blog |
 | 4 | `writer` joins the company; `tools/blog.py` (*built 2026-12-31; not deployed, and `writer` has no account yet: the writer design, section 7*). **First post, asked for by hand, all the way** | the user has published it | DAEMONS, daemons-eudaimonia |
-| 5 | **THE DESK and the types** (14, 15): the plan, the chat, asking for a post | a post asked for there arrives as a ticket | daemons-blog, DAEMONS |
-| 6 | **The whole post**: `plates`, `reader` and `checker` join; covers, checks; the four marks | a post arrives whole | all three |
-| 7 | **Planning**: `outward` and `inward` join, then the Dreamer and the Seer; the cycle's Challenge and its Waysteps | a cycle's post with nobody starting it | DAEMONS, daemons-eudaimonia |
-| 8 | **Letters** | a comment answered, all the way | daemons-blog |
+| 5 | *Built 2027-01-01, not deployed.* **THE DESK and the types** (14, 15): the plan, the chat, asking for a post | a post asked for there arrives as a ticket | daemons-blog, DAEMONS |
+| 6 | *Built 2027-01-01, not deployed; no seat filled.* **The whole post**: `plates`, `reader` and `checker` join; covers, checks; the four marks | a post arrives whole | all three |
+| 7 | *Built 2027-01-01, not deployed; no seat filled.* **Planning**: `outward` and `inward` join, then the Dreamer and the Seer; the cycle's Challenge and its Waysteps | a cycle's post with nobody starting it | DAEMONS, daemons-eudaimonia |
+| 8 | *Built 2027-01-01, not deployed; off.* **Letters** | a comment answered, all the way | daemons-blog |
 | 9 | Guests, margin notes as a step, suggestions shown old beside new | a guest's post is live | daemons-blog, DAEMONS |
 | 10 | Approval by permission, **after T-781** (section 5) | each rule in section 5 is refused when broken | daemons-blog |
 
 *Steps 5 to 8 were asked for together by the user, 2027-01-01. Step 9 waits for a first guest. Step 10 waits for T-781, as
 section 5 says: built sooner, its permission would rest on keys any session can read.*
+
+**As built, where it differs from sections 4 and 8:**
+
+- The cycle's post is opened once `outward` or `inward` is seated, and the user picks among three ideas from the plan in the ticket that holds the words.
+- The Dreamer and the Seer are not a step of their own: `writer` runs `tools/editorial.py dream` with the two briefs, and the concepts go on the plan.
+- The five channels are named on the site and wait, *not seated yet*, in no Field, no meeting and no pay. Each is seated on its Field's page once it has its key.
+- A post holds one picture, its cover. A diagram is the cover, or waits for a later step.
+- The pages to read first are `docs/voice/feeds.md`, which the user fills, and `docs/voice/plates.md`, which says how the pictures look.
 
 A channel joins as the writer's design, section 7, describes, order included: named in both repositories first, then deployed,
 then moved on THE COMPANY's page to its Field, and only then woken.
@@ -229,7 +237,7 @@ A page of the blog, `/desk/`, that only the signed-in author sees. Four parts:
 - **LETTERS** (section 9).
 
 **How a request becomes work.** The blog is a public web server, so it holds no key to PRAXIS and cannot make a ticket.
-It keeps the request. `tools/editorial.py requests`, run by THE METRONOME's half-hourly round with LANGMUSAI's own keys, fetches it, files
+It keeps the request. `tools/editorial.py round`, run by THE METRONOME's half-hourly round with LANGMUSAI's own keys, fetches it, files
 the ticket as `writer` and tells the blog its number. A request can be taken back until then.
 
 **What the chat knows is what it is given**: the plan, the types, the requests and the titles of what is published. It says when it

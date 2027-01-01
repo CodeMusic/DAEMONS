@@ -135,7 +135,7 @@ class Tool(unittest.TestCase):
         out = self.run_it("draft", "--title", "T", "--file", str(self.dir / "d.md"), "--sources", str(self.dir / "s.json"), "--ticket", "T-1")
         method, path, key, body = self.asked[0]
         self.assertEqual((method, path, key), ("POST", "/api/drafts", "Bearer wkey"))
-        self.assertEqual(json.loads(body), {"title": "T", "body_md": "words", "type": "daemon", "ticket": "T-1", "sources": [{"title": "a"}]})
+        self.assertEqual(json.loads(body), {"title": "T", "body_md": "words", "type": "", "ticket": "T-1", "sources": [{"title": "a"}]})
         self.assertNotIn("wkey", out)
 
     def test_the_one_reader_reads_a_waiting_draft_with_its_sources(self):
@@ -150,6 +150,35 @@ class Tool(unittest.TestCase):
         self.assertNotIn("rkey", out)
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             self.run_it("read")
+
+    def test_the_plan_a_check_and_a_cover(self):
+        env = self.dir / "blog.env"
+        env.write_text(env.read_text() + "BLOG_READER_KEY=rkey\n")
+        self.answer = (200, {"types": [{"slug": "psychology", "name": "Psychology", "blurb": "Minds.", "guests": False}, {"slug": "daemon", "name": "Daemon entry", "blurb": "x", "guests": True}],
+                             "requests": [], "ideas": [{"id": 1, "title": "Loops", "about": "why", "type": "psychology", "note": "Shorter."}], "let_go": [{"title": "Old", "note": ""}]})
+        out = self.run_it("desk")
+        for says in ("psychology: Psychology. Minds.", "(For guests.)", "Loops: why (Psychology) The user says: Shorter.", "- Old"):
+            self.assertIn(says, out)
+        (self.dir / "f.json").write_text('[{"kind": "must", "why": "w"}]')
+        self.answer = (201, {"must": 1, "suggest": 0})
+        self.assertIn("not passed", self.run_it("check", "4", "--mark", "m", "--findings", str(self.dir / "f.json"), "--by", "PROOF"))
+        self.assertEqual((self.asked[1][:3], json.loads(self.asked[1][3])), (("PUT", "/api/checks/4", "Bearer rkey"), {"mark": "m", "by": "PROOF", "findings": [{"kind": "must", "why": "w"}]}))
+        self.answer = (201, {"id": 2, "entry": 4, "state": "waiting"})
+        self.run_it("cover", "4", "--alt", "A door", "--paint", "a door at dusk")
+        self.assertEqual((self.asked[2][:2], json.loads(self.asked[2][3])), (("POST", "/api/covers/4"), {"prompt": "a door at dusk", "alt": "A door"}))
+        (self.dir / "c.png").write_bytes(b"png")
+        self.run_it("cover", "4", "--alt", "A door & a cat", "--file", str(self.dir / "c.png"))
+        self.assertEqual(self.asked[3][1::2], ("/api/covers/4?alt=A+door+%26+a+cat", b"png"))
+        for bad in (["--paint", "x"], ["--alt", "a"], ["--alt", "a", "--paint", "x", "--file", "y"]):
+            with self.assertRaises(SystemExit):
+                self.run_it("cover", "4", *bad)
+        self.answer = (200, {"file": "4-2.webp", "alt": "A door", "state": "waiting", "picture": "cG5n"})
+        self.run_it("cover", "4", "--keep", str(self.dir / "look"))
+        self.assertEqual((self.dir / "look.webp").read_bytes(), b"png")
+
+    def test_mine_says_what_each_lacks(self):
+        self.answer = (200, {"drafts": [{"id": 4, "state": "waiting", "title": "T", "ticket": "T-1", "whole": {"words": True, "check": False, "cover": False, "reading": False}}]})
+        self.assertIn("has words; lacks check, cover, reading", self.run_it("mine"))
 
     def test_the_blogs_reason_is_given(self):
         self.answer = (409, {"error": "That draft is the author's now."})

@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import metronome as m  # noqa: E402
 import reviews  # noqa: E402
 import testhome  # noqa: E402
+import tickets as tk  # noqa: E402
 
 HOME = None   # this file's own home, while its tests run (setUpModule)
 
@@ -356,13 +357,20 @@ class Pull(unittest.TestCase):   # T-895
         own = lambda lane, kind="ready": m.brief(m.candidate(kind, lane, issue("T-1", lane), "k"))   # noqa: E731
         for kind in ("ready", "answer"):
             b = own("writer", kind)
-            for says in ("You are lane writer's agent", "You are LANGMUSAI", "draft --ticket T-1", "nothing you do publishes", "ask T-1 --lane writer"):
+            for says in ("You are lane writer's agent", "You are LANGMUSAI", "blog.py draft --ticket", "nothing you do publishes", "ask T-1 --lane writer"):
                 self.assertIn(says, b)
             self.assertNotIn("{", b)
         self.assertNotIn("LANGMUSAI", own("docs"))
         tool = (Path(m.__file__).parent / "blog.py").read_text(encoding="utf-8")
-        for word in set(re.findall(r"blog\.py ([a-z]+)", own("writer"))):
-            self.assertIn(f'"{word}"', tool)   # the brief names no command the tool has not got
+        for lane in tk.BLOG_LANES:
+            b = own(lane)
+            self.assertIn(f"You are lane {lane}'s agent", b)
+            self.assertIn("without `--branch`", b)
+            self.assertIn("never go in a ticket or a commit", b)
+            self.assertNotRegex(b, r"\{(lane|ticket|title|kind|why|branch)\}")
+            self.assertEqual("search the open web and read pages" in b, lane == "outward")
+            for word in set(re.findall(r"blog\.py ([a-z]+)", b)):
+                self.assertIn(f'"{word}"', tool)   # the brief names no command the tool has not got
 
     def test_not_before_the_mondays_plan_is_in(self):
         self.assertFalse(m.settled("R1C2F", state()))

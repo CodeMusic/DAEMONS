@@ -39,7 +39,7 @@ are daemons and the type chart is an argument about consciousness. **Design is w
   a **job***, and an item moves across the moment it stops being a decision. **A request becomes a ticket the moment
   it would otherwise live only in a conversation.** Ids are permanent; a closed ticket keeps its commit, never deleted.
   **Every session works as its lane** (game, story, audio, art, app, hub, esp32, pi-zero, playground, body, docs, ops, writer, and
-  hermes, which is Hermes's own and opens tickets only; the
+  the blog's others, checker, plates, reader, outward and inward, once the user seats them, and hermes, which is Hermes's own and opens tickets only; the
   keys are in `~/.redmine.env`):
   ```sh
   python3 tools/tickets.py mine --lane game                 # your lane's open tickets, most important first
