@@ -167,6 +167,49 @@ class Tool(unittest.TestCase):
             self.run_it("mine")
         self.assertEqual(len(self.asked), 1)
 
+    def reader_key(self):
+        env = self.dir / "blog.env"
+        env.write_text(env.read_text() + "BLOG_READER_KEY=rkey\n")
+
+    def test_an_archive_post_is_read_by_langmusai_and_says_so(self):
+        self.reader_key()
+        self.answer = (201, {"kind": "archive", "id": 40, "title": "Balance", "voice": "author", "own": False, "by": "LANGMUSAI",
+                             "text": "Words of the past.", "mark": "abc", "state": "waiting"})
+        out = self.run_it("reading", "archive/40")
+        self.assertEqual(self.asked[0][:3], ("GET", "/api/aloud/archive/40", "Bearer rkey"))
+        self.assertIn("Read by LANGMUSAI, its own voice", out)
+
+        def record(title, text, number, out, name, say):
+            Path(out).write_bytes(b"ID3" + b"x" * 2000)
+            self.assertEqual((number, name), (blog.READER, "LANGMUSAI"))
+            return 61.0
+        with mock.patch("readpost.record", record):
+            out = self.run_it("reading", "archive/40", "--record")
+        method, path, key, body = self.asked[-1]
+        self.assertEqual((method, key), ("PUT", "Bearer rkey"))
+        self.assertTrue(path.startswith("/api/readings/archive/40?"))
+        self.assertIn("by=daemon%3A399", path)
+        self.assertIn("mark=abc", path)
+        self.assertIn("61 seconds", out)
+
+    def test_a_daemons_own_post_is_read_in_its_own_voice(self):
+        self.reader_key()
+        self.answer = (201, {"kind": "entry", "id": 3, "title": "T", "voice": "daemon:399", "own": True, "by": "LANGMUSAI", "text": "w", "mark": "m", "state": "waiting"})
+        with mock.patch("readpost.record", lambda title, text, number, out, name, say: (Path(out).write_bytes(b"ID3"), 30.0)[1]):
+            self.run_it("reading", "3", "--record")
+        self.assertTrue(self.asked[-1][1].startswith("/api/readings/3?"))
+
+    def test_what_is_due_is_listed_and_a_post_is_said_plainly(self):
+        self.reader_key()
+        self.answer = (200, {"every": False, "total": 1, "due": [{"kind": "entry", "id": 3, "title": "T", "by": "LANGMUSAI", "own": True, "chars": 900}]})
+        out = self.run_it("readings", "--most", "2")
+        self.assertEqual(self.asked[0][:2], ("GET", "/api/readings/due?most=2"))
+        self.assertIn("only the daemons' own posts", out)
+        self.assertIn("entry/3  T", out)
+        with self.assertRaisesRegex(SystemExit, "not a post"):
+            blog.target("drafts/3")
+        self.assertEqual(blog.target("archive/40"), ("archive", 40))
+
     def test_an_address_is_quoted(self):
         self.answer = (200, {"title": "t", "date": "2021-01-01T", "by": "x", "text": "y"})
         self.run_it("read", "seeing-sharp/a?b")

@@ -10,6 +10,8 @@
     python3 tools/blog.py mine                                                   # its drafts, and how each stands
     python3 tools/blog.py withdraw 12
     python3 tools/blog.py reading 12 [--record] [--keep OUT.mp3]                  # what would be said; --record records and brings it
+    python3 tools/blog.py reading archive/40 [--record]                          # an archive post, read by LANGMUSAI (T-939)
+    python3 tools/blog.py readings [--most 5] [--record]                         # what waits for its reading; --record reads them, one at a time
 
 The sources are a JSON list of {"title", "url", "note"}, one for each thing the draft claims. The address and the keys come
 from ~/.blog.env (BLOG_URL, BLOG_WRITER_KEY, BLOG_READER_KEY; 0600, outside every repo), made by the user at /names/. A key is
@@ -123,21 +125,59 @@ def brief(days=14, today=None, root=ROOT):
         "## What each project is", "", *[f"- {name}: {shorter(what, 260)}  {url}" for name, url, what in rows if name in PUBLIC]])
 
 
+READER = 399   # LANGMUSAI reads aloud whatever no daemon wrote: the author's own posts and the archive (T-939)
+
+
+def target(spec):
+    """"12" is a post of the blog, "archive/40" a post of the archive."""
+    kind, _, n = str(spec).rpartition("/")
+    if kind not in ("", "entry", "archive") or not n.isdigit():
+        raise SystemExit(f"blog: {spec!r} is not a post: say 12, or archive/40.")
+    return kind or "entry", int(n)
+
+
 def reading(a):
+    kind, n = target(a.id)
+    record_one(kind, n, record=a.record, keep=a.keep)
+
+
+def record_one(kind, n, record=True, keep=None, say=print):
     import bookaudio as ba
     import readpost
-    e = call("GET", f"/api/drafts/{a.id}", "BLOG_READER_KEY")
-    number = int(e["voice"].split(":")[1])
-    if not a.record:
-        print("\n\n".join(readpost.lines(e["title"], e["text"])))
-        print(f"\n[{e['by']}, {'its own voice' if number in ba.DAEMON_VOICE else 'NO VOICE YET'}. --record records it and brings it to the blog.]")
+    e = call("GET", f"/api/aloud/{kind}/{n}", "BLOG_READER_KEY")
+    number = int(e["voice"].split(":")[1]) if e["own"] else READER
+    name = e["by"] if e["own"] else "LANGMUSAI"
+    if not record:
+        say("\n\n".join(readpost.lines(e["title"], e["text"])))
+        say(f"\n[Read by {name}, {'its own voice' if number in ba.DAEMON_VOICE else 'NO VOICE YET'}. --record records it and brings it to the blog.]")
         return
     with tempfile.TemporaryDirectory(prefix="daemons-post-") as work:
-        out = Path(a.keep or f"{work}/post.mp3")
-        seconds = readpost.record(e["title"], e["text"], number, out, name=e["by"])
-        r = call("PUT", f"/api/readings/{a.id}?" + urllib.parse.urlencode({"mark": e["mark"], "seconds": round(seconds)}), "BLOG_READER_KEY",
+        out = Path(keep or f"{work}/post.mp3")
+        seconds = readpost.record(e["title"], e["text"], number, out, name=name, say=say)
+        where = f"/api/readings/{'archive/' if kind == 'archive' else ''}{n}?"
+        r = call("PUT", where + urllib.parse.urlencode({"mark": e["mark"], "seconds": round(seconds), "by": f"daemon:{number}"}), "BLOG_READER_KEY",
                  out.read_bytes(), "audio/mpeg")
-    print(f"{e['by']} reads \"{e['title']}\": {seconds:.0f} seconds, {r['state']} for the user.")
+    say(f"{r['by']} reads \"{e['title']}\": {seconds:.0f} seconds, {r['state']} for the user.")
+
+
+def readings(a, say=print):
+    """What waits for its reading. With --record, each is read in turn; one that fails is named and the rest go on."""
+    r = call("GET", f"/api/readings/due?most={a.most}", "BLOG_READER_KEY")
+    only = "" if r["every"] else " (the blog reads only the daemons' own posts)"
+    say(f"{r['total']} waiting for a reading{only}:")
+    for x in r["due"]:
+        say(f"  {x['kind']}/{x['id']}  {x['title']}  ({x['by']}, {x['chars']} characters)")
+    if not a.record:
+        return
+    failed = 0
+    for x in r["due"]:
+        try:
+            record_one(x["kind"], x["id"], say=say)
+        except SystemExit as e:                  # a post changed or went meanwhile: the next may still be read
+            failed += 1
+            say(f"  {x['kind']}/{x['id']} not read: {e}")
+    if failed:
+        raise SystemExit(f"blog: {failed} of {len(r['due'])} not read.")
 
 
 def main(argv=None):
@@ -155,7 +195,8 @@ def main(argv=None):
     s = sub.add_parser("brief"); s.add_argument("--days", type=int, default=14)
     sub.add_parser("mine")
     s = sub.add_parser("withdraw"); s.add_argument("id", type=int)
-    s = sub.add_parser("reading"); s.add_argument("id", type=int); s.add_argument("--record", action="store_true"); s.add_argument("--keep")
+    s = sub.add_parser("reading"); s.add_argument("id"); s.add_argument("--record", action="store_true"); s.add_argument("--keep")
+    s = sub.add_parser("readings"); s.add_argument("--most", type=int, default=5); s.add_argument("--record", action="store_true")
     a = p.parse_args(argv)
     W = "BLOG_WRITER_KEY"
     if a.do == "ours":
@@ -181,9 +222,12 @@ def main(argv=None):
         print(f"draft {r['id']}: \"{r['title']}\", {r['state']}. Its number may go in the ticket; its words may not.")
     elif a.do == "mine":
         for x in call("GET", "/api/drafts", W)["drafts"]:
-            print(f"{x['id']}  {x['state']}  {x['title']}  {x['ticket']}")
+            lacks = [k for k, ok in (x.get("whole") or {}).items() if not ok]
+            print(f"{x['id']}  {x['state']}  {x['title']}  {x['ticket']}" + (f"  (still without: {', '.join(lacks)})" if lacks else ""))
     elif a.do == "withdraw":
         print(f"draft {call('DELETE', f'/api/drafts/{a.id}', W)['id']} withdrawn.")
+    elif a.do == "readings":
+        readings(a)
     else:
         reading(a)
 
