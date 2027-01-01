@@ -91,3 +91,9 @@ A local preview of the site's apps page: DAEVO's card with its logo and what is 
 The tvOS simulator's home screen: DAEVO's icon focused, and its Top Shelf picture with the wordmark
 
 ![1Jan2027 - C860 - DAEVO icon and Top Shelf - 17](1Jan2027%20-%20C860%20-%20DAEVO%20icon%20and%20Top%20Shelf%20-%2017.png)
+
+### 1Jan2027 - C868 - DAEVO try the hub again - 18
+
+The pairing screen in the simulator, a key still held: Try the hub again, focused
+
+![1Jan2027 - C868 - DAEVO try the hub again - 18](1Jan2027%20-%20C868%20-%20DAEVO%20try%20the%20hub%20again%20-%2018.png)
