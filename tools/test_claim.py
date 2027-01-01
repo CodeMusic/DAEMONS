@@ -16,6 +16,10 @@ class Claim(unittest.TestCase):
         self.assertEqual(tk.claimed(P, "T-1", READY, {"id": 12, "login": "lane-writer"}, None),
                          ({"assigned_to_id": 12}, "Claimed by lane-writer."))
 
+    def test_nor_does_any_channel_of_the_blog(self):
+        for lane in tk.BLOG_LANES:
+            self.assertEqual(tk.claimed(P, "T-1", READY, {"id": 9, "login": f"lane-{lane}"}, None)[0], {"assigned_to_id": 9})
+
     def test_every_other_lane_names_one(self):
         game = {"id": 3, "login": "lane-game"}
         with self.assertRaises(SystemExit):

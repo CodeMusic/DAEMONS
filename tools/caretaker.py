@@ -47,7 +47,7 @@ SONG = "http://127.0.0.1:8001"
 CACHES = (("Library/Caches/CocoaPods", "pod"), ("Library/Caches/org.swift.swiftpm", "xcodebuild|swift-build|Xcode"),
           ("Library/Caches/Homebrew", "brew"), ("Library/Caches/pip", "pip|pip3"), (".npm/_cacache", "npm|npx"),
           (".cache/uv", "uv|uvx"), ("Library/Developer/Xcode/DerivedData", "xcodebuild|Xcode"))
-LANES = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub", "writer")      # metronome.py's DESK
+LANES = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub", "writer", "checker", "plates", "reader", "outward", "inward")      # metronome.py's DESK
 LANE_TREE = re.compile(rf"lane-|({'|'.join(LANES)})-[A-Z]-\d")                      # lane-game-C-222, or hub-T-711
 PRIVATE = re.compile(r"backup.?code|recovery|passw|secret|credential|private.?key|\.(pem|p12|p8|key|kdbx|env|mobileprovision)$", re.I)
 UNFINISHED = re.compile(r"\.(download|crdownload|part|partial)$", re.I)

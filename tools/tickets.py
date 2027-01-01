@@ -734,7 +734,7 @@ def show(rm, key):
     import waysteps
     for line in waysteps.ties(rm, key, i):   # T-897
         print(line)
-    print("  " + (i.get("description") or "")[:600])
+    print("  " + (i.get("description") or "")[:2400])
     for j in [j for j in i.get("journals", []) if j.get("notes")][-3:]:
         print(f"  -- {j['user']['name']}, {j['created_on'][:10]}: {j['notes'][:200]}")
     print(f"  {rm.url}/issues/{i['id']}")
@@ -1043,11 +1043,15 @@ def needs_cutover(what):
                          f"would undo it. Claim and close in TODO.md as before ({TRUTH} says {truth()!r}).")
 
 
+# THE EDITORIAL BAND: each works its own tickets only, on the blog, and none is on a branch
+BLOG_LANES = ("writer", "checker", "plates", "reader", "outward", "inward")
+
+
 def claimed(p, key, i, me, branch):
-    """What `claim` changes, and its note. A post for the blog is on no branch (tools/metronome_writer.md), so writer may leave it out."""
+    """What `claim` changes, and its note. A post for the blog is on no branch (tools/metronome_writer.md), so its channels may leave it out."""
     if i["status"]["name"] == "In progress" and (i.get("assigned_to") or {}).get("id") != me["id"]:
         raise SystemExit(f"{key} is already In progress for {i['assigned_to']['name']}")
-    if not branch and me["login"] != "lane-writer":
+    if not branch and me["login"] not in [f"lane-{l}" for l in BLOG_LANES]:
         raise SystemExit("claim: name the branch the work is on, with --branch")
     change = {"assigned_to_id": me["id"]}
     if branch:

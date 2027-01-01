@@ -31,7 +31,8 @@ STATE = Path.home() / ".cache" / "daemons" / "presence"
 ENV = Path(os.environ.get("REDMINE_ENV") or Path.home() / ".redmine.env")
 URL = os.environ.get("EUDAIMONIA_URL", "http://roverbyteseer:4741").rstrip("/")
 EVERY = 60          # seconds between two "working" beats of one session; a change of beat is always sent
-LANES = {"game", "story", "audio", "art", "app", "hub", "esp32", "pi-zero", "playground", "body", "docs", "ops", "writer"}
+LANES = {"game", "story", "audio", "art", "app", "hub", "esp32", "pi-zero", "playground", "body", "docs", "ops", "writer",
+         "checker", "plates", "reader", "outward", "inward"}
 BEATS = {"UserPromptSubmit": "working", "PostToolUse": "working", "Stop": "waiting", "SessionEnd": "ended"}
 SAYS_LANE = re.compile(r"tickets\.py\b[^\n|;&]*?--lane[= ]+([a-z0-9-]+)")
 
