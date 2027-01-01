@@ -155,6 +155,9 @@ report says why. STOP, working hours and low space hold a ceremony back as they 
   through review and a Conductor's signature as any change. The user merges it, or AUTO MERGE does.
 - Only a Claude channel makes one, since a session must check the words; a Conductor worked by another harness is
   passed over. The ShowCase's own ticket is not one of its features.
+- *Our call, found while planning*: a cycle finishes about thirty tickets (R2C1F), so each channel presents at most
+  **two** (DRAFT): those with pictures first, then the largest estimate. The rest are listed on the page as ALSO
+  FINISHED, with no recording. The maker may present others by naming them.
 - `demopage.py` and the site's page pattern learn LATENT cycles, which have no ShowCase page today.
 
 **Who hosts** decides only its opening and closing:
