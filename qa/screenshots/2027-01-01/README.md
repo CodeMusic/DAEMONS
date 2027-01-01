@@ -55,3 +55,9 @@ A film's FILE readout: HDR10 with its mastering nits
 A film's FILE readout: HDR10+
 
 ![1Jan2027 - C860 - DAEVO film HDR10 plus - 9](1Jan2027%20-%20C860%20-%20DAEVO%20film%20HDR10%20plus%20-%209.png)
+
+### 1Jan2027 - T929 - THE DESK on THE BLOG - 10
+
+THE DESK with test data: what is being written and its four marks, ideas for later, asking for a post, talking with LANGMUSAI, and letters.
+
+![1Jan2027 - T929 - THE DESK on THE BLOG - 10](1Jan2027%20-%20T929%20-%20THE%20DESK%20on%20THE%20BLOG%20-%2010.png)
