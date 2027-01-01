@@ -67,3 +67,9 @@ THE DESK with test data: what is being written and its four marks, ideas for lat
 A Field's page with the blog's five channels waiting, on a test site. SEAT IT HERE works once a channel has its daemon and key.
 
 ![1Jan2027 - T929 - channels not seated yet - 11](1Jan2027%20-%20T929%20-%20channels%20not%20seated%20yet%20-%2011.png)
+
+### 1Jan2027 - C860 - DAEVO coming soon on the site - 12
+
+The site's apps page, a local preview: the COMING SOON part with DAEVO's card and four screens
+
+![1Jan2027 - C860 - DAEVO coming soon on the site - 12](1Jan2027%20-%20C860%20-%20DAEVO%20coming%20soon%20on%20the%20site%20-%2012.jpg)
