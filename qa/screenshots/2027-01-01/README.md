@@ -97,3 +97,15 @@ The tvOS simulator's home screen: DAEVO's icon focused, and its Top Shelf pictur
 The pairing screen in the simulator, a key still held: Try the hub again, focused
 
 ![1Jan2027 - C868 - DAEVO try the hub again - 18](1Jan2027%20-%20C868%20-%20DAEVO%20try%20the%20hub%20again%20-%2018.png)
+
+### 1Jan2027 - C870 - the DAEVO card on PLACES - 19
+
+C-870: the DAEVO card on the companion app's PLACES tab, against a scratch hub with a made-up save: two TVs' sofas, at desktop and phone widths. Every word is a draft.
+
+![1Jan2027 - C870 - the DAEVO card on PLACES - 19](1Jan2027%20-%20C870%20-%20the%20DAEVO%20card%20on%20PLACES%20-%2019.jpg)
+
+### 1Jan2027 - C870 - the DAEVO card on PLACES - 20
+
+C-870: the DAEVO card on the companion app's PLACES tab, against a scratch hub with a made-up save: two TVs' sofas, at desktop and phone widths. Every word is a draft.
+
+![1Jan2027 - C870 - the DAEVO card on PLACES - 20](1Jan2027%20-%20C870%20-%20the%20DAEVO%20card%20on%20PLACES%20-%2020.jpg)
