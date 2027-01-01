@@ -9,6 +9,7 @@ A demo is made from what demoaudio.py (T-649) left in the cycle's folder, a .jso
 plays, the pictures and slides change by its timestamps, and the words are under it. Only words a session checked are
 shown. The pages are public and read-only; feedback, Submit and "Ask about this feature" are EUDAIMONIA's (E-27, E-28).
 """
+import datetime
 import html
 import json
 import re
@@ -91,7 +92,7 @@ def page(title, body, js=""):
 
 
 def folder(cy):
-    return FRM / f"{cy['name']} {'Horizon' if cy['name'].endswith('H') else 'Forward'}"
+    return tk.frm_folder(cy, ROOT)
 
 
 def features(cy):
@@ -149,6 +150,39 @@ def section(d, words, link):
             f'<ul class="said">{said}</ul>\n</section>')
 
 
+def also(cy):
+    """What showcase.json lists as also finished (T-930), or [] where there is no such list; a broken one is said."""
+    f = folder(cy) / "showcase.json"
+    try:
+        got = json.loads(f.read_text(encoding="utf-8"))["also"]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, KeyError, TypeError):
+        got = None
+    if not isinstance(got, list):
+        print(f"{f}: not a list of what was also finished; the page is made without it", file=sys.stderr)
+        return []
+    return got
+
+
+def finished(cy, shown=()):
+    """The list at the foot of a demo, by channel in the list's order, those with none last; "" where there is nothing to
+    list. A ticket in `shown` is a feature above and is not listed; an entry without its ticket and title is skipped."""
+    channels = {}
+    for t in also(cy):
+        if isinstance(t, dict) and isinstance(t.get("ticket"), str) and isinstance(t.get("title"), str) and t["ticket"] not in shown:
+            lane = t.get("lane")
+            channels.setdefault(lane if isinstance(lane, str) else None, []).append(t)
+    if not channels:
+        return ""
+    out = ""
+    for lane in sorted(channels, key=lambda lane: not lane):
+        items = "".join(f'<li><a href="{SITE}{x(t["ticket"])}">{x(t["ticket"])}</a> {x(t["title"])}</li>' for t in channels[lane])
+        out += f'<h3>{x(lane or "No channel")}</h3><ul>{items}</ul>'   # "No channel" is DRAFT
+    # "Also finished" is DRAFT; styled here, so a page with no list is byte for byte as it was
+    return f'\n<section class="also" style="margin-top:2.6rem"><h2>Also finished</h2>{out}</section>'
+
+
 def demo(cy, fs, link, home=True):
     words = descriptions()
     nav = "".join(f'<a href="#{d["tickets"][0]}">{x(d["name"])}</a>' for d in fs)
@@ -156,23 +190,19 @@ def demo(cy, fs, link, home=True):
     retro = ' &middot; <a href="retro.html">The retro</a>' if home and (folder(cy) / "retro.html").exists() else ""
     return page(f"{cy['long']}: the demo",
                 f'{back}<h1>{x(cy["long"])}</h1>\n<p class="dates">{x(tk.frm_dates(cy))}{retro}</p>\n<nav>{nav}</nav>\n'
-                + "\n".join(section(d, words, link) for d in fs), js=True)
+                + "\n".join(section(d, words, link) for d in fs)
+                + finished(cy, {t for d in fs for t in d["tickets"]}), js=True)
 
 
 def from_folder(path, here=False):
     return quote(path) if here else "../../" + quote(path)
 
 
-def cycles():
-    """Every cycle with a demo or a retro to show, oldest first, and the one after them."""
-    out, n = [], 0
-    while cy := tk.frm_cycle(n):
-        d = folder(cy)
-        if not d.exists():
-            break
-        out.append(cy)
-        n += 1
-    return out
+def cycles(today=None):
+    """Every cycle up to the one running on today whose folder is there, oldest first."""
+    now = tk.frm_cycle_on(today or datetime.date.today())
+    every = (tk.frm_cycle(n) for n in range(now["n"] + 1)) if now else ()
+    return [cy for cy in every if folder(cy).exists()]
 
 
 def index(made):
