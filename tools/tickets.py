@@ -1043,6 +1043,18 @@ def needs_cutover(what):
                          f"would undo it. Claim and close in TODO.md as before ({TRUTH} says {truth()!r}).")
 
 
+def claimed(p, key, i, me, branch):
+    """What `claim` changes, and its note. A post for the blog is on no branch (tools/metronome_writer.md), so writer may leave it out."""
+    if i["status"]["name"] == "In progress" and (i.get("assigned_to") or {}).get("id") != me["id"]:
+        raise SystemExit(f"{key} is already In progress for {i['assigned_to']['name']}")
+    if not branch and me["login"] != "lane-writer":
+        raise SystemExit("claim: name the branch the work is on, with --branch")
+    change = {"assigned_to_id": me["id"]}
+    if branch:
+        change["custom_fields"] = [{"id": p["fields"]["Branch"], "value": branch}]
+    return change, f"Claimed by {me['login']}{f' on {branch}' if branch else ''}."
+
+
 def update(rm, key, issue, note):
     p, i = find(rm, key)
     issue = dict(issue)
@@ -2005,7 +2017,7 @@ def main():
             x.add_argument("--to", help="the channel to give it to")
             x.add_argument("--priority", choices=("Low", "Normal", "High", "Urgent"), help="C-767: how much it matters")
         if name == "claim":
-            x.add_argument("--branch", required=True)
+            x.add_argument("--branch", help="the branch the work is on; only writer may leave it out, a post having none")
         if name in ("close", "review"):
             x.add_argument("--commit", required=name == "review", action="append", default=[] if name == "close" else None,
                            help="repo@sha; more than once for several")
@@ -2168,12 +2180,9 @@ def main():
         if a.cmd == "close" and a.no_commit and not a.reason:
             raise SystemExit("close --no-commit: say why with --reason")
         if a.cmd == "claim":
-            if i["status"]["name"] == "In progress" and (i.get("assigned_to") or {}).get("id") != me["id"]:
-                raise SystemExit(f"{key} is already In progress for {i['assigned_to']['name']}")
-            update(rm, key, {"status_id": statuses["In progress"], "assigned_to_id": me["id"],
-                             "custom_fields": [{"id": p["fields"]["Branch"], "value": a.branch}]},
-                   a.note or f"Claimed by {me['login']} on {a.branch}.")
-            print(f"{key}: In progress, {me['login']}, {a.branch}")
+            change, note = claimed(p, key, i, me, a.branch)
+            update(rm, key, change | {"status_id": statuses["In progress"]}, a.note or note)
+            print(f"{key}: In progress, {me['login']}{f', {a.branch}' if a.branch else ''}")
             return
         if a.cmd == "consult":
             return consult(rm, a, key, statuses)
