@@ -10,7 +10,7 @@
  "include/global.fieldmap.h WarpEvent": "ebf52b4ea61c",
  "include/global.h Pokedex": "f979203df190",
  "include/global.h SaveBlock1": "81eb6f058514",
- "include/global.h SaveBlock2": "1bac2afa9037",
+ "include/global.h SaveBlock2": "5ae36b209f04",
  "include/item.h Item": "ce29844d02b2",
  "include/list_menu.h ListMenu": "39b8e41d7b41",
  "include/list_menu.h ListMenuItem": "4c2d6832f002",
