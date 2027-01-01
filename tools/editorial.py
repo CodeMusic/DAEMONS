@@ -13,6 +13,7 @@ nothing is opened twice. It works as writer, on roverbyteseer. Every word DRAFT.
 """
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import re
@@ -144,6 +145,19 @@ def silent(issues, now):
             and tk.cf(i).get(waysteps.OF) in cycles and refinement.strip_id(i["subject"]).startswith("The words of ")]
 
 
+def alone(write, say=print):
+    """A round, unless one is still going: two at once could each open the same post."""
+    if not write:
+        return round_(False, say)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    with open(STATE.with_suffix(".lock"), "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return say("another round is still going")
+        round_(True, say)
+
+
 def round_(write, say=print, now=None):
     cycle = tk.frm_cycle_on()
     if not cycle:
@@ -236,7 +250,7 @@ def main(argv=None):
     sub.add_parser("round").add_argument("--write", action="store_true")
     sub.add_parser("dream").add_argument("ticket", type=tk.norm_key)
     a = p.parse_args(argv)
-    round_(a.write) if a.do == "round" else dream(a.ticket)
+    alone(a.write) if a.do == "round" else dream(a.ticket)
 
 
 if __name__ == "__main__":

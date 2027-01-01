@@ -174,6 +174,20 @@ class Cycle(unittest.TestCase):
         self.assertEqual(len(t.all), 8)
 
 
+    def test_two_rounds_are_never_at_once(self):
+        said, went = [], []
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(e, "STATE", Path(d) / "x" / "editorial.json"):
+            def inner(write, say):
+                went.append(write)
+                e.alone(True, said.append)
+            with mock.patch.object(e, "round_", inner):
+                e.alone(True, said.append)
+                self.assertEqual((went, said), ([True], ["another round is still going"]))
+            with mock.patch.object(e, "round_", lambda write, say: went.append("again")):
+                e.alone(True, said.append)
+            self.assertEqual(went, [True, "again"])
+
+
 class Dream(unittest.TestCase):
     def test_what_is_not_in_the_form_is_left_out(self):
         text = "Here:\nTITLE: **Loops** that lean\nABOUT: One.\nTwo.\nTYPE: psychology\n\nTITLE: B\nABOUT: C\nTYPE: made-up\nTITLE: third\nABOUT: x\nTYPE:"
