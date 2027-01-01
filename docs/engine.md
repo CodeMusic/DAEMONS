@@ -107,6 +107,28 @@ The biggest tenants after it:
 
 ---
 
+### A daemon's own record, and who owns its spare bits (T-849)
+
+**A daemon's mind lives inside its own 80-byte encrypted record, for 0 bytes of new save.** Nothing else may take
+these bits; the packing is `Mind_Pack` in `src/daemons_mind.c`, the reading and writing `src/daemons_mind_record.c`,
+and the companion's `pack.ts` holds the same layout.
+
+| where | bits | what it holds |
+|---|---|---|
+| the six contest bytes (cool to sheen) | 47 + 1 | the eight moods (base 21) and a stamp in 10-minute ticks; **beauty's top bit stays FEEBAS's** (T-471) |
+| `PokemonSubstruct0`'s filler | 15 + 1 | bit 0 is the GIFT's; bit 1 says the record is in this format; the rest is drift |
+| the five contest ribbon ranks | 15 | drift's last two bits, the held thought, how long it had been alone; 2 spare |
+| `unusedRibbons` bits 0 and 1 | 2 | the mind is the game's; which clock stamped it |
+
+- **A save from before it is converted a daemon at a time, at its next push, not when it is opened.** Reading an old
+  record works out the new values and writes nothing. *Seen on 2026-12-31 with a save made by the build before the
+  change: GLAD 60, SAD 30 and CALM -30 came out as glad 6, sad 3, afraid 3, and the other five records were untouched.*
+- **The record keeps whole points.** What a store rounds off waits in RAM (48 bytes) and is lost on a reset.
+- **`make mind-test`** runs the core on this machine against the companion's own cases, in about a second. Run it
+  after any change to `daemons_mind.c`; `tools/mind_port.py --write` brings the cases across.
+
+---
+
 ## 2. Where a variable lands, which is not where you would guess
 
 **This is the single most useful fact in this document.**

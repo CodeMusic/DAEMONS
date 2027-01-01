@@ -5,6 +5,12 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.431 — 2026-12-31
+
+- **The bible catches up with ONE MIND in the game** (T-849, with T-820 and T-821; built and merged 2026-12-13 to 15): 4.9 now says the four feelings became eight moods and RESTLESS over each species' nature of five traits, that the SUMMARY's grid reads pleasantness and stirredness with the same sixteen lines, and that an older save carries across. Section 10: one Settled entry.
+- `engine.md` gains the record's layout: which spare bits of a daemon are the mind's, FEEBAS's and the GIFT's.
+- Nothing was decided today; the decisions are the user's of 2026-12-09 and 2026-12-12.
+
 ## v11.430 — 2026-12-31
 
 - **Self-alignment over a run is decided and built, DRAFT** (T-676; the user, 2026-12-29, by multiple choice: slow, and it turns back): after about 50 battles it took part in with most of its routines in one type, a daemon's second type becomes that type; change the routines and the same count leans it again. The body (first type) never moves. Section 10's self-alignment question answered; 0.3's question waits on it being played.

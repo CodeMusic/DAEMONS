@@ -2,6 +2,7 @@
 
 html { font-size: 9.5pt; }
 body {
+  font-size: 1rem;  /* some pandocs print body text at 12pt of their own (T-849) */
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   line-height: 1.42; color: #16161a; max-width: none; margin: 0;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
