@@ -31,7 +31,17 @@ SINCE = "R2C1F"   # the first cycle whose ShowCase is made this way; none before
 
 def order(feature):
     """Ticket order, as demopage sorts: the game's first, then by number."""
-    return "TCEB".index(feature["ticket"][0]), int(re.sub(r"\D", "", feature["ticket"]))
+    key = feature["ticket"]
+    at = "TCEB".find(key[:1]) if key else -1   # a key with no such letter sorts after them
+    return at if at >= 0 else len("TCEB"), int(re.sub(r"\D", "", key) or 0)
+
+
+def points(estimate):
+    """An estimate as a number; 0 where it is none."""
+    try:
+        return float(estimate or 0)
+    except ValueError:
+        return 0.0
 
 
 def chosen(features, pictured, presents=PRESENTS):
@@ -42,7 +52,7 @@ def chosen(features, pictured, presents=PRESENTS):
             channels.setdefault(f["lead"], []).append(f)
     shown = []
     for own in channels.values():
-        shown += sorted(own, key=lambda f: (f["ticket"] not in pictured, -float(f["estimate"] or 0), order(f)))[:presents]
+        shown += sorted(own, key=lambda f: (f["ticket"] not in pictured, -points(f["estimate"]), order(f)))[:presents]
     return shown, sorted((f for f in features if f not in shown), key=order)
 
 
@@ -68,10 +78,12 @@ def previous(cy):
     return tk.frm_cycle(cy["n"] - 1) if cy["n"] else None
 
 
-def makers(fields, signers, workers):
-    """The Conductors' channels that may make a ShowCase, Field by Field: Claude works them, and none works alone."""
+def makers(fields, signers, workers, mode="every"):
+    """The Conductors' channels that may make a ShowCase, Field by Field: Claude works them, none works alone, and THE
+    METRONOME wakes them (`mode` is its setting: under "desk", only a desk channel)."""
     return [lane for field in fields for lane in signers.get(field, [])
-            if workers.get(lane, "claude") == "claude" and lane not in metronome.ALONE]
+            if workers.get(lane, "claude") == "claude" and lane not in metronome.ALONE
+            and (mode != "desk" or lane in metronome.DESK)]
 
 
 def turn(makers, made):
@@ -84,22 +96,28 @@ def has_page(cy):
     return (tk.frm_folder(cy) / "demo.html").exists()
 
 
+def key_of(issue):
+    return tk.cf(issue).get("Ticket") or ""
+
+
 def title_of(issue):
     """A ticket's title: its subject without its own id."""
-    return re.sub(r"^%s\s+" % re.escape(tk.cf(issue)["Ticket"] or ""), "", issue["subject"])
+    return re.sub(r"^%s\s+" % re.escape(key_of(issue)), "", issue["subject"])
 
 
 def finished(cy, rm):
     """Whether the cycle finished anything a ShowCase could show; a ShowCase's own ticket is not it."""
     for project in tk.PROJECT_OF.values():
         vid = rm.versions(project).get(cy["name"])
-        if vid and any(i["status"]["name"] in tk.DONE and not SUBJECT.match(title_of(i)) for i in rm.in_version(vid)):
+        if vid and any(i["status"]["name"] in tk.DONE and key_of(i) and not SUBJECT.match(title_of(i))
+                       for i in rm.in_version(vid)):
             return True
     return False
 
 
-def due(today, rm):
-    """What is to be done today about the last cycle's ShowCase: do is "open", "ready" or None, and why says why."""
+def due(today, rm, mode="every"):
+    """What is to be done today about the last cycle's ShowCase: do is "open", "ready" or None, and why says why.
+    `mode` is THE METRONOME's setting for the channels it wakes."""
     now = tk.frm_cycle_on(today)
     cy = now and previous(now)
     d = {"cycle": cy and cy["name"], "into": now and now["name"], "do": None, "why": None, "maker": None, "ticket": None}
@@ -115,11 +133,11 @@ def due(today, rm):
     if has_page(cy):
         return say(f"{cy['name']}'s page is there")
     earlier = [(m.group(1), i) for i in sorted(rm.issues("daemons"), key=lambda i: i["id"])
-               if (m := SUBJECT.match(title_of(i)))]
+               if key_of(i) and (m := SUBJECT.match(title_of(i)))]
     had = next((i for name, i in earlier if name == cy["name"]), None)
     no_version = f"{d['into']}, the running cycle, is not in the tracker yet"
     if had:
-        d.update(ticket=tk.cf(had)["Ticket"], maker=refinement.lane_of(had))
+        d.update(ticket=key_of(had), maker=refinement.lane_of(had))
         if had["status"]["name"] != "Backlog" or had.get("fixed_version"):
             return say(f"{d['ticket']} is its ticket already, {had['status']['name']}")
         if d["into"] not in rm.versions("daemons"):
@@ -129,10 +147,10 @@ def due(today, rm):
         return say(no_version)
     if not finished(cy, rm):
         return say(f"{cy['name']} finished nothing to show")
-    made = [refinement.lane_of(i) for _, i in earlier]
-    d["maker"] = turn(makers(org.FIELDS, org.SIGNERS, org.WORKERS), [lane for lane in made if lane])
+    made = [refinement.lane_of(i) for _, i in earlier]   # a cancelled one too: a skipped cycle is not made up for
+    d["maker"] = turn(makers(org.FIELDS, org.SIGNERS, org.WORKERS, mode), [lane for lane in made if lane])
     if not d["maker"]:
-        return say("no Conductor's channel that Claude works is known")
+        return say("no Conductor's channel that Claude works and THE METRONOME wakes is known")
     return say(f"{cy['name']} has no ShowCase, and it is channel {d['maker']}'s turn", "open")
 
 
@@ -158,8 +176,9 @@ def act(d, rm):
 def due_command(write):
     org.refresh()
     rm = tk.Redmine("ops")
-    d = due(datetime.date.today(), rm)
-    print(f"cycle: {d['cycle'] or '-'} (running: {d['into'] or '-'})")
+    mode = metronome.settings(rm).get("lanes", "desk")
+    d = due(datetime.date.today(), rm, mode)
+    print(f"cycle: {d['cycle'] or '-'} (running: {d['into'] or '-'}; channels woken: {mode})")
     if d["do"] == "open":
         plan = f"open its ticket for channel {d['maker']} and make it Ready"
     elif d["do"] == "ready":

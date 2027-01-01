@@ -46,6 +46,15 @@ class Chosen(unittest.TestCase):
         shown, also = s.chosen([f("T-1", lead=None)], {"T-1"})
         self.assertEqual((shown, [x["ticket"] for x in also]), ([], ["T-1"]))
 
+    def test_an_estimate_that_is_no_number_counts_as_none(self):
+        shown, _ = s.chosen([f("T-1", estimate="?"), f("T-2", estimate="1"), f("T-3")], set())
+        self.assertEqual([x["ticket"] for x in shown], ["T-2", "T-1"])
+
+    def test_a_key_with_no_letter_sorts_last(self):
+        every = [f("X-1"), f("12"), f("odd"), f(""), f("B-9"), f("T-2")]
+        self.assertEqual([x["ticket"] for x in sorted(every, key=s.order)],
+                         ["T-2", "B-9", "odd", "", "X-1", "12"])
+
     def test_a_showcases_own_title(self):
         self.assertEqual(s.SUBJECT.match("ShowCase R2C1F: what the cycle finished").group(1), "R2C1F")
         self.assertEqual(s.SUBJECT.match("ShowCase R3L: what").group(1), "R3L")
@@ -105,6 +114,11 @@ class Turn(Org):
 
     def test_conductors_claude_works_and_never_writer(self):
         self.assertEqual(s.makers(FIELDS, CONDUCTORS, {"app": "openrouter"}), ["game", "ops"])
+
+    def test_only_a_channel_the_metronome_wakes(self):
+        self.assertEqual(s.makers(FIELDS, CONDUCTORS, {}, "desk"), ["game", "ops"])   # app is no desk channel
+        for mode in ("every", "manual"):
+            self.assertEqual(s.makers(FIELDS, CONDUCTORS, {}, mode), ["game", "app", "ops"], mode)
 
     def test_never_made_first_then_longest_ago(self):
         self.assertEqual(s.turn(["game", "app", "ops"], []), "game")
@@ -171,6 +185,33 @@ class Due(Org):
     def test_the_turn_reads_earlier_tickets(self):
         had = issue("T-900", "Done", "R2C1F", lane="game", title="ShowCase R1C3H: what the cycle finished")
         self.assertEqual(s.due(DAY, Fake([had]))["maker"], "app")
+
+    def test_on_desk_channels_only_the_turn_passes_app_by(self):
+        had = issue("T-900", "Done", "R2C1F", lane="game", title="ShowCase R1C3H: what the cycle finished")
+        self.assertEqual(s.due(DAY, Fake([had]), mode="desk")["maker"], "ops")
+
+    def test_a_cancelled_showcase_counts_as_its_channels_turn(self):   # skipped, not handed on to it again
+        had = issue("T-900", "Cancelled", "R2C1F", lane="game", title="ShowCase R1C3H: what the cycle finished")
+        self.assertEqual(s.due(DAY, Fake([had]))["maker"], "app")
+
+    def test_an_issue_with_no_ticket_field(self):
+        bare = {**issue("T-900", "Done", title="ShowCase R2C1F: what the cycle finished"), "custom_fields": []}
+        d = s.due(DAY, Fake([bare]))                  # never the ShowCase's ticket
+        self.assertEqual((d["do"], d["ticket"]), ("open", None))
+        rm = Fake(done=1)
+        rm.in_version = lambda vid: [bare] if vid == 1 else []
+        self.assertIsNone(s.due(DAY, rm)["do"])       # nor finished work to show
+
+    def test_the_command_takes_the_schedulers_setting(self):
+        for settings, mode in (({"lanes": "every"}, "every"), ({}, "desk")):
+            said = io.StringIO()
+            with mock.patch.object(s.org, "refresh"), mock.patch.object(s.tk, "Redmine"), \
+                    mock.patch.object(s.metronome, "settings", return_value=settings), \
+                    mock.patch.object(s, "due", return_value={"cycle": "R2C1F", "into": "R2C2F", "do": None, "why": "w"}) as due, \
+                    contextlib.redirect_stdout(said):
+                s.due_command(False)
+            self.assertEqual(due.call_args[0][2], mode)
+            self.assertIn(mode, said.getvalue().splitlines()[0])
 
 
 class Act(Org):

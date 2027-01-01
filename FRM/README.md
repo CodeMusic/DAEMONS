@@ -615,8 +615,13 @@ needs a sign-in.
 ## Making a ShowCase (T-930; DRAFT)
 
 A **ShowCase** is the cycle's demo. At each cycle's end, where the cycle finished something, THE METRONOME opens its
-ticket, Ready in the running cycle, for a Field's Conductor in turn: a channel Claude works, and never `writer`. That
-channel's session makes it, from the repository's root:
+ticket, Ready in the running cycle, for a Field's Conductor in turn, of those whose channel Claude works and THE
+METRONOME wakes with nobody watching under its current setting (under *Desk channels only*, a Conductor's channel that
+is not a desk channel is left out of the turn); never `writer`. Under *Manual* it wakes a channel for a ShowCase's
+ticket only when the user has ticked that ticket, as for any other. The ticket is opened at Normal priority with an
+estimate of 5: among its channel's Ready work of the same priority it comes after the older tickets, and it counts as
+work in hand for its Field at GAMEPLAN. Raising its priority is how it is made sooner. That channel's session makes it,
+from the repository's root:
 
 ```
 1. python3 tools/showcase.py features CYCLE --write      what each channel presents (two at most), and the rest
@@ -624,18 +629,28 @@ channel's session makes it, from the repository's root:
 3. Read each <ticket>.json against its ticket and its commits, and correct it there.
 4. python3 tools/demoaudio.py CYCLE --checked T-… E-…    say which were read
 5. python3 tools/demoaudio.py CYCLE --write T-… E-…      record them
-6. python3 tools/demopage.py --write                      the page and the index
-7. Commit the cycle's folder and FRM/index.html; open the pull request; ask for its review.
+6. python3 tools/demopage.py --write                      every cycle's page, and the index
+7. Commit this cycle's folder and FRM/index.html only; open the pull request; ask for its review.
 ```
 
 - **Step 3 checks** that the words are true to the ticket; that nothing in them comes from `docs/private/`; that none of
   the four secrets is in them, and no real name; and that the house's name is never spelled as the word it is taken for.
-- **In a worktree**, `COMPANION` must be set to the companion's checkout, since `tools/singsong.py` looks beside the
-  repository.
-- **The maker may present another ticket** by naming it in steps 2, 4 and 5. Where it takes a chosen one's place, the
-  maker moves the one left out into `also` in `showcase.json`, with its ticket, title and lane, so it is still listed.
-- **If the house model or voice cannot be reached**, the session leaves a note on the ticket and stops, and the two-day
-  wake brings its channel back.
+- **Step 6 rebuilds every cycle's page.** If an older cycle's page shows as written, restore it and don't commit it:
+  a checkout without the daemons' pictures or the ticket export rebuilds it poorer.
+- **The companion's checkout** is looked for beside the repository, then at `~/Projects/daemons-companion`
+  (`tools/singsong.py`). Set `COMPANION` when it is in neither place, or when another checkout is wanted.
+- **The maker may present another ticket** by naming it in steps 2, 4 and 5. Any chosen ticket that ends up not
+  presented (another presented in its place, or never recorded) is moved by hand into `also` in `showcase.json`, with its
+  ticket, title and lane, so it is still listed. Running step 1 again with `--write` makes `showcase.json` afresh and
+  loses such hand edits.
+- **Before committing the folder**, delete the `<ticket>.json` (and `.mp3`, if one was made) of a ticket that is not
+  presented. The page ignores an unchecked one, but the site's *Ask about this feature* reads any `<ticket>.json` there.
+- **When nothing can be presented** (no finished ticket has a channel with a daemon, or no words could be made for any),
+  no page is built. The maker says so in a note on the ShowCase's ticket and closes it with no commit and that reason:
+  `tickets.py close T-n --lane L --no-commit --reason "..."`.
+- **If the house model or voice cannot be reached**, the session leaves a note on the ticket and stops. The ticket
+  stays In progress, and at a later run of THE METRONOME with nothing holding its channel back it is woken for it once
+  more. After that second try it is not woken for it again, and the user is asked what to do.
 - **The first cycle whose ShowCase is made this way is R2C1F.** An earlier cycle's is made by hand, with the same
   steps, if it is wanted.
 - **One ShowCase's ticket a cycle, ever.** To skip a cycle's ShowCase, cancel its ticket: one put back in the Backlog
