@@ -85,3 +85,9 @@ A local preview of the site's apps page: DAEVO's card with its logo and what is 
 A local preview of the site's apps page: DAEVO's card with its logo and what is planned, then DAEMONS Server and the DAEMICOM's line
 
 ![1Jan2027 - C860 - DAEVO fuller card on the site - 16](1Jan2027%20-%20C860%20-%20DAEVO%20fuller%20card%20on%20the%20site%20-%2016.jpg)
+
+### 1Jan2027 - C860 - DAEVO icon and Top Shelf - 17
+
+The tvOS simulator's home screen: DAEVO's icon focused, and its Top Shelf picture with the wordmark
+
+![1Jan2027 - C860 - DAEVO icon and Top Shelf - 17](1Jan2027%20-%20C860%20-%20DAEVO%20icon%20and%20Top%20Shelf%20-%2017.png)
