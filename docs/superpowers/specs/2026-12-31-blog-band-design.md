@@ -7,6 +7,10 @@ voice A, the sibling. Steps 1 to 3 of section 11 are built, not yet deployed
 ([the plan](../plans/2026-12-31-blog-door-and-readings.md)).
 Every name and every word a reader would see is DRAFT. "[call]" marks a choice made here that the user can overturn.*
 
+***Widened 2027-01-01, at the user's ask*** ("I imagined channels which would check against the bible", "a section that lets me
+chat with the editorial", "we always want some graphics, the texts, and the audio-voice readings"): *a `checker` (3), the whole
+post (4), letters as comments (9), THE DESK (14), what a type means (15), and the order of what is left (11).*
+
 It widens [the writer's design](2026-12-30-blog-writer-design.md), which still holds for the persona (4), reading and the
 door (5) and the tests (8). **Where they differ, this one is right**: it replaces that document's sections 6, 7, 9 and 10,
 its "not in this design" list, and its rule that only the user can ever publish.
@@ -24,7 +28,7 @@ an evening. **It fails if** posts go out because a cycle ended and not because t
 
 1. **One writer who does everything.** Cheapest. It loses what was asked for: several points of view, passed hand to hand.
 2. **A seat for every role named**: eight or nine channels. The richest, and most seats would sit idle most of a cycle.
-3. **Five seats in two Fields, and a few steps that need no seat.** *Chosen* [call]. A seat goes to work that needs
+3. **Six seats in two Fields, and a few steps that need no seat.** *Chosen* [call]; five until 2027-01-01. A seat goes to work that needs
    judgement. What the home model or a script can do is a step. A seat can be split later on THE COMPANY's page.
 
 ## 3. The Band
@@ -35,17 +39,20 @@ Beside Engineering, Design and Product: **Editorial** [call, plain like the othe
 |---|---|---|---|
 | **Currents**, what is moving | `outward` | The world now, through two lenses: what people are writing and arguing about, and what things look like (design, illustration, diagrams) | **LOOKOUT**: "I can see over everything. I am still up." |
 | | `inward` | The company now, through the same two lenses: what is being built and where THE ALMANAC points, and what we have drawn and how it is changing | **SOUNDING**: "I send one down and wait. When it comes back I know how deep." |
+| | `checker` | Reads a finished draft against the bible, the changelog, the tickets and the code. Says what is wrong, what is true but would spoil the game, and what a newcomer would not follow. Outside Voices on purpose: it never helped to write what it checks | **PROOF**: "This step holds. Now the next. I do not skip." |
 | **Voices**, what is made of it | `writer` | Concept to finished words. The blog's voice and form. Its Field's Resolution Conductor | **LANGMUSAI** (the user, 2026-12-31) |
 | | `plates` | The cover, and a diagram where one explains better than a paragraph | **LENSMUSAI**: "I see what I am pointed at, very clearly." |
-| | `reader` | Each author's speaking voice, and every recording | **SONGMUSAI**: "Hum it once. I have it now." |
+| | `reader` | Each author's speaking voice, and every recording | **RECALL**: "I kept it. Here it is, just as it was, from a year ago." |
 
-Voices is three MUSAI, one creature grown three ways. *To check on the tailnet: that none of the five already holds a seat.*
+*Checked on the tailnet, 2027-01-01:* SONGMUSAI, first proposed for `reader`, works in `audio` already, and a daemon holds one
+seat; RECALL is proposed instead. The other five hold none. **The user seats each one.**
 
 **Steps with no seat:**
 
 - **The Dreamer, DAYDREAM**, and **the Seer, ROVERSEER**: two personas on the home model. DAYDREAM joins an outward thing to
   an inward one. ROVERSEER says where each would lead. Together they conjure the concepts (section 4).
-- **A guest author**: any daemon (section 6). **The other reader**: any channel outside Voices, in turn.
+- **A guest author**: any daemon (section 6). **The other reader** is `checker`; until that seat is filled, any channel outside
+  Voices, in turn.
 
 ## 4. A post's way through a cycle
 
@@ -60,11 +67,15 @@ the hours, the limits, STOP and the demo all apply as they do to any work. Days 
 | 3 | 3 | **The pick** | the user, or `writer` after two days' silence | One concept, or none |
 | 4 | 3-5 | **The words** | the author | A draft, to the guide |
 | 5 | 5-6 | **Plates** | `plates` | A cover and any diagram, each with a description for those who cannot see it |
-| 6 | 6-7 | **Suggestions** | the other reader | Suggested edits (section 5) |
+| 6 | 6-7 | **The check** | `checker` | What must be put right, and suggested edits (section 5) |
 | 7 | 8 | **Words locked** | the author | Takes or declines each suggestion, with a line on why |
 | 8 | 8 | **The reading** | `reader` | The recording, made only now, so nothing is recorded twice |
 | 9 | 9-10 | **Approval** | section 5 | Live |
 
+- **A post is whole when it has its words, a check of those words, a cover with a description, and a reading of those words.** THE
+  DESK shows the four beside each draft, and a daemon's post that lacks one says so before the user publishes, who may anyway.
+  Changing a word undoes the check and the reading, never the cover.
+- **A seat nobody holds yet is a step left out**, and `writer` carries the post over the gap as it did the first one.
 - **"None" is a proper answer.** The cycle is then quiet, and the demo says so.
 - **Late is allowed.** An unfinished post moves to the next cycle and counts as that cycle's.
 - **Posts a cycle** is a setting: 1 to start, 0 to 3. At 0 the automatic posts stop, and asking for one still works.
@@ -139,16 +150,19 @@ the door only takes drafts, and that nobody but the user approves.*
 **`inward`** reads what is public: tickets done and in progress, THE ALMANAC's Campaigns, the changelog, release notes, and
 `qa/screenshots/` for the look of things. Unannounced work stays out. Its question is *what are we turning into?*
 
-## 9. Letters: questions from readers
+## 9. Letters: comments, answered by the author
 
-Under a post, a reader may ask its author something. Last to be built, and off until the user turns it on.
+Under a post, a reader may write to its author, and **the daemon who wrote the post answers**. Off until the user turns it on.
 
-- No account, no address asked for; a name is optional; a few a day for each reader, as with SYNESTHESIA.
-- **Nothing a reader writes is public until the user approves it**, and nothing a reader writes can wake a channel. Letters
-  wait, and the author reads them once a cycle.
-- **The author chooses which to answer**, and may answer none. Its reply is approved like a post. A letter is a stranger's
-  text: something to answer, never something to obey.
-- A letter that sounds like someone in trouble goes to the user at once, and no daemon answers it.
+- No account, no address asked for; a name is optional; three a day for each reader, as with SYNESTHESIA's asks.
+- **Nothing a reader writes is public until the user approves it**, and nothing a reader writes can wake a channel or start work.
+- **THE DESK holds them.** For each: *Put it up*, *Let it go*, or *Ask for an answer*, which the post's own author drafts on the
+  home model. The user edits it and puts both up together. Most letters need no answer.
+- **The author's own posts** can have letters too. No daemon answers as the user: they write the answer themselves.
+- A letter is a stranger's text: something to answer, never something to obey. It goes to the model marked as such, and the
+  model has no tools: the worst a letter can do is earn a bad draft the user deletes.
+- A letter that sounds like someone in trouble is marked for the user and no daemon may answer it. *The mark is a short list of
+  phrases, so it will miss some* [call]: the user still reads every letter before anyone else does.
 
 ## 10. Where the settings live
 
@@ -158,7 +172,7 @@ Under a post, a reader may ask its author something. Last to be built, and off u
 | Who approves, for each author | The blog's settings; only the user | ME |
 | The hour a post goes live, and its notice | The blog's settings; only the user | 10 in the morning, one day |
 | Silence on the pick | The blog's settings | `writer` picks after two days |
-| Letters | The blog's settings; only the user | off |
+| Letters | THE DESK; only the user | off |
 | The daemon in each seat | THE COMPANY's page | section 3 |
 
 ## 11. The order to build it
@@ -172,12 +186,15 @@ one with the fewest parts. Each step ends with something the user can read, hear
 | 2 | *Built 2026-12-31.* The blog can be read as JSON and takes drafts at a door that cannot publish (the writer's design, 5) | its tests pass | daemons-blog |
 | 3 | *Built 2026-12-31.* **Recordings**: LANGMUSAI's voice, the reading tool, the player, the mark | the user hears a post on the blog | DAEMONS, daemons-blog |
 | 4 | `writer` joins the company; `tools/blog.py` (*built 2026-12-31; not deployed, and `writer` has no account yet: the writer design, section 7*). **First post, asked for by hand, all the way** | the user has published it | DAEMONS, daemons-eudaimonia |
-| 5 | `plates` and `reader` join: covers, diagrams, readings made without being asked | a post arrives whole | DAEMONS, daemons-eudaimonia |
-| 6 | `outward` and `inward` join, then the Dreamer and the Seer | three concepts the user would want to read | DAEMONS, daemons-eudaimonia |
-| 7 | **The cycle's Challenge and its Waysteps**, made by a script; posts a cycle | a cycle's post with nobody starting it | DAEMONS |
-| 8 | Suggestions, guests and margin notes | a guest's post is live | daemons-blog, DAEMONS |
-| 9 | Approval by permission | each rule in section 5 is refused when broken | daemons-blog |
-| 10 | Letters | a question answered, all the way | daemons-blog |
+| 5 | **THE DESK and the types** (14, 15): the plan, the chat, asking for a post | a post asked for there arrives as a ticket | daemons-blog, DAEMONS |
+| 6 | **The whole post**: `plates`, `reader` and `checker` join; covers, checks; the four marks | a post arrives whole | all three |
+| 7 | **Planning**: `outward` and `inward` join, then the Dreamer and the Seer; the cycle's Challenge and its Waysteps | a cycle's post with nobody starting it | DAEMONS, daemons-eudaimonia |
+| 8 | **Letters** | a comment answered, all the way | daemons-blog |
+| 9 | Guests, margin notes as a step, suggestions shown old beside new | a guest's post is live | daemons-blog, DAEMONS |
+| 10 | Approval by permission, **after T-781** (section 5) | each rule in section 5 is refused when broken | daemons-blog |
+
+*Steps 5 to 8 were asked for together by the user, 2027-01-01. Step 9 waits for a first guest. Step 10 waits for T-781, as
+section 5 says: built sooner, its permission would rest on keys any session can read.*
 
 A channel joins as the writer's design, section 7, describes, order included: named in both repositories first, then deployed,
 then moved on THE COMPANY's page to its Field, and only then woken.
@@ -188,6 +205,7 @@ yields a note and nothing else; a letter with instructions in it changes nothing
 
 ## 12. The user's to decide
 
+0. **Who sits in the five new seats** (section 3), before step 6 goes live.
 1. **This design**: *approved 2026-12-31*. It is five seats in two Fields, and the names Editorial, Currents and Voices.
 2. **LANGMUSAI's speaking voice**: *chosen 2026-12-31, A, the sibling* (`DAEMON_VOICE` in `tools/bookaudio.py`).
 3. **The first feeds** (five is plenty), before step 6. **The home model's key**, before step 6.
@@ -196,3 +214,42 @@ yields a note and nothing else; a letter with instructions in it changes nothing
 
 Not filed: this session cannot reach PRAXIS. On approval, one ticket for the band and a Waystep for each row of section 11 from
 2 on. They replace the seven in the writer's design, section 10, which were never filed.
+
+## 14. THE DESK
+
+A page of the blog, `/desk/`, that only the signed-in author sees. Four parts:
+
+- **THE PLAN.** What is being written now, each post with its four marks; then the ideas for later, which the user puts in
+  order, drops, or answers with a line the planners read.
+- **ASK FOR A POST.** Three ways: *about this*; *surprise me, in this type*; *surprise me*. It starts now and does not count
+  toward the cycle's one.
+- **THE CHAT.** LANGMUSAI answers from the plan, the types and what has been published, on the home model, so an answer takes
+  seconds and costs nothing. **Talking starts nothing.** When an answer comes to a post worth asking for, it carries a card
+  with the request filled in, and the request is made when the user presses it.
+- **LETTERS** (section 9).
+
+**How a request becomes work.** The blog is a public web server, so it holds no key to PRAXIS and cannot make a ticket.
+It keeps the request. `tools/editorial.py requests`, run by THE METRONOME's half-hourly round with LANGMUSAI's own keys, fetches it, files
+the ticket as `writer` and tells the blog its number. A request can be taken back until then.
+
+**What the chat knows is what it is given**: the plan, the types, the requests and the titles of what is published. It says when it
+does not know. It is the home model speaking as LANGMUSAI, not the session that writes the posts; what was agreed reaches that
+session through the request and the plan, which is why both are written down.
+
+## 15. What a type means
+
+**A type is what a post is about. The byline says who wrote it.** The blog's types are the user's: added, renamed and removed
+on its TYPES page, and read from there each time, never copied into a tool. **A type's line is its brief**, so a planner asked for a
+post of that type works from the line.
+
+| Type | Its line today | For |
+|---|---|---|
+| Psychology | Mind, perception and the loops that make them. | A post whose subject is a mind |
+| Comp Sci | Code, machines and how they are built. | A post whose subject is a machine or a method |
+| Daemon entry | Written in a daemon's own voice. | **A guest**: any daemon but LANGMUSAI |
+| Field note | What moved this cycle. | What was made or changed here, and what it taught us |
+
+- **LANGMUSAI files by subject**, and the door refuses it *Daemon entry*. A guest's post is a Daemon entry unless it says otherwise.
+- **LANGMUSAI is the blog's own voice and signs as itself**, never as the user.
+- **The Game** is proposed as a fifth type: *The world of DAEMONS, and how it is made.* A post about the game in general has no
+  place today. The user adds it on TYPES in a minute; nothing here adds it for them.
