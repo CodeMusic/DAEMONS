@@ -226,7 +226,10 @@ and commits it. How it reaches the page unattended is the builder's; the nightly
 4. Refinement held by a Navigator, and its proposal made unattended.
 5. The words.
 
-The first ShowCase it could make is R2C2F's (18 January 2027); the first held GamePlan and refinement, R2C3H's.
+The first ShowCase it makes is R2C1F's, the cycle running while this was built: its ticket opens on 4 January 2027, or
+on the first day THE METRONOME wakes after this is merged. No cycle before R2C1F is made this way (*our call, found
+while building*: without that, the first run would have opened one for R1C3H, which nobody asked for; `SINCE` in
+`tools/showcase.py`). The first held GamePlan and refinement, R2C3H's.
 
 ## Left to the builder
 
