@@ -63,11 +63,12 @@ class Listing(unittest.TestCase):
 
 class Fake:
     """issues by project; versions by project; in_version by version id."""
-    def __init__(self, issues=(), versions=("R2C1F", "R2C2F"), done=2):
-        self._issues, self._versions, self._done = list(issues), versions, done
+    def __init__(self, issues=(), versions=("R2C1F", "R2C2F"), done=2, statuses=None):
+        self._issues, self._versions = list(issues), versions
+        self._held = ["Done"] * done if statuses is None else statuses   # what version 1's tickets are
     def issues(self, ident): return self._issues if ident == "daemons" else []
     def versions(self, ident): return {n: k for k, n in enumerate(self._versions, 1)}
-    def in_version(self, vid): return [issue(f"T-{n}", "Done") for n in range(1, self._done + 1)] if vid == 1 else []
+    def in_version(self, vid): return [issue(f"T-{n}", st) for n, st in enumerate(self._held, 1)] if vid == 1 else []
     def statuses(self): return {"Ready for Development": 7}
 
 
@@ -112,6 +113,11 @@ class Due(Org):
         d = s.due(DAY, Fake())
         self.assertEqual((d["cycle"], d["into"], d["do"], d["maker"]), ("R2C1F", "R2C2F", "open", "game"))
 
+    def test_no_old_cycle_is_backfilled(self):
+        d = s.due(datetime.date(2026, 12, 28), Fake(versions=("R1C3H", "R2C1F")))   # R2C1F running, R1C3H owed
+        self.assertEqual((d["do"], d["cycle"]), (None, "R1C3H"))
+        self.assertIn("R2C1F", d["why"])
+
     def test_the_page_is_there(self):
         with mock.patch.object(s, "has_page", lambda cy: True):
             self.assertIsNone(s.due(DAY, Fake())["do"])
@@ -144,6 +150,9 @@ class Due(Org):
     def test_nothing_was_finished(self):                  # Review Focus 3
         self.assertIsNone(s.due(DAY, Fake(done=0))["do"])
 
+    def test_open_and_cancelled_tickets_are_not_finished(self):   # Review Focus 3
+        self.assertIsNone(s.due(DAY, Fake(statuses=["In progress", "Cancelled"]))["do"])
+
     def test_an_earlier_showcase_is_not_a_finished_feature(self):   # Review Focus 3
         rm = Fake(done=1)
         rm.in_version = lambda vid: [issue("T-900", "Done", title="ShowCase R1C3H: what the cycle finished")] if vid == 1 else []
@@ -170,6 +179,13 @@ class Act(Org):
         self.assertTrue(s.SUBJECT.match(s.title_of(issue("T-941", title=written[6:]))))   # the next day's due finds it
         key, change = update.call_args[0][1], update.call_args[0][2]
         self.assertEqual((key, change), ("T-941", {"status_id": 7, "fixed_version_id": 2}))
+
+    def test_nothing_is_opened_that_cannot_be_made_ready(self):
+        d = s.due(DAY, Fake())
+        with mock.patch.object(s.tk, "new_ticket") as new, mock.patch.object(s.tk, "update") as update:
+            with self.assertRaises(KeyError):           # the running cycle's version is gone: act fails before it opens
+                s.act(d, Fake(versions=("R2C1F",)))
+        new.assert_not_called(); update.assert_not_called()
 
     def test_nothing_owed_does_nothing(self):
         with mock.patch.object(s.tk, "new_ticket") as new:

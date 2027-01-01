@@ -26,6 +26,7 @@ import tickets as tk  # noqa: E402
 
 SUBJECT = re.compile(r"^ShowCase (R[1-9]\d{0,3}(?:C[1-9][FH]|L))\b")   # a ShowCase ticket's title; group 1 its cycle
 PRESENTS = 2   # DRAFT
+SINCE = "R2C1F"   # the first cycle whose ShowCase is made this way; none before it is owed one (DRAFT)
 
 
 def order(feature):
@@ -109,6 +110,8 @@ def due(today, rm):
 
     if not cy:
         return say("no cycle has ended yet")
+    if cy["start"] < tk.frm_named(SINCE)["start"]:
+        return say(f"{cy['name']} ended before {SINCE}, the first cycle whose ShowCase is made this way")
     if has_page(cy):
         return say(f"{cy['name']}'s page is there")
     earlier = [(m.group(1), i) for i in sorted(rm.issues("daemons"), key=lambda i: i["id"])
@@ -157,16 +160,17 @@ def due_command(write):
     rm = tk.Redmine("ops")
     d = due(datetime.date.today(), rm)
     print(f"cycle: {d['cycle'] or '-'} (running: {d['into'] or '-'})")
+    if d["do"] == "open":
+        plan = f"open its ticket for channel {d['maker']} and make it Ready"
+    elif d["do"] == "ready":
+        plan = f"make {d['ticket']} Ready"
+    else:
+        plan = None
+    print("nothing to do" if not plan else f"to do: {plan}" if write else f"would {plan} (run with --act)")
+    print(f"why: {d['why']}", flush=True)   # before act(): an unattended log that ends in its error still says why
     done = act(d, rm) if write else None
     if done:
         print(f"{done}: {'opened and ' if d['do'] == 'open' else ''}made Ready for channel {d['maker']}")
-    elif d["do"] == "open":
-        print(f"would open its ticket for channel {d['maker']} and make it Ready (run with --act)")
-    elif d["do"] == "ready":
-        print(f"would make {d['ticket']} Ready (run with --act)")
-    else:
-        print("nothing to do")
-    print(f"why: {d['why']}")
 
 
 def main():
