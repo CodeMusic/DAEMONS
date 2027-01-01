@@ -770,6 +770,20 @@ class SyncUps(unittest.TestCase):
         self.assertIn("tools/oneone.py --write --voice", started[0][2])
         self.assertIn("tools/parallax.py --write --voice", started[0][2])   # T-841
 
+    def test_the_day_asks_whether_a_showcase_is_owed(self):   # T-930
+        started = []
+        was_home, was_popen = m.HOME, m.subprocess.Popen
+        with tempfile.TemporaryDirectory() as t:
+            m.HOME = Path(t)
+            m.subprocess.Popen = lambda *a, **k: started.append(a[0])
+            try:
+                self.assertTrue(m.syncups(m.datetime.date(2027, 1, 18)))
+            finally:
+                m.HOME, m.subprocess.Popen = was_home, was_popen
+        said = started[0][2]                                  # the shell's one line
+        self.assertIn('"$0" tools/showcase.py due --act', said)
+        self.assertLess(said.index("tools/showcase.py"), said.index("tools/syncup.py"))
+
 
 if __name__ == "__main__":
     unittest.main()
