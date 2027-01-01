@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Tests for the ShowCase (T-930): which finished tickets each channel presents, and which are only listed."""
 import datetime
+import json
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demopage  # noqa: E402
 import showcase as s  # noqa: E402
 import testhome  # noqa: E402
 import tickets as tk  # noqa: E402
@@ -191,6 +194,41 @@ class Act(Org):
         with mock.patch.object(s.tk, "new_ticket") as new:
             self.assertIsNone(s.act({"do": None}, Fake()))
         new.assert_not_called()
+
+
+class Page(unittest.TestCase):
+    def test_a_latent_cycle_has_its_folder(self):
+        self.assertEqual(demopage.folder({"name": "R3L", "kind": "Latent"}).name, "R3L Latent")
+        self.assertEqual(demopage.folder(tk.frm_named("R2C3H")).name, "R2C3H Horizon")
+
+    def test_what_was_also_finished_is_listed(self):
+        cy = tk.frm_named("R2C1F")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(demopage, "FRM", Path(tmp) / "FRM"), mock.patch.object(demopage, "ROOT", Path(tmp)):
+            demopage.folder(cy).mkdir(parents=True)
+            (demopage.folder(cy) / "showcase.json").write_text(json.dumps({"cycle": "R2C1F", "presented": [], "also": [
+                {"ticket": "T-822", "title": "Two dreams <b>", "lane": "game"}, {"ticket": "E-70", "title": "THE MACHINES", "lane": None}]}))
+            html = demopage.demo(cy, [], demopage.from_folder)
+        self.assertIn("Also finished", html); self.assertIn("Two dreams &lt;b&gt;", html)
+        self.assertIn(f'href="{demopage.SITE}T-822"', html); self.assertIn("E-70", html)
+
+    def test_a_cycle_without_the_list_is_as_before(self):
+        cy = tk.frm_named("R1C1F")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(demopage, "FRM", Path(tmp) / "FRM"), mock.patch.object(demopage, "ROOT", Path(tmp)):
+            self.assertNotIn("Also finished", demopage.demo(cy, [], demopage.from_folder))
+
+    def test_the_list_is_never_read_as_a_feature(self):
+        cy = tk.frm_named("R2C1F")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(demopage, "FRM", Path(tmp) / "FRM"), mock.patch.object(demopage, "ROOT", Path(tmp)):
+            demopage.folder(cy).mkdir(parents=True)
+            (demopage.folder(cy) / "showcase.json").write_text(json.dumps({"cycle": "R2C1F", "presented": [], "also": [
+                {"ticket": "T-822", "title": "Two dreams", "lane": "game"}]}))
+            self.assertEqual(demopage.features(cy), [])
+
+    def test_a_cycle_with_no_folder_hides_none_after_it(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(demopage, "FRM", Path(tmp) / "FRM"), mock.patch.object(demopage, "ROOT", Path(tmp)):
+            for name in ("R1C1F", "R2C1F"):                 # R1C2F and R1C3H have none
+                demopage.folder(tk.frm_named(name)).mkdir(parents=True)
+            self.assertEqual([c["name"] for c in demopage.cycles(datetime.date(2027, 1, 4))], ["R1C1F", "R2C1F"])
 
 
 if __name__ == "__main__":
