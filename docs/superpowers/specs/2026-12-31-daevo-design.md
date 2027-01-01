@@ -242,3 +242,15 @@ app as files copied by a tool with a check, as the kit copies them from the game
   from one mood to another as you press up or down.
 - **Which catalogue**, before anything is public. Free ones ask for credit and limit commercial use.
 - **A name for the readout and for the suggestions**, if THE READOUT is not it.
+
+## The kinds of hearth, and the household (the user, 2026-12-31, after the hub's first plan)
+
+Said by the user once the hub's side was built; it places the library and the rewrap, and it is wider than DAEVO.
+
+- **A hearth** is a daemon-server. **The hub is the smallest one**, the base hearth. It may hold a little storage and offer "some lite functionality if someone has it set up that way".
+- **A storage hearth** holds THE HOARD's files. **A media hearth is a layer on top of a storage hearth**, on hardware that can do it: the library, the rewrap, the stream. So the video work never runs on the base hub.
+- **A processing hearth** has an NPU, a GPU, or the memory for it. **A hearth mind** is a processing hearth that connects and extends the mind, in tiers (the Tiiny, an AX630 board, others).
+- One machine may be several of these at once.
+- The app needs more than a base hub for anything past the minimum, and says so.
+- **A household is a family**: a layer above a person. It need not be one house, and it does not reach to friends. Each person in it has their own profile and taste; two people with two TVs are two profiles.
+- **One phone may link to one companion or to many.** One is usual in a household; it is not the rule.
