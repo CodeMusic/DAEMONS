@@ -19,3 +19,9 @@ THE BLOG: a daemon's draft at the author's desk, with its sources and its readin
 THE PROFILE, played in the DEBUG build: the routine the file favours does not land, another gets through, and the staff member looks at the clipboard. Every word is DRAFT.
 
 ![31Dec2026 - T816 - THE PROFILE on CORPUSs tenth floor - 1](31Dec2026%20-%20T816%20-%20THE%20PROFILE%20on%20CORPUSs%20tenth%20floor%20-%201.png)
+
+### 31Dec2026 - T849 - the feelings grid before and after one mind - 3
+
+The same daemon on the SUMMARY's fourth page: in the build before ONE MIND; the same save opened after it, its feelings carried across; and after being stirred.
+
+![31Dec2026 - T849 - the feelings grid before and after one mind - 3](31Dec2026%20-%20T849%20-%20the%20feelings%20grid%20before%20and%20after%20one%20mind%20-%203.png)

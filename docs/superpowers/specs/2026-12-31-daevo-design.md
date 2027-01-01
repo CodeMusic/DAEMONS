@@ -242,3 +242,34 @@ app as files copied by a tool with a check, as the kit copies them from the game
   from one mood to another as you press up or down.
 - **Which catalogue**, before anything is public. Free ones ask for credit and limit commercial use.
 - **A name for the readout and for the suggestions**, if THE READOUT is not it.
+
+## The kinds of hearth, and the household (the user, 2026-12-31, after the hub's first plan)
+
+Said by the user once the hub's side was built; it places the library and the rewrap, and it is wider than DAEVO.
+
+- **A hearth** is a daemon-server. **The hub is the smallest one**, the base hearth. It may hold a little storage and offer "some lite functionality if someone has it set up that way".
+- **A storage hearth** holds THE HOARD's files. **A media hearth is a layer on top of a storage hearth**, on hardware that can do it: the library, the rewrap, the stream. So the video work never runs on the base hub.
+- **A processing hearth** has an NPU, a GPU, or the memory for it. **A hearth mind** is a processing hearth that connects and extends the mind, in tiers (the Tiiny, an AX630 board, others).
+- One machine may be several of these at once.
+- The app needs more than a base hub for anything past the minimum, and says so.
+- **A household is a family**: a layer above a person. It need not be one house, and it does not reach to friends. Each person in it has their own profile and taste; two people with two TVs are two profiles.
+- **One phone may link to one companion or to many.** One is usual in a household; it is not the rule.
+
+### Answered by the user after the hub's first plan (2026-12-31)
+
+- **A profile is a named person.** The family names its people once; phones and TVs pick from that list. Browsers, nodes and boards never appear, and ratings survive a phone's re-pairing. (Built today: a paired phone's key is the person. This is the next change on the hub.)
+- **The daemon chosen as YOURS may also sit in a TV's party.** YOURS says who the daemon is, not where it is; only handhelds and TVs are places.
+- **Any TV or phone of the family may rate as any person and read anyone's ratings**, for now: the TV believes who you say is watching. To be looked at again when accounts arrive.
+- **A family TV in another house reaches DAEVO over the tailnet for the first tests.** Checked in the hub's code: a request is "outside" only when it comes through the relay or through a proxy under a public name, so a TV on the tailnet already counts as home and the TV key's rule needs no change. Open: the user said on 2026-11-23 that the house is moving away from Tailscale (C-499), so this is for testing, and a hearth in the other house stays on the map.
+
+### Calls made for the media hearth's library (mine, 2026-12-31; each can be overturned)
+
+Made while planning, after reading the hub's code. They change two of the calls above.
+
+- **The media hearth's first duty rides in the mesh worker that already runs.** Given a folder, it reads each video's facts and offers them to the hub over the connection it already dials. No new program, nothing new listening. (Earlier call, now changed: "rewrap runs only in the hub's own program". The hub is a small board.)
+- **The library is a table of DAEVO's own on the hub, not rows in THE HOARD's ledger.** THE HOARD names a file by its hash and takes it in; a film library is read where it lies and is too large to hash for this. A folder a household member offers is offered to the household: everyone in it may see every title. (Earlier call, now changed: "entered in the ledger by path". Joining the two is for the day THE HOARD is designed around media, as the user said it would be.)
+- **An unreadable or empty folder never empties the library.** An unmounted drive looks empty. Cost: taking the very last film out of a folder is not noticed until another is put in.
+- **A title comes from the file's path for now** (show, season and episode, or a film and its year). The catalogue is step 3.
+- **Making a film playable has its own plan, after the playback test.** How seeking works decides its shape, and only the test shows that.
+- **A person is a row of DAEVO's own** (`daevo_people`), and a phone may say which person it is. It is not THE HOARD's "person" (keys joined together), which stays as it is. Accounts (step 3) are where the two meet.
+- **Removing a person keeps their ratings** and frees their name; a new person of the same name starts with none.
