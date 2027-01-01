@@ -272,6 +272,7 @@ so testing never touches a playthrough. A new game starts as a normal one does; 
 
 - **GAME EVENTS** hands the game out a piece at a time, in story order, each row marked **+** when held and **·** when
   not: everything at once, the roster, every daemon, the MARKS, the NOTEBOOK, the books and more.
+  **THE PROFILE** goes to the tower's tenth floor, asking first whether to fill the file there for you.
 - **JUMP** reaches a place without playing to it. **ENCOUNTER** sets the season and the weather. **TIME** (the
   watch) forces dawn, day, dusk or night. **SOUND** plays any song or sound. **HEAL** and **MART** do what they say.
 - Hold **B** to walk through tall grass without meeting anything.
@@ -684,6 +685,15 @@ tint:
 
 Snow falls as hail.
 
+
+## Someone who has read your file {#profile}
+
+High in the tower of FOUNDRY CO., while CORPUS holds it, one of its staff battles like no one else. They are cheerful,
+they say they have read your file, and a routine you count on may simply not land: *"It was ready for that."* It still
+costs its MP.
+
+Raising levels is not the answer, and nothing is broken. A daemon is never left without a routine that can hurt, so if
+one will not land, try another.
 
 # BENCHMARKS, MARKS and ROOTS {#marks .t-LEGACY}
 
