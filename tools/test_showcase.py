@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests for the ShowCase (T-930): which finished tickets each channel presents, and which are only listed."""
+import datetime
 import sys
 import types
 import unittest
@@ -9,6 +10,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import showcase as s  # noqa: E402
 import testhome  # noqa: E402
+import tickets as tk  # noqa: E402
 
 
 def setUpModule():
@@ -27,7 +29,7 @@ class Chosen(unittest.TestCase):
         self.assertEqual([x["ticket"] for x in also], ["T-2"])
 
     def test_then_the_larger_estimate(self):
-        shown, _ = s.chosen([f("T-1", estimate="2"), f("T-2", estimate="8"), f("T-3", estimate="5")], set())
+        shown, _ = s.chosen([f("T-1", estimate="2"), f("T-2", estimate="13"), f("T-3", estimate="5")], set())
         self.assertEqual([x["ticket"] for x in shown], ["T-2", "T-3"])
 
     def test_a_tie_goes_by_ticket_order(self):          # Review Focus 5
@@ -57,6 +59,122 @@ class Listing(unittest.TestCase):
             {"ticket": "T-2", "title": "T-2", "lane": "game"},
             {"ticket": "C-5", "title": "C-5", "lane": "docs"},   # its channel has no daemon: listed, still its own
             {"ticket": "E-9", "title": "E-9", "lane": None}]})
+
+
+class Fake:
+    """issues by project; versions by project; in_version by version id."""
+    def __init__(self, issues=(), versions=("R2C1F", "R2C2F"), done=2):
+        self._issues, self._versions, self._done = list(issues), versions, done
+    def issues(self, ident): return self._issues if ident == "daemons" else []
+    def versions(self, ident): return {n: k for k, n in enumerate(self._versions, 1)}
+    def in_version(self, vid): return [issue(f"T-{n}", "Done") for n in range(1, self._done + 1)] if vid == 1 else []
+    def statuses(self): return {"Ready for Development": 7}
+
+
+def issue(key, status="Backlog", version=None, lane="game", title=None):
+    return {"id": int(key[2:]), "subject": f"{key} {title or 'about it'}", "status": {"name": status},
+            "assigned_to": {"name": f"Lane {lane}"}, "fixed_version": {"name": version} if version else None,
+            "custom_fields": [{"name": "Ticket", "value": key}]}
+
+
+DAY = datetime.date(2027, 1, 4)                         # R2C2F's first day; R2C1F ended the day before
+CONDUCTORS = {"Worlds": ["game"], "Companions": ["app"], "Platform": ["ops"], "Voices": ["writer"]}
+FIELDS = {"Worlds": ["game", "story"], "Companions": ["app"], "Platform": ["hub", "ops"], "Voices": ["writer"]}
+
+
+class Org(unittest.TestCase):
+    """The org as these tests have it, and no cycle with a page."""
+    def setUp(self):
+        for where, name, value in ((s.org, "FIELDS", FIELDS), (s.org, "SIGNERS", CONDUCTORS), (s.org, "WORKERS", {}),
+                                   (s, "has_page", lambda cy: False)):
+            p = mock.patch.object(where, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+
+
+class Turn(Org):
+    def test_the_first_cycle_has_none_before_it(self):
+        self.assertIsNone(s.previous(tk.frm_named("R1C1F")))
+        self.assertEqual(s.previous(tk.frm_named("R2C2F"))["name"], "R2C1F")
+
+    def test_conductors_claude_works_and_never_writer(self):
+        self.assertEqual(s.makers(FIELDS, CONDUCTORS, {"app": "openrouter"}), ["game", "ops"])
+
+    def test_never_made_first_then_longest_ago(self):
+        self.assertEqual(s.turn(["game", "app", "ops"], []), "game")
+        self.assertEqual(s.turn(["game", "app", "ops"], ["game"]), "app")
+        self.assertEqual(s.turn(["game", "app", "ops"], ["game", "app", "ops", "game"]), "app")
+        self.assertIsNone(s.turn([], ["game"]))
+
+
+class Due(Org):
+    def test_owed(self):
+        d = s.due(DAY, Fake())
+        self.assertEqual((d["cycle"], d["into"], d["do"], d["maker"]), ("R2C1F", "R2C2F", "open", "game"))
+
+    def test_the_page_is_there(self):
+        with mock.patch.object(s, "has_page", lambda cy: True):
+            self.assertIsNone(s.due(DAY, Fake())["do"])
+
+    def test_one_ticket_a_cycle_even_a_cancelled_one(self):
+        for status in ("In progress", "Done", "Cancelled"):
+            had = issue("T-940", status, "R2C2F", title="ShowCase R2C1F: what the cycle finished")
+            d = s.due(DAY, Fake([had]))
+            self.assertEqual((d["do"], d["ticket"]), (None, "T-940"), status)
+
+    def test_opened_but_never_made_ready(self):          # Review Focus 2
+        had = issue("T-940", "Backlog", None, title="ShowCase R2C1F: what the cycle finished")
+        d = s.due(DAY, Fake([had]))
+        self.assertEqual((d["do"], d["ticket"]), ("ready", "T-940"))
+        with mock.patch.object(s.tk, "new_ticket") as new, mock.patch.object(s.tk, "update") as update:
+            self.assertEqual(s.act(d, Fake([had])), "T-940")
+        new.assert_not_called()
+        self.assertEqual(update.call_args[0][1:3], ("T-940", {"status_id": 7, "fixed_version_id": 2}))
+
+    def test_opened_but_the_running_cycle_is_not_in_the_tracker(self):   # Review Focus 1 and 2
+        had = issue("T-940", "Backlog", None, title="ShowCase R2C1F: what the cycle finished")
+        d = s.due(DAY, Fake([had], versions=("R2C1F",)))
+        self.assertEqual((d["do"], d["ticket"]), (None, "T-940"))
+        self.assertIn("R2C2F", d["why"])
+
+    def test_the_running_cycle_is_not_in_the_tracker(self):   # Review Focus 1
+        d = s.due(DAY, Fake(versions=("R2C1F",)))
+        self.assertIsNone(d["do"]); self.assertIn("R2C2F", d["why"])
+
+    def test_nothing_was_finished(self):                  # Review Focus 3
+        self.assertIsNone(s.due(DAY, Fake(done=0))["do"])
+
+    def test_an_earlier_showcase_is_not_a_finished_feature(self):   # Review Focus 3
+        rm = Fake(done=1)
+        rm.in_version = lambda vid: [issue("T-900", "Done", title="ShowCase R1C3H: what the cycle finished")] if vid == 1 else []
+        self.assertIsNone(s.due(DAY, rm)["do"])
+
+    def test_no_conductor_known(self):                    # Review Focus 4
+        with mock.patch.object(s.org, "SIGNERS", {}):
+            d = s.due(DAY, Fake())
+        self.assertIsNone(d["do"]); self.assertIn("Conductor", d["why"])
+
+    def test_the_turn_reads_earlier_tickets(self):
+        had = issue("T-900", "Done", "R2C1F", lane="game", title="ShowCase R1C3H: what the cycle finished")
+        self.assertEqual(s.due(DAY, Fake([had]))["maker"], "app")
+
+
+class Act(Org):
+    def test_opened_for_the_maker_and_made_ready_in_the_running_cycle(self):
+        with mock.patch.object(s.tk, "new_ticket", return_value="T-941") as new, mock.patch.object(s.tk, "update") as update:
+            self.assertEqual(s.act(s.due(DAY, Fake()), Fake()), "T-941")
+        a = new.call_args[0][0]
+        self.assertEqual((a.lane, a.project, a.to, a.estimate), ("ops", "daemons", "game", "5"))
+        self.assertTrue(s.SUBJECT.match(a.title)); self.assertNotIn("\n", a.body)
+        written = tk.subject_of(f"**{a.title}** (*{a.source}*): {a.body}", "T-941")   # as new_ticket writes it:
+        self.assertTrue(s.SUBJECT.match(s.title_of(issue("T-941", title=written[6:]))))   # the next day's due finds it
+        key, change = update.call_args[0][1], update.call_args[0][2]
+        self.assertEqual((key, change), ("T-941", {"status_id": 7, "fixed_version_id": 2}))
+
+    def test_nothing_owed_does_nothing(self):
+        with mock.patch.object(s.tk, "new_ticket") as new:
+            self.assertIsNone(s.act({"do": None}, Fake()))
+        new.assert_not_called()
 
 
 if __name__ == "__main__":
