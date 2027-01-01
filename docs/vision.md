@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.430**
+**A total conversion — the living design bible, v11.431**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -6633,6 +6633,10 @@ Three further failures. Statuses are **inflicted by moves**, so THUNDER WAVE wou
 
 ***Items and moments move them too, decided 2026-10-21 (T-433).*** **What you give a daemon is felt**: a potion gladdens by its strength and a revive brings it back glad and steadier; a bitter herb works and is resented; a RARE CANDY makes it a little angry, because it is robbed of growing on its own; a TM gladdens; a berry it dislikes rankles. **And what it sees**: the REMNANT unveiled frightens the whole party once, and the unknown dark a little; evolving, a LEADER beaten and the HALL OF FAME gladden; a partner released saddens the rest. *Nothing names it; each only moves the grid, the emoji and the line.*
 
+***One mind, in the game too (T-849, T-820, T-821; built 2026-12-13, the user's decisions of 2026-12-09 and 12).*** **The four feelings above became EIGHT, each -10 to 10: glad, mad, sad, afraid, companionship, belonging, engagement, excitement.** *RESTLESS is a drive beside them, and friendship stays the bond.* **Every species has a nature of five traits, -10 to 10, which its moods rest at and its moments are bent by** (*DRAFT values, made once from its types and words*), *and something hard can move one of those traits for good.* **The game, the companion and the Tiiny work them out by the same rules, held to the same cases.** *An older save's four carry across.*
+
+***What the player sees has not grown.*** **The SUMMARY's grid now reads how pleasant across and how stirred down**, *and keeps the same sixteen lines*; ***so a daemon both glad and uneasy can sit in the middle, where it used to lean***. THE THREE read the same two numbers. *Still named nowhere.*
+
 #### Two naming registers, and this is what separates them
 
 **MUSAI, ROVER, Penphin, BunnyArtsai and S.T.A.R.R. are named individuals from the SHC / iASHC universe.** They are proper nouns and they do not answer to the bestiary convention.
@@ -9766,6 +9770,7 @@ the follower's daemon-emoji (T-431), inside a message box's 208px.*
 - **One self-contained iOS app, iPad first (T-453, 2026-10-24)** — the game patched on the device from the player's own ROM and never bundled, the companion, the LIBRARY and the NOTEBOOK; INDEX cards coloured by type match with the understandings held (9.28)
 - **The landmarks drawn from the story (T-447, 2026-10-24)** — the buildings the story turns on get art of their own, not a retint of vanilla; two at a time, a sheet and a yes before each pair (9.29)
 - **What you bring keeps its colour (T-430, 2026-10-21)** — in Halftone the player, their daemons, the follower and their own routines' effects stay in colour, splashing a little onto the grey; menus and text stay grey; the tower regains colour after INIT, floor by floor; the town stays grey (8.6a)
+- **One mind for the game as well (T-831, T-849, 2026-12-09 to 13)** — the four feelings became eight moods and RESTLESS, over a nature of five traits for every species, by the same rules as the companion; kept in the daemon's own record; the grid reads pleasantness and stirredness, the sixteen lines unchanged, and nothing is named (4.9)
 - **Feelings in the game, never named (T-431, 2026-10-21)** — GLAD, MAD, SAD, CALM-AFRAID derived from play, friendship the fifth; shown as the follower's daemon-emoji, a SUMMARY page grid and a line of behaviour; never in the status bar (4.9's affect model)
 - **Over, never cures (T-418, 2026-10-17)** — a virtue is said over its shadow, never as its cure; "shadow" is the structure and the seven old names the ground, so the MARKS print neither "vice" nor "sin", and the GUIDE's SECURITY page is "Virtues and Shadows" (9.21, 4.36; craft rule 3)
 - **THE NEXUS (T-395, 2026-10-09)** — every grove holds the singing fir, flat until the key; through any fir in its key, a place made of paint whose trees are doors to the groves already found; eight residents of its own, drawn in natural colour as paint with their type emphasised, the one exception to colour-by-type (3.4, 9.4)
