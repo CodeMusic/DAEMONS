@@ -73,3 +73,15 @@ A Field's page with the blog's five channels waiting, on a test site. SEAT IT HE
 The site's apps page, a local preview: the COMING SOON part with DAEVO's card and four screens
 
 ![1Jan2027 - C860 - DAEVO coming soon on the site - 12](1Jan2027%20-%20C860%20-%20DAEVO%20coming%20soon%20on%20the%20site%20-%2012.jpg)
+
+### 1Jan2027 - C860 - DAEVO fuller card on the site - 15
+
+A local preview of the site's apps page: DAEVO's card with its logo and what is planned, then DAEMONS Server and the DAEMICOM's line
+
+![1Jan2027 - C860 - DAEVO fuller card on the site - 15](1Jan2027%20-%20C860%20-%20DAEVO%20fuller%20card%20on%20the%20site%20-%2015.jpg)
+
+### 1Jan2027 - C860 - DAEVO fuller card on the site - 16
+
+A local preview of the site's apps page: DAEVO's card with its logo and what is planned, then DAEMONS Server and the DAEMICOM's line
+
+![1Jan2027 - C860 - DAEVO fuller card on the site - 16](1Jan2027%20-%20C860%20-%20DAEVO%20fuller%20card%20on%20the%20site%20-%2016.jpg)
