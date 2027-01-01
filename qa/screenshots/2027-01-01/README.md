@@ -61,3 +61,9 @@ A film's FILE readout: HDR10+
 THE DESK with test data: what is being written and its four marks, ideas for later, asking for a post, talking with LANGMUSAI, and letters.
 
 ![1Jan2027 - T929 - THE DESK on THE BLOG - 10](1Jan2027%20-%20T929%20-%20THE%20DESK%20on%20THE%20BLOG%20-%2010.png)
+
+### 1Jan2027 - T929 - channels not seated yet - 11
+
+A Field's page with the blog's five channels waiting, on a test site. SEAT IT HERE works once a channel has its daemon and key.
+
+![1Jan2027 - T929 - channels not seated yet - 11](1Jan2027%20-%20T929%20-%20channels%20not%20seated%20yet%20-%2011.png)
