@@ -8,6 +8,8 @@ and the review (steps 3, 4 and 6 above), leave the worktree unchanged, and keep 
 
 **Find the draft**: `tickets.py show {ticket}` names the post it is a step of, and `python3 tools/blog.py mine` lists the drafts, each with its post's ticket.
 
+The blog paints a cover by itself, from a quick reading. Look at it first (step 4): if it is the idea, say so on the ticket and close it. If you can see a better one, make it.
+
 1. `blog.py read --draft N`. What is the one idea? What would somebody see, if they saw it?
 2. `blog.py ours` and a cover or two already there: the blog should look like one hand made it, and no two covers alike. `docs/voice/plates.md` is how they look.
 3. **The cover.** `blog.py cover N --alt "..." --paint "..."` paints it on FLUX at home: one sentence, the subject, the setting, the light, the colours. No words or letters in the picture,

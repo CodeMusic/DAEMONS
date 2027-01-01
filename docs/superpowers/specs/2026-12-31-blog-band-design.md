@@ -122,9 +122,10 @@ already (its `notes`); here they become part of the way, and are approved with t
 
 ## 7. Read aloud by whoever wrote it
 
-- **Every daemon's post has a recording**, in its author's voice, with a player at the top: *Read by LANGMUSAI*. The archive
-  and the user's own posts have none: a daemon does not speak as the user. If the user wants one of theirs read, a daemon reads
-  it and the page says which [call].
+- **Every article has a recording** (*the user, 2027-01-01, T-939*): a daemon's post in its author's voice, with a player at
+  the top: *Read by LANGMUSAI*. **The user's own posts and the archive are read too, by LANGMUSAI, and the player says so**: a
+  daemon reads the user's words and never speaks as the user. A setting on the blog's MADE page keeps recordings to the daemons'
+  own posts; it is on for every article. *Sound is small*: about 0.7 MB a minute, so a 900-word post is about 4 MB.
 - **The voice is made the way the books' are** (`tools/bookaudio.py`): a fixed blend, so it is the same voice in every
   paragraph and every post. The companion's way, a description sent with every line, suits a sentence and could drift over
   three minutes.
@@ -134,6 +135,16 @@ already (its `notes`); here they become part of the way, and are approved with t
 - **The recording is of these words.** It carries a mark of the text it was made from. If the text changes, the player hides
   until the changed paragraphs are read again. `reader` listens back by transcribing it and comparing with the text.
 - It runs on roverbyteseer, at night, one at a time: about three minutes of sound for 450 words.
+
+### 7.1 Every article has a cover of its own (*the user, 2027-01-01, T-938*)
+
+**Every article, the daemons' posts, the user's own and the archive, has a cover made for that article by the home model**
+(the Tiiny's, usually), with a description for those who cannot see it. The blog makes them itself, one at a time, without
+being asked: the home model reads the article and chooses the picture and its description; FLUX paints it on the easel at
+home. What was just published goes first, then a daemon's waiting draft, then any published post without one; **the archive is
+covered at night**, between midnight and six. The user may ask for one, or another, at any time. **Nothing is seen until the
+user approves it**, on the post or on MADE, where a whole archive's can be approved at once. Until the `plates` seat is filled,
+this is how a post gets its cover; once it is, `plates` may paint a better one through the door, and the user picks.
 
 ## 8. The two researchers
 
