@@ -254,3 +254,10 @@ Said by the user once the hub's side was built; it places the library and the re
 - The app needs more than a base hub for anything past the minimum, and says so.
 - **A household is a family**: a layer above a person. It need not be one house, and it does not reach to friends. Each person in it has their own profile and taste; two people with two TVs are two profiles.
 - **One phone may link to one companion or to many.** One is usual in a household; it is not the rule.
+
+### Answered by the user after the hub's first plan (2026-12-31)
+
+- **A profile is a named person.** The family names its people once; phones and TVs pick from that list. Browsers, nodes and boards never appear, and ratings survive a phone's re-pairing. (Built today: a paired phone's key is the person. This is the next change on the hub.)
+- **The daemon chosen as YOURS may also sit in a TV's party.** YOURS says who the daemon is, not where it is; only handhelds and TVs are places.
+- **Any TV or phone of the family may rate as any person and read anyone's ratings**, for now: the TV believes who you say is watching. To be looked at again when accounts arrive.
+- **A family TV in another house reaches DAEVO over the tailnet for the first tests.** Checked in the hub's code: a request is "outside" only when it comes through the relay or through a proxy under a public name, so a TV on the tailnet already counts as home and the TV key's rule needs no change. Open: the user said on 2026-11-23 that the house is moving away from Tailscale (C-499), so this is for testing, and a hearth in the other house stays on the map.
