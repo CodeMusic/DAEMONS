@@ -24,6 +24,7 @@ FIXED = {   # $VARIABLE: {(tool, the name it fixes from it when first imported):
     "DAEMONS_HOME": {
         ("caretaker", "HOME"): lambda v: Path(v),
         ("crashtriage", "LEDGER"): lambda v: Path(v) / "crashtriage.json",
+        ("editorial", "STATE"): lambda v: Path(v) / "editorial.json",
         ("metronome", "HOME"): lambda v: Path(v),
         ("reposync", "HOME"): lambda v: Path(v),   # caretaker's, copied when reposync is imported
         ("retro", "KEPT"): lambda v: Path(v) / "retro",

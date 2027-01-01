@@ -209,6 +209,19 @@
    "line": "Read by RESONANCE. THE METRONOME does not hold a channel to it yet."
   },
   {
+   "id": "blog-posts",
+   "group": "Work",
+   "name": "Posts a cycle for the blog",
+   "kind": "number",
+   "start": 1,
+   "min": 0,
+   "max": 3,
+   "unit": "",
+   "when": "cycle",
+   "wired": true,
+   "line": "Read by THE EDITORIAL BAND's round. At 0 none starts by itself, and one can still be asked for at THE DESK."
+  },
+  {
    "id": "carried",
    "byField": true,
    "group": "Work",

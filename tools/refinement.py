@@ -112,6 +112,9 @@ FORWARD = {"priority": 0, "decided": 1, "plain": 2, "built": 3, "bug": 2, "user"
 HORIZON = {"built": 0, "bug": 0, "priority": 1, "decided": 2, "plain": 3, "user": 4, "broad": 5}
 
 
+HELD = re.compile(r"the user's call|waits? on the user|waiting on the user|for the user to |asks? the user", re.I)
+
+
 def marks(issue):
     """What the ticket's own words say about it: the user's PRIORITY, DECIDED, BUILT (and waiting for a check), a Bug,
     waiting on the user, or BROAD."""
@@ -127,7 +130,7 @@ def marks(issue):
         found.add("built")
     if (issue.get("tracker") or {}).get("name") == "Bug":
         found.add("bug")
-    if re.search(r"the user's call|waits? on the user|waiting on the user|for the user to |asks? the user", text, re.I):
+    if HELD.search(text):
         found.add("user")
     if tk.held_for_refinement(issue):
         found.add("hermes")

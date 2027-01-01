@@ -63,8 +63,8 @@ import waysteps  # noqa: E402
 HOME = Path(os.environ.get("DAEMONS_HOME") or Path.home() / ".daemons")
 PRESENCE = Path.home() / ".cache" / "daemons" / "presence"   # tools/presence_beat.py's, for sessions on this machine
 BRIEF = Path(__file__).resolve().parent / "metronome_brief.md"
-DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub", "writer")
-ALONE = ("writer",)   # works its own tickets only: it takes no Field-mate's, none takes its, and it reviews and signs nothing
+DESK = ("game", "story", "audio", "art", "docs", "ops", "playground", "hub", *tk.BLOG_LANES)
+ALONE = tk.BLOG_LANES   # works its own tickets only: it takes no Field-mate's, none takes its, and it reviews and signs nothing
 ENGINE_LANES = ("game", "story", "audio", "art")
 ENGINE = re.compile(r"\bengine(Gba|Ai)?\b")
 # DRAFT, the builder's to tune (FRM/README.md)
@@ -720,6 +720,17 @@ def votes(day=None):
     return True
 
 
+def editorial():
+    """Every round: what the user asked for at THE DESK becomes a ticket, and the cycle's post is opened, in the background
+    (tools/editorial.py). Only where the blog's keys are."""
+    if not (Path.home() / ".blog.env").exists():
+        return False
+    with open(HOME / "metronome" / "editorial.log", "a") as log:
+        subprocess.Popen([sys.executable, "tools/editorial.py", "round", "--write"], cwd=str(Path(__file__).resolve().parent.parent),
+                         stdout=log, stderr=log, start_new_session=True)
+    return True
+
+
 def syncups(day=None):
     """T-835: the first wake of a working day makes each Field's SyncUp (tools/syncup.py), in the background so no lane
     waits on its voices. Started once a day: the marker says it was, whatever became of it (its log beside it)."""
@@ -810,6 +821,7 @@ def due(args):
     others, started = harnessed(), []
     if args.take:
         votes()
+        editorial()
     if args.take and not closed and wake:
         syncups()
     if args.take:

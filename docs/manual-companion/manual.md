@@ -1772,7 +1772,8 @@ heard once -- an INDEX entry, a page -- are kept on the phone, and open away fro
 **THE AETHER** is the household's own cloud, by an older name: in old thought daemons lived in the aether, between
 earth and sky. It is the **AETHER** tab, after PLACES, and it holds five pages, chosen along its top: **THE HOARD**,
 **LATELY**, **FIND MY DAEMON**, **SHARED** and **FRIENDS**. All of it is kept by the hub, so a phone on its own has no
-AETHER: pair it with a companion in SETTINGS first. Every word of it is still a **DRAFT**.
+AETHER: pair it with a companion in SETTINGS first. THE HOARD's words are settled; every word of LATELY, FIND MY
+DAEMON, SHARED and FRIENDS is still a **DRAFT**.
 
 ## THE HOARD {#hoard}
 

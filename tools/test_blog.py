@@ -135,7 +135,7 @@ class Tool(unittest.TestCase):
         out = self.run_it("draft", "--title", "T", "--file", str(self.dir / "d.md"), "--sources", str(self.dir / "s.json"), "--ticket", "T-1")
         method, path, key, body = self.asked[0]
         self.assertEqual((method, path, key), ("POST", "/api/drafts", "Bearer wkey"))
-        self.assertEqual(json.loads(body), {"title": "T", "body_md": "words", "type": "daemon", "ticket": "T-1", "sources": [{"title": "a"}]})
+        self.assertEqual(json.loads(body), {"title": "T", "body_md": "words", "type": "", "ticket": "T-1", "sources": [{"title": "a"}]})
         self.assertNotIn("wkey", out)
 
     def test_the_one_reader_reads_a_waiting_draft_with_its_sources(self):
@@ -150,6 +150,35 @@ class Tool(unittest.TestCase):
         self.assertNotIn("rkey", out)
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             self.run_it("read")
+
+    def test_the_plan_a_check_and_a_cover(self):
+        env = self.dir / "blog.env"
+        env.write_text(env.read_text() + "BLOG_READER_KEY=rkey\n")
+        self.answer = (200, {"types": [{"slug": "psychology", "name": "Psychology", "blurb": "Minds.", "guests": False}, {"slug": "daemon", "name": "Daemon entry", "blurb": "x", "guests": True}],
+                             "requests": [], "ideas": [{"id": 1, "title": "Loops", "about": "why", "type": "psychology", "note": "Shorter."}], "let_go": [{"title": "Old", "note": ""}]})
+        out = self.run_it("desk")
+        for says in ("psychology: Psychology. Minds.", "(For guests.)", "Loops: why (Psychology) The user says: Shorter.", "- Old"):
+            self.assertIn(says, out)
+        (self.dir / "f.json").write_text('[{"kind": "must", "why": "w"}]')
+        self.answer = (201, {"must": 1, "suggest": 0})
+        self.assertIn("not passed", self.run_it("check", "4", "--mark", "m", "--findings", str(self.dir / "f.json"), "--by", "PROOF"))
+        self.assertEqual((self.asked[1][:3], json.loads(self.asked[1][3])), (("PUT", "/api/checks/4", "Bearer rkey"), {"mark": "m", "by": "PROOF", "findings": [{"kind": "must", "why": "w"}]}))
+        self.answer = (201, {"id": 2, "entry": 4, "state": "waiting"})
+        self.run_it("cover", "4", "--alt", "A door", "--paint", "a door at dusk")
+        self.assertEqual((self.asked[2][:2], json.loads(self.asked[2][3])), (("POST", "/api/covers/4"), {"prompt": "a door at dusk", "alt": "A door"}))
+        (self.dir / "c.png").write_bytes(b"png")
+        self.run_it("cover", "4", "--alt", "A door & a cat", "--file", str(self.dir / "c.png"))
+        self.assertEqual(self.asked[3][1::2], ("/api/covers/4?alt=A+door+%26+a+cat", b"png"))
+        for bad in (["--paint", "x"], ["--alt", "a"], ["--alt", "a", "--paint", "x", "--file", "y"]):
+            with self.assertRaises(SystemExit):
+                self.run_it("cover", "4", *bad)
+        self.answer = (200, {"file": "4-2.webp", "alt": "A door", "state": "waiting", "picture": "cG5n"})
+        self.run_it("cover", "4", "--keep", str(self.dir / "look"))
+        self.assertEqual((self.dir / "look.webp").read_bytes(), b"png")
+
+    def test_mine_says_what_each_lacks(self):
+        self.answer = (200, {"drafts": [{"id": 4, "state": "waiting", "title": "T", "ticket": "T-1", "whole": {"words": True, "check": False, "cover": False, "reading": False}}]})
+        self.assertIn("still without: check, cover, reading", self.run_it("mine"))
 
     def test_the_blogs_reason_is_given(self):
         self.answer = (409, {"error": "That draft is the author's now."})
@@ -166,6 +195,49 @@ class Tool(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_it("mine")
         self.assertEqual(len(self.asked), 1)
+
+    def reader_key(self):
+        env = self.dir / "blog.env"
+        env.write_text(env.read_text() + "BLOG_READER_KEY=rkey\n")
+
+    def test_an_archive_post_is_read_by_langmusai_and_says_so(self):
+        self.reader_key()
+        self.answer = (201, {"kind": "archive", "id": 40, "title": "Balance", "voice": "author", "own": False, "by": "LANGMUSAI",
+                             "text": "Words of the past.", "mark": "abc", "state": "waiting"})
+        out = self.run_it("reading", "archive/40")
+        self.assertEqual(self.asked[0][:3], ("GET", "/api/aloud/archive/40", "Bearer rkey"))
+        self.assertIn("Read by LANGMUSAI, its own voice", out)
+
+        def record(title, text, number, out, name, say):
+            Path(out).write_bytes(b"ID3" + b"x" * 2000)
+            self.assertEqual((number, name), (blog.READER, "LANGMUSAI"))
+            return 61.0
+        with mock.patch("readpost.record", record):
+            out = self.run_it("reading", "archive/40", "--record")
+        method, path, key, body = self.asked[-1]
+        self.assertEqual((method, key), ("PUT", "Bearer rkey"))
+        self.assertTrue(path.startswith("/api/readings/archive/40?"))
+        self.assertIn("by=daemon%3A399", path)
+        self.assertIn("mark=abc", path)
+        self.assertIn("61 seconds", out)
+
+    def test_a_daemons_own_post_is_read_in_its_own_voice(self):
+        self.reader_key()
+        self.answer = (201, {"kind": "entry", "id": 3, "title": "T", "voice": "daemon:399", "own": True, "by": "LANGMUSAI", "text": "w", "mark": "m", "state": "waiting"})
+        with mock.patch("readpost.record", lambda title, text, number, out, name, say: (Path(out).write_bytes(b"ID3"), 30.0)[1]):
+            self.run_it("reading", "3", "--record")
+        self.assertTrue(self.asked[-1][1].startswith("/api/readings/3?"))
+
+    def test_what_is_due_is_listed_and_a_post_is_said_plainly(self):
+        self.reader_key()
+        self.answer = (200, {"every": False, "total": 1, "due": [{"kind": "entry", "id": 3, "title": "T", "by": "LANGMUSAI", "own": True, "chars": 900}]})
+        out = self.run_it("readings", "--most", "2")
+        self.assertEqual(self.asked[0][:2], ("GET", "/api/readings/due?most=2"))
+        self.assertIn("only the daemons' own posts", out)
+        self.assertIn("entry/3  T", out)
+        with self.assertRaisesRegex(SystemExit, "not a post"):
+            blog.target("drafts/3")
+        self.assertEqual(blog.target("archive/40"), ("archive", 40))
 
     def test_an_address_is_quoted(self):
         self.answer = (200, {"title": "t", "date": "2021-01-01T", "by": "x", "text": "y"})
