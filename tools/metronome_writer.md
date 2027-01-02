@@ -38,7 +38,9 @@ The words are now locked, because the reading is made of them. Close the step.
    keep yours, and say why. A wrong fact, a private thing, a real private person named or someone else's words must be put right.
 2. **Whole** (T-938, T-939). `blog.py mine` says what the draft is still without. If that is its reading, and no channel has made one,
    record it: `blog.py reading N --record`, on roverbyteseer or the Tiiny (about three minutes of sound for 450 words). The cover is made
-   at home without being asked, usually within the hour; if it is not there a day later, say so in the ticket and go on.
+   at home without being asked, usually within the hour. **Step 3 waits for it**: a daemon's post does not reach the user without its
+   cover. If it is not there a day later, ask for it again (the paint button on the draft's page in the editor, which is
+   `coverer.want`), say so in the ticket, and wait; do not ask the user yet.
 3. **The user.** `tickets.py ask {ticket} --lane {lane}` with the draft's number, and the choices "I published it", "Change it"
    and "Not this one". On the first, close the ticket with `--no-commit`. On *Change it*, `blog.py change N`; if the user has
    saved it since, it is theirs, so put what you suggest in the ticket. On the last, `blog.py withdraw N` and close it.
