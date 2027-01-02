@@ -5,6 +5,11 @@ the PDFs are snapshots cut with `./docs/build-pdf.sh <version>`.
 
 ---
 
+## v11.433 — 2027-01-02
+
+- **The REVIEW BOARD everywhere the player reads DAEMON LEAGUE** (T-871; the user, 2026-12-17, answering the Fourth Review's fifth question by multiple choice): one body, one name. Section 1 gains the Pokémon League row. In the ROM, every DAEMON LEAGUE and every bare LEAGUE is the REVIEW BOARD or the BOARD (the champion's lines, the gates' signs, the region map, the quest log, the FAME CHECKER, the help pages), and LEAGUE MARKS are MARKS. All are DRAFT and inside the 208px line. `check_lexicon.py` now refuses DAEMON LEAGUE, POKéMON LEAGUE and LEAGUE.
+- No design decision changed; the decision is the user's of 2026-12-17.
+
 ## v11.432 — 2027-01-01
 
 - **Two daemons who saw differently and land together** (T-677; the user, 2026-12-31, by multiple choice: double battles): 10 Open's convergence entry, home 2, built DRAFT. In a double battle a damaging routine strikes a fifth harder when its partner aimed at the same foe this turn after the two chose routines of different types the turn before. Never said; the chart untouched.
