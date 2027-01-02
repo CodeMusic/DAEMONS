@@ -66,7 +66,7 @@ the hours, the limits, STOP and the demo all apply as they do to any work. Days 
 | 2 | 2 | **The dream** | Dreamer, Seer | Three concepts. Each names one thing from each brief, the two words it pulls apart, and what would make it wrong |
 | 3 | 3 | **The pick** | the user, or `writer` after two days' silence | One concept, or none |
 | 4 | 3-5 | **The words** | the author | A draft, to the guide |
-| 5 | 5-6 | **Plates** | `plates` | A cover and any diagram, each with a description for those who cannot see it |
+| 5 | 5-6 | **Plates** | the home model, then `plates` | A cover and any diagram, each with a description for those who cannot see it. The cover is made at home first, without being asked (7.1); the post waits for it |
 | 6 | 6-7 | **The check** | `checker` | What must be put right, and suggested edits (section 5) |
 | 7 | 8 | **Words locked** | the author | Takes or declines each suggestion, with a line on why |
 | 8 | 8 | **The reading** | `reader` | The recording, made only now, so nothing is recorded twice |
@@ -140,8 +140,8 @@ already (its `notes`); here they become part of the way, and are approved with t
 
 **Every article, the daemons' posts, the user's own and the archive, has a cover made for that article by the home model**
 (the Tiiny's, usually), with a description for those who cannot see it. The blog makes them itself, one at a time, without
-being asked: the home model reads the article and chooses the picture and its description; FLUX paints it on the easel at
-home. What was just published goes first, then a daemon's waiting draft, then any published post without one; **the archive is
+being asked: the home model reads the article and chooses the picture and its description; both pass the lexicon checker before
+anything is painted, and FLUX paints it on the easel at home. What was just published goes first, then a daemon's waiting draft, then any published post without one; **the archive is
 covered at night**, between midnight and six. The user may ask for one, or another, at any time. **Nothing is seen until the
 user approves it**, on the post or on MADE, where a whole archive's can be approved at once. Until the `plates` seat is filled,
 this is how a post gets its cover; once it is, `plates` may paint a better one through the door, and the user picks.
@@ -198,7 +198,7 @@ one with the fewest parts. Each step ends with something the user can read, hear
 | 3 | *Built 2026-12-31.* **Recordings**: LANGMUSAI's voice, the reading tool, the player, the mark | the user hears a post on the blog | DAEMONS, daemons-blog |
 | 4 | `writer` joins the company; `tools/blog.py` (*built 2026-12-31; not deployed, and `writer` has no account yet: the writer design, section 7*). **First post, asked for by hand, all the way** | the user has published it | DAEMONS, daemons-eudaimonia |
 | 5 | *Built 2027-01-01, not deployed.* **THE DESK and the types** (14, 15): the plan, the chat, asking for a post | a post asked for there arrives as a ticket | daemons-blog, DAEMONS |
-| 6 | *Built 2027-01-01, not deployed; no seat filled.* **The whole post**: `plates`, `reader` and `checker` join; covers, checks; the four marks | a post arrives whole | all three |
+| 6 | *Built 2027-01-01, not deployed; no seat filled.* **The whole post**: `plates`, `reader` and `checker` join; covers, checks; the four marks. Covers come from the home model before any seat is filled (7.1, T-938) | a post arrives whole | all three |
 | 7 | *Built 2027-01-01, not deployed; no seat filled.* **Planning**: `outward` and `inward` join, then the Dreamer and the Seer; the cycle's Challenge and its Waysteps | a cycle's post with nobody starting it | DAEMONS, daemons-eudaimonia |
 | 8 | *Built 2027-01-01, not deployed; off.* **Letters** | a comment answered, all the way | daemons-blog |
 | 9 | Guests, margin notes as a step, suggestions shown old beside new | a guest's post is live | daemons-blog, DAEMONS |
