@@ -705,7 +705,10 @@ def check_stale_names():
     #  was invisible to it, and two lines kept sending the player to a DAEMON CENTER. Here every block is flattened
     #  first, so the split form is one name and is caught.
     for old_name, now in (("DAEMON CENTER", "CHECKPOINT"), ("POKéMON CENTER", "CHECKPOINT"),
-                          ("DAEMON MART", "THE REPO"), ("POKéMON MART", "THE REPO")):
+                          ("DAEMON MART", "THE REPO"), ("POKéMON MART", "THE REPO"),
+                          #  T-871: one body, one name (the user, 2026-12-17).
+                          ("DAEMON LEAGUE", "REVIEW BOARD"), ("POKéMON LEAGUE", "REVIEW BOARD"),
+                          ("LEAGUE", "REVIEW BOARD")):
         renamed.setdefault(old_name, now)
 
     #  the live lexicon, so an old name that is now somebody else's name is

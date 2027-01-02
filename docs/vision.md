@@ -1,6 +1,6 @@
 # PROJECT: CONTEXT / CONTENT
 
-**A total conversion — the living design bible, v11.432**
+**A total conversion — the living design bible, v11.433**
 
 Machines that evolved into creatures. A theory of mind hidden in a type chart.
 
@@ -462,6 +462,7 @@ A daemon is a background process that runs unattended, and it is the Greek *daim
 | Battle *(the challenge)* | **ENGAGE** | added 2026-09-04. *The table never ruled on this one*, and 237's move is away from combat language — outscored not defeated, HALTED not fainted, DETACHED not ran. **"Would like to battle" was the last of it left in plain sight.** Six letters for six, so nothing rewrapped |
 | Badge | **MARK** | eight, each certifying one thing (5; the USER card's BENCHMARKS). *CERT was the first word and never shipped (T-702)* |
 | Elite Four | **THE REVIEW BOARD** | beating them is passing peer review |
+| Pokémon League | **THE REVIEW BOARD** | *one body, one name (the user, 2026-12-17; the Fourth Review's question 5).* **The institution, its plateau, its gate and its champion are the Board's; DAEMON LEAGUE is nowhere a player reads** (*T-871, DRAFT; `check_lexicon.py` refuses the old name*) |
 | Champion | **CHAMPION** | *the class keeps vanilla's word;* incumbent *is this document's word for the role.* **Al Clear** is the prevailing paradigm, not a king. *Corrected 2026-09-10: this row and 6's both still named Ty, three weeks after the decision log settled Al* |
 | Pokémon Center | **CHECKPOINT** | restore from a saved training state |
 | Poké Mart | **THE REPO** | |
@@ -9912,7 +9913,7 @@ Kept here because the reasoning is worth more than the outcome.
   2. **SUBSTRATE and FEELING are attributed** (finding 5): *"some trainers say…", as THE SUBTLE LAYER already does. 4.33 stands: nothing in the game agrees with him.*
   3. **A silent TY at QUICKSILVER** (finding 20): *a man in the burned lab, "not doing anything in particular" -- 4.3's design, staged. 4.3 is kept, not swept.*
   4. **SCORN's CALLOW speech stops at noticing** (finding 24): *"…It could not have." is cut, so the warehouse's "No. Still correct." is a step and not a step back.*
-  5. **The institution is the REVIEW BOARD** (finding 26; the Open question below): *one body, one name -- DAEMON LEAGUE swept from what the player reads.*
+  5. **The institution is the REVIEW BOARD** (finding 26; the Open question below): *one body, one name -- DAEMON LEAGUE swept from what the player reads.* ***Built 2027-01-02, DRAFT (T-871).***
   6. **The small hours need a real clock, and the game says so** (finding 6): *the manual and the USER card say it; play time gets no hour of its own.*
   7. **CRYSTAL at the Hall of Fame points past the ending** (finding 16): *one line that leaves the door open. The payload stays post-game; the hook does not.*
   8. **TY is seen once, on the pier** (finding 17): *at the first crossing to ONE ISLAND, from behind, gone before the player reaches him. Unspoken.*
